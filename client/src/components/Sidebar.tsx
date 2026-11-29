@@ -131,9 +131,9 @@ export default function Sidebar({
   };
 
   const metadataGroups = [
-    { slug: "aiOverallRating", label: "旧評価（総合）", items: metadataFilterOptions.aiOverallRating, value: filters.aiOverallRating, onChange: onAiOverallRatingChange },
-    { slug: "aiDirectionRating", label: "旧評価（ディレクション）", items: metadataFilterOptions.aiDirectionRating, value: filters.aiDirectionRating, onChange: onAiDirectionRatingChange },
-    { slug: "aiTechniqueRating", label: "旧評価（技術）", items: metadataFilterOptions.aiTechniqueRating, value: filters.aiTechniqueRating, onChange: onAiTechniqueRatingChange },
+    { slug: "aiOverallRating", label: "AI評価（総合）", items: metadataFilterOptions.aiOverallRating, value: filters.aiOverallRating, onChange: onAiOverallRatingChange },
+    { slug: "aiDirectionRating", label: "AI評価（ディレクション）", items: metadataFilterOptions.aiDirectionRating, value: filters.aiDirectionRating, onChange: onAiDirectionRatingChange },
+    { slug: "aiTechniqueRating", label: "AI評価（技術）", items: metadataFilterOptions.aiTechniqueRating, value: filters.aiTechniqueRating, onChange: onAiTechniqueRatingChange },
   ].filter((group) => group.items.length > 0);
 
   const creatorSections = CREATOR_INDEX_SECTIONS
@@ -351,7 +351,7 @@ export default function Sidebar({
         </div>
         {metadataGroups.length > 0 && (
           <div className="mt-2 border-t border-white/[0.06] pt-2">
-            <p className="px-2 py-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">旧評価（AIランク）から探す</p>
+            <p className="px-2 py-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">AI評価（ランク）から探す</p>
             {metadataGroups.map((group) => (
               <div key={group.slug}>
                 <button

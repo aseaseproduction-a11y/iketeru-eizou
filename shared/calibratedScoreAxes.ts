@@ -9,6 +9,8 @@
  *  - originality_finish: 独創性・仕上げ
  */
 
+import { scoreToRating, type RatingGrade } from "./ratingScale";
+
 export const CALIBRATED_AXIS_KEYS = [
   "direction",
   "visual_craft",
@@ -149,4 +151,30 @@ export function formatAxisScore(score: number): string {
     return oneDecimal.toFixed(1);
   }
   return score.toFixed(2);
+}
+
+export interface CalibratedSubScores {
+  directionRaw20: number;
+  directionScore100: number;
+  directionRank: RatingGrade;
+  techniqueRaw20: number;
+  techniqueScore100: number;
+  techniqueRank: RatingGrade;
+}
+
+/**
+ * Derive 100-point scale & 15-level rank for 演出 (direction) and 技術 (visual_craft)
+ * directly from the canonical 20-point calibrated axes (exact x5 linear scaling).
+ */
+export function deriveCalibratedSubScores(axes: CalibratedScoreAxesMap): CalibratedSubScores {
+  const directionScore100 = roundScore2(axes.direction * 5);
+  const techniqueScore100 = roundScore2(axes.visual_craft * 5);
+  return {
+    directionRaw20: axes.direction,
+    directionScore100,
+    directionRank: scoreToRating(Math.round(directionScore100)),
+    techniqueRaw20: axes.visual_craft,
+    techniqueScore100,
+    techniqueRank: scoreToRating(Math.round(techniqueScore100)),
+  };
 }

@@ -17,6 +17,7 @@ import type { Video, FilterState, SortType, CalibrationFilterMode } from "@/lib/
 import { trpc } from "@/lib/trpc";
 import { getProductionRoles } from "@shared/productionCredits";
 import { CREATOR_INDEX_OVERRIDES } from "@shared/creatorIndexOverrides";
+import { scoreToRating } from "@shared/ratingScale";
 import {
   groupVideosByScoreBand,
   loadSavedSortConfig,
@@ -181,10 +182,22 @@ export function isUnavailableVideo(video: Video): boolean {
   return ["unavailable_deleted", "unavailable_private"].includes(video.embedReason ?? "");
 }
 
-/** B以下の入力済みAI総合評価を既定では一覧から除外する。未評価は表示対象に残す。 */
+const HIGH_AI_OVERALL_RATINGS = new Set(["B+", "A-", "A", "A+", "S-", "S", "S+"]);
+
+/**
+ * B以下の入力済みAI総合評価を既定では一覧から除外する。未評価は表示対象に残す。
+ * 校正済み動画は校正ランク（または校正スコア換算ランク）で判定し、
+ * 未校正動画は aiOverallRating で判定する。
+ */
 export function isLowAiOverallVideo(video: Video): boolean {
+  if (typeof video.calibratedScore === "number" && Number.isFinite(video.calibratedScore)) {
+    const calibratedRank = (
+      video.calibratedRank?.trim() || scoreToRating(video.calibratedScore)
+    ).toUpperCase();
+    return Boolean(calibratedRank) && !HIGH_AI_OVERALL_RATINGS.has(calibratedRank);
+  }
   const rating = video.aiOverallRating.trim().toUpperCase();
-  return Boolean(rating) && !["B+", "A-", "A", "A+", "S-", "S", "S+"].includes(rating);
+  return Boolean(rating) && !HIGH_AI_OVERALL_RATINGS.has(rating);
 }
 
 export function isEizo100Selection(video: Video): boolean {

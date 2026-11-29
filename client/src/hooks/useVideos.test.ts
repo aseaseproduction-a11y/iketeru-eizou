@@ -183,6 +183,32 @@ describe("未入力メタデータフィルター", () => {
     expect(applyVideoFilters(videos, { ...filters, showLowAiOverall: true })).toHaveLength(11);
   });
 
+  it("校正済み動画では旧評価ではなく校正ランク・校正スコアでB以下非表示を判定する", () => {
+    const mk = (id: string, overrides: Partial<Video>): Video => ({
+      id, platform: "youtube", title: id, thumbnail: "", videoUrl: `https://www.youtube.com/watch?v=${id}`, embedUrl: "",
+      genres: [], products: [], directions: [], tones: [], allTags: [], purposes: [], expressions: [], toneEmotions: [], toneVisuals: [], toneTechniques: [], productions: [],
+      privateRating: "", aiOverallRating: "A", aiDirectionRating: "", aiTechniqueRating: "", aiAnalysis: "", embedStatus: "unknown", embedCheckedAt: "", addedDate: "2026-01-01",
+      ...overrides,
+    });
+    const calLowWithHighOld = mk("cal-low", { aiOverallRating: "A", calibratedScore: 70, calibratedRank: "B" });
+    const calLowNoRank = mk("cal-low-norank", { aiOverallRating: "A+", calibratedScore: 65, calibratedRank: null });
+    const calHighWithLowOld = mk("cal-high", { aiOverallRating: "B", calibratedScore: 75, calibratedRank: "B+" });
+    const calTop = mk("cal-top", { aiOverallRating: "A-", calibratedScore: 86, calibratedRank: "A+" });
+    const filters: FilterState = {
+      search: "", genre: null, product: null, direction: null, tone: null, purpose: null, expression: null, toneEmotion: null, toneVisual: null, toneTechnique: null,
+      production: null, privateRating: null, aiOverallRating: null, aiDirectionRating: null, aiTechniqueRating: null, eizo100Only: false, eizo100Year: null, showUnavailable: false, sort: "newest", favoritesOnly: false,
+    };
+
+    expect(isLowAiOverallVideo(calLowWithHighOld)).toBe(true);
+    expect(isLowAiOverallVideo(calLowNoRank)).toBe(true);
+    expect(isLowAiOverallVideo(calHighWithLowOld)).toBe(false);
+    expect(isLowAiOverallVideo(calTop)).toBe(false);
+
+    const list = [calLowWithHighOld, calLowNoRank, calHighWithLowOld, calTop];
+    expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["cal-high", "cal-top"]);
+    expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(4);
+  });
+
   it("ジャンル・商材・演出・トーンの未入力をカテゴリフィルターとして判定できる", () => {
     expect(matchesCategoryFilter([], MISSING_FILTER_VALUE)).toBe(true);
     expect(matchesCategoryFilter([{ slug: "film" }], MISSING_FILTER_VALUE)).toBe(false);

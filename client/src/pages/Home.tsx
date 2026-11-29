@@ -427,9 +427,9 @@ export default function Home() {
   if (filters.production) activeFilters.push({ label: filters.production, type: "production", onRemove: () => setProduction(null) });
   if (filters.calibratedOnly) activeFilters.push({ label: "校正済みのみ", type: "calibratedOnly", onRemove: () => setCalibratedOnly(false) });
   if (filters.privateRating) activeFilters.push({ label: `評価 ${filters.privateRating}`, type: "privateRating", onRemove: () => setPrivateRating(null) });
-  if (filters.aiOverallRating) activeFilters.push({ label: `旧評価（総合） ${filters.aiOverallRating}`, type: "aiOverallRating", onRemove: () => setAiOverallRating(null) });
-  if (filters.aiDirectionRating) activeFilters.push({ label: `旧評価（ディレクション） ${filters.aiDirectionRating}`, type: "aiDirectionRating", onRemove: () => setAiDirectionRating(null) });
-  if (filters.aiTechniqueRating) activeFilters.push({ label: `旧評価（技術） ${filters.aiTechniqueRating}`, type: "aiTechniqueRating", onRemove: () => setAiTechniqueRating(null) });
+  if (filters.aiOverallRating) activeFilters.push({ label: `AI評価（総合） ${filters.aiOverallRating}`, type: "aiOverallRating", onRemove: () => setAiOverallRating(null) });
+  if (filters.aiDirectionRating) activeFilters.push({ label: `AI評価（ディレクション） ${filters.aiDirectionRating}`, type: "aiDirectionRating", onRemove: () => setAiDirectionRating(null) });
+  if (filters.aiTechniqueRating) activeFilters.push({ label: `AI評価（技術） ${filters.aiTechniqueRating}`, type: "aiTechniqueRating", onRemove: () => setAiTechniqueRating(null) });
   if (filters.source) activeFilters.push({ label: `出典 ${sourceFilterOptions.find((item) => item.value === filters.source)?.label || filters.source}`, type: "source", onRemove: () => setSource(null) });
   if (filters.eizo100Only) activeFilters.push({ label: filters.eizo100Year ? `映像作家100人 ${filters.eizo100Year}` : "映像作家100人", type: "eizo100", onRemove: () => setEizo100Only(false) });
   if (filters.showUnavailable) activeFilters.push({ label: "再生不可・非公開を表示", type: "unavailable", onRemove: () => setShowUnavailable(false) });

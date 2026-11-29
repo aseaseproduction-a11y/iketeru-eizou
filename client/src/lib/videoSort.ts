@@ -167,7 +167,7 @@ export function getVideoBandInfo(video: Video): VideoBandInfo {
     key: `${scale}:${bandId}`,
     scale,
     bandId,
-    scaleLabel: scale === "calibrated" ? "校正済み" : "未校正（旧評価）",
+    scaleLabel: scale === "calibrated" ? "校正済み" : "AI評価（未校正）",
     bandLabel: SCORE_BAND_LABELS[bandId],
   };
 }
