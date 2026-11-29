@@ -28,15 +28,17 @@ describe("VideoModal embed handling", () => {
     expect(source).toContain('onFilter?.({ key: rating.key, value: rating.value! })');
   });
 
-  it("校正済みスコアまたは旧AI評価バッジをモーダルヘッダー中央に表示する", () => {
+  it("校正済みスコア（総合・演出・技術）またはAI評価バッジをモーダルヘッダー中央に表示する", () => {
     const source = readFileSync(new URL("./VideoModal.tsx", import.meta.url), "utf8");
 
     expect(source).toContain("{(hasCalibrated || aiRatings.length > 0) && (");
     expect(source).toContain('data-testid="modal-header-calibrated-score"');
-    expect(source).toContain('data-testid="modal-header-legacy-badge"');
-    expect(source).toContain('"旧評価 総合"');
-    expect(source).toContain('"旧評価 演出"');
-    expect(source).toContain('"旧評価 技術"');
+    expect(source).toContain('data-testid="modal-header-calibrated-direction"');
+    expect(source).toContain('data-testid="modal-header-calibrated-technique"');
+    expect(source).not.toContain('data-testid="modal-header-legacy-badge"');
+    expect(source).toContain('"AI 総合"');
+    expect(source).toContain('"AI 演出"');
+    expect(source).toContain('"AI 技術"');
     expect(source).toContain("getAiRatingBadgeClass(rating.value!)");
     expect(source).toContain("{!hasCalibrated && aiRatings.map((rating) => (");
   });
