@@ -23,6 +23,11 @@ import MetadataValuePicker from "@/components/MetadataValuePicker";
 import { collectMetadataValueSuggestions, resolveSuggestedTagItems, type MetadataValueSuggestions } from "@/lib/metadataValueSuggestions";
 import { detectVideoUrl } from "@/lib/videoUrlDetection";
 import { extractClientPitch, upsertClientPitchInAnalysis } from "@/lib/curationNote";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import AiAnalysisReport from "@/components/AiAnalysisReport";
 
 export type VideoModalFilter = {
@@ -1065,18 +1070,23 @@ export default function VideoModal({
                         className="group relative aspect-video rounded-lg overflow-hidden bg-black/50 hover:ring-1 hover:ring-red-500/50 transition-all text-left"
                       >
                         <img
-                          src={
-                            rv.thumbnail ||
-                            (rv.platform === "youtube"
-                              ? `https://img.youtube.com/vi/${rv.id}/hqdefault.jpg`
-                              : "")
-                          }
+                          src={getInitialThumbnailUrl(rv.platform, rv.id, rv.thumbnail)}
                           alt={rv.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
-                            const img = e.target as HTMLImageElement;
-                            if (rv.platform === "youtube" && !img.src.includes("sddefault")) {
-                              img.src = `https://img.youtube.com/vi/${rv.id}/sddefault.jpg`;
+                            const img = e.currentTarget;
+                            const nextSrc = getNextYouTubeThumbnailFallback(img.src, rv.id, rv.platform);
+                            if (nextSrc && nextSrc !== img.src) {
+                              img.src = nextSrc;
+                            }
+                          }}
+                          onLoad={(e) => {
+                            const img = e.currentTarget;
+                            if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) {
+                              const nextSrc = getNextYouTubeThumbnailFallback(img.src, rv.id, rv.platform);
+                              if (nextSrc && nextSrc !== img.src) {
+                                img.src = nextSrc;
+                              }
                             }
                           }}
                         />

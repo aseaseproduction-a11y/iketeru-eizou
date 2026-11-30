@@ -4,12 +4,17 @@
  * Thumbnail fallback chain: maxresdefault → sddefault → hqdefault → placeholder
  * Features: favorite badge, note indicator, external click handler
  */
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User } from "lucide-react";
 import type { Video, VideoSource } from "@/lib/types";
 import { SOURCE_COLORS } from "@/lib/types";
 import { formatEmbedRecheckAt, isEmbedStatusRecheckDue } from "@/lib/embedStatus";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import {
   isLegacyAnalysisVersion,
   LEGACY_ANALYSIS_LABEL,
@@ -28,16 +33,6 @@ interface VideoCardProps {
   isFavorite?: boolean;
   hasNote?: boolean;
   onClick?: () => void;
-}
-
-// YouTube thumbnail fallback chain
-function getYouTubeFallbacks(videoId: string): string[] {
-  return [
-    `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`,
-  ];
 }
 
 function getEmbedReasonLabel(reason: string): string {
@@ -92,29 +87,47 @@ export function getMainCreatorName(video: Video): string | null {
 export default function VideoCard({ video, index, isFavorite = false, hasNote = false, onClick }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [allFailed, setAllFailed] = useState(false);
-  const fallbackIndexRef = useRef(0);
-  const [currentSrc, setCurrentSrc] = useState(video.thumbnail);
+  const initialThumbnail = getInitialThumbnailUrl(video.platform, video.id, video.thumbnail);
+  const [currentSrc, setCurrentSrc] = useState(initialThumbnail);
   const mainCreator = getMainCreatorName(video);
+
+  useEffect(() => {
+    setCurrentSrc(initialThumbnail);
+    setAllFailed(false);
+  }, [video.id, initialThumbnail]);
 
   const handleClick = useCallback(() => {
     if (onClick) onClick();
   }, [onClick]);
 
-  const handleImgError = useCallback(() => {
-    if (video.platform === "youtube") {
-      const fallbacks = getYouTubeFallbacks(video.id);
-      const currentIdx = fallbackIndexRef.current;
-      const nextIdx = currentIdx + 1;
-      if (nextIdx < fallbacks.length) {
-        fallbackIndexRef.current = nextIdx;
-        setCurrentSrc(fallbacks[nextIdx]);
+  const advanceFallback = useCallback(
+    (failedSrc: string) => {
+      const nextSrc = getNextYouTubeThumbnailFallback(failedSrc, video.id, video.platform);
+      if (nextSrc) {
+        setCurrentSrc(nextSrc);
       } else {
         setAllFailed(true);
       }
-    } else {
-      setAllFailed(true);
-    }
-  }, [video.platform, video.id]);
+    },
+    [video.id, video.platform],
+  );
+
+  const handleImgError = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      advanceFallback(event.currentTarget.src || currentSrc);
+    },
+    [advanceFallback, currentSrc],
+  );
+
+  const handleImgLoad = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      const img = event.currentTarget;
+      if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src || currentSrc)) {
+        advanceFallback(img.src || currentSrc);
+      }
+    },
+    [advanceFallback, currentSrc],
+  );
 
   const allTagBadges = [
     ...video.genres.map((tag, index) => ({ key: `genre-${tag.name}-${index}`, name: tag.name })),
@@ -188,6 +201,7 @@ export default function VideoCard({ video, index, isFavorite = false, hasNote = 
             alt={video.title}
             loading="lazy"
             onError={handleImgError}
+            onLoad={handleImgLoad}
             className={`w-full h-full object-cover transition-transform duration-500 ease-out ${
               isHovered ? "scale-[1.08]" : "scale-100"
             }`}
