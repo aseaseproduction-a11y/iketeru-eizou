@@ -35,11 +35,13 @@ function getYouTubeFallbacks(videoId: string): string[] {
   ];
 }
 
-function getEmbedReasonLabel(reason: string): string {
+export function getEmbedReasonLabel(reason: string): string {
   const labels: Record<string, string> = {
     unavailable_private_or_deleted: "非公開・削除",
     unavailable_access_restricted: "アクセス制限",
     unavailable_embed_restricted: "埋め込み制限",
+    unavailable_age_restricted: "年齢制限",
+    unavailable_region_restricted: "地域制限",
     unavailable_page_unavailable: "ページ非公開",
     check_failed: "再確認が必要",
   };

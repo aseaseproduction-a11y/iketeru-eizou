@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getMainCreatorName, formatSourceLabel } from "./VideoCard";
+import { getMainCreatorName, formatSourceLabel, getEmbedReasonLabel } from "./VideoCard";
 import type { Video } from "@/lib/types";
 
 describe("VideoCard AI評価表示", () => {
@@ -37,7 +37,14 @@ describe("VideoCard AI評価表示", () => {
     const source = readFileSync(new URL("./VideoCard.tsx", import.meta.url), "utf8");
     expect(source).toContain("unavailable_private_or_deleted: \"非公開・削除\"");
     expect(source).toContain("unavailable_embed_restricted: \"埋め込み制限\"");
+    expect(source).toContain("unavailable_age_restricted: \"年齢制限\"");
+    expect(source).toContain("unavailable_region_restricted: \"地域制限\"");
     expect(source).toContain("getEmbedReasonLabel(video.embedReason");
+    expect(getEmbedReasonLabel("unavailable_private_or_deleted")).toBe("非公開・削除");
+    expect(getEmbedReasonLabel("unavailable_embed_restricted")).toBe("埋め込み制限");
+    expect(getEmbedReasonLabel("unavailable_age_restricted")).toBe("年齢制限");
+    expect(getEmbedReasonLabel("unavailable_region_restricted")).toBe("地域制限");
+    expect(getEmbedReasonLabel("unknown_reason")).toBe("再生不可");
   });
 
   it("カテゴリ間で同名タグがあっても固有キーで表示する", () => {

@@ -120,3 +120,29 @@ test("approved TiDB overrides allow exact (video_id, column, after_sha256) match
     fs.rmSync(td, { recursive: true, force: true });
   }
 });
+
+test("repository analysis/approved_tidb_overrides.json loads cleanly with valid D-024 embedStatus overrides", () => {
+  const loaded = loadApprovedTidbOverrides();
+  assert.equal(loaded.exists, true);
+
+  const embedCols = new Set(["embedStatus", "embedReason", "embedCheckedAt"]);
+  const embedEntries = loaded.entries.filter((e) => embedCols.has(e.column) && e.status === "approved");
+  const distinctVideoIds = new Set(embedEntries.map((e) => e.video_id));
+
+  const byCol = embedEntries.reduce((acc, e) => {
+    acc[e.column] = (acc[e.column] || 0) + 1;
+    return acc;
+  }, {});
+
+  assert.equal(distinctVideoIds.size, 1149);
+  assert.equal(byCol.embedStatus, 1142);
+  assert.equal(byCol.embedReason, 523);
+  assert.equal(byCol.embedCheckedAt, 1149);
+  assert.equal(embedEntries.length, 2814);
+  assert.equal(loaded.active_map.size, 2814);
+
+  for (const e of embedEntries) {
+    assert.equal(e.decision_id, "D-024");
+    assert.ok(typeof e.approved_at === "string" && e.approved_at.length > 0);
+  }
+});
