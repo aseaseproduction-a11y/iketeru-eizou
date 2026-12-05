@@ -6,7 +6,7 @@
  */
 import React, { useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
-import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User } from "lucide-react";
+import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User, Calendar } from "lucide-react";
 import type { Video, VideoSource } from "@/lib/types";
 import { SOURCE_COLORS } from "@/lib/types";
 import { formatEmbedRecheckAt, isEmbedStatusRecheckDue } from "@/lib/embedStatus";
@@ -63,6 +63,33 @@ export function formatSourceLabel(source: string): string {
   return source;
 }
 
+export function normalizePublishedAtIso(publishedAt: string | null | undefined): string | null {
+  const raw = (publishedAt ?? "").trim();
+  if (!raw) return null;
+  const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(raw)
+    ? `${raw.replace(" ", "T")}Z`
+    : raw;
+  const ms = Date.parse(normalized);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
+export function formatPublishedAtLabel(publishedAt: string | null | undefined): string | null {
+  const iso = normalizePublishedAtIso(publishedAt);
+  if (!iso) return null;
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(iso));
+  const map = Object.fromEntries(parts.filter((p) => p.type !== "literal").map((p) => [p.type, p.value]));
+  if (!map.year || !map.month || !map.day || !map.hour || !map.minute) return null;
+  return `${map.year}/${map.month}/${map.day} ${map.hour}:${map.minute}`;
+}
+
 export function getMainCreatorName(video: Video): string | null {
   // 1. 監督 / 演出 / ディレクター
   if (video.productionCredits && video.productionCredits.length > 0) {
@@ -95,6 +122,8 @@ export default function VideoCard({ video, index, isFavorite = false, hasNote = 
   const fallbackIndexRef = useRef(0);
   const [currentSrc, setCurrentSrc] = useState(video.thumbnail);
   const mainCreator = getMainCreatorName(video);
+  const publishedAtIso = normalizePublishedAtIso(video.publishedAt);
+  const publishedAtLabel = formatPublishedAtLabel(video.publishedAt);
 
   const handleClick = useCallback(() => {
     if (onClick) onClick();
@@ -302,11 +331,28 @@ export default function VideoCard({ video, index, isFavorite = false, hasNote = 
         <h3 className="text-[13px] font-medium text-foreground/85 leading-snug line-clamp-2 group-hover:text-cinematic-red-light transition-colors duration-200">
           {video.title}
         </h3>
-        {mainCreator && (
-          <p className="mt-1 text-[11px] text-white/55 truncate flex items-center gap-1" title={`制作者: ${mainCreator}`}>
-            <User className="h-3 w-3 text-amber-400/70 shrink-0" />
-            <span className="truncate">{mainCreator}</span>
-          </p>
+        {(mainCreator || publishedAtLabel) && (
+          <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-white/55">
+            {mainCreator ? (
+              <p className="min-w-0 truncate flex items-center gap-1" title={`制作者: ${mainCreator}`}>
+                <User className="h-3 w-3 text-amber-400/70 shrink-0" />
+                <span className="truncate">{mainCreator}</span>
+              </p>
+            ) : (
+              <span />
+            )}
+            {publishedAtLabel && (
+              <time
+                dateTime={publishedAtIso ?? undefined}
+                data-testid="video-card-published-at"
+                title={`投稿日時: ${publishedAtLabel} (JST)`}
+                className="inline-flex items-center gap-1 shrink-0 font-mono text-[10px] text-white/50 tabular-nums"
+              >
+                <Calendar className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
+                <span>投稿 {publishedAtLabel}</span>
+              </time>
+            )}
+          </div>
         )}
         <div className="mt-1 flex flex-wrap items-center gap-1">
           {isLegacyAnalysisVersion(video.analysisVersion) ? (
