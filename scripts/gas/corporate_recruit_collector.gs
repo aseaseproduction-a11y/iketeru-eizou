@@ -1,45 +1,50 @@
 /**
- * 採用動画・中小企業ブランディングムービー自動収集モジュール (GAS版 / 完全無料)
+ * 採用動画・中小企業ブランディングムービー自動収集モジュール (GAS版 v2.0 / 完全無料)
  *
- * 含まれる機能:
- *   - 案1: 映像制作会社Works / 採用サイトギャラリーの定期巡回 (UrlFetchApp)
+ * 24列構成の「シート1」（A〜X列）に完全準拠し、以下を提供します:
+ *   - 案1: 映像制作会社Works / 採用サイトギャラリーの定期巡回 (UrlFetchApp + 429/5xxリトライ)
  *   - 案2: Google Custom Search JSON API (無料枠1日100クエリ) による採用サイト探索
- *   - 案3連携: GitHub Actions (Playwright) からの抽出結果受け取りヘルパー
+ *   - 案3連携: Webアプリ doPost(e) / doGet(e)（任意 GAS_WEBHOOK_SECRET 認証付き）
+ *   - Vimeo ID 正規化（`vimeo-` プレフィックスを付けず純粋な数字IDで重複排除）
+ *   - 汎用ページタイトル時の YouTube / Vimeo oEmbed タイトル自動補完
+ *   - LockService 排他制御 + `実行ログ` シートへの自動テレメトリ記録
  *
- * 導入手順:
- *   1. GASエディタで「+」→「スクリプト」を作成し、このコード全体を貼り付ける。
- *   2. 必要なら SPREADSHEET_SHEET_NAME / YOUTUBE_URL_COL をご自身のシート列に合わせて調整。
- *   3. (案2を使う場合) プロジェクトの設定 → スクリプトプロパティに以下を追加:
- *        - GOOGLE_CSE_API_KEY : Google Cloud の Custom Search API キー (無料)
- *        - GOOGLE_CSE_CX      : Programmable Search Engine の検索エンジンID (ウェブ全体検索ON)
- *   4. トリガーで `runDailyCorporateRecruitCollector` を「毎日 午前3〜4時」等に1つ登録する。
+ * スクリプトプロパティ設定:
+ *   - GOOGLE_CSE_API_KEY : (任意) Google Cloud Custom Search API キー
+ *   - GOOGLE_CSE_CX      : (任意) Programmable Search Engine ID
+ *   - GAS_WEBHOOK_SECRET : (任意) doPost(e) Webhook 検証シークレット
  */
 
 const CORP_COLLECTOR_CONFIG = {
-  // 動画を追加するシート名（環境に合わせて変更可）
-  SHEET_NAME: '動画リスト',
-  // URLが入る列（1始まり: A=1, B=2, C=3...）
-  URL_COLUMN_INDEX: 2,
-  // タイトルが入る列
-  TITLE_COLUMN_INDEX: 3,
-  // 取得元ラベルが入る列（空なら書き込まない場合は null）
-  SOURCE_COLUMN_INDEX: 4,
-  // ステータス列（未分析等を入れる場合）
-  STATUS_COLUMN_INDEX: 1,
+  SHEET_NAME: 'シート1',
+  LOG_SHEET_NAME: '実行ログ',
+  TOTAL_COLUMNS: 24,
+
+  // 実シート列番号（1始まり: A=1 .. X=24）
+  ID_COLUMN_INDEX: 1,          // A: 動画ID
+  STATUS_COLUMN_INDEX: 2,      // B: ステータス
+  TITLE_COLUMN_INDEX: 3,       // C: タイトル
+  PLATFORM_COLUMN_INDEX: 4,    // D: プラットフォーム
+  URL_COLUMN_INDEX: 5,         // E: 動画URL
+  DELETE_FLAG_COLUMN_INDEX: 7, // G: 削除フラグ(承認用)
+  EDIT_URL_COLUMN_INDEX: 9,    // I: 編集URL
+  SOURCE_COLUMN_INDEX: 16,     // P: 取得元 (Source)
+
   INITIAL_STATUS: '未分析',
-  // 1回の実行での最大処理時間（GAS 6分制限対策で4.5分で安全停止）
+  VERCEL_EDIT_BASE: 'https://iketeru-eizou.vercel.app/?video=',
+
+  // 実行制限（GAS 6分制限対策）
   MAX_RUNTIME_MS: 270000,
-  // 1日に追加する上限本数（暴走防止）
   MAX_NEW_VIDEOS_PER_RUN: 40,
-  // 案1: 1ソースあたりの詳細ページ巡回上限
   MAX_DETAIL_PAGES_PER_SOURCE: 8,
-  // 案2: 1回の実行で消費するCSEクエリ数（無料枠100/日の範囲内）
   MAX_CSE_QUERIES_PER_RUN: 5,
+  LOCK_WAIT_MS: 30000,
+  HTTP_MAX_RETRIES: 2,
+  MAX_LOG_ROWS: 500,
 };
 
 /**
  * 案1: 採用動画・中小企業ブランディング動画が集まりやすい制作会社Works・Webギャラリー
- * 静的HTMLからYouTube/Vimeo埋め込みを抽出し、限定公開(Unlisted)動画も拾う。
  */
 const GALLERY_AND_WORKS_SOURCES = [
   {
@@ -75,7 +80,6 @@ const GALLERY_AND_WORKS_SOURCES = [
 
 /**
  * 案2: Google Custom Search API 用クエリローテーション
- * 普通にYouTube検索しても出ない「企業の採用ページ埋め込み動画」を直接狙う。
  */
 const CSE_RECRUIT_QUERIES = [
   'inurl:recruit ("youtube.com/embed" OR "youtu.be") "採用"',
@@ -89,96 +93,241 @@ const CSE_RECRUIT_QUERIES = [
 ];
 
 /**
- * メインエントリポイント（毎日トリガーで実行）
+ * メインエントリポイント（毎日トリガーまたはメニューから実行）
  */
 function runDailyCorporateRecruitCollector() {
   const startedAt = Date.now();
-  const sheet = getTargetSheet_();
-  if (!sheet) {
-    Logger.log('対象シートが見つかりません: ' + CORP_COLLECTOR_CONFIG.SHEET_NAME);
-    return;
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(CORP_COLLECTOR_CONFIG.LOCK_WAIT_MS)) {
+    Logger.log('他プロセス実行中のためロック取得失敗: スキップします');
+    recordCollectorLog_('runDailyCorporateRecruitCollector', 0, 0, 0, 1, 0, 'Lock timeout');
+    return { ok: false, error: 'Lock timeout', added: 0 };
   }
 
-  const existingIds = loadExistingVideoIds_(sheet);
-  const discovered = [];
+  let errorCount = 0;
+  const zeroYieldSources = [];
+  let added = 0;
+  let scannedCount = 0;
 
-  // 1. 案1: 制作会社Works・ギャラリー巡回
-  for (let i = 0; i < GALLERY_AND_WORKS_SOURCES.length; i++) {
-    if (isTimeOrCountLimitReached_(startedAt, discovered.length)) break;
-    const src = GALLERY_AND_WORKS_SOURCES[i];
-    try {
-      const items = crawlStaticSource_(src, existingIds, startedAt);
-      for (const item of items) {
-        if (!existingIds.has(item.videoId)) {
-          existingIds.add(item.videoId);
-          discovered.push(item);
+  try {
+    const sheet = getTargetSheet_();
+    if (!sheet) {
+      Logger.log('対象シートが見つかりません: ' + CORP_COLLECTOR_CONFIG.SHEET_NAME);
+      recordCollectorLog_('runDailyCorporateRecruitCollector', 0, 0, 0, 1, 0, 'Target sheet not found');
+      return { ok: false, error: 'Sheet not found', added: 0 };
+    }
+
+    const existingIds = loadExistingVideoIds_(sheet);
+    const discovered = [];
+
+    // 1. 案1: 制作会社Works・ギャラリー巡回
+    for (let i = 0; i < GALLERY_AND_WORKS_SOURCES.length; i++) {
+      if (isTimeOrCountLimitReached_(startedAt, discovered.length)) break;
+      const src = GALLERY_AND_WORKS_SOURCES[i];
+      try {
+        const items = crawlStaticSource_(src, existingIds, startedAt);
+        scannedCount += items.length;
+        if (items.length === 0) {
+          zeroYieldSources.push(src.name);
+        }
+        for (const item of items) {
+          if (!existingIds.has(item.videoId)) {
+            existingIds.add(item.videoId);
+            discovered.push(item);
+          }
+        }
+      } catch (e) {
+        errorCount++;
+        Logger.log('[案1エラー] ' + src.name + ': ' + e.message);
+      }
+    }
+
+    // 2. 案2: Google Custom Search API による採用サイト探索
+    if (!isTimeOrCountLimitReached_(startedAt, discovered.length)) {
+      try {
+        const cseItems = searchViaCustomSearchApi_(existingIds, startedAt);
+        scannedCount += cseItems.length;
+        for (const item of cseItems) {
+          if (!existingIds.has(item.videoId)) {
+            existingIds.add(item.videoId);
+            discovered.push(item);
+          }
+        }
+      } catch (e) {
+        errorCount++;
+        Logger.log('[案2エラー] Custom Search: ' + e.message);
+      }
+    }
+
+    // 3. 汎用タイトルを oEmbed で補完
+    for (const item of discovered) {
+      if (isTimeOrCountLimitReached_(startedAt, 0)) break;
+      if (isGenericPageTitle_(item.title, item.source)) {
+        const oembedTitle = fetchOembedTitle_(item.videoId, item.platform);
+        if (oembedTitle) {
+          item.title = oembedTitle;
         }
       }
-    } catch (e) {
-      Logger.log('[案1エラー] ' + src.name + ': ' + e.message);
     }
+
+    // 4. シートへ24列形式で追記
+    added = appendDiscoveredVideos_(sheet, discovered);
+    const elapsedSec = Math.round(((Date.now() - startedAt) / 1000) * 10) / 10;
+    const notes = zeroYieldSources.length > 0
+      ? '0件ソース: ' + zeroYieldSources.slice(0, 3).join(', ')
+      : '正常完了';
+
+    recordCollectorLog_(
+      'runDailyCorporateRecruitCollector',
+      scannedCount,
+      added,
+      0,
+      errorCount,
+      elapsedSec,
+      notes
+    );
+    Logger.log('完了: 新規追加 ' + added + ' 本 (所要時間 ' + elapsedSec + ' 秒)');
+    return { ok: true, scanned: scannedCount, added: added, errors: errorCount, elapsedSec: elapsedSec };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/**
+ * Webアプリ GET エンドポイント（ヘルスチェック用）
+ */
+function doGet(e) {
+  const payload = {
+    ok: true,
+    service: 'ikedou-corporate-recruit-collector',
+    version: '2.0',
+    sheetName: CORP_COLLECTOR_CONFIG.SHEET_NAME,
+    timestamp: new Date().toISOString(),
+  };
+  return ContentService
+    .createTextOutput(JSON.stringify(payload))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Webアプリ POST エンドポイント（Playwright / 外部クローラ連携用）
+ */
+function doPost(e) {
+  let data = {};
+  try {
+    const rawBody = e && e.postData && e.postData.contents ? String(e.postData.contents) : '{}';
+    data = JSON.parse(rawBody);
+  } catch (err) {
+    return jsonResponse_({ ok: false, error: 'Invalid JSON payload' });
   }
 
-  // 2. 案2: Google Custom Search API による採用サイト探索
-  if (!isTimeOrCountLimitReached_(startedAt, discovered.length)) {
-    try {
-      const cseItems = searchViaCustomSearchApi_(existingIds, startedAt);
-      for (const item of cseItems) {
-        if (!existingIds.has(item.videoId)) {
-          existingIds.add(item.videoId);
-          discovered.push(item);
-        }
-      }
-    } catch (e) {
-      Logger.log('[案2エラー] Custom Search: ' + e.message);
-    }
+  if (!verifyWebhookSecret_(e, data)) {
+    return jsonResponse_({ ok: false, error: 'Unauthorized' });
   }
 
-  // 3. シートへ追記
-  const added = appendDiscoveredVideos_(sheet, discovered);
-  Logger.log('完了: 新規追加 ' + added + ' 本 (所要時間 ' + Math.round((Date.now() - startedAt) / 1000) + ' 秒)');
+  const action = data && data.action ? String(data.action) : '';
+  if (action === 'add_recruit_videos' || (!action && Array.isArray(data.videos))) {
+    const result = handleRecruitWebhook_(data);
+    return jsonResponse_(result);
+  }
+
+  return jsonResponse_({ ok: false, error: 'Unknown action: ' + action });
 }
 
 /**
  * 案3連携: GitHub Actions (Playwright) から POST された候補を追記する
- * 既存の doPost(e) 内から `if (data.action === 'add_recruit_videos') return handleRecruitWebhook_(data);` のように呼び出す。
  */
 function handleRecruitWebhook_(payload) {
-  const sheet = getTargetSheet_();
-  if (!sheet) return { ok: false, error: 'Sheet not found' };
-
-  const existingIds = loadExistingVideoIds_(sheet);
-  const candidates = Array.isArray(payload.videos) ? payload.videos : [];
-  const toAdd = [];
-
-  for (const c of candidates) {
-    const vid = extractVideoIdFromUrl_(c.url || '');
-    if (!vid || existingIds.has(vid.id)) continue;
-    existingIds.add(vid.id);
-    toAdd.push({
-      videoId: vid.id,
-      platform: vid.platform,
-      url: vid.canonicalUrl,
-      title: c.title || ('採用・企業動画 (' + vid.id + ')'),
-      source: c.source || 'Playwright巡回(採用サイト)',
-    });
+  const startedAt = Date.now();
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(CORP_COLLECTOR_CONFIG.LOCK_WAIT_MS)) {
+    return { ok: false, error: 'Lock timeout' };
   }
 
-  const added = appendDiscoveredVideos_(sheet, toAdd);
-  return { ok: true, received: candidates.length, added: added };
+  try {
+    const sheet = getTargetSheet_();
+    if (!sheet) return { ok: false, error: 'Sheet not found' };
+
+    const existingIds = loadExistingVideoIds_(sheet);
+    const candidates = Array.isArray(payload && payload.videos) ? payload.videos : [];
+    const toAdd = [];
+
+    for (const c of candidates) {
+      if (!c) continue;
+      const vid = extractVideoIdFromUrl_(c.url || '') || normalizeRawVideoId_(c.videoId || c.id || '', c.platform || '');
+      if (!vid || existingIds.has(vid.id)) continue;
+      existingIds.add(vid.id);
+
+      let title = decodeHtmlEntities_(String(c.title || '')).trim();
+      if (isGenericPageTitle_(title, c.source || '')) {
+        const enriched = fetchOembedTitle_(vid.id, vid.platform);
+        if (enriched) title = enriched;
+      }
+      if (!title) {
+        title = '採用・企業動画 (' + vid.id + ')';
+      }
+
+      toAdd.push({
+        videoId: vid.id,
+        platform: vid.platform,
+        url: vid.canonicalUrl,
+        title: title,
+        source: String(c.source || 'Playwright巡回(採用サイト)'),
+      });
+    }
+
+    const added = appendDiscoveredVideos_(sheet, toAdd);
+    const elapsedSec = Math.round(((Date.now() - startedAt) / 1000) * 10) / 10;
+    recordCollectorLog_(
+      'handleRecruitWebhook',
+      candidates.length,
+      added,
+      0,
+      0,
+      elapsedSec,
+      'Webhook received=' + candidates.length
+    );
+    return { ok: true, received: candidates.length, added: added };
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /* ==================== 内部ヘルパー ==================== */
+
+function verifyWebhookSecret_(e, data) {
+  const expected = PropertiesService.getScriptProperties().getProperty('GAS_WEBHOOK_SECRET');
+  if (!expected) return true; // シークレット未設定時はオープン許可（互換維持）
+
+  const paramSecret = e && e.parameter && e.parameter.secret ? String(e.parameter.secret) : '';
+  const bodySecret = data && data.secret ? String(data.secret) : '';
+  let headerSecret = '';
+  if (e && e.headers) {
+    headerSecret = String(
+      e.headers['x-webhook-secret'] ||
+      e.headers['X-Webhook-Secret'] ||
+      e.headers['authorization'] ||
+      e.headers['Authorization'] ||
+      ''
+    ).replace(/^Bearer\s+/i, '');
+  }
+  const provided = bodySecret || headerSecret || paramSecret;
+  return provided === expected;
+}
+
+function jsonResponse_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
 
 function crawlStaticSource_(src, existingIds, startedAt) {
   const results = [];
   const html = fetchHtmlSafe_(src.url);
   if (!html) return results;
 
-  // トップページから直接動画抽出
   extractVideosFromHtml_(html, src.name, results, existingIds);
 
-  // 詳細ページも辿る場合（外部採用サイトリンクや実績詳細ページ）
   if (src.followDetailLinks && src.detailLinkPattern) {
     const matches = html.match(src.detailLinkPattern) || [];
     const uniqueLinks = Array.from(new Set(matches)).slice(0, CORP_COLLECTOR_CONFIG.MAX_DETAIL_PAGES_PER_SOURCE);
@@ -190,7 +339,6 @@ function crawlStaticSource_(src, existingIds, startedAt) {
       if (!detailHtml) continue;
       extractVideosFromHtml_(detailHtml, src.name, results, existingIds);
 
-      // Webギャラリーの場合、掲載先の企業公式サイトURL（「VISIT SITE」等）も1ホップだけ辿る
       const externalUrl = extractExternalCompanySiteUrl_(detailHtml, link);
       if (externalUrl) {
         Utilities.sleep(400);
@@ -214,7 +362,6 @@ function searchViaCustomSearchApi_(existingIds, startedAt) {
   }
 
   const results = [];
-  // 日替わりオフセットで全クエリを順番に回す
   const dayIndex = Math.floor(Date.now() / 86400000);
   const queriesToRun = [];
   for (let i = 0; i < CORP_COLLECTOR_CONFIG.MAX_CSE_QUERIES_PER_RUN; i++) {
@@ -229,9 +376,14 @@ function searchViaCustomSearchApi_(existingIds, startedAt) {
       '&num=10&q=' + encodeURIComponent(q);
 
     try {
-      const res = UrlFetchApp.fetch(endpoint, { muteHttpExceptions: true });
-      if (res.getResponseCode() !== 200) {
-        Logger.log('CSE HTTP ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
+      const res = fetchWithRetry_(endpoint, { muteHttpExceptions: true });
+      if (!res || res.getResponseCode() !== 200) {
+        const code = res ? res.getResponseCode() : 'ERR';
+        Logger.log('CSE HTTP ' + code);
+        if (code === 403) {
+          Logger.log('CSE 403検知のため残りのCSEクエリを中断します（GCP Custom Search API権限/制限を確認してください）');
+          break;
+        }
         continue;
       }
       const data = JSON.parse(res.getContentText());
@@ -254,9 +406,10 @@ function searchViaCustomSearchApi_(existingIds, startedAt) {
 
 function extractVideosFromHtml_(html, sourceLabel, outList, existingIds) {
   const pageTitleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
-  const pageTitle = pageTitleMatch
-    ? pageTitleMatch[1].replace(/\s+/g, ' ').replace(/<[^>]+>/g, '').trim().slice(0, 80)
-    : sourceLabel;
+  const rawTitle = pageTitleMatch
+    ? pageTitleMatch[1].replace(/\s+/g, ' ').replace(/<[^>]+>/g, '').trim()
+    : '';
+  const decodedTitle = decodeHtmlEntities_(rawTitle).slice(0, 100) || sourceLabel;
 
   // YouTube (embed / watch / youtu.be / shorts / nocookie)
   const ytRegex = /(?:youtube\.com\/(?:embed\/|watch\?v=|shorts\/)|youtube-nocookie\.com\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/gi;
@@ -264,27 +417,28 @@ function extractVideosFromHtml_(html, sourceLabel, outList, existingIds) {
   while ((m = ytRegex.exec(html)) !== null) {
     const id = m[1];
     if (existingIds.has(id)) continue;
-    if (outList.some(x => x.videoId === id)) continue;
+    if (outList.some(function (x) { return x.videoId === id; })) continue;
     outList.push({
       videoId: id,
       platform: 'youtube',
       url: 'https://www.youtube.com/watch?v=' + id,
-      title: pageTitle,
+      title: decodedTitle,
       source: sourceLabel,
     });
   }
 
   // Vimeo (player.vimeo.com/video/123456789 or vimeo.com/123456789)
+  // NOTE: DB/シートと統一するため `vimeo-` プレフィックスは付けず純粋な数字IDを使う
   const vimeoRegex = /(?:player\.vimeo\.com\/video\/|vimeo\.com\/)(\d{7,11})/gi;
   while ((m = vimeoRegex.exec(html)) !== null) {
-    const id = 'vimeo-' + m[1];
+    const id = m[1];
     if (existingIds.has(id)) continue;
-    if (outList.some(x => x.videoId === id)) continue;
+    if (outList.some(function (x) { return x.videoId === id; })) continue;
     outList.push({
       videoId: id,
       platform: 'vimeo',
-      url: 'https://vimeo.com/' + m[1],
-      title: pageTitle,
+      url: 'https://vimeo.com/' + id,
+      title: decodedTitle,
       source: sourceLabel,
     });
   }
@@ -307,17 +461,97 @@ function extractExternalCompanySiteUrl_(html, currentPageUrl) {
   return null;
 }
 
+function decodeHtmlEntities_(str) {
+  if (!str) return '';
+  const named = {
+    '&amp;': '&',
+    '&lt;': '<',
+    '&gt;': '>',
+    '&quot;': '"',
+    '&#39;': "'",
+    '&apos;': "'",
+    '&nbsp;': ' ',
+  };
+  return String(str)
+    .replace(/&(amp|lt|gt|quot|apos|nbsp|#39);/gi, function (m) {
+      return named[m.toLowerCase()] || m;
+    })
+    .replace(/&#(\d+);/g, function (_, dec) {
+      const code = parseInt(dec, 10);
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : '';
+    })
+    .replace(/&#x([0-9a-f]+);/gi, function (_, hex) {
+      const code = parseInt(hex, 16);
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : '';
+    });
+}
+
+function isGenericPageTitle_(title, sourceLabel) {
+  const t = String(title || '').trim();
+  if (!t) return true;
+  if (sourceLabel && t === String(sourceLabel).trim()) return true;
+  const low = t.toLowerCase();
+  if (low === 'youtube' || low === 'vimeo' || low === 'vimeo staff picks on vimeo') return true;
+  if (t.indexOf('採用動画の事例と効果とは') !== -1) return true;
+  if (/^(採用・企業動画|動画)\s*\(/.test(t)) return true;
+  return false;
+}
+
+function fetchOembedTitle_(videoId, platform) {
+  try {
+    let endpoint = '';
+    if (platform === 'youtube') {
+      endpoint = 'https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + videoId) + '&format=json';
+    } else if (platform === 'vimeo') {
+      endpoint = 'https://vimeo.com/api/oembed.json?url=' + encodeURIComponent('https://vimeo.com/' + videoId);
+    } else {
+      return '';
+    }
+    const res = fetchWithRetry_(endpoint, { muteHttpExceptions: true });
+    if (res && res.getResponseCode() === 200) {
+      const json = JSON.parse(res.getContentText());
+      return json && json.title ? decodeHtmlEntities_(String(json.title)).trim().slice(0, 120) : '';
+    }
+  } catch (e) {
+    // oEmbed取得失敗時は元タイトルを維持
+  }
+  return '';
+}
+
+function fetchWithRetry_(url, options) {
+  const maxRetries = CORP_COLLECTOR_CONFIG.HTTP_MAX_RETRIES;
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    try {
+      const res = UrlFetchApp.fetch(url, options || { muteHttpExceptions: true });
+      const code = res.getResponseCode();
+      if (code === 429 || (code >= 500 && code < 600)) {
+        if (attempt < maxRetries) {
+          Utilities.sleep(500 * Math.pow(2, attempt));
+          continue;
+        }
+      }
+      return res;
+    } catch (e) {
+      if (attempt < maxRetries) {
+        Utilities.sleep(500 * Math.pow(2, attempt));
+        continue;
+      }
+      throw e;
+    }
+  }
+  return null;
+}
+
 function fetchHtmlSafe_(url) {
   try {
-    const res = UrlFetchApp.fetch(url, {
+    const res = fetchWithRetry_(url, {
       muteHttpExceptions: true,
       followRedirects: true,
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
       },
     });
-    const code = res.getResponseCode();
-    if (code >= 200 && code < 300) {
+    if (res && res.getResponseCode() >= 200 && res.getResponseCode() < 300) {
       return res.getContentText('UTF-8');
     }
   } catch (e) {
@@ -331,55 +565,116 @@ function getTargetSheet_() {
   return ss.getSheetByName(CORP_COLLECTOR_CONFIG.SHEET_NAME) || ss.getSheets()[0];
 }
 
+function normalizeVideoId_(rawId) {
+  return String(rawId || '').trim().replace(/^vimeo-/i, '');
+}
+
+function normalizeRawVideoId_(rawId, platformHint) {
+  const id = normalizeVideoId_(rawId);
+  if (!id) return null;
+  if (/^\d{6,12}$/.test(id) && platformHint !== 'youtube') {
+    return { id: id, platform: 'vimeo', canonicalUrl: 'https://vimeo.com/' + id };
+  }
+  if (/^[a-zA-Z0-9_-]{11}$/.test(id)) {
+    return { id: id, platform: 'youtube', canonicalUrl: 'https://www.youtube.com/watch?v=' + id };
+  }
+  return null;
+}
+
 function loadExistingVideoIds_(sheet) {
   const ids = new Set();
   const lastRow = sheet.getLastRow();
   if (lastRow < 2) return ids;
-  const values = sheet.getRange(2, CORP_COLLECTOR_CONFIG.URL_COLUMN_INDEX, lastRow - 1, 1).getValues();
+
+  // Col A (動画ID) と Col E (動画URL) の両方から既存IDを収集
+  const maxCol = Math.max(CORP_COLLECTOR_CONFIG.ID_COLUMN_INDEX, CORP_COLLECTOR_CONFIG.URL_COLUMN_INDEX);
+  const values = sheet.getRange(2, 1, lastRow - 1, maxCol).getValues();
   for (const row of values) {
-    const vid = extractVideoIdFromUrl_(String(row[0] || ''));
+    const rawId = normalizeVideoId_(row[CORP_COLLECTOR_CONFIG.ID_COLUMN_INDEX - 1]);
+    if (rawId) ids.add(rawId);
+    const urlStr = String(row[CORP_COLLECTOR_CONFIG.URL_COLUMN_INDEX - 1] || '');
+    const vid = extractVideoIdFromUrl_(urlStr);
     if (vid) ids.add(vid.id);
   }
   return ids;
 }
 
 function extractVideoIdFromUrl_(url) {
-  const yt = url.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+  const u = String(url || '').trim();
+  const yt = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
   if (yt) {
     return { id: yt[1], platform: 'youtube', canonicalUrl: 'https://www.youtube.com/watch?v=' + yt[1] };
   }
-  const vm = url.match(/vimeo\.com\/(?:video\/)?(\d{7,11})/);
+  const vm = u.match(/vimeo\.com\/(?:video\/)?(\d{6,12})/);
   if (vm) {
-    return { id: 'vimeo-' + vm[1], platform: 'vimeo', canonicalUrl: 'https://vimeo.com/' + vm[1] };
+    // 純粋な数字ID（`vimeo-` プレフィックスなし）
+    return { id: vm[1], platform: 'vimeo', canonicalUrl: 'https://vimeo.com/' + vm[1] };
   }
   return null;
 }
 
 function appendDiscoveredVideos_(sheet, items) {
   if (!items || items.length === 0) return 0;
-  const maxCols = Math.max(
-    CORP_COLLECTOR_CONFIG.STATUS_COLUMN_INDEX || 1,
-    CORP_COLLECTOR_CONFIG.URL_COLUMN_INDEX,
-    CORP_COLLECTOR_CONFIG.TITLE_COLUMN_INDEX,
-    CORP_COLLECTOR_CONFIG.SOURCE_COLUMN_INDEX || 1
-  );
+  const totalCols = CORP_COLLECTOR_CONFIG.TOTAL_COLUMNS;
   const rows = [];
+
   for (const item of items.slice(0, CORP_COLLECTOR_CONFIG.MAX_NEW_VIDEOS_PER_RUN)) {
-    const row = new Array(maxCols).fill('');
-    if (CORP_COLLECTOR_CONFIG.STATUS_COLUMN_INDEX) {
-      row[CORP_COLLECTOR_CONFIG.STATUS_COLUMN_INDEX - 1] = CORP_COLLECTOR_CONFIG.INITIAL_STATUS;
-    }
+    const cleanId = normalizeVideoId_(item.videoId);
+    const row = new Array(totalCols).fill('');
+    row[CORP_COLLECTOR_CONFIG.ID_COLUMN_INDEX - 1] = cleanId;
+    row[CORP_COLLECTOR_CONFIG.STATUS_COLUMN_INDEX - 1] = CORP_COLLECTOR_CONFIG.INITIAL_STATUS;
+    row[CORP_COLLECTOR_CONFIG.TITLE_COLUMN_INDEX - 1] = item.title || ('採用・企業動画 (' + cleanId + ')');
+    row[CORP_COLLECTOR_CONFIG.PLATFORM_COLUMN_INDEX - 1] = item.platform;
     row[CORP_COLLECTOR_CONFIG.URL_COLUMN_INDEX - 1] = item.url;
-    row[CORP_COLLECTOR_CONFIG.TITLE_COLUMN_INDEX - 1] = item.title;
-    if (CORP_COLLECTOR_CONFIG.SOURCE_COLUMN_INDEX) {
-      row[CORP_COLLECTOR_CONFIG.SOURCE_COLUMN_INDEX - 1] = item.source;
+    row[CORP_COLLECTOR_CONFIG.DELETE_FLAG_COLUMN_INDEX - 1] = false;
+    row[CORP_COLLECTOR_CONFIG.EDIT_URL_COLUMN_INDEX - 1] = CORP_COLLECTOR_CONFIG.VERCEL_EDIT_BASE + cleanId;
+    row[CORP_COLLECTOR_CONFIG.SOURCE_COLUMN_INDEX - 1] = item.source || '';
+    if (typeof registerVideoToDB === 'function') {
+      try {
+        registerVideoToDB({
+          id: cleanId,
+          title: row[CORP_COLLECTOR_CONFIG.TITLE_COLUMN_INDEX - 1],
+          platform: item.platform,
+          url: item.url,
+          source: item.source || '採用・企業動画コレクター',
+          embedStatus: 'available',
+        });
+      } catch (e) {
+        Logger.log('DB自動登録スキップ (' + cleanId + '): ' + e.message);
+      }
     }
     rows.push(row);
   }
+
   if (rows.length > 0) {
-    sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, maxCols).setValues(rows);
+    sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, totalCols).setValues(rows);
   }
   return rows.length;
+}
+
+function recordCollectorLog_(processName, targetCount, addedCount, updatedCount, errorCount, elapsedSec, notes) {
+  if (typeof writeExecutionLog_ === 'function') {
+    writeExecutionLog_(processName, targetCount, addedCount, updatedCount, errorCount, elapsedSec, notes);
+    return;
+  }
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let logSheet = ss.getSheetByName(CORP_COLLECTOR_CONFIG.LOG_SHEET_NAME);
+    if (!logSheet) {
+      logSheet = ss.insertSheet(CORP_COLLECTOR_CONFIG.LOG_SHEET_NAME);
+      logSheet.getRange(1, 1, 1, 8).setValues([
+        ['実行日時', '処理名', '対象件数', '新規追加', '更新件数', 'エラー件数', '所要秒', '備考'],
+      ]);
+    }
+    const nowStr = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm:ss');
+    logSheet.appendRow([nowStr, processName, targetCount, addedCount, updatedCount, errorCount, elapsedSec, notes || '']);
+    const excess = logSheet.getLastRow() - (CORP_COLLECTOR_CONFIG.MAX_LOG_ROWS + 1);
+    if (excess > 0) {
+      logSheet.deleteRows(2, excess);
+    }
+  } catch (e) {
+    Logger.log('実行ログ書き込みエラー: ' + e.message);
+  }
 }
 
 function isTimeOrCountLimitReached_(startedAt, count) {
