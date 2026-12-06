@@ -398,6 +398,83 @@ export function getProductionRoles(credits: ProductionCredit[]): ProductionRole[
   return dedupe(credits.flatMap((credit) => credit.roles));
 }
 
+const FILTER_ROLE_BUCKETS: Array<{ pattern: RegExp; role: string }> = [
+  { pattern: /クリエイティブ[・\s]*ディレクター|creative\s*director|\bcd\b/i, role: "クリエイティブディレクター" },
+  { pattern: /アート[・\s]*ディレクター|art\s*director|アートディレクション|art\s*direction|\bad\b/i, role: "アートディレクター" },
+  { pattern: /エージェンシー|広告会社|広告代理店|agency/i, role: "エージェンシー" },
+  { pattern: /プロダクション[・\s]*マネージャー|制作進行|進行|\bpm\b|production\s*manager/i, role: "プロダクションマネージャー" },
+  { pattern: /プロデューサー|プロデュース|producer|executive\s*producer|\bep\b/i, role: "プロデューサー" },
+  { pattern: /企画|プランナー|プランニング|planning|planner|concept|コンセプト/i, role: "企画" },
+  { pattern: /撮影監督|撮影|カメラ|シネマトグラフ|照明|ライティング|dop|dp\b|cinematograph|camera|lighting|gaffer/i, role: "撮影" },
+  { pattern: /監督|ディレクター|director|directed\s*by|mv\s*direction/i, role: "監督" },
+  { pattern: /演出|絵コンテ|コンテ|storyboard|direction/i, role: "演出" },
+  { pattern: /モーショングラフィックス?|motion\s*graphics?|タイポグラフィ|typography|title\s*design|タイトルデザイン/i, role: "モーショングラフィックス" },
+  { pattern: /キャラクターデザイン|キャラデザ|character\s*design/i, role: "キャラクターデザイン" },
+  { pattern: /アニメーション|アニメ|作画|原画|動画|色彩|仕上げ|ペインター|切り絵|クレイ|ストップモーション|animation|animator|coloring|stop\s*motion/i, role: "アニメーション" },
+  { pattern: /vfx|コンポジット|コンポジター|合成|オンライン|compositor|composite|online|visual\s*effects|effect/i, role: "VFX" },
+  { pattern: /\bcg\b|3dcg|3d|モデリング|リギング|テクニカル|blender|houdini|c4d|cinema\s*4d|unreal|unity|technical|modeling|rigging/i, role: "CG" },
+  { pattern: /編集|カラリスト|カラーグレーディング|グレーディング|エディター|edit|editor|colorist|grading|color\s*grade/i, role: "編集" },
+  { pattern: /イラスト|絵師|コラージュ|画|illustrator|illustration|collage|drawing|painting/i, role: "イラスト" },
+  { pattern: /美術|セット|造形|衣装|スタイリスト|ヘアメイク|小道具|art\s*department|set\s*design|stylist|hair|makeup|costume|prop/i, role: "美術" },
+  { pattern: /デザイン|デザイナー|web|ui|ux|graphic|design|designer/i, role: "デザイン" },
+  { pattern: /音楽|サウンド|作曲|編曲|作詞|ミキシング|ミックス|マスタリング|レコーディング|音響|se\b|bgm|music|sound|composer|arranger|mix|master|recording|audio/i, role: "音楽" },
+  { pattern: /脚本|原作|シナリオ|コピー|ライター|script|writer|copywriter|scenario|original\s*story|original\s*work/i, role: "脚本・原作" },
+  { pattern: /出演|キャスト|アーティスト|ボーカル|歌唱|演奏|声優|ナレーション|モデル|ダンサー|振付|cast|artist|vocal|singer|actor|actress|model|dancer|choreograph|narration|voice|performer|talent/i, role: "出演" },
+  { pattern: /クライアント|広告主|スポンサー|提供|ブランド|client|sponsor|advertiser|brand/i, role: "クライアント" },
+  { pattern: /公開|配信|レーベル|パブリッシャー|公式|配給|放送|メディア|チャンネル|publisher|label|channel|official|media|distribution|release/i, role: "公開・レーベル" },
+  { pattern: /制作会社|スタジオ|プロダクション|production\s*company|production\s*house|studio/i, role: "制作会社" },
+  { pattern: /制作|製作|制作者|映像|production|film\s*production|creator|video|movie/i, role: "制作" },
+];
+
+/**
+ * サイドバーの「役割」フィルター用に、3,300種以上の細分化・表記ゆれロールを
+ * 約25種の標準カテゴリへ集約する（モーダル内の詳細表記は変更しない）。
+ */
+export function canonicalizeProductionFilterRole(raw: string): string {
+  const cleaned = String(raw || "")
+    .normalize("NFKC")
+    .replace(/[:：]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return "その他";
+  const exactNormalized = normalizeProductionRole(cleaned);
+  if (exactNormalized) {
+    if (exactNormalized === "制作者") return "制作";
+    if (exactNormalized === "Webアートディレクション" || exactNormalized === "Webデザイナー") return "デザイン";
+    if (
+      exactNormalized === "監督" ||
+      exactNormalized === "演出" ||
+      exactNormalized === "プロデューサー" ||
+      exactNormalized === "プロダクションマネージャー" ||
+      exactNormalized === "クリエイティブディレクター" ||
+      exactNormalized === "アートディレクター" ||
+      exactNormalized === "エージェンシー" ||
+      exactNormalized === "制作会社" ||
+      exactNormalized === "制作" ||
+      exactNormalized === "撮影" ||
+      exactNormalized === "編集" ||
+      exactNormalized === "アニメーション" ||
+      exactNormalized === "モーショングラフィックス" ||
+      exactNormalized === "CG" ||
+      exactNormalized === "VFX" ||
+      exactNormalized === "イラスト" ||
+      exactNormalized === "デザイン" ||
+      exactNormalized === "キャラクターデザイン" ||
+      exactNormalized === "美術" ||
+      exactNormalized === "音楽" ||
+      exactNormalized === "出演"
+    ) {
+      return exactNormalized;
+    }
+  }
+  const hit = FILTER_ROLE_BUCKETS.find(({ pattern }) => pattern.test(cleaned));
+  return hit ? hit.role : "その他";
+}
+
+export function getCanonicalProductionFilterRoles(credits: ProductionCredit[]): string[] {
+  return dedupe(credits.flatMap((credit) => credit.roles.map(canonicalizeProductionFilterRole)));
+}
+
 export function productionCreditsToEditableText(credits: ProductionCredit[]): string {
   return credits
     .map((credit) => credit.roles.length > 0 ? `${credit.roles.join("・")}：${credit.name}` : credit.name)

@@ -15,7 +15,7 @@
 import { useState, useMemo, useCallback } from "react";
 import type { Video, FilterState, SortType, CalibrationFilterMode } from "@/lib/types";
 import { trpc } from "@/lib/trpc";
-import { getProductionRoles } from "@shared/productionCredits";
+import { canonicalizeProductionFilterRole, getCanonicalProductionFilterRoles, getProductionRoles } from "@shared/productionCredits";
 import { CREATOR_INDEX_OVERRIDES } from "@shared/creatorIndexOverrides";
 import { scoreToRating } from "@shared/ratingScale";
 import {
@@ -137,12 +137,13 @@ export function buildMetadataFilterOptions(allVideos: Video[]): MetadataFilterOp
 export function buildProductionFilterOptions(allVideos: Video[], roleFilter: string | null): ProductionFilterOptions {
   const roleCounts = new Map<string, number>();
   const entityCounts = new Map<string, number>();
+  const normalizedRoleFilter = roleFilter ? canonicalizeProductionFilterRole(roleFilter) : null;
 
   allVideos.forEach((video) => {
     const credits = video.productionCredits ?? [];
-    getProductionRoles(credits).forEach((role) => roleCounts.set(role, (roleCounts.get(role) ?? 0) + 1));
+    getCanonicalProductionFilterRoles(credits).forEach((role) => roleCounts.set(role, (roleCounts.get(role) ?? 0) + 1));
     credits
-      .filter((credit) => !roleFilter || credit.roles.includes(roleFilter as never))
+      .filter((credit) => !normalizedRoleFilter || credit.roles.some((r) => canonicalizeProductionFilterRole(r) === normalizedRoleFilter))
       .forEach((credit) => entityCounts.set(credit.name, (entityCounts.get(credit.name) ?? 0) + 1));
   });
 
@@ -538,7 +539,8 @@ export function useVideos(favorites: string[] = []) {
     setVisibleCount(ITEMS_PER_PAGE);
   }, []);
   const setProductionRole = useCallback((productionRole: string | null) => {
-    setFilters((prev) => ({ ...prev, productionRole, production: productionRole === prev.productionRole ? prev.production : null }));
+    const normalized = productionRole ? canonicalizeProductionFilterRole(productionRole) : null;
+    setFilters((prev) => ({ ...prev, productionRole: normalized, production: normalized === prev.productionRole ? prev.production : null }));
     setVisibleCount(ITEMS_PER_PAGE);
   }, []);
   const setPrivateRating = useCallback((privateRating: string | null) => {
