@@ -245,4 +245,29 @@ describe("videoSort", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("再生数順（多い順／少ない順）で並び、再生数がない動画はどちらの向きでも常に最後になる", () => {
+    const videos = [
+      makeVideo("vimeo-no-views", { addedDate: "2026-12-15", viewCount: null }),
+      makeVideo("yt-mid", { addedDate: "2026-12-10", viewCount: 50_000 }),
+      makeVideo("yt-top", { addedDate: "2020-01-01", viewCount: 2_413_943_261 }),
+      makeVideo("yt-low", { addedDate: "2026-12-14", viewCount: 120 }),
+    ];
+
+    const desc = sortVideos(videos, {
+      primaryKey: "views",
+      primaryDir: "desc",
+      secondaryKey: "none",
+      secondaryDir: "desc",
+    });
+    expect(desc.map((v) => v.id)).toEqual(["yt-top", "yt-mid", "yt-low", "vimeo-no-views"]);
+
+    const asc = sortVideos(videos, {
+      primaryKey: "views",
+      primaryDir: "asc",
+      secondaryKey: "none",
+      secondaryDir: "desc",
+    });
+    expect(asc.map((v) => v.id)).toEqual(["yt-low", "yt-mid", "yt-top", "vimeo-no-views"]);
+  });
 });

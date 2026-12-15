@@ -1148,6 +1148,7 @@ export default function Home() {
                         <option value="added">{SORT_KEY_LABELS.added}</option>
                         <option value="published">{SORT_KEY_LABELS.published}</option>
                         <option value="score">{SORT_KEY_LABELS.score}</option>
+                        <option value="views">{SORT_KEY_LABELS.views}</option>
                       </select>
                       <select
                         aria-label="並べ替え 1 の向き"

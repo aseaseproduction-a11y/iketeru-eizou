@@ -197,6 +197,7 @@ export async function getAllVideoListItems() {
       embedCheckedAt: videos.embedCheckedAt,
       addedDate: videos.addedDate,
       publishedAt: videos.publishedAt,
+      viewCount: videos.viewCount,
       createdAt: videos.createdAt,
       updatedAt: videos.updatedAt,
       isProvisional: sql<number>`CASE WHEN ${videos.aiScoreBreakdown} LIKE '%"analysisStatus":"provisional"%' OR ${videos.aiScoreBreakdown} LIKE '%"isProvisional":true%' THEN 1 ELSE 0 END`,
@@ -512,6 +513,12 @@ export function parseVideoRow(row: typeof videos.$inferSelect) {
         ? row.publishedAt.toISOString()
         : typeof row.publishedAt === "string"
           ? row.publishedAt
+          : null,
+    viewCount:
+      typeof row.viewCount === "number" && Number.isFinite(row.viewCount)
+        ? row.viewCount
+        : typeof row.viewCount === "string" && row.viewCount.trim() !== "" && Number.isFinite(Number(row.viewCount))
+          ? Number(row.viewCount)
           : null,
     createdAt:
       row.createdAt instanceof Date
