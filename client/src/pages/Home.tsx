@@ -16,6 +16,7 @@ import InspirationMode from "@/components/InspirationMode";
 import SceneCard from "@/components/SceneCard";
 import { searchScenes, loadSceneIndex, filterFallbackScenes, getSceneKeywordCategories, parseQueryWords, type SceneItem, type SceneSearchResult, type KeywordCategory, type SceneScoreFilter } from "@/lib/sceneSearch";
 import { useVideos } from "@/hooks/useVideos";
+import { useYoutubeRealtimeStats } from "@/hooks/useYoutubeRealtimeStats";
 import {
   ALL_SORT_KEYS,
   getSortDirectionLabels,
@@ -134,6 +135,8 @@ export default function Home() {
     setShowLowAiOverall,
     isLoading: isVideosLoading,
   } = useVideos(favorites);
+
+  const youtubeRealtimeStats = useYoutubeRealtimeStats(videos);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -1247,6 +1250,8 @@ export default function Home() {
                             index={index}
                             isFavorite={isFavorite(video.id)}
                             hasNote={!!getNote(video.id)}
+                            realtimeViewCount={youtubeRealtimeStats[video.id]?.viewCount ?? null}
+                            realtimePublishedAt={youtubeRealtimeStats[video.id]?.publishedAt ?? null}
                             onClick={() => setSelectedVideo(video)}
                           />
                         ))}
@@ -1263,6 +1268,8 @@ export default function Home() {
                       index={index}
                       isFavorite={isFavorite(video.id)}
                       hasNote={!!getNote(video.id)}
+                      realtimeViewCount={youtubeRealtimeStats[video.id]?.viewCount ?? null}
+                      realtimePublishedAt={youtubeRealtimeStats[video.id]?.publishedAt ?? null}
                       onClick={() => setSelectedVideo(video)}
                     />
                   ))}

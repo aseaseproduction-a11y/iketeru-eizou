@@ -6,10 +6,11 @@
  */
 import React, { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User, Calendar } from "lucide-react";
+import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User, Calendar, Eye } from "lucide-react";
 import type { Video, VideoSource } from "@/lib/types";
 import { SOURCE_COLORS } from "@/lib/types";
 import { formatEmbedRecheckAt, isEmbedStatusRecheckDue } from "@/lib/embedStatus";
+import { formatViewCount } from "@/lib/videoStats";
 import {
   getInitialThumbnailUrl,
   getNextYouTubeThumbnailFallback,
@@ -32,6 +33,8 @@ interface VideoCardProps {
   index: number;
   isFavorite?: boolean;
   hasNote?: boolean;
+  realtimeViewCount?: number | null;
+  realtimePublishedAt?: string | null;
   onClick?: () => void;
 }
 
@@ -111,14 +114,23 @@ export function getMainCreatorName(video: Video): string | null {
   return null;
 }
 
-export default function VideoCard({ video, index, isFavorite = false, hasNote = false, onClick }: VideoCardProps) {
+export default function VideoCard({
+  video,
+  index,
+  isFavorite = false,
+  hasNote = false,
+  realtimeViewCount = null,
+  realtimePublishedAt = null,
+  onClick,
+}: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [allFailed, setAllFailed] = useState(false);
   const initialThumbnail = getInitialThumbnailUrl(video.platform, video.id, video.thumbnail);
   const [currentSrc, setCurrentSrc] = useState(initialThumbnail);
   const mainCreator = getMainCreatorName(video);
-  const publishedAtIso = normalizePublishedAtIso(video.publishedAt);
-  const publishedAtLabel = formatPublishedAtLabel(video.publishedAt);
+  const publishedAtIso = normalizePublishedAtIso(video.publishedAt) ?? normalizePublishedAtIso(realtimePublishedAt);
+  const publishedAtLabel = formatPublishedAtLabel(video.publishedAt) ?? formatPublishedAtLabel(realtimePublishedAt);
+  const viewCountLabel = video.platform === "youtube" ? formatViewCount(realtimeViewCount) : null;
 
   useEffect(() => {
     setCurrentSrc(initialThumbnail);
@@ -366,6 +378,21 @@ export default function VideoCard({ video, index, isFavorite = false, hasNote = 
                 <span>投稿 {publishedAtLabel}</span>
               </time>
             )}
+          </div>
+        )}
+        {viewCountLabel && (
+          <div
+            data-testid="video-card-stats"
+            className="mt-0.5 flex items-center justify-end text-[10px] text-white/55 tabular-nums"
+          >
+            <span
+              data-testid="video-realtime-views"
+              title={`YouTube リアルタイム再生数: ${realtimeViewCount?.toLocaleString("ja-JP")}回`}
+              className="inline-flex items-center gap-1 shrink-0 font-mono"
+            >
+              <Eye className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
+              <span>{viewCountLabel}</span>
+            </span>
           </div>
         )}
         <div className="mt-1 flex flex-wrap items-center gap-1">

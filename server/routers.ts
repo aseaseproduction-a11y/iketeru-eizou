@@ -25,6 +25,7 @@ import {
   updateVideo,
 } from "./db";
 import { fetchExternalMediaMetadata } from "./externalMediaMetadata";
+import { fetchYoutubeRealtimeStats } from "./youtubeRealtimeStats";
 import { classifyVideoMetadata } from "./metadataAutoClassification";
 import { normalizeFavoriteProfileName } from "@shared/favoriteProfiles";
 import { EXPRESSION_OPTIONS, PURPOSE_OPTIONS, restrictToAllowedOptions } from "@shared/metadataOptions";
@@ -284,6 +285,15 @@ export const appRouter = router({
     count: publicProcedure.query(async () => {
       return await getVideoCount();
     }),
+
+    /** Fetch realtime viewCount (and fallback publishedAt) for visible YouTube cards via YouTube Data API v3. */
+    youtubeStats: publicProcedure
+      .input(
+        z.object({
+          ids: z.array(z.string().trim().regex(/^[A-Za-z0-9_-]{11}$/)).min(1).max(50),
+        }),
+      )
+      .query(async ({ input }) => fetchYoutubeRealtimeStats(input.ids)),
 
     previewExternalMedia: writeProtectedProcedure
       .input(z.object({

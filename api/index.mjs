@@ -865,6 +865,54 @@ function normalizeAnalysisVersion(value) {
   return value === "v3" ? "v3" : "legacy";
 }
 
+// shared/ratingScale.ts
+var RATING_BANDS = [
+  { grade: "S+", min: 97, max: 100, midpoint: 98 },
+  { grade: "S", min: 93, max: 96, midpoint: 94 },
+  { grade: "S-", min: 90, max: 92, midpoint: 91 },
+  { grade: "A+", min: 86, max: 89, midpoint: 87 },
+  { grade: "A", min: 82, max: 85, midpoint: 83 },
+  { grade: "A-", min: 78, max: 81, midpoint: 79 },
+  { grade: "B+", min: 73, max: 77, midpoint: 75 },
+  { grade: "B", min: 68, max: 72, midpoint: 70 },
+  { grade: "B-", min: 63, max: 67, midpoint: 65 },
+  { grade: "C+", min: 57, max: 62, midpoint: 60 },
+  { grade: "C", min: 51, max: 56, midpoint: 53 },
+  { grade: "C-", min: 45, max: 50, midpoint: 47 },
+  { grade: "D+", min: 35, max: 44, midpoint: 40 },
+  { grade: "D", min: 20, max: 34, midpoint: 27 },
+  { grade: "D-", min: 0, max: 19, midpoint: 10 }
+];
+var BAND_BY_GRADE = new Map(
+  RATING_BANDS.map((band) => [band.grade, band])
+);
+function clampScore100(value) {
+  if (value === null || value === void 0 || value === "") return null;
+  const num = Number(value);
+  if (!Number.isFinite(num)) return null;
+  return Math.max(0, Math.min(100, Math.round(num)));
+}
+function scoreToRating(score) {
+  const clamped = Math.max(0, Math.min(100, Math.round(score)));
+  for (const band of RATING_BANDS) {
+    if (clamped >= band.min && clamped <= band.max) {
+      return band.grade;
+    }
+  }
+  return "D-";
+}
+function resolveRatingPair(params) {
+  const score = clampScore100(params.score);
+  const rawRating = (params.rating ?? "").trim();
+  if (score === null) {
+    return { rating: rawRating, score: null };
+  }
+  if (params.preserveExistingRating && rawRating) {
+    return { rating: rawRating, score };
+  }
+  return { rating: scoreToRating(score), score };
+}
+
 // shared/calibratedScoreAxes.ts
 var CALIBRATED_AXIS_KEYS = [
   "direction",
@@ -2256,6 +2304,78 @@ async function fetchExternalMediaMetadata(input) {
   }
 }
 
+// server/youtubeRealtimeStats.ts
+var CACHE_TTL_MS = 10 * 60 * 1e3;
+var MAX_CACHE_ENTRIES = 2e3;
+var statsCache = /* @__PURE__ */ new Map();
+function pruneCacheIfNeeded() {
+  if (statsCache.size <= MAX_CACHE_ENTRIES) return;
+  const excess = statsCache.size - MAX_CACHE_ENTRIES;
+  let removed = 0;
+  for (const key of Array.from(statsCache.keys())) {
+    statsCache.delete(key);
+    removed++;
+    if (removed >= excess) break;
+  }
+}
+async function fetchYoutubeRealtimeStats(rawIds, options) {
+  const apiKey = (options?.apiKey ?? process.env.YOUTUBE_API_KEY ?? "").trim();
+  const uniqueIds = Array.from(new Set(rawIds.map((id) => id.trim()).filter((id) => /^[A-Za-z0-9_-]{11}$/.test(id)))).slice(0, 50);
+  if (!apiKey) {
+    return { configured: false, stats: {} };
+  }
+  if (uniqueIds.length === 0) {
+    return { configured: true, stats: {} };
+  }
+  const now = options?.now ?? Date.now();
+  const stats = {};
+  const missingIds = [];
+  for (const id of uniqueIds) {
+    const cached = statsCache.get(id);
+    if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+      stats[id] = { viewCount: cached.viewCount, publishedAt: cached.publishedAt };
+    } else {
+      missingIds.push(id);
+    }
+  }
+  if (missingIds.length === 0) {
+    return { configured: true, stats };
+  }
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  try {
+    const url = `https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&fields=items(id,statistics/viewCount,snippet/publishedAt)&id=${encodeURIComponent(missingIds.join(","))}&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetchImpl(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6e3)
+    });
+    if (!res.ok) {
+      return { configured: true, stats };
+    }
+    const payload = await res.json();
+    const returnedIds = /* @__PURE__ */ new Set();
+    for (const item of payload.items ?? []) {
+      const id = item.id?.trim();
+      if (!id) continue;
+      returnedIds.add(id);
+      const rawViews = item.statistics?.viewCount;
+      const parsedViews = rawViews !== void 0 && rawViews !== null && rawViews !== "" ? Number(rawViews) : null;
+      const viewCount = typeof parsedViews === "number" && Number.isFinite(parsedViews) && parsedViews >= 0 ? parsedViews : null;
+      const publishedAt = item.snippet?.publishedAt?.trim() || null;
+      const entry = { viewCount, publishedAt, fetchedAt: now };
+      statsCache.set(id, entry);
+      stats[id] = { viewCount, publishedAt };
+    }
+    for (const id of missingIds) {
+      if (!returnedIds.has(id)) {
+        statsCache.set(id, { viewCount: null, publishedAt: null, fetchedAt: now });
+      }
+    }
+    pruneCacheIfNeeded();
+  } catch {
+  }
+  return { configured: true, stats };
+}
+
 // shared/metadataOptions.ts
 var GENRE_OPTIONS = [
   { name: "TV CM", slug: "tv-cm" },
@@ -2453,54 +2573,6 @@ async function classifyVideoMetadata(input) {
   } catch (error) {
     return { status: "failed", updates: {}, reason: error instanceof Error ? error.message.slice(0, 600) : "unknown_classification_error" };
   }
-}
-
-// shared/ratingScale.ts
-var RATING_BANDS = [
-  { grade: "S+", min: 97, max: 100, midpoint: 98 },
-  { grade: "S", min: 93, max: 96, midpoint: 94 },
-  { grade: "S-", min: 90, max: 92, midpoint: 91 },
-  { grade: "A+", min: 86, max: 89, midpoint: 87 },
-  { grade: "A", min: 82, max: 85, midpoint: 83 },
-  { grade: "A-", min: 78, max: 81, midpoint: 79 },
-  { grade: "B+", min: 73, max: 77, midpoint: 75 },
-  { grade: "B", min: 68, max: 72, midpoint: 70 },
-  { grade: "B-", min: 63, max: 67, midpoint: 65 },
-  { grade: "C+", min: 57, max: 62, midpoint: 60 },
-  { grade: "C", min: 51, max: 56, midpoint: 53 },
-  { grade: "C-", min: 45, max: 50, midpoint: 47 },
-  { grade: "D+", min: 35, max: 44, midpoint: 40 },
-  { grade: "D", min: 20, max: 34, midpoint: 27 },
-  { grade: "D-", min: 0, max: 19, midpoint: 10 }
-];
-var BAND_BY_GRADE = new Map(
-  RATING_BANDS.map((band) => [band.grade, band])
-);
-function clampScore100(value) {
-  if (value === null || value === void 0 || value === "") return null;
-  const num = Number(value);
-  if (!Number.isFinite(num)) return null;
-  return Math.max(0, Math.min(100, Math.round(num)));
-}
-function scoreToRating(score) {
-  const clamped = Math.max(0, Math.min(100, Math.round(score)));
-  for (const band of RATING_BANDS) {
-    if (clamped >= band.min && clamped <= band.max) {
-      return band.grade;
-    }
-  }
-  return "D-";
-}
-function resolveRatingPair(params) {
-  const score = clampScore100(params.score);
-  const rawRating = (params.rating ?? "").trim();
-  if (score === null) {
-    return { rating: rawRating, score: null };
-  }
-  if (params.preserveExistingRating && rawRating) {
-    return { rating: rawRating, score };
-  }
-  return { rating: scoreToRating(score), score };
 }
 
 // server/routers.ts
@@ -2742,6 +2814,12 @@ var appRouter = router({
     count: publicProcedure.query(async () => {
       return await getVideoCount();
     }),
+    /** Fetch realtime viewCount (and fallback publishedAt) for visible YouTube cards via YouTube Data API v3. */
+    youtubeStats: publicProcedure.input(
+      z2.object({
+        ids: z2.array(z2.string().trim().regex(/^[A-Za-z0-9_-]{11}$/)).min(1).max(50)
+      })
+    ).query(async ({ input }) => fetchYoutubeRealtimeStats(input.ids)),
     previewExternalMedia: writeProtectedProcedure.input(z2.object({
       platform: z2.enum(["x", "tiktok", "instagram", "vimeo"]),
       url: z2.string().url()
@@ -3249,7 +3327,7 @@ app.use(
   (req, res, next) => {
     if (req.method === "GET" && (req.path.includes("videos.list") || req.path.includes("videos.count") || req.path.includes("scenes.search"))) {
       res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    } else if (req.method === "GET" && req.path.includes("scenes.keywordStats")) {
+    } else if (req.method === "GET" && (req.path.includes("scenes.keywordStats") || req.path.includes("videos.youtubeStats"))) {
       res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     }
     next();

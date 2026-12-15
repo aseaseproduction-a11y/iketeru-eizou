@@ -40,7 +40,7 @@ app.use(
   (req, res, next) => {
     if (req.method === "GET" && (req.path.includes("videos.list") || req.path.includes("videos.count") || req.path.includes("scenes.search"))) {
       res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    } else if (req.method === "GET" && req.path.includes("scenes.keywordStats")) {
+    } else if (req.method === "GET" && (req.path.includes("scenes.keywordStats") || req.path.includes("videos.youtubeStats"))) {
       res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     }
     next();
