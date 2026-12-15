@@ -6,10 +6,11 @@
  */
 import React, { useState, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
-import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User } from "lucide-react";
+import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User, Calendar, Eye } from "lucide-react";
 import type { Video, VideoSource } from "@/lib/types";
 import { SOURCE_COLORS } from "@/lib/types";
 import { formatEmbedRecheckAt, isEmbedStatusRecheckDue } from "@/lib/embedStatus";
+import { formatPublishedDate, formatViewCount } from "@/lib/videoStats";
 import {
   isLegacyAnalysisVersion,
   LEGACY_ANALYSIS_LABEL,
@@ -22,6 +23,8 @@ interface VideoCardProps {
   index: number;
   isFavorite?: boolean;
   hasNote?: boolean;
+  realtimeViewCount?: number | null;
+  realtimePublishedAt?: string | null;
   onClick?: () => void;
 }
 
@@ -84,12 +87,22 @@ export function getMainCreatorName(video: Video): string | null {
   return null;
 }
 
-export default function VideoCard({ video, index, isFavorite = false, hasNote = false, onClick }: VideoCardProps) {
+export default function VideoCard({
+  video,
+  index,
+  isFavorite = false,
+  hasNote = false,
+  realtimeViewCount = null,
+  realtimePublishedAt = null,
+  onClick,
+}: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [allFailed, setAllFailed] = useState(false);
   const fallbackIndexRef = useRef(0);
   const [currentSrc, setCurrentSrc] = useState(video.thumbnail);
   const mainCreator = getMainCreatorName(video);
+  const publishedDateLabel = formatPublishedDate(video.publishedAt || realtimePublishedAt);
+  const viewCountLabel = video.platform === "youtube" ? formatViewCount(realtimeViewCount) : null;
 
   const handleClick = useCallback(() => {
     if (onClick) onClick();
@@ -299,6 +312,33 @@ export default function VideoCard({ video, index, isFavorite = false, hasNote = 
             <User className="h-3 w-3 text-amber-400/70 shrink-0" />
             <span className="truncate">{mainCreator}</span>
           </p>
+        )}
+        {(publishedDateLabel || viewCountLabel) && (
+          <div
+            data-testid="video-card-stats"
+            className="mt-1 flex items-center gap-2.5 text-[10.5px] text-white/50 tabular-nums"
+          >
+            {publishedDateLabel && (
+              <span
+                data-testid="video-published-date"
+                title={`動画投稿日: ${publishedDateLabel}`}
+                className="inline-flex items-center gap-1 shrink-0"
+              >
+                <Calendar className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
+                <span>{publishedDateLabel}</span>
+              </span>
+            )}
+            {viewCountLabel && (
+              <span
+                data-testid="video-realtime-views"
+                title={`YouTube リアルタイム再生数: ${realtimeViewCount?.toLocaleString("ja-JP")}回`}
+                className="inline-flex items-center gap-1 shrink-0 text-white/60"
+              >
+                <Eye className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
+                <span>{viewCountLabel}</span>
+              </span>
+            )}
+          </div>
         )}
         <div className="mt-1 flex flex-wrap items-center gap-1">
           {isLegacyAnalysisVersion(video.analysisVersion) ? (
