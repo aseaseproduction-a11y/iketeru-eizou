@@ -4,19 +4,29 @@
  * Thumbnail fallback chain: maxresdefault → sddefault → hqdefault → placeholder
  * Features: favorite badge, note indicator, external click handler
  */
-import React, { useState, useCallback, useRef } from "react";
+import React, { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Film, Bookmark, StickyNote, AlertCircle, AlertTriangle, User, Calendar, Eye } from "lucide-react";
 import type { Video, VideoSource } from "@/lib/types";
 import { SOURCE_COLORS } from "@/lib/types";
 import { formatEmbedRecheckAt, isEmbedStatusRecheckDue } from "@/lib/embedStatus";
-import { formatPublishedDate, formatViewCount } from "@/lib/videoStats";
+import { formatViewCount } from "@/lib/videoStats";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import {
   isLegacyAnalysisVersion,
   LEGACY_ANALYSIS_LABEL,
   V3_ANALYSIS_LABEL,
 } from "@shared/analysisVersion";
 import { getAnalysisObservationScopeWarning } from "@shared/analysisObservationScope";
+import {
+  deriveCalibratedSubScores,
+  formatAxisScore,
+  resolveCalibratedScoreAxes,
+} from "@shared/calibratedScoreAxes";
 
 interface VideoCardProps {
   video: Video;
@@ -26,16 +36,6 @@ interface VideoCardProps {
   realtimeViewCount?: number | null;
   realtimePublishedAt?: string | null;
   onClick?: () => void;
-}
-
-// YouTube thumbnail fallback chain
-function getYouTubeFallbacks(videoId: string): string[] {
-  return [
-    `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/sddefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
-    `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`,
-  ];
 }
 
 function getEmbedReasonLabel(reason: string): string {
@@ -59,6 +59,33 @@ export function formatSourceLabel(source: string): string {
   if (source.startsWith("トレンド")) return "トレンド";
   if (source.length > 8) return source.slice(0, 6) + "…";
   return source;
+}
+
+export function normalizePublishedAtIso(publishedAt: string | null | undefined): string | null {
+  const raw = (publishedAt ?? "").trim();
+  if (!raw) return null;
+  const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(raw)
+    ? `${raw.replace(" ", "T")}Z`
+    : raw;
+  const ms = Date.parse(normalized);
+  return Number.isFinite(ms) ? new Date(ms).toISOString() : null;
+}
+
+export function formatPublishedAtLabel(publishedAt: string | null | undefined): string | null {
+  const iso = normalizePublishedAtIso(publishedAt);
+  if (!iso) return null;
+  const parts = new Intl.DateTimeFormat("ja-JP", {
+    timeZone: "Asia/Tokyo",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(new Date(iso));
+  const map = Object.fromEntries(parts.filter((p) => p.type !== "literal").map((p) => [p.type, p.value]));
+  if (!map.year || !map.month || !map.day || !map.hour || !map.minute) return null;
+  return `${map.year}/${map.month}/${map.day} ${map.hour}:${map.minute}`;
 }
 
 export function getMainCreatorName(video: Video): string | null {
@@ -98,31 +125,50 @@ export default function VideoCard({
 }: VideoCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [allFailed, setAllFailed] = useState(false);
-  const fallbackIndexRef = useRef(0);
-  const [currentSrc, setCurrentSrc] = useState(video.thumbnail);
+  const initialThumbnail = getInitialThumbnailUrl(video.platform, video.id, video.thumbnail);
+  const [currentSrc, setCurrentSrc] = useState(initialThumbnail);
   const mainCreator = getMainCreatorName(video);
-  const publishedDateLabel = formatPublishedDate(video.publishedAt || realtimePublishedAt);
+  const publishedAtIso = normalizePublishedAtIso(video.publishedAt) ?? normalizePublishedAtIso(realtimePublishedAt);
+  const publishedAtLabel = formatPublishedAtLabel(video.publishedAt) ?? formatPublishedAtLabel(realtimePublishedAt);
   const viewCountLabel = video.platform === "youtube" ? formatViewCount(realtimeViewCount) : null;
+
+  useEffect(() => {
+    setCurrentSrc(initialThumbnail);
+    setAllFailed(false);
+  }, [video.id, initialThumbnail]);
 
   const handleClick = useCallback(() => {
     if (onClick) onClick();
   }, [onClick]);
 
-  const handleImgError = useCallback(() => {
-    if (video.platform === "youtube") {
-      const fallbacks = getYouTubeFallbacks(video.id);
-      const currentIdx = fallbackIndexRef.current;
-      const nextIdx = currentIdx + 1;
-      if (nextIdx < fallbacks.length) {
-        fallbackIndexRef.current = nextIdx;
-        setCurrentSrc(fallbacks[nextIdx]);
+  const advanceFallback = useCallback(
+    (failedSrc: string) => {
+      const nextSrc = getNextYouTubeThumbnailFallback(failedSrc, video.id, video.platform);
+      if (nextSrc) {
+        setCurrentSrc(nextSrc);
       } else {
         setAllFailed(true);
       }
-    } else {
-      setAllFailed(true);
-    }
-  }, [video.platform, video.id]);
+    },
+    [video.id, video.platform],
+  );
+
+  const handleImgError = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      advanceFallback(event.currentTarget.src || currentSrc);
+    },
+    [advanceFallback, currentSrc],
+  );
+
+  const handleImgLoad = useCallback(
+    (event: React.SyntheticEvent<HTMLImageElement>) => {
+      const img = event.currentTarget;
+      if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src || currentSrc)) {
+        advanceFallback(img.src || currentSrc);
+      }
+    },
+    [advanceFallback, currentSrc],
+  );
 
   const allTagBadges = [
     ...video.genres.map((tag, index) => ({ key: `genre-${tag.name}-${index}`, name: tag.name })),
@@ -138,16 +184,19 @@ export default function VideoCard({
   const hasCalibrated = typeof video.calibratedScore === "number";
   const isUnverifiedCalibratedGenre =
     hasCalibrated && video.calibrationStatus === "calibrated_unverified_genre";
-  const isLegacyUncalibrated =
-    !hasCalibrated &&
-    (video.calibrationStatus === "legacy_uncalibrated" ||
-      aiRatings.length > 0 ||
-      typeof video.aiOverallScore === "number");
   const calibratedScoreLabel = hasCalibrated
     ? Number.isInteger(video.calibratedScore)
       ? String(video.calibratedScore)
       : video.calibratedScore!.toFixed(1)
     : "";
+  const calibratedAxes = hasCalibrated
+    ? resolveCalibratedScoreAxes({
+        calibratedScoreAxes: video.calibratedScoreAxes,
+        calibratedBreakdown: video.calibratedBreakdown,
+        calibratedRoute: video.calibratedRoute,
+      })
+    : null;
+  const calibratedSubScores = calibratedAxes ? deriveCalibratedSubScores(calibratedAxes.axes) : null;
   const embedRecheckDue = isEmbedStatusRecheckDue(video.embedStatus, video.embedCheckedAt);
   const embedRecheckAt = formatEmbedRecheckAt(video.embedCheckedAt);
   const observationWarning = getAnalysisObservationScopeWarning(video.analysisObservationScope, {
@@ -193,6 +242,7 @@ export default function VideoCard({
             alt={video.title}
             loading="lazy"
             onError={handleImgError}
+            onLoad={handleImgLoad}
             className={`w-full h-full object-cover transition-transform duration-500 ease-out ${
               isHovered ? "scale-[1.08]" : "scale-100"
             }`}
@@ -307,37 +357,42 @@ export default function VideoCard({
         <h3 className="text-[13px] font-medium text-foreground/85 leading-snug line-clamp-2 group-hover:text-cinematic-red-light transition-colors duration-200">
           {video.title}
         </h3>
-        {mainCreator && (
-          <p className="mt-1 text-[11px] text-white/55 truncate flex items-center gap-1" title={`制作者: ${mainCreator}`}>
-            <User className="h-3 w-3 text-amber-400/70 shrink-0" />
-            <span className="truncate">{mainCreator}</span>
-          </p>
-        )}
-        {(publishedDateLabel || viewCountLabel) && (
-          <div
-            data-testid="video-card-stats"
-            className="mt-1 flex items-center gap-2.5 text-[10.5px] text-white/50 tabular-nums"
-          >
-            {publishedDateLabel && (
-              <span
-                data-testid="video-published-date"
-                title={`動画投稿日: ${publishedDateLabel}`}
-                className="inline-flex items-center gap-1 shrink-0"
+        {(mainCreator || publishedAtLabel) && (
+          <div className="mt-1 flex items-center justify-between gap-2 text-[11px] text-white/55">
+            {mainCreator ? (
+              <p className="min-w-0 truncate flex items-center gap-1" title={`制作者: ${mainCreator}`}>
+                <User className="h-3 w-3 text-amber-400/70 shrink-0" />
+                <span className="truncate">{mainCreator}</span>
+              </p>
+            ) : (
+              <span />
+            )}
+            {publishedAtLabel && (
+              <time
+                dateTime={publishedAtIso ?? undefined}
+                data-testid="video-card-published-at"
+                title={`投稿日時: ${publishedAtLabel} (JST)`}
+                className="inline-flex items-center gap-1 shrink-0 font-mono text-[10px] text-white/50 tabular-nums"
               >
                 <Calendar className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
-                <span>{publishedDateLabel}</span>
-              </span>
+                <span>投稿 {publishedAtLabel}</span>
+              </time>
             )}
-            {viewCountLabel && (
-              <span
-                data-testid="video-realtime-views"
-                title={`YouTube リアルタイム再生数: ${realtimeViewCount?.toLocaleString("ja-JP")}回`}
-                className="inline-flex items-center gap-1 shrink-0 text-white/60"
-              >
-                <Eye className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
-                <span>{viewCountLabel}</span>
-              </span>
-            )}
+          </div>
+        )}
+        {viewCountLabel && (
+          <div
+            data-testid="video-card-stats"
+            className="mt-0.5 flex items-center justify-end text-[10px] text-white/55 tabular-nums"
+          >
+            <span
+              data-testid="video-realtime-views"
+              title={`YouTube リアルタイム再生数: ${realtimeViewCount?.toLocaleString("ja-JP")}回`}
+              className="inline-flex items-center gap-1 shrink-0 font-mono"
+            >
+              <Eye className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />
+              <span>{viewCountLabel}</span>
+            </span>
           </div>
         )}
         <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -378,12 +433,13 @@ export default function VideoCard({
             </span>
           )}
         </div>
-        {(hasCalibrated || aiRatings.length > 0 || isLegacyUncalibrated) && (
+        {(hasCalibrated || aiRatings.length > 0) && (
           <div className="mt-1.5 flex flex-wrap items-center gap-1" aria-label="AI評価">
             {hasCalibrated && (
               <>
                 <span
-                  title={`校正済み評価（${video.calibrationVersion || "phase2_v1"}）：${calibratedScoreLabel}点${video.calibratedRank ? `（${video.calibratedRank}）` : ""}${isUnverifiedCalibratedGenre ? " ※このジャンルは未検証" : ""}`}
+                  data-testid="video-calibrated-overall-badge"
+                  title={`校正済み評価（${video.calibrationVersion || "phase2_v1"}）：総合 ${calibratedScoreLabel}点${video.calibratedRank ? `（${video.calibratedRank}）` : ""}${isUnverifiedCalibratedGenre ? " ※このジャンルは未検証" : ""}`}
                   className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[9px] font-semibold ${
                     isUnverifiedCalibratedGenre
                       ? "border-amber-400/35 bg-amber-500/15 text-amber-200"
@@ -391,11 +447,49 @@ export default function VideoCard({
                   }`}
                 >
                   <span className={isUnverifiedCalibratedGenre ? "text-amber-300/80" : "text-emerald-300/80"}>
-                    校正済
+                    校正済 総
                   </span>
                   {video.calibratedRank && <span className="font-bold">{video.calibratedRank}</span>}
                   <span className="font-mono text-[8.5px]">{calibratedScoreLabel}</span>
                 </span>
+                {calibratedSubScores && (
+                  <>
+                    <span
+                      data-testid="video-calibrated-direction-badge"
+                      title={`校正 演出：${formatAxisScore(calibratedSubScores.directionRaw20)}/20（100点換算 ${formatAxisScore(calibratedSubScores.directionScore100)}点・${calibratedSubScores.directionRank}）`}
+                      className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[9px] font-semibold ${
+                        isUnverifiedCalibratedGenre
+                          ? "border-amber-400/25 bg-amber-500/10 text-amber-200/90"
+                          : "border-emerald-400/25 bg-emerald-500/10 text-emerald-200/90"
+                      }`}
+                    >
+                      <span className={isUnverifiedCalibratedGenre ? "text-amber-300/70" : "text-emerald-300/70"}>
+                        演
+                      </span>
+                      <span className="font-bold">{calibratedSubScores.directionRank}</span>
+                      <span className="font-mono text-[8.5px]">
+                        {formatAxisScore(calibratedSubScores.directionScore100)}
+                      </span>
+                    </span>
+                    <span
+                      data-testid="video-calibrated-technique-badge"
+                      title={`校正 技術（映像の技術）：${formatAxisScore(calibratedSubScores.techniqueRaw20)}/20（100点換算 ${formatAxisScore(calibratedSubScores.techniqueScore100)}点・${calibratedSubScores.techniqueRank}）`}
+                      className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[9px] font-semibold ${
+                        isUnverifiedCalibratedGenre
+                          ? "border-amber-400/25 bg-amber-500/10 text-amber-200/90"
+                          : "border-emerald-400/25 bg-emerald-500/10 text-emerald-200/90"
+                      }`}
+                    >
+                      <span className={isUnverifiedCalibratedGenre ? "text-amber-300/70" : "text-emerald-300/70"}>
+                        技
+                      </span>
+                      <span className="font-bold">{calibratedSubScores.techniqueRank}</span>
+                      <span className="font-mono text-[8.5px]">
+                        {formatAxisScore(calibratedSubScores.techniqueScore100)}
+                      </span>
+                    </span>
+                  </>
+                )}
                 {isUnverifiedCalibratedGenre && (
                   <span
                     title="このジャンルは Phase 2 検証対象外のため参考値です"
@@ -406,19 +500,10 @@ export default function VideoCard({
                 )}
               </>
             )}
-            {!hasCalibrated && isLegacyUncalibrated && (
-              <span
-                data-testid="video-legacy-score-badge"
-                title="Phase 2 校正導入前の旧評価スコアです（未校正・参考保持）"
-                className="inline-flex items-center rounded-sm border border-zinc-500/35 bg-zinc-500/15 px-1.5 py-0.5 text-[8.5px] font-medium text-zinc-300"
-              >
-                旧評価
-              </span>
-            )}
             {!hasCalibrated && aiRatings.map((rating) => (
               <span
                 key={rating.shortLabel}
-                title={`旧評価（${rating.fullLabel}・未校正）：${rating.value}${typeof rating.score === "number" ? `（${rating.score}点）` : ""}`}
+                title={`AI評価（${rating.fullLabel}）：${rating.value}${typeof rating.score === "number" ? `（${rating.score}点）` : ""}`}
                 className="inline-flex items-center gap-1 rounded-sm border border-sky-400/20 bg-sky-400/[0.07] px-1.5 py-0.5 text-[9px] font-semibold text-sky-300"
               >
                 <span className="text-sky-300/65">

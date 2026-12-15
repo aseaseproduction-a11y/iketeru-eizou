@@ -96,7 +96,7 @@ describe("analysisVersion UI rendering (legacy vs v3)", () => {
     expect(v3Html).toContain("分析 v3");
   });
 
-  it("hides legacy ratings on VideoCard when calibrated and shows 旧評価 when uncalibrated", () => {
+  it("shows calibrated overall/direction/technique on VideoCard when calibrated and AI ratings without 旧評価 when uncalibrated", () => {
     const calibratedHtml = renderToStaticMarkup(
       <VideoCard
         video={{
@@ -104,6 +104,19 @@ describe("analysisVersion UI rendering (legacy vs v3)", () => {
           calibratedScore: 88,
           calibratedRank: "A+",
           calibrationStatus: "calibrated_verified",
+          calibratedScoreAxes: {
+            v: 1,
+            axes: {
+              direction: 17,
+              visual_craft: 18,
+              editing_rhythm: 17.5,
+              sound_integration: 18.5,
+              originality_finish: 17,
+            },
+            runs: 2,
+            source: "phase3",
+            offsetPerAxis: 0,
+          },
           aiOverallRating: "S-",
           aiDirectionRating: "A+",
           aiTechniqueRating: "A+",
@@ -114,11 +127,14 @@ describe("analysisVersion UI rendering (legacy vs v3)", () => {
     );
     expect(calibratedHtml).toContain("校正済");
     expect(calibratedHtml).toContain("88");
-    expect(calibratedHtml).not.toContain('data-testid="video-legacy-score-badge"');
-    expect(calibratedHtml).not.toContain("旧総");
+    expect(calibratedHtml).toContain('data-testid="video-calibrated-direction-badge"');
+    expect(calibratedHtml).toContain("85");
+    expect(calibratedHtml).toContain('data-testid="video-calibrated-technique-badge"');
+    expect(calibratedHtml).toContain("90");
+    expect(calibratedHtml).not.toContain("旧評価");
     expect(calibratedHtml).not.toContain("AI 総");
 
-    const legacyHtml = renderToStaticMarkup(
+    const uncalibratedHtml = renderToStaticMarkup(
       <VideoCard
         video={{
           ...baseVideo,
@@ -131,9 +147,8 @@ describe("analysisVersion UI rendering (legacy vs v3)", () => {
         onClick={() => {}}
       />,
     );
-    expect(legacyHtml).toContain('data-testid="video-legacy-score-badge"');
-    expect(legacyHtml).toContain("旧評価");
-    expect(legacyHtml).toContain("AI 総");
+    expect(uncalibratedHtml).not.toContain("旧評価");
+    expect(uncalibratedHtml).toContain("AI 総");
   });
 
   it("renders '旧分析・時刻は目安' on SceneCard for legacy and removes it automatically for v3", () => {

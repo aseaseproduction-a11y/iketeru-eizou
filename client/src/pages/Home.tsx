@@ -18,6 +18,7 @@ import { searchScenes, loadSceneIndex, filterFallbackScenes, getSceneKeywordCate
 import { useVideos } from "@/hooks/useVideos";
 import { useYoutubeRealtimeStats } from "@/hooks/useYoutubeRealtimeStats";
 import {
+  ALL_SORT_KEYS,
   getSortDirectionLabels,
   SORT_KEY_LABELS,
   type ActiveSortKey,
@@ -429,9 +430,9 @@ export default function Home() {
   if (filters.production) activeFilters.push({ label: filters.production, type: "production", onRemove: () => setProduction(null) });
   if (filters.calibratedOnly) activeFilters.push({ label: "校正済みのみ", type: "calibratedOnly", onRemove: () => setCalibratedOnly(false) });
   if (filters.privateRating) activeFilters.push({ label: `評価 ${filters.privateRating}`, type: "privateRating", onRemove: () => setPrivateRating(null) });
-  if (filters.aiOverallRating) activeFilters.push({ label: `旧評価（総合） ${filters.aiOverallRating}`, type: "aiOverallRating", onRemove: () => setAiOverallRating(null) });
-  if (filters.aiDirectionRating) activeFilters.push({ label: `旧評価（ディレクション） ${filters.aiDirectionRating}`, type: "aiDirectionRating", onRemove: () => setAiDirectionRating(null) });
-  if (filters.aiTechniqueRating) activeFilters.push({ label: `旧評価（技術） ${filters.aiTechniqueRating}`, type: "aiTechniqueRating", onRemove: () => setAiTechniqueRating(null) });
+  if (filters.aiOverallRating) activeFilters.push({ label: `AI評価（総合） ${filters.aiOverallRating}`, type: "aiOverallRating", onRemove: () => setAiOverallRating(null) });
+  if (filters.aiDirectionRating) activeFilters.push({ label: `AI評価（ディレクション） ${filters.aiDirectionRating}`, type: "aiDirectionRating", onRemove: () => setAiDirectionRating(null) });
+  if (filters.aiTechniqueRating) activeFilters.push({ label: `AI評価（技術） ${filters.aiTechniqueRating}`, type: "aiTechniqueRating", onRemove: () => setAiTechniqueRating(null) });
   if (filters.source) activeFilters.push({ label: `出典 ${sourceFilterOptions.find((item) => item.value === filters.source)?.label || filters.source}`, type: "source", onRemove: () => setSource(null) });
   if (filters.eizo100Only) activeFilters.push({ label: filters.eizo100Year ? `映像作家100人 ${filters.eizo100Year}` : "映像作家100人", type: "eizo100", onRemove: () => setEizo100Only(false) });
   if (filters.showUnavailable) activeFilters.push({ label: "再生不可・非公開を表示", type: "unavailable", onRemove: () => setShowUnavailable(false) });
@@ -1121,7 +1122,7 @@ export default function Home() {
               </div>
               {(() => {
                 const primaryDirLabels = getSortDirectionLabels(sortConfig.primaryKey);
-                const remainingKey: ActiveSortKey = sortConfig.primaryKey === "added" ? "score" : "added";
+                const remainingKeys = ALL_SORT_KEYS.filter((k) => k !== sortConfig.primaryKey);
                 const secondaryDirLabels =
                   sortConfig.secondaryKey !== "none"
                     ? getSortDirectionLabels(sortConfig.secondaryKey)
@@ -1145,7 +1146,7 @@ export default function Home() {
                         className="text-xs bg-surface-1 border border-white/10 rounded-md px-2 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-cinematic-red/40"
                       >
                         <option value="added">{SORT_KEY_LABELS.added}</option>
-                        <option value="published" disabled>{SORT_KEY_LABELS.published}</option>
+                        <option value="published">{SORT_KEY_LABELS.published}</option>
                         <option value="score">{SORT_KEY_LABELS.score}</option>
                       </select>
                       <select
@@ -1180,8 +1181,11 @@ export default function Home() {
                         className="text-xs bg-surface-1 border border-white/10 rounded-md px-2 py-1.5 text-foreground outline-none focus:ring-1 focus:ring-cinematic-red/40"
                       >
                         <option value="none">なし</option>
-                        <option value={remainingKey}>{SORT_KEY_LABELS[remainingKey]}</option>
-                        <option value="published" disabled>{SORT_KEY_LABELS.published}</option>
+                        {remainingKeys.map((key) => (
+                          <option key={key} value={key}>
+                            {SORT_KEY_LABELS[key]}
+                          </option>
+                        ))}
                       </select>
                       {sortConfig.secondaryKey !== "none" && secondaryDirLabels && (
                         <select

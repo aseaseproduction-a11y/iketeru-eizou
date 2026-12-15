@@ -865,6 +865,54 @@ function normalizeAnalysisVersion(value) {
   return value === "v3" ? "v3" : "legacy";
 }
 
+// shared/ratingScale.ts
+var RATING_BANDS = [
+  { grade: "S+", min: 97, max: 100, midpoint: 98 },
+  { grade: "S", min: 93, max: 96, midpoint: 94 },
+  { grade: "S-", min: 90, max: 92, midpoint: 91 },
+  { grade: "A+", min: 86, max: 89, midpoint: 87 },
+  { grade: "A", min: 82, max: 85, midpoint: 83 },
+  { grade: "A-", min: 78, max: 81, midpoint: 79 },
+  { grade: "B+", min: 73, max: 77, midpoint: 75 },
+  { grade: "B", min: 68, max: 72, midpoint: 70 },
+  { grade: "B-", min: 63, max: 67, midpoint: 65 },
+  { grade: "C+", min: 57, max: 62, midpoint: 60 },
+  { grade: "C", min: 51, max: 56, midpoint: 53 },
+  { grade: "C-", min: 45, max: 50, midpoint: 47 },
+  { grade: "D+", min: 35, max: 44, midpoint: 40 },
+  { grade: "D", min: 20, max: 34, midpoint: 27 },
+  { grade: "D-", min: 0, max: 19, midpoint: 10 }
+];
+var BAND_BY_GRADE = new Map(
+  RATING_BANDS.map((band) => [band.grade, band])
+);
+function clampScore100(value) {
+  if (value === null || value === void 0 || value === "") return null;
+  const num = Number(value);
+  if (!Number.isFinite(num)) return null;
+  return Math.max(0, Math.min(100, Math.round(num)));
+}
+function scoreToRating(score) {
+  const clamped = Math.max(0, Math.min(100, Math.round(score)));
+  for (const band of RATING_BANDS) {
+    if (clamped >= band.min && clamped <= band.max) {
+      return band.grade;
+    }
+  }
+  return "D-";
+}
+function resolveRatingPair(params) {
+  const score = clampScore100(params.score);
+  const rawRating = (params.rating ?? "").trim();
+  if (score === null) {
+    return { rating: rawRating, score: null };
+  }
+  if (params.preserveExistingRating && rawRating) {
+    return { rating: rawRating, score };
+  }
+  return { rating: scoreToRating(score), score };
+}
+
 // shared/calibratedScoreAxes.ts
 var CALIBRATED_AXIS_KEYS = [
   "direction",
@@ -2525,54 +2573,6 @@ async function classifyVideoMetadata(input) {
   } catch (error) {
     return { status: "failed", updates: {}, reason: error instanceof Error ? error.message.slice(0, 600) : "unknown_classification_error" };
   }
-}
-
-// shared/ratingScale.ts
-var RATING_BANDS = [
-  { grade: "S+", min: 97, max: 100, midpoint: 98 },
-  { grade: "S", min: 93, max: 96, midpoint: 94 },
-  { grade: "S-", min: 90, max: 92, midpoint: 91 },
-  { grade: "A+", min: 86, max: 89, midpoint: 87 },
-  { grade: "A", min: 82, max: 85, midpoint: 83 },
-  { grade: "A-", min: 78, max: 81, midpoint: 79 },
-  { grade: "B+", min: 73, max: 77, midpoint: 75 },
-  { grade: "B", min: 68, max: 72, midpoint: 70 },
-  { grade: "B-", min: 63, max: 67, midpoint: 65 },
-  { grade: "C+", min: 57, max: 62, midpoint: 60 },
-  { grade: "C", min: 51, max: 56, midpoint: 53 },
-  { grade: "C-", min: 45, max: 50, midpoint: 47 },
-  { grade: "D+", min: 35, max: 44, midpoint: 40 },
-  { grade: "D", min: 20, max: 34, midpoint: 27 },
-  { grade: "D-", min: 0, max: 19, midpoint: 10 }
-];
-var BAND_BY_GRADE = new Map(
-  RATING_BANDS.map((band) => [band.grade, band])
-);
-function clampScore100(value) {
-  if (value === null || value === void 0 || value === "") return null;
-  const num = Number(value);
-  if (!Number.isFinite(num)) return null;
-  return Math.max(0, Math.min(100, Math.round(num)));
-}
-function scoreToRating(score) {
-  const clamped = Math.max(0, Math.min(100, Math.round(score)));
-  for (const band of RATING_BANDS) {
-    if (clamped >= band.min && clamped <= band.max) {
-      return band.grade;
-    }
-  }
-  return "D-";
-}
-function resolveRatingPair(params) {
-  const score = clampScore100(params.score);
-  const rawRating = (params.rating ?? "").trim();
-  if (score === null) {
-    return { rating: rawRating, score: null };
-  }
-  if (params.preserveExistingRating && rawRating) {
-    return { rating: rawRating, score };
-  }
-  return { rating: scoreToRating(score), score };
 }
 
 // server/routers.ts

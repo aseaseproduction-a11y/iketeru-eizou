@@ -15,8 +15,9 @@
 import { useState, useMemo, useCallback } from "react";
 import type { Video, FilterState, SortType, CalibrationFilterMode } from "@/lib/types";
 import { trpc } from "@/lib/trpc";
-import { getProductionRoles } from "@shared/productionCredits";
+import { canonicalizeProductionFilterRole, getCanonicalProductionFilterRoles, getProductionRoles } from "@shared/productionCredits";
 import { CREATOR_INDEX_OVERRIDES } from "@shared/creatorIndexOverrides";
+import { scoreToRating } from "@shared/ratingScale";
 import {
   groupVideosByScoreBand,
   loadSavedSortConfig,
@@ -136,12 +137,13 @@ export function buildMetadataFilterOptions(allVideos: Video[]): MetadataFilterOp
 export function buildProductionFilterOptions(allVideos: Video[], roleFilter: string | null): ProductionFilterOptions {
   const roleCounts = new Map<string, number>();
   const entityCounts = new Map<string, number>();
+  const normalizedRoleFilter = roleFilter ? canonicalizeProductionFilterRole(roleFilter) : null;
 
   allVideos.forEach((video) => {
     const credits = video.productionCredits ?? [];
-    getProductionRoles(credits).forEach((role) => roleCounts.set(role, (roleCounts.get(role) ?? 0) + 1));
+    getCanonicalProductionFilterRoles(credits).forEach((role) => roleCounts.set(role, (roleCounts.get(role) ?? 0) + 1));
     credits
-      .filter((credit) => !roleFilter || credit.roles.includes(roleFilter as never))
+      .filter((credit) => !normalizedRoleFilter || credit.roles.some((r) => canonicalizeProductionFilterRole(r) === normalizedRoleFilter))
       .forEach((credit) => entityCounts.set(credit.name, (entityCounts.get(credit.name) ?? 0) + 1));
   });
 
@@ -181,10 +183,22 @@ export function isUnavailableVideo(video: Video): boolean {
   return ["unavailable_deleted", "unavailable_private"].includes(video.embedReason ?? "");
 }
 
-/** B以下の入力済みAI総合評価を既定では一覧から除外する。未評価は表示対象に残す。 */
+const HIGH_AI_OVERALL_RATINGS = new Set(["B+", "A-", "A", "A+", "S-", "S", "S+"]);
+
+/**
+ * B以下の入力済みAI総合評価を既定では一覧から除外する。未評価は表示対象に残す。
+ * 校正済み動画は校正ランク（または校正スコア換算ランク）で判定し、
+ * 未校正動画は aiOverallRating で判定する。
+ */
 export function isLowAiOverallVideo(video: Video): boolean {
+  if (typeof video.calibratedScore === "number" && Number.isFinite(video.calibratedScore)) {
+    const calibratedRank = (
+      video.calibratedRank?.trim() || scoreToRating(video.calibratedScore)
+    ).toUpperCase();
+    return Boolean(calibratedRank) && !HIGH_AI_OVERALL_RATINGS.has(calibratedRank);
+  }
   const rating = video.aiOverallRating.trim().toUpperCase();
-  return Boolean(rating) && !["B+", "A-", "A", "A+", "S-", "S", "S+"].includes(rating);
+  return Boolean(rating) && !HIGH_AI_OVERALL_RATINGS.has(rating);
 }
 
 export function isEizo100Selection(video: Video): boolean {
@@ -525,7 +539,8 @@ export function useVideos(favorites: string[] = []) {
     setVisibleCount(ITEMS_PER_PAGE);
   }, []);
   const setProductionRole = useCallback((productionRole: string | null) => {
-    setFilters((prev) => ({ ...prev, productionRole, production: productionRole === prev.productionRole ? prev.production : null }));
+    const normalized = productionRole ? canonicalizeProductionFilterRole(productionRole) : null;
+    setFilters((prev) => ({ ...prev, productionRole: normalized, production: normalized === prev.productionRole ? prev.production : null }));
     setVisibleCount(ITEMS_PER_PAGE);
   }, []);
   const setPrivateRating = useCallback((privateRating: string | null) => {

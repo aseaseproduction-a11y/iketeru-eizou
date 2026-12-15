@@ -257,12 +257,19 @@ describe("VideoModal interactions", () => {
     render(<VideoModal video={calibratedV3Video} onClose={vi.fn()} />);
 
     expect(screen.getByTestId("modal-header-calibrated-score").textContent).toContain("88点");
+    expect(screen.getByTestId("modal-header-calibrated-score").textContent).toContain("A+");
     expect(screen.getByTestId("modal-header-calibrated-score").textContent).not.toContain("S-");
-    expect(screen.getByTestId("modal-header-calibrated-score").textContent).not.toContain("A+");
+    expect(screen.getByTestId("modal-header-calibrated-direction").textContent).toContain("演出");
+    expect(screen.getByTestId("modal-header-calibrated-direction").textContent).toContain("85点");
+    expect(screen.getByTestId("modal-header-calibrated-technique").textContent).toContain("技術");
+    expect(screen.getByTestId("modal-header-calibrated-technique").textContent).toContain("90点");
+    expect(screen.getByTestId("calibrated-subscores-summary").textContent).toContain("85点");
+    expect(screen.getByTestId("calibrated-subscores-summary").textContent).toContain("90点");
     expect(screen.getByTestId("calibrated-score-axes")).toBeTruthy();
-    for (const label of ["演出", "映像の技術", "編集・リズム", "音", "独創性・仕上げ"]) {
+    for (const label of ["映像の技術", "編集・リズム", "音", "独創性・仕上げ"]) {
       expect(screen.getByText(label)).toBeTruthy();
     }
+    expect(screen.getAllByText("演出").length).toBeGreaterThanOrEqual(2);
     expect(screen.queryByTestId("legacy-ai-ratings-section")).toBeNull();
     expect(screen.queryByText(/旧基準AI評価/)).toBeNull();
     expect(screen.queryByText("旧評価 総合")).toBeNull();
@@ -270,7 +277,7 @@ describe("VideoModal interactions", () => {
     expect(screen.queryByTestId("analysis-legacy-badge")).toBeNull();
   });
 
-  it("未校正動画では旧評価を表示し、5軸バーは出さない", () => {
+  it("未校正動画では旧評価と表記せずAI評価を表示し、5軸バーは出さない", () => {
     const legacyUncalibratedVideo: Video = {
       ...video,
       calibratedScore: null,
@@ -285,7 +292,8 @@ describe("VideoModal interactions", () => {
     render(<VideoModal video={legacyUncalibratedVideo} onClose={vi.fn()} />);
 
     expect(screen.queryByTestId("calibrated-score-axes")).toBeNull();
-    expect(screen.getByTestId("legacy-ai-ratings-section").textContent).toContain("旧評価");
+    expect(screen.getByTestId("legacy-ai-ratings-section").textContent).toContain("AI評価");
+    expect(screen.getByTestId("legacy-ai-ratings-section").textContent).not.toContain("旧評価");
     expect(screen.getByTestId("analysis-legacy-badge").textContent).toContain("旧分析・時刻は目安");
   });
 

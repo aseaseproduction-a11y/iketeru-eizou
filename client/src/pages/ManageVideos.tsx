@@ -24,6 +24,11 @@ import { EXPRESSION_OPTIONS, PURPOSE_OPTIONS } from "@shared/metadataOptions";
 import { clearChromeExtensionImport, detectVideoUrl, getChromeExtensionImport, type ChromeExtensionImport } from "@/lib/videoUrlDetection";
 import MetadataValuePicker from "@/components/MetadataValuePicker";
 import { collectMetadataValueSuggestions, resolveSuggestedTagItems, type MetadataValueSuggestions } from "@/lib/metadataValueSuggestions";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 
 type ListField =
   | "tags"
@@ -338,7 +343,29 @@ function VideoEditor({ video, onClose, chromeExtensionImport, metadataSuggestion
                   )}
                 </div>
               </div>
-              {form.thumbnail && <img src={form.thumbnail} alt="サムネイルプレビュー" className="aspect-video w-full rounded-xl border border-white/10 bg-black object-cover" />}
+              {form.thumbnail && (
+                <img
+                  src={form.thumbnail}
+                  alt="サムネイルプレビュー"
+                  className="aspect-video w-full rounded-xl border border-white/10 bg-black object-cover"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    const nextSrc = getNextYouTubeThumbnailFallback(img.src, form.id, form.platform);
+                    if (nextSrc && nextSrc !== img.src) {
+                      img.src = nextSrc;
+                    }
+                  }}
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) {
+                      const nextSrc = getNextYouTubeThumbnailFallback(img.src, form.id, form.platform);
+                      if (nextSrc && nextSrc !== img.src) {
+                        img.src = nextSrc;
+                      }
+                    }
+                  }}
+                />
+              )}
             </section>
 
             <section className="space-y-5">
@@ -464,7 +491,7 @@ function VideoManagerContent() {
           <div className="hidden grid-cols-[72px_minmax(0,1fr)_140px_180px] gap-4 border-b border-white/10 px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground md:grid"><span>媒体</span><span>動画</span><span>私的評価</span><span className="text-right">操作</span></div>
           {isLoading ? <div className="flex items-center justify-center gap-2 px-4 py-16 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />読み込み中…</div> : filteredVideos.map((video) => (
             <div key={video.id} className="grid gap-3 border-b border-white/[0.06] px-4 py-3 last:border-b-0 md:grid-cols-[72px_minmax(0,1fr)_140px_180px] md:items-center md:gap-4">
-              <div className="flex items-center gap-2"><img src={video.thumbnail || (video.platform === "youtube" ? `https://img.youtube.com/vi/${video.id}/default.jpg` : "")} alt="" className="h-10 w-16 rounded bg-black object-cover" /><span className="text-[10px] uppercase text-muted-foreground md:hidden">{video.platform}</span></div>
+              <div className="flex items-center gap-2"><img src={getInitialThumbnailUrl(video.platform, video.id, video.thumbnail)} alt="" className="h-10 w-16 rounded bg-black object-cover" onError={(e) => { const img = e.currentTarget; const nextSrc = getNextYouTubeThumbnailFallback(img.src, video.id, video.platform); if (nextSrc && nextSrc !== img.src) img.src = nextSrc; }} onLoad={(e) => { const img = e.currentTarget; if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) { const nextSrc = getNextYouTubeThumbnailFallback(img.src, video.id, video.platform); if (nextSrc && nextSrc !== img.src) img.src = nextSrc; } }} /><span className="text-[10px] uppercase text-muted-foreground md:hidden">{video.platform}</span></div>
               <div className="min-w-0"><p className="line-clamp-1 text-sm font-medium">{video.title}</p><p className="mt-0.5 line-clamp-1 text-xs text-muted-foreground">{video.channelTitle || "制作者未登録"}</p><div className="mt-1.5 flex flex-wrap gap-1">{[...video.genres, ...video.products, ...video.directions, ...video.tones].slice(0, 4).map((tag) => <span key={`${video.id}-${tag.slug}`} className="rounded bg-white/5 px-1.5 py-0.5 text-[10px] text-muted-foreground">{tag.name}</span>)}</div></div>
               <div className="flex items-center gap-2"><span className={`rounded px-2 py-1 text-xs font-bold ${video.privateRating ? "bg-amber-400/15 text-amber-300" : "bg-white/5 text-muted-foreground"}`}>{video.privateRating || "未評価"}</span><span className="text-xs text-muted-foreground">{video.addedDate}</span></div>
               <div className="flex items-center gap-2 md:justify-end"><a href={video.videoUrl} target="_blank" rel="noreferrer" className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground" title="元動画を開く"><ExternalLink className="h-4 w-4" /></a><button onClick={() => setEditorVideo(video)} className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-white/10 hover:text-foreground" title="編集"><Pencil className="h-4 w-4" /></button><button onClick={() => remove(video)} disabled={deleteMutation.isPending} className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400 disabled:opacity-50" title="削除"><Trash2 className="h-4 w-4" /></button></div>

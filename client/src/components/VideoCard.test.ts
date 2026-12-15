@@ -1,17 +1,24 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getMainCreatorName, formatSourceLabel } from "./VideoCard";
+import { getMainCreatorName, formatSourceLabel, formatPublishedAtLabel, normalizePublishedAtIso } from "./VideoCard";
 import type { Video } from "@/lib/types";
 
 describe("VideoCard AI評価表示", () => {
-  it("評価済み動画の総合・ディレクション・技術評価を要約バッジで表示する", () => {
+  it("評価済み動画の校正スコア（総合・演出・技術）またはAI評価（総合・演出・技術）を要約バッジで表示する", () => {
     const source = readFileSync(new URL("./VideoCard.tsx", import.meta.url), "utf8");
 
     expect(source).toContain('shortLabel: "総"');
     expect(source).toContain('shortLabel: "演"');
     expect(source).toContain('shortLabel: "技"');
-    expect(source).toContain("{aiRatings.length > 0 && (");
+    expect(source).toContain("{(hasCalibrated || aiRatings.length > 0) && (");
+    expect(source).toContain("{hasCalibrated && (");
+    expect(source).toContain('data-testid="video-calibrated-direction-badge"');
+    expect(source).toContain('data-testid="video-calibrated-technique-badge"');
+    expect(source).not.toContain('data-testid="video-legacy-score-badge"');
+    expect(source).toContain("{!hasCalibrated && aiRatings.map((rating) => (");
     expect(source).toContain('aria-label="AI評価"');
+    expect(source).toContain('data-testid="video-v3-analysis-badge"');
+    expect(source).toContain('data-testid="video-legacy-analysis-badge"');
   });
 
   it("X・TikTok・Instagramなど外部媒体の種別バッジを表示できる", () => {
@@ -141,6 +148,26 @@ describe("VideoCard AI評価表示", () => {
 
     it("8文字を超える未知の長いソース名は末尾を省略する", () => {
       expect(formatSourceLabel("超長文の収集元ラベルテキスト")).toBe("超長文の収集…");
+    });
+  });
+
+  describe("投稿日時表示 (publishedAt)", () => {
+    it("VideoCard に投稿日時の表示要素がある", () => {
+      const source = readFileSync(new URL("./VideoCard.tsx", import.meta.url), "utf8");
+      expect(source).toContain('data-testid="video-card-published-at"');
+      expect(source).toContain("formatPublishedAtLabel(video.publishedAt)");
+    });
+
+    it("ISO-8601 と MySQL UTC 文字列を JST の YYYY/MM/DD HH:mm へ変換する", () => {
+      expect(formatPublishedAtLabel("2024-08-27T01:42:00.000Z")).toBe("2024/08/27 10:42");
+      expect(formatPublishedAtLabel("2024-08-27 01:42:00")).toBe("2024/08/27 10:42");
+      expect(normalizePublishedAtIso("2024-08-27 01:42:00")).toBe("2024-08-27T01:42:00.000Z");
+    });
+
+    it("投稿日時が空または不正な場合は null を返す", () => {
+      expect(formatPublishedAtLabel(null)).toBeNull();
+      expect(formatPublishedAtLabel("")).toBeNull();
+      expect(formatPublishedAtLabel("not-a-date")).toBeNull();
     });
   });
 });

@@ -10,6 +10,11 @@ import { getThemeCandidatesForCategorySelections, pickRandomInspirationVideo, ty
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PRODUCTION_ROLE_OPTIONS } from "@shared/productionCredits";
 import { collectMetadataValueSuggestions } from "@/lib/metadataValueSuggestions";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import VideoModal from "./VideoModal";
 
 type InspirationModeType = "random" | "theme";
@@ -143,8 +148,9 @@ export default function InspirationMode({
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose, goNext, goPrev, goRandom]);
 
-  const thumbnailSrc = current?.thumbnail ||
-    (current?.platform === "youtube" ? `https://img.youtube.com/vi/${current.id}/maxresdefault.jpg` : "");
+  const thumbnailSrc = current
+    ? getInitialThumbnailUrl(current.platform, current.id, current.thumbnail)
+    : "";
   const modeLabel = mode === "random" ? "完全ランダム" : "テーマ指定";
   const themeLabel = selectedThemeValues.join("・");
   const countLabel = mode === "theme" && hasThemeSelection
@@ -268,7 +274,29 @@ export default function InspirationMode({
                   transition={{ duration: 0.3, ease: "easeOut" }}
                   className="absolute inset-0"
                 >
-                  {thumbnailSrc && <img src={thumbnailSrc} alt={current.title} className="h-full w-full object-cover" />}
+                  {thumbnailSrc && (
+                    <img
+                      src={thumbnailSrc}
+                      alt={current.title}
+                      className="h-full w-full object-cover"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        const nextSrc = getNextYouTubeThumbnailFallback(img.src, current.id, current.platform);
+                        if (nextSrc && nextSrc !== img.src) {
+                          img.src = nextSrc;
+                        }
+                      }}
+                      onLoad={(e) => {
+                        const img = e.currentTarget;
+                        if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) {
+                          const nextSrc = getNextYouTubeThumbnailFallback(img.src, current.id, current.platform);
+                          if (nextSrc && nextSrc !== img.src) {
+                            img.src = nextSrc;
+                          }
+                        }
+                      }}
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent" />
                 </motion.div>

@@ -14,6 +14,7 @@ import { getProductionNames, getProductionRoles, normalizeProductionCredits, pro
 import { clampScore100, scoreToRating } from "@shared/ratingScale";
 import {
   CALIBRATED_AXIS_DEFINITIONS,
+  deriveCalibratedSubScores,
   formatAxisScore,
   resolveCalibratedScoreAxes,
 } from "@shared/calibratedScoreAxes";
@@ -22,7 +23,13 @@ import MetadataValuePicker from "@/components/MetadataValuePicker";
 import { collectMetadataValueSuggestions, resolveSuggestedTagItems, type MetadataValueSuggestions } from "@/lib/metadataValueSuggestions";
 import { detectVideoUrl } from "@/lib/videoUrlDetection";
 import { extractClientPitch, upsertClientPitchInAnalysis } from "@/lib/curationNote";
+import {
+  getInitialThumbnailUrl,
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import AiAnalysisReport from "@/components/AiAnalysisReport";
+import { formatPublishedAtLabel } from "@/components/VideoCard";
 
 export type VideoModalFilter = {
   key: "genre" | "product" | "direction" | "tone" | "purpose" | "expression" | "toneEmotion" | "toneVisual" | "toneTechnique" | "production" | "productionRole" | "privateRating" | "aiOverallRating" | "aiDirectionRating" | "aiTechniqueRating";
@@ -328,11 +335,6 @@ export default function VideoModal({
   const hasCalibrated = typeof video.calibratedScore === "number";
   const isUnverifiedCalibratedGenre =
     hasCalibrated && video.calibrationStatus === "calibrated_unverified_genre";
-  const isLegacyUncalibrated =
-    !hasCalibrated &&
-    (video.calibrationStatus === "legacy_uncalibrated" ||
-      aiRatings.length > 0 ||
-      typeof video.aiOverallScore === "number");
   const calibratedScoreText = hasCalibrated
     ? Number.isInteger(video.calibratedScore)
       ? String(video.calibratedScore)
@@ -357,6 +359,7 @@ export default function VideoModal({
         calibratedRoute: video.calibratedRoute,
       })
     : null;
+  const calibratedSubScores = calibratedAxes ? deriveCalibratedSubScores(calibratedAxes.axes) : null;
 
   const embedSrc = getEmbedSrc(video, initialStartTime);
 
@@ -423,31 +426,60 @@ export default function VideoModal({
                 }
               >
                 {hasCalibrated && (
-                  <span
-                    data-testid="modal-header-calibrated-score"
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
-                      isUnverifiedCalibratedGenre
-                        ? "border-amber-400/40 bg-amber-500/15 text-amber-200"
-                        : "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
-                    }`}
-                  >
-                    <span className="opacity-75 font-medium">校正済</span>
-                    <span className="font-mono text-[10px] font-bold">{calibratedScoreText}点</span>
-                    {isUnverifiedCalibratedGenre && <span className="ml-0.5 text-[8.5px] text-amber-300">(未検証ジャンル)</span>}
-                  </span>
-                )}
-                {!hasCalibrated && isLegacyUncalibrated && (
-                  <span
-                    data-testid="modal-header-legacy-badge"
-                    className="inline-flex items-center rounded-full border border-zinc-500/40 bg-zinc-500/15 px-2 py-0.5 text-[9px] font-medium text-zinc-300"
-                  >
-                    旧評価
-                  </span>
+                  <>
+                    <span
+                      data-testid="modal-header-calibrated-score"
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
+                        isUnverifiedCalibratedGenre
+                          ? "border-amber-400/40 bg-amber-500/15 text-amber-200"
+                          : "border-emerald-400/40 bg-emerald-500/15 text-emerald-200"
+                      }`}
+                    >
+                      <span className="opacity-75 font-medium">校正済 総合</span>
+                      {video.calibratedRank && <span className="font-bold">{video.calibratedRank}</span>}
+                      <span className="font-mono text-[10px] font-bold">{calibratedScoreText}点</span>
+                      {isUnverifiedCalibratedGenre && <span className="ml-0.5 text-[8.5px] text-amber-300">(未検証ジャンル)</span>}
+                    </span>
+                    {calibratedSubScores && (
+                      <>
+                        <span
+                          data-testid="modal-header-calibrated-direction"
+                          title={`校正 演出：${formatAxisScore(calibratedSubScores.directionRaw20)}/20（100点換算 ${formatAxisScore(calibratedSubScores.directionScore100)}点）`}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
+                            isUnverifiedCalibratedGenre
+                              ? "border-amber-400/30 bg-amber-500/10 text-amber-200/90"
+                              : "border-emerald-400/30 bg-emerald-500/10 text-emerald-200/90"
+                          }`}
+                        >
+                          <span className="opacity-75 font-medium">演出</span>
+                          <span className="font-bold">{calibratedSubScores.directionRank}</span>
+                          <span className="font-mono text-[9.5px] opacity-90">
+                            {formatAxisScore(calibratedSubScores.directionScore100)}点
+                          </span>
+                        </span>
+                        <span
+                          data-testid="modal-header-calibrated-technique"
+                          title={`校正 技術（映像の技術）：${formatAxisScore(calibratedSubScores.techniqueRaw20)}/20（100点換算 ${formatAxisScore(calibratedSubScores.techniqueScore100)}点）`}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[9px] sm:text-[10px] font-semibold tracking-wide ${
+                            isUnverifiedCalibratedGenre
+                              ? "border-amber-400/30 bg-amber-500/10 text-amber-200/90"
+                              : "border-emerald-400/30 bg-emerald-500/10 text-emerald-200/90"
+                          }`}
+                        >
+                          <span className="opacity-75 font-medium">技術</span>
+                          <span className="font-bold">{calibratedSubScores.techniqueRank}</span>
+                          <span className="font-mono text-[9.5px] opacity-90">
+                            {formatAxisScore(calibratedSubScores.techniqueScore100)}点
+                          </span>
+                        </span>
+                      </>
+                    )}
+                  </>
                 )}
                 {!hasCalibrated && aiRatings.map((rating) => (
                   <span key={rating.key} className={`inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[9px] sm:px-2.5 sm:text-[10px] font-semibold tracking-wide ${getAiRatingBadgeClass(rating.value!)}`}>
                     <span className="text-white/45 font-medium">
-                      {rating.key === "aiOverallRating" ? "旧評価 総合" : rating.key === "aiDirectionRating" ? "旧評価 演出" : "旧評価 技術"}
+                      {rating.key === "aiOverallRating" ? "AI 総合" : rating.key === "aiDirectionRating" ? "AI 演出" : "AI 技術"}
                     </span>
                     <span className="font-bold">{rating.value}</span>
                     {typeof rating.score === "number" && (
@@ -798,7 +830,12 @@ export default function VideoModal({
                               )}
                             </div>
                           </div>
-                          <div className="mt-1.5 flex items-baseline gap-2">
+                          <div className="mt-1.5 flex flex-wrap items-baseline gap-2">
+                            {video.calibratedRank && (
+                              <span className="text-base font-bold text-emerald-200" data-testid="calibrated-total-rank">
+                                {video.calibratedRank}
+                              </span>
+                            )}
                             <span className="text-xl font-bold text-white" data-testid="calibrated-total-score">
                               {calibratedScoreText}点
                             </span>
@@ -807,6 +844,33 @@ export default function VideoModal({
                               <span className="text-[11px] text-white/60">枠: {video.calibrationGenreBucket}</span>
                             )}
                           </div>
+                          {calibratedSubScores && (
+                            <div
+                              data-testid="calibrated-subscores-summary"
+                              className="mt-2 grid grid-cols-2 gap-2"
+                            >
+                              <div className="rounded-md border border-white/10 bg-black/20 px-2.5 py-1.5">
+                                <span className="block text-[10px] text-white/60">演出（100点換算）</span>
+                                <span className="mt-0.5 flex items-baseline gap-1.5 text-sm font-bold text-white">
+                                  <span>{calibratedSubScores.directionRank}</span>
+                                  <span className="font-mono">{formatAxisScore(calibratedSubScores.directionScore100)}点</span>
+                                  <span className="text-[10px] font-normal text-white/50">
+                                    ({formatAxisScore(calibratedSubScores.directionRaw20)}/20)
+                                  </span>
+                                </span>
+                              </div>
+                              <div className="rounded-md border border-white/10 bg-black/20 px-2.5 py-1.5">
+                                <span className="block text-[10px] text-white/60">技術（映像の技術・100点換算）</span>
+                                <span className="mt-0.5 flex items-baseline gap-1.5 text-sm font-bold text-white">
+                                  <span>{calibratedSubScores.techniqueRank}</span>
+                                  <span className="font-mono">{formatAxisScore(calibratedSubScores.techniqueScore100)}点</span>
+                                  <span className="text-[10px] font-normal text-white/50">
+                                    ({formatAxisScore(calibratedSubScores.techniqueRaw20)}/20)
+                                  </span>
+                                </span>
+                              </div>
+                            </div>
+                          )}
                           {calibratedAxes && (
                             <div
                               data-testid="calibrated-score-axes"
@@ -890,7 +954,7 @@ export default function VideoModal({
                       {!hasCalibrated && aiRatings.length > 0 && (
                         <div className="mb-3" data-testid="legacy-ai-ratings-section">
                           <span className="mb-1.5 block text-xs font-semibold text-foreground/85">
-                            旧評価（未校正・参考保持）{video.isProvisional ? "（暫定）" : ""}
+                            AI評価{video.isProvisional ? "（暫定）" : ""}
                           </span>
                           <div className="grid grid-cols-3 gap-2">
                             {aiRatings.map((rating) => {
@@ -1007,18 +1071,23 @@ export default function VideoModal({
                         className="group relative aspect-video rounded-lg overflow-hidden bg-black/50 hover:ring-1 hover:ring-red-500/50 transition-all text-left"
                       >
                         <img
-                          src={
-                            rv.thumbnail ||
-                            (rv.platform === "youtube"
-                              ? `https://img.youtube.com/vi/${rv.id}/hqdefault.jpg`
-                              : "")
-                          }
+                          src={getInitialThumbnailUrl(rv.platform, rv.id, rv.thumbnail)}
                           alt={rv.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           onError={(e) => {
-                            const img = e.target as HTMLImageElement;
-                            if (rv.platform === "youtube" && !img.src.includes("sddefault")) {
-                              img.src = `https://img.youtube.com/vi/${rv.id}/sddefault.jpg`;
+                            const img = e.currentTarget;
+                            const nextSrc = getNextYouTubeThumbnailFallback(img.src, rv.id, rv.platform);
+                            if (nextSrc && nextSrc !== img.src) {
+                              img.src = nextSrc;
+                            }
+                          }}
+                          onLoad={(e) => {
+                            const img = e.currentTarget;
+                            if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) {
+                              const nextSrc = getNextYouTubeThumbnailFallback(img.src, rv.id, rv.platform);
+                              if (nextSrc && nextSrc !== img.src) {
+                                img.src = nextSrc;
+                              }
                             }
                           }}
                         />
@@ -1035,6 +1104,12 @@ export default function VideoModal({
               {/* Footer actions */}
               <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
                 <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                  {formatPublishedAtLabel(video.publishedAt) && (
+                    <div className="flex items-center gap-1.5" data-testid="video-modal-published-at">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>投稿日時: {formatPublishedAtLabel(video.publishedAt)}</span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>追加日: {video.addedDate}</span>

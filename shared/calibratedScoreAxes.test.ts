@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CALIBRATED_AXIS_DEFINITIONS,
+  deriveCalibratedSubScores,
   formatAxisScore,
   parseCalibratedScoreAxes,
   resolveCalibratedScoreAxes,
@@ -87,5 +88,21 @@ describe("calibratedScoreAxes helpers", () => {
     expect(formatAxisScore(17)).toBe("17");
     expect(formatAxisScore(17.5)).toBe("17.5");
     expect(formatAxisScore(15.55)).toBe("15.55");
+  });
+
+  it("derives 100-point scale and rank for direction (演出) and visual_craft (技術)", () => {
+    const sub = deriveCalibratedSubScores({
+      direction: 17.5,
+      visual_craft: 16.5,
+      editing_rhythm: 17,
+      sound_integration: 16,
+      originality_finish: 17,
+    });
+    expect(sub.directionRaw20).toBe(17.5);
+    expect(sub.directionScore100).toBe(87.5);
+    expect(sub.directionRank).toBe("A+");
+    expect(sub.techniqueRaw20).toBe(16.5);
+    expect(sub.techniqueScore100).toBe(82.5);
+    expect(sub.techniqueRank).toBe("A");
   });
 });
