@@ -10,6 +10,10 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Play, Clock, Sparkles, ExternalLink, Volume2, Eye, AlertTriangle } from "lucide-react";
 import type { SceneItem } from "@/lib/sceneSearch";
+import {
+  getNextYouTubeThumbnailFallback,
+  isYouTubePlaceholderDimensions,
+} from "@/lib/youtubeThumbnail";
 import { isLegacyAnalysisVersion, LEGACY_ANALYSIS_LABEL } from "@shared/analysisVersion";
 
 interface SceneCardProps {
@@ -176,8 +180,21 @@ export default function SceneCard({ scene, index, matchedTerms = [], score, vide
           alt={scene.videoTitle}
           loading="lazy"
           onError={(e) => {
-            if (scene.thumbnailUrl && e.currentTarget.src !== scene.thumbnailUrl) {
-              e.currentTarget.src = scene.thumbnailUrl;
+            const img = e.currentTarget;
+            const nextSrc = getNextYouTubeThumbnailFallback(img.src, scene.videoId, scene.platform);
+            if (nextSrc && nextSrc !== img.src) {
+              img.src = nextSrc;
+            } else if (scene.thumbnailUrl && img.src !== scene.thumbnailUrl) {
+              img.src = scene.thumbnailUrl;
+            }
+          }}
+          onLoad={(e) => {
+            const img = e.currentTarget;
+            if (isYouTubePlaceholderDimensions(img.naturalWidth, img.naturalHeight, img.src)) {
+              const nextSrc = getNextYouTubeThumbnailFallback(img.src, scene.videoId, scene.platform);
+              if (nextSrc && nextSrc !== img.src) {
+                img.src = nextSrc;
+              }
             }
           }}
           className={`w-full h-full object-cover transition-transform duration-500 ${
