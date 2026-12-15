@@ -1,4 +1,4 @@
-import { datetime, decimal, index, int, json, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { bigint, datetime, decimal, index, int, json, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 import type { CalibratedScoreAxesPayload } from "../shared/calibratedScoreAxes";
 
 /**
@@ -87,6 +87,7 @@ export const videos = mysqlTable("videos", {
   embedCheckedAt: timestamp("embedCheckedAt"),
   addedDate: varchar("addedDate", { length: 16 }),      // 'YYYY-MM-DD'
   publishedAt: datetime("publishedAt"),                 // 元動画の投稿日時 (UTC: YouTube snippet.publishedAt / Vimeo oEmbed upload_date)
+  viewCount: bigint("viewCount", { mode: "number" }),   // 動画の再生数 (YouTube Data API v3 / 64-bit BIGINT)
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });

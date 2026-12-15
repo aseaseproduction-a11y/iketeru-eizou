@@ -130,7 +130,13 @@ export default function VideoCard({
   const mainCreator = getMainCreatorName(video);
   const publishedAtIso = normalizePublishedAtIso(video.publishedAt) ?? normalizePublishedAtIso(realtimePublishedAt);
   const publishedAtLabel = formatPublishedAtLabel(video.publishedAt) ?? formatPublishedAtLabel(realtimePublishedAt);
-  const viewCountLabel = video.platform === "youtube" ? formatViewCount(realtimeViewCount) : null;
+  const effectiveViewCount =
+    typeof realtimeViewCount === "number" && Number.isFinite(realtimeViewCount)
+      ? realtimeViewCount
+      : typeof video.viewCount === "number" && Number.isFinite(video.viewCount)
+        ? video.viewCount
+        : null;
+  const viewCountLabel = video.platform === "youtube" ? formatViewCount(effectiveViewCount) : null;
 
   useEffect(() => {
     setCurrentSrc(initialThumbnail);
@@ -387,7 +393,7 @@ export default function VideoCard({
           >
             <span
               data-testid="video-realtime-views"
-              title={`YouTube リアルタイム再生数: ${realtimeViewCount?.toLocaleString("ja-JP")}回`}
+              title={`YouTube 再生数: ${effectiveViewCount?.toLocaleString("ja-JP")}回${typeof realtimeViewCount === "number" ? "（リアルタイム）" : ""}`}
               className="inline-flex items-center gap-1 shrink-0 font-mono"
             >
               <Eye className="h-2.5 w-2.5 text-white/40 shrink-0" aria-hidden="true" />

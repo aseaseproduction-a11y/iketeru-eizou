@@ -1,12 +1,12 @@
 import type { Video } from "@/lib/types";
 import { getEffectiveScore100 } from "@shared/ratingScale";
 
-export type SortKey = "added" | "published" | "score";
+export type SortKey = "added" | "published" | "score" | "views";
 export type ActiveSortKey = SortKey;
 export type SecondarySortKey = "none" | ActiveSortKey;
 export type SortDirection = "desc" | "asc";
 
-export const ALL_SORT_KEYS: readonly ActiveSortKey[] = ["added", "published", "score"] as const;
+export const ALL_SORT_KEYS: readonly ActiveSortKey[] = ["added", "published", "score", "views"] as const;
 
 export interface SortConfig {
   primaryKey: ActiveSortKey;
@@ -54,17 +54,21 @@ export const SORT_KEY_LABELS: Record<SortKey, string> = {
   added: "追加順",
   published: "投稿日時順",
   score: "評価順",
+  views: "再生数順",
 };
 
 export function getSortDirectionLabels(key: ActiveSortKey): { desc: string; asc: string } {
   if (key === "score") {
     return { desc: "高い順", asc: "低い順" };
   }
+  if (key === "views") {
+    return { desc: "多い順", asc: "少ない順" };
+  }
   return { desc: "新しい順", asc: "古い順" };
 }
 
 function isActiveSortKey(value: unknown): value is ActiveSortKey {
-  return value === "added" || value === "published" || value === "score";
+  return value === "added" || value === "published" || value === "score" || value === "views";
 }
 
 function isSortDirection(value: unknown): value is SortDirection {
@@ -285,10 +289,25 @@ function compareBandOrder(a: Video, b: Video, dir: SortDirection): number {
   return ranks[bandA.bandId] - ranks[bandB.bandId];
 }
 
+/**
+ * 再生数順の比較:
+ * 再生数データがない動画（Vimeo 等）は多い順・少ない順のどちらでも常に最後へ並べる。
+ */
+export function compareByViews(a: Video, b: Video, dir: SortDirection): number {
+  const vA = typeof a.viewCount === "number" && Number.isFinite(a.viewCount) ? a.viewCount : null;
+  const vB = typeof b.viewCount === "number" && Number.isFinite(b.viewCount) ? b.viewCount : null;
+  if (vA === null && vB === null) return 0;
+  if (vA === null) return 1;
+  if (vB === null) return -1;
+  if (vA === vB) return 0;
+  return dir === "desc" ? vB - vA : vA - vB;
+}
+
 function compareBySecondary(a: Video, b: Video, key: SecondarySortKey, dir: SortDirection): number {
   if (key === "added") return compareByAdded(a, b, dir);
   if (key === "published") return compareByPublished(a, b, dir);
   if (key === "score") return compareByScore(a, b, dir);
+  if (key === "views") return compareByViews(a, b, dir);
   return 0;
 }
 
@@ -321,6 +340,22 @@ export function sortVideos(videos: Video[], rawConfig: SortConfig): Video[] {
       // 投稿日時順が 1 番目のとき: 投稿日がない動画は常に最後
       const byPublished = compareByPublished(a, b, config.primaryDir);
       if (byPublished !== 0) return byPublished;
+
+      if (config.secondaryKey !== "none") {
+        const bySecondary = compareBySecondary(a, b, config.secondaryKey, config.secondaryDir);
+        if (bySecondary !== 0) return bySecondary;
+      }
+
+      const byAdded = compareByAdded(a, b, "desc");
+      if (byAdded !== 0) return byAdded;
+
+      return a.id.localeCompare(b.id);
+    }
+
+    if (config.primaryKey === "views") {
+      // 再生数順が 1 番目のとき: 再生数がない動画は常に最後
+      const byViews = compareByViews(a, b, config.primaryDir);
+      if (byViews !== 0) return byViews;
 
       if (config.secondaryKey !== "none") {
         const bySecondary = compareBySecondary(a, b, config.secondaryKey, config.secondaryDir);

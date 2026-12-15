@@ -124,6 +124,7 @@ export interface Video {
   embedCheckedAt: string;
   addedDate: string;
   publishedAt?: string | null;
+  viewCount?: number | null;
   createdAt?: string | null;
   source?: VideoSource;
   sourceLabel?: string;
