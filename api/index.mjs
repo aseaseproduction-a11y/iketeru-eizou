@@ -16,7 +16,7 @@ import { drizzle } from "drizzle-orm/mysql2";
 import mysql from "mysql2/promise";
 
 // drizzle/schema.ts
-import { decimal, index, int, json, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { datetime, decimal, index, int, json, mediumtext, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 var users = mysqlTable("users", {
   /**
    * Surrogate primary key. Auto-incremented numeric value managed by the database.
@@ -132,6 +132,8 @@ var videos = mysqlTable("videos", {
   embedCheckedAt: timestamp("embedCheckedAt"),
   addedDate: varchar("addedDate", { length: 16 }),
   // 'YYYY-MM-DD'
+  publishedAt: datetime("publishedAt"),
+  // 元動画の投稿日時 (UTC: YouTube snippet.publishedAt / Vimeo oEmbed upload_date)
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull()
 });
@@ -1049,6 +1051,7 @@ async function getAllVideoListItems() {
     embedReason: videos.embedReason,
     embedCheckedAt: videos.embedCheckedAt,
     addedDate: videos.addedDate,
+    publishedAt: videos.publishedAt,
     createdAt: videos.createdAt,
     updatedAt: videos.updatedAt,
     isProvisional: sql`CASE WHEN ${videos.aiScoreBreakdown} LIKE '%"analysisStatus":"provisional"%' OR ${videos.aiScoreBreakdown} LIKE '%"isProvisional":true%' THEN 1 ELSE 0 END`,
@@ -1294,6 +1297,7 @@ function parseVideoRow(row) {
     embedReason: row.embedReason ?? "",
     embedCheckedAt: row.embedCheckedAt?.toISOString() ?? "",
     addedDate: row.addedDate ?? "",
+    publishedAt: row.publishedAt instanceof Date ? row.publishedAt.toISOString() : typeof row.publishedAt === "string" ? row.publishedAt : null,
     createdAt: row.createdAt instanceof Date ? row.createdAt.toISOString() : typeof row.createdAt === "string" ? row.createdAt : null
   };
 }
@@ -2252,6 +2256,78 @@ async function fetchExternalMediaMetadata(input) {
   }
 }
 
+// server/youtubeRealtimeStats.ts
+var CACHE_TTL_MS = 10 * 60 * 1e3;
+var MAX_CACHE_ENTRIES = 2e3;
+var statsCache = /* @__PURE__ */ new Map();
+function pruneCacheIfNeeded() {
+  if (statsCache.size <= MAX_CACHE_ENTRIES) return;
+  const excess = statsCache.size - MAX_CACHE_ENTRIES;
+  let removed = 0;
+  for (const key of Array.from(statsCache.keys())) {
+    statsCache.delete(key);
+    removed++;
+    if (removed >= excess) break;
+  }
+}
+async function fetchYoutubeRealtimeStats(rawIds, options) {
+  const apiKey = (options?.apiKey ?? process.env.YOUTUBE_API_KEY ?? "").trim();
+  const uniqueIds = Array.from(new Set(rawIds.map((id) => id.trim()).filter((id) => /^[A-Za-z0-9_-]{11}$/.test(id)))).slice(0, 50);
+  if (!apiKey) {
+    return { configured: false, stats: {} };
+  }
+  if (uniqueIds.length === 0) {
+    return { configured: true, stats: {} };
+  }
+  const now = options?.now ?? Date.now();
+  const stats = {};
+  const missingIds = [];
+  for (const id of uniqueIds) {
+    const cached = statsCache.get(id);
+    if (cached && now - cached.fetchedAt < CACHE_TTL_MS) {
+      stats[id] = { viewCount: cached.viewCount, publishedAt: cached.publishedAt };
+    } else {
+      missingIds.push(id);
+    }
+  }
+  if (missingIds.length === 0) {
+    return { configured: true, stats };
+  }
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  try {
+    const url = `https://www.googleapis.com/youtube/v3/videos?part=statistics,snippet&fields=items(id,statistics/viewCount,snippet/publishedAt)&id=${encodeURIComponent(missingIds.join(","))}&key=${encodeURIComponent(apiKey)}`;
+    const res = await fetchImpl(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(6e3)
+    });
+    if (!res.ok) {
+      return { configured: true, stats };
+    }
+    const payload = await res.json();
+    const returnedIds = /* @__PURE__ */ new Set();
+    for (const item of payload.items ?? []) {
+      const id = item.id?.trim();
+      if (!id) continue;
+      returnedIds.add(id);
+      const rawViews = item.statistics?.viewCount;
+      const parsedViews = rawViews !== void 0 && rawViews !== null && rawViews !== "" ? Number(rawViews) : null;
+      const viewCount = typeof parsedViews === "number" && Number.isFinite(parsedViews) && parsedViews >= 0 ? parsedViews : null;
+      const publishedAt = item.snippet?.publishedAt?.trim() || null;
+      const entry = { viewCount, publishedAt, fetchedAt: now };
+      statsCache.set(id, entry);
+      stats[id] = { viewCount, publishedAt };
+    }
+    for (const id of missingIds) {
+      if (!returnedIds.has(id)) {
+        statsCache.set(id, { viewCount: null, publishedAt: null, fetchedAt: now });
+      }
+    }
+    pruneCacheIfNeeded();
+  } catch {
+  }
+  return { configured: true, stats };
+}
+
 // shared/metadataOptions.ts
 var GENRE_OPTIONS = [
   { name: "TV CM", slug: "tv-cm" },
@@ -2738,6 +2814,12 @@ var appRouter = router({
     count: publicProcedure.query(async () => {
       return await getVideoCount();
     }),
+    /** Fetch realtime viewCount (and fallback publishedAt) for visible YouTube cards via YouTube Data API v3. */
+    youtubeStats: publicProcedure.input(
+      z2.object({
+        ids: z2.array(z2.string().trim().regex(/^[A-Za-z0-9_-]{11}$/)).min(1).max(50)
+      })
+    ).query(async ({ input }) => fetchYoutubeRealtimeStats(input.ids)),
     previewExternalMedia: writeProtectedProcedure.input(z2.object({
       platform: z2.enum(["x", "tiktok", "instagram", "vimeo"]),
       url: z2.string().url()
@@ -3245,7 +3327,7 @@ app.use(
   (req, res, next) => {
     if (req.method === "GET" && (req.path.includes("videos.list") || req.path.includes("videos.count") || req.path.includes("scenes.search"))) {
       res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
-    } else if (req.method === "GET" && req.path.includes("scenes.keywordStats")) {
+    } else if (req.method === "GET" && (req.path.includes("scenes.keywordStats") || req.path.includes("videos.youtubeStats"))) {
       res.setHeader("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
     }
     next();
