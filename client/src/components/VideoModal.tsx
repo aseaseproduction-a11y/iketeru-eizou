@@ -24,6 +24,7 @@ import { collectMetadataValueSuggestions, resolveSuggestedTagItems, type Metadat
 import { detectVideoUrl } from "@/lib/videoUrlDetection";
 import { extractClientPitch, upsertClientPitchInAnalysis } from "@/lib/curationNote";
 import AiAnalysisReport from "@/components/AiAnalysisReport";
+import { formatPublishedAtLabel } from "@/components/VideoCard";
 
 export type VideoModalFilter = {
   key: "genre" | "product" | "direction" | "tone" | "purpose" | "expression" | "toneEmotion" | "toneVisual" | "toneTechnique" | "production" | "productionRole" | "privateRating" | "aiOverallRating" | "aiDirectionRating" | "aiTechniqueRating";
@@ -1093,6 +1094,12 @@ export default function VideoModal({
               {/* Footer actions */}
               <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
                 <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
+                  {formatPublishedAtLabel(video.publishedAt) && (
+                    <div className="flex items-center gap-1.5" data-testid="video-modal-published-at">
+                      <Calendar className="w-3.5 h-3.5" />
+                      <span>投稿日時: {formatPublishedAtLabel(video.publishedAt)}</span>
+                    </div>
+                  )}
                   <div className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
                     <span>追加日: {video.addedDate}</span>

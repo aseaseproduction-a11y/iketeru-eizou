@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getMainCreatorName, formatSourceLabel } from "./VideoCard";
+import { getMainCreatorName, formatSourceLabel, formatPublishedAtLabel, normalizePublishedAtIso } from "./VideoCard";
 import type { Video } from "@/lib/types";
 
 describe("VideoCard AI評価表示", () => {
@@ -148,6 +148,26 @@ describe("VideoCard AI評価表示", () => {
 
     it("8文字を超える未知の長いソース名は末尾を省略する", () => {
       expect(formatSourceLabel("超長文の収集元ラベルテキスト")).toBe("超長文の収集…");
+    });
+  });
+
+  describe("投稿日時表示 (publishedAt)", () => {
+    it("VideoCard に投稿日時の表示要素がある", () => {
+      const source = readFileSync(new URL("./VideoCard.tsx", import.meta.url), "utf8");
+      expect(source).toContain('data-testid="video-card-published-at"');
+      expect(source).toContain("formatPublishedAtLabel(video.publishedAt)");
+    });
+
+    it("ISO-8601 と MySQL UTC 文字列を JST の YYYY/MM/DD HH:mm へ変換する", () => {
+      expect(formatPublishedAtLabel("2024-08-27T01:42:00.000Z")).toBe("2024/08/27 10:42");
+      expect(formatPublishedAtLabel("2024-08-27 01:42:00")).toBe("2024/08/27 10:42");
+      expect(normalizePublishedAtIso("2024-08-27 01:42:00")).toBe("2024-08-27T01:42:00.000Z");
+    });
+
+    it("投稿日時が空または不正な場合は null を返す", () => {
+      expect(formatPublishedAtLabel(null)).toBeNull();
+      expect(formatPublishedAtLabel("")).toBeNull();
+      expect(formatPublishedAtLabel("not-a-date")).toBeNull();
     });
   });
 });
