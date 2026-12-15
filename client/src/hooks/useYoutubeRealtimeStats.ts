@@ -14,18 +14,37 @@ interface CachedEntry extends YoutubeRealtimeStatItem {
 const CLIENT_TTL_MS = 10 * 60 * 1000; // 10 minutes
 const BATCH_SIZE = 50;
 const clientCache = new Map<string, CachedEntry>();
+const inflightIds = new Set<string>();
+const listeners = new Set<() => void>();
+
+let apiDisabled = false;
 
 const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+function notifyAllListeners() {
+  listeners.forEach((listener) => listener());
+}
 
 /**
  * Fetches realtime YouTube view counts (and fallback publishedAt) for the currently visible cards.
  * Uses a 10-minute client cache and batches requests in chunks of up to 50 IDs to keep quota usage minimal.
+ * Immune to React StrictMode / re-render effect cleanups: whenever any batch resolves into clientCache,
+ * all mounted subscribers re-render immediately.
  */
 export function useYoutubeRealtimeStats(visibleVideos: Video[]): Record<string, YoutubeRealtimeStatItem> {
   const utils = trpc.useUtils();
+  const utilsRef = useRef(utils);
+  utilsRef.current = utils;
+
   const [version, setVersion] = useState(0);
-  const inflightRef = useRef<Set<string>>(new Set());
-  const apiDisabledRef = useRef(false);
+
+  useEffect(() => {
+    const onUpdate = () => setVersion((v) => v + 1);
+    listeners.add(onUpdate);
+    return () => {
+      listeners.delete(onUpdate);
+    };
+  }, []);
 
   const visibleYtIds = useMemo(() => {
     const ids: string[] = [];
@@ -42,29 +61,29 @@ export function useYoutubeRealtimeStats(visibleVideos: Video[]): Record<string, 
   const idsKey = visibleYtIds.join(",");
 
   useEffect(() => {
-    if (apiDisabledRef.current || visibleYtIds.length === 0) return;
+    if (apiDisabled || visibleYtIds.length === 0) return;
 
     const now = Date.now();
     const missing = visibleYtIds.filter((id) => {
-      if (inflightRef.current.has(id)) return false;
+      if (inflightIds.has(id)) return false;
       const cached = clientCache.get(id);
       return !cached || now - cached.fetchedAt >= CLIENT_TTL_MS;
     });
 
     if (missing.length === 0) return;
 
-    let cancelled = false;
-    missing.forEach((id) => inflightRef.current.add(id));
+    missing.forEach((id) => inflightIds.add(id));
 
     (async () => {
-      let updated = false;
       for (let i = 0; i < missing.length; i += BATCH_SIZE) {
-        if (cancelled) break;
         const batch = missing.slice(i, i + BATCH_SIZE);
         try {
-          const res = await utils.videos.youtubeStats.fetch({ ids: batch }, { staleTime: CLIENT_TTL_MS });
+          const res = await utilsRef.current.videos.youtubeStats.fetch(
+            { ids: batch },
+            { staleTime: CLIENT_TTL_MS },
+          );
           if (!res.configured) {
-            apiDisabledRef.current = true;
+            apiDisabled = true;
             break;
           }
           const fetchedAt = Date.now();
@@ -76,25 +95,17 @@ export function useYoutubeRealtimeStats(visibleVideos: Video[]): Record<string, 
               fetchedAt,
             });
           }
-          updated = true;
+          notifyAllListeners();
         } catch {
           // Graceful fallback: keep UI smooth even if YouTube API request fails
         } finally {
-          batch.forEach((id) => inflightRef.current.delete(id));
+          batch.forEach((id) => inflightIds.delete(id));
         }
       }
-      if (!cancelled && updated) {
-        setVersion((v) => v + 1);
-      }
     })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [idsKey, utils]);
+  }, [idsKey]);
 
   return useMemo(() => {
-    // Depend on version to re-read clientCache after fetches complete
     void version;
     const out: Record<string, YoutubeRealtimeStatItem> = {};
     for (const id of visibleYtIds) {
