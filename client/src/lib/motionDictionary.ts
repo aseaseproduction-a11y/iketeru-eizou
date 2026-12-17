@@ -599,12 +599,12 @@ export function buildAutoplayEmbedUrl(
   return `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&mute=1&controls=${controls}&loop=1&playlist=${encodeURIComponent(ytId)}&start=${start}&end=${end}&modestbranding=1&rel=0&playsinline=1`;
 }
 
-function hexToAeRgb(hex: string): string {
+function hexToAeRgb(hex: string, brightness = 1): string {
   const clean = hex.replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
-  const r = (parseInt(full.slice(0, 2), 16) || 0) / 255;
-  const g = (parseInt(full.slice(2, 4), 16) || 0) / 255;
-  const b = (parseInt(full.slice(4, 6), 16) || 0) / 255;
+  const r = Math.min(1, ((parseInt(full.slice(0, 2), 16) || 0) / 255) * brightness);
+  const g = Math.min(1, ((parseInt(full.slice(2, 4), 16) || 0) / 255) * brightness);
+  const b = Math.min(1, ((parseInt(full.slice(4, 6), 16) || 0) / 255) * brightness);
   return `[${r.toFixed(3)}, ${g.toFixed(3)}, ${b.toFixed(3)}]`;
 }
 
@@ -629,8 +629,9 @@ export function generateCustomAeJsx(
   }
 
   const safeText = (opts.text || "MOTION").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  const accentRgb = hexToAeRgb(opts.accentHex || "#e53935");
-  const bgRgb = hexToAeRgb(opts.bgHex || "#0c0f17");
+  const accentRgb = hexToAeRgb(opts.accentHex || "#e53935", 1);
+  const accentDarkRgb = hexToAeRgb(opts.accentHex || "#e53935", 0.84);
+  const bgRgb = hexToAeRgb(opts.bgHex || "#0c0f17", 1);
   const logoLine = opts.logoPath
     ? `  var LOGO_PATH = "${opts.logoPath.replace(/\\/g, "/").replace(/"/g, '\\"')}";`
     : `  var LOGO_PATH = ""; // Optional: set absolute PNG/SVG path to animate your logo instead of text`;
@@ -785,8 +786,8 @@ ${setPosHelper}
     var grp = band.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
     grp.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([440 * sx, 1900 * sx]);
     var fill = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill");
-    fill.property("ADBE Vector Fill Color").setValue(${accentRgb});
-    band.property("ADBE Transform Group").property("ADBE Opacity").setValue(85 + (i % 2) * 15);
+    fill.property("ADBE Vector Fill Color").setValue((i % 2 === 0) ? ${accentDarkRgb} : ${accentRgb});
+    band.property("ADBE Transform Group").property("ADBE Opacity").setValue(100);
     band.parent = rig;
     var pos = band.property("ADBE Transform Group").property("ADBE Position");
     if (pos.dimensionsSeparated) pos.dimensionsSeparated = false;

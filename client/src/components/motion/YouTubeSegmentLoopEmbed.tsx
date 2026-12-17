@@ -54,6 +54,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
     const lastSeekAtRef = useRef<number>(0);
     const gotDeliveryRef = useRef<boolean>(false);
     const hasStartedRef = useRef<boolean>(false);
+    const baselineCtRef = useRef<number | null>(null);
     const currentTimeRef = useRef<number>(startSec);
     const playbackRateRef = useRef<number>(playbackRate);
     const boundsRef = useRef<{ start: number; end: number; loop: boolean }>({
@@ -84,6 +85,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
 
     const applyCurrentSettings = () => {
       const { start } = boundsRef.current;
+      baselineCtRef.current = null;
       sendCommand("mute");
       sendCommand("setPlaybackRate", [playbackRateRef.current]);
       sendCommand("seekTo", [start, true]);
@@ -157,6 +159,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
     // When startSec/endSec bounds change (e.g. strict / ±8f / ±15f), seek immediately without reloading iframe!
     useEffect(() => {
       currentTimeRef.current = safeStart;
+      baselineCtRef.current = null;
       sendCommand("setPlaybackRate", [playbackRateRef.current]);
       sendCommand("seekTo", [safeStart, true]);
       sendCommand("playVideo");
@@ -166,6 +169,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
     useEffect(() => {
       gotDeliveryRef.current = false;
       hasStartedRef.current = false;
+      baselineCtRef.current = null;
       lastSeekAtRef.current = 0;
       setHasStartedPlaying(false);
 
@@ -186,12 +190,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
             if (typeof msg.info.playerState === "number") {
               const st = msg.info.playerState;
               if (st === 1) {
-                if (!hasStartedRef.current) {
-                  hasStartedRef.current = true;
-                  setHasStartedPlaying(true);
-                  // Re-apply desired rate & start bound once actually playing
-                  sendCommand("setPlaybackRate", [playbackRateRef.current]);
-                }
+                sendCommand("setPlaybackRate", [playbackRateRef.current]);
                 onPlayingChange?.(true);
               } else if (st === 2 || st === 0) {
                 onPlayingChange?.(false);
@@ -205,9 +204,15 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
               const ct = msg.info.currentTime;
               currentTimeRef.current = ct;
               onTimeUpdate?.(ct);
-              if (ct > 0 && !hasStartedRef.current) {
-                hasStartedRef.current = true;
-                setHasStartedPlaying(true);
+              // Only treat playback as genuinely started once currentTime advances continuously (>= 0.25s)
+              // after seek, preventing a frozen seek echo (readyState=0) from suppressing timeout fallback.
+              if (!hasStartedRef.current) {
+                if (baselineCtRef.current === null || ct < baselineCtRef.current - 0.1) {
+                  baselineCtRef.current = ct;
+                } else if (ct - baselineCtRef.current >= 0.25) {
+                  hasStartedRef.current = true;
+                  setHasStartedPlaying(true);
+                }
               }
               if (loop && (ct >= end - 0.1 || ct < start - 0.8)) {
                 seekBackToStart();
