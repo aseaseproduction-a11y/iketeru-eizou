@@ -59,6 +59,11 @@ export const KNOWN_UNWATCHED_OBSERVATION_SCOPES = Object.keys(
   SCOPE_DEFINITIONS,
 ) as KnownAnalysisObservationScope[];
 
+export const VERIFIED_WATCHED_OBSERVATION_SCOPES = new Set([
+  "full_watched",
+  "full_video_watched",
+]);
+
 export function normalizeAnalysisObservationScope(
   scope: string | null | undefined,
 ): string | null {
@@ -70,13 +75,19 @@ export function normalizeAnalysisObservationScope(
 export function isUnwatchedAnalysisScope(
   scope: string | null | undefined,
 ): boolean {
-  return normalizeAnalysisObservationScope(scope) !== null;
+  const normalized = normalizeAnalysisObservationScope(scope);
+  if (!normalized) return false;
+  if (VERIFIED_WATCHED_OBSERVATION_SCOPES.has(normalized.toLowerCase())) {
+    return false;
+  }
+  return true;
 }
 
 export function getAnalysisObservationScopeWarning(
   scope: string | null | undefined,
   options?: { hasCalibratedScore?: boolean },
 ): AnalysisObservationScopeWarning | null {
+  if (!isUnwatchedAnalysisScope(scope)) return null;
   const normalized = normalizeAnalysisObservationScope(scope);
   if (!normalized) return null;
 

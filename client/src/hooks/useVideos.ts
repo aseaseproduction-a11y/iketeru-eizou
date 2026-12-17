@@ -13,6 +13,7 @@
  *   複数指定可: "CM -source:notion -アニメ"
  */
 import { useState, useMemo, useCallback } from "react";
+import { isUnwatchedAnalysisScope } from "@shared/analysisObservationScope";
 import type { Video, FilterState, SortType, CalibrationFilterMode } from "@/lib/types";
 import { trpc } from "@/lib/trpc";
 import { canonicalizeProductionFilterRole, getCanonicalProductionFilterRoles, getProductionRoles } from "@shared/productionCredits";
@@ -186,22 +187,32 @@ export function isUnavailableVideo(video: Video): boolean {
 const HIGH_AI_OVERALL_RATINGS = new Set(["B+", "A-", "A", "A+", "S-", "S", "S+"]);
 
 /**
- * 本編未視聴または未検証の分析スコープ（metadata_only_unwatched / triage_unverified_short 等）を持つ動画を判定する。
- * 未視聴・未検証作品は通常一覧へ公開しない（評価保留扱い）。
+ * 本編未視聴・未検証（metadata_only_unwatched / triage_unverified_short 等）または評価保留（evaluationStatus === "pending_review"）の動画を判定する。
+ * 明示的な視聴済みスコープ（full_watched / full_video_watched / null）は除外しない。
  */
 export function isUnwatchedOrUnverifiedVideo(video: Video): boolean {
-  return Boolean(video.analysisObservationScope && video.analysisObservationScope.trim());
+  if (isUnwatchedAnalysisScope(video.analysisObservationScope)) {
+    return true;
+  }
+  const breakdown = video.aiScoreBreakdown as Record<string, unknown> | null | undefined;
+  if (breakdown && typeof breakdown === "object") {
+    if (breakdown.evaluationStatus === "pending_review") {
+      return true;
+    }
+    if (breakdown.isPublic === false && !video.aiOverallRating.trim()) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
- * B以下の入力済みAI総合評価、または未視聴・未検証作品を既定では一覧から除外する。
+ * B以下の入力済みAI総合評価を既定では一覧から除外する。
  * 校正済み動画は校正ランク（または校正スコア換算ランク）で判定し、
  * 未校正動画は aiOverallRating で判定する。
+ * （未視聴・未検証作品の除外は isUnwatchedOrUnverifiedVideo で独立して行う）
  */
 export function isLowAiOverallVideo(video: Video): boolean {
-  if (isUnwatchedOrUnverifiedVideo(video)) {
-    return true;
-  }
   if (typeof video.calibratedScore === "number" && Number.isFinite(video.calibratedScore)) {
     const calibratedRank = (
       video.calibratedRank?.trim() || scoreToRating(video.calibratedScore)
@@ -313,6 +324,9 @@ export function applyVideoFilters(allVideos: Video[], filters: FilterState, favo
   result = filters.showUnavailable
     ? result.filter(isUnavailableVideo)
     : result.filter((video) => !isUnavailableVideo(video));
+
+  // 未視聴・未検証（評価保留）作品は、低評価表示ON（showLowAiOverall）であっても公開一覧へ表示しない。
+  result = result.filter((video) => !isUnwatchedOrUnverifiedVideo(video));
 
   if (!filters.showLowAiOverall) {
     result = result.filter((video) => !isLowAiOverallVideo(video));
