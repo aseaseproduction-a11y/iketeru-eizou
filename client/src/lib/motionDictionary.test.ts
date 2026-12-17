@@ -107,4 +107,14 @@ describe("Motion Dictionary 18/18 Verified Regression", () => {
     expect(aeModalPresets).toBe(15);
     expect(nonAeModalPresets).toBe(3);
   });
+
+  it("produces clean production index.html with 0 unresolved analytics placeholders and 0 unload listeners", () => {
+    const htmlPath = path.join(process.cwd(), "dist", "public", "index.html");
+    expect(fs.existsSync(htmlPath)).toBe(true);
+    const html = fs.readFileSync(htmlPath, "utf-8");
+    expect(html).not.toContain("%VITE_ANALYTICS_ENDPOINT%");
+    expect(html).not.toContain("%VITE_ANALYTICS_WEBSITE_ID%");
+    expect(html).not.toMatch(/addEventListener\(\s*["']unload["']/);
+    expect(html.length).toBeLessThan(20000);
+  });
 });

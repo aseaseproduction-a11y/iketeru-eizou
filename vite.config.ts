@@ -150,7 +150,49 @@ function vitePluginManusDebugCollector(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector()];
+/**
+ * Inject Umami analytics script ONLY when both VITE_ANALYTICS_ENDPOINT and
+ * VITE_ANALYTICS_WEBSITE_ID are configured, preventing broken literal
+ * `%VITE_ANALYTICS_ENDPOINT%/umami` requests in production builds.
+ */
+function vitePluginOptionalAnalytics(): Plugin {
+  return {
+    name: "optional-umami-analytics",
+    transformIndexHtml(html) {
+      const endpoint = (process.env.VITE_ANALYTICS_ENDPOINT || "").trim().replace(/\/+$/, "");
+      const websiteId = (process.env.VITE_ANALYTICS_WEBSITE_ID || "").trim();
+      if (!endpoint || !websiteId) {
+        return html;
+      }
+      return {
+        html,
+        tags: [
+          {
+            tag: "script",
+            attrs: {
+              defer: true,
+              src: `${endpoint}/umami`,
+              "data-website-id": websiteId,
+            },
+            injectTo: "body",
+          },
+        ],
+      };
+    },
+  };
+}
+
+// Guard legacy Manus preview runtime (which registers an `unload` listener causing
+// Permissions-Policy violations and adds ~367KB to index.html) so it only loads
+// when explicitly requested via MANUS_RUNTIME=1.
+const plugins = [
+  react(),
+  tailwindcss(),
+  jsxLocPlugin(),
+  ...(process.env.MANUS_RUNTIME === "1" ? [vitePluginManusRuntime()] : []),
+  vitePluginManusDebugCollector(),
+  vitePluginOptionalAnalytics(),
+];
 
 export default defineConfig({
   plugins,
