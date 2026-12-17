@@ -29,6 +29,7 @@ import {
   buildExternalVideoUrl,
   buildVideoThumbnailFallback,
   canExportCustomAeJsx,
+  getCustomAeJsxCapabilities,
   extractYouTubeId,
   formatTimeSec,
   generateCustomAeJsx,
@@ -983,14 +984,20 @@ export default function MotionDetailModal({
               {/* BYO Asset Studio (Try with user's own text/logo/color & export AE .jsx) */}
               {(card.domain === "2d_motion" ||
                 card.domain === "micro_fx" ||
-                card.presets.some((p) => canExportCustomAeJsx(p))) && (
+                card.presets.some((p) => canExportCustomAeJsx(p))) && (() => {
+                const capList = card.presets
+                  .map((p) => getCustomAeJsxCapabilities(p))
+                  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+                const jsxLogoSupported = capList.length === 0 ? true : capList.some((c) => c.logo);
+                const jsxMultilineSupported = capList.length === 0 ? true : capList.some((c) => c.multiline);
+                return (
                 <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 flex flex-wrap items-center gap-2 text-[10px]">
                   <span className="font-bold text-amber-300 flex-shrink-0">🎨 自分の素材で試す:</span>
                   <textarea
                     rows={1}
                     value={customText}
                     onChange={(e) => setCustomText(e.target.value)}
-                    placeholder="任意テキスト（改行可・日本語可）"
+                    placeholder={jsxMultilineSupported ? "任意テキスト（改行可・日本語可）" : "任意テキスト（1行専用・日本語可）"}
                     maxLength={80}
                     className="w-44 min-h-[26px] max-h-16 bg-black/50 border border-white/15 rounded px-2 py-1 text-[11px] text-white outline-none focus:border-cinematic-red resize-y leading-tight"
                   />
@@ -1017,17 +1024,31 @@ export default function MotionDetailModal({
                       />
                     ))}
                   </div>
-                  <label className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors">
+                  <label
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded transition-colors ${
+                      jsxLogoSupported
+                        ? "bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                        : "bg-white/5 text-white/35 cursor-not-allowed"
+                    }`}
+                    title={jsxLogoSupported ? "PNG/SVG ロゴ画像を選択" : "この技法のAE .jsxはテキスト専用のためロゴ差替非対応です"}
+                  >
                     <Upload className="w-3 h-3" />
-                    <span>{customLogoName ? `ロゴ: ${customLogoName.slice(0, 14)}` : "ロゴ画像(PNG/SVG)"}</span>
+                    <span>
+                      {!jsxLogoSupported
+                        ? "ロゴ非対応（テキスト専用）"
+                        : customLogoName
+                        ? `ロゴ: ${customLogoName.slice(0, 14)}`
+                        : "ロゴ画像(PNG/SVG)"}
+                    </span>
                     <input
                       type="file"
                       accept="image/*,.svg"
+                      disabled={!jsxLogoSupported}
                       className="hidden"
                       onChange={(e) => handleUploadLogo(e.target.files?.[0] ?? null)}
                     />
                   </label>
-                  {customLogoImg && (
+                  {customLogoImg && jsxLogoSupported && (
                     <button
                       type="button"
                       onClick={() => {
@@ -1040,7 +1061,8 @@ export default function MotionDetailModal({
                     </button>
                   )}
                 </div>
-              )}
+                );
+              })()}
 
               {/* Scrubber & speed controls */}
               <div className="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-white/[0.03] border border-white/10">
@@ -1318,8 +1340,9 @@ export default function MotionDetailModal({
                         )}
                         {p.status === "Verified" && (() => {
                           const exportable = canExportCustomAeJsx(p);
+                          const caps = getCustomAeJsxCapabilities(p);
                           return (
-                          <div className="space-y-1 pt-1">
+                          <div className="space-y-1.5 pt-1">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <button
                                 type="button"
@@ -1347,8 +1370,23 @@ export default function MotionDetailModal({
                                 )}
                               </button>
                             </div>
+                            {caps && (
+                              <div className="flex flex-wrap items-center gap-1 text-[9px] font-mono">
+                                <span className="px-1.5 py-0.5 rounded bg-white/10 text-emerald-200">
+                                  文字:{caps.multiline ? "複数行OK" : "1行専用"}
+                                </span>
+                                <span className={`px-1.5 py-0.5 rounded ${caps.logo ? "bg-emerald-500/20 text-emerald-200" : "bg-white/5 text-white/45"}`}>
+                                  ロゴ:{caps.logo ? "PNG/SVG対応" : "非対応"}
+                                </span>
+                                <span className="px-1.5 py-0.5 rounded bg-white/10 text-emerald-200">
+                                  配色:OK
+                                </span>
+                              </div>
+                            )}
                             <p className="text-[10px] text-white/55">
-                              ※ 元 Preset 映像は実機 Verified。保存される .jsx は自作素材差替用テンプレート（未レンダー）です。
+                              {caps?.note_ja
+                                ? `※ ${caps.note_ja}（元Preset映像は実機Verified）`
+                                : "※ 元 Preset 映像は実機 Verified。保存される .jsx は自作素材差替用テンプレートです。"}
                             </p>
                           </div>
                           );

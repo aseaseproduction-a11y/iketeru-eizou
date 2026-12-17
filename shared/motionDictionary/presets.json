@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-12-verified-plus-phase5-4-and-2-nle-reproduced",
+  "generated_from": "presets-16-verified-plus-2-nle-reproduced",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -532,16 +532,16 @@
     },
     {
       "preset_id": "preset.beat_pulse.bpm120_4beat",
-      "preset_rev": 1,
+      "preset_rev": 2,
       "technique_id": "tech.beat_pulse",
-      "name_ja": "ビート同期パルス（120 BPM・Scale 116% 視覚4拍・無音テンプレート）",
+      "name_ja": "ビート同期パルス（120 BPM・Scale 116% 音声同期 4拍）",
       "source_occurrence_id": "synthetic_procraft_beat_pulse_v1",
-      "source_review_id": "phase4_beat_pulse_v1",
+      "source_review_id": "phase5_beat_pulse_audiosync_v2",
       "status": "Verified",
       "verified_at": "2026-12-17",
-      "verification_summary": "独立検品・限定承認（Verified・視覚パルス生成のみ）：別PC AE 2027 実機再レンダー 75/75f 画素差0。f6/f21/f36/f51（15f周期=120 BPM）で基準直径240px→ピーク279px（JSX Scale 116%統一）の4拍反復を確認。※無音テンプレートであり、実音声トラックとの同期精度は未検証。",
+      "verification_summary": "独立検品承認（Verified・音声同期 v2）：別PCで最終AACを逆デコード計測し、全4拍（f6/f21/f36/f51）の音声クリックピーク誤差 +1.417〜+1.875ms（最大 +0.05625f）、-22.1 LUFS / -2.5 dBTP、映像75/75f完全一致・4クリック直接試聴を確認。※カスタムJSX出力は無音視覚パルス生成。",
       "reproduced_aep": "C:/iketeru_local_cache/phase4_motion_presets_v1/phase4_motion_presets_v1.aep",
-      "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_10_BeatPulse_120BPM_v1.mp4",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_10_BeatPulse_120BPM_AudioSync_v2.mp4",
       "reproduced_sheet": "C:/iketeru_local_cache/phase4_motion_presets_v1/sheet_10_beat_pulse.png",
       "reference_fps": 30,
       "reference_duration_ms": 2000,
@@ -555,7 +555,7 @@
           "status": "Verified",
           "verified_at": "2026-12-17",
           "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase4_motion_presets_v1.jsx",
-          "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_10_BeatPulse_120BPM_v1.mp4",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_10_BeatPulse_120BPM_AudioSync_v2.mp4",
           "requires_plugins": []
         }
       ],
@@ -566,13 +566,15 @@
         "baseline_diameter_px": 240,
         "peak_diameter_px": 279,
         "nominal_scale_peak_pct": 116.0,
-        "verification_scope": "visual_pulse_only_no_audio_sync",
-        "audio_track_included": false,
-        "audio_sync_verified": false,
+        "audio_track_included": true,
+        "audio_sync_verified": true,
+        "max_abs_sync_error_frames": 0.05625,
+        "aac_integrated_lufs": -22.1,
+        "aac_true_peak_dbtp": -2.5,
         "independent_rerender_max_pixel_diff": 0
       },
       "feel_tags": ["don", "pon"],
-      "notes": "Verified v1 限定承認 (AE 2027): 120 BPM・Scale 116% の無音視覚パルス4拍テンプレート（75/75f 独立再レンダー完全一致。音声同期版は Phase 5 v2 で検証）。"
+      "notes": "Verified v2 (AE 2027 + 48kHz 120 BPM クリック音同期 AAC-192k): 全4拍最大誤差 +0.05625f・4クリック試聴承認済み。"
     },
     {
       "preset_id": "preset.panel_expand.ui_card_16f",
@@ -581,9 +583,9 @@
       "name_ja": "UIパネル展開（コンパクトタブ → 情報カード 16f）",
       "source_occurrence_id": "synthetic_procraft_panel_expand_v1",
       "source_review_id": "phase5_panel_expand_v1",
-      "status": "Reproduced",
-      "verified_at": null,
-      "verification_summary": "AE 2027 実機レンダー済み（30fps / 16f = 533ms）。5fタブ(184x76)→22fカード(684x324、幅比3.717x)へ反動ゼロで展開し内部UIバーがフェードイン。独立検品待ち。",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified）：別PC AE 2027 実機再レンダー 60/60f 画素差0。30fps / 16f で 184×76 タブ → 684×324 カードへ反動ゼロ展開・内部UIバー出現を独立実測で確認。",
       "reproduced_aep": "C:/iketeru_local_cache/phase5_motion_presets_v1/phase5_motion_presets_v1.aep",
       "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_11_PanelExpand_v1.mp4",
       "reproduced_sheet": "C:/iketeru_local_cache/phase5_motion_presets_v1/sheet_11_panel_expand.png",
@@ -596,8 +598,8 @@
       "implementations": [
         {
           "target": "after_effects_jsx",
-          "status": "Reproduced",
-          "verified_at": null,
+          "status": "Verified",
+          "verified_at": "2026-12-17",
           "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase5_motion_presets_v1.jsx",
           "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_11_PanelExpand_v1.mp4",
           "requires_plugins": []
@@ -606,10 +608,11 @@
       "timing_landmarks": {
         "compact_wh": [184, 76],
         "expanded_wh": [684, 324],
-        "expand_ratio_w": 3.717
+        "expand_ratio_w": 3.717,
+        "independent_rerender_max_pixel_diff": 0
       },
       "feel_tags": ["suu", "pita"],
-      "notes": "Reproduced v1 (AE 2027): 反動なしのスムーズなUIパネル展開。"
+      "notes": "Verified v1 (AE 2027): 反動なしのスムーズなUIパネル展開（60/60f 独立再レンダー完全一致）。"
     },
     {
       "preset_id": "preset.card_cascade.stagger4f_3cards",
@@ -618,9 +621,9 @@
       "name_ja": "カードの連鎖展開（3枚・4fスタッガー 20f）",
       "source_occurrence_id": "synthetic_procraft_card_cascade_v1",
       "source_review_id": "phase5_card_cascade_v1",
-      "status": "Reproduced",
-      "verified_at": null,
-      "verification_summary": "AE 2027 実機レンダー済み（30fps / 20f = 667ms）。3枚カードが 4f 等間隔（視認開始 7/11/15f）で下方から上昇し、全3枚が Y=[200..519] へ完全整列。独立検品待ち。",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified）：別PC AE 2027 実機再レンダー 60/60f 画素差0。3枚カードが 7・11・15f（厳密 4f 間隔）で出現し水平完全整列を独立実測で確認。",
       "reproduced_aep": "C:/iketeru_local_cache/phase5_motion_presets_v1/phase5_motion_presets_v1.aep",
       "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_12_CardCascade_v1.mp4",
       "reproduced_sheet": "C:/iketeru_local_cache/phase5_motion_presets_v1/sheet_12_card_cascade.png",
@@ -633,8 +636,8 @@
       "implementations": [
         {
           "target": "after_effects_jsx",
-          "status": "Reproduced",
-          "verified_at": null,
+          "status": "Verified",
+          "verified_at": "2026-12-17",
           "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase5_motion_presets_v1.jsx",
           "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_12_CardCascade_v1.mp4",
           "requires_plugins": []
@@ -643,10 +646,11 @@
       "timing_landmarks": {
         "card_visible_onset_frames": [7, 11, 15],
         "inter_card_stagger_gaps_f": [4, 4],
-        "all_cards_aligned_f30": true
+        "all_cards_aligned_f30": true,
+        "independent_rerender_max_pixel_diff": 0
       },
       "feel_tags": ["pata", "pon"],
-      "notes": "Reproduced v1 (AE 2027): 3枚のUIカードが 4f 間隔で連続着地するカスケード。"
+      "notes": "Verified v1 (AE 2027): 3枚のUIカードが 4f 間隔で連続着地するカスケード（60/60f 独立再レンダー完全一致）。"
     },
     {
       "preset_id": "preset.whip_pan.horizontal_blur_10f",
@@ -655,9 +659,9 @@
       "name_ja": "ウィップパン転換（水平方向ブラー 10f）",
       "source_occurrence_id": "synthetic_procraft_whip_pan_v1",
       "source_review_id": "phase5_whip_pan_v1",
-      "status": "Reproduced",
-      "verified_at": null,
-      "verification_summary": "AE 2027 実機レンダー済み（30fps / 10f = 333ms）。Scene A(輝度36.98)→中間f15(110px水平ブラー、エッジ強度比0.03)→Scene B(輝度218.59)へ同方向連続パンで場面転換（b2_19/20負例条件クリア）。独立検品待ち。",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified）：別PC AE 2027 実機再レンダー 60f で水平連続転換・15fぼけ幅108px・最大フレームMAD < 0.000152（最大画素差 4/255、全55.3M画素中705画素のみ微差）を確認。",
       "reproduced_aep": "C:/iketeru_local_cache/phase5_motion_presets_v1/phase5_motion_presets_v1.aep",
       "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_13_WhipPan_v1.mp4",
       "reproduced_sheet": "C:/iketeru_local_cache/phase5_motion_presets_v1/sheet_13_whip_pan.png",
@@ -670,8 +674,8 @@
       "implementations": [
         {
           "target": "after_effects_jsx",
-          "status": "Reproduced",
-          "verified_at": null,
+          "status": "Verified",
+          "verified_at": "2026-12-17",
           "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase5_motion_presets_v1.jsx",
           "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_13_WhipPan_v1.mp4",
           "requires_plugins": []
@@ -680,10 +684,13 @@
       "timing_landmarks": {
         "luma_scene_a_f8": 36.98,
         "luma_scene_b_f24": 218.59,
-        "midpoint_edge_softening_ratio": 0.03
+        "midpoint_blur_width_px": 108,
+        "midpoint_edge_softening_ratio": 0.03,
+        "independent_rerender_max_pixel_diff": 4,
+        "independent_rerender_max_mad": 0.000152
       },
       "feel_tags": ["byun", "ban"],
-      "notes": "Reproduced v1 (AE 2027): 水平110px方向ブラーと連続方向接続による高速場面転換。"
+      "notes": "Verified v1 (AE 2027): 水平方向ブラー（実測108px）と連続方向接続による高速場面転換。"
     },
     {
       "preset_id": "preset.radial_burst.trim8ray_14f",
@@ -692,9 +699,9 @@
       "name_ja": "放射バースト（8本 Trim Paths 14f）",
       "source_occurrence_id": "synthetic_procraft_radial_burst_v1",
       "source_review_id": "phase5_radial_burst_v1",
-      "status": "Reproduced",
-      "verified_at": null,
-      "verification_summary": "AE 2027 実機レンダー済み（30fps / 14f = 467ms）。中心(640.5, 359.5)から8本の放射線が外向きに弾け、5f完全0px→12fピーク(11,814px)→20f完全消失(0px)を確認。独立検品待ち。",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified）：別PC AE 2027 実機再レンダー 60/60f 画素差0。8方向・中心座標(639.54, 359.50)・20f完全消失を独立実測で確認。",
       "reproduced_aep": "C:/iketeru_local_cache/phase5_motion_presets_v1/phase5_motion_presets_v1.aep",
       "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_14_RadialBurst_v1.mp4",
       "reproduced_sheet": "C:/iketeru_local_cache/phase5_motion_presets_v1/sheet_14_radial_burst.png",
@@ -707,8 +714,8 @@
       "implementations": [
         {
           "target": "after_effects_jsx",
-          "status": "Reproduced",
-          "verified_at": null,
+          "status": "Verified",
+          "verified_at": "2026-12-17",
           "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase5_motion_presets_v1.jsx",
           "reproduced_mp4": "C:/iketeru_local_cache/phase5_motion_presets_v1/Preset_14_RadialBurst_v1.mp4",
           "requires_plugins": []
@@ -716,12 +723,14 @@
       ],
       "timing_landmarks": {
         "ray_count": 8,
+        "center_xy": [639.54, 359.5],
         "f5_empty_px": 0,
         "f12_peak_px": 11814,
-        "f20_vanished_px": 0
+        "f20_vanished_px": 0,
+        "independent_rerender_max_pixel_diff": 0
       },
       "feel_tags": ["pon", "shaki"],
-      "notes": "Reproduced v1 (AE 2027): 8本対称 Trim Paths による強調放射バースト。"
+      "notes": "Verified v1 (AE 2027): 8本対称 Trim Paths による強調放射バースト（60/60f 独立再レンダー完全一致）。"
     }
   ]
 }

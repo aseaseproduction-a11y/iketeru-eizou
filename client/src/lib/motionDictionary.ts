@@ -516,6 +516,7 @@ const PUBLIC_BUNDLED_PRESET_MP4S = new Set([
   "Preset_08_ImpactPunch_v1.mp4",
   "Preset_09_LineDraw_Trim_v1.mp4",
   "Preset_10_BeatPulse_120BPM_v1.mp4",
+  "Preset_10_BeatPulse_120BPM_AudioSync_v2.mp4",
   "Preset_11_PanelExpand_v1.mp4",
   "Preset_12_CardCascade_v1.mp4",
   "Preset_13_WhipPan_v1.mp4",
@@ -643,22 +644,118 @@ function escapeEs3String(raw: string): string {
     .replace(/\t/g, "\\t");
 }
 
-const SUPPORTED_CUSTOM_JSX_PRESET_IDS = new Set([
-  "preset.overshoot_pop_in.standard_127",
-  "preset.overshoot_pop_in.extreme_168",
-  "preset.stripe_wipe.rotating_shutter",
-  "preset.cam_dolly_push.ae3d_35mm",
-  "preset.char_stagger.accel_decel_18f",
-  "preset.text_mask_slide.fixed_matte_7f",
-  "preset.tracking_spread.center_contract_54f",
-  "preset.snap_slide.easeout_12f",
-  "preset.impact_punch.scale_rot_10f",
-  "preset.line_draw.trim_18f",
-  "preset.beat_pulse.bpm120_4beat",
-]);
+export interface CustomAeJsxCapabilities {
+  text: boolean;
+  multiline: boolean;
+  logo: boolean;
+  accent_color: boolean;
+  background_color: boolean;
+  ae_render_verified: boolean;
+  note_ja?: string;
+}
+
+export const CUSTOM_JSX_CAPABILITIES: Record<string, CustomAeJsxCapabilities> = {
+  "preset.overshoot_pop_in.standard_127": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.overshoot_pop_in.extreme_168": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.stripe_wipe.rotating_shutter": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.cam_dolly_push.ae3d_35mm": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.char_stagger.accel_decel_18f": {
+    text: true,
+    multiline: false,
+    logo: false,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+    note_ja: "1行テキスト専用（改行は空白へ整形し1文字ずつ展開・ロゴ非対応）",
+  },
+  "preset.text_mask_slide.fixed_matte_7f": {
+    text: true,
+    multiline: true,
+    logo: false,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+    note_ja: "テキスト専用（最大高96pxフィット・固定下端マットY=414・ロゴ非対応）",
+  },
+  "preset.tracking_spread.center_contract_54f": {
+    text: true,
+    multiline: true,
+    logo: false,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+    note_ja: "テキスト専用（字形幅不変トラッキング収縮・ロゴ非対応）",
+  },
+  "preset.snap_slide.easeout_12f": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.impact_punch.scale_rot_10f": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+  },
+  "preset.line_draw.trim_18f": {
+    text: true,
+    multiline: true,
+    logo: false,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+    note_ja: "枠線＋ラベルテキスト専用（ロゴ非対応）",
+  },
+  "preset.beat_pulse.bpm120_4beat": {
+    text: true,
+    multiline: true,
+    logo: true,
+    accent_color: true,
+    background_color: true,
+    ae_render_verified: true,
+    note_ja: "無音視覚パルス生成（120 BPM音声トラックはAE側で配置）",
+  },
+};
+
+export function getCustomAeJsxCapabilities(preset: MotionPresetItem): CustomAeJsxCapabilities | null {
+  return CUSTOM_JSX_CAPABILITIES[preset.preset_id] ?? null;
+}
 
 export function canExportCustomAeJsx(preset: MotionPresetItem): boolean {
-  return SUPPORTED_CUSTOM_JSX_PRESET_IDS.has(preset.preset_id);
+  return Boolean(CUSTOM_JSX_CAPABILITIES[preset.preset_id]);
 }
 
 /** Generate ready-to-run ES3 After Effects JSX template from a Verified Preset (returns null if unsupported; never silently falls back). */
@@ -1157,13 +1254,13 @@ ${commonHelpers}
   td.fillColor = ${accentRgb};
   td.justification = ParagraphJustification.CENTER_JUSTIFY;
   txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
-  var fit = centerAndFit(txt, 1020, 128, 1.0);
+  var fit = centerAndFit(txt, 1020, 96, 1.0);
   txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
     'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
   var sc = txt.property("ADBE Transform Group").property("ADBE Scale");
   sc.setValue([fit, fit]);
   sc.expression =
-    'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(1020 / r.width, 128 / r.height) * 100) : 100; [s, s];';
+    'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(1020 / r.width, 96 / r.height) * 100) : 100; [s, s];';
 
   var matte = comp.layers.addShape();
   matte.name = "Fixed_Reveal_Matte";
@@ -1261,15 +1358,16 @@ ${logoLine}
   var rig = comp.layers.addNull();
   rig.name = "Snap_Slide_Rig";
   setPosKeys2D(rig, [[5, -320, 360], [6, -260, 360], [18, 640, 360]], fps, [[2, 12], [3, 92]], false);
+  var rigLocalCenter = rig.property("ADBE Transform Group").property("ADBE Anchor Point").value;
 
   var hero = tryImportLogo(proj, comp, LOGO_PATH);
   if (hero) {
     hero.name = "Hero_Target";
     var logoFit = centerAndFit(hero, 540, 320, 0.8);
     hero.property("ADBE Transform Group").property("ADBE Scale").setValue([logoFit, logoFit]);
-    setPos(hero, [640, 360]);
     hero.motionBlur = true;
     hero.parent = rig;
+    setPos(hero, rigLocalCenter);
   } else {
     var card = comp.layers.addShape();
     card.name = "Hero_Snap_Card";
@@ -1278,9 +1376,9 @@ ${logoLine}
     cr.property("ADBE Vector Rect Size").setValue([520, 220]);
     cr.property("ADBE Vector Rect Roundness").setValue(24);
     cg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(${accentRgb});
-    setPos(card, [640, 360]);
     card.motionBlur = true;
     card.parent = rig;
+    setPos(card, rigLocalCenter);
 
     var txt = comp.layers.addText("${safeText}");
     txt.name = "Hero_Target";
@@ -1298,9 +1396,9 @@ ${logoLine}
     sc.setValue([tFit, tFit]);
     sc.expression =
       'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(460 / r.width, 170 / r.height) * 100) : 100; [s, s];';
-    setPos(txt, [640, 360]);
     txt.motionBlur = true;
     txt.parent = rig;
+    setPos(txt, rigLocalCenter);
   }
 
   comp.openInViewer();
