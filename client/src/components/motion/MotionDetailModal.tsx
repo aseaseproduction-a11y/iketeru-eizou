@@ -43,6 +43,7 @@ import MotionPreviewCanvas, {
   PREVIEW_TOTAL_FRAMES,
 } from "./MotionPreviewCanvas";
 import ExtendedDomainCanvas from "./ExtendedDomainCanvas";
+import OverheadSchematicCanvas from "./OverheadSchematicCanvas";
 
 interface MotionDetailModalProps {
   card: MotionCardItem | null;
@@ -489,6 +490,7 @@ export default function MotionDetailModal({
     fovDeg: 40,
   });
   const [backstageView, setBackstageView] = useState<boolean>(false);
+  const [stageLayout, setStageLayout] = useState<"dual" | "camera" | "overhead">("dual");
   const [backstageOrbit, setBackstageOrbit] = useState<{ yaw: number; pitch: number }>({
     yaw: 0,
     pitch: 0,
@@ -597,7 +599,7 @@ export default function MotionDetailModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl rounded-2xl border border-white/15 bg-[oklch(0.13_0.008_285)] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
+        className="w-full max-w-5xl rounded-2xl border border-white/15 bg-[oklch(0.13_0.008_285)] shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
@@ -634,11 +636,65 @@ export default function MotionDetailModal({
 
         {/* Scrollable body */}
         <div className="overflow-y-auto p-5 space-y-5 flex-1">
-          {/* Interactive abstract preview stage + speed/frame scrub + 3D Backstage / Light Lab */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div className="lg:col-span-3 space-y-2">
+          {/* Interactive abstract preview stage + synced Overhead Schematic + speed/frame scrub */}
+          {(() => {
+            const hasOverhead =
+              card.domain === "light_look" ||
+              card.domain === "3d_camera" ||
+              card.domain === "live_edit";
+            const showDual = hasOverhead && stageLayout === "dual";
+            const showOverheadOnly = hasOverhead && stageLayout === "overhead";
+            return (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div className={`${hasOverhead ? "lg:col-span-8" : "lg:col-span-7"} space-y-2`}>
+              {hasOverhead && (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1 p-0.5 rounded-lg bg-white/5 border border-white/10 text-[10px]">
+                    <button
+                      type="button"
+                      onClick={() => setStageLayout("dual")}
+                      className={`px-2 py-1 rounded font-bold transition-colors ${
+                        stageLayout === "dual"
+                          ? "bg-sky-400 text-black"
+                          : "text-white/75 hover:text-white"
+                      }`}
+                    >
+                      📐 2画面同時（仕上がり＋俯瞰図）
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStageLayout("camera")}
+                      className={`px-2 py-1 rounded font-bold transition-colors ${
+                        stageLayout === "camera"
+                          ? "bg-cinematic-red text-white"
+                          : "text-white/75 hover:text-white"
+                      }`}
+                    >
+                      🎬 仕上がり視点
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStageLayout("overhead")}
+                      className={`px-2 py-1 rounded font-bold transition-colors ${
+                        stageLayout === "overhead"
+                          ? "bg-amber-400 text-black"
+                          : "text-white/75 hover:text-white"
+                      }`}
+                    >
+                      🗺️ 全体俯瞰図のみ
+                    </button>
+                  </div>
+                  <span className="text-[10px] text-sky-300/80 font-mono">
+                    TOP VIEW 同期中 (f:{String(currentFrame).padStart(2, "0")})
+                  </span>
+                </div>
+              )}
+
+              <div className={showDual ? "grid grid-cols-1 sm:grid-cols-2 gap-2.5" : ""}>
               <div
                 className={`relative rounded-xl overflow-hidden border border-white/15 bg-[#0c0f17] ${
+                  showOverheadOnly ? "hidden" : ""
+                } ${
                   card.domain === "3d_camera" && backstageView ? "cursor-grab active:cursor-grabbing" : ""
                 }`}
                 onMouseDown={(e) => {
@@ -711,10 +767,22 @@ export default function MotionDetailModal({
                         backstageView ? "bg-amber-400 text-black" : "text-white/70 hover:text-white"
                       }`}
                     >
-                      <Compass className="w-3 h-3" /> 舞台裏ビュー
+                      <Compass className="w-3 h-3" /> 3D舞台裏
                     </button>
                   </div>
                 )}
+              </div>
+
+              {hasOverhead && (showDual || showOverheadOnly) && (
+                <div className="relative">
+                  <OverheadSchematicCanvas
+                    techniqueId={card.id}
+                    domain={card.domain}
+                    frame={manualFrame ?? currentFrame}
+                    labParams={labParams}
+                  />
+                </div>
+              )}
               </div>
 
               {/* Interactive Parameter Lab for 3D, Light/Color, Live-Action & Audio domains */}
@@ -929,7 +997,7 @@ export default function MotionDetailModal({
             </div>
 
             {/* Right summary & add-to-tray box */}
-            <div className="lg:col-span-2 flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+            <div className={`${hasOverhead ? "lg:col-span-4" : "lg:col-span-5"} flex flex-col justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-4`}>
               <div className="space-y-3">
                 <div>
                   <p className="text-[11px] text-muted-foreground mb-1">感触（オノマトペ）</p>
@@ -1035,6 +1103,8 @@ export default function MotionDetailModal({
               </div>
             </div>
           </div>
+            );
+          })()}
 
           {/* Detail Tabs */}
           <div className="border-b border-white/10 flex items-center gap-2">
