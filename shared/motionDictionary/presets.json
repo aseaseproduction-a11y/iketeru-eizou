@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-5-verified-plus-phase3-typo-3-reproduced",
+  "generated_from": "presets-5-verified-plus-phase3-typo3-plus-phase4-motion4-reproduced",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -401,6 +401,161 @@
       },
       "feel_tags": ["suu", "fuwa"],
       "notes": "Reproduced v1 (AE 2027): b2_14 実測に基づく字形幅不変トラッキング収縮。"
+    },
+    {
+      "preset_id": "preset.snap_slide.easeout_12f",
+      "preset_rev": 1,
+      "technique_id": "tech.snap_slide",
+      "name_ja": "スナップスライド（急減速ピタ止め 12f）",
+      "source_occurrence_id": "synthetic_procraft_snap_slide_v1",
+      "source_review_id": "phase4_snap_slide_v1",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 12f = 400ms、モーションブラー有効）。5f画面外→18f中央着地（実測中心X=640.37px、反動ゼロ）。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase4_motion_presets_v1/phase4_motion_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_07_SnapSlide_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase4_motion_presets_v1/sheet_07_snap_slide.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 400,
+      "render_fps": 30,
+      "duration_frames": 12,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_07_SnapSlide_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase4_motion_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_07_SnapSlide_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "offscreen_frame": 5,
+        "settled_frame": 18,
+        "settled_center_x_px": 640.37,
+        "motion_blur_enabled": true
+      },
+      "feel_tags": ["byun", "pita"],
+      "notes": "Reproduced v1 (AE 2027): 画面外から高速進入し、反動なしで中央へピタ止めするスナップスライド。"
+    },
+    {
+      "preset_id": "preset.impact_punch.scale_rot_10f",
+      "preset_rev": 1,
+      "technique_id": "tech.impact_punch",
+      "name_ja": "インパクトパンチ（急拡大＋微回転→同画角復帰 10f）",
+      "source_occurrence_id": "synthetic_procraft_impact_punch_v1",
+      "source_review_id": "phase4_impact_punch_v1",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 10f = 333ms）。静止幅531px(9f)→ピーク648px(11f / 122.03%＋微回転)→復帰531px(20f / 9f比較MAD=0.0032)。同一画角・対象への完全復帰を確認（b2_24負例条件クリア）。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase4_motion_presets_v1/phase4_motion_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_08_ImpactPunch_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase4_motion_presets_v1/sheet_08_impact_punch.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 333,
+      "render_fps": 30,
+      "duration_frames": 10,
+      "comp_start_frame": 10,
+      "ae_comp_name": "Preset_08_ImpactPunch_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase4_motion_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_08_ImpactPunch_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "rest_width_px": 531,
+        "peak_width_px": 648,
+        "peak_ratio_pct": 122.03,
+        "return_frame_mad_vs_rest": 0.0032
+      },
+      "feel_tags": ["don", "pita"],
+      "notes": "Reproduced v1 (AE 2027): 急拡大＋微回転後に同一対象・同一画角へ完全復帰するインパクトパンチ。"
+    },
+    {
+      "preset_id": "preset.line_draw.trim_18f",
+      "preset_rev": 1,
+      "technique_id": "tech.line_draw",
+      "name_ja": "線画の描き起こし（Trim Paths 18f）",
+      "source_occurrence_id": "synthetic_procraft_line_draw_v1",
+      "source_review_id": "phase4_line_draw_v1",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 18f = 600ms）。ADBE Vector Filter - Trim (End 0% -> 100%) で5f完全非表示→24f完全描画(21,227px)まで単調増加を確認。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase4_motion_presets_v1/phase4_motion_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_09_LineDraw_Trim_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase4_motion_presets_v1/sheet_09_line_draw.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 600,
+      "render_fps": 30,
+      "duration_frames": 18,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_09_LineDraw_Trim_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase4_motion_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_09_LineDraw_Trim_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "empty_frame": 5,
+        "complete_frame": 24,
+        "full_stroke_px": 21227,
+        "monotonic_growth_ok": true
+      },
+      "feel_tags": ["suu"],
+      "notes": "Reproduced v1 (AE 2027): シェイプレイヤー＋パスのトリミングによる基本線画描き起こし。"
+    },
+    {
+      "preset_id": "preset.beat_pulse.bpm120_4beat",
+      "preset_rev": 1,
+      "technique_id": "tech.beat_pulse",
+      "name_ja": "ビート同期パルス（120 BPM・4拍周期）",
+      "source_occurrence_id": "synthetic_procraft_beat_pulse_v1",
+      "source_review_id": "phase4_beat_pulse_v1",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 120 BPM = 15f周期×4拍 = 60f、無音映像テンプレート）。f6/f21/f36/f51の全4拍で242px→280px(115.7%)→242pxの周期一致を確認（音声実トラック同期は未実測）。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase4_motion_presets_v1/phase4_motion_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_10_BeatPulse_120BPM_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase4_motion_presets_v1/sheet_10_beat_pulse.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 2000,
+      "render_fps": 30,
+      "duration_frames": 60,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_10_BeatPulse_120BPM_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase4_motion_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase4_motion_presets_v1/Preset_10_BeatPulse_120BPM_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "bpm": 120,
+        "beat_interval_frames": 15,
+        "beat_frames": [6, 21, 36, 51],
+        "baseline_width_px": 242,
+        "peak_width_px": 280,
+        "peak_ratio_pct": 115.7,
+        "audio_track_included": false
+      },
+      "feel_tags": ["don", "pon"],
+      "notes": "Reproduced v1 (AE 2027): 120 BPM（15f周期）の視覚パルス4拍テンプレート（音声同期検証は別工程）。"
     }
   ]
 }

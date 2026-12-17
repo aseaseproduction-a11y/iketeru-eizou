@@ -512,6 +512,10 @@ const PUBLIC_BUNDLED_PRESET_MP4S = new Set([
   "Preset_04_CharStagger_AccelDecel_v1.mp4",
   "Preset_05_TextMaskSlide_FixedMatte_v1.mp4",
   "Preset_06_TrackingSpread_Center_v1.mp4",
+  "Preset_07_SnapSlide_v1.mp4",
+  "Preset_08_ImpactPunch_v1.mp4",
+  "Preset_09_LineDraw_Trim_v1.mp4",
+  "Preset_10_BeatPulse_120BPM_v1.mp4",
 ]);
 
 export function resolveLocalPresetVideoUrl(reproducedMp4?: string): string | null {
