@@ -535,6 +535,59 @@ export function buildVideoThumbnailFallback(videoId: string, dbThumb?: string | 
   return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
 }
 
+/** Build an official muted autoplay-loop embed URL for YouTube or Vimeo at a specific time span. */
+export function buildAutoplayEmbedUrl(
+  videoId: string,
+  opts: {
+    startSec?: number | null;
+    endSec?: number | null;
+    dbEmbedUrl?: string | null;
+    dbVideoUrl?: string | null;
+    backgroundMode?: boolean;
+  } = {}
+): string | null {
+  const id = (videoId || "").trim();
+  if (!id) return null;
+  const start = Math.max(0, Math.floor(opts.startSec ?? 0));
+  const rawEnd = typeof opts.endSec === "number" && opts.endSec > start ? Math.ceil(opts.endSec) : start + 5;
+  const end = Math.max(start + 3, rawEnd);
+  const bg = opts.backgroundMode ?? false;
+
+  const isVimeo =
+    /^\d{6,12}$/.test(id) ||
+    /vimeo\.com/i.test(opts.dbEmbedUrl || "") ||
+    /vimeo\.com/i.test(opts.dbVideoUrl || "");
+
+  if (isVimeo) {
+    // Preserve optional Vimeo privacy hash (?h=...) from dbEmbedUrl if present
+    let base = `https://player.vimeo.com/video/${encodeURIComponent(id)}`;
+    let hashParam = "";
+    if (opts.dbEmbedUrl && /player\.vimeo\.com\/video\//i.test(opts.dbEmbedUrl)) {
+      const [cleanBase, qs] = opts.dbEmbedUrl.split("#")[0].split("?");
+      base = cleanBase;
+      if (qs) {
+        const sp = new URLSearchParams(qs);
+        const h = sp.get("h");
+        if (h) hashParam = `h=${encodeURIComponent(h)}&`;
+      }
+    }
+    const modeParams = bg
+      ? "autoplay=1&muted=1&loop=1&autopause=0&background=1&dnt=1"
+      : "autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0&dnt=1";
+    return `${base}?${hashParam}${modeParams}#t=${start}s`;
+  }
+
+  // Extract YouTube 11-char ID if dbVideoUrl or raw id is YouTube
+  let ytId = id;
+  if (opts.dbVideoUrl) {
+    const m = opts.dbVideoUrl.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    if (m) ytId = m[1];
+  }
+  if (!/^[A-Za-z0-9_-]{8,16}$/.test(ytId)) return null;
+  const controls = bg ? "0" : "1";
+  return `https://www.youtube.com/embed/${encodeURIComponent(ytId)}?autoplay=1&mute=1&controls=${controls}&loop=1&playlist=${encodeURIComponent(ytId)}&start=${start}&end=${end}&modestbranding=1&rel=0&playsinline=1`;
+}
+
 function hexToAeRgb(hex: string): string {
   const clean = hex.replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");

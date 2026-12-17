@@ -25,6 +25,7 @@ import {
 import {
   FEEL_VOCABULARY,
   TRAY_ROLES,
+  buildAutoplayEmbedUrl,
   buildExternalVideoUrl,
   buildVideoThumbnailFallback,
   formatTimeSec,
@@ -68,7 +69,8 @@ function PilotClipPlayer({
   const [speed, setSpeed] = useState<number>(0.5);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [curSec, setCurSec] = useState<number>(0);
-  const [videoError, setVideoError] = useState<boolean>(false);
+  // In production builds, go straight to official autoplay embed (no local cache API)
+  const [videoError, setVideoError] = useState<boolean>(import.meta.env.PROD);
   const [showContactSheet, setShowContactSheet] = useState<boolean>(false);
 
   const occ = item.occurrence ?? null;
@@ -177,7 +179,37 @@ function PilotClipPlayer({
         ) : (() => {
           const thumb = buildVideoThumbnailFallback(item.video_id, matchedVideo?.thumbnail);
           const jumpSec = rev?.span ? rev.span.start_frame / fps : item.clip_window_sec[0] ?? 0;
+          const endSec = rev?.span
+            ? Math.max(jumpSec + 4, rev.span.end_frame_exclusive / fps + 2)
+            : (item.clip_window_sec[1] ?? jumpSec + 6);
+          const embedUrl = buildAutoplayEmbedUrl(item.video_id, {
+            startSec: jumpSec,
+            endSec,
+            dbEmbedUrl: matchedVideo?.embedUrl,
+            dbVideoUrl: matchedVideo?.videoUrl,
+            backgroundMode: false,
+          });
           const extUrl = buildExternalVideoUrl(item.video_id, jumpSec, matchedVideo?.videoUrl);
+          if (embedUrl) {
+            return (
+              <div className="relative w-full aspect-video bg-black overflow-hidden">
+                {thumb && (
+                  <img
+                    src={thumb}
+                    alt={matchedVideo?.title || item.video_id}
+                    className="absolute inset-0 w-full h-full object-cover opacity-30"
+                  />
+                )}
+                <iframe
+                  src={embedUrl}
+                  title={matchedVideo?.title || item.video_id}
+                  allow="autoplay; encrypted-media; picture-in-picture"
+                  allowFullScreen
+                  className="relative z-10 w-full h-full border-0"
+                />
+              </div>
+            );
+          }
           return (
             <div className="relative w-full aspect-video flex flex-col items-center justify-center p-4 text-center bg-black/85 overflow-hidden">
               {thumb && (
@@ -1264,14 +1296,35 @@ export default function MotionDetailModal({
                     </span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {card.dailyQueueCandidates.map((dq) => {
+                    {card.dailyQueueCandidates.map((dq, idx) => {
                       const mv = videosById?.get(dq.video_id);
                       const extUrl = buildExternalVideoUrl(dq.video_id, dq.start_sec ?? 0, mv?.videoUrl);
+                      const dqEmbed = idx < 4
+                        ? buildAutoplayEmbedUrl(dq.video_id, {
+                            startSec: dq.start_sec ?? 0,
+                            endSec: dq.end_sec ?? (dq.start_sec ?? 0) + 6,
+                            dbEmbedUrl: mv?.embedUrl,
+                            dbVideoUrl: mv?.videoUrl,
+                            backgroundMode: false,
+                          })
+                        : null;
                       return (
                         <div
                           key={`${dq.video_id}_${dq.cut_index}`}
-                          className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-1.5 text-xs"
+                          className="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden text-xs"
                         >
+                          {dqEmbed && (
+                            <div className="relative w-full aspect-video bg-black">
+                              <iframe
+                                src={dqEmbed}
+                                title={mv?.title || dq.video_title || dq.video_id}
+                                allow="autoplay; encrypted-media; picture-in-picture"
+                                allowFullScreen
+                                className="w-full h-full border-0"
+                              />
+                            </div>
+                          )}
+                          <div className="p-3 space-y-1.5">
                           <div className="flex items-center justify-between gap-2">
                             <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[10px] font-bold">
                               {dq.technique_rating || "A"} · score {dq.score}
@@ -1300,6 +1353,7 @@ export default function MotionDetailModal({
                           <p className="text-[11px] text-muted-foreground line-clamp-1">
                             {mv?.title || dq.video_title}
                           </p>
+                          </div>
                         </div>
                       );
                     })}

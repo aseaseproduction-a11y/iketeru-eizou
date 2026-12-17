@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
   Sparkles,
@@ -27,8 +27,10 @@ import {
   MOTION_DOMAINS,
   NEW_TECHNIQUE_PROPOSALS,
   TRAY_PRESET_RECIPES,
+  buildAutoplayEmbedUrl,
   buildVideoThumbnailFallback,
   formatTimeSec,
+  type DailyQueueCandidate,
   type MotionCardItem,
   type MotionDomainId,
   type PilotCandidateItem,
@@ -68,47 +70,102 @@ const DOMAIN_BADGE_CLASS: Record<MotionDomainId, string> = {
 
 function RealSampleCardPreview({
   sample,
+  dailyFallback,
   matchedVideo,
+  forceActive,
 }: {
-  sample: PilotCandidateItem;
+  sample?: PilotCandidateItem;
+  dailyFallback?: DailyQueueCandidate;
   matchedVideo?: Video;
+  forceActive?: boolean;
 }) {
-  const [failed, setFailed] = useState(false);
-  const fps = sample.source_fps || 30;
-  const startSec = sample.occurrence?.review.span
-    ? sample.occurrence.review.span.start_frame / fps
-    : sample.clip_window_sec[0] ?? 0;
-  const thumb = buildVideoThumbnailFallback(sample.video_id, matchedVideo?.thumbnail);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
+  const [localFailed, setLocalFailed] = useState<boolean>(import.meta.env.PROD || !sample);
 
-  if (!failed) {
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]) setInView(entries[0].isIntersecting);
+      },
+      { rootMargin: "80px", threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const videoId = sample?.video_id ?? dailyFallback?.video_id ?? "";
+  const title = matchedVideo?.title || sample?.video_title || dailyFallback?.video_title || videoId;
+  const fps = sample?.source_fps || 30;
+  const startSec = sample
+    ? sample.occurrence?.review.span
+      ? sample.occurrence.review.span.start_frame / fps
+      : sample.clip_window_sec[0] ?? 0
+    : dailyFallback?.start_sec ?? 0;
+  const endSec = sample
+    ? sample.occurrence?.review.span
+      ? Math.max(startSec + 4, sample.occurrence.review.span.end_frame_exclusive / fps + 2)
+      : sample.clip_window_sec[1] ?? startSec + 6
+    : dailyFallback?.end_sec ?? startSec + 6;
+  const thumb = buildVideoThumbnailFallback(videoId, matchedVideo?.thumbnail);
+  const embedUrl = buildAutoplayEmbedUrl(videoId, {
+    startSec,
+    endSec,
+    dbEmbedUrl: matchedVideo?.embedUrl,
+    dbVideoUrl: matchedVideo?.videoUrl,
+    backgroundMode: true,
+  });
+
+  if (sample && !localFailed) {
     return (
-      <video
-        src={`${sample.media_base_url || "/api/local-motion-pilot"}/${sample.clip_rel_path}`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        onError={() => setFailed(true)}
-        className="block w-full aspect-video object-cover bg-black"
-      />
+      <div ref={containerRef} className="relative w-full aspect-video bg-black overflow-hidden">
+        <video
+          src={`${sample.media_base_url || "/api/local-motion-pilot"}/${sample.clip_rel_path}`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          onError={() => setLocalFailed(true)}
+          className="block w-full h-full object-cover bg-black"
+        />
+      </div>
     );
   }
+
+  const shouldPlayEmbed = Boolean(embedUrl && (inView || forceActive));
   return (
-    <div className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
+    <div
+      ref={containerRef}
+      className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center"
+    >
       {thumb ? (
         <img
           src={thumb}
-          alt={matchedVideo?.title || sample.video_id}
-          className="w-full h-full object-cover opacity-85"
+          alt={title}
+          className="absolute inset-0 w-full h-full object-cover opacity-80"
         />
       ) : (
-        <span className="text-[11px] text-white/60 font-mono">{sample.video_id}</span>
+        <span className="text-[11px] text-white/60 font-mono">{videoId}</span>
       )}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-2 py-1.5 flex items-center justify-between text-[10px]">
-        <span className="text-white/90 truncate max-w-[70%]">
-          {matchedVideo?.title || sample.video_title || sample.video_id}
+      {shouldPlayEmbed && embedUrl && (
+        <iframe
+          src={embedUrl}
+          title={title}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          loading="lazy"
+          className="absolute inset-0 w-full h-full border-0 pointer-events-none scale-[1.06]"
+        />
+      )}
+      <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 py-1 flex items-center justify-between text-[10px] pointer-events-none">
+        <span className="text-white/95 truncate max-w-[72%] drop-shadow">{title}</span>
+        <span className="font-mono text-amber-300 flex-shrink-0 drop-shadow">
+          {formatTimeSec(startSec)}〜
         </span>
-        <span className="font-mono text-amber-300 flex-shrink-0">{formatTimeSec(startSec)}</span>
       </div>
     </div>
   );
@@ -640,9 +697,12 @@ export default function MotionLibrary({
           const playing = playbackMode === "auto" || hoveredCardId === card.id;
           const added = isInTray(card.id);
           const inCompare = compareIds.includes(card.id);
-          const verifiedSample = card.pilotCandidates.find(
-            (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
-          );
+          const verifiedSample =
+            card.pilotCandidates.find(
+              (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
+            ) ?? card.pilotCandidates.find((p) => p.occurrence?.review.verdict === "present");
+          const topDailyCandidate = card.dailyQueueCandidates[0];
+          const realVideoId = verifiedSample?.video_id ?? topDailyCandidate?.video_id;
           const verifiedCount = card.pilotCandidates.filter(
             (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
           ).length;
@@ -658,10 +718,12 @@ export default function MotionLibrary({
               {/* Preview stage (Abstract 2D / 3D / Light OR Real Verified Video Clip) */}
               <div className="relative p-2 pb-0">
                 <div className="relative rounded-lg overflow-hidden border border-white/10">
-                  {cardVisualMode === "real" && verifiedSample ? (
+                  {cardVisualMode === "real" && (verifiedSample || topDailyCandidate) ? (
                     <RealSampleCardPreview
                       sample={verifiedSample}
-                      matchedVideo={videosById?.get(verifiedSample.video_id)}
+                      dailyFallback={topDailyCandidate}
+                      matchedVideo={realVideoId ? videosById?.get(realVideoId) : undefined}
+                      forceActive={hoveredCardId === card.id}
                     />
                   ) : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
                     <ExtendedDomainCanvas
