@@ -516,6 +516,10 @@ const PUBLIC_BUNDLED_PRESET_MP4S = new Set([
   "Preset_08_ImpactPunch_v1.mp4",
   "Preset_09_LineDraw_Trim_v1.mp4",
   "Preset_10_BeatPulse_120BPM_v1.mp4",
+  "Preset_11_PanelExpand_v1.mp4",
+  "Preset_12_CardCascade_v1.mp4",
+  "Preset_13_WhipPan_v1.mp4",
+  "Preset_14_RadialBurst_v1.mp4",
 ]);
 
 export function resolveLocalPresetVideoUrl(reproducedMp4?: string): string | null {
@@ -644,6 +648,13 @@ const SUPPORTED_CUSTOM_JSX_PRESET_IDS = new Set([
   "preset.overshoot_pop_in.extreme_168",
   "preset.stripe_wipe.rotating_shutter",
   "preset.cam_dolly_push.ae3d_35mm",
+  "preset.char_stagger.accel_decel_18f",
+  "preset.text_mask_slide.fixed_matte_7f",
+  "preset.tracking_spread.center_contract_54f",
+  "preset.snap_slide.easeout_12f",
+  "preset.impact_punch.scale_rot_10f",
+  "preset.line_draw.trim_18f",
+  "preset.beat_pulse.bpm120_4beat",
 ]);
 
 export function canExportCustomAeJsx(preset: MotionPresetItem): boolean {
@@ -702,6 +713,46 @@ export function generateCustomAeJsx(
       try { p.dimensionsSeparated = false; } catch (e) {}
     }
     return p;
+  }
+  function setPosKeys2D(layer, keys, fps, easePairs, linearAll) {
+    var p = getUnseparatedPos(layer);
+    var k;
+    if (p.dimensionsSeparated) {
+      var t = layer.property("ADBE Transform Group");
+      var px = t.property("ADBE Position_0");
+      var py = t.property("ADBE Position_1");
+      for (k = 0; k < keys.length; k++) {
+        px.setValueAtTime(keys[k][0] / fps, keys[k][1]);
+        py.setValueAtTime(keys[k][0] / fps, keys[k][2]);
+      }
+      if (linearAll) {
+        for (k = 1; k <= keys.length; k++) {
+          px.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+          py.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+        }
+      } else if (easePairs) {
+        for (k = 0; k < easePairs.length; k++) {
+          var e = new KeyframeEase(0, easePairs[k][1]);
+          px.setTemporalEaseAtKey(easePairs[k][0], [e], [e]);
+          py.setTemporalEaseAtKey(easePairs[k][0], [e], [e]);
+        }
+      }
+    } else {
+      for (k = 0; k < keys.length; k++) {
+        p.setValueAtTime(keys[k][0] / fps, [keys[k][1], keys[k][2]]);
+      }
+      if (linearAll) {
+        for (k = 1; k <= keys.length; k++) {
+          p.setSpatialTangentsAtKey(k, [0, 0, 0], [0, 0, 0]);
+          p.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+        }
+      } else if (easePairs) {
+        for (k = 0; k < easePairs.length; k++) {
+          var ep = new KeyframeEase(0, easePairs[k][1]);
+          p.setTemporalEaseAtKey(easePairs[k][0], [ep], [ep]);
+        }
+      }
+    }
   }
   function centerAndFit(layer, maxW, maxH, sampleTime) {
     var w = 0, h = 0;
@@ -1010,6 +1061,466 @@ ${keyLines}
     sc.expression =
       'var r = sourceRectAtTime(time, false); var fit = (r.width > 0 && r.height > 0) ? Math.min(1, Math.min(1040 / r.width, 520 / r.height)) : 1; [value[0] * fit, value[1] * fit];';
   }
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.char_stagger.accel_decel_18f") {
+    const singleLine = rawText.replace(/[\r\n]+/g, " ").trim() || "MOTION";
+    const chars = Array.from(singleLine).slice(0, 16);
+    const baseOnsets = [0, 1, 2, 4, 6, 9];
+    const onsets = chars.map((_, idx) => {
+      if (idx < baseOnsets.length) return baseOnsets[idx];
+      return Math.round(9 + (idx - 5) * 2.5);
+    });
+    const charLiterals = chars.map((c) => `"${escapeEs3String(c)}"`).join(", ");
+    const onsetLiterals = onsets.join(", ");
+    const settleF = 6 + onsets[onsets.length - 1] + 8;
+    const durSec = Math.max(2.0, Number(((settleF + 30) / 30).toFixed(2)));
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 18f base, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template; decelerating char stagger preserved)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = ${durSec};
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var lineNull = comp.layers.addNull();
+  lineNull.name = "Line_Drift_Null";
+  setPosKeys2D(lineNull, [[6, 640, 336], [${settleF}, 640, 360]], fps, [[1, 18], [2, 82]], false);
+
+  var chars = [${charLiterals}];
+  var onsets = [${onsetLiterals}];
+  var spacing = Math.min(104, Math.floor(1040 / Math.max(1, chars.length)));
+  var fontSize = Math.min(112, Math.max(44, Math.round(spacing * 1.05)));
+  var startX = -((chars.length - 1) * spacing) / 2;
+  var i;
+  for (i = 0; i < chars.length; i++) {
+    var ch = comp.layers.addText(chars[i]);
+    ch.name = "Char_" + (i + 1);
+    var td = ch.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = fontSize;
+    td.autoLeading = false;
+    td.leading = Math.round(fontSize * 1.25);
+    td.fillColor = ${accentRgb};
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    ch.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    centerAndFit(ch, spacing * 1.15, 220, 0.5);
+    ch.parent = lineNull;
+    var startF = 6 + onsets[i];
+    ch.inPoint = startF / fps;
+    var cx = startX + i * spacing;
+    setPosKeys2D(ch, [[startF, cx, -26], [startF + 6, cx, 0]], fps, [[1, 15], [2, 80]], false);
+    var op = ch.property("ADBE Transform Group").property("ADBE Opacity");
+    op.setValueAtTime(startF / fps, 15);
+    op.setValueAtTime((startF + 3) / fps, 100);
+  }
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.text_mask_slide.fixed_matte_7f") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (25fps / 7f = 280ms, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template; fixed bottom matte Y=414 preserved)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 25;
+  var dur = 2.0;
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var guide = comp.layers.addShape();
+  guide.name = "Baseline_Guide";
+  var gg = guide.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  gg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([640, 2]);
+  gg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(${accentRgb});
+  guide.property("ADBE Transform Group").property("ADBE Opacity").setValue(55);
+  setPos(guide, [640, 416]);
+
+  var txt = comp.layers.addText("${safeText}");
+  txt.name = "Hero_Target";
+  var td = txt.property("ADBE Text Properties").property("ADBE Text Document").value;
+  td.fontSize = 110;
+  td.autoLeading = false;
+  td.leading = 138;
+  td.fillColor = ${accentRgb};
+  td.justification = ParagraphJustification.CENTER_JUSTIFY;
+  txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+  var fit = centerAndFit(txt, 1020, 128, 1.0);
+  txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+    'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+  var sc = txt.property("ADBE Transform Group").property("ADBE Scale");
+  sc.setValue([fit, fit]);
+  sc.expression =
+    'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(1020 / r.width, 128 / r.height) * 100) : 100; [s, s];';
+
+  var matte = comp.layers.addShape();
+  matte.name = "Fixed_Reveal_Matte";
+  var mg = matte.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  mg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([1140, 174]);
+  mg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue([1, 1, 1]);
+  setPos(matte, [640, 327]);
+
+  if (typeof txt.setTrackMatte === "function") {
+    txt.setTrackMatte(matte, TrackMatteType.ALPHA);
+    matte.enabled = false;
+  } else {
+    matte.moveBefore(txt);
+    txt.trackMatteType = TrackMatteType.ALPHA;
+  }
+
+  var yKeys = [
+    [5, 640, 485],
+    [6, 640, 444],
+    [7, 640, 404],
+    [8, 640, 380],
+    [9, 640, 369],
+    [10, 640, 363],
+    [11, 640, 361],
+    [12, 640, 360]
+  ];
+  setPosKeys2D(txt, yKeys, fps, null, true);
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.tracking_spread.center_contract_54f") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 54f = 1800ms, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template; constant glyph width via Text Animator)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 3.0;
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var txt = comp.layers.addText("${safeText}");
+  txt.name = "Hero_Target";
+  var td = txt.property("ADBE Text Properties").property("ADBE Text Document").value;
+  td.fontSize = 62;
+  td.autoLeading = false;
+  td.leading = 78;
+  td.fillColor = ${accentRgb};
+  td.justification = ParagraphJustification.CENTER_JUSTIFY;
+  txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+
+  var anim = txt.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");
+  var trk = anim.property("ADBE Text Animator Properties").addProperty("ADBE Text Tracking Amount");
+  trk.setValueAtTime(6 / fps, 52);
+  trk.setValueAtTime(59 / fps, 0);
+  trk.setTemporalEaseAtKey(1, [new KeyframeEase(0, 14)], [new KeyframeEase(0, 14)]);
+  trk.setTemporalEaseAtKey(2, [new KeyframeEase(0, 86)], [new KeyframeEase(0, 86)]);
+
+  var fit = centerAndFit(txt, 1140, 420, 6 / fps);
+  txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+    'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+  var sc = txt.property("ADBE Transform Group").property("ADBE Scale");
+  sc.setValue([fit, fit]);
+  sc.expression =
+    'var r = sourceRectAtTime(6 / 30, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(1140 / r.width, 420 / r.height) * 100) : 100; [s, s];';
+  setPos(txt, [640, 360]);
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.snap_slide.easeout_12f") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 12f = 400ms, Base Render: Verified)
+// Template Status: Custom text/logo/color variant (unrendered template; sharp brake slide-in with motion blur)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 2.0;
+${logoLine}
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.motionBlur = true;
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var rig = comp.layers.addNull();
+  rig.name = "Snap_Slide_Rig";
+  setPosKeys2D(rig, [[5, -320, 360], [6, -260, 360], [18, 640, 360]], fps, [[2, 12], [3, 92]], false);
+
+  var hero = tryImportLogo(proj, comp, LOGO_PATH);
+  if (hero) {
+    hero.name = "Hero_Target";
+    var logoFit = centerAndFit(hero, 540, 320, 0.8);
+    hero.property("ADBE Transform Group").property("ADBE Scale").setValue([logoFit, logoFit]);
+    setPos(hero, [640, 360]);
+    hero.motionBlur = true;
+    hero.parent = rig;
+  } else {
+    var card = comp.layers.addShape();
+    card.name = "Hero_Snap_Card";
+    var cg = card.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+    var cr = cg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect");
+    cr.property("ADBE Vector Rect Size").setValue([520, 220]);
+    cr.property("ADBE Vector Rect Roundness").setValue(24);
+    cg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(${accentRgb});
+    setPos(card, [640, 360]);
+    card.motionBlur = true;
+    card.parent = rig;
+
+    var txt = comp.layers.addText("${safeText}");
+    txt.name = "Hero_Target";
+    var td = txt.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = 86;
+    td.autoLeading = false;
+    td.leading = 108;
+    td.fillColor = ${accentLum > 0.65 ? "[0.060, 0.075, 0.110]" : "[0.960, 0.970, 0.990]"};
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    var tFit = centerAndFit(txt, 460, 170, 0.8);
+    txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+    var sc = txt.property("ADBE Transform Group").property("ADBE Scale");
+    sc.setValue([tFit, tFit]);
+    sc.expression =
+      'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(460 / r.width, 170 / r.height) * 100) : 100; [s, s];';
+    setPos(txt, [640, 360]);
+    txt.motionBlur = true;
+    txt.parent = rig;
+  }
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.impact_punch.scale_rot_10f") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 10f = 333ms, Scale 118% / -3.5deg, Base Render: Verified)
+// Template Status: Custom text/logo/color variant (unrendered template; exact framing return preserved)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 2.0;
+${logoLine}
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var rig = comp.layers.addNull();
+  rig.name = "Impact_Rig_Null";
+  setPos(rig, [640, 360]);
+
+  var frame = comp.layers.addShape();
+  frame.name = "Hero_Grid_Frame";
+  var fg = frame.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  fg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([560, 320]);
+  var fs = fg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Stroke");
+  fs.property("ADBE Vector Stroke Color").setValue(${accentRgb});
+  fs.property("ADBE Vector Stroke Width").setValue(10);
+  setPos(frame, [640, 360]);
+  frame.parent = rig;
+
+  var hero = tryImportLogo(proj, comp, LOGO_PATH);
+  if (hero) {
+    hero.name = "Hero_Target";
+    var logoFit = centerAndFit(hero, 480, 250, 0.5);
+    hero.property("ADBE Transform Group").property("ADBE Scale").setValue([logoFit, logoFit]);
+    setPos(hero, [640, 360]);
+    hero.parent = rig;
+  } else {
+    hero = comp.layers.addText("${safeText}");
+    hero.name = "Hero_Target";
+    var td = hero.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = 96;
+    td.autoLeading = false;
+    td.leading = 120;
+    td.fillColor = [0.95, 0.96, 0.98];
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    hero.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    var tFit = centerAndFit(hero, 480, 240, 0.5);
+    hero.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+    var hSc = hero.property("ADBE Transform Group").property("ADBE Scale");
+    hSc.setValue([tFit, tFit]);
+    hSc.expression =
+      'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(480 / r.width, 240 / r.height) * 100) : 100; [s, s];';
+    setPos(hero, [640, 360]);
+    hero.parent = rig;
+  }
+
+  var sc = rig.property("ADBE Transform Group").property("ADBE Scale");
+  var rot = rig.property("ADBE Transform Group").property("ADBE Rotate Z");
+  var punchKeys = [
+    [10, 100.0, 0.0],
+    [11, 118.0, -3.5],
+    [13, 109.0, -1.2],
+    [16, 102.5, 0.4],
+    [20, 100.0, 0.0]
+  ];
+  var i;
+  for (i = 0; i < punchKeys.length; i++) {
+    sc.setValueAtTime(punchKeys[i][0] / fps, [punchKeys[i][1], punchKeys[i][1]]);
+    rot.setValueAtTime(punchKeys[i][0] / fps, punchKeys[i][2]);
+  }
+  for (i = 1; i <= punchKeys.length; i++) {
+    sc.setInterpolationTypeAtKey(i, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+    rot.setInterpolationTypeAtKey(i, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  }
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.line_draw.trim_18f") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 18f = 600ms, Trim Paths 0->100%, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template; monotonic Trim Paths stroke draw)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 2.0;
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var line = comp.layers.addShape();
+  line.name = "Hero_Line_Draw";
+  var g = line.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  var pathProp = g.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Group").property("ADBE Vector Shape");
+  var sh = new Shape();
+  sh.vertices = [[-260, -140], [260, -140], [260, 140], [-260, 140], [-260, -140]];
+  sh.closed = false;
+  pathProp.setValue(sh);
+  var st = g.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Stroke");
+  st.property("ADBE Vector Stroke Color").setValue(${accentRgb});
+  st.property("ADBE Vector Stroke Width").setValue(14);
+  st.property("ADBE Vector Stroke Line Cap").setValue(2);
+  st.property("ADBE Vector Stroke Line Join").setValue(2);
+  var trim = g.property("ADBE Vectors Group").addProperty("ADBE Vector Filter - Trim");
+  var endP = trim.property("ADBE Vector Trim End");
+  endP.setValueAtTime(5 / fps, 0);
+  endP.setValueAtTime(6 / fps, 0);
+  endP.setValueAtTime(24 / fps, 100);
+  endP.setTemporalEaseAtKey(2, [new KeyframeEase(0, 25)], [new KeyframeEase(0, 25)]);
+  endP.setTemporalEaseAtKey(3, [new KeyframeEase(0, 82)], [new KeyframeEase(0, 82)]);
+  setPos(line, [640, 360]);
+
+  var txt = comp.layers.addText("${safeText}");
+  txt.name = "Hero_Target";
+  var td = txt.property("ADBE Text Properties").property("ADBE Text Document").value;
+  td.fontSize = 72;
+  td.autoLeading = false;
+  td.leading = 90;
+  td.fillColor = [0.95, 0.96, 0.98];
+  td.justification = ParagraphJustification.CENTER_JUSTIFY;
+  txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+  var tFit = centerAndFit(txt, 460, 220, 1.0);
+  txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+    'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+  var sc = txt.property("ADBE Transform Group").property("ADBE Scale");
+  sc.setValue([tFit, tFit]);
+  sc.expression =
+    'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(460 / r.width, 220 / r.height) * 100) : 100; [s, s];';
+  setPos(txt, [640, 360]);
+  var op = txt.property("ADBE Transform Group").property("ADBE Opacity");
+  op.setValueAtTime(14 / fps, 0);
+  op.setValueAtTime(22 / fps, 100);
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  if (preset.preset_id === "preset.beat_pulse.bpm120_4beat") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 120 BPM = 15f interval x 4 beats, Scale 116%, Base Render: Verified Visual-Only)
+// Template Status: Custom text/logo/color variant (unrendered silent visual pulse template; align to 120 BPM audio track in edit)
+// Requested Accent: ${opts.accentHex || "#e53935"} (${accentRgb}) | BG: ${opts.bgHex || "#0c0f17"} (${bgRgb})
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+${commonHelpers}
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 2.5;
+${logoLine}
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1280, 720, 1.0, dur);
+
+  var rig = comp.layers.addNull();
+  rig.name = "Beat_Pulse_Rig";
+  setPos(rig, [640, 360]);
+
+  var hero = tryImportLogo(proj, comp, LOGO_PATH);
+  if (hero) {
+    hero.name = "Hero_Target";
+    var logoFit = centerAndFit(hero, 420, 300, 0.5);
+    hero.property("ADBE Transform Group").property("ADBE Scale").setValue([logoFit, logoFit]);
+    setPos(hero, [640, 360]);
+    hero.parent = rig;
+  } else {
+    var orb = comp.layers.addShape();
+    orb.name = "Hero_Beat_Orb";
+    var og = orb.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+    og.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Ellipse").property("ADBE Vector Ellipse Size").setValue([280, 280]);
+    og.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue(${accentRgb});
+    setPos(orb, [640, 360]);
+    orb.parent = rig;
+
+    var txt = comp.layers.addText("${safeText}");
+    txt.name = "Hero_Target";
+    var td = txt.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = 64;
+    td.autoLeading = false;
+    td.leading = 80;
+    td.fillColor = ${accentLum > 0.65 ? "[0.060, 0.075, 0.110]" : "[0.960, 0.970, 0.990]"};
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    txt.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    var tFit = centerAndFit(txt, 220, 160, 0.5);
+    txt.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+    var tSc = txt.property("ADBE Transform Group").property("ADBE Scale");
+    tSc.setValue([tFit, tFit]);
+    tSc.expression =
+      'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(220 / r.width, 160 / r.height) * 100) : 100; [s, s];';
+    setPos(txt, [640, 360]);
+    txt.parent = rig;
+  }
+
+  var sc = rig.property("ADBE Transform Group").property("ADBE Scale");
+  var beats = [6, 21, 36, 51];
+  var i;
+  sc.setValueAtTime(0 / fps, [100, 100]);
+  for (i = 0; i < beats.length; i++) {
+    var bf = beats[i];
+    sc.setValueAtTime((bf - 1) / fps, [100, 100]);
+    sc.setValueAtTime(bf / fps, [116, 116]);
+    sc.setValueAtTime((bf + 2) / fps, [108, 108]);
+    sc.setValueAtTime((bf + 6) / fps, [100, 100]);
+  }
+  for (i = 1; i <= sc.numKeys; i++) {
+    sc.setInterpolationTypeAtKey(i, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  }
+
   comp.openInViewer();
   app.endUndoGroup();
 })();`;
