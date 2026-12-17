@@ -153,6 +153,7 @@ export default function Home() {
   const [sceneQuery, setSceneQuery] = useState("");
   const [debouncedSceneQuery, setDebouncedSceneQuery] = useState("");
   const [sceneExcludeUnwatched, setSceneExcludeUnwatched] = useState<boolean>(true);
+  const effectiveSceneExcludeUnwatched = user?.role === "admin" ? sceneExcludeUnwatched : true;
   const [sceneExcludeLegacyAnalysis, setSceneExcludeLegacyAnalysis] = useState<boolean>(false);
   const [sceneScoreFilter, setSceneScoreFilter] = useState<SceneScoreFilter>("all");
   const [scenePageLimit, setScenePageLimit] = useState<number>(40);
@@ -183,7 +184,7 @@ export default function Home() {
       query: debouncedSceneQuery,
       limit: scenePageLimit,
       offset: 0,
-      excludeUnwatched: sceneExcludeUnwatched,
+      excludeUnwatched: effectiveSceneExcludeUnwatched,
       excludeLegacyAnalysis: sceneExcludeLegacyAnalysis,
       scoreFilter: sceneScoreFilter,
     },
@@ -196,7 +197,7 @@ export default function Home() {
   );
   const { data: apiSceneKeywordStats } = trpc.scenes.keywordStats.useQuery(
     {
-      excludeUnwatched: sceneExcludeUnwatched,
+      excludeUnwatched: effectiveSceneExcludeUnwatched,
       excludeLegacyAnalysis: sceneExcludeLegacyAnalysis,
       scoreFilter: sceneScoreFilter,
     },
@@ -221,11 +222,11 @@ export default function Home() {
     () =>
       filterFallbackScenes(allScenes, {
         videosById,
-        excludeUnwatched: sceneExcludeUnwatched,
+        excludeUnwatched: effectiveSceneExcludeUnwatched,
         excludeLegacyAnalysis: sceneExcludeLegacyAnalysis,
         scoreFilter: sceneScoreFilter,
       }),
-    [allScenes, videosById, sceneExcludeUnwatched, sceneExcludeLegacyAnalysis, sceneScoreFilter],
+    [allScenes, videosById, effectiveSceneExcludeUnwatched, sceneExcludeLegacyAnalysis, sceneScoreFilter],
   );
 
   const sceneResults: SceneSearchResult[] = useMemo(() => {
@@ -769,15 +770,17 @@ export default function Home() {
                         <option value="uncalibrated_only">未校正のみ</option>
                       </select>
                     </label>
-                    <label className="inline-flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        checked={sceneExcludeUnwatched}
-                        onChange={(e) => setSceneExcludeUnwatched(e.target.checked)}
-                        className="h-3.5 w-3.5 rounded border-white/25 bg-black/50 accent-amber-400"
-                      />
-                      <span>見ずに作られた動画を除外（既定ON）</span>
-                    </label>
+                    {user?.role === "admin" && (
+                      <label className="inline-flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none">
+                        <input
+                          type="checkbox"
+                          checked={sceneExcludeUnwatched}
+                          onChange={(e) => setSceneExcludeUnwatched(e.target.checked)}
+                          className="h-3.5 w-3.5 rounded border-white/25 bg-black/50 accent-amber-400"
+                        />
+                        <span>見ずに作られた動画を除外（管理者確認用）</span>
+                      </label>
+                    )}
                     <label className="inline-flex items-center gap-2 text-xs text-white/80 cursor-pointer select-none">
                       <input
                         type="checkbox"

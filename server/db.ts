@@ -630,7 +630,7 @@ export function buildVideoSceneFilterWhere(params: {
   const whereParams: unknown[] = [];
 
   if (params.excludeUnwatched !== false) {
-    clauses.push("v.analysisObservationScope IS NULL");
+    clauses.push("(v.analysisObservationScope IS NULL OR v.analysisObservationScope IN ('', 'full_watched', 'full_video_watched'))");
   }
 
   if (params.excludeLegacyAnalysis) {

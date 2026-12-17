@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyVideoFilters, buildMetadataFilterOptions, buildProductionFilterOptions, getCategoryMissingCountKey, getCreatorIndexSection, getVideoSearchText, isEizo100Selection, isEizo100YearSelection, isLowAiOverallVideo, isUnavailableVideo, matchesCategoryFilter, matchesMetadataFilter, matchesRatingFilter, matchesSourceFilter, MISSING_FILTER_VALUE, parseSearchQuery, VIDEO_LIST_QUERY_OPTIONS } from "./useVideos";
+import { applyVideoFilters, buildMetadataFilterOptions, buildProductionFilterOptions, getCategoryMissingCountKey, getCreatorIndexSection, getVideoSearchText, isEizo100Selection, isEizo100YearSelection, isLowAiOverallVideo, isUnavailableVideo, isUnwatchedOrUnverifiedVideo, matchesCategoryFilter, matchesMetadataFilter, matchesRatingFilter, matchesSourceFilter, MISSING_FILTER_VALUE, parseSearchQuery, VIDEO_LIST_QUERY_OPTIONS } from "./useVideos";
 import type { FilterState, Video } from "@/lib/types";
 
 describe("parseSearchQuery", () => {
@@ -207,6 +207,48 @@ describe("未入力メタデータフィルター", () => {
     const list = [calLowWithHighOld, calLowNoRank, calHighWithLowOld, calTop];
     expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["cal-high", "cal-top"]);
     expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(4);
+  });
+
+  it("未視聴・未検証は低評価表示ONでも公開一覧から除外し、明示的なfull_watchedは誤除外しない", () => {
+    const mk = (id: string, overrides: Partial<Video>): Video => ({
+      id, platform: "vimeo", title: id, thumbnail: "", videoUrl: `https://vimeo.com/${id}`, embedUrl: "",
+      genres: [], products: [], directions: [], tones: [], allTags: [], purposes: [], expressions: [], toneEmotions: [], toneVisuals: [], toneTechniques: [], productions: [],
+      privateRating: "", aiOverallRating: "", aiDirectionRating: "", aiTechniqueRating: "", aiAnalysis: "", embedStatus: "unknown", embedCheckedAt: "", addedDate: "2026-01-01",
+      ...overrides,
+    });
+    const unwatchedPending = mk("unw-pending", { aiOverallRating: "", analysisObservationScope: "metadata_only_unwatched" });
+    const unwatchedHigh = mk("unw-high", { aiOverallRating: "S+", analysisObservationScope: "metadata_only_unwatched" });
+    const unverifiedShort = mk("unv-short", { aiOverallRating: "A", analysisObservationScope: "triage_unverified_short" });
+    const pendingByStatus = mk("pending-status", {
+      aiOverallRating: "",
+      analysisObservationScope: null,
+      aiScoreBreakdown: { evaluationStatus: "pending_review", isPublic: false } as unknown as Video["aiScoreBreakdown"],
+    });
+    const explicitFullWatched = mk("explicit-full", { aiOverallRating: "A+", analysisObservationScope: "full_watched" });
+    const nullScopeWatched = mk("watched-ok", { aiOverallRating: "A", analysisObservationScope: null });
+    const watchedLow = mk("watched-low", { aiOverallRating: "B", analysisObservationScope: "full_watched" });
+    const filters: FilterState = {
+      search: "", genre: null, product: null, direction: null, tone: null, purpose: null, expression: null, toneEmotion: null, toneVisual: null, toneTechnique: null,
+      production: null, privateRating: null, aiOverallRating: null, aiDirectionRating: null, aiTechniqueRating: null, eizo100Only: false, eizo100Year: null, showUnavailable: false, sort: "newest", favoritesOnly: false,
+    };
+
+    expect(isUnwatchedOrUnverifiedVideo(unwatchedPending)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(unwatchedHigh)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(unverifiedShort)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(pendingByStatus)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(explicitFullWatched)).toBe(false);
+    expect(isUnwatchedOrUnverifiedVideo(nullScopeWatched)).toBe(false);
+    expect(isUnwatchedOrUnverifiedVideo(watchedLow)).toBe(false);
+
+    // isLowAiOverallVideo は未視聴判定と分離されていること
+    expect(isLowAiOverallVideo(unwatchedHigh)).toBe(false);
+    expect(isLowAiOverallVideo(watchedLow)).toBe(true);
+
+    const list = [unwatchedPending, unwatchedHigh, unverifiedShort, pendingByStatus, explicitFullWatched, nullScopeWatched, watchedLow];
+    // 通常一覧: 視聴済みかつB+以上のみ表示
+    expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["explicit-full", "watched-ok"]);
+    // 低評価表示ON: 視聴済みのB以下は表示されるが、未視聴・評価保留は依然として除外される
+    expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true }).map((v) => v.id)).toEqual(["explicit-full", "watched-ok", "watched-low"]);
   });
 
   it("ジャンル・商材・演出・トーンの未入力をカテゴリフィルターとして判定できる", () => {

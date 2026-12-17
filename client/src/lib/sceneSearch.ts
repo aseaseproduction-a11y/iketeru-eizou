@@ -14,6 +14,7 @@ import {
   type KeywordCategory,
   type SceneScoreFilter,
 } from "@shared/sceneSearchMeta";
+import { isUnwatchedAnalysisScope } from "@shared/analysisObservationScope";
 import {
   isV3AnalysisVersion,
   normalizeAnalysisVersion,
@@ -91,7 +92,7 @@ export function filterFallbackScenes(
       };
     })
     .filter((scene) => {
-      if (excludeUnwatched && scene.analysisObservationScope) {
+      if (excludeUnwatched && isUnwatchedAnalysisScope(scene.analysisObservationScope)) {
         return false;
       }
       if (excludeLegacyAnalysis && !isV3AnalysisVersion(scene.analysisVersion)) {

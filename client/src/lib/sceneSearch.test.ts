@@ -108,6 +108,19 @@ describe("sceneSearch technique keywords & categories", () => {
     expect(score83Plus.length + band78To82Count + below78Count).toBe(calibratedOnly.length);
   });
 
+  it("keeps explicit full_watched scenes when excludeUnwatched is true while excluding metadata_only_unwatched", () => {
+    const scopedScenes: SceneItem[] = [
+      { ...sampleScenes[0], analysisObservationScope: "full_watched" },
+      { ...sampleScenes[1], analysisObservationScope: null },
+      { ...sampleScenes[2], analysisObservationScope: "metadata_only_unwatched" },
+      { ...sampleScenes[3], analysisObservationScope: "triage_unverified_short" },
+    ];
+    expect(filterFallbackScenes(scopedScenes, { excludeUnwatched: true }).map((s) => s.id)).toEqual([
+      "v1-0",
+      "v2-0",
+    ]);
+  });
+
   it("filters out legacy scenes when excludeLegacyAnalysis is true", () => {
     const versionedScenes: SceneItem[] = [
       { ...sampleScenes[0], analysisVersion: "v3", analysisGeneratedAt: "2026-11-26T05:29:37.000Z" },
