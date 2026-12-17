@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-4-verified-plus-3-cross-domain-reproduced",
+  "generated_from": "presets-5-verified-plus-phase3-typo-3-reproduced",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -255,15 +255,15 @@
     },
     {
       "preset_id": "preset.audio_case_e.duck_whoosh_14lufs",
-      "preset_rev": 1,
+      "preset_rev": 2,
       "technique_id": "tech.audio_bgm_ducking_voice",
-      "name_ja": "実写CM 3ステム音響（VOダッキング -8.8dB ＋ 10.0s ウッシュ同期 ＋ -14.0 LUFS）",
+      "name_ja": "実写CM 3ステム音響（日本語ナレーションダッキング＋10.0sウッシュ同期＋-14.0 LUFS）",
       "source_occurrence_id": null,
       "source_review_id": null,
-      "status": "Reproduced",
-      "verified_at": null,
-      "verification_summary": "P0 機械監査 PASS（48kHz / 15.0s, integrated_lufs=-14.0, true_peak_dbtp=-1.76, bgm_ducking_db=-8.77, se_sync_error=-0.03f）。VO/BGM/SE 完全分離 WAV 3ステム＋Premiere A1/A2/A3 分離済み。",
-      "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified・納品音源範囲）：FFmpeg ebur128 で WAV -14.0 LUFS / -3.7 dBTP、最終 AAC MP4 -14.0 LUFS / -3.6 dBTP、LRA 1.0 LU、BGM ダッキング -7.45dB（独立窓計測）、10.0s SE 同期誤差 -0.0325f、48kHz Stereo 3ステム完全分離を確認。※ナレーションはローカル日本語TTS合成音声。",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase2_domains_v2/case_e_benchmark_15s_v2.mp4",
       "reference_fps": 30,
       "reference_duration_ms": 15000,
       "render_fps": 30,
@@ -271,22 +271,136 @@
       "implementations": [
         {
           "target": "local_wav_dsp",
-          "status": "Reproduced",
-          "verified_at": null,
-          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/build_p1_p2_benchmarks.py",
-          "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+          "status": "Verified",
+          "verified_at": "2026-12-17",
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/build_phase2_domains_v2.py",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase2_domains_v2/case_e_benchmark_15s_v2.mp4",
           "requires_plugins": []
         }
       ],
       "verification_metrics": {
         "sample_rate": 48000,
-        "integrated_lufs": -14.0,
-        "true_peak_dbtp": -1.76,
-        "bgm_ducking_db": -8.77,
-        "sync_error_frames": -0.03
+        "wav_integrated_lufs": -14.0,
+        "wav_true_peak_dbtp": -3.7,
+        "aac_mp4_integrated_lufs": -14.0,
+        "aac_mp4_true_peak_dbtp": -3.6,
+        "lra_lu": 1.0,
+        "bgm_ducking_db_independent": -7.45,
+        "sync_error_frames": -0.0325
       },
       "feel_tags": ["ban", "pita"],
-      "notes": "Reproduced v1 (3-stem WAV + Soft-Knee Limiter): tech.audio_whoosh_impact_sync / tech.audio_loudness_norm_14lufs 統合ベンチマーク。"
+      "notes": "Verified v2 (3-stem WAV + 4x BS.1770 Limiter + AAC-192k verified): 5件目の Verified Preset。"
+    },
+    {
+      "preset_id": "preset.char_stagger.accel_decel_18f",
+      "preset_rev": 1,
+      "technique_id": "tech.char_stagger",
+      "name_ja": "一文字ずつの連鎖出現（漸増スタッガー 1→1→2→2→3f）",
+      "source_occurrence_id": "occ_rON_9zSnU2k_c1_char_stagger",
+      "source_review_id": "b2_12_char_stagger_r03",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 18f = 600ms）。b2_12 実例準拠の 0/1/2/4/6/9f 漸増スタッガー＋行全体の下方ドリフト着地（f=23）。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase3_typo_presets_v1/phase3_typo_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_04_CharStagger_AccelDecel_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase3_typo_presets_v1/sheet_04_char_stagger.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 600,
+      "render_fps": 30,
+      "duration_frames": 18,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_04_CharStagger_AccelDecel_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase3_typo_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_04_CharStagger_AccelDecel_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "char_onset_frames_relative": [0, 1, 2, 4, 6, 9],
+        "inter_char_gaps_f": [1, 1, 2, 2, 3],
+        "line_settle_frame_relative": 17
+      },
+      "feel_tags": ["pata", "pon"],
+      "notes": "Reproduced v1 (AE 2027): b2_12 実測に基づく漸増間隔文字出現。"
+    },
+    {
+      "preset_id": "preset.text_mask_slide.fixed_matte_7f",
+      "preset_rev": 1,
+      "technique_id": "tech.text_mask_slide",
+      "name_ja": "文字のマスクスライド（固定基準線マット 7f）",
+      "source_occurrence_id": "occ_1067426859_c3_text_mask_slide",
+      "source_review_id": "b2_02_text_mask_slide_r02",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（25fps / 7f = 280ms）。固定 Alpha Track Matte（下端 Y=414px 固定）からの急上昇→静かな着地、基準線下への漏れ 0px を実測確認。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase3_typo_presets_v1/phase3_typo_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_05_TextMaskSlide_FixedMatte_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase3_typo_presets_v1/sheet_05_text_mask_slide.png",
+      "reference_fps": 25,
+      "reference_duration_ms": 280,
+      "render_fps": 25,
+      "duration_frames": 7,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_05_TextMaskSlide_FixedMatte_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase3_typo_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_05_TextMaskSlide_FixedMatte_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "matte_bottom_y_px": 414,
+        "below_matte_leak_px": 0,
+        "active_frames_relative": [0, 6]
+      },
+      "feel_tags": ["suu", "pita"],
+      "notes": "Reproduced v1 (AE 2027): b2_02 実測に基づく 25fps / 7f 固定マスクスライド。"
+    },
+    {
+      "preset_id": "preset.tracking_spread.center_contract_54f",
+      "preset_rev": 1,
+      "technique_id": "tech.tracking_spread",
+      "name_ja": "トラッキング展開・収縮（中央基準 54f）",
+      "source_occurrence_id": "occ_321724102_c3_tracking_spread",
+      "source_review_id": "b2_14_tracking_spread_r02",
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "AE 2027 実機レンダー済み（30fps / 54f = 1800ms）。AE Text Animator Tracking Amount (+52 -> 0) により個別字形幅を保ったまま全幅比 2.193x で中央収縮。独立検品待ち。",
+      "reproduced_aep": "C:/iketeru_local_cache/phase3_typo_presets_v1/phase3_typo_presets_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_06_TrackingSpread_Center_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/phase3_typo_presets_v1/sheet_06_tracking_spread.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1800,
+      "render_fps": 30,
+      "duration_frames": 54,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_06_TrackingSpread_Center_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_phase3_typo_presets_v1.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/phase3_typo_presets_v1/Preset_06_TrackingSpread_Center_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "tracking_start": 52,
+        "tracking_end": 0,
+        "measured_contraction_ratio": 2.193
+      },
+      "feel_tags": ["suu", "fuwa"],
+      "notes": "Reproduced v1 (AE 2027): b2_14 実測に基づく字形幅不変トラッキング収縮。"
     }
   ]
 }
