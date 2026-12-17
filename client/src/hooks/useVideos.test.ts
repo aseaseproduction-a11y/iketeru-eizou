@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyVideoFilters, buildMetadataFilterOptions, buildProductionFilterOptions, getCategoryMissingCountKey, getCreatorIndexSection, getVideoSearchText, isEizo100Selection, isEizo100YearSelection, isLowAiOverallVideo, isUnavailableVideo, matchesCategoryFilter, matchesMetadataFilter, matchesRatingFilter, matchesSourceFilter, MISSING_FILTER_VALUE, parseSearchQuery, VIDEO_LIST_QUERY_OPTIONS } from "./useVideos";
+import { applyVideoFilters, buildMetadataFilterOptions, buildProductionFilterOptions, getCategoryMissingCountKey, getCreatorIndexSection, getVideoSearchText, isEizo100Selection, isEizo100YearSelection, isLowAiOverallVideo, isUnavailableVideo, isUnwatchedOrUnverifiedVideo, matchesCategoryFilter, matchesMetadataFilter, matchesRatingFilter, matchesSourceFilter, MISSING_FILTER_VALUE, parseSearchQuery, VIDEO_LIST_QUERY_OPTIONS } from "./useVideos";
 import type { FilterState, Video } from "@/lib/types";
 
 describe("parseSearchQuery", () => {
@@ -206,6 +206,34 @@ describe("未入力メタデータフィルター", () => {
 
     const list = [calLowWithHighOld, calLowNoRank, calHighWithLowOld, calTop];
     expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["cal-high", "cal-top"]);
+    expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(4);
+  });
+
+  it("未視聴・未検証（analysisObservationScope 非null）は評価ランクや未評価に関わらず既定一覧から除外する", () => {
+    const mk = (id: string, overrides: Partial<Video>): Video => ({
+      id, platform: "vimeo", title: id, thumbnail: "", videoUrl: `https://vimeo.com/${id}`, embedUrl: "",
+      genres: [], products: [], directions: [], tones: [], allTags: [], purposes: [], expressions: [], toneEmotions: [], toneVisuals: [], toneTechniques: [], productions: [],
+      privateRating: "", aiOverallRating: "", aiDirectionRating: "", aiTechniqueRating: "", aiAnalysis: "", embedStatus: "unknown", embedCheckedAt: "", addedDate: "2026-01-01",
+      ...overrides,
+    });
+    const unwatchedPending = mk("unw-pending", { aiOverallRating: "", analysisObservationScope: "metadata_only_unwatched" });
+    const unwatchedHigh = mk("unw-high", { aiOverallRating: "S+", analysisObservationScope: "metadata_only_unwatched" });
+    const unverifiedShort = mk("unv-short", { aiOverallRating: "A", analysisObservationScope: "triage_unverified_short" });
+    const watchedPublic = mk("watched-ok", { aiOverallRating: "A", analysisObservationScope: null });
+    const filters: FilterState = {
+      search: "", genre: null, product: null, direction: null, tone: null, purpose: null, expression: null, toneEmotion: null, toneVisual: null, toneTechnique: null,
+      production: null, privateRating: null, aiOverallRating: null, aiDirectionRating: null, aiTechniqueRating: null, eizo100Only: false, eizo100Year: null, showUnavailable: false, sort: "newest", favoritesOnly: false,
+    };
+
+    expect(isUnwatchedOrUnverifiedVideo(unwatchedPending)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(unwatchedHigh)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(unverifiedShort)).toBe(true);
+    expect(isUnwatchedOrUnverifiedVideo(watchedPublic)).toBe(false);
+    expect(isLowAiOverallVideo(unwatchedPending)).toBe(true);
+    expect(isLowAiOverallVideo(unwatchedHigh)).toBe(true);
+
+    const list = [unwatchedPending, unwatchedHigh, unverifiedShort, watchedPublic];
+    expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["watched-ok"]);
     expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(4);
   });
 

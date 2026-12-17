@@ -186,11 +186,22 @@ export function isUnavailableVideo(video: Video): boolean {
 const HIGH_AI_OVERALL_RATINGS = new Set(["B+", "A-", "A", "A+", "S-", "S", "S+"]);
 
 /**
- * B以下の入力済みAI総合評価を既定では一覧から除外する。未評価は表示対象に残す。
+ * 本編未視聴または未検証の分析スコープ（metadata_only_unwatched / triage_unverified_short 等）を持つ動画を判定する。
+ * 未視聴・未検証作品は通常一覧へ公開しない（評価保留扱い）。
+ */
+export function isUnwatchedOrUnverifiedVideo(video: Video): boolean {
+  return Boolean(video.analysisObservationScope && video.analysisObservationScope.trim());
+}
+
+/**
+ * B以下の入力済みAI総合評価、または未視聴・未検証作品を既定では一覧から除外する。
  * 校正済み動画は校正ランク（または校正スコア換算ランク）で判定し、
  * 未校正動画は aiOverallRating で判定する。
  */
 export function isLowAiOverallVideo(video: Video): boolean {
+  if (isUnwatchedOrUnverifiedVideo(video)) {
+    return true;
+  }
   if (typeof video.calibratedScore === "number" && Number.isFinite(video.calibratedScore)) {
     const calibratedRank = (
       video.calibratedRank?.trim() || scoreToRating(video.calibratedScore)
