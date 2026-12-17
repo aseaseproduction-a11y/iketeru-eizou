@@ -783,11 +783,18 @@ ${logoLine}
     heroSubject.threeDLayer = true;
     var td = heroSubject.property("ADBE Text Properties").property("ADBE Text Document").value;
     td.fontSize = 42;
+    td.autoLeading = false;
+    td.leading = 53;
     td.fillColor = ${accentRgb};
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
     heroSubject.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
     var txtFit = centerAndFit(heroSubject, 232, 152, 0.5);
-    heroSubject.property("ADBE Transform Group").property("ADBE Scale").setValue([txtFit, txtFit, txtFit]);
+    heroSubject.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+    var hSc = heroSubject.property("ADBE Transform Group").property("ADBE Scale");
+    hSc.setValue([txtFit, txtFit, txtFit]);
+    hSc.expression =
+      'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(232 / r.width, 152 / r.height) * 100) : 100; [s, s, s];';
     setPos(heroSubject, [640, 360, -10]);
   }
 
@@ -864,10 +871,16 @@ ${logoLine}
     tA = comp.layers.addText("${safeText}");
     tA.name = "Hero_Target";
     var tdA = tA.property("ADBE Text Properties").property("ADBE Text Document").value;
-    tdA.fontSize = 110; tdA.fillColor = [0.95, 0.96, 0.98]; tdA.justification = ParagraphJustification.CENTER_JUSTIFY;
+    tdA.fontSize = 110; tdA.autoLeading = false; tdA.leading = 138;
+    tdA.fillColor = [0.95, 0.96, 0.98]; tdA.justification = ParagraphJustification.CENTER_JUSTIFY;
     tA.property("ADBE Text Properties").property("ADBE Text Document").setValue(tdA);
     var shTxtFit = centerAndFit(tA, 1560, 720, 0.5);
-    tA.property("ADBE Transform Group").property("ADBE Scale").setValue([shTxtFit, shTxtFit]);
+    tA.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
+    var shSc = tA.property("ADBE Transform Group").property("ADBE Scale");
+    shSc.setValue([shTxtFit, shTxtFit]);
+    shSc.expression =
+      'var r = sourceRectAtTime(time, false); var s = (r.width > 0 && r.height > 0) ? Math.min(100, Math.min(1560 / r.width, 720 / r.height) * 100) : 100; [s, s];';
     setPos(tA, [960, 540]);
   }
 
@@ -950,19 +963,25 @@ ${logoLine}
 
   var hero = tryImportLogo(proj, comp, LOGO_PATH);
   var baseScale = 100;
+  var isTextHero = false;
   if (hero) {
     hero.name = "Hero_Target";
     // Safe fit box (max 920x520 @100% so even 168% overshoot never clips 1920x1080)
     baseScale = centerAndFit(hero, 920, 520, 0.5);
   } else {
+    isTextHero = true;
     hero = comp.layers.addText("${safeText}");
     hero.name = "Hero_Target";
     var td = hero.property("ADBE Text Properties").property("ADBE Text Document").value;
     td.fontSize = 140;
+    td.autoLeading = false;
+    td.leading = 175;
     td.fillColor = ${accentRgb};
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
     hero.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
-    baseScale = centerAndFit(hero, 1040, 520, 0.5);
+    centerAndFit(hero, 1040, 520, 0.5);
+    hero.property("ADBE Transform Group").property("ADBE Anchor Point").expression =
+      'var r = sourceRectAtTime(time, false); [r.left + r.width / 2, r.top + r.height / 2];';
   }
   setPos(hero, [960, 540]);
   hero.inPoint = 6 / fps;
@@ -973,11 +992,16 @@ ${keyLines}
   ];
   var i;
   for (i = 0; i < keys.length; i++) {
-    var pct = baseScale * (keys[i][1] / 100);
+    var pct = isTextHero ? keys[i][1] : baseScale * (keys[i][1] / 100);
     sc.setValueAtTime((6 + keys[i][0]) / fps, [pct, pct]);
   }
   for (i = 1; i <= keys.length; i++) {
     sc.setInterpolationTypeAtKey(i, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  }
+  if (isTextHero) {
+    // Dynamic auto-fit keeps exact overshoot ratios even after swapping text to long/multiline copy
+    sc.expression =
+      'var r = sourceRectAtTime(time, false); var fit = (r.width > 0 && r.height > 0) ? Math.min(1, Math.min(1040 / r.width, 520 / r.height)) : 1; [value[0] * fit, value[1] * fit];';
   }
   comp.openInViewer();
   app.endUndoGroup();
