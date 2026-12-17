@@ -535,6 +535,17 @@ export function buildVideoThumbnailFallback(videoId: string, dbThumb?: string | 
   return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
 }
 
+export function extractYouTubeId(videoId: string, dbVideoUrl?: string | null): string | null {
+  const id = (videoId || "").trim();
+  if (!id) return null;
+  if (/^\d{6,12}$/.test(id) || /vimeo\.com/i.test(dbVideoUrl || "")) return null;
+  if (dbVideoUrl) {
+    const m = dbVideoUrl.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+  }
+  return /^[A-Za-z0-9_-]{8,16}$/.test(id) ? id : null;
+}
+
 /** Build an official muted autoplay-loop embed URL for YouTube or Vimeo at a specific time span. */
 export function buildAutoplayEmbedUrl(
   videoId: string,

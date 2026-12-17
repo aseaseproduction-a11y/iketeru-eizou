@@ -29,6 +29,7 @@ import {
   buildExternalVideoUrl,
   buildVideoThumbnailFallback,
   canExportCustomAeJsx,
+  extractYouTubeId,
   formatTimeSec,
   generateCustomAeJsx,
   resolveLocalPresetVideoUrl,
@@ -45,6 +46,7 @@ import MotionPreviewCanvas, {
 } from "./MotionPreviewCanvas";
 import ExtendedDomainCanvas from "./ExtendedDomainCanvas";
 import OverheadSchematicCanvas from "./OverheadSchematicCanvas";
+import YouTubeSegmentLoopEmbed from "./YouTubeSegmentLoopEmbed";
 
 interface MotionDetailModalProps {
   card: MotionCardItem | null;
@@ -75,6 +77,7 @@ function PilotClipPlayer({
   const [videoError, setVideoError] = useState<boolean>(import.meta.env.PROD);
   const [embedFallback, setEmbedFallback] = useState<boolean>(false);
   const [forceVimeoEmbed, setForceVimeoEmbed] = useState<boolean>(false);
+  const [embedLoopStrict, setEmbedLoopStrict] = useState<boolean>(true);
   const [showContactSheet, setShowContactSheet] = useState<boolean>(false);
 
   const occ = item.occurrence ?? null;
@@ -183,20 +186,23 @@ function PilotClipPlayer({
         ) : (() => {
           const thumb = buildVideoThumbnailFallback(item.video_id, matchedVideo?.thumbnail);
           const jumpSec = rev?.span ? rev.span.start_frame / fps : item.clip_window_sec[0] ?? 0;
-          const endSec = rev?.span
-            ? Math.max(jumpSec + 4, rev.span.end_frame_exclusive / fps + 2)
-            : (item.clip_window_sec[1] ?? jumpSec + 6);
+          const rawEnd = rev?.span
+            ? Math.max(jumpSec + 2.8, rev.span.end_frame_exclusive / fps + 0.8)
+            : Math.min(item.clip_window_sec[1] ?? jumpSec + 5, jumpSec + 5);
+          const segStart = Math.max(0, jumpSec - 0.3);
+          const segEnd = Math.max(segStart + 2.8, Math.min(rawEnd, segStart + 6));
+          const youtubeId = extractYouTubeId(item.video_id, matchedVideo?.videoUrl);
           const embedUrl = buildAutoplayEmbedUrl(item.video_id, {
-            startSec: jumpSec,
-            endSec,
+            startSec: segStart,
+            endSec: segEnd,
             dbEmbedUrl: matchedVideo?.embedUrl,
             dbVideoUrl: matchedVideo?.videoUrl,
             backgroundMode: false,
           });
           const extUrl = buildExternalVideoUrl(item.video_id, jumpSec, matchedVideo?.videoUrl);
-          const isVimeo = Boolean(embedUrl && /vimeo\.com/i.test(embedUrl));
-          const showEmbed = Boolean(embedUrl && !embedFallback && (!isVimeo || forceVimeoEmbed));
-          if (showEmbed && embedUrl) {
+          const isVimeo = Boolean(!youtubeId && embedUrl && /vimeo\.com/i.test(embedUrl));
+          const showEmbed = Boolean((youtubeId || embedUrl) && !embedFallback && (!isVimeo || forceVimeoEmbed));
+          if (showEmbed && (youtubeId || embedUrl)) {
             return (
               <div className="relative w-full aspect-video bg-black overflow-hidden">
                 {thumb && (
@@ -206,22 +212,53 @@ function PilotClipPlayer({
                     className="absolute inset-0 w-full h-full object-cover opacity-30"
                   />
                 )}
-                <iframe
-                  src={embedUrl}
-                  title={matchedVideo?.title || item.video_id}
-                  allow="autoplay; encrypted-media; picture-in-picture"
-                  allowFullScreen
-                  onError={() => setEmbedFallback(true)}
-                  className="relative z-10 w-full h-full border-0"
-                />
-                <button
-                  type="button"
-                  onClick={() => setEmbedFallback(true)}
-                  className="absolute top-2 right-2 z-20 px-2 py-0.5 rounded bg-black/75 hover:bg-black/90 border border-white/20 text-[10px] text-white/80 hover:text-white"
-                  title="埋め込みが再生できない場合はサムネイルと元動画リンクへ切り替え"
-                >
-                  再生不可時: リンク表示
-                </button>
+                {youtubeId ? (
+                  <YouTubeSegmentLoopEmbed
+                    youtubeId={youtubeId}
+                    startSec={segStart}
+                    endSec={segEnd}
+                    title={matchedVideo?.title || item.video_id}
+                    backgroundMode={false}
+                    loopSegment={embedLoopStrict}
+                    onError={() => setEmbedFallback(true)}
+                    className="relative z-10 w-full h-full border-0"
+                  />
+                ) : (
+                  <iframe
+                    src={embedUrl || ""}
+                    title={matchedVideo?.title || item.video_id}
+                    allow="autoplay; encrypted-media; picture-in-picture"
+                    allowFullScreen
+                    onError={() => setEmbedFallback(true)}
+                    className="relative z-10 w-full h-full border-0"
+                  />
+                )}
+                <div className="absolute top-2 right-2 z-20 flex items-center gap-1">
+                  {youtubeId && (
+                    <button
+                      type="button"
+                      onClick={() => setEmbedLoopStrict((v) => !v)}
+                      className={`px-2 py-0.5 rounded border text-[10px] font-bold ${
+                        embedLoopStrict
+                          ? "bg-emerald-500/85 border-emerald-300 text-black"
+                          : "bg-black/75 border-white/20 text-white/80 hover:text-white"
+                      }`}
+                      title="該当秒数区間を自動リピート再生します"
+                    >
+                      {embedLoopStrict
+                        ? `🔁 区間ループ ${formatTimeSec(segStart)}-${formatTimeSec(segEnd)}`
+                        : "通常再生中"}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setEmbedFallback(true)}
+                    className="px-2 py-0.5 rounded bg-black/75 hover:bg-black/90 border border-white/20 text-[10px] text-white/80 hover:text-white"
+                    title="埋め込みが再生できない場合はサムネイルと元動画リンクへ切り替え"
+                  >
+                    リンク表示
+                  </button>
+                </div>
               </div>
             );
           }
@@ -1407,29 +1444,28 @@ export default function MotionDetailModal({
                     {card.dailyQueueCandidates.map((dq, idx) => {
                       const mv = videosById?.get(dq.video_id);
                       const extUrl = buildExternalVideoUrl(dq.video_id, dq.start_sec ?? 0, mv?.videoUrl);
-                      const dqEmbed = idx < 4
-                        ? buildAutoplayEmbedUrl(dq.video_id, {
-                            startSec: dq.start_sec ?? 0,
-                            endSec: dq.end_sec ?? (dq.start_sec ?? 0) + 6,
-                            dbEmbedUrl: mv?.embedUrl,
-                            dbVideoUrl: mv?.videoUrl,
-                            backgroundMode: false,
-                          })
-                        : null;
+                      const dqStart = Math.max(0, dq.start_sec ?? 0);
+                      const dqEnd = Math.max(dqStart + 3, Math.min(dq.end_sec ?? dqStart + 5, dqStart + 6));
+                      const dqYtId = idx < 4 ? extractYouTubeId(dq.video_id, mv?.videoUrl) : null;
                       return (
                         <div
                           key={`${dq.video_id}_${dq.cut_index}`}
                           className="rounded-xl border border-white/10 bg-white/[0.02] overflow-hidden text-xs"
                         >
-                          {dqEmbed && (
+                          {dqYtId && (
                             <div className="relative w-full aspect-video bg-black">
-                              <iframe
-                                src={dqEmbed}
+                              <YouTubeSegmentLoopEmbed
+                                youtubeId={dqYtId}
+                                startSec={dqStart}
+                                endSec={dqEnd}
                                 title={mv?.title || dq.video_title || dq.video_id}
-                                allow="autoplay; encrypted-media; picture-in-picture"
-                                allowFullScreen
+                                backgroundMode={false}
+                                loopSegment
                                 className="w-full h-full border-0"
                               />
+                              <span className="absolute top-2 right-2 z-20 px-1.5 py-0.5 rounded bg-emerald-500/85 text-black font-mono font-bold text-[10px] pointer-events-none">
+                                🔁 {formatTimeSec(dqStart)}-{formatTimeSec(dqEnd)}
+                              </span>
                             </div>
                           )}
                           <div className="p-3 space-y-1.5">

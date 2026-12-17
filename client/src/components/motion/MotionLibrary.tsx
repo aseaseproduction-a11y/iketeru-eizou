@@ -29,6 +29,7 @@ import {
   TRAY_PRESET_RECIPES,
   buildAutoplayEmbedUrl,
   buildVideoThumbnailFallback,
+  extractYouTubeId,
   formatTimeSec,
   type DailyQueueCandidate,
   type MotionCardItem,
@@ -42,6 +43,7 @@ import MotionPreviewCanvas from "./MotionPreviewCanvas";
 import ExtendedDomainCanvas, { SpeedCurveMini } from "./ExtendedDomainCanvas";
 import MotionDetailModal from "./MotionDetailModal";
 import MotionRecipeTray from "./MotionRecipeTray";
+import YouTubeSegmentLoopEmbed from "./YouTubeSegmentLoopEmbed";
 
 interface MotionLibraryProps {
   videosById?: Map<string, Video>;
@@ -107,15 +109,18 @@ function RealSampleCardPreview({
       ? sample.occurrence.review.span.start_frame / fps
       : sample.clip_window_sec[0] ?? 0
     : dailyFallback?.start_sec ?? 0;
-  const endSec = sample
+  const rawEndSec = sample
     ? sample.occurrence?.review.span
-      ? Math.max(startSec + 4, sample.occurrence.review.span.end_frame_exclusive / fps + 2)
-      : sample.clip_window_sec[1] ?? startSec + 6
-    : dailyFallback?.end_sec ?? startSec + 6;
+      ? Math.max(startSec + 2.8, sample.occurrence.review.span.end_frame_exclusive / fps + 0.8)
+      : Math.min(sample.clip_window_sec[1] ?? startSec + 4.5, startSec + 4.5)
+    : Math.min(dailyFallback?.end_sec ?? startSec + 4.5, startSec + 4.5);
+  const loopStartSec = Math.max(0, startSec - 0.3);
+  const loopEndSec = Math.max(loopStartSec + 2.8, Math.min(rawEndSec, loopStartSec + 4.8));
   const thumb = buildVideoThumbnailFallback(videoId, matchedVideo?.thumbnail);
+  const youtubeId = extractYouTubeId(videoId, matchedVideo?.videoUrl);
   const embedUrl = buildAutoplayEmbedUrl(videoId, {
-    startSec,
-    endSec,
+    startSec: loopStartSec,
+    endSec: loopEndSec,
     dbEmbedUrl: matchedVideo?.embedUrl,
     dbVideoUrl: matchedVideo?.videoUrl,
     backgroundMode: true,
@@ -137,9 +142,9 @@ function RealSampleCardPreview({
     );
   }
 
-  const isVimeoEmbed = Boolean(embedUrl && /vimeo\.com/i.test(embedUrl));
-  // Auto-embed YouTube in viewport; keep Vimeo as clean thumbnail card in grid to avoid Vimeo verification walls
-  const shouldPlayEmbed = Boolean(embedUrl && !isVimeoEmbed && (inView || forceActive));
+  const isVimeoEmbed = Boolean(!youtubeId && embedUrl && /vimeo\.com/i.test(embedUrl));
+  // Auto-embed YouTube with strict [loopStartSec..loopEndSec] looping in viewport; keep Vimeo as clean thumbnail card in grid
+  const shouldPlayYouTube = Boolean(youtubeId && (inView || forceActive));
   return (
     <div
       ref={containerRef}
@@ -154,19 +159,23 @@ function RealSampleCardPreview({
       ) : (
         <span className="text-[11px] text-white/60 font-mono">{videoId}</span>
       )}
-      {shouldPlayEmbed && embedUrl && (
-        <iframe
-          src={embedUrl}
+      {shouldPlayYouTube && youtubeId && (
+        <YouTubeSegmentLoopEmbed
+          youtubeId={youtubeId}
+          startSec={loopStartSec}
+          endSec={loopEndSec}
           title={title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          loading="lazy"
+          backgroundMode
+          loopSegment
           className="absolute inset-0 w-full h-full border-0 pointer-events-none scale-[1.06]"
         />
       )}
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 py-1 flex items-center justify-between text-[10px] pointer-events-none">
-        <span className="text-white/95 truncate max-w-[72%] drop-shadow">{title}</span>
+        <span className="text-white/95 truncate max-w-[66%] drop-shadow">{title}</span>
         <span className="font-mono text-amber-300 flex-shrink-0 drop-shadow">
-          {isVimeoEmbed ? "Vimeo " : ""}{formatTimeSec(startSec)}〜
+          {isVimeoEmbed
+            ? `Vimeo ${formatTimeSec(startSec)}〜`
+            : `🔁 ${formatTimeSec(loopStartSec)}-${formatTimeSec(loopEndSec)}`}
         </span>
       </div>
     </div>
@@ -347,62 +356,6 @@ export default function MotionLibrary({
                 2Dモーション・3Dカメラ（舞台裏軌道ビュー）・物理ライティング＆ルックを1画面に統合。
                 「抽象デモ ⇄ プロ実映像」を瞬時に切り替え、選んだ技法を検証済み Preset 数値ごと AI 映像制作へ直結します。
               </p>
-            </div>
-
-            {/* Mode switches: Abstract vs Real Video + Auto vs Hover */}
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-black/45 border border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setCardVisualMode("abstract")}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-                    cardVisualMode === "abstract"
-                      ? "bg-cinematic-red text-white"
-                      : "text-muted-foreground hover:text-white"
-                  }`}
-                >
-                  抽象デモ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCardVisualMode("real")}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
-                    cardVisualMode === "real"
-                      ? "bg-emerald-500 text-black font-bold"
-                      : "text-muted-foreground hover:text-white"
-                  }`}
-                >
-                  <Film className="w-3.5 h-3.5" />
-                  プロ実映像
-                </button>
-              </div>
-
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-black/45 border border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setPlaybackMode("auto")}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
-                    playbackMode === "auto"
-                      ? "bg-white/15 text-white"
-                      : "text-muted-foreground hover:text-white"
-                  }`}
-                >
-                  <Play className="w-3 h-3 text-cinematic-red" />
-                  自動
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPlaybackMode("hover")}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
-                    playbackMode === "hover"
-                      ? "bg-white/15 text-white"
-                      : "text-muted-foreground hover:text-white"
-                  }`}
-                >
-                  <MousePointerClick className="w-3 h-3 text-amber-400" />
-                  ホバー
-                </button>
-              </div>
             </div>
           </div>
 
@@ -683,17 +636,86 @@ export default function MotionLibrary({
         </div>
       )}
 
-      {/* Results count */}
-      <div className="flex items-center justify-between mb-3 text-xs text-muted-foreground">
-        <span>
-          表示中: <strong className="text-white">{filteredCards.length}</strong> / {MOTION_CARDS.length} 技法
-        </span>
-        <span className="hidden sm:inline">
-          カードクリックで「舞台裏3D / 光ラボ / スロー実動画 / Verified Preset」を表示
-        </span>
+      {/* Sticky View-Mode Bar (stays pinned under top header while scrolling 75 cards) */}
+      <div className="sticky top-14 z-30 -mx-4 sm:-mx-6 px-4 sm:px-6 py-2.5 mb-4 bg-[oklch(0.11_0.007_285/0.92)] backdrop-blur-xl border-y border-white/10 shadow-lg shadow-black/30">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Abstract vs Real Video toggle */}
+            <div className="flex items-center gap-1 p-0.5 rounded-lg bg-black/55 border border-white/15">
+              <button
+                type="button"
+                onClick={() => setCardVisualMode("abstract")}
+                className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  cardVisualMode === "abstract"
+                    ? "bg-cinematic-red text-white shadow-sm"
+                    : "text-muted-foreground hover:text-white"
+                }`}
+              >
+                抽象デモ
+              </button>
+              <button
+                type="button"
+                onClick={() => setCardVisualMode("real")}
+                className={`px-2.5 py-1 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
+                  cardVisualMode === "real"
+                    ? "bg-emerald-500 text-black font-bold shadow-sm"
+                    : "text-muted-foreground hover:text-white"
+                }`}
+              >
+                <Film className="w-3.5 h-3.5" />
+                プロ実映像
+              </button>
+            </div>
+
+            {/* Auto vs Hover */}
+            <div className="flex items-center gap-1 p-0.5 rounded-lg bg-black/55 border border-white/15">
+              <button
+                type="button"
+                onClick={() => setPlaybackMode("auto")}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition-colors ${
+                  playbackMode === "auto"
+                    ? "bg-white/15 text-white"
+                    : "text-muted-foreground hover:text-white"
+                }`}
+              >
+                <Play className="w-3 h-3 text-cinematic-red" />
+                自動
+              </button>
+              <button
+                type="button"
+                onClick={() => setPlaybackMode("hover")}
+                className={`px-2 py-1 rounded-md text-[11px] font-semibold flex items-center gap-1 transition-colors ${
+                  playbackMode === "hover"
+                    ? "bg-white/15 text-white"
+                    : "text-muted-foreground hover:text-white"
+                }`}
+              >
+                <MousePointerClick className="w-3 h-3 text-amber-400" />
+                ホバー
+              </button>
+            </div>
+
+            {cardVisualMode === "real" && (
+              <span className="hidden md:inline-flex items-center gap-1 text-[10px] font-mono text-emerald-300/90 bg-emerald-500/10 border border-emerald-400/25 px-2 py-0.5 rounded">
+                🔁 YouTube は該当秒数区間を自動ループ再生
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <span>
+              表示中: <strong className="text-white">{filteredCards.length}</strong> / {MOTION_CARDS.length}
+            </span>
+            {onlyVerified && (
+              <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">
+                Verifiedのみ
+              </span>
+            )}
+          </div>
+        </div>
       </div>
 
-      {/* Unified 49-Card Grid */}
+      {/* Unified 75-Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredCards.map((card) => {
           const playing = playbackMode === "auto" || hoveredCardId === card.id;
