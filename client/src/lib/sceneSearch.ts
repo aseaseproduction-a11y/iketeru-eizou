@@ -14,7 +14,7 @@ import {
   type KeywordCategory,
   type SceneScoreFilter,
 } from "@shared/sceneSearchMeta";
-import { isUnwatchedAnalysisScope } from "@shared/analysisObservationScope";
+import { isUnwatchedAnalysisScope, normalizeAnalysisObservationScope } from "@shared/analysisObservationScope";
 import {
   isV3AnalysisVersion,
   normalizeAnalysisVersion,
@@ -51,6 +51,29 @@ export interface SceneSearchResult {
   matchedTerms: string[];
 }
 
+function currentScope(scene: SceneItem, parent?: Video) {
+  return normalizeAnalysisObservationScope(parent?.analysisObservationScope) ?? scene.analysisObservationScope;
+}
+
+/** Apply the same parent check to cached scenes and live search results. */
+export function isWatchedScene(scene: SceneItem, videosById?: Map<string, Video>): boolean {
+  const parent = videosById?.get(scene.videoId);
+  if (videosById && !parent) return false;
+  if (isUnwatchedAnalysisScope(currentScope(scene, parent))) return false;
+  if (!parent) return true;
+
+  const breakdown = parent.aiScoreBreakdown;
+  if (breakdown && typeof breakdown === "object" && "evaluationStatus" in breakdown && breakdown.evaluationStatus === "pending_review") {
+    return false;
+  }
+  // The list API omits the breakdown and maps NULL ratings to empty strings.
+  // Explicitly cleared scores cannot be rescued by stale scene or calibrated scores.
+  const cleared = parent.aiOverallScore === null && parent.aiDirectionScore === null &&
+    parent.aiTechniqueScore === null && !parent.aiOverallRating?.trim() &&
+    !parent.aiDirectionRating?.trim() && !parent.aiTechniqueRating?.trim();
+  return !cleared;
+}
+
 export function filterFallbackScenes(
   scenes: SceneItem[],
   options: {
@@ -66,6 +89,7 @@ export function filterFallbackScenes(
   const videosById = options.videosById;
 
   return scenes
+    .filter((scene) => !excludeUnwatched || isWatchedScene(scene, videosById))
     .map((scene) => {
       const video = videosById?.get(scene.videoId);
       const resolvedAnalysisVersion = normalizeAnalysisVersion(
@@ -80,9 +104,7 @@ export function filterFallbackScenes(
       }
       return {
         ...scene,
-        analysisObservationScope:
-          scene.analysisObservationScope ??
-          ((video as Video & { analysisObservationScope?: string | null }).analysisObservationScope ?? null),
+        analysisObservationScope: currentScope(scene, video),
         analysisVersion: resolvedAnalysisVersion,
         analysisGeneratedAt: scene.analysisGeneratedAt ?? video.analysisGeneratedAt ?? null,
         calibratedScore: scene.calibratedScore ?? video.calibratedScore ?? null,
@@ -92,9 +114,6 @@ export function filterFallbackScenes(
       };
     })
     .filter((scene) => {
-      if (excludeUnwatched && isUnwatchedAnalysisScope(scene.analysisObservationScope)) {
-        return false;
-      }
       if (excludeLegacyAnalysis && !isV3AnalysisVersion(scene.analysisVersion)) {
         return false;
       }
@@ -447,7 +466,7 @@ export async function searchScenes(
   limit: number = 80,
   customScenes?: SceneItem[]
 ): Promise<SceneSearchResult[]> {
-  const scenes = customScenes && customScenes.length > 0 ? customScenes : await loadSceneIndex();
+  const scenes = customScenes ?? await loadSceneIndex();
   const words = parseQueryWords(query);
 
   if (words.length === 0) {
