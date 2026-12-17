@@ -46,7 +46,9 @@ import MotionPreviewCanvas, {
 } from "./MotionPreviewCanvas";
 import ExtendedDomainCanvas from "./ExtendedDomainCanvas";
 import OverheadSchematicCanvas from "./OverheadSchematicCanvas";
-import YouTubeSegmentLoopEmbed from "./YouTubeSegmentLoopEmbed";
+import YouTubeSegmentLoopEmbed, {
+  type YouTubeSegmentLoopHandle,
+} from "./YouTubeSegmentLoopEmbed";
 
 interface MotionDetailModalProps {
   card: MotionCardItem | null;
@@ -70,6 +72,7 @@ function PilotClipPlayer({
   onOpenVideoModal?: (video: Video, startSec?: number) => void;
 }) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const ytRef = useRef<YouTubeSegmentLoopHandle | null>(null);
   const [speed, setSpeed] = useState<number>(0.5);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
   const [curSec, setCurSec] = useState<number>(0);
@@ -92,7 +95,20 @@ function PilotClipPlayer({
   const clipUrl = `${mediaBase}/${item.clip_rel_path}`;
   const sheetUrl = `${mediaBase}/${item.boundary_rel_path}`;
   const fps = item.source_fps || 30;
-  const approxSrcFrame = item.source_frame_range[0] + Math.round(curSec * fps);
+  const youtubeId = extractYouTubeId(item.video_id, matchedVideo?.videoUrl);
+  const usingYouTube = Boolean(videoError && youtubeId && !embedFallback);
+
+  const ytSegStart = rev?.span
+    ? Math.max(0, (rev.span.start_frame - padFrames) / fps - 0.2)
+    : Math.max(0, (item.clip_window_sec[0] ?? 0) - 0.2);
+  const ytSegRawEnd = rev?.span
+    ? Math.max(ytSegStart + 2.2, (rev.span.end_frame_exclusive + padFrames) / fps + 0.5)
+    : Math.min(item.clip_window_sec[1] ?? ytSegStart + 5, ytSegStart + 5);
+  const ytSegEnd = Math.max(ytSegStart + 2.2, Math.min(ytSegRawEnd, ytSegStart + 7));
+
+  const approxSrcFrame = usingYouTube
+    ? Math.round(curSec * fps)
+    : item.source_frame_range[0] + Math.round(curSec * fps);
 
   const clipDurSec = Math.max(0.1, (item.source_frame_range[1] - item.source_frame_range[0]) / fps);
   const spanStartSec =
@@ -109,6 +125,9 @@ function PilotClipPlayer({
     if (videoRef.current) {
       videoRef.current.playbackRate = speed;
     }
+    if (ytRef.current) {
+      ytRef.current.setPlaybackRate(speed);
+    }
   }, [speed]);
 
   const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
@@ -122,6 +141,17 @@ function PilotClipPlayer({
   };
 
   const togglePlay = () => {
+    if (usingYouTube && ytRef.current) {
+      if (isPlaying) {
+        ytRef.current.pause();
+        setIsPlaying(false);
+      } else {
+        ytRef.current.setPlaybackRate(speed);
+        ytRef.current.play();
+        setIsPlaying(true);
+      }
+      return;
+    }
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
@@ -138,6 +168,12 @@ function PilotClipPlayer({
   };
 
   const stepFrame = (delta: number) => {
+    if (usingYouTube && ytRef.current) {
+      // YouTube seekTo granularity is ~0.08-0.1s; step visibly while paused
+      ytRef.current.step(delta * Math.max(1 / fps, 0.1));
+      setIsPlaying(false);
+      return;
+    }
     const v = videoRef.current;
     if (!v) return;
     v.pause();
@@ -148,11 +184,19 @@ function PilotClipPlayer({
   };
 
   const jumpToSpanStart = () => {
+    if (usingYouTube && ytRef.current) {
+      ytRef.current.seekTo(ytSegStart);
+      ytRef.current.play();
+      setIsPlaying(true);
+      return;
+    }
     const v = videoRef.current;
     if (!v || !hasVerifiedSpan) return;
     v.currentTime = spanStartSec;
     setCurSec(spanStartSec);
   };
+
+  const controlsDisabled = videoError && !usingYouTube;
 
   return (
     <div
@@ -186,12 +230,8 @@ function PilotClipPlayer({
         ) : (() => {
           const thumb = buildVideoThumbnailFallback(item.video_id, matchedVideo?.thumbnail);
           const jumpSec = rev?.span ? rev.span.start_frame / fps : item.clip_window_sec[0] ?? 0;
-          const rawEnd = rev?.span
-            ? Math.max(jumpSec + 2.8, rev.span.end_frame_exclusive / fps + 0.8)
-            : Math.min(item.clip_window_sec[1] ?? jumpSec + 5, jumpSec + 5);
-          const segStart = Math.max(0, jumpSec - 0.3);
-          const segEnd = Math.max(segStart + 2.8, Math.min(rawEnd, segStart + 6));
-          const youtubeId = extractYouTubeId(item.video_id, matchedVideo?.videoUrl);
+          const segStart = ytSegStart;
+          const segEnd = ytSegEnd;
           const embedUrl = buildAutoplayEmbedUrl(item.video_id, {
             startSec: segStart,
             endSec: segEnd,
@@ -214,12 +254,16 @@ function PilotClipPlayer({
                 )}
                 {youtubeId ? (
                   <YouTubeSegmentLoopEmbed
+                    ref={ytRef}
                     youtubeId={youtubeId}
                     startSec={segStart}
                     endSec={segEnd}
                     title={matchedVideo?.title || item.video_id}
                     backgroundMode={false}
-                    loopSegment={embedLoopStrict}
+                    loopSegment={embedLoopStrict && (!hasVerifiedSpan || loopSpanOnly)}
+                    playbackRate={speed}
+                    onTimeUpdate={(sec) => setCurSec(sec)}
+                    onPlayingChange={(pl) => setIsPlaying(pl)}
                     onError={() => setEmbedFallback(true)}
                     className="relative z-10 w-full h-full border-0"
                   />
@@ -343,13 +387,13 @@ function PilotClipPlayer({
         </div>
       </div>
 
-      {/* Controls: play, 1x/0.5x/0.25x, ±1 frame, span loop */}
+      {/* Controls: play, 1x/0.5x/0.25x, ±1 frame / step, span loop */}
       <div className="px-3 py-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 bg-white/[0.02]">
         <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={togglePlay}
-            disabled={videoError}
+            disabled={controlsDisabled}
             className="px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-xs text-white flex items-center gap-1 disabled:opacity-40"
           >
             {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
@@ -358,8 +402,8 @@ function PilotClipPlayer({
           <button
             type="button"
             onClick={() => stepFrame(-1)}
-            disabled={videoError}
-            title="1フレーム戻る"
+            disabled={controlsDisabled}
+            title={usingYouTube ? "少し戻る (-0.1s)" : "1フレーム戻る"}
             className="p-1 rounded bg-white/10 hover:bg-white/20 text-white disabled:opacity-40"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
@@ -367,8 +411,8 @@ function PilotClipPlayer({
           <button
             type="button"
             onClick={() => stepFrame(1)}
-            disabled={videoError}
-            title="1フレーム進む"
+            disabled={controlsDisabled}
+            title={usingYouTube ? "少し進む (+0.1s)" : "1フレーム進む"}
             className="p-1 rounded bg-white/10 hover:bg-white/20 text-white disabled:opacity-40"
           >
             <ChevronRight className="w-3.5 h-3.5" />

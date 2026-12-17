@@ -711,6 +711,7 @@ ${logoLine}
   cam.property("ADBE Camera Options Group").property("ADBE Camera Zoom").setValue(1100);
   cam.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([640, 360, 0]);
   var camPos = cam.property("ADBE Transform Group").property("ADBE Position");
+  if (camPos.dimensionsSeparated) camPos.dimensionsSeparated = false;
   camPos.setValueAtTime(0 / fps, [640, 360, -1350]);
   camPos.setValueAtTime(45 / fps, [640, 360, -650]);
   camPos.setValueAtTime(59 / fps, [640, 360, -610]);
@@ -772,6 +773,7 @@ ${logoLine}
     band.property("ADBE Transform Group").property("ADBE Opacity").setValue(85 + (i % 2) * 15);
     band.parent = rig;
     var pos = band.property("ADBE Transform Group").property("ADBE Position");
+    if (pos.dimensionsSeparated) pos.dimensionsSeparated = false;
     var kf = [[10,initX[i]],[31,preClose31[i]],[32,closedX[i]],[52,closedX[i]],[53,open53[i]],[54,open54[i]],[55,open55[i]],[61,preExit61[i]],[62,exitX[i]]];
     var k;
     for (k = 0; k < kf.length; k++) pos.setValueAtTime(kf[k][0] / fps, [kf[k][1] * sx, 0]);
@@ -822,7 +824,9 @@ ${logoLine}
     var b = hero.sourceRectAtTime(0.5, false);
     hero.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([b.left + b.width / 2, b.top + b.height / 2]);
   }
-  hero.property("ADBE Transform Group").property("ADBE Position").setValue([960, 540]);
+  var heroPos = hero.property("ADBE Transform Group").property("ADBE Position");
+  if (heroPos.dimensionsSeparated) heroPos.dimensionsSeparated = false;
+  heroPos.setValue([960, 540]);
   hero.inPoint = 6 / fps;
 
   var sc = hero.property("ADBE Transform Group").property("ADBE Scale");
