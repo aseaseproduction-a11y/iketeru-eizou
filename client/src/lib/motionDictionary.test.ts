@@ -79,6 +79,7 @@ describe("Motion Dictionary 18/18 Verified Regression", () => {
         })
       );
       expect(html).toContain("<video");
+      expect(html).not.toMatch(/監査合格|実測合格/);
 
       const hasAe = card.presets.some((p) =>
         (p.implementations ?? []).some((i) => i.target === "after_effects_jsx")

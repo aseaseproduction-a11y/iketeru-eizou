@@ -1343,8 +1343,9 @@ export default function MotionDetailModal({
                           const cleanNote = p.notes
                             .replace(/^(?:Verified|Reproduced|Curated|Extracted)\s+v\d+(?:\s*限定承認)?\s*\([^)]*\)\s*[:：]\s*/i, "")
                             .replace(/（[^）]*(?:独立再レンダー|独立検品|検証|承認)[^）]*）/g, "")
+                            .replace(/・[^・。]*(?:監査合格|実測合格)[^・。]*/g, "")
                             .split("。")
-                            .filter((s) => s.trim() && !/Verified|Reproduced|Extracted|独立検品|独立再レンダー|承認/i.test(s))
+                            .filter((s) => s.trim() && !/Verified|Reproduced|Extracted|独立検品|独立再レンダー|承認|監査合格|実測合格/i.test(s))
                             .join("。")
                             .trim();
                           return cleanNote ? (
