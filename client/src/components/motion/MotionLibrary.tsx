@@ -137,7 +137,9 @@ function RealSampleCardPreview({
     );
   }
 
-  const shouldPlayEmbed = Boolean(embedUrl && (inView || forceActive));
+  const isVimeoEmbed = Boolean(embedUrl && /vimeo\.com/i.test(embedUrl));
+  // Auto-embed YouTube in viewport; keep Vimeo as clean thumbnail card in grid to avoid Vimeo verification walls
+  const shouldPlayEmbed = Boolean(embedUrl && !isVimeoEmbed && (inView || forceActive));
   return (
     <div
       ref={containerRef}
@@ -164,7 +166,7 @@ function RealSampleCardPreview({
       <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-2 py-1 flex items-center justify-between text-[10px] pointer-events-none">
         <span className="text-white/95 truncate max-w-[72%] drop-shadow">{title}</span>
         <span className="font-mono text-amber-300 flex-shrink-0 drop-shadow">
-          {formatTimeSec(startSec)}〜
+          {isVimeoEmbed ? "Vimeo " : ""}{formatTimeSec(startSec)}〜
         </span>
       </div>
     </div>

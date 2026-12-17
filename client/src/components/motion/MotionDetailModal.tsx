@@ -73,6 +73,8 @@ function PilotClipPlayer({
   const [curSec, setCurSec] = useState<number>(0);
   // In production builds, go straight to official autoplay embed (no local cache API)
   const [videoError, setVideoError] = useState<boolean>(import.meta.env.PROD);
+  const [embedFallback, setEmbedFallback] = useState<boolean>(false);
+  const [forceVimeoEmbed, setForceVimeoEmbed] = useState<boolean>(false);
   const [showContactSheet, setShowContactSheet] = useState<boolean>(false);
 
   const occ = item.occurrence ?? null;
@@ -192,7 +194,9 @@ function PilotClipPlayer({
             backgroundMode: false,
           });
           const extUrl = buildExternalVideoUrl(item.video_id, jumpSec, matchedVideo?.videoUrl);
-          if (embedUrl) {
+          const isVimeo = Boolean(embedUrl && /vimeo\.com/i.test(embedUrl));
+          const showEmbed = Boolean(embedUrl && !embedFallback && (!isVimeo || forceVimeoEmbed));
+          if (showEmbed && embedUrl) {
             return (
               <div className="relative w-full aspect-video bg-black overflow-hidden">
                 {thumb && (
@@ -207,8 +211,17 @@ function PilotClipPlayer({
                   title={matchedVideo?.title || item.video_id}
                   allow="autoplay; encrypted-media; picture-in-picture"
                   allowFullScreen
+                  onError={() => setEmbedFallback(true)}
                   className="relative z-10 w-full h-full border-0"
                 />
+                <button
+                  type="button"
+                  onClick={() => setEmbedFallback(true)}
+                  className="absolute top-2 right-2 z-20 px-2 py-0.5 rounded bg-black/75 hover:bg-black/90 border border-white/20 text-[10px] text-white/80 hover:text-white"
+                  title="埋め込みが再生できない場合はサムネイルと元動画リンクへ切り替え"
+                >
+                  再生不可時: リンク表示
+                </button>
               </div>
             );
           }
@@ -223,7 +236,7 @@ function PilotClipPlayer({
               )}
               <div className="relative z-10 flex flex-col items-center gap-2 max-w-[90%]">
                 <span className="px-2 py-0.5 rounded bg-black/75 border border-white/15 text-[10px] font-mono text-amber-300">
-                  該当箇所 {formatTimeSec(jumpSec)}
+                  {isVimeo ? "Vimeo · " : ""}該当箇所 {formatTimeSec(jumpSec)}
                   {hasVerifiedSpan ? ` · 確定 ${spanFrameLen}f` : ""}
                 </span>
                 <p className="text-xs font-semibold text-white line-clamp-2 drop-shadow">
@@ -247,6 +260,18 @@ function PilotClipPlayer({
                   >
                     <ExternalLink className="w-3 h-3" /> 元動画 ({formatTimeSec(jumpSec)})
                   </a>
+                  {embedUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmbedFallback(false);
+                        setForceVimeoEmbed(true);
+                      }}
+                      className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-black/70 hover:bg-black/90 text-white/80 hover:text-white text-[10px] border border-white/20"
+                    >
+                      <Play className="w-3 h-3" /> 埋め込み再生を試す
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
