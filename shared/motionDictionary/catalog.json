@@ -1,0 +1,1662 @@
+{
+  "schema_version": "0.1",
+  "feel_vocabulary": {
+    "pita": "ピタッ",
+    "ban": "バンッ",
+    "byun": "ビュンッ",
+    "pon": "ポンッ",
+    "biyon": "ビヨン",
+    "suu": "スーッ",
+    "nuru": "ぬるっ",
+    "fuwa": "ふわっ",
+    "pata": "パタパタ",
+    "kachi": "カチカチ",
+    "zaza": "ザザッ",
+    "zuun": "ズーン"
+  },
+  "primitives": [
+    {
+      "id": "prim.scale",
+      "rev": 1,
+      "name_ja": "拡縮",
+      "kind": "transform",
+      "operation": "scale",
+      "parameters": {}
+    },
+    {
+      "id": "prim.overshoot",
+      "rev": 1,
+      "name_ja": "行き過ぎと戻り",
+      "kind": "timing",
+      "operation": "overshoot",
+      "parameters": {}
+    },
+    {
+      "id": "prim.translate_x",
+      "rev": 1,
+      "name_ja": "横移動",
+      "kind": "transform",
+      "operation": "translate_x",
+      "parameters": {}
+    },
+    {
+      "id": "prim.translate_y",
+      "rev": 1,
+      "name_ja": "縦移動",
+      "kind": "transform",
+      "operation": "translate_y_comp_height",
+      "parameters": {}
+    },
+    {
+      "id": "prim.clip",
+      "rev": 1,
+      "name_ja": "マスク",
+      "kind": "visibility",
+      "operation": "clip",
+      "parameters": {}
+    },
+    {
+      "id": "prim.resize",
+      "rev": 1,
+      "name_ja": "サイズ変更",
+      "kind": "shape",
+      "operation": "resize",
+      "parameters": {}
+    },
+    {
+      "id": "prim.stagger",
+      "rev": 1,
+      "name_ja": "時間差",
+      "kind": "timing",
+      "operation": "stagger",
+      "parameters": {
+        "count": {
+          "type": "integer",
+          "unit": "items",
+          "minimum": 2
+        },
+        "offset_frames": {
+          "type": "integer",
+          "unit": "frames",
+          "minimum": 1
+        },
+        "order": {
+          "type": "string",
+          "unit": "enum",
+          "allowed": [
+            "left_to_right",
+            "right_to_left"
+          ]
+        }
+      }
+    },
+    {
+      "id": "prim.trim",
+      "rev": 1,
+      "name_ja": "パスの描画",
+      "kind": "shape",
+      "operation": "trim",
+      "parameters": {}
+    },
+    {
+      "id": "prim.split",
+      "rev": 1,
+      "name_ja": "文字分割",
+      "kind": "text",
+      "operation": "split",
+      "parameters": {}
+    },
+    {
+      "id": "prim.tracking",
+      "rev": 1,
+      "name_ja": "字間",
+      "kind": "text",
+      "operation": "tracking",
+      "parameters": {}
+    },
+    {
+      "id": "prim.counter",
+      "rev": 1,
+      "name_ja": "数値更新",
+      "kind": "text",
+      "operation": "counter",
+      "parameters": {}
+    },
+    {
+      "id": "prim.repeat",
+      "rev": 1,
+      "name_ja": "複製",
+      "kind": "shape",
+      "operation": "repeat",
+      "parameters": {}
+    },
+    {
+      "id": "prim.opacity",
+      "rev": 1,
+      "name_ja": "不透明度",
+      "kind": "visibility",
+      "operation": "opacity",
+      "parameters": {}
+    },
+    {
+      "id": "prim.blur",
+      "rev": 1,
+      "name_ja": "方向ブラー",
+      "kind": "effect",
+      "operation": "blur",
+      "parameters": {}
+    },
+    {
+      "id": "prim.rotate",
+      "rev": 1,
+      "name_ja": "回転",
+      "kind": "transform",
+      "operation": "rotate",
+      "parameters": {}
+    },
+    {
+      "id": "prim.beat",
+      "rev": 1,
+      "name_ja": "拍同期",
+      "kind": "timing",
+      "operation": "beat",
+      "parameters": {}
+    },
+    {
+      "id": "prim.decay",
+      "rev": 1,
+      "name_ja": "減衰",
+      "kind": "timing",
+      "operation": "decay",
+      "parameters": {}
+    },
+    {
+      "id": "prim.radial",
+      "rev": 1,
+      "name_ja": "放射配置",
+      "kind": "shape",
+      "operation": "radial",
+      "parameters": {}
+    },
+    {
+      "id": "prim.displace",
+      "rev": 1,
+      "name_ja": "変位",
+      "kind": "effect",
+      "operation": "displace",
+      "parameters": {}
+    },
+    {
+      "id": "prim.noise",
+      "rev": 1,
+      "name_ja": "ノイズ",
+      "kind": "effect",
+      "operation": "noise",
+      "parameters": {}
+    },
+    {
+      "id": "prim.sample_hold",
+      "rev": 1,
+      "name_ja": "コマ保持",
+      "kind": "timing",
+      "operation": "sample_hold",
+      "parameters": {}
+    },
+    {
+      "id": "prim.glow",
+      "rev": 1,
+      "name_ja": "発光",
+      "kind": "effect",
+      "operation": "glow",
+      "parameters": {}
+    },
+    {
+      "id": "prim.depth_offset",
+      "rev": 1,
+      "name_ja": "奥行き別移動",
+      "kind": "transform",
+      "operation": "depth_offset",
+      "parameters": {}
+    },
+    {
+      "id": "prim.path",
+      "rev": 1,
+      "name_ja": "輪郭変形",
+      "kind": "shape",
+      "operation": "path",
+      "parameters": {}
+    },
+    {
+      "id": "prim.translate_z",
+      "rev": 1,
+      "name_ja": "Z軸移動",
+      "kind": "transform",
+      "operation": "translate_z",
+      "parameters": {}
+    },
+    {
+      "id": "prim.camera_fov",
+      "rev": 1,
+      "name_ja": "画角（FOV）",
+      "kind": "camera",
+      "operation": "camera_fov",
+      "parameters": {}
+    },
+    {
+      "id": "prim.orbit_yaw",
+      "rev": 1,
+      "name_ja": "水平オービット",
+      "kind": "camera",
+      "operation": "orbit_yaw",
+      "parameters": {}
+    },
+    {
+      "id": "prim.look_at",
+      "rev": 1,
+      "name_ja": "注視点固定",
+      "kind": "camera",
+      "operation": "look_at",
+      "parameters": {}
+    },
+    {
+      "id": "prim.pitch_tilt",
+      "rev": 1,
+      "name_ja": "俯瞰チルト",
+      "kind": "camera",
+      "operation": "pitch_tilt",
+      "parameters": {}
+    },
+    {
+      "id": "prim.rotate_y",
+      "rev": 1,
+      "name_ja": "Y軸立体回転",
+      "kind": "transform",
+      "operation": "rotate_y",
+      "parameters": {}
+    },
+    {
+      "id": "prim.rotate_z",
+      "rev": 1,
+      "name_ja": "Z軸ロール回転",
+      "kind": "transform",
+      "operation": "rotate_z",
+      "parameters": {}
+    },
+    {
+      "id": "prim.focus_distance",
+      "rev": 1,
+      "name_ja": "フォーカス距離",
+      "kind": "camera",
+      "operation": "focus_distance",
+      "parameters": {}
+    },
+    {
+      "id": "prim.extrude",
+      "rev": 1,
+      "name_ja": "3D押し出し",
+      "kind": "shape",
+      "operation": "extrude",
+      "parameters": {}
+    },
+    {
+      "id": "prim.rotate_x",
+      "rev": 1,
+      "name_ja": "X軸立体回転",
+      "kind": "transform",
+      "operation": "rotate_x",
+      "parameters": {}
+    },
+    {
+      "id": "prim.key_light",
+      "rev": 1,
+      "name_ja": "キーライト",
+      "kind": "lighting",
+      "operation": "key_light",
+      "parameters": {}
+    },
+    {
+      "id": "prim.rim_light",
+      "rev": 1,
+      "name_ja": "リムライト",
+      "kind": "lighting",
+      "operation": "rim_light",
+      "parameters": {}
+    },
+    {
+      "id": "prim.volumetric_scatter",
+      "rev": 1,
+      "name_ja": "体積光散乱",
+      "kind": "lighting",
+      "operation": "volumetric_scatter",
+      "parameters": {}
+    },
+    {
+      "id": "prim.backlight",
+      "rev": 1,
+      "name_ja": "逆光バックライト",
+      "kind": "lighting",
+      "operation": "backlight",
+      "parameters": {}
+    },
+    {
+      "id": "prim.halation",
+      "rev": 1,
+      "name_ja": "ハレーション",
+      "kind": "effect",
+      "operation": "halation",
+      "parameters": {}
+    },
+    {
+      "id": "prim.emissive",
+      "rev": 1,
+      "name_ja": "自己発光",
+      "kind": "material",
+      "operation": "emissive",
+      "parameters": {}
+    },
+    {
+      "id": "prim.refraction_ior",
+      "rev": 1,
+      "name_ja": "屈折率（IOR）",
+      "kind": "material",
+      "operation": "refraction_ior",
+      "parameters": {}
+    },
+    {
+      "id": "prim.chromatic_dispersion",
+      "rev": 1,
+      "name_ja": "色分散",
+      "kind": "material",
+      "operation": "chromatic_dispersion",
+      "parameters": {}
+    },
+    {
+      "id": "prim.streak_flare",
+      "rev": 1,
+      "name_ja": "水平ストリーク",
+      "kind": "effect",
+      "operation": "streak_flare",
+      "parameters": {}
+    },
+    {
+      "id": "prim.film_grain",
+      "rev": 1,
+      "name_ja": "フィルムグレイン",
+      "kind": "effect",
+      "operation": "film_grain",
+      "parameters": {}
+    },
+    {
+      "id": "prim.gobo_mask",
+      "rev": 1,
+      "name_ja": "ゴボ遮蔽投影",
+      "kind": "lighting",
+      "operation": "gobo_mask",
+      "parameters": {}
+    },
+    {
+      "id": "prim.hard_shadow",
+      "rev": 1,
+      "name_ja": "硬質シャドウ",
+      "kind": "lighting",
+      "operation": "hard_shadow",
+      "parameters": {}
+    },
+    {
+      "id": "prim.fresnel_shift",
+      "rev": 1,
+      "name_ja": "フレネル色相変化",
+      "kind": "material",
+      "operation": "fresnel_shift",
+      "parameters": {}
+    },
+    {
+      "id": "prim.specular",
+      "rev": 1,
+      "name_ja": "鏡面反射",
+      "kind": "material",
+      "operation": "specular",
+      "parameters": {}
+    },
+    {
+      "id": "prim.fill_light",
+      "rev": 1,
+      "name_ja": "フィルライト",
+      "kind": "lighting",
+      "operation": "fill_light",
+      "parameters": {}
+    },
+    {
+      "id": "prim.radial_glow",
+      "rev": 1,
+      "name_ja": "放射ソフトグロー",
+      "kind": "effect",
+      "operation": "radial_glow",
+      "parameters": {}
+    },
+    {
+      "id": "prim.camera_handheld",
+      "rev": 1,
+      "name_ja": "手持ちカメラ揺れ",
+      "kind": "live_camera",
+      "operation": "camera_handheld",
+      "parameters": {}
+    },
+    {
+      "id": "prim.micro_shake",
+      "rev": 1,
+      "name_ja": "微細有機揺れ",
+      "kind": "live_camera",
+      "operation": "micro_shake",
+      "parameters": {}
+    },
+    {
+      "id": "prim.gimbal_track",
+      "rev": 1,
+      "name_ja": "ジンバル並走追従",
+      "kind": "live_camera",
+      "operation": "gimbal_track",
+      "parameters": {}
+    },
+    {
+      "id": "prim.whip_pan_live",
+      "rev": 1,
+      "name_ja": "インカメラ高速振り",
+      "kind": "live_camera",
+      "operation": "whip_pan_live",
+      "parameters": {}
+    },
+    {
+      "id": "prim.foreground_occlusion",
+      "rev": 1,
+      "name_ja": "前景実物遮蔽",
+      "kind": "live_camera",
+      "operation": "foreground_occlusion",
+      "parameters": {}
+    },
+    {
+      "id": "prim.low_angle_pitch",
+      "rev": 1,
+      "name_ja": "ローアングル仰角",
+      "kind": "live_camera",
+      "operation": "low_angle_pitch",
+      "parameters": {}
+    },
+    {
+      "id": "prim.bokeh_isolation",
+      "rev": 1,
+      "name_ja": "大口径ボケ分離",
+      "kind": "live_camera",
+      "operation": "bokeh_isolation",
+      "parameters": {}
+    },
+    {
+      "id": "prim.time_remap",
+      "rev": 1,
+      "name_ja": "タイムリマップ緩急",
+      "kind": "live_edit",
+      "operation": "time_remap",
+      "parameters": {}
+    },
+    {
+      "id": "prim.action_continuity",
+      "rev": 1,
+      "name_ja": "動作連続つなぎ",
+      "kind": "live_edit",
+      "operation": "action_continuity",
+      "parameters": {}
+    },
+    {
+      "id": "prim.cut_boundary",
+      "rev": 1,
+      "name_ja": "カット境界制御",
+      "kind": "live_edit",
+      "operation": "cut_boundary",
+      "parameters": {}
+    },
+    {
+      "id": "prim.audio_lead_lag",
+      "rev": 1,
+      "name_ja": "音声先行・残響ズレ",
+      "kind": "live_edit",
+      "operation": "audio_lead_lag",
+      "parameters": {}
+    },
+    {
+      "id": "prim.contrast_cut",
+      "rev": 1,
+      "name_ja": "静動コントラスト切断",
+      "kind": "live_edit",
+      "operation": "contrast_cut",
+      "parameters": {}
+    },
+    {
+      "id": "prim.audio_drop",
+      "rev": 1,
+      "name_ja": "無音ブレイク",
+      "kind": "live_edit",
+      "operation": "audio_drop",
+      "parameters": {}
+    },
+    {
+      "id": "prim.time_skip_cut",
+      "rev": 1,
+      "name_ja": "同ポジ時間省略",
+      "kind": "live_edit",
+      "operation": "time_skip_cut",
+      "parameters": {}
+    },
+    {
+      "id": "prim.freeze_hold",
+      "rev": 1,
+      "name_ja": "フリーズ静止保持",
+      "kind": "live_edit",
+      "operation": "freeze_hold",
+      "parameters": {}
+    },
+    {
+      "id": "prim.split_tone",
+      "rev": 1,
+      "name_ja": "スプリットトーン配色",
+      "kind": "color",
+      "operation": "split_tone",
+      "parameters": {}
+    },
+    {
+      "id": "prim.hue_vs_hue",
+      "rev": 1,
+      "name_ja": "色相別シフト",
+      "kind": "color",
+      "operation": "hue_vs_hue",
+      "parameters": {}
+    },
+    {
+      "id": "prim.film_curve_s",
+      "rev": 1,
+      "name_ja": "フィルムS字カーブ",
+      "kind": "color",
+      "operation": "film_curve_s",
+      "parameters": {}
+    },
+    {
+      "id": "prim.highlight_rolloff",
+      "rev": 1,
+      "name_ja": "ハイライトロールオフ",
+      "kind": "color",
+      "operation": "highlight_rolloff",
+      "parameters": {}
+    },
+    {
+      "id": "prim.desaturate_mid",
+      "rev": 1,
+      "name_ja": "中間域低彩度化",
+      "kind": "color",
+      "operation": "desaturate_mid",
+      "parameters": {}
+    },
+    {
+      "id": "prim.high_contrast",
+      "rev": 1,
+      "name_ja": "硬質コントラスト",
+      "kind": "color",
+      "operation": "high_contrast",
+      "parameters": {}
+    },
+    {
+      "id": "prim.shadow_lift",
+      "rev": 1,
+      "name_ja": "シャドウリフト",
+      "kind": "color",
+      "operation": "shadow_lift",
+      "parameters": {}
+    },
+    {
+      "id": "prim.pastel_palette",
+      "rev": 1,
+      "name_ja": "パステル中間調",
+      "kind": "color",
+      "operation": "pastel_palette",
+      "parameters": {}
+    },
+    {
+      "id": "prim.hsl_qualifier",
+      "rev": 1,
+      "name_ja": "HSL色域抽出",
+      "kind": "color",
+      "operation": "hsl_qualifier",
+      "parameters": {}
+    },
+    {
+      "id": "prim.power_window",
+      "rev": 1,
+      "name_ja": "パワーウィンドウ部分補正",
+      "kind": "color",
+      "operation": "power_window",
+      "parameters": {}
+    },
+    {
+      "id": "prim.hue_vs_sat",
+      "rev": 1,
+      "name_ja": "色相別彩度制御",
+      "kind": "color",
+      "operation": "hue_vs_sat",
+      "parameters": {}
+    },
+    {
+      "id": "prim.selective_color",
+      "rev": 1,
+      "name_ja": "特定色域残し",
+      "kind": "color",
+      "operation": "selective_color",
+      "parameters": {}
+    },
+    {
+      "id": "prim.se_whoosh",
+      "rev": 1,
+      "name_ja": "ウッシュSE",
+      "kind": "audio",
+      "operation": "se_whoosh",
+      "parameters": {}
+    },
+    {
+      "id": "prim.se_impact",
+      "rev": 1,
+      "name_ja": "インパクトヒットSE",
+      "kind": "audio",
+      "operation": "se_impact",
+      "parameters": {}
+    },
+    {
+      "id": "prim.audio_riser",
+      "rev": 1,
+      "name_ja": "ライザー上昇音",
+      "kind": "audio",
+      "operation": "audio_riser",
+      "parameters": {}
+    },
+    {
+      "id": "prim.sidechain_duck",
+      "rev": 1,
+      "name_ja": "サイドチェインダッキング",
+      "kind": "audio",
+      "operation": "sidechain_duck",
+      "parameters": {}
+    },
+    {
+      "id": "prim.eq_pocket",
+      "rev": 1,
+      "name_ja": "EQ中域ポケット",
+      "kind": "audio",
+      "operation": "eq_pocket",
+      "parameters": {}
+    },
+    {
+      "id": "prim.lpf_sweep",
+      "rev": 1,
+      "name_ja": "LPF周波数スイープ",
+      "kind": "audio",
+      "operation": "lpf_sweep",
+      "parameters": {}
+    },
+    {
+      "id": "prim.eq_automation",
+      "rev": 1,
+      "name_ja": "EQオートメーション",
+      "kind": "audio",
+      "operation": "eq_automation",
+      "parameters": {}
+    },
+    {
+      "id": "prim.foley_layer",
+      "rev": 1,
+      "name_ja": "フォーリー生音レイヤー",
+      "kind": "audio",
+      "operation": "foley_layer",
+      "parameters": {}
+    },
+    {
+      "id": "prim.stereo_pan",
+      "rev": 1,
+      "name_ja": "ステレオ定位パン",
+      "kind": "audio",
+      "operation": "stereo_pan",
+      "parameters": {}
+    },
+    {
+      "id": "prim.sub_drop",
+      "rev": 1,
+      "name_ja": "サブベースドロップ",
+      "kind": "audio",
+      "operation": "sub_drop",
+      "parameters": {}
+    },
+    {
+      "id": "prim.reverb_tail",
+      "rev": 1,
+      "name_ja": "ロングリバーブ残響",
+      "kind": "audio",
+      "operation": "reverb_tail",
+      "parameters": {}
+    },
+    {
+      "id": "prim.loudness_norm",
+      "rev": 1,
+      "name_ja": "ラウドネス正規化",
+      "kind": "audio",
+      "operation": "loudness_norm",
+      "parameters": {}
+    },
+    {
+      "id": "prim.true_peak_limiter",
+      "rev": 1,
+      "name_ja": "トゥルーピークリミッター",
+      "kind": "audio",
+      "operation": "true_peak_limiter",
+      "parameters": {}
+    }
+  ],
+  "techniques": [
+    {
+      "id": "tech.overshoot_pop_in",
+      "definition_rev": 1,
+      "name_ja": "オーバーシュート・ポップイン",
+      "aliases": [],
+      "use_cases": [
+        "entrance"
+      ],
+      "targets": [
+        "shape",
+        "logo",
+        "text"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "feel_tags": [
+        "pon",
+        "biyon"
+      ],
+      "recognition": {
+        "include": [
+          "登場の途中で最終サイズを越えて戻る"
+        ],
+        "exclude": [
+          "既に表示中の要素を一瞬拡大するだけ"
+        ],
+        "terms": [
+          "ポップイン",
+          "バウンスイン",
+          "弾んで登場",
+          "オーバーシュート"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.snap_slide",
+      "definition_rev": 1,
+      "name_ja": "スナップスライド",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "panel",
+        "shape"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "単体が直線移動し、短い区間に速度変化が集中する"
+        ],
+        "exclude": [
+          "画面全体のパン転換やマスク内からの出現"
+        ],
+        "terms": [
+          "スナップスライド",
+          "スライドイン",
+          "滑り込み",
+          "スライドアウト"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.panel_expand",
+      "definition_rev": 1,
+      "name_ja": "UIパネル展開",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "panel"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "外枠が拡張し内部情報の表示領域が広がる"
+        ],
+        "exclude": [
+          "中身ごと一様に拡大するだけ"
+        ],
+        "terms": [
+          "パネル展開",
+          "カード展開",
+          "展開パネル",
+          "アコーディオン"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.card_cascade",
+      "definition_rev": 1,
+      "name_ja": "カードの連鎖展開",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "panel_group",
+        "badge_group"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "pata",
+        "pon"
+      ],
+      "recognition": {
+        "include": [
+          "複数の独立したパネルが時間差で並ぶ"
+        ],
+        "exclude": [
+          "一枚の開閉や文字単位の遅延だけ"
+        ],
+        "terms": [
+          "カード群",
+          "順次展開",
+          "バッジ展開",
+          "連鎖表示"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.line_draw",
+      "definition_rev": 1,
+      "name_ja": "線画の描き起こし",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "line",
+        "icon"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "suu"
+      ],
+      "recognition": {
+        "include": [
+          "線端が輪郭に沿って進む"
+        ],
+        "exclude": [
+          "完成した線全体のフェードや矩形ワイプ"
+        ],
+        "terms": [
+          "線画描画",
+          "線を描く",
+          "パスのトリミング",
+          "Trim Paths",
+          "一筆書き"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.text_mask_slide",
+      "definition_rev": 1,
+      "name_ja": "文字のマスクスライド",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "text"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "文字列が固定境界を横切り一部ずつ見える"
+        ],
+        "exclude": [
+          "画面内で全文が見えたまま移動するだけ"
+        ],
+        "terms": [
+          "マスクスライド",
+          "マスクリビール",
+          "行マスク",
+          "文字せり上がり"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.char_stagger",
+      "definition_rev": 1,
+      "name_ja": "一文字ずつの連鎖出現",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "exit"
+      ],
+      "targets": [
+        "text"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "feel_tags": [
+        "pata",
+        "pon"
+      ],
+      "recognition": {
+        "include": [
+          "文字単位で開始時刻がずれる"
+        ],
+        "exclude": [
+          "行全体の一括移動や字間変化だけ"
+        ],
+        "terms": [
+          "一文字ずつ",
+          "文字スタッガー",
+          "文字の時間差",
+          "文字ディレイ"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.tracking_spread",
+      "definition_rev": 1,
+      "name_ja": "トラッキング展開",
+      "aliases": [],
+      "use_cases": [
+        "entrance",
+        "emphasis",
+        "exit"
+      ],
+      "targets": [
+        "text"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD",
+        "OUT"
+      ],
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "recognition": {
+        "include": [
+          "字形サイズを保ったまま文字間隔が変化する"
+        ],
+        "exclude": [
+          "単語全体の横方向スケールのみ"
+        ],
+        "terms": [
+          "トラッキング展開",
+          "字間",
+          "文字間隔",
+          "字送り"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.number_count_up",
+      "definition_rev": 1,
+      "name_ja": "数値カウントアップ",
+      "aliases": [
+        "数値加算",
+        "カウントアップ"
+      ],
+      "use_cases": [
+        "emphasis"
+      ],
+      "targets": [
+        "number"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "feel_tags": [
+        "kachi"
+      ],
+      "recognition": {
+        "include": [
+          "同じ意味を持つ数値表示が、小さい値から目標値へ更新される。"
+        ],
+        "exclude": [
+          "見出し番号が順に登場するだけの演出。",
+          "別々の数字で場面を区切る演出。"
+        ],
+        "terms": [
+          "カウントアップ",
+          "数値加算",
+          "数字が増える"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.text_echo",
+      "definition_rev": 1,
+      "name_ja": "文字のオフセット残像",
+      "aliases": [],
+      "use_cases": [
+        "accent"
+      ],
+      "targets": [
+        "text"
+      ],
+      "tray_roles": [
+        "IN",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "zaza",
+        "pata"
+      ],
+      "recognition": {
+        "include": [
+          "同じ文字の複製がずれを伴って追従する"
+        ],
+        "exclude": [
+          "単一の固定ドロップシャドウ"
+        ],
+        "terms": [
+          "文字エコー",
+          "文字残像",
+          "テキスト下敷き",
+          "オフセット文字"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.stripe_wipe",
+      "definition_rev": 1,
+      "name_ja": "ストライプ帯ワイプ",
+      "aliases": [
+        "縦帯ワイプ",
+        "分割帯ワイプ"
+      ],
+      "use_cases": [
+        "transition"
+      ],
+      "targets": [
+        "scene_pair"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "feel_tags": [
+        "suu",
+        "pata"
+      ],
+      "recognition": {
+        "include": [
+          "複数の帯の移動または伸縮で、場面の一部ずつが覆われるか次の画が現れる。"
+        ],
+        "exclude": [
+          "背景の縞模様が動くだけで場面が切り替わらない。",
+          "単一の矩形による全面ワイプ。"
+        ],
+        "terms": [
+          "帯ワイプ",
+          "ストライプワイプ",
+          "ストライプ帯",
+          "ブラインド転換"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.whip_pan",
+      "definition_rev": 1,
+      "name_ja": "ウィップパン転換",
+      "aliases": [],
+      "use_cases": [
+        "transition"
+      ],
+      "targets": [
+        "scene_pair"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "画面全体の急な横振りに次の場面がつながる"
+        ],
+        "exclude": [
+          "単体スライドや同一場面内のパンだけ"
+        ],
+        "terms": [
+          "ウィップパン",
+          "ホイップパン",
+          "高速パン転換",
+          "スイッシュパン"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.wedge_wipe",
+      "definition_rev": 1,
+      "name_ja": "斜めウェッジワイプ",
+      "aliases": [],
+      "use_cases": [
+        "transition"
+      ],
+      "targets": [
+        "scene_pair"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "feel_tags": [
+        "byun"
+      ],
+      "recognition": {
+        "include": [
+          "斜辺を持つ面が横切り場面を切り替える"
+        ],
+        "exclude": [
+          "斜線の装飾のみ、複数帯が主役の転換"
+        ],
+        "terms": [
+          "斜めワイプ",
+          "ウェッジ",
+          "斜線転換",
+          "斜め帯ワイプ"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.iris_wipe",
+      "definition_rev": 1,
+      "name_ja": "円形アイリス転換",
+      "aliases": [],
+      "use_cases": [
+        "transition"
+      ],
+      "targets": [
+        "scene_pair"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "feel_tags": [
+        "pon",
+        "suu"
+      ],
+      "recognition": {
+        "include": [
+          "円形マットの拡縮で別場面を見せる"
+        ],
+        "exclude": [
+          "リングの装飾だけで背景が変わらない"
+        ],
+        "terms": [
+          "アイリスワイプ",
+          "円形ワイプ",
+          "円マスク転換"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.zoom_match_cut",
+      "definition_rev": 1,
+      "name_ja": "ズーム・マッチカット",
+      "aliases": [],
+      "use_cases": [
+        "transition"
+      ],
+      "targets": [
+        "scene_pair"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "feel_tags": [
+        "zuun",
+        "byun"
+      ],
+      "recognition": {
+        "include": [
+          "中心や輪郭を合わせ、境界をまたいで拡大方向を保つ"
+        ],
+        "exclude": [
+          "単一カットの寄りや一瞬の拡大復帰"
+        ],
+        "terms": [
+          "ズームマッチ",
+          "ズーム転換",
+          "吸い込み転換",
+          "ズームトランジション"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.beat_pulse",
+      "definition_rev": 1,
+      "name_ja": "ビート同期パルス",
+      "aliases": [],
+      "use_cases": [
+        "rhythm"
+      ],
+      "targets": [
+        "shape",
+        "title",
+        "group"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "pon",
+        "kachi"
+      ],
+      "recognition": {
+        "include": [
+          "複数の拍に対応して大きさの変化が反復する"
+        ],
+        "exclude": [
+          "単発のヒットや拍との関係が不明な呼吸"
+        ],
+        "terms": [
+          "ビート同期",
+          "拍動",
+          "ビートパルス",
+          "音ハメ拡縮"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.impact_punch",
+      "definition_rev": 1,
+      "name_ja": "インパクト・パンチ",
+      "aliases": [],
+      "use_cases": [
+        "emphasis"
+      ],
+      "targets": [
+        "scene",
+        "group"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "ban",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "既存画面が単発で拡大し短く復帰する"
+        ],
+        "exclude": [
+          "登場時の行き過ぎや反復パルス"
+        ],
+        "terms": [
+          "インパクトパンチ",
+          "パンチイン",
+          "回転パンチ",
+          "ヒット拡大"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.radial_burst",
+      "definition_rev": 1,
+      "name_ja": "放射スプラッシュ",
+      "aliases": [],
+      "use_cases": [
+        "accent"
+      ],
+      "targets": [
+        "shape",
+        "icon"
+      ],
+      "tray_roles": [
+        "IN",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "ban",
+        "pon"
+      ],
+      "recognition": {
+        "include": [
+          "中心から複数の要素が外へ飛散する"
+        ],
+        "exclude": [
+          "閉じた円が広がるだけ"
+        ],
+        "terms": [
+          "放射線",
+          "放射スプラッシュ",
+          "スプラッシュバースト",
+          "集中線"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.vortex_ring",
+      "definition_rev": 1,
+      "name_ja": "渦巻きリング展開",
+      "aliases": [],
+      "use_cases": [
+        "accent"
+      ],
+      "targets": [
+        "shape",
+        "logo"
+      ],
+      "tray_roles": [
+        "IN",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "nuru",
+        "byun"
+      ],
+      "recognition": {
+        "include": [
+          "回転を伴う弧が渦状に展開する"
+        ],
+        "exclude": [
+          "単純な円形マットや直線の放射"
+        ],
+        "terms": [
+          "渦巻き",
+          "ボルテックス",
+          "極座標リング",
+          "渦状リング"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.layer_parallax",
+      "definition_rev": 1,
+      "name_ja": "多層パララックス",
+      "aliases": [],
+      "use_cases": [
+        "depth"
+      ],
+      "targets": [
+        "scene",
+        "group"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "recognition": {
+        "include": [
+          "複数の奥行き面が異なる速度で相対移動する"
+        ],
+        "exclude": [
+          "背景全体が同速で流れるだけ"
+        ],
+        "terms": [
+          "パララックス",
+          "視差",
+          "多層スクロール",
+          "多重背景"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.shake_hit",
+      "definition_rev": 1,
+      "name_ja": "ヒットシェイク",
+      "aliases": [],
+      "use_cases": [
+        "accent"
+      ],
+      "targets": [
+        "scene"
+      ],
+      "tray_roles": [
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "ban",
+        "zaza"
+      ],
+      "recognition": {
+        "include": [
+          "一度の衝撃後に複数回の方向反転と減衰が見える"
+        ],
+        "exclude": [
+          "持続する手持ち揺れや単発の寄り"
+        ],
+        "terms": [
+          "ヒットシェイク",
+          "画面振動",
+          "衝撃揺れ",
+          "カメラシェイク"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.light_sweep",
+      "definition_rev": 1,
+      "name_ja": "ハイライト走査",
+      "aliases": [],
+      "use_cases": [
+        "accent"
+      ],
+      "targets": [
+        "logo",
+        "text",
+        "panel"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "SUPPORT"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "recognition": {
+        "include": [
+          "細い明部が対象の輪郭内を横切る"
+        ],
+        "exclude": [
+          "固定の光溜まりや全体発光だけ"
+        ],
+        "terms": [
+          "ハイライト走査",
+          "光沢スイープ",
+          "光が走る",
+          "ライトスイープ"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.glitch_hit",
+      "definition_rev": 1,
+      "name_ja": "グリッチヒット",
+      "aliases": [],
+      "use_cases": [
+        "accent",
+        "texture"
+      ],
+      "targets": [
+        "scene",
+        "text"
+      ],
+      "tray_roles": [
+        "SUPPORT",
+        "TEXTURE"
+      ],
+      "feel_tags": [
+        "zaza",
+        "ban"
+      ],
+      "recognition": {
+        "include": [
+          "短い変位や帯状の分断が生じ復帰する"
+        ],
+        "exclude": [
+          "連続ノイズや単なるカメラの揺れ"
+        ],
+        "terms": [
+          "グリッチヒット",
+          "グリッチ",
+          "走査線ずれ",
+          "ディスプレイスメントヒット"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.line_boil",
+      "definition_rev": 1,
+      "name_ja": "手描きラインボイル",
+      "aliases": [],
+      "use_cases": [
+        "texture"
+      ],
+      "targets": [
+        "line",
+        "icon",
+        "text"
+      ],
+      "tray_roles": [
+        "TEXTURE"
+      ],
+      "feel_tags": [
+        "zaza",
+        "kachi"
+      ],
+      "recognition": {
+        "include": [
+          "静止に近い形の輪郭が不規則に描き替わる"
+        ],
+        "exclude": [
+          "画面全体が動く場合や単なる低fps"
+        ],
+        "terms": [
+          "ラインボイル",
+          "線の揺らぎ",
+          "手描き揺れ",
+          "線ブレ"
+        ]
+      },
+      "presets": []
+    },
+    {
+      "id": "tech.stepped_motion",
+      "definition_rev": 1,
+      "name_ja": "コマ落としモーション",
+      "aliases": [],
+      "use_cases": [
+        "texture"
+      ],
+      "targets": [
+        "group",
+        "scene",
+        "text"
+      ],
+      "tray_roles": [
+        "TEXTURE"
+      ],
+      "feel_tags": [
+        "kachi"
+      ],
+      "recognition": {
+        "include": [
+          "移動中の値を一定時間保持して段階的に更新する"
+        ],
+        "exclude": [
+          "単発静止やコマ送り再生による見え方だけ"
+        ],
+        "terms": [
+          "コマ落とし",
+          "コマ打ち",
+          "ポスタライズタイム",
+          "低フレームレート"
+        ]
+      },
+      "presets": []
+    }
+  ]
+}

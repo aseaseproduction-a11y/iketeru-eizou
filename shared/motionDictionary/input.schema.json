@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iketeru-eizou | 映像照合の入力 v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "occurrence_id",
+    "technique_id",
+    "definition_rev",
+    "clip_ref",
+    "timebase_ref",
+    "boundary_frames_ref",
+    "audio_or_beats_ref",
+    "mode"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurrence_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "technique_id": {
+      "enum": [
+        "tech.overshoot_pop_in",
+        "tech.snap_slide",
+        "tech.panel_expand",
+        "tech.card_cascade",
+        "tech.line_draw",
+        "tech.text_mask_slide",
+        "tech.char_stagger",
+        "tech.tracking_spread",
+        "tech.number_count_up",
+        "tech.text_echo",
+        "tech.stripe_wipe",
+        "tech.whip_pan",
+        "tech.wedge_wipe",
+        "tech.iris_wipe",
+        "tech.zoom_match_cut",
+        "tech.beat_pulse",
+        "tech.impact_punch",
+        "tech.radial_burst",
+        "tech.vortex_ring",
+        "tech.layer_parallax",
+        "tech.shake_hit",
+        "tech.light_sweep",
+        "tech.glitch_hit",
+        "tech.line_boil",
+        "tech.stepped_motion",
+        "tech.cam_dolly_push",
+        "tech.cam_orbit_arc",
+        "tech.cam_dolly_zoom",
+        "tech.cam_crane_pedestal",
+        "tech.cam_whip_z_pass",
+        "tech.space_3d_card_flip",
+        "tech.space_isometric_stack",
+        "tech.space_3d_depth_carousel",
+        "tech.cam_dutch_bank",
+        "tech.cam_rack_focus_dof",
+        "tech.space_3d_extrude_typo",
+        "tech.space_ribbon_fold",
+        "tech.light_three_point_studio",
+        "tech.light_cinematic_rim",
+        "tech.light_volumetric_godrays",
+        "tech.light_golden_backlight",
+        "tech.light_neon_cyber_bloom",
+        "tech.light_glass_caustics",
+        "tech.light_anamorphic_flare",
+        "tech.light_film_halation",
+        "tech.light_noir_hard_shadow",
+        "tech.light_iridescent_holo",
+        "tech.light_duotone_cross",
+        "tech.light_soft_caustic_pool",
+        "tech.live_handheld_energy",
+        "tech.live_gimbal_orbit_follow",
+        "tech.live_whip_incamera_transition",
+        "tech.live_foreground_wipe_reveal",
+        "tech.live_low_angle_hero",
+        "tech.live_shallow_dof_isolation",
+        "tech.live_speed_ramp",
+        "tech.live_action_match_cut",
+        "tech.live_j_l_cut_audio_bridge",
+        "tech.live_smash_cut_contrast",
+        "tech.live_jump_cut_rhythm",
+        "tech.live_freeze_frame_callout",
+        "tech.color_teal_orange_cinema",
+        "tech.color_kodak2383_film_print",
+        "tech.color_bleach_bypass_gritty",
+        "tech.color_pastel_highkey_clean",
+        "tech.color_skin_isolation_qualifier",
+        "tech.color_part_color_monochrome",
+        "tech.audio_whoosh_impact_sync",
+        "tech.audio_riser_silence_drop",
+        "tech.audio_bgm_ducking_voice",
+        "tech.audio_lpf_underwater_muffle",
+        "tech.audio_foley_micro_texture",
+        "tech.audio_sub_bass_hit_boom",
+        "tech.audio_reverb_tail_bridge",
+        "tech.audio_loudness_lufs_master"
+      ]
+    },
+    "definition_rev": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "clip_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timebase_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "boundary_frames_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audio_or_beats_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "mode": {
+      "enum": [
+        "event",
+        "sample"
+      ]
+    }
+  }
+}

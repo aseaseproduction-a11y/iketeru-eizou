@@ -14,6 +14,7 @@ import VideoCard from "@/components/VideoCard";
 import VideoModal, { type VideoModalFilter } from "@/components/VideoModal";
 import InspirationMode from "@/components/InspirationMode";
 import SceneCard from "@/components/SceneCard";
+import MotionLibrary from "@/components/motion/MotionLibrary";
 import { searchScenes, loadSceneIndex, filterFallbackScenes, getSceneKeywordCategories, parseQueryWords, type SceneItem, type SceneSearchResult, type KeywordCategory, type SceneScoreFilter } from "@/lib/sceneSearch";
 import { useVideos } from "@/hooks/useVideos";
 import { useYoutubeRealtimeStats } from "@/hooks/useYoutubeRealtimeStats";
@@ -146,8 +147,9 @@ export default function Home() {
   const [showInspirationMode, setShowInspirationMode] = useState(false);
   const [showFavoriteProfiles, setShowFavoriteProfiles] = useState(false);
 
-  // View Mode: 'videos' (standard) or 'scenes' (Twelve Labs-style scene search)
-  const [viewMode, setViewMode] = useState<"videos" | "scenes">("videos");
+  // View Mode: 'videos' (standard), 'motion' (Motion Dictionary), or 'scenes' (Twelve Labs-style scene search)
+  const [viewMode, setViewMode] = useState<"videos" | "motion" | "scenes">("videos");
+  const [requestedMotionTechId, setRequestedMotionTechId] = useState<string | null>(null);
   const [sceneQuery, setSceneQuery] = useState("");
   const [debouncedSceneQuery, setDebouncedSceneQuery] = useState("");
   const [sceneExcludeUnwatched, setSceneExcludeUnwatched] = useState<boolean>(true);
@@ -297,8 +299,12 @@ export default function Home() {
       return;
     }
     const found = allVideos.find((v) => v.id === requestedId);
+    const requestedTime = Number(params.get("t"));
     initialVideoQueryHandledRef.current = true;
     if (found) {
+      if (Number.isFinite(requestedTime) && requestedTime > 0) {
+        setSelectedSceneStartTime(Math.floor(requestedTime));
+      }
       setSelectedVideo(found);
     }
   }, [allVideos]);
@@ -638,6 +644,22 @@ export default function Home() {
 
               <button
                 type="button"
+                onClick={() => setViewMode("motion")}
+                className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all ${
+                  viewMode === "motion"
+                    ? "bg-gradient-to-r from-cinematic-red/30 to-rose-500/20 text-white border border-cinematic-red/50 shadow-md shadow-cinematic-red/15"
+                    : "text-muted-foreground hover:text-white hover:bg-white/5"
+                }`}
+              >
+                <Zap className="w-4 h-4 text-cinematic-red" />
+                <span>モーション図鑑</span>
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cinematic-red/20 text-red-200 font-bold border border-cinematic-red/30">
+                  25技法
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setViewMode("scenes")}
                 className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all relative ${
                   viewMode === "scenes"
@@ -670,7 +692,17 @@ export default function Home() {
             )}
           </div>
 
-          {viewMode === "scenes" ? (
+          {viewMode === "motion" ? (
+            <MotionLibrary
+              videosById={videosById}
+              onOpenVideoModal={(video, startSec) => {
+                setSelectedSceneStartTime(startSec);
+                setSelectedVideo(video);
+              }}
+              requestedTechniqueId={requestedMotionTechId}
+              onRequestedTechniqueHandled={() => setRequestedMotionTechId(null)}
+            />
+          ) : viewMode === "scenes" ? (
             /* Scenes Mode View (Twelve Labs Style) */
             <div className="px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full">
               {/* Scene Search Header & Query Input */}
@@ -1399,6 +1431,12 @@ export default function Home() {
           onFilter={applyModalFilter}
           metadataSuggestions={metadataSuggestions}
           initialStartTime={selectedSceneStartTime}
+          onOpenMotionTechnique={(techId) => {
+            setSelectedVideo(null);
+            setSelectedSceneStartTime(undefined);
+            setViewMode("motion");
+            setRequestedMotionTechId(techId);
+          }}
         />
       )}
 

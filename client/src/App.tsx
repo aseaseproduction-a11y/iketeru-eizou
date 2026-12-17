@@ -6,11 +6,13 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import ManageVideos from "./pages/ManageVideos";
+import MotionLibraryPage from "./pages/MotionLibraryPage";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/motion"} component={MotionLibraryPage} />
       <Route path={"/manage"} component={ManageVideos} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />

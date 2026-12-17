@@ -1,0 +1,881 @@
+import catalogRaw from "@shared/motionDictionary/catalog.json";
+import cardsRaw from "@shared/motionDictionary/cards.json";
+import visualChecksRaw from "@shared/motionDictionary/visual-checks.json";
+import extendedRaw from "@shared/motionDictionary/extended_domains.json";
+import pilotRaw from "@shared/motionDictionary/pilot_15_candidates.json";
+import batchV2Raw from "@shared/motionDictionary/batch_v2_candidates.json";
+import occurrencesRaw from "@shared/motionDictionary/occurrences.json";
+import presetsRaw from "@shared/motionDictionary/presets.json";
+import dailyQueueRaw from "@shared/motionDictionary/daily_candidate_queue.json";
+import proposalsRaw from "@shared/motionDictionary/new_technique_proposals.json";
+
+export type MotionDomainId =
+  | "2d_motion"
+  | "3d_camera"
+  | "light_look"
+  | "live_edit"
+  | "sound_mix"
+  | "micro_fx";
+export type TrayRole = "IN" | "HOLD" | "OUT" | "補助" | "質感";
+
+export interface MotionDomainMeta {
+  id: MotionDomainId;
+  name_ja: string;
+  badge: string;
+  description: string;
+}
+
+export interface PrimitiveDef {
+  id: string;
+  rev: number;
+  name_ja: string;
+  kind: string;
+  operation: string;
+}
+
+export interface TechniqueRecognition {
+  include: string[];
+  exclude: string[];
+  terms: string[];
+}
+
+export interface VisualCheckDef {
+  technique_id: string;
+  definition_rev: number;
+  look_for: string;
+  caution: string;
+  extra_evidence: string | null;
+}
+
+export interface OccurrenceReview {
+  review_id: string;
+  verdict: "present" | "absent" | "unclear";
+  span: {
+    start_frame: number;
+    end_frame_exclusive: number;
+    timebase_ref: string;
+  } | null;
+  prominence: "primary" | "secondary" | "unknown";
+  motion: string | null;
+  evidence: string;
+}
+
+export interface OccurrenceRecord {
+  occurrence_id: string;
+  video_id: string;
+  technique_id: string;
+  definition_rev: number;
+  mode: "event" | "sample";
+  decision: "candidate" | "accepted" | "rejected";
+  decided_by: string;
+  locked: boolean;
+  review: OccurrenceReview;
+}
+
+export interface PilotCandidateItem {
+  review_id: string;
+  occurrence_id: string;
+  technique_id: string;
+  technique_name_ja: string;
+  mode: "event" | "sample";
+  stage1_score: number;
+  stage1_matched: string[];
+  video_id: string;
+  video_title: string;
+  technique_rating: string;
+  cut_index: number;
+  cut_title: string;
+  category: string;
+  recipe_span_sec: [number, number];
+  clip_window_sec: [number, number];
+  source_fps: number;
+  source_frame_range: [number, number];
+  window_truncated_from_long_cut: boolean;
+  clip_rel_path: string;
+  boundary_rel_path: string;
+  timebase_rel_path: string;
+  beats_rel_path: string | null;
+  review_status: string;
+  source_batch?: "pilot_15" | "batch_v2";
+  media_base_url?: string;
+  occurrence?: OccurrenceRecord | null;
+}
+
+export interface DailyQueueCandidate {
+  score: number;
+  video_id: string;
+  video_title: string;
+  technique_rating: string;
+  cut_index: number;
+  cut_title: string;
+  start_sec: number | null;
+  end_sec: number | null;
+  matched: string[];
+}
+
+export interface NewTechniqueProposal {
+  proposed_id: string;
+  domain: MotionDomainId;
+  name_ja: string;
+  distinct_high_rated_videos: number;
+  total_cut_hits: number;
+  status: string;
+  sample_cuts: Array<{
+    video_id: string;
+    video_title: string;
+    rating: string;
+    cut_index: number;
+    cut_title: string;
+    matched_patterns: string[];
+  }>;
+}
+
+export interface MotionPresetLandmark {
+  frame: number;
+  scale_pct?: number;
+  note?: string;
+}
+
+export interface MotionPresetImplementation {
+  target: "after_effects_jsx" | "blender_py" | "resolve_nodes";
+  status: "Extracted" | "Curated" | "Reproduced" | "Verified";
+  verified_at?: string;
+  script_path?: string;
+  reproduced_mp4?: string;
+  requires_plugins?: string[];
+}
+
+export interface MotionPresetItem {
+  preset_id: string;
+  preset_rev: number;
+  technique_id: string;
+  name_ja: string;
+  source_occurrence_id: string;
+  source_review_id: string;
+  status: "Extracted" | "Curated" | "Reproduced" | "Verified";
+  verified_at?: string;
+  verification_summary?: string;
+  reproduced_mp4?: string;
+  reference_fps: number;
+  reference_duration_ms: number;
+  render_fps: number;
+  duration_frames: number;
+  ae_comp_name: string;
+  implementations?: MotionPresetImplementation[];
+  timing_landmarks: MotionPresetLandmark[] | Record<string, unknown>;
+  feel_tags: string[];
+  notes: string;
+}
+
+export interface MotionLabParams {
+  intensity: number; // 50..180 (%)
+  kelvin: number;    // 2500..9500 (K, Light domain)
+  roughness: number; // 5..90 (%, Light domain)
+  fovDeg: number;    // 25..75 (deg, 3D domain)
+}
+
+export interface MotionCardItem {
+  no: number;
+  id: string;
+  shortId: string;
+  domain: MotionDomainId;
+  definition_rev: number;
+  name_ja: string;
+  aliases: string[];
+  group: string;
+  first_ten: boolean;
+  software: string[];
+  use_cases: string[];
+  targets: string[];
+  tray_roles: TrayRole[];
+  feel_tags: string[];
+  primitives: PrimitiveDef[];
+  speedCurve: [number, number, number, number];
+  labDefaults: MotionLabParams;
+  procraft: {
+    fit: "core" | "partial" | "unmapped";
+    functions: string[];
+  };
+  preview: {
+    renderer: "SVG" | "Canvas" | "3D" | "Light" | "Live" | "Audio";
+    scene: string;
+  };
+  recognition: TechniqueRecognition;
+  visualCheck: VisualCheckDef | null;
+  pilotCandidates: PilotCandidateItem[];
+  dailyQueueCandidates: DailyQueueCandidate[];
+  presets: MotionPresetItem[];
+  presetStatus: "Extracted" | "Curated" | "Reproduced" | "Verified";
+}
+
+export interface TrayEntry {
+  id: string;
+  techniqueId: string;
+  role: TrayRole;
+  target: string;
+  note?: string;
+}
+
+export const MOTION_DOMAINS: MotionDomainMeta[] = (
+  extendedRaw as unknown as { domains: MotionDomainMeta[] }
+).domains;
+
+export const FEEL_VOCABULARY: Record<string, string> = catalogRaw.feel_vocabulary;
+
+export const MOTION_GROUPS = [
+  "図形・UI",
+  "文字・数値",
+  "場面転換",
+  "強調・奥行き",
+  "揺れ・光・質感",
+  "3D カメラワーク",
+  "3D 空間転換",
+  "3D 空間演出",
+  "ライティング基本",
+  "ライティング演出",
+  "大気・光柱",
+  "自然光・時間帯",
+  "人工光・発光",
+  "材質・光学",
+  "レンズ光学",
+  "フィルム・グレーディング",
+  "影と遮蔽",
+] as const;
+
+export const TRAY_ROLES: TrayRole[] = ["IN", "HOLD", "OUT", "補助", "質感"];
+
+const MICRO_FX_IDS = new Set([
+  "tech.shake_hit",
+  "tech.light_sweep",
+  "tech.glitch_hit",
+  "tech.line_boil",
+  "tech.stepped_motion",
+]);
+
+const DEFAULT_2D_SPEED_CURVES: Record<string, [number, number, number, number]> = {
+  "tech.overshoot_pop_in": [0.18, 1.35, 0.35, 1.0],
+  "tech.snap_slide": [0.08, 1.0, 0.16, 1.0],
+  "tech.panel_expand": [0.16, 1.0, 0.3, 1.0],
+  "tech.card_cascade": [0.2, 1.15, 0.32, 1.0],
+  "tech.line_draw": [0.45, 0.0, 0.25, 1.0],
+  "tech.text_mask_slide": [0.12, 1.0, 0.22, 1.0],
+  "tech.char_stagger": [0.18, 1.18, 0.3, 1.0],
+  "tech.tracking_spread": [0.22, 1.0, 0.36, 1.0],
+  "tech.number_count_up": [0.16, 1.0, 0.24, 1.0],
+  "tech.text_echo": [0.14, 1.0, 0.25, 1.0],
+  "tech.stripe_wipe": [0.65, 0.0, 0.18, 1.0],
+  "tech.whip_pan": [0.76, 0.0, 0.14, 1.0],
+  "tech.wedge_wipe": [0.15, 1.0, 0.22, 1.0],
+  "tech.iris_wipe": [0.62, 0.0, 0.24, 1.0],
+  "tech.zoom_match_cut": [0.72, 0.0, 0.16, 1.0],
+  "tech.beat_pulse": [0.05, 1.25, 0.2, 1.0],
+  "tech.impact_punch": [0.04, 1.3, 0.18, 1.0],
+  "tech.radial_burst": [0.12, 1.0, 0.28, 1.0],
+  "tech.vortex_ring": [0.16, 1.0, 0.3, 1.0],
+  "tech.layer_parallax": [0.0, 0.0, 1.0, 1.0],
+  "tech.shake_hit": [0.04, 1.3, 0.25, 0.9],
+  "tech.light_sweep": [0.4, 0.0, 0.2, 1.0],
+  "tech.glitch_hit": [0.0, 1.0, 0.05, 1.0],
+  "tech.line_boil": [0.5, 0.0, 0.5, 1.0],
+  "tech.stepped_motion": [0.0, 0.0, 1.0, 1.0],
+};
+
+const primitivesById = new Map<string, PrimitiveDef>(
+  (catalogRaw.primitives as PrimitiveDef[]).map((p) => [p.id, p])
+);
+
+const checksById = new Map<string, VisualCheckDef>(
+  (visualChecksRaw as VisualCheckDef[]).map((v) => [v.technique_id, v])
+);
+
+const techById = new Map<string, (typeof catalogRaw.techniques)[number]>(
+  catalogRaw.techniques.map((t) => [t.id, t])
+);
+
+const occurrencesByReviewId = new Map<string, OccurrenceRecord>(
+  (((occurrencesRaw as unknown as { occurrences?: OccurrenceRecord[] }).occurrences ?? [])).map(
+    (occ) => [occ.review.review_id, occ]
+  )
+);
+
+const pilotByTechId = new Map<string, PilotCandidateItem[]>();
+const pilotItems = ((pilotRaw as unknown as { items?: PilotCandidateItem[] }).items ?? []);
+const batchV2Items = ((batchV2Raw as unknown as { items?: PilotCandidateItem[] }).items ?? []);
+
+const allBatchedCandidates: Array<{
+  item: PilotCandidateItem;
+  source_batch: "pilot_15" | "batch_v2";
+  media_base_url: string;
+}> = [
+  ...pilotItems.map((item) => ({
+    item,
+    source_batch: "pilot_15" as const,
+    media_base_url: "/api/local-motion-pilot",
+  })),
+  ...batchV2Items.map((item) => ({
+    item,
+    source_batch: "batch_v2" as const,
+    media_base_url: "/api/local-motion-batch-v2",
+  })),
+];
+
+for (const { item, source_batch, media_base_url } of allBatchedCandidates) {
+  const enriched: PilotCandidateItem = {
+    ...item,
+    source_batch,
+    media_base_url,
+    occurrence: occurrencesByReviewId.get(item.review_id) ?? null,
+  };
+  const list = pilotByTechId.get(item.technique_id) ?? [];
+  list.push(enriched);
+  pilotByTechId.set(item.technique_id, list);
+}
+
+const dailyQueueMap =
+  ((dailyQueueRaw as unknown as { queue_by_technique?: Record<string, DailyQueueCandidate[]> })
+    .queue_by_technique ?? {});
+
+export const DAILY_SYNC_META = {
+  generatedAt: (dailyQueueRaw as unknown as { generated_at?: string }).generated_at ?? "",
+  scannedCuts: (dailyQueueRaw as unknown as { scanned_cuts_with_video?: number }).scanned_cuts_with_video ?? 0,
+  totalQueued: (dailyQueueRaw as unknown as { total_queued_candidates?: number }).total_queued_candidates ?? 0,
+};
+
+export const NEW_TECHNIQUE_PROPOSALS: NewTechniqueProposal[] =
+  ((proposalsRaw as unknown as { proposals?: NewTechniqueProposal[] }).proposals ?? []);
+
+const presetsByTechId = new Map<string, MotionPresetItem[]>();
+const rawPresetItems = ((presetsRaw as unknown as { presets?: MotionPresetItem[] }).presets ?? []);
+for (const p of rawPresetItems) {
+  const list = presetsByTechId.get(p.technique_id) ?? [];
+  list.push(p);
+  presetsByTechId.set(p.technique_id, list);
+}
+
+const STATUS_RANK: Record<MotionCardItem["presetStatus"], number> = {
+  Extracted: 0,
+  Curated: 1,
+  Reproduced: 2,
+  Verified: 3,
+};
+
+const CORE_25_CARDS: MotionCardItem[] = (cardsRaw.cards as Array<{
+  no: number;
+  technique_id: string;
+  group: string;
+  first_ten: boolean;
+  primitives: string[];
+  procraft: { fit: "core" | "partial" | "unmapped"; functions: string[] };
+  preview: { renderer: "SVG" | "Canvas"; scene: string };
+}>).map((card) => {
+  const tech = techById.get(card.technique_id);
+  const resolvedPrimitives = card.primitives
+    .map((pid) => primitivesById.get(pid))
+    .filter((p): p is PrimitiveDef => Boolean(p));
+  const domain: MotionDomainId = MICRO_FX_IDS.has(card.technique_id) ? "micro_fx" : "2d_motion";
+
+  return {
+    no: card.no,
+    id: card.technique_id,
+    shortId: card.technique_id.replace(/^tech\./, ""),
+    domain,
+    definition_rev: tech?.definition_rev ?? 1,
+    name_ja: tech?.name_ja ?? card.technique_id,
+    aliases: tech?.aliases ?? [],
+    group: card.group,
+    first_ten: card.first_ten,
+    software: ["After Effects"],
+    use_cases: tech?.use_cases ?? [],
+    targets: tech?.targets ?? [],
+    tray_roles: (tech?.tray_roles ?? ["IN"]) as TrayRole[],
+    feel_tags: tech?.feel_tags ?? [],
+    primitives: resolvedPrimitives,
+    speedCurve: DEFAULT_2D_SPEED_CURVES[card.technique_id] ?? [0.2, 0.9, 0.2, 1.0],
+    labDefaults: { intensity: 100, kelvin: 5600, roughness: 30, fovDeg: 40 },
+    procraft: card.procraft,
+    preview: card.preview,
+    recognition: tech?.recognition ?? { include: [], exclude: [], terms: [] },
+    visualCheck: checksById.get(card.technique_id) ?? null,
+    pilotCandidates: pilotByTechId.get(card.technique_id) ?? [],
+    dailyQueueCandidates: dailyQueueMap[card.technique_id] ?? [],
+    presets: presetsByTechId.get(card.technique_id) ?? [],
+    presetStatus: (() => {
+      const ps = presetsByTechId.get(card.technique_id) ?? [];
+      if (ps.length > 0) {
+        return ps.reduce<MotionCardItem["presetStatus"]>(
+          (best, cur) => (STATUS_RANK[cur.status] > STATUS_RANK[best] ? cur.status : best),
+          "Extracted"
+        );
+      }
+      return card.procraft.fit === "core" ? "Curated" : "Extracted";
+    })(),
+  };
+});
+
+const EXTENDED_24_CARDS: MotionCardItem[] = (
+  (extendedRaw as unknown as {
+    techniques: Array<{
+      no: number;
+      id: string;
+      domain: MotionDomainId;
+      group: string;
+      name_ja: string;
+      aliases: string[];
+      feel_tags: string[];
+      tray_roles: TrayRole[];
+      first_ten: boolean;
+      software: string[];
+      primitives: string[];
+      speed_curve: [number, number, number, number];
+      lab_defaults: { intensity?: number; kelvin?: number; roughness?: number; fov_deg?: number };
+      look_for: string;
+      caution: string;
+      terms: string[];
+    }>;
+  }).techniques ?? []
+).map((t) => ({
+  no: t.no,
+  id: t.id,
+  shortId: t.id.replace(/^tech\./, ""),
+  domain: t.domain,
+  definition_rev: 1,
+  name_ja: t.name_ja,
+  aliases: t.aliases,
+  group: t.group,
+  first_ten: t.first_ten,
+  software: t.software,
+  use_cases: [t.domain],
+  targets: [t.domain === "3d_camera" ? "camera_3d" : "lighting_scene"],
+  tray_roles: t.tray_roles,
+  feel_tags: t.feel_tags,
+  primitives: t.primitives.map((pid) => ({
+    id: pid,
+    rev: 1,
+    name_ja: pid.replace(/^prim\./, "").replace(/_/g, " "),
+    kind: t.domain,
+    operation: pid,
+  })),
+  speedCurve: t.speed_curve,
+  labDefaults: {
+    intensity: t.lab_defaults.intensity ?? 100,
+    kelvin: t.lab_defaults.kelvin ?? 5600,
+    roughness: t.lab_defaults.roughness ?? 30,
+    fovDeg: t.lab_defaults.fov_deg ?? 40,
+  },
+  procraft: { fit: "unmapped", functions: [] },
+  preview: {
+    renderer:
+      t.domain === "3d_camera"
+        ? "3D"
+        : t.domain === "live_edit"
+        ? "Live"
+        : t.domain === "sound_mix"
+        ? "Audio"
+        : "Light",
+    scene: t.look_for,
+  },
+  recognition: {
+    include: [t.look_for],
+    exclude: [t.caution],
+    terms: t.terms,
+  },
+  visualCheck: {
+    technique_id: t.id,
+    definition_rev: 1,
+    look_for: t.look_for,
+    caution: t.caution,
+    extra_evidence: null,
+  },
+  pilotCandidates: pilotByTechId.get(t.id) ?? [],
+  dailyQueueCandidates: dailyQueueMap[t.id] ?? [],
+  presets: presetsByTechId.get(t.id) ?? [],
+  presetStatus: (presetsByTechId.get(t.id) ?? []).some((p) => p.status === "Verified")
+    ? "Verified"
+    : (presetsByTechId.get(t.id) ?? []).some((p) => p.status === "Reproduced")
+    ? "Reproduced"
+    : (presetsByTechId.get(t.id) ?? []).some((p) => p.status === "Curated")
+    ? "Curated"
+    : "Extracted",
+}));
+
+export const MOTION_CARDS: MotionCardItem[] = [...CORE_25_CARDS, ...EXTENDED_24_CARDS];
+
+export const MOTION_CARDS_BY_ID = new Map<string, MotionCardItem>(
+  MOTION_CARDS.map((c) => [c.id, c])
+);
+
+const PUBLIC_BUNDLED_PRESET_MP4S = new Set([
+  "Preset_01_PopIn_Standard_v2.mp4",
+  "Preset_02_PopIn_Extreme_v2.mp4",
+  "Preset_03_StripeWipe_RotatingShutter_v4.mp4",
+  "Preset_3D_DollyPush_v1.mp4",
+]);
+
+export function resolveLocalPresetVideoUrl(reproducedMp4?: string): string | null {
+  if (!reproducedMp4) return null;
+  const norm = reproducedMp4.replace(/\\/g, "/");
+  const fname = norm.split("/").pop() || "";
+  if (PUBLIC_BUNDLED_PRESET_MP4S.has(fname)) {
+    return `/motion-presets/${fname}`;
+  }
+  const m2 = norm.match(/motion_presets_verify_v2\/(.+)$/i);
+  if (m2) return `/api/local-motion-presets-v2/${m2[1]}`;
+  const m3 = norm.match(/motion_presets_verify_v3\/(.+)$/i);
+  if (m3) return `/api/local-motion-presets-v3/${m3[1]}`;
+  const m4 = norm.match(/motion_presets_verify_v4\/(.+)$/i);
+  if (m4) return `/api/local-motion-presets-v4/${m4[1]}`;
+  return null;
+}
+
+export function buildVideoThumbnailFallback(videoId: string, dbThumb?: string | null): string | null {
+  const clean = (dbThumb || "").trim();
+  if (clean) return clean;
+  const id = (videoId || "").trim();
+  if (!id || /^\d{6,12}$/.test(id)) return null;
+  return `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+}
+
+function hexToAeRgb(hex: string): string {
+  const clean = hex.replace("#", "").trim();
+  const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0");
+  const r = (parseInt(full.slice(0, 2), 16) || 0) / 255;
+  const g = (parseInt(full.slice(2, 4), 16) || 0) / 255;
+  const b = (parseInt(full.slice(4, 6), 16) || 0) / 255;
+  return `[${r.toFixed(3)}, ${g.toFixed(3)}, ${b.toFixed(3)}]`;
+}
+
+/** Generate ready-to-run ES3 After Effects JSX from a Verified Preset with user's custom text/colors */
+export function generateCustomAeJsx(
+  preset: MotionPresetItem,
+  opts: { text: string; accentHex: string; bgHex: string; logoPath?: string }
+): string {
+  const safeText = (opts.text || "MOTION").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  const accentRgb = hexToAeRgb(opts.accentHex || "#e53935");
+  const bgRgb = hexToAeRgb(opts.bgHex || "#0c0f17");
+  const logoLine = opts.logoPath
+    ? `  var LOGO_PATH = "${opts.logoPath.replace(/\\/g, "/").replace(/"/g, '\\"')}";`
+    : `  var LOGO_PATH = ""; // Optional: set absolute PNG/SVG path to animate your logo instead of text`;
+
+  if (preset.preset_id === "preset.stripe_wipe.rotating_shutter") {
+    return `// iketeru-eizou Verified Preset Export (AE 2027 ES3-safe)
+// Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 53f, Verified)
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var comp = proj.items.addComp("Custom_StripeWipe_RotatingShutter", 1920, 1080, 1.0, 2.5, fps);
+  var sx = 1.5; // 1920/1280 scale factor
+
+  comp.layers.addSolid(${bgRgb}, "Scene_A_Placeholder", 1920, 1080, 1.0, 2.5);
+  var tA = comp.layers.addText("${safeText}");
+  var tdA = tA.property("ADBE Text Properties").property("ADBE Text Document").value;
+  tdA.fontSize = 110; tdA.fillColor = [0.95, 0.96, 0.98]; tdA.justification = ParagraphJustification.CENTER_JUSTIFY;
+  tA.property("ADBE Text Properties").property("ADBE Text Document").setValue(tdA);
+  tA.property("ADBE Transform Group").property("ADBE Position").setValue([960, 560]);
+
+  var sceneB = comp.layers.addSolid([0.95, 0.96, 0.95], "Scene_B_Placeholder", 1920, 1080, 1.0, 2.5);
+  sceneB.inPoint = 36 / fps;
+
+  var rig = comp.layers.addNull();
+  rig.name = "Shutter_Rig_Null";
+  rig.property("ADBE Transform Group").property("ADBE Position").setValue([960, 540]);
+  var rot = rig.property("ADBE Transform Group").property("ADBE Rotate Z");
+  var rKeys = [[0,0,33,55],[22,76,60,45],[31,90,45,45],[43,105,45,55],[52,128,70,33]];
+  var i;
+  for (i = 0; i < rKeys.length; i++) rot.setValueAtTime((10 + rKeys[i][0]) / fps, rKeys[i][1]);
+  for (i = 0; i < rKeys.length; i++) rot.setTemporalEaseAtKey(i + 1, [new KeyframeEase(0, rKeys[i][2])], [new KeyframeEase(0, rKeys[i][3])]);
+
+  var initX = [-828, -716, 716, 828];
+  var preClose31 = [-530, -238, 238, 530];
+  var closedX = [-440, -148, 148, 440];
+  var open53 = [-520, -228, 228, 520];
+  var open54 = [-545, -246, 246, 545];
+  var open55 = [-635, -345, 345, 635];
+  var preExit61 = [-1220, -850, 850, 1220];
+  var exitX = [-1420, -1060, 1060, 1420];
+  for (i = 0; i < 4; i++) {
+    var band = comp.layers.addShape();
+    band.name = "Stripe_Band_0" + (i + 1);
+    var grp = band.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+    grp.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([440 * sx, 1900 * sx]);
+    var fill = grp.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill");
+    fill.property("ADBE Vector Fill Color").setValue(${accentRgb});
+    band.property("ADBE Transform Group").property("ADBE Opacity").setValue(85 + (i % 2) * 15);
+    band.parent = rig;
+    var pos = band.property("ADBE Transform Group").property("ADBE Position");
+    var kf = [[10,initX[i]],[31,preClose31[i]],[32,closedX[i]],[52,closedX[i]],[53,open53[i]],[54,open54[i]],[55,open55[i]],[61,preExit61[i]],[62,exitX[i]]];
+    var k;
+    for (k = 0; k < kf.length; k++) pos.setValueAtTime(kf[k][0] / fps, [kf[k][1] * sx, 0]);
+    for (k = 1; k <= kf.length; k++) {
+      pos.setSpatialTangentsAtKey(k, [0,0,0], [0,0,0]);
+      pos.setInterpolationTypeAtKey(k, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+    }
+    pos.setInterpolationTypeAtKey(3, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.HOLD);
+  }
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
+  // Verified Pop-In Presets (Standard 127% @24fps or Extreme 168% @30fps)
+  const landmarks = Array.isArray(preset.timing_landmarks)
+    ? preset.timing_landmarks
+    : [{ frame: 0, scale_pct: 100 }, { frame: 2, scale_pct: 127 }, { frame: 14, scale_pct: 100 }];
+  const keyLines = landmarks
+    .map((lm) => `    [${lm.frame}, ${lm.scale_pct ?? 100}]`)
+    .join(",\n");
+
+  return `// iketeru-eizou Verified Preset Export (AE 2027 ES3-safe)
+// Preset: ${preset.preset_id} v${preset.preset_rev} (${preset.render_fps}fps / ${preset.duration_frames}f = ${preset.reference_duration_ms}ms, Verified)
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+  var proj = app.project || app.newProject();
+  var fps = ${preset.render_fps};
+${logoLine}
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1920, 1080, 1.0, 2.0, fps);
+  comp.layers.addSolid(${bgRgb}, "BG_Solid", 1920, 1080, 1.0, 2.0);
+
+  var hero;
+  if (LOGO_PATH && new File(LOGO_PATH).exists) {
+    var item = proj.importFile(new ImportOptions(new File(LOGO_PATH)));
+    hero = comp.layers.add(item);
+  } else {
+    hero = comp.layers.addText("${safeText}");
+    var td = hero.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = 140;
+    td.fillColor = ${accentRgb};
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    hero.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    var b = hero.sourceRectAtTime(0.5, false);
+    hero.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([b.left + b.width / 2, b.top + b.height / 2]);
+  }
+  hero.property("ADBE Transform Group").property("ADBE Position").setValue([960, 540]);
+  hero.inPoint = 6 / fps;
+
+  var sc = hero.property("ADBE Transform Group").property("ADBE Scale");
+  var keys = [
+${keyLines}
+  ];
+  var i;
+  for (i = 0; i < keys.length; i++) {
+    sc.setValueAtTime((6 + keys[i][0]) / fps, [keys[i][1], keys[i][1]]);
+  }
+  for (i = 1; i <= keys.length; i++) {
+    sc.setInterpolationTypeAtKey(i, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  }
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+}
+
+export interface VideoMotionLinkItem {
+  techniqueId: string;
+  techniqueNo: number;
+  techniqueNameJa: string;
+  feelLabels: string[];
+  verdict: "present" | "pending";
+  prominence: "primary" | "secondary" | "unknown";
+  startSec: number;
+  spanFrames: number | null;
+  motionNote: string | null;
+  reviewId: string;
+}
+
+export function formatTimeSec(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${m}:${String(r).padStart(2, "0")}`;
+}
+
+export function buildExternalVideoUrl(
+  videoId: string,
+  startSec?: number,
+  dbVideoUrl?: string
+): string {
+  const sec = typeof startSec === "number" && startSec > 0 ? Math.floor(startSec) : 0;
+  const raw = (dbVideoUrl || "").trim();
+  if (raw) {
+    if (sec > 0 && /youtu(\.be|be\.com)/i.test(raw)) {
+      const sep = raw.includes("?") ? "&" : "?";
+      return raw.includes("t=") ? raw : `${raw}${sep}t=${sec}s`;
+    }
+    if (sec > 0 && /vimeo\.com/i.test(raw) && !raw.includes("#t=")) {
+      return `${raw}#t=${sec}s`;
+    }
+    return raw;
+  }
+  if (/^\d{6,12}$/.test(videoId)) {
+    return sec > 0 ? `https://vimeo.com/${videoId}#t=${sec}s` : `https://vimeo.com/${videoId}`;
+  }
+  return sec > 0
+    ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}&t=${sec}s`
+    : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+}
+
+export function getMotionLinksForVideo(videoId: string): VideoMotionLinkItem[] {
+  const idClean = (videoId || "").trim();
+  if (!idClean) return [];
+  const results: VideoMotionLinkItem[] = [];
+  const seen = new Set<string>();
+
+  for (const card of MOTION_CARDS) {
+    for (const p of card.pilotCandidates) {
+      if (p.video_id !== idClean) continue;
+      const rev = p.occurrence?.review ?? null;
+      if (rev && (rev.verdict === "absent" || rev.verdict === "unclear")) continue;
+      if (seen.has(card.id)) continue;
+      seen.add(card.id);
+
+      const fps = p.source_fps || 30;
+      const startSec = rev?.span ? rev.span.start_frame / fps : p.clip_window_sec[0] ?? 0;
+      const spanFrames = rev?.span ? rev.span.end_frame_exclusive - rev.span.start_frame : null;
+
+      results.push({
+        techniqueId: card.id,
+        techniqueNo: card.no,
+        techniqueNameJa: card.name_ja,
+        feelLabels: card.feel_tags.map((f) => FEEL_VOCABULARY[f] ?? f),
+        verdict: rev?.verdict === "present" ? "present" : "pending",
+        prominence: rev?.prominence ?? "unknown",
+        startSec,
+        spanFrames,
+        motionNote: rev?.motion ?? null,
+        reviewId: p.review_id,
+      });
+    }
+  }
+
+  return results.sort((a, b) => {
+    if (a.verdict !== b.verdict) return a.verdict === "present" ? -1 : 1;
+    return a.techniqueNo - b.techniqueNo;
+  });
+}
+
+export const TRAY_PRESET_RECIPES: Array<{
+  id: string;
+  label: string;
+  target: string;
+  entries: Array<{ techniqueId: string; role: TrayRole }>;
+}> = [
+  {
+    id: "corp_vp",
+    label: "ケースA：企業VP",
+    target: "メインタイトル",
+    entries: [
+      { techniqueId: "tech.text_mask_slide", role: "IN" },
+      { techniqueId: "tech.char_stagger", role: "補助" },
+      { techniqueId: "tech.tracking_spread", role: "HOLD" },
+      { techniqueId: "tech.stripe_wipe", role: "OUT" },
+    ],
+  },
+  {
+    id: "reel_impact",
+    label: "ケースB：REEL衝撃",
+    target: "キービジュアル＋見出し",
+    entries: [
+      { techniqueId: "tech.overshoot_pop_in", role: "IN" },
+      { techniqueId: "tech.radial_burst", role: "補助" },
+      { techniqueId: "tech.beat_pulse", role: "HOLD" },
+      { techniqueId: "tech.impact_punch", role: "補助" },
+      { techniqueId: "tech.whip_pan", role: "OUT" },
+    ],
+  },
+  {
+    id: "cross_domain_cinema",
+    label: "ケースD：3D×光×2D",
+    target: "MVサビ導入カット",
+    entries: [
+      { techniqueId: "tech.cam_dolly_push", role: "HOLD" },
+      { techniqueId: "tech.light_volumetric_godrays", role: "質感" },
+      { techniqueId: "tech.light_cinematic_rim", role: "質感" },
+      { techniqueId: "tech.text_mask_slide", role: "IN" },
+      { techniqueId: "tech.cam_whip_z_pass", role: "OUT" },
+    ],
+  },
+  {
+    id: "live_cm_full",
+    label: "ケースE：実写CM（撮×編×色×音）",
+    target: "実写ブランドCM 15秒",
+    entries: [
+      { techniqueId: "tech.live_gimbal_orbit_follow", role: "IN" },
+      { techniqueId: "tech.live_speed_ramp", role: "HOLD" },
+      { techniqueId: "tech.color_teal_orange_cinema", role: "質感" },
+      { techniqueId: "tech.audio_bgm_ducking_voice", role: "質感" },
+      { techniqueId: "tech.audio_whoosh_impact_sync", role: "OUT" },
+    ],
+  },
+];
+
+export function buildTrayJsonExport(targetName: string, entries: TrayEntry[]): string {
+  const payload = {
+    schema: "iketeru.motion_recipe_tray.v0.3",
+    target: targetName || "メインビジュアル",
+    fps_reference: 30,
+    transition_rule: "OUT/IN 転換技法はカット境界に1回のみ適用（二重適用禁止）",
+    stack: entries.map((e, idx) => {
+      const card = MOTION_CARDS_BY_ID.get(e.techniqueId);
+      return {
+        order: idx + 1,
+        role: e.role,
+        domain: card?.domain ?? "2d_motion",
+        technique_id: e.techniqueId,
+        definition_rev: card?.definition_rev ?? 1,
+        name_ja: card?.name_ja ?? e.techniqueId,
+        software: card?.software ?? ["After Effects"],
+        feel_tags: card?.feel_tags ?? [],
+        primitives: card?.primitives.map((p) => p.id) ?? [],
+        procraft_candidates: card?.procraft.functions ?? [],
+        preset_status: card?.presetStatus ?? "Extracted",
+        verified_presets: (card?.presets ?? [])
+          .filter((p) => p.status === "Verified")
+          .map((p) => ({
+            preset_id: p.preset_id,
+            preset_rev: p.preset_rev,
+            fps: p.render_fps,
+            duration_frames: p.duration_frames,
+            duration_ms: p.reference_duration_ms,
+            timing_landmarks: p.timing_landmarks,
+          })),
+        visual_look_for: card?.visualCheck?.look_for ?? null,
+      };
+    }),
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+export function buildTrayAiPromptExport(targetName: string, entries: TrayEntry[]): string {
+  const lines = [
+    `## 統合演出指定（iketeru-eizou Motion / 3D / Light Dictionary v0.3）`,
+    `- **適用対象**: ${targetName || "メインビジュアル"}`,
+    `- **注意**: 転換系技法（OUT/IN）はカット境界に 1 インスタンスのみ適用し、3Dカメラ・ライティング・2Dタイポはレイヤー/コンポ階層を明確に分離すること。`,
+    "",
+    "### 指定技法スタック",
+  ];
+  for (const e of entries) {
+    const card = MOTION_CARDS_BY_ID.get(e.techniqueId);
+    if (!card) continue;
+    const feels = card.feel_tags.map((f) => FEEL_VOCABULARY[f] ?? f).join("・");
+    const prims = card.primitives.map((p) => p.name_ja).join(" + ");
+    const pc = card.procraft.functions.length
+      ? ` / ProCraft候補: ${card.procraft.functions.join(", ")}`
+      : "";
+    lines.push(
+      `- **[${e.role}][${card.domain}] ${card.name_ja}** (\`${card.id}\` rev.${card.definition_rev})` +
+        ` — ツール: ${card.software.join("/")} / 感触: ${feels} / 構成: ${prims}${pc}`
+    );
+    if (card.visualCheck?.look_for) {
+      lines.push(`  - 成立条件: ${card.visualCheck.look_for}`);
+    }
+    const verifiedPresets = card.presets.filter((p) => p.status === "Verified");
+    for (const vp of verifiedPresets) {
+      const lm = Array.isArray(vp.timing_landmarks)
+        ? vp.timing_landmarks.map((k) => `+${k.frame}f:${k.scale_pct}%`).join(" → ")
+        : "";
+      lines.push(
+        `  - 🟢 Verified Preset: \`${vp.preset_id}\` v${vp.preset_rev} (${vp.render_fps}fps / ${vp.duration_frames}f = ${vp.reference_duration_ms}ms)${lm ? ` | ${lm}` : ""}`
+      );
+    }
+  }
+  return lines.join("\n");
+}

@@ -5,7 +5,9 @@
  */
 import React, { useEffect, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink, Calendar, Bookmark, BookmarkCheck, StickyNote, Check, Copy, Loader2, Pencil, Save, AlertTriangle } from "lucide-react";
+import { X, ExternalLink, Calendar, Bookmark, BookmarkCheck, StickyNote, Check, Copy, Loader2, Pencil, Save, AlertTriangle, Zap } from "lucide-react";
+import { useLocation } from "wouter";
+import { formatTimeSec, getMotionLinksForVideo } from "@/lib/motionDictionary";
 import type { TagItem, Video, VideoSource } from "@/lib/types";
 import { SOURCE_LABELS, SOURCE_COLORS } from "@/lib/types";
 import { trpc } from "@/lib/trpc";
@@ -113,6 +115,7 @@ interface VideoModalProps {
   onVideoUpdated?: (video: Video) => void;
   onFilter?: (filter: VideoModalFilter) => void;
   metadataSuggestions?: MetadataValueSuggestions;
+  onOpenMotionTechnique?: (techniqueId: string) => void;
 }
 
 function getEmbedSrc(video: Video, initialStartTime?: number): string {
@@ -168,7 +171,10 @@ export default function VideoModal({
   onVideoUpdated,
   onFilter,
   metadataSuggestions,
+  onOpenMotionTechnique,
 }: VideoModalProps) {
+  const [, setLocation] = useLocation();
+  const motionLinks = getMotionLinksForVideo(video.id);
   const [isEditing, setIsEditing] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedClientPitch, setCopiedClientPitch] = useState(false);
@@ -1002,6 +1008,70 @@ export default function VideoModal({
                   )}
                 </div>
               )}
+
+              {motionLinks.length > 0 ? (
+                <div className="mb-5 rounded-lg border border-cinematic-red/30 bg-cinematic-red/[0.06] px-3.5 py-3">
+                  <div className="mb-2.5 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.12em] text-red-200">
+                      <Zap className="h-3.5 w-3.5 text-cinematic-red" />
+                      MOTION DICTIONARY（この作品で使われているモーション技法）
+                    </span>
+                    <span className="text-[10px] font-mono text-white/60">{motionLinks.length}技法</span>
+                  </div>
+                  <div className="space-y-2">
+                    {motionLinks.map((m) => (
+                      <button
+                        key={m.reviewId}
+                        type="button"
+                        onClick={() => {
+                          if (onOpenMotionTechnique) {
+                            onOpenMotionTechnique(m.techniqueId);
+                          } else {
+                            onClose();
+                            setLocation(`/motion?tech=${encodeURIComponent(m.techniqueId)}`);
+                          }
+                        }}
+                        className="w-full text-left group flex items-start justify-between gap-3 rounded-md border border-white/10 bg-black/25 px-3 py-2 transition-colors hover:border-cinematic-red/50 hover:bg-cinematic-red/10"
+                      >
+                        <div className="min-w-0 space-y-1">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] text-white/80">
+                              #{String(m.techniqueNo).padStart(2, "0")}
+                            </span>
+                            <span className="text-sm font-bold text-white group-hover:text-red-200 transition-colors">
+                              {m.techniqueNameJa}
+                            </span>
+                            {m.verdict === "present" ? (
+                              <span className="rounded bg-emerald-500/20 border border-emerald-400/40 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
+                                🟢 映像確認済 ({formatTimeSec(m.startSec)}{m.spanFrames ? ` / ${m.spanFrames}f` : ""})
+                              </span>
+                            ) : (
+                              <span className="rounded bg-sky-500/20 border border-sky-400/35 px-1.5 py-0.5 text-[10px] text-sky-200">
+                                候補 ({formatTimeSec(m.startSec)})
+                              </span>
+                            )}
+                          </div>
+                          {m.motionNote && (
+                            <p className="text-[11px] text-white/75 leading-relaxed line-clamp-2">
+                              {m.motionNote}
+                            </p>
+                          )}
+                          <div className="flex flex-wrap gap-1">
+                            {m.feelLabels.map((lbl) => (
+                              <span key={lbl} className="rounded bg-cinematic-red/20 px-1.5 py-0.2 text-[10px] font-semibold text-red-200">
+                                {lbl}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <span className="mt-0.5 shrink-0 rounded bg-white/10 px-2 py-1 text-[10px] font-semibold text-white/80 group-hover:bg-cinematic-red group-hover:text-white transition-colors">
+                          図鑑で開く →
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
 
               {video.awards?.length ? (
                 <div className="mb-5 rounded-lg border border-yellow-400/20 bg-yellow-400/[0.045] px-3.5 py-3">

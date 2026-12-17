@@ -1,0 +1,489 @@
+{
+  "version": "0.1",
+  "status": "proposal",
+  "catalog": "catalog.json",
+  "notes": [
+    "構成は代表的な実装案。数値や引数は未定。既存の仮設定を含め presets はすべて空。",
+    "ProCraft は提供された関数名と説明からの候補。接続と再現は未検証。",
+    "OUT / IN の転換は一つの境界に一回適用。"
+  ],
+  "cards": [
+    {
+      "no": 1,
+      "technique_id": "tech.overshoot_pop_in",
+      "group": "図形・UI",
+      "first_ten": true,
+      "primitives": [
+        "prim.scale",
+        "prim.overshoot"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "円が基準枠を一度越えて戻る"
+      }
+    },
+    {
+      "no": 2,
+      "technique_id": "tech.snap_slide",
+      "group": "図形・UI",
+      "first_ten": false,
+      "primitives": [
+        "prim.translate_x"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "角丸矩形が画面外から定位置へ急停止"
+      }
+    },
+    {
+      "no": 3,
+      "technique_id": "tech.panel_expand",
+      "group": "図形・UI",
+      "first_ten": true,
+      "primitives": [
+        "prim.resize",
+        "prim.clip",
+        "prim.opacity"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "小さなタブが開き中身が現れる"
+      }
+    },
+    {
+      "no": 4,
+      "technique_id": "tech.card_cascade",
+      "group": "図形・UI",
+      "first_ten": false,
+      "primitives": [
+        "prim.translate_y",
+        "prim.stagger"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "3枚のカードが順に浮き上がる"
+      }
+    },
+    {
+      "no": 5,
+      "technique_id": "tech.line_draw",
+      "group": "図形・UI",
+      "first_ten": false,
+      "primitives": [
+        "prim.trim"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "折れ線からチェックマークを描く"
+      }
+    },
+    {
+      "no": 6,
+      "technique_id": "tech.text_mask_slide",
+      "group": "文字・数値",
+      "first_ten": true,
+      "primitives": [
+        "prim.clip",
+        "prim.translate_y"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "短い単語が基準線の下から一体で出る"
+      }
+    },
+    {
+      "no": 7,
+      "technique_id": "tech.char_stagger",
+      "group": "文字・数値",
+      "first_ten": true,
+      "primitives": [
+        "prim.split",
+        "prim.stagger",
+        "prim.translate_y",
+        "prim.opacity"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "同じ単語が一文字ずつ着地"
+      }
+    },
+    {
+      "no": 8,
+      "technique_id": "tech.tracking_spread",
+      "group": "文字・数値",
+      "first_ten": true,
+      "primitives": [
+        "prim.tracking"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "中央を軸に字間だけが開く"
+      }
+    },
+    {
+      "no": 9,
+      "technique_id": "tech.number_count_up",
+      "group": "文字・数値",
+      "first_ten": true,
+      "primitives": [
+        "prim.counter"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "等幅数字で000から100へ"
+      }
+    },
+    {
+      "no": 10,
+      "technique_id": "tech.text_echo",
+      "group": "文字・数値",
+      "first_ten": false,
+      "primitives": [
+        "prim.repeat",
+        "prim.translate_x",
+        "prim.stagger",
+        "prim.opacity"
+      ],
+      "procraft": {
+        "fit": "partial_candidate",
+        "functions": [
+          "addStylizedTextUnderlay"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "主文字を追ってずれた2層が重なる"
+      }
+    },
+    {
+      "no": 11,
+      "technique_id": "tech.stripe_wipe",
+      "group": "場面転換",
+      "first_ten": true,
+      "primitives": [
+        "prim.clip",
+        "prim.translate_y",
+        "prim.stagger"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "4本の縦帯でAからBへ切り替え"
+      }
+    },
+    {
+      "no": 12,
+      "technique_id": "tech.whip_pan",
+      "group": "場面転換",
+      "first_ten": true,
+      "primitives": [
+        "prim.translate_x",
+        "prim.blur"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "Canvas 2D",
+        "scene": "AとBの格子が同方向に流れて止まる"
+      }
+    },
+    {
+      "no": 13,
+      "technique_id": "tech.wedge_wipe",
+      "group": "場面転換",
+      "first_ten": false,
+      "primitives": [
+        "prim.clip",
+        "prim.translate_x"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "addTexturedWipeWedge"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "一枚の斜めの面がAを覆いBを開く"
+      }
+    },
+    {
+      "no": 14,
+      "technique_id": "tech.iris_wipe",
+      "group": "場面転換",
+      "first_ten": false,
+      "primitives": [
+        "prim.clip",
+        "prim.scale"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "円形の窓が広がってBを見せる"
+      }
+    },
+    {
+      "no": 15,
+      "technique_id": "tech.zoom_match_cut",
+      "group": "場面転換",
+      "first_ten": false,
+      "primitives": [
+        "prim.scale",
+        "prim.blur"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "Canvas 2D",
+        "scene": "Aの中心の円に寄りBの円へつなぐ"
+      }
+    },
+    {
+      "no": 16,
+      "technique_id": "tech.beat_pulse",
+      "group": "強調・奥行き",
+      "first_ten": true,
+      "primitives": [
+        "prim.beat",
+        "prim.scale"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "拍点が光るたびに円が脈打つ"
+      }
+    },
+    {
+      "no": 17,
+      "technique_id": "tech.impact_punch",
+      "group": "強調・奥行き",
+      "first_ten": true,
+      "primitives": [
+        "prim.scale",
+        "prim.rotate",
+        "prim.decay"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "addImpactPunchAdjLayer"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "格子全体が一度だけ拡大し傾いて戻る"
+      }
+    },
+    {
+      "no": 18,
+      "technique_id": "tech.radial_burst",
+      "group": "強調・奥行き",
+      "first_ten": false,
+      "primitives": [
+        "prim.radial",
+        "prim.trim"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "addRepeaterSplashBurst"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "中心の点から短線が放射状に弾ける"
+      }
+    },
+    {
+      "no": 19,
+      "technique_id": "tech.vortex_ring",
+      "group": "強調・奥行き",
+      "first_ten": false,
+      "primitives": [
+        "prim.radial",
+        "prim.rotate",
+        "prim.scale"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "addPolarVortexRing"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "分割した弧が回りながら輪になる"
+      }
+    },
+    {
+      "no": 20,
+      "technique_id": "tech.layer_parallax",
+      "group": "強調・奥行き",
+      "first_ten": false,
+      "primitives": [
+        "prim.translate_x",
+        "prim.depth_offset"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "近景と遠景の柱が異なる速さで流れる"
+      }
+    },
+    {
+      "no": 21,
+      "technique_id": "tech.shake_hit",
+      "group": "揺れ・光・質感",
+      "first_ten": false,
+      "primitives": [
+        "prim.translate_x",
+        "prim.translate_y",
+        "prim.rotate",
+        "prim.decay"
+      ],
+      "procraft": {
+        "fit": "partial_candidate",
+        "functions": [
+          "createProCameraShakeRig"
+        ]
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "格子が衝撃で数回揺れ減衰する"
+      }
+    },
+    {
+      "no": 22,
+      "technique_id": "tech.light_sweep",
+      "group": "揺れ・光・質感",
+      "first_ten": false,
+      "primitives": [
+        "prim.clip",
+        "prim.translate_x",
+        "prim.glow"
+      ],
+      "procraft": {
+        "fit": "partial_candidate",
+        "functions": [
+          "createOpticalBeamPrecomp",
+          "addSoftLightPool"
+        ]
+      },
+      "preview": {
+        "renderer": "Canvas 2D",
+        "scene": "光の帯がロゴの内側だけを通過"
+      }
+    },
+    {
+      "no": 23,
+      "technique_id": "tech.glitch_hit",
+      "group": "揺れ・光・質感",
+      "first_ten": false,
+      "primitives": [
+        "prim.displace",
+        "prim.noise",
+        "prim.decay"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "addDisplacementGlitchHit"
+        ]
+      },
+      "preview": {
+        "renderer": "Canvas 2D",
+        "scene": "格子が一瞬だけ横に裂けて戻る"
+      }
+    },
+    {
+      "no": 24,
+      "technique_id": "tech.line_boil",
+      "group": "揺れ・光・質感",
+      "first_ten": false,
+      "primitives": [
+        "prim.path",
+        "prim.noise",
+        "prim.sample_hold"
+      ],
+      "procraft": {
+        "fit": "core_candidate",
+        "functions": [
+          "applyHandDrawnLineBoil"
+        ]
+      },
+      "preview": {
+        "renderer": "Canvas 2D",
+        "scene": "中心を固定した輪郭だけがコマごとに揺れる"
+      }
+    },
+    {
+      "no": 25,
+      "technique_id": "tech.stepped_motion",
+      "group": "揺れ・光・質感",
+      "first_ten": false,
+      "primitives": [
+        "prim.sample_hold"
+      ],
+      "procraft": {
+        "fit": "unmapped",
+        "functions": []
+      },
+      "preview": {
+        "renderer": "SVG",
+        "scene": "同じ軌道を等速とコマ保持で上下比較"
+      }
+    }
+  ]
+}

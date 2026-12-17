@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iketeru-eizou | Motion catalog v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "feel_vocabulary",
+    "primitives",
+    "techniques"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "feel_vocabulary": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "primitives": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/primitive"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "techniques": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/technique"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "primitive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rev",
+        "name_ja",
+        "kind",
+        "operation",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prim[.][a-z][a-z0-9_]*$"
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "transform",
+            "timing",
+            "visibility",
+            "shape",
+            "effect",
+            "text"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/parameter"
+          }
+        }
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "unit"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "integer",
+            "number",
+            "boolean",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "allowed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "technique": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "definition_rev",
+        "name_ja",
+        "aliases",
+        "use_cases",
+        "targets",
+        "tray_roles",
+        "feel_tags",
+        "recognition",
+        "presets"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^tech[.][a-z][a-z0-9_]*$"
+        },
+        "definition_rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "use_cases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tray_roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "IN",
+              "HOLD",
+              "OUT",
+              "SUPPORT",
+              "TEXTURE"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "feel_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "recognition": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "include",
+            "exclude",
+            "terms"
+          ],
+          "properties": {
+            "include": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "exclude": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "terms": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "presets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/preset"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "preset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "rev",
+        "origin",
+        "source_refs",
+        "fps",
+        "span_frames",
+        "steps",
+        "ae",
+        "validation"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "origin": {
+          "enum": [
+            "authored",
+            "extracted",
+            "adapted"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "fps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "num",
+            "den"
+          ],
+          "properties": {
+            "num": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "den": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "span_frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "ae": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "setup",
+            "required_effects",
+            "required_plugins",
+            "bindings",
+            "avoid"
+          ],
+          "properties": {
+            "setup": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "required_effects": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "required_plugins": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "bindings": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "step",
+                  "target",
+                  "property",
+                  "conversion"
+                ],
+                "properties": {
+                  "step": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$"
+                  },
+                  "target": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "property": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "conversion": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "avoid": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
+        "validation": {
+          "$ref": "#/$defs/validation"
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "primitive_id",
+        "primitive_rev",
+        "target",
+        "params"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "primitive_id": {
+          "type": "string",
+          "pattern": "^prim[.][a-z][a-z0-9_]*$"
+        },
+        "primitive_rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "target": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "keys": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/keyframe"
+          }
+        }
+      }
+    },
+    "keyframe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame",
+        "value"
+      ],
+      "properties": {
+        "frame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "value": {
+          "type": "number"
+        },
+        "out": {
+          "$ref": "#/$defs/ease"
+        },
+        "in": {
+          "$ref": "#/$defs/ease"
+        }
+      }
+    },
+    "ease": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "speed",
+        "influence_pct"
+      ],
+      "properties": {
+        "speed": {
+          "type": "number"
+        },
+        "influence_pct": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 100
+        }
+      },
+      "description": "この案の単位は各トラックの値単位/秒。先頭キーの out と終端キーの in を別々に指定する。"
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "Extracted",
+            "Curated",
+            "Reproduced",
+            "Verified"
+          ]
+        },
+        "render": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "run_id",
+            "preset_digest",
+            "environment",
+            "artifact_ref"
+          ],
+          "properties": {
+            "run_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "preset_digest": {
+              "type": "string",
+              "minLength": 1
+            },
+            "environment": {
+              "type": "string",
+              "minLength": 1
+            },
+            "artifact_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "qc_log_ref",
+            "visual_review_ref",
+            "scope",
+            "accepted"
+          ],
+          "properties": {
+            "qc_log_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "visual_review_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "accepted": {
+              "const": true
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "Reproduced",
+                  "Verified"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "render"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "render"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "Verified"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "review"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "review"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "schema_version": "0.3",
+  "generated_from": "presets-4-verified-plus-3-cross-domain-reproduced",
+  "presets": [
+    {
+      "preset_id": "preset.overshoot_pop_in.standard_127",
+      "preset_rev": 2,
+      "technique_id": "tech.overshoot_pop_in",
+      "name_ja": "オーバーシュート・ポップイン（標準 127%）",
+      "source_occurrence_id": "occ_RQumQQBVCao_c2_overshoot_pop_in",
+      "source_review_id": "pilot_01_overshoot_pop_in_r01",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "24fps / 15f (625ms)。初期2f=100%、ピーク126.67%（実例127.27%）、反動93.33%（実例93.51%）、再反動101.67%（実例101.30%）を実MP4照合で承認。",
+      "reproduced_aep": "C:/iketeru_local_cache/motion_presets_verify_v2/motion_presets_v2.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_01_PopIn_Standard_v2.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_01_PopIn_Standard_v2_sheet.png",
+      "reference_fps": 24,
+      "reference_duration_ms": 625,
+      "render_fps": 24,
+      "duration_frames": 15,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_01_PopIn_Standard_v2",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-17",
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_motion_presets_v2.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_01_PopIn_Standard_v2.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": [
+        { "frame": 0, "scale_pct": 100.0, "note": "出現初コマ（冒頭2コマ保持開始）" },
+        { "frame": 1, "scale_pct": 100.0, "note": "冒頭2コマ保持" },
+        { "frame": 2, "scale_pct": 127.0, "note": "最大拡大ピーク" },
+        { "frame": 4, "scale_pct": 96.0, "note": "反動下降" },
+        { "frame": 6, "scale_pct": 93.5, "note": "反動の谷" },
+        { "frame": 8, "scale_pct": 101.3, "note": "微細な再反動" },
+        { "frame": 14, "scale_pct": 100.0, "note": "収束着地" }
+      ],
+      "feel_tags": ["pon", "biyon"],
+      "notes": "Verified v2 (AE): Pilot 01 基準の滑らかな標準ポップイン。"
+    },
+    {
+      "preset_id": "preset.overshoot_pop_in.extreme_168",
+      "preset_rev": 2,
+      "technique_id": "tech.overshoot_pop_in",
+      "name_ja": "オーバーシュート・ポップイン（強反動 168%）",
+      "source_occurrence_id": "occ_339987853_c3_overshoot_pop_in",
+      "source_review_id": "pilot_03_overshoot_pop_in_r03",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "30fps / 9f (300ms)。+1〜8fの全ランドマークで実例との最大誤差0.83pt（138.3 / 165.0 / 168.3 / 165.0 / 155.0 / 110.0 / 100.0%）を達成し承認。",
+      "reproduced_aep": "C:/iketeru_local_cache/motion_presets_verify_v2/motion_presets_v2.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_02_PopIn_Extreme_v2.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_02_PopIn_Extreme_v2_sheet.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 300,
+      "render_fps": 30,
+      "duration_frames": 9,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_02_PopIn_Extreme_v2",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-17",
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_motion_presets_v2.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v2/Preset_02_PopIn_Extreme_v2.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": [
+        { "frame": 0, "scale_pct": 25.0, "note": "出現初コマ（可視）" },
+        { "frame": 1, "scale_pct": 138.0, "note": "急立ち上がり" },
+        { "frame": 2, "scale_pct": 165.0, "note": "ピーク帯開始" },
+        { "frame": 3, "scale_pct": 168.0, "note": "最大ピーク" },
+        { "frame": 4, "scale_pct": 165.0, "note": "ピーク保持" },
+        { "frame": 5, "scale_pct": 155.0, "note": "縮小開始" },
+        { "frame": 6, "scale_pct": 110.0, "note": "急収縮" },
+        { "frame": 8, "scale_pct": 100.0, "note": "着地" }
+      ],
+      "feel_tags": ["ban", "biyon"],
+      "notes": "Verified v2 (AE): Pilot 03 基準のピーク保持＋急収縮強反動ポップイン。"
+    },
+    {
+      "preset_id": "preset.stripe_wipe.rotating_shutter",
+      "preset_rev": 4,
+      "technique_id": "tech.stripe_wipe",
+      "name_ja": "ストライプ帯ワイプ（回転シャッター 53f）",
+      "source_occurrence_id": "occ_0ci4J1GpRDw_c1_stripe_wipe",
+      "source_review_id": "pilot_07_stripe_wipe_r01",
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "30fps / 53f (1767ms)。31fスリット残存→32〜52f(21f)全面被覆→53f(2.11%)/54f(7.29%)/55f(36.08%)開口→61f両隅残存(4,628px)→62〜74f外周0px全項目合格で承認。",
+      "reproduced_aep": "C:/iketeru_local_cache/motion_presets_verify_v4/motion_presets_shutter_v4.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v4/Preset_03_StripeWipe_RotatingShutter_v4.mp4",
+      "reference_fps": 30,
+      "reference_duration_ms": 1767,
+      "render_fps": 30,
+      "duration_frames": 53,
+      "comp_start_frame": 10,
+      "ae_comp_name": "Preset_03_StripeWipe_RotatingShutter_v4",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-17",
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_motion_presets_v4.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_verify_v4/Preset_03_StripeWipe_RotatingShutter_v4.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "relative_ranges_half_open": {
+          "tilt_in": [0, 22],
+          "full_cover": [22, 43],
+          "open_reveal": [43, 53]
+        },
+        "first_clear_comp_frame": 62,
+        "scene_switch_comp_frame": 36,
+        "band_width_px": 440,
+        "band_height_px": 1900,
+        "initial_centers_x_px": [-828, -716, 716, 828],
+        "pre_close_31f_centers_x_px": [-530, -238, 238, 530],
+        "closed_centers_x_px": [-440, -148, 148, 440],
+        "open_53f_centers_x_px": [-520, -228, 228, 520],
+        "open_54f_centers_x_px": [-545, -246, 246, 545],
+        "open_55f_centers_x_px": [-635, -345, 345, 635],
+        "pre_exit_61f_centers_x_px": [-1220, -850, 850, 1220],
+        "exit_centers_x_px": [-1420, -1060, 1060, 1420],
+        "rotation_deg_relative_to_vertical_f_value": [
+          [0, 0],
+          [22, 76],
+          [31, 90],
+          [43, 105],
+          [52, 128]
+        ]
+      },
+      "feel_tags": ["suu", "pata"],
+      "notes": "Verified v4 (AE): 61f 内外帯 [-1220, -850, 850, 1220] に同期済み。全 9 項目実測合格。"
+    },
+    {
+      "preset_id": "preset.cam_dolly_push.ae3d_35mm",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_dolly_push",
+      "name_ja": "3D ドリー・プッシュイン（AE 3D 35mm 真視差）",
+      "source_occurrence_id": null,
+      "source_review_id": null,
+      "status": "Verified",
+      "verified_at": "2026-12-17",
+      "verification_summary": "独立検品承認（Verified）：0〜5f 拡大率が前景1.082x＞中景1.047x＞遠景1.033xで奥行き視差成立、中景幅もJSX幾何計算と2px以内で一致。P0機械監査 mean_radial_outward_px=1.573 / outer_to_inner_parallax_ratio=2.791。※35mm換算校正・Position次元分割環境は未確認。",
+      "reproduced_aep": "C:/iketeru_local_cache/motion_presets_domains_p1/preset_3d_dolly_push_v1.aep",
+      "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_domains_p1/Preset_3D_DollyPush_v1.mp4",
+      "reproduced_sheet": "C:/iketeru_local_cache/motion_presets_domains_p1/dolly_contact_sheet.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 2000,
+      "render_fps": 30,
+      "duration_frames": 60,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_3D_DollyPush_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-17",
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/render_preset_3d_dolly.jsx",
+          "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_domains_p1/Preset_3D_DollyPush_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "verification_metrics": {
+        "frames_analyzed": 29,
+        "mean_radial_outward_px": 1.573,
+        "outer_to_inner_parallax_ratio": 2.791,
+        "independent_0_to_5f_scale": {
+          "fg_pillars": 1.082,
+          "mid_hero": 1.047,
+          "far_frame": 1.033
+        }
+      },
+      "feel_tags": ["zuun", "suu"],
+      "notes": "Verified v1 (AE 3D): Z=-1350 -> -650 -> -610 の3Dカメラ前進。前景・中景・遠景の物理視差を独立検品で承認。"
+    },
+    {
+      "preset_id": "preset.color_teal_orange.resolve_8node",
+      "preset_rev": 1,
+      "technique_id": "tech.color_teal_orange_cinema",
+      "name_ja": "ティール＆オレンジ・シネマ（Resolve 8ノード設計）",
+      "source_occurrence_id": null,
+      "source_review_id": null,
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "P0 機械監査 PASS（luma_p95=232.08 白飛びなし, shadow B-R: -70.97->-38.82 [+32.15 寒色化], highlight R-B: 44.22->77.25 [+33.03 暖色化]）。Resolve 8ノード .py 生成済み、実機 Resolve 書き出し前のため Reproduced。",
+      "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+      "reference_fps": 30,
+      "reference_duration_ms": 15000,
+      "render_fps": 30,
+      "duration_frames": 450,
+      "implementations": [
+        {
+          "target": "davinci_resolve_py",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_resolve_8node.py",
+          "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "verification_metrics": {
+        "luma_p05": 122.09,
+        "luma_p95": 232.08,
+        "contrast_span": 109.99,
+        "shadow_blue_minus_red_delta": 32.15,
+        "highlight_red_minus_blue_delta": 33.03
+      },
+      "feel_tags": ["zuun", "suu"],
+      "notes": "Reproduced v1 (Resolve 8-node spec + OpenCV 決定論プレビュー): 輝度ピボット適応スプリットトーン＋ハイライトロールオフ。"
+    },
+    {
+      "preset_id": "preset.live_speed_ramp.fast380_slow30",
+      "preset_rev": 1,
+      "technique_id": "tech.live_speed_ramp",
+      "name_ja": "スピードランプ（380% 高速 → 30% スロー → 380% 再加速）",
+      "source_occurrence_id": null,
+      "source_review_id": null,
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "P0 機械監査 PASS（30fps / 90f, fast_motion_mad=20.431, slow_motion_mad=4.731, fast_to_slow_ratio=4.32）。Premiere .xml タイムライン同梱。独立検品待ち。",
+      "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_domains_p1/Preset_Live_SpeedRamp_v1.mp4",
+      "reference_fps": 30,
+      "reference_duration_ms": 3000,
+      "render_fps": 30,
+      "duration_frames": 90,
+      "implementations": [
+        {
+          "target": "premiere_xmeml",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_15s.xml",
+          "reproduced_mp4": "C:/iketeru_local_cache/motion_presets_domains_p1/Preset_Live_SpeedRamp_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "verification_metrics": {
+        "total_frames": 90,
+        "fast_motion_mad": 20.431,
+        "slow_motion_mad": 4.731,
+        "fast_to_slow_ratio": 4.32
+      },
+      "feel_tags": ["byun", "suu"],
+      "notes": "Reproduced v1 (Premiere XML + 実写素材 b2_20): 高速/スロー比 4.32x の緩急リタイム。"
+    },
+    {
+      "preset_id": "preset.audio_case_e.duck_whoosh_14lufs",
+      "preset_rev": 1,
+      "technique_id": "tech.audio_bgm_ducking_voice",
+      "name_ja": "実写CM 3ステム音響（VOダッキング -8.8dB ＋ 10.0s ウッシュ同期 ＋ -14.0 LUFS）",
+      "source_occurrence_id": null,
+      "source_review_id": null,
+      "status": "Reproduced",
+      "verified_at": null,
+      "verification_summary": "P0 機械監査 PASS（48kHz / 15.0s, integrated_lufs=-14.0, true_peak_dbtp=-1.76, bgm_ducking_db=-8.77, se_sync_error=-0.03f）。VO/BGM/SE 完全分離 WAV 3ステム＋Premiere A1/A2/A3 分離済み。",
+      "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+      "reference_fps": 30,
+      "reference_duration_ms": 15000,
+      "render_fps": 30,
+      "duration_frames": 450,
+      "implementations": [
+        {
+          "target": "local_wav_dsp",
+          "status": "Reproduced",
+          "verified_at": null,
+          "script_path": "E:/iketeru-creative-studio/examples/motion_presets/build_p1_p2_benchmarks.py",
+          "reproduced_mp4": "C:/iketeru_local_cache/case_e_benchmark_15s/case_e_benchmark_15s.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "verification_metrics": {
+        "sample_rate": 48000,
+        "integrated_lufs": -14.0,
+        "true_peak_dbtp": -1.76,
+        "bgm_ducking_db": -8.77,
+        "sync_error_frames": -0.03
+      },
+      "feel_tags": ["ban", "pita"],
+      "notes": "Reproduced v1 (3-stem WAV + Soft-Knee Limiter): tech.audio_whoosh_impact_sync / tech.audio_loudness_norm_14lufs 統合ベンチマーク。"
+    }
+  ]
+}

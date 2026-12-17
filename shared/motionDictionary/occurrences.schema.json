@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iketeru-eizou | Occurrence import proposal v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "batch_id",
+    "occurrences"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurrences": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/occurrence"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "occurrence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "occurrence_id",
+        "video_id",
+        "technique_id",
+        "definition_rev",
+        "mode",
+        "decision",
+        "decided_by",
+        "locked",
+        "review"
+      ],
+      "properties": {
+        "occurrence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "video_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "technique_id": {
+          "type": "string",
+          "pattern": "^tech[.][a-z][a-z0-9_]*$"
+        },
+        "definition_rev": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mode": {
+          "enum": [
+            "event",
+            "sample"
+          ]
+        },
+        "decision": {
+          "enum": [
+            "candidate",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "decided_by": {
+          "enum": [
+            "model",
+            "human"
+          ]
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "candidate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decided_by": {
+                "const": "model"
+              },
+              "locked": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "decided_by": {
+                "const": "human"
+              },
+              "locked": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "decision": {
+                "const": "accepted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "review": {
+                "properties": {
+                  "verdict": {
+                    "const": "present"
+                  },
+                  "span": {
+                    "type": "object"
+                  },
+                  "motion": {
+                    "type": "string"
+                  },
+                  "prominence": {
+                    "enum": [
+                      "primary",
+                      "secondary"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "review": {
+                "properties": {
+                  "verdict": {
+                    "const": "unclear"
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "decision": {
+                "const": "candidate"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_id",
+        "verdict",
+        "span",
+        "prominence",
+        "motion",
+        "evidence"
+      ],
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "verdict": {
+          "enum": [
+            "present",
+            "absent",
+            "unclear"
+          ]
+        },
+        "span": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start_frame",
+                "end_frame_exclusive",
+                "timebase_ref"
+              ],
+              "properties": {
+                "start_frame": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_frame_exclusive": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "timebase_ref": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prominence": {
+          "enum": [
+            "primary",
+            "secondary",
+            "unknown"
+          ]
+        },
+        "motion": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verdict": {
+                "enum": [
+                  "absent",
+                  "unclear"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "span": {
+                "type": "null"
+              },
+              "prominence": {
+                "const": "unknown"
+              },
+              "motion": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

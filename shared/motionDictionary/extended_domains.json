@@ -1,0 +1,2658 @@
+{
+  "schema_version": "0.3",
+  "domains": [
+    {
+      "id": "2d_motion",
+      "name_ja": "2D モーション & タイポ",
+      "badge": "2D",
+      "description": "図形・UI・文字・場面転換・音ハメ"
+    },
+    {
+      "id": "3d_camera",
+      "name_ja": "3D カメラ & 空間",
+      "badge": "3D",
+      "description": "立体カメラワーク・舞台裏軌道・空間奥行き（Blender / AE 3D）"
+    },
+    {
+      "id": "light_look",
+      "name_ja": "光・色調整 & ルック",
+      "badge": "LIGHT",
+      "description": "物理ライティング・カラーグレーディング（Resolve 8ノード）・フィルム質感・光学表現"
+    },
+    {
+      "id": "micro_fx",
+      "name_ja": "マイクロFX & 質感",
+      "badge": "FX",
+      "description": "衝撃・グリッチ・ボイル・コマ落とし・残像"
+    },
+    {
+      "id": "live_edit",
+      "name_ja": "実写撮影 & 編集",
+      "badge": "LIVE",
+      "description": "実写カメラワーク・構図・レンズ設計・カット割り・スピードランプ・音つなぎ（撮影 / Premiere / Resolve）"
+    },
+    {
+      "id": "sound_mix",
+      "name_ja": "音響調整 & サウンド",
+      "badge": "AUDIO",
+      "description": "SE同期・ライザー＆無音・ダッキング・EQ/LPFスイープ・リバーブ・ラウドネス（Premiere / Fairlight / SuperCollider）"
+    }
+  ],
+  "techniques": [
+    {
+      "no": 26,
+      "id": "tech.cam_dolly_push",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "ドリー・プッシュイン",
+      "aliases": [
+        "カメラ前進",
+        "Z軸プッシュ",
+        "ドリーイン"
+      ],
+      "feel_tags": [
+        "suu",
+        "zuun"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.translate_z",
+        "prim.camera_fov"
+      ],
+      "speed_curve": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 45,
+        "intensity": 100,
+        "fov_deg": 35
+      },
+      "look_for": "被写体に対してカメラ自体がZ軸前進し、前景と背景の視差が広がる。",
+      "caution": "単なる2Dスケール拡大（視差変化なし）とは区別する。",
+      "terms": [
+        "ドリー",
+        "プッシュイン",
+        "dolly",
+        "push in",
+        "Z軸前進",
+        "カメラが寄る"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 27,
+      "id": "tech.cam_orbit_arc",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "オービット・アーク回り込み",
+      "aliases": [
+        "カメラ回り込み",
+        "アークショット",
+        "360度ターン"
+      ],
+      "feel_tags": [
+        "suu",
+        "nuru"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": true,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.orbit_yaw",
+        "prim.look_at"
+      ],
+      "speed_curve": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 60,
+        "intensity": 100,
+        "fov_deg": 40
+      },
+      "look_for": "注視点を固定したままカメラが円弧軌道で側面へ回り込み、立体側面が見える。",
+      "caution": "被写体の平面回転とは区別する。",
+      "terms": [
+        "オービット",
+        "回り込み",
+        "orbit",
+        "arc shot",
+        "アーク",
+        "カメラ旋回"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 28,
+      "id": "tech.cam_dolly_zoom",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "ドリーズーム（めまい効果）",
+      "aliases": [
+        "バーティゴ",
+        "焦点距離逆連動",
+        "Vertigo"
+      ],
+      "feel_tags": [
+        "zuun",
+        "nuru"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.translate_z",
+        "prim.camera_fov"
+      ],
+      "speed_curve": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 48,
+        "intensity": 100,
+        "fov_deg": 55
+      },
+      "look_for": "中央被写体の画面内サイズを保ったまま、背景の遠近感だけが急激に伸縮する。",
+      "caution": "通常のズームやドリー単独とは区別する。",
+      "terms": [
+        "ドリーズーム",
+        "バーティゴ",
+        "dolly zoom",
+        "vertigo",
+        "焦点距離",
+        "画角変化"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 29,
+      "id": "tech.cam_crane_pedestal",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "クレーン・俯瞰チルトダウン",
+      "aliases": [
+        "クレーン上昇",
+        "ジブアップ",
+        "俯瞰リビール"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.translate_y",
+        "prim.pitch_tilt"
+      ],
+      "speed_curve": [
+        0.2,
+        0.9,
+        0.2,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 54,
+        "intensity": 100,
+        "fov_deg": 38
+      },
+      "look_for": "カメラ高度が上下しながらピッチ角が被写体を追い続け、空間全体が見渡せる。",
+      "caution": "単純な縦パン（高度不変）とは区別する。",
+      "terms": [
+        "クレーン",
+        "俯瞰",
+        "crane",
+        "pedestal",
+        "チルトダウン",
+        "見下ろし"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 30,
+      "id": "tech.cam_whip_z_pass",
+      "domain": "3d_camera",
+      "group": "3D 空間転換",
+      "name_ja": "Z軸高速スルー転換",
+      "aliases": [
+        "カメラ通り抜け",
+        "フライスルー",
+        "Zワープ転換"
+      ],
+      "feel_tags": [
+        "byun",
+        "ban"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "After Effects 3D",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.translate_z",
+        "prim.blur"
+      ],
+      "speed_curve": [
+        0.7,
+        0,
+        0.15,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 120,
+        "fov_deg": 60
+      },
+      "look_for": "前景ゲートや枠の中をカメラが高速通過し、奥の別シーンへ一気に抜ける。",
+      "caution": "2Dの単純ズームマッチカットと比べ、前景枠が画角外へ立体的に抜ける。",
+      "terms": [
+        "フライスルー",
+        "通り抜け",
+        "fly through",
+        "Z軸通過",
+        "ワープ転換",
+        "空間通過"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 31,
+      "id": "tech.space_3d_card_flip",
+      "domain": "3d_camera",
+      "group": "3D 空間演出",
+      "name_ja": "3D カード・フリップ転換",
+      "aliases": [
+        "Y軸反転カード",
+        "立体パネル反転",
+        "フリップリビール"
+      ],
+      "feel_tags": [
+        "pata",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects 3D",
+        "CSS 3D",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.rotate_y",
+        "prim.overshoot"
+      ],
+      "speed_curve": [
+        0.18,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 20,
+        "intensity": 100,
+        "fov_deg": 45
+      },
+      "look_for": "カードがY軸またはX軸で180度立体反転し、透視歪みを伴って裏面コンテンツに切り替わる。",
+      "caution": "2Dの横スケール0%反転（遠近パースなし）とは区別する。",
+      "terms": [
+        "3Dフリップ",
+        "カード反転",
+        "card flip",
+        "Y軸回転",
+        "立体反転",
+        "パタパタ反転"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 32,
+      "id": "tech.space_isometric_stack",
+      "domain": "3d_camera",
+      "group": "3D 空間演出",
+      "name_ja": "アイソメトリック多層浮上",
+      "aliases": [
+        "等角投影レイヤー展開",
+        "UIレイヤー分解",
+        "アイソメ展開"
+      ],
+      "feel_tags": [
+        "pata",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "first_ten": true,
+      "software": [
+        "After Effects 3D",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.translate_z",
+        "prim.stagger"
+      ],
+      "speed_curve": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 32,
+        "intensity": 100,
+        "fov_deg": 28
+      },
+      "look_for": "斜め俯瞰のUI・図面レイヤーが法線方向へ時間差で浮上し、積層構造が見える。",
+      "caution": "2Dの単純カード連鎖とは区別する。",
+      "terms": [
+        "アイソメトリック",
+        "isometric",
+        "多層浮上",
+        "レイヤー分解",
+        "UI立体",
+        "等角投影"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 33,
+      "id": "tech.space_3d_depth_carousel",
+      "domain": "3d_camera",
+      "group": "3D 空間演出",
+      "name_ja": "3D カバーフロー・リング回遊",
+      "aliases": [
+        "円周カルーセル",
+        "立体ギャラリー回転"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects 3D",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.orbit_yaw",
+        "prim.depth_offset"
+      ],
+      "speed_curve": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 40,
+        "intensity": 100,
+        "fov_deg": 42
+      },
+      "look_for": "複数パネルが3D円弧またはZ奥行き上に並び、中央へ次々フォーカス移動する。",
+      "caution": "2D横スクロールとは区別する。",
+      "terms": [
+        "カルーセル",
+        "カバーフロー",
+        "carousel",
+        "リング配置",
+        "3Dギャラリー"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 34,
+      "id": "tech.cam_dutch_bank",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "ダッチロール・バンク侵入",
+      "aliases": [
+        "Z軸ロール傾き",
+        "バンクカメラ",
+        "斜め突入"
+      ],
+      "feel_tags": [
+        "byun",
+        "ban"
+      ],
+      "tray_roles": [
+        "IN",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.rotate_z",
+        "prim.translate_z"
+      ],
+      "speed_curve": [
+        0.12,
+        1,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 115,
+        "fov_deg": 50
+      },
+      "look_for": "カメラがZ軸にロール傾斜しながら突入し、着地と同時に水平へピタッと戻る。",
+      "caution": "定常的なダッチアングル静止画は除く。",
+      "terms": [
+        "ダッチアングル",
+        "ロール",
+        "バンク",
+        "dutch roll",
+        "傾き突入",
+        "カメラ傾き"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 35,
+      "id": "tech.cam_rack_focus_dof",
+      "domain": "3d_camera",
+      "group": "3D カメラワーク",
+      "name_ja": "ラックフォーカス（被写界深度送り）",
+      "aliases": [
+        "ピント送り",
+        "DOFフォーカス切替",
+        "前ボケ後ボケ"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.focus_distance",
+        "prim.blur"
+      ],
+      "speed_curve": [
+        0.35,
+        0,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 100,
+        "fov_deg": 35
+      },
+      "look_for": "前景のボケから奥の主役へ（または逆へ）ピント面が滑らかに移動して視線を誘導する。",
+      "caution": "画面全体の単純ガウスブラー解除とは区別する。",
+      "terms": [
+        "ラックフォーカス",
+        "ピント送り",
+        "DOF",
+        "被写界深度",
+        "rack focus",
+        "フォーカス送り"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 36,
+      "id": "tech.space_3d_extrude_typo",
+      "domain": "3d_camera",
+      "group": "3D 空間演出",
+      "name_ja": "3D 押し出し立体タイポ回転",
+      "aliases": [
+        "立体文字回転",
+        "3Dロゴ押し出し",
+        "ベベルタイポ"
+      ],
+      "feel_tags": [
+        "zuun",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.extrude",
+        "prim.rotate_y"
+      ],
+      "speed_curve": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 36,
+        "intensity": 100,
+        "fov_deg": 38
+      },
+      "look_for": "厚みと側面シェーディングを持つ立体文字が角度を変えながら正面へ着地する。",
+      "caution": "2Dのドロップシャドウやオフセット残像とは区別する。",
+      "terms": [
+        "3D文字",
+        "立体タイポ",
+        "押し出し",
+        "extrude",
+        "ベベル",
+        "立体ロゴ"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 37,
+      "id": "tech.space_ribbon_fold",
+      "domain": "3d_camera",
+      "group": "3D 空間演出",
+      "name_ja": "3D リボン・アコーディオン展開",
+      "aliases": [
+        "蛇腹折り展開",
+        "立体リボン開閉",
+        "紙折りモーション"
+      ],
+      "feel_tags": [
+        "pata",
+        "nuru"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects 3D"
+      ],
+      "primitives": [
+        "prim.rotate_x",
+        "prim.stagger"
+      ],
+      "speed_curve": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "lab_defaults": {
+        "duration_f": 30,
+        "intensity": 100,
+        "fov_deg": 42
+      },
+      "look_for": "連結された帯パネルが折り目を軸に立体展開し、面の角度に応じた陰影変化を伴う。",
+      "caution": "平面ストライプワイプとは区別する。",
+      "terms": [
+        "アコーディオン",
+        "蛇腹",
+        "折り畳み",
+        "リボン展開",
+        "paper fold",
+        "3D折り"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 38,
+      "id": "tech.light_three_point_studio",
+      "domain": "light_look",
+      "group": "ライティング基本",
+      "name_ja": "三点照明・スタジオキー",
+      "aliases": [
+        "キー・フィル・バック",
+        "プロダクト標準ライティング"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": true,
+      "software": [
+        "Blender",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.key_light",
+        "prim.rim_light"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 5600,
+        "intensity": 100,
+        "roughness": 35
+      },
+      "look_for": "斜め前キー光・反対側の柔らかいフィル・背面輪郭ライトで立体感と清潔感を両立する。",
+      "caution": "フラット無影照明とは区別する。",
+      "terms": [
+        "三点照明",
+        "キーライト",
+        "スタジオ照明",
+        "three point",
+        "プロダクトライティング"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 39,
+      "id": "tech.light_cinematic_rim",
+      "domain": "light_look",
+      "group": "ライティング演出",
+      "name_ja": "シネマティック・エッジリムライト",
+      "aliases": [
+        "輪郭逆光",
+        "エッジハイライト",
+        "バックリム"
+      ],
+      "feel_tags": [
+        "pita",
+        "zuun"
+      ],
+      "tray_roles": [
+        "質感",
+        "補助"
+      ],
+      "first_ten": true,
+      "software": [
+        "Blender",
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.rim_light",
+        "prim.glow"
+      ],
+      "speed_curve": [
+        0.2,
+        0.8,
+        0.2,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 3800,
+        "intensity": 135,
+        "roughness": 25
+      },
+      "look_for": "暗背景に対して被写体の輪郭だけに強い逆光ハイライトが細く走り、シルエットが際立つ。",
+      "caution": "全面の均一グローとは区別する。",
+      "terms": [
+        "リムライト",
+        "輪郭光",
+        "rim light",
+        "バックライト",
+        "エッジライト",
+        "逆光輪郭"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 40,
+      "id": "tech.light_volumetric_godrays",
+      "domain": "light_look",
+      "group": "大気・光柱",
+      "name_ja": "ボリューメトリック光柱（ゴッドレイ）",
+      "aliases": [
+        "体積光",
+        "光芒",
+        "光条",
+        "Optical Beam"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": true,
+      "software": [
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.volumetric_scatter",
+        "prim.glow"
+      ],
+      "speed_curve": [
+        0.3,
+        0,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 4600,
+        "intensity": 120,
+        "roughness": 50
+      },
+      "look_for": "空気中の霧やチリを通して光源から斜めに光の筋（光柱）が可視化される。",
+      "caution": "単なるレンズの丸いフレア点とは区別する。",
+      "terms": [
+        "光柱",
+        "ゴッドレイ",
+        "ボリューメトリック",
+        "volumetric",
+        "god rays",
+        "光芒",
+        "体積光"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 41,
+      "id": "tech.light_golden_backlight",
+      "domain": "light_look",
+      "group": "自然光・時間帯",
+      "name_ja": "ゴールデンアワー逆光フレア",
+      "aliases": [
+        "夕日逆光",
+        "暖色レンズフレア",
+        "マジックアワー"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Resolve",
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.backlight",
+        "prim.halation"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 3100,
+        "intensity": 125,
+        "roughness": 45
+      },
+      "look_for": "低角度の暖色太陽光（3000K前後）が被写体背後から回り込み、画面全体に柔らかい暖色ヴェールを生む。",
+      "caution": "人工的な白飛びとは区別する。",
+      "terms": [
+        "ゴールデンアワー",
+        "夕日",
+        "逆光",
+        "golden hour",
+        "マジックアワー",
+        "暖色逆光"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 42,
+      "id": "tech.light_neon_cyber_bloom",
+      "domain": "light_look",
+      "group": "人工光・発光",
+      "name_ja": "ネオン・デュアルカラーブルーム",
+      "aliases": [
+        "Deep Glowネオン",
+        "サイバーパンク発光",
+        "シアン×マゼンタ光"
+      ],
+      "feel_tags": [
+        "ban",
+        "zaza"
+      ],
+      "tray_roles": [
+        "質感",
+        "補助"
+      ],
+      "first_ten": true,
+      "software": [
+        "After Effects",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.emissive",
+        "prim.glow"
+      ],
+      "speed_curve": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 8500,
+        "intensity": 145,
+        "roughness": 20
+      },
+      "look_for": "暗所において高彩度2色の発光体から物理減衰する多層ブルームが周囲の面に照り返す。",
+      "caution": "単層ガウスボカシの滲みとは区別する。",
+      "terms": [
+        "Deep Glow",
+        "ネオン",
+        "ブルーム",
+        "bloom",
+        "発光",
+        "サイバー",
+        "グロー"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 43,
+      "id": "tech.light_glass_caustics",
+      "domain": "light_look",
+      "group": "材質・光学",
+      "name_ja": "ガラス屈折 ＆ 虹色コースティクス",
+      "aliases": [
+        "プリズム分散",
+        "クリスタル屈折",
+        "集光模様"
+      ],
+      "feel_tags": [
+        "nuru",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.refraction_ior",
+        "prim.chromatic_dispersion"
+      ],
+      "speed_curve": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 6500,
+        "intensity": 115,
+        "roughness": 8
+      },
+      "look_for": "透明ガラス材質の屈折（IOR）と色分散により、輪郭や床面に虹色の集光模様が生まれる。",
+      "caution": "単純な半透明アルファ重ねとは区別する。",
+      "terms": [
+        "ガラス",
+        "屈折",
+        "コースティクス",
+        "プリズム",
+        "caustics",
+        "IOR",
+        "屈折率",
+        "クリスタル"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 44,
+      "id": "tech.light_anamorphic_flare",
+      "domain": "light_look",
+      "group": "レンズ光学",
+      "name_ja": "アナモルフィック水平ストリーク",
+      "aliases": [
+        "横長レンズフレア",
+        "シネマ水平光条",
+        "Optical Flares"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "tray_roles": [
+        "補助",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.streak_flare",
+        "prim.glow"
+      ],
+      "speed_curve": [
+        0.18,
+        1,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 7200,
+        "intensity": 130,
+        "roughness": 15
+      },
+      "look_for": "点光源や強ハイライトから画面水平方向へ鋭い青白い光のラインが一文字に伸びる。",
+      "caution": "放射状のスターフィルターとは区別する。",
+      "terms": [
+        "アナモルフィック",
+        "水平フレア",
+        "ストリーク",
+        "Optical Flares",
+        "anamorphic",
+        "レンズフレア"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 45,
+      "id": "tech.light_film_halation",
+      "domain": "light_look",
+      "group": "フィルム・グレーディング",
+      "name_ja": "フィルム・ハレーション ＆ グレイン",
+      "aliases": [
+        "赤滲みハレーション",
+        "35mmフィルムルック",
+        "CineLooks"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "zaza"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": true,
+      "software": [
+        "DaVinci Resolve",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.halation",
+        "prim.film_grain"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 4400,
+        "intensity": 95,
+        "roughness": 60
+      },
+      "look_for": "高輝度エッジの境界だけに赤橙色の滲み（ハレーション）が乗り、有機的な粒子感が全体を締める。",
+      "caution": "単なる赤フィルターやデジタルノイズとは区別する。",
+      "terms": [
+        "ハレーション",
+        "halation",
+        "フィルムグレイン",
+        "CineLooks",
+        "35mm",
+        "フィルムルック"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 46,
+      "id": "tech.light_noir_hard_shadow",
+      "domain": "light_look",
+      "group": "影と遮蔽",
+      "name_ja": "ハードシャドウ・ブラインド遮蔽",
+      "aliases": [
+        "ノワール硬質影",
+        "ゴボ投影",
+        "木漏れ日・窓枠影"
+      ],
+      "feel_tags": [
+        "zuun",
+        "pita"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.gobo_mask",
+        "prim.hard_shadow"
+      ],
+      "speed_curve": [
+        0.3,
+        0,
+        0.3,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 5200,
+        "intensity": 130,
+        "roughness": 40
+      },
+      "look_for": "点光源またはゴボ（遮蔽板）により、輪郭の鋭い高コントラストな光と影のパターンが面へ落ちる。",
+      "caution": "柔らかい環境遮蔽（AO）とは区別する。",
+      "terms": [
+        "ハードシャドウ",
+        "ゴボ",
+        "ノワール",
+        "硬い影",
+        "gobo",
+        "ブラインド影",
+        "木漏れ日"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 47,
+      "id": "tech.light_iridescent_holo",
+      "domain": "light_look",
+      "group": "材質・光学",
+      "name_ja": "ホログラム・イリデッセンス反射",
+      "aliases": [
+        "オイルスリック",
+        "薄膜干渉",
+        "虹色メタル"
+      ],
+      "feel_tags": [
+        "nuru",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.fresnel_shift",
+        "prim.specular"
+      ],
+      "speed_curve": [
+        0.4,
+        0,
+        0.6,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 6800,
+        "intensity": 120,
+        "roughness": 12
+      },
+      "look_for": "視線角度（フレネル角）に応じて表面反射色がシアン→マゼンタ→ゴールドへ連続変化する。",
+      "caution": "固定の虹色グラデーション塗りとは区別する。",
+      "terms": [
+        "ホログラム",
+        "イリデッセンス",
+        "オイルスリック",
+        "iridescent",
+        "薄膜干渉",
+        "オーロラ反射"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 48,
+      "id": "tech.light_duotone_cross",
+      "domain": "light_look",
+      "group": "ライティング演出",
+      "name_ja": "補色クロスライト（ティール＆オレンジ）",
+      "aliases": [
+        "2色対向ライト",
+        "寒暖クロス照明",
+        "Teal & Orange"
+      ],
+      "feel_tags": [
+        "zuun",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.key_light",
+        "prim.fill_light"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 4200,
+        "intensity": 115,
+        "roughness": 30
+      },
+      "look_for": "左右から補色関係（暖色オレンジ×寒色シアン等）の光を対向照射し、面の向きで色相が劇的に分かれる。",
+      "caution": "単色カラーグレーディングとは区別する。",
+      "terms": [
+        "ティール＆オレンジ",
+        "クロスライト",
+        "補色照明",
+        "2色ライト",
+        "teal and orange",
+        "寒暖対比"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 49,
+      "id": "tech.light_soft_caustic_pool",
+      "domain": "light_look",
+      "group": "大気・光柱",
+      "name_ja": "ソフト光溜まり・アンビエント脈動",
+      "aliases": [
+        "Soft Light Pool",
+        "呼吸する光玉",
+        "背景ボケ光"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "nuru"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.radial_glow",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.45,
+        0,
+        0.55,
+        1
+      ],
+      "lab_defaults": {
+        "kelvin": 4800,
+        "intensity": 90,
+        "roughness": 75
+      },
+      "look_for": "背景や画面隅に柔らかな光の溜まりがゆっくり明滅・浮遊し、空間に奥行きと湿度を与える。",
+      "caution": "硬い円形シェイプ装飾とは区別する。",
+      "terms": [
+        "光溜まり",
+        "ソフトライト",
+        "ボケ光",
+        "light pool",
+        "オーブ光",
+        "アンビエント光"
+      ],
+      "definition_rev": 1
+    },
+    {
+      "no": 50,
+      "id": "tech.live_handheld_energy",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・カメラ",
+      "name_ja": "ハンドヘルド・臨場感手持ち",
+      "aliases": [
+        "手持ちカメラ",
+        "ドキュメンタリー揺れ",
+        "ハンディ撮影"
+      ],
+      "feel_tags": [
+        "zaza",
+        "ban"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": true,
+      "software": [
+        "実写撮影",
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.camera_handheld",
+        "prim.micro_shake"
+      ],
+      "speed_curve": [
+        0.3,
+        0.2,
+        0.7,
+        0.8
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "被写体の息遣いや緊張感に合わせてカメラ全体が有機的に微振動し、主観的な臨場感を生む。",
+      "caution": "意図のない手ブレ失敗やポスト処理の機械的ウィグルとは区別する。",
+      "terms": [
+        "手持ち",
+        "ハンドヘルド",
+        "handheld",
+        "臨場感",
+        "ハンディ",
+        "ドキュメンタリー調"
+      ]
+    },
+    {
+      "no": 51,
+      "id": "tech.live_gimbal_orbit_follow",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・カメラ",
+      "name_ja": "ジンバル追従・回り込みトラッキング",
+      "aliases": [
+        "ステディカム追従",
+        "滑らか並走",
+        "被写体トラッキング撮影"
+      ],
+      "feel_tags": [
+        "suu",
+        "nuru"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "実写撮影",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.gimbal_track",
+        "prim.orbit_yaw"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 28,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "移動する人物や車両をジンバルでブレなく並走・回り込み追従し、背景が大きく流れる。",
+      "caution": "固定三脚のパン追い（カメラ位置不変）とは区別する。",
+      "terms": [
+        "ジンバル",
+        "ステディカム",
+        "並走",
+        "トラッキングショット",
+        "gimbal",
+        "tracking shot",
+        "追従撮影"
+      ]
+    },
+    {
+      "no": 52,
+      "id": "tech.live_whip_incamera_transition",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・カメラ",
+      "name_ja": "インカメラ・ウィップパン遮蔽転換",
+      "aliases": [
+        "実写高速振り転換",
+        "スウィッシュパン実写",
+        "カメラ振り繋ぎ"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "実写撮影",
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.whip_pan_live",
+        "prim.blur"
+      ],
+      "speed_curve": [
+        0.76,
+        0.0,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 120,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "撮影時の急激なカメラ振りによる実ブラー同士を同方向で繋ぎ、別ロケーションへ違和感なく転換する。",
+      "caution": "同一場所内の単なる高速パン（場面転換なし）とは区別する。",
+      "terms": [
+        "インカメラトランジション",
+        "実写ウィップパン",
+        "カメラ振り",
+        "スウィッシュパン",
+        "in-camera transition"
+      ]
+    },
+    {
+      "no": 53,
+      "id": "tech.live_foreground_wipe_reveal",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・カメラ",
+      "name_ja": "前景オブジェクト遮蔽ワイプ",
+      "aliases": [
+        "柱ワイプ",
+        "人物横切り転換",
+        "ナチュラルワイプ",
+        "フォアグラウンドワイプ"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "実写撮影",
+        "Premiere Pro",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.foreground_occlusion",
+        "prim.clip"
+      ],
+      "speed_curve": [
+        0.22,
+        1.0,
+        0.36,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "手前を横切る柱・壁・通行人などの実物体の通過をマスク境界にして、裏側で別カットへ切り替わる。",
+      "caution": "CGの帯ワイプや単なる前景ボケ装飾とは区別する。",
+      "terms": [
+        "前景ワイプ",
+        "遮蔽ワイプ",
+        "柱ワイプ",
+        "foreground wipe",
+        "ナチュラルワイプ",
+        "横切り転換",
+        "マスクトランジション"
+      ]
+    },
+    {
+      "no": 54,
+      "id": "tech.live_low_angle_hero",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・構図",
+      "name_ja": "ローアングル広角・ヒーロー煽り",
+      "aliases": [
+        "煽り構図",
+        "広角パース強調",
+        "ヒーローショット"
+      ],
+      "feel_tags": [
+        "zuun",
+        "ban"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "実写撮影",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.low_angle_pitch",
+        "prim.camera_fov"
+      ],
+      "speed_curve": [
+        0.2,
+        0.85,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 110,
+        "fov_deg": 62,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "カメラを低い位置から広角レンズで仰ぎ見て、被写体の威厳・スピード感・パースを強調する。",
+      "caution": "アイレベル（目線高さ）の通常撮影とは区別する。",
+      "terms": [
+        "ローアングル",
+        "煽り",
+        "広角",
+        "ヒーローショット",
+        "low angle",
+        "wide angle",
+        "見上げ"
+      ]
+    },
+    {
+      "no": 55,
+      "id": "tech.live_shallow_dof_isolation",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写撮影・構図",
+      "name_ja": "浅被写界深度・前ボケ主題分離",
+      "aliases": [
+        "大口径ボケ",
+        "望遠圧縮ボケ",
+        "シネマ浅ピント"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "実写撮影",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.focus_distance",
+        "prim.bokeh_isolation"
+      ],
+      "speed_curve": [
+        0.3,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 24,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "開放F値と望遠寄りの画角により前ボケと背景ボケを作り、主役だけに鋭く視線を固定する。",
+      "caution": "ピント面が移動するラックフォーカス（35）とは別に、構図設計としての主題分離を評価する。",
+      "terms": [
+        "前ボケ",
+        "背景ボケ",
+        "浅い被写界深度",
+        "望遠圧縮",
+        "shallow dof",
+        "玉ボケ",
+        "シネマレンズ"
+      ]
+    },
+    {
+      "no": 56,
+      "id": "tech.live_speed_ramp",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・時間",
+      "name_ja": "スピードランプ（高速⇄スロー緩急）",
+      "aliases": [
+        "タイムリマップ",
+        "ハイスピード緩急",
+        "スロー急加速"
+      ],
+      "feel_tags": [
+        "byun",
+        "nuru"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "OUT"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Resolve",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.time_remap",
+        "prim.blur"
+      ],
+      "speed_curve": [
+        0.85,
+        0.0,
+        0.15,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 130,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "単一カット内で再生速度が高速（300%〜）とスロー（25〜40%）の間を滑らかに曲線変化し、見せ場と移動の緩急を作る。",
+      "caution": "全体固定スローモーションや単純な早送りとは区別する。",
+      "terms": [
+        "スピードランプ",
+        "タイムリマップ",
+        "speed ramp",
+        "time remap",
+        "スローから高速",
+        "緩急",
+        "ハイスピード"
+      ]
+    },
+    {
+      "no": 57,
+      "id": "tech.live_action_match_cut",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・カット割り",
+      "name_ja": "アクションつなぎ・モーションマッチカット",
+      "aliases": [
+        "動きのマッチカット",
+        "動作引き継ぎ編集",
+        "Match on Action"
+      ],
+      "feel_tags": [
+        "pita",
+        "suu"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.action_continuity",
+        "prim.cut_boundary"
+      ],
+      "speed_curve": [
+        0.4,
+        0.0,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "振り向き・ドア開閉・跳躍など動作の途中で別アングルや別シーンへ切り替わり、運動の勢いが途切れず繋がる。",
+      "caution": "動作が完全に止まった後の通常カット割りとは区別する。",
+      "terms": [
+        "アクションつなぎ",
+        "マッチカット",
+        "match cut",
+        "match on action",
+        "動きの連続",
+        "動作つなぎ"
+      ]
+    },
+    {
+      "no": 58,
+      "id": "tech.live_j_l_cut_audio_bridge",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・音つなぎ",
+      "name_ja": "Jカット / Lカット（音声先行・残響つなぎ）",
+      "aliases": [
+        "音声先行カット",
+        "Lカット余韻",
+        "ダイアログブリッジ"
+      ],
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.audio_lead_lag",
+        "prim.cut_boundary"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "映像の切替点と音声（セリフ・環境音・SE）の切替点を0.5〜2秒意図的にずらし、場面転換を滑らかに繋ぐ。",
+      "caution": "映像と音声が完全に同時切替されるストレートカットとは区別する。",
+      "terms": [
+        "Jカット",
+        "Lカット",
+        "音声先行",
+        "J-cut",
+        "L-cut",
+        "環境音先行",
+        "セリフ先行",
+        "音つなぎ"
+      ]
+    },
+    {
+      "no": 59,
+      "id": "tech.live_smash_cut_contrast",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・カット割り",
+      "name_ja": "スマッシュカット（静⇄動・暗⇄明 急転換）",
+      "aliases": [
+        "対比ショックカット",
+        "静寂ブレイクカット",
+        "コントラスト切断"
+      ],
+      "feel_tags": [
+        "ban",
+        "pita"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.contrast_cut",
+        "prim.audio_drop"
+      ],
+      "speed_curve": [
+        0.0,
+        1.0,
+        0.05,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 135,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "張り詰めた静寂・暗所・寄りのピークから、轟音・明所・引きの別世界へトランジションなしで1フレーム急切断する。",
+      "caution": "通常のフェードやエフェクト転換とは区別する。",
+      "terms": [
+        "スマッシュカット",
+        "静寂",
+        "急転換",
+        "smash cut",
+        "緩急カット",
+        "ブレイク",
+        "無音から爆発"
+      ]
+    },
+    {
+      "no": 60,
+      "id": "tech.live_jump_cut_rhythm",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・カット割り",
+      "name_ja": "ジャンプカット・ビート省略リズム",
+      "aliases": [
+        "同ポジ時間飛び",
+        "リズミカル省略編集",
+        "テンポカット"
+      ],
+      "feel_tags": [
+        "kachi",
+        "pon"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.time_skip_cut",
+        "prim.beat"
+      ],
+      "speed_curve": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 110,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "同一または近似アングルの中で中間時間を意図的に切り飛ばし、ビートや語りに合わせた歯切れ良いテンポを生む。",
+      "caution": "別アングルへの切り返し編集とは区別する。",
+      "terms": [
+        "ジャンプカット",
+        "jump cut",
+        "テンポカット",
+        "時間省略",
+        "同ポジ",
+        "小気味よいカット"
+      ]
+    },
+    {
+      "no": 61,
+      "id": "tech.live_freeze_frame_callout",
+      "domain": "live_edit",
+      "definition_rev": 1,
+      "group": "実写編集・時間",
+      "name_ja": "フリーズフレーム・切り抜き停止紹介",
+      "aliases": [
+        "止め絵キャラ紹介",
+        "スナップショット停止",
+        "フリーズ＆テロップ"
+      ],
+      "feel_tags": [
+        "pita",
+        "ban"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Premiere Pro",
+        "After Effects",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.freeze_hold",
+        "prim.clip"
+      ],
+      "speed_curve": [
+        0.05,
+        1.0,
+        0.1,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "fov_deg": 35,
+        "kelvin": 5600,
+        "roughness": 30
+      },
+      "look_for": "動きの頂点で実写映像をピタッと静止（または人物切り抜き分離）させ、名前テロップやグラフィックを添えて紹介する。",
+      "caution": "単なる静止画スライドショーとは区別する。",
+      "terms": [
+        "フリーズフレーム",
+        "止め絵",
+        "静止",
+        "freeze frame",
+        "切り抜き紹介",
+        "スナップショット"
+      ]
+    },
+    {
+      "no": 62,
+      "id": "tech.color_teal_orange_cinema",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "ティール＆オレンジ・シネマ配色",
+      "aliases": [
+        "補色シネマグレード",
+        "シャドウ寒色×肌暖色",
+        "Teal & Orange LUT"
+      ],
+      "feel_tags": [
+        "zuun",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": true,
+      "software": [
+        "DaVinci Resolve",
+        "Premiere Pro",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.split_tone",
+        "prim.hue_vs_hue"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 4600,
+        "intensity": 115,
+        "roughness": 35,
+        "fov_deg": 35
+      },
+      "look_for": "シャドウ〜暗部をティール（青緑）へ寄せつつ、人物の肌やハイライトを暖色オレンジへ分離して立体感を作る。",
+      "caution": "画面全体を一律に青やオレンジへ色被りさせただけの単色フィルターとは区別する。",
+      "terms": [
+        "ティール＆オレンジ",
+        "カラーグレーディング",
+        "補色配色",
+        "シネマルック",
+        "teal and orange",
+        "スプリットトーン"
+      ]
+    },
+    {
+      "no": 63,
+      "id": "tech.color_kodak2383_film_print",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "フィルムプリント階調（Kodak 2383 調）",
+      "aliases": [
+        "フィルムエミュレーション",
+        "S字ロールオフ",
+        "映画フィルム色設計"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": true,
+      "software": [
+        "DaVinci Resolve",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.film_curve_s",
+        "prim.highlight_rolloff"
+      ],
+      "speed_curve": [
+        0.3,
+        0.0,
+        0.3,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 5200,
+        "intensity": 105,
+        "roughness": 45,
+        "fov_deg": 35
+      },
+      "look_for": "白飛び手前を滑らかに丸めるハイライトロールオフと、締まった黒・深みある赤/緑の発色で映画フィルム質感を再現する。",
+      "caution": "デジタル的なコントラスト上げすぎ（白飛び・黒潰れ）とは区別する。",
+      "terms": [
+        "フィルムプリント",
+        "2383",
+        "Kodak",
+        "フィルムエミュレーション",
+        "ロールオフ",
+        "フィルム調",
+        "シネマカラー"
+      ]
+    },
+    {
+      "no": 64,
+      "id": "tech.color_bleach_bypass_gritty",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "ブリーチバイパス（銀残し・硬質コントラスト）",
+      "aliases": [
+        "銀残し",
+        "低彩度ハードルック",
+        "重厚モノトーン寄り"
+      ],
+      "feel_tags": [
+        "zuun",
+        "zaza"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Resolve",
+        "Premiere Pro",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.desaturate_mid",
+        "prim.high_contrast"
+      ],
+      "speed_curve": [
+        0.2,
+        0.0,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 6400,
+        "intensity": 125,
+        "roughness": 65,
+        "fov_deg": 35
+      },
+      "look_for": "彩度を大きく落としつつ明暗コントラストとディテールを硬質に引き締め、緊張感・無骨さ・ドキュメンタリー感を演出する。",
+      "caution": "完全な白黒（彩度0%）やコントラストの低い眠い低彩度とは区別する。",
+      "terms": [
+        "ブリーチバイパス",
+        "銀残し",
+        "bleach bypass",
+        "低彩度",
+        "高コントラスト",
+        "硬質ルック",
+        "無骨"
+      ]
+    },
+    {
+      "no": 65,
+      "id": "tech.color_pastel_highkey_clean",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "ハイキー・パステル透明感ルック",
+      "aliases": [
+        "エアリーカラー",
+        "日本CM透明感",
+        "リフトシャドウ清潔感"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": true,
+      "software": [
+        "DaVinci Resolve",
+        "Premiere Pro"
+      ],
+      "primitives": [
+        "prim.shadow_lift",
+        "prim.pastel_palette"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 6000,
+        "intensity": 100,
+        "roughness": 25,
+        "fov_deg": 35
+      },
+      "look_for": "黒レベルをわずかに持ち上げ（リフト）青白く澄んだハイライトと柔らかいパステル中間調で清潔感・爽やかさを作る。",
+      "caution": "単なる露出オーバー（ハイライト白飛び）とは区別する。",
+      "terms": [
+        "ハイキー",
+        "透明感",
+        "パステル",
+        "エアリー",
+        "清潔感",
+        "爽やか",
+        "high key",
+        "リフトシャドウ"
+      ]
+    },
+    {
+      "no": 66,
+      "id": "tech.color_skin_isolation_qualifier",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "スキントーン保護 ＆ 背景色域分離",
+      "aliases": [
+        "肌色クオリファイア",
+        "人物色分離",
+        "ベクタースコープ肌線合わせ"
+      ],
+      "feel_tags": [
+        "pita",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Resolve",
+        "Premiere Pro"
+      ],
+      "primitives": [
+        "prim.hsl_qualifier",
+        "prim.power_window"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 5400,
+        "intensity": 110,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "背景の色味や彩度を大きく振りつつ、人物の肌だけは健康的なスキントーン線上に保って被写体を自然に浮き立たせる。",
+      "caution": "肌まで一緒に青や緑に濁ってしまう全体LUT適用とは区別する。",
+      "terms": [
+        "スキントーン",
+        "肌色補正",
+        "クオリファイア",
+        "パワーウィンドウ",
+        "skin tone",
+        "qualifier",
+        "部分補正"
+      ]
+    },
+    {
+      "no": 67,
+      "id": "tech.color_part_color_monochrome",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "カラーグレーディング",
+      "name_ja": "パートカラー・特定色域強調モノクロ",
+      "aliases": [
+        "一色残しモノクロ",
+        "赤強調モノクロ",
+        "セレクティブカラー"
+      ],
+      "feel_tags": [
+        "ban",
+        "pita"
+      ],
+      "tray_roles": [
+        "質感",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Resolve",
+        "After Effects",
+        "Premiere Pro"
+      ],
+      "primitives": [
+        "prim.hue_vs_sat",
+        "prim.selective_color"
+      ],
+      "speed_curve": [
+        0.1,
+        1.0,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "kelvin": 5600,
+        "intensity": 135,
+        "roughness": 40,
+        "fov_deg": 35
+      },
+      "look_for": "画面の大部分を無彩色（モノクロ）へ落とし、赤やブランドカラーなど特定の1色域だけを鮮やかに残して視線を釘付けにする。",
+      "caution": "通常のカラー映像や完全モノクロ映像とは区別する。",
+      "terms": [
+        "パートカラー",
+        "特定色域",
+        "モノクロ",
+        "赤だけ残す",
+        "selective color",
+        "part color",
+        "一色残し"
+      ]
+    },
+    {
+      "no": 68,
+      "id": "tech.audio_whoosh_impact_sync",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "SE・モーション同期",
+      "name_ja": "ウッシュ → インパクト着地同期",
+      "aliases": [
+        "スウィッシュSE同期",
+        "風切り音＋着地ヒット",
+        "BoomboxトランジションSE"
+      ],
+      "feel_tags": [
+        "byun",
+        "ban"
+      ],
+      "tray_roles": [
+        "補助",
+        "OUT"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Fairlight",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.se_whoosh",
+        "prim.se_impact"
+      ],
+      "speed_curve": [
+        0.75,
+        0.0,
+        0.15,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 115,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "画面の高速移動に合わせてウッシュSEが立ち上がり、着地・切替フレームの±1fでインパクトヒットが重なる。",
+      "caution": "映像の動きと3フレーム以上ズレたSEや、音量過大のクリップ歪みは除く。",
+      "terms": [
+        "ウッシュ",
+        "whoosh",
+        "インパクトSE",
+        "Boombox",
+        "風切り音",
+        "SE同期",
+        "ヒット音"
+      ]
+    },
+    {
+      "no": 69,
+      "id": "tech.audio_riser_silence_drop",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "構成・緩急演出",
+      "name_ja": "ライザー上昇 → 瞬間無音 → ドロップ",
+      "aliases": [
+        "無音ブレイク",
+        "2〜6f完全無音落とし",
+        "テンション上昇ブレイク"
+      ],
+      "feel_tags": [
+        "zuun",
+        "ban"
+      ],
+      "tray_roles": [
+        "OUT",
+        "IN"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Fairlight",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.audio_riser",
+        "prim.audio_drop"
+      ],
+      "speed_curve": [
+        0.85,
+        0.0,
+        0.1,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 130,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "ピッチ・音量が上昇するライザーの頂点直後に2〜8フレームの完全無音（または心音のみ）を挟み、次のビートで爆発する。",
+      "caution": "単なるフェードアウト終了とは区別する。",
+      "terms": [
+        "ライザー",
+        "無音",
+        "ブレイク",
+        "ドロップ",
+        "riser",
+        "silence drop",
+        "静寂の直後",
+        "音が途絶え"
+      ]
+    },
+    {
+      "no": 70,
+      "id": "tech.audio_bgm_ducking_voice",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "ミックス・整音",
+      "name_ja": "セリフ優先 BGM ダッキング（-6〜-12dB）",
+      "aliases": [
+        "サイドチェインダッキング",
+        "ナレーション抜け処理",
+        "中音域EQポケット"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "質感",
+        "HOLD"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Fairlight",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.sidechain_duck",
+        "prim.eq_pocket"
+      ],
+      "speed_curve": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "ナレーションやセリフが入る区間だけBGMの音量と1〜3kHz帯が滑らかに下がり、語り終わりで自然に復帰する。",
+      "caution": "セリフとBGMが喧嘩している未調整ミックスや、急激にブツ切りになる音量変化は除く。",
+      "terms": [
+        "ダッキング",
+        "ナレーション",
+        "BGM音量",
+        "ducking",
+        "サイドチェイン",
+        "聞き取りやすい",
+        "整音"
+      ]
+    },
+    {
+      "no": 71,
+      "id": "tech.audio_lpf_underwater_muffle",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "フィルター・空間変化",
+      "name_ja": "ローパス籠もり → 全帯域開放スイープ",
+      "aliases": [
+        "水中フィルター開放",
+        "LPFカットオフ掃引",
+        "回想・別室こもり音"
+      ],
+      "feel_tags": [
+        "nuru",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "first_ten": true,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Fairlight",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.lpf_sweep",
+        "prim.eq_automation"
+      ],
+      "speed_curve": [
+        0.65,
+        0.0,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 115,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "高音域をカット（400〜800Hz）した籠もった音から、カット切替やドア開放と同時に20kHzまで一気に明るく抜ける。",
+      "caution": "単なる音量フェードイン（周波数帯域変化なし）とは区別する。",
+      "terms": [
+        "ローパス",
+        "こもった音",
+        "籠もり",
+        "LPF",
+        "フィルタースイープ",
+        "low pass",
+        "水中音",
+        "帯域開放"
+      ]
+    },
+    {
+      "no": 72,
+      "id": "tech.audio_foley_micro_texture",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "SE・フォーリー",
+      "name_ja": "フォーリー微細生活音・質感レイヤー",
+      "aliases": [
+        "衣擦れ・足音・息遣い",
+        "環境アンビエンス",
+        "触覚サウンドデザイン"
+      ],
+      "feel_tags": [
+        "zaza",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "質感",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "Premiere Pro",
+        "DaVinci Fairlight"
+      ],
+      "primitives": [
+        "prim.foley_layer",
+        "prim.stereo_pan"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 95,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "紙をめくる音・靴音・吐息・雨粒・機械スイッチなど画面内の微細な物理動作に即した生音を重ねて実在感を高める。",
+      "caution": "画面と無関係なBGM単体構成は除く。",
+      "terms": [
+        "フォーリー",
+        "環境音",
+        "足音",
+        "呼吸音",
+        "心音",
+        "foley",
+        "生活音",
+        "衣擦れ",
+        "触覚SE"
+      ]
+    },
+    {
+      "no": 73,
+      "id": "tech.audio_sub_bass_hit_boom",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "SE・モーション同期",
+      "name_ja": "サブベース重低音ブーム（40〜70Hz衝撃）",
+      "aliases": [
+        "シネマティックブーム",
+        "タイトル着地重低音",
+        "Sub Drop"
+      ],
+      "feel_tags": [
+        "zuun",
+        "ban"
+      ],
+      "tray_roles": [
+        "IN",
+        "補助"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Fairlight",
+        "Premiere Pro",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.sub_drop",
+        "prim.se_impact"
+      ],
+      "speed_curve": [
+        0.05,
+        1.0,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 135,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "巨大ロゴ登場や衝撃カットの瞬間に40〜70Hzの重低音サイン波が深く沈み込み、画面の質量感と迫力を倍増させる。",
+      "caution": "中音域だけの軽いクリック音・パーカッションとは区別する。",
+      "terms": [
+        "サブベース",
+        "重低音",
+        "ブーム",
+        "sub drop",
+        "bass boom",
+        "シネマティックヒット",
+        "低音衝撃"
+      ]
+    },
+    {
+      "no": 74,
+      "id": "tech.audio_reverb_tail_bridge",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "フィルター・空間変化",
+      "name_ja": "ロングリバーブ残響テール・余韻つなぎ",
+      "aliases": [
+        "残響エンドカード",
+        "リバーブ・トランジション",
+        "空間余韻ブリッジ"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "suu"
+      ],
+      "tray_roles": [
+        "OUT",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Fairlight",
+        "Premiere Pro",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.reverb_tail",
+        "prim.audio_lead_lag"
+      ],
+      "speed_curve": [
+        0.15,
+        0.9,
+        0.3,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 110,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "楽曲の最後の1音や効果音に深いリバーブ残響を残し、映像の暗転・ロゴ余韻・次シーン冒頭へ情緒的に溶け込ませる。",
+      "caution": "残響なしのブツ切り終了とは区別する。",
+      "terms": [
+        "リバーブ",
+        "残響",
+        "余韻",
+        "reverb tail",
+        "反響",
+        "エンドカード余韻"
+      ]
+    },
+    {
+      "no": 75,
+      "id": "tech.audio_loudness_lufs_master",
+      "domain": "sound_mix",
+      "definition_rev": 1,
+      "group": "ミックス・整音",
+      "name_ja": "配信規格ラウドネス正規化（-14 LUFS / 3ステム）",
+      "aliases": [
+        "トゥルーピーク -1dBTP",
+        "BGM・SE・VO分離マスタリング",
+        "YouTube音量規格"
+      ],
+      "feel_tags": [
+        "pita",
+        "suu"
+      ],
+      "tray_roles": [
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "DaVinci Fairlight",
+        "Premiere Pro",
+        "SuperCollider"
+      ],
+      "primitives": [
+        "prim.loudness_norm",
+        "prim.true_peak_limiter"
+      ],
+      "speed_curve": [
+        0.25,
+        0.1,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "intensity": 100,
+        "kelvin": 5600,
+        "roughness": 30,
+        "fov_deg": 35
+      },
+      "look_for": "VO / BGM / SE を独立3ステム管理したうえで、統合ラウドネス -14 LUFS・True Peak -1.0 dBTP 以内へ整えて歪みと音量ムラを根絶する。",
+      "caution": "単一トラック焼き込みやピーク0dBFS超過クリップ状態は不可。",
+      "terms": [
+        "LUFS",
+        "ラウドネス",
+        "マスタリング",
+        "リミッター",
+        "ステム分離",
+        "音量正規化",
+        "True Peak"
+      ]
+    }
+  ]
+}

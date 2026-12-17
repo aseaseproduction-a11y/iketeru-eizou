@@ -1,5 +1,6 @@
 import "dotenv/config";
 import express from "express";
+import fs from "node:fs";
 import { createServer } from "http";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
@@ -30,6 +31,26 @@ async function startServer() {
   );
   // development mode uses Vite, production mode uses static files
   if (process.env.NODE_ENV === "development") {
+    const localPilotCache = process.env.MOTION_PILOT_CACHE_DIR || "C:\\iketeru_local_cache\\motion_pilot_15";
+    if (fs.existsSync(localPilotCache)) {
+      app.use("/api/local-motion-pilot", express.static(localPilotCache));
+    }
+    const localBatchV2Cache = process.env.MOTION_BATCH_V2_CACHE_DIR || "C:\\iketeru_local_cache\\motion_batch_v2";
+    if (fs.existsSync(localBatchV2Cache)) {
+      app.use("/api/local-motion-batch-v2", express.static(localBatchV2Cache));
+    }
+    const localPresetsV2 = "C:\\iketeru_local_cache\\motion_presets_verify_v2";
+    if (fs.existsSync(localPresetsV2)) {
+      app.use("/api/local-motion-presets-v2", express.static(localPresetsV2));
+    }
+    const localPresetsV3 = "C:\\iketeru_local_cache\\motion_presets_verify_v3";
+    if (fs.existsSync(localPresetsV3)) {
+      app.use("/api/local-motion-presets-v3", express.static(localPresetsV3));
+    }
+    const localPresetsV4 = "C:\\iketeru_local_cache\\motion_presets_verify_v4";
+    if (fs.existsSync(localPresetsV4)) {
+      app.use("/api/local-motion-presets-v4", express.static(localPresetsV4));
+    }
     await setupVite(app, server);
   } else {
     serveStatic(app);

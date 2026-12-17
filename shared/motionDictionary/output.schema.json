@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "iketeru-eizou | 映像照合の観察結果 v0.3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_id",
+    "verdict",
+    "span",
+    "prominence",
+    "motion",
+    "evidence"
+  ],
+  "properties": {
+    "review_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdict": {
+      "enum": [
+        "present",
+        "absent",
+        "unclear"
+      ]
+    },
+    "span": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start_frame",
+            "end_frame_exclusive",
+            "timebase_ref"
+          ],
+          "properties": {
+            "start_frame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_frame_exclusive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timebase_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "prominence": {
+      "enum": [
+        "primary",
+        "secondary",
+        "unknown"
+      ]
+    },
+    "motion": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "evidence": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "video_span": {
+      "description": "実写編集（Jカット/Lカット等）で映像境界を音声と独立記録する場合の半開フレーム区間",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start_frame",
+            "end_frame_exclusive",
+            "timebase_ref"
+          ],
+          "properties": {
+            "start_frame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_frame_exclusive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timebase_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "audio_span": {
+      "description": "実写編集（Jカット/Lカット等）や音響調整で音声境界を映像と独立記録する場合の半開フレーム区間",
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start_frame",
+            "end_frame_exclusive",
+            "timebase_ref"
+          ],
+          "properties": {
+            "start_frame": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "end_frame_exclusive": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "timebase_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "enum": [
+              "absent",
+              "unclear"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "span": {
+            "type": "null"
+          },
+          "video_span": {
+            "type": "null"
+          },
+          "audio_span": {
+            "type": "null"
+          },
+          "prominence": {
+            "const": "unknown"
+          },
+          "motion": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

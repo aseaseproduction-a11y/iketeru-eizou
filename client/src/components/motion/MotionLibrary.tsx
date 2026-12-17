@@ -1,0 +1,860 @@
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  Search,
+  Sparkles,
+  Plus,
+  Check,
+  Play,
+  MousePointerClick,
+  Cpu,
+  Film,
+  X,
+  Columns2,
+  Sun,
+  Box,
+  Layers,
+  Wand2,
+  ChevronDown,
+  ChevronUp,
+  Clapperboard,
+  Volume2,
+} from "lucide-react";
+import {
+  DAILY_SYNC_META,
+  FEEL_VOCABULARY,
+  MOTION_CARDS,
+  MOTION_CARDS_BY_ID,
+  MOTION_DOMAINS,
+  NEW_TECHNIQUE_PROPOSALS,
+  TRAY_PRESET_RECIPES,
+  buildVideoThumbnailFallback,
+  formatTimeSec,
+  type MotionCardItem,
+  type MotionDomainId,
+  type PilotCandidateItem,
+  type TrayEntry,
+  type TrayRole,
+} from "@/lib/motionDictionary";
+import type { Video } from "@/lib/types";
+import MotionPreviewCanvas from "./MotionPreviewCanvas";
+import ExtendedDomainCanvas, { SpeedCurveMini } from "./ExtendedDomainCanvas";
+import MotionDetailModal from "./MotionDetailModal";
+import MotionRecipeTray from "./MotionRecipeTray";
+
+interface MotionLibraryProps {
+  videosById?: Map<string, Video>;
+  onOpenVideoModal?: (video: Video, startSec?: number) => void;
+  requestedTechniqueId?: string | null;
+  onRequestedTechniqueHandled?: () => void;
+}
+
+const DOMAIN_ICONS: Record<MotionDomainId, React.ReactNode> = {
+  "2d_motion": <Layers className="w-3.5 h-3.5" />,
+  "3d_camera": <Box className="w-3.5 h-3.5" />,
+  light_look: <Sun className="w-3.5 h-3.5" />,
+  live_edit: <Clapperboard className="w-3.5 h-3.5" />,
+  sound_mix: <Volume2 className="w-3.5 h-3.5" />,
+  micro_fx: <Wand2 className="w-3.5 h-3.5" />,
+};
+
+const DOMAIN_BADGE_CLASS: Record<MotionDomainId, string> = {
+  "2d_motion": "bg-cinematic-red/20 text-red-200 border-cinematic-red/40",
+  "3d_camera": "bg-sky-500/20 text-sky-200 border-sky-400/40",
+  light_look: "bg-amber-500/20 text-amber-200 border-amber-400/40",
+  live_edit: "bg-emerald-500/20 text-emerald-200 border-emerald-400/40",
+  sound_mix: "bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/40",
+  micro_fx: "bg-violet-500/20 text-violet-200 border-violet-400/40",
+};
+
+function RealSampleCardPreview({
+  sample,
+  matchedVideo,
+}: {
+  sample: PilotCandidateItem;
+  matchedVideo?: Video;
+}) {
+  const [failed, setFailed] = useState(false);
+  const fps = sample.source_fps || 30;
+  const startSec = sample.occurrence?.review.span
+    ? sample.occurrence.review.span.start_frame / fps
+    : sample.clip_window_sec[0] ?? 0;
+  const thumb = buildVideoThumbnailFallback(sample.video_id, matchedVideo?.thumbnail);
+
+  if (!failed) {
+    return (
+      <video
+        src={`${sample.media_base_url || "/api/local-motion-pilot"}/${sample.clip_rel_path}`}
+        autoPlay
+        muted
+        loop
+        playsInline
+        onError={() => setFailed(true)}
+        className="block w-full aspect-video object-cover bg-black"
+      />
+    );
+  }
+  return (
+    <div className="relative w-full aspect-video bg-black overflow-hidden flex items-center justify-center">
+      {thumb ? (
+        <img
+          src={thumb}
+          alt={matchedVideo?.title || sample.video_id}
+          className="w-full h-full object-cover opacity-85"
+        />
+      ) : (
+        <span className="text-[11px] text-white/60 font-mono">{sample.video_id}</span>
+      )}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent px-2 py-1.5 flex items-center justify-between text-[10px]">
+        <span className="text-white/90 truncate max-w-[70%]">
+          {matchedVideo?.title || sample.video_title || sample.video_id}
+        </span>
+        <span className="font-mono text-amber-300 flex-shrink-0">{formatTimeSec(startSec)}</span>
+      </div>
+    </div>
+  );
+}
+
+export default function MotionLibrary({
+  videosById,
+  onOpenVideoModal,
+  requestedTechniqueId = null,
+  onRequestedTechniqueHandled,
+}: MotionLibraryProps = {}) {
+  const [selectedDomain, setSelectedDomain] = useState<MotionDomainId | "ALL">("ALL");
+  const [selectedGroup, setSelectedGroup] = useState<string>("ALL");
+  const [selectedFeel, setSelectedFeel] = useState<string>("ALL");
+  const [query, setQuery] = useState<string>("");
+  const [onlyVerified, setOnlyVerified] = useState<boolean>(false);
+  const [onlyFirstTen, setOnlyFirstTen] = useState<boolean>(false);
+  const [onlyProCraft, setOnlyProCraft] = useState<boolean>(false);
+  const [onlyWithPilot, setOnlyWithPilot] = useState<boolean>(false);
+  const [playbackMode, setPlaybackMode] = useState<"auto" | "hover">("auto");
+  const [cardVisualMode, setCardVisualMode] = useState<"abstract" | "real">("abstract");
+  const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
+  const [activeCard, setActiveCard] = useState<MotionCardItem | null>(null);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showProposals, setShowProposals] = useState<boolean>(false);
+
+  // Recipe Tray state
+  const [targetName, setTargetName] = useState<string>("メインタイトル");
+  const [trayEntries, setTrayEntries] = useState<TrayEntry[]>([]);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get("tech")?.trim();
+    const targetId = requestedTechniqueId || fromQuery;
+    if (!targetId) return;
+    const found = MOTION_CARDS_BY_ID.get(targetId);
+    if (found) {
+      setActiveCard(found);
+      if (onRequestedTechniqueHandled) onRequestedTechniqueHandled();
+    }
+  }, [requestedTechniqueId, onRequestedTechniqueHandled]);
+
+  const availableGroups = useMemo(() => {
+    const list = MOTION_CARDS.filter(
+      (c) => selectedDomain === "ALL" || c.domain === selectedDomain
+    );
+    return Array.from(new Set(list.map((c) => c.group)));
+  }, [selectedDomain]);
+
+  const filteredCards = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return MOTION_CARDS.filter((card) => {
+      if (selectedDomain !== "ALL" && card.domain !== selectedDomain) return false;
+      if (selectedGroup !== "ALL" && card.group !== selectedGroup) return false;
+      if (selectedFeel !== "ALL" && !card.feel_tags.includes(selectedFeel)) return false;
+      if (onlyVerified && card.presetStatus !== "Verified") return false;
+      if (onlyFirstTen && !card.first_ten) return false;
+      if (onlyProCraft && card.procraft.functions.length === 0) return false;
+      if (onlyWithPilot && card.pilotCandidates.length === 0 && card.dailyQueueCandidates.length === 0) {
+        return false;
+      }
+      if (q) {
+        const hay = [
+          card.name_ja,
+          card.id,
+          card.group,
+          ...card.software,
+          ...card.aliases,
+          ...card.recognition.terms,
+          ...card.feel_tags.map((f) => FEEL_VOCABULARY[f] ?? f),
+          ...card.primitives.map((p) => p.name_ja),
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [
+    selectedDomain,
+    selectedGroup,
+    selectedFeel,
+    query,
+    onlyVerified,
+    onlyFirstTen,
+    onlyProCraft,
+    onlyWithPilot,
+  ]);
+
+  const handleAddToTray = (card: MotionCardItem, role?: TrayRole) => {
+    const resolvedRole = role ?? card.tray_roles[0] ?? "IN";
+    setTrayEntries((prev) => [
+      ...prev,
+      {
+        id: `${card.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        techniqueId: card.id,
+        role: resolvedRole,
+        target: targetName,
+      },
+    ]);
+  };
+
+  const handleLoadPreset = (presetId: string) => {
+    const preset = TRAY_PRESET_RECIPES.find((p) => p.id === presetId);
+    if (!preset) return;
+    setTargetName(preset.target);
+    setTrayEntries(
+      preset.entries.map((e, idx) => ({
+        id: `${preset.id}_${idx}_${Date.now()}`,
+        techniqueId: e.techniqueId,
+        role: e.role,
+        target: preset.target,
+      }))
+    );
+  };
+
+  const toggleCompare = (techId: string) => {
+    setCompareIds((prev) => {
+      if (prev.includes(techId)) return prev.filter((id) => id !== techId);
+      if (prev.length >= 2) return [prev[1], techId];
+      return [...prev, techId];
+    });
+  };
+
+  const isInTray = (techId: string) => trayEntries.some((e) => e.techniqueId === techId);
+
+  const verifiedOccTotal = useMemo(
+    () =>
+      MOTION_CARDS.reduce(
+        (acc, c) =>
+          acc +
+          c.pilotCandidates.filter(
+            (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
+          ).length,
+        0
+      ),
+    []
+  );
+
+  const verifiedPresetTotal = useMemo(
+    () =>
+      MOTION_CARDS.reduce(
+        (acc, c) => acc + c.presets.filter((p) => p.status === "Verified").length,
+        0
+      ),
+    []
+  );
+
+  const compareCards = compareIds
+    .map((id) => MOTION_CARDS_BY_ID.get(id))
+    .filter((c): c is MotionCardItem => Boolean(c));
+
+  return (
+    <div className="px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-28">
+      {/* Unified Header Panel */}
+      <div className="rounded-2xl border border-white/10 bg-[oklch(0.13_0.008_285)] p-5 sm:p-6 mb-5 relative overflow-hidden">
+        <div className="absolute -top-10 -right-10 w-96 h-96 bg-gradient-to-br from-cinematic-red/15 via-amber-500/10 to-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-2 py-0.5 rounded bg-cinematic-red/20 border border-cinematic-red/40 text-cinematic-red text-[10px] font-bold font-mono">
+                  UNIFIED CREATIVE DICTIONARY v0.3
+                </span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono font-bold">
+                  🟢 Verified Preset {verifiedPresetTotal} / 確定実例 {verifiedOccTotal}
+                </span>
+                <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-mono">
+                  全{MOTION_CARDS.length}技法 (2D・3D・光色・実写・音響・FX) · 日次キュー {DAILY_SYNC_META.totalQueued}件
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
+                統合映像演出・技法図鑑（2D × 3D × 光/色調整 × 実写撮影/編集 × 音響）
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-3xl">
+                2Dモーション・3Dカメラ（舞台裏軌道ビュー）・物理ライティング＆ルックを1画面に統合。
+                「抽象デモ ⇄ プロ実映像」を瞬時に切り替え、選んだ技法を検証済み Preset 数値ごと AI 映像制作へ直結します。
+              </p>
+            </div>
+
+            {/* Mode switches: Abstract vs Real Video + Auto vs Hover */}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-black/45 border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setCardVisualMode("abstract")}
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+                    cardVisualMode === "abstract"
+                      ? "bg-cinematic-red text-white"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  抽象デモ
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCardVisualMode("real")}
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
+                    cardVisualMode === "real"
+                      ? "bg-emerald-500 text-black font-bold"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <Film className="w-3.5 h-3.5" />
+                  プロ実映像
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1 p-1 rounded-lg bg-black/45 border border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setPlaybackMode("auto")}
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
+                    playbackMode === "auto"
+                      ? "bg-white/15 text-white"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <Play className="w-3 h-3 text-cinematic-red" />
+                  自動
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPlaybackMode("hover")}
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1 transition-colors ${
+                    playbackMode === "hover"
+                      ? "bg-white/15 text-white"
+                      : "text-muted-foreground hover:text-white"
+                  }`}
+                >
+                  <MousePointerClick className="w-3 h-3 text-amber-400" />
+                  ホバー
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Domain Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedDomain("ALL");
+                setSelectedGroup("ALL");
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
+                selectedDomain === "ALL"
+                  ? "bg-white text-black border-white"
+                  : "bg-white/5 text-white/80 border-white/10 hover:bg-white/10"
+              }`}
+            >
+              すべて ({MOTION_CARDS.length})
+            </button>
+            {MOTION_DOMAINS.map((dom) => {
+              const cnt = MOTION_CARDS.filter((c) => c.domain === dom.id).length;
+              const active = selectedDomain === dom.id;
+              return (
+                <button
+                  key={dom.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedDomain(dom.id);
+                    setSelectedGroup("ALL");
+                  }}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1.5 transition-all ${
+                    active
+                      ? "bg-white text-black border-white shadow"
+                      : "bg-white/5 text-white/80 border-white/10 hover:bg-white/10"
+                  }`}
+                >
+                  {DOMAIN_ICONS[dom.id]}
+                  <span>{dom.name_ja}</span>
+                  <span className="text-[10px] font-mono opacity-75">({cnt})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search & quick filters */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-[220px] max-w-md">
+              <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="技法名・Blender・Resolve・感触・Primitive で横断検索…"
+                className="w-full bg-black/40 border border-white/10 rounded-lg pl-8 pr-8 py-2 text-xs text-white placeholder:text-muted-foreground/50 outline-none focus:border-cinematic-red/50"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-white"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setOnlyVerified((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+                onlyVerified
+                  ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50"
+                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+              }`}
+            >
+              🟢 Verified Presetあり
+            </button>
+            <button
+              type="button"
+              onClick={() => setOnlyFirstTen((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                onlyFirstTen
+                  ? "bg-amber-500/20 text-amber-200 border-amber-400/40"
+                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+              }`}
+            >
+              ⭐ 主要ピックアップ
+            </button>
+            <button
+              type="button"
+              onClick={() => setOnlyProCraft((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1 transition-colors ${
+                onlyProCraft
+                  ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/40"
+                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+              }`}
+            >
+              <Cpu className="w-3.5 h-3.5" /> ProCraft対応
+            </button>
+            <button
+              type="button"
+              onClick={() => setOnlyWithPilot((v) => !v)}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border flex items-center gap-1 transition-colors ${
+                onlyWithPilot
+                  ? "bg-sky-500/20 text-sky-200 border-sky-400/40"
+                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+              }`}
+            >
+              <Film className="w-3.5 h-3.5" /> 実例/候補あり
+            </button>
+          </div>
+
+          {/* Sub-group pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-muted-foreground mr-1">カテゴリ:</span>
+            <button
+              type="button"
+              onClick={() => setSelectedGroup("ALL")}
+              className={`px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                selectedGroup === "ALL"
+                  ? "bg-white text-black"
+                  : "bg-white/5 text-muted-foreground hover:text-white"
+              }`}
+            >
+              すべて
+            </button>
+            {availableGroups.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => setSelectedGroup(g)}
+                className={`px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors ${
+                  selectedGroup === g
+                    ? "bg-white text-black"
+                    : "bg-white/5 text-muted-foreground hover:text-white"
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+
+          {/* Onomatopoeia feel chips */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-muted-foreground mr-1">感触:</span>
+            <button
+              type="button"
+              onClick={() => setSelectedFeel("ALL")}
+              className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors ${
+                selectedFeel === "ALL"
+                  ? "bg-cinematic-red text-white"
+                  : "bg-white/5 text-muted-foreground hover:text-white"
+              }`}
+            >
+              すべて
+            </button>
+            {Object.entries(FEEL_VOCABULARY).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSelectedFeel((prev) => (prev === id ? "ALL" : id))}
+                className={`px-2 py-0.5 rounded-md text-[11px] font-semibold transition-colors ${
+                  selectedFeel === id
+                    ? "bg-cinematic-red text-white shadow-sm"
+                    : "bg-white/5 text-white/75 hover:bg-white/15"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Daily Auto-Discovery New Technique Proposals Banner */}
+      {NEW_TECHNIQUE_PROPOSALS.length > 0 && (
+        <div className="mb-5 rounded-xl border border-amber-400/25 bg-amber-500/[0.06] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowProposals((v) => !v)}
+            className="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-amber-500/10 transition-colors"
+          >
+            <div className="flex items-center gap-2 text-xs">
+              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-black font-bold text-[10px]">
+                AUTO DISCOVERY
+              </span>
+              <span className="font-bold text-amber-100">
+                日次スキャン（{DAILY_SYNC_META.scannedCuts.toLocaleString()}カット）から新技法カード候補を {NEW_TECHNIQUE_PROPOSALS.length} 件自動発見
+              </span>
+            </div>
+            {showProposals ? (
+              <ChevronUp className="w-4 h-4 text-amber-300" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-amber-300" />
+            )}
+          </button>
+          {showProposals && (
+            <div className="px-4 pb-3.5 pt-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 border-t border-amber-400/15">
+              {NEW_TECHNIQUE_PROPOSALS.map((prop) => (
+                <div
+                  key={prop.proposed_id}
+                  className="rounded-lg border border-white/10 bg-black/35 p-2.5 text-xs space-y-1"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-bold text-white truncate">{prop.name_ja}</span>
+                    <span className="px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-200 text-[10px] font-mono flex-shrink-0">
+                      {prop.distinct_high_rated_videos}作品
+                    </span>
+                  </div>
+                  <p className="text-[10px] font-mono text-muted-foreground">{prop.proposed_id}</p>
+                  {prop.sample_cuts[0] && (
+                    <p className="text-[10px] text-white/70 line-clamp-1">
+                      例: {prop.sample_cuts[0].cut_title}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Side-by-Side 2-Technique Compare Panel */}
+      {compareCards.length > 0 && (
+        <div className="mb-5 rounded-2xl border border-sky-400/35 bg-[oklch(0.13_0.012_260)] p-4 space-y-3 shadow-xl">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-xs font-bold text-sky-200">
+              <Columns2 className="w-4 h-4 text-sky-400" />
+              <span>2 技法 横並び比較モード（{compareCards.length} / 2 選択中）</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCompareIds([])}
+              className="text-xs text-muted-foreground hover:text-white flex items-center gap-1"
+            >
+              <X className="w-3.5 h-3.5" /> 比較を閉じる
+            </button>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {compareCards.map((cc) => (
+              <div key={cc.id} className="rounded-xl border border-white/10 bg-black/30 p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-white">
+                    #{String(cc.no).padStart(2, "0")} {cc.name_ja}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <SpeedCurveMini curve={cc.speedCurve} />
+                    <button
+                      type="button"
+                      onClick={() => toggleCompare(cc.id)}
+                      className="p-1 rounded hover:bg-white/10 text-muted-foreground hover:text-white"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+                {cc.domain !== "2d_motion" && cc.domain !== "micro_fx" ? (
+                  <ExtendedDomainCanvas
+                    techniqueId={cc.id}
+                    domain={cc.domain}
+                    playing
+                    labParams={cc.labDefaults}
+                    backstageView={cc.domain === "3d_camera"}
+                    showFrameHud
+                  />
+                ) : (
+                  <MotionPreviewCanvas techniqueId={cc.id} playing showFrameHud />
+                )}
+                <p className="text-[11px] text-white/75">{cc.visualCheck?.look_for}</p>
+              </div>
+            ))}
+            {compareCards.length === 1 && (
+              <div className="rounded-xl border border-dashed border-sky-400/30 flex items-center justify-center p-6 text-xs text-sky-200/70">
+                もう 1 枚のカードの「比較」ボタンを押すと 2 技法を同期並置できます
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Results count */}
+      <div className="flex items-center justify-between mb-3 text-xs text-muted-foreground">
+        <span>
+          表示中: <strong className="text-white">{filteredCards.length}</strong> / {MOTION_CARDS.length} 技法
+        </span>
+        <span className="hidden sm:inline">
+          カードクリックで「舞台裏3D / 光ラボ / スロー実動画 / Verified Preset」を表示
+        </span>
+      </div>
+
+      {/* Unified 49-Card Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        {filteredCards.map((card) => {
+          const playing = playbackMode === "auto" || hoveredCardId === card.id;
+          const added = isInTray(card.id);
+          const inCompare = compareIds.includes(card.id);
+          const verifiedSample = card.pilotCandidates.find(
+            (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
+          );
+          const verifiedCount = card.pilotCandidates.filter(
+            (p) => p.occurrence?.review.verdict === "present" && Boolean(p.occurrence.review.span)
+          ).length;
+
+          return (
+            <div
+              key={card.id}
+              onMouseEnter={() => setHoveredCardId(card.id)}
+              onMouseLeave={() => setHoveredCardId((cur) => (cur === card.id ? null : cur))}
+              onClick={() => setActiveCard(card)}
+              className="group rounded-xl border border-white/10 hover:border-cinematic-red/50 bg-[oklch(0.13_0.007_285)] hover:bg-[oklch(0.15_0.009_285)] overflow-hidden transition-all cursor-pointer flex flex-col shadow-md hover:shadow-xl hover:shadow-cinematic-red/10"
+            >
+              {/* Preview stage (Abstract 2D / 3D / Light OR Real Verified Video Clip) */}
+              <div className="relative p-2 pb-0">
+                <div className="relative rounded-lg overflow-hidden border border-white/10">
+                  {cardVisualMode === "real" && verifiedSample ? (
+                    <RealSampleCardPreview
+                      sample={verifiedSample}
+                      matchedVideo={videosById?.get(verifiedSample.video_id)}
+                    />
+                  ) : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
+                    <ExtendedDomainCanvas
+                      techniqueId={card.id}
+                      domain={card.domain}
+                      playing={playing}
+                      labParams={card.labDefaults}
+                      showFrameHud={hoveredCardId === card.id}
+                    />
+                  ) : (
+                    <MotionPreviewCanvas
+                      techniqueId={card.id}
+                      playing={playing}
+                      showFrameHud={hoveredCardId === card.id}
+                    />
+                  )}
+
+                  {/* Top-left badges */}
+                  <div className="absolute top-1.5 left-1.5 flex items-center gap-1">
+                    <span className="px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-mono text-white/85">
+                      {String(card.no).padStart(2, "0")}
+                    </span>
+                    <span
+                      className={`px-1.5 py-0.5 rounded border text-[9px] font-bold font-mono ${
+                        DOMAIN_BADGE_CLASS[card.domain]
+                      }`}
+                    >
+                      {card.domain === "2d_motion"
+                        ? "2D"
+                        : card.domain === "3d_camera"
+                        ? "3D"
+                        : card.domain === "light_look"
+                        ? card.id.startsWith("tech.color_")
+                          ? "COLOR"
+                          : "LIGHT"
+                        : card.domain === "live_edit"
+                        ? "LIVE"
+                        : card.domain === "sound_mix"
+                        ? "AUDIO"
+                        : "FX"}
+                    </span>
+                    {verifiedCount > 0 ? (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/90 text-black text-[9px] font-bold">
+                        ✅ 実例 {verifiedCount}
+                      </span>
+                    ) : card.dailyQueueCandidates.length > 0 ? (
+                      <span className="px-1.5 py-0.5 rounded bg-black/70 border border-white/20 text-white/80 text-[9px] font-mono">
+                        候補 {card.dailyQueueCandidates.length}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* Top-right Verified / ProCraft badge */}
+                  <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
+                    {card.presetStatus === "Verified" && (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-400 text-black text-[9px] font-extrabold shadow">
+                        🟢 Verified
+                      </span>
+                    )}
+                    {card.procraft.functions.length > 0 && (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-500/85 text-black text-[9px] font-bold">
+                        ProCraft {card.procraft.fit === "core" ? "◎" : "○"}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Bottom-right speed curve mini graph */}
+                  <div className="absolute bottom-1.5 right-1.5 pointer-events-none opacity-90">
+                    <SpeedCurveMini curve={card.speedCurve} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Card body */}
+              <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] text-muted-foreground truncate">{card.group}</span>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      {card.tray_roles.slice(0, 2).map((r) => (
+                        <span
+                          key={r}
+                          className="px-1.5 py-0.2 rounded bg-white/5 text-[9px] font-mono text-white/70"
+                        >
+                          {r}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <h3 className="text-sm font-bold text-white mt-0.5 group-hover:text-red-200 transition-colors">
+                    {card.name_ja}
+                  </h3>
+                  <p className="text-[10px] font-mono text-muted-foreground/70 truncate">
+                    {card.shortId} · {card.software.join(" / ")}
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-between gap-1.5 pt-2 border-t border-white/5">
+                  <div className="flex flex-wrap gap-1 min-w-0">
+                    {card.feel_tags.map((f) => (
+                      <span
+                        key={f}
+                        className="px-1.5 py-0.5 rounded bg-cinematic-red/15 text-red-200 text-[10px] font-semibold"
+                      >
+                        {FEEL_VOCABULARY[f] ?? f}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1 flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleCompare(card.id);
+                      }}
+                      title="2技法を横並び比較"
+                      className={`px-1.5 py-1 rounded-md text-[10px] font-bold transition-colors ${
+                        inCompare
+                          ? "bg-sky-500 text-black"
+                          : "bg-white/5 hover:bg-white/15 text-white/70 hover:text-white"
+                      }`}
+                    >
+                      比較
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleAddToTray(card);
+                      }}
+                      className={`px-2 py-1 rounded-md text-[10px] font-bold flex items-center gap-1 transition-colors ${
+                        added
+                          ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/30"
+                          : "bg-white/10 hover:bg-cinematic-red text-white"
+                      }`}
+                    >
+                      {added ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                      トレイ
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Empty state */}
+      {filteredCards.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center space-y-2">
+          <Sparkles className="w-6 h-6 text-muted-foreground mx-auto" />
+          <p className="text-sm text-white font-semibold">条件に一致する技法がありません</p>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedDomain("ALL");
+              setSelectedGroup("ALL");
+              setSelectedFeel("ALL");
+              setQuery("");
+              setOnlyVerified(false);
+              setOnlyFirstTen(false);
+              setOnlyProCraft(false);
+              setOnlyWithPilot(false);
+            }}
+            className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white"
+          >
+            フィルタをリセット
+          </button>
+        </div>
+      )}
+
+      {/* Detail modal */}
+      <MotionDetailModal
+        card={activeCard}
+        onClose={() => setActiveCard(null)}
+        onAddToTray={(card, role) => handleAddToTray(card, role)}
+        isInTray={isInTray}
+        videosById={videosById}
+        onOpenVideoModal={onOpenVideoModal}
+      />
+
+      {/* Sticky Recipe Tray + Playground */}
+      <MotionRecipeTray
+        entries={trayEntries}
+        targetName={targetName}
+        onTargetNameChange={setTargetName}
+        onRemove={(id) => setTrayEntries((prev) => prev.filter((e) => e.id !== id))}
+        onChangeRole={(id, role) =>
+          setTrayEntries((prev) => prev.map((e) => (e.id === id ? { ...e, role } : e)))
+        }
+        onClear={() => setTrayEntries([])}
+        onLoadPreset={handleLoadPreset}
+      />
+    </div>
+  );
+}

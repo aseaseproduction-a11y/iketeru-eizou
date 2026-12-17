@@ -1,0 +1,177 @@
+[
+  {
+    "technique_id": "tech.overshoot_pop_in",
+    "definition_rev": 1,
+    "look_for": "初登場で着地サイズを越え、反転して収まる。",
+    "caution": "表示済みの要素が拡大復帰するだけなら17。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.snap_slide",
+    "definition_rev": 1,
+    "look_for": "単体が直進し、短い区間で発進または停止する。",
+    "caution": "全画面の移動で場面が変わるなら12。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.panel_expand",
+    "definition_rev": 1,
+    "look_for": "外枠の拡張に伴い、内部の見える範囲が広がる。",
+    "caution": "中身を含む一様な拡大だけでは不足。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.card_cascade",
+    "definition_rev": 1,
+    "look_for": "独立した複数のカードが時間差で動き始める。",
+    "caution": "1枚の内部要素だけが順次現れる場合は除く。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.line_draw",
+    "definition_rev": 1,
+    "look_for": "線端が輪郭に沿って進み、描画済みの部分が残る。",
+    "caution": "面の境界で線全体を一括表示していないか確認。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.text_mask_slide",
+    "definition_rev": 1,
+    "look_for": "字形が固定境界を横切りながら徐々に現れる。",
+    "caution": "文字が常に全体表示なら通常の移動。07と併存可。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.char_stagger",
+    "definition_rev": 1,
+    "look_for": "個々の文字の動き始めに順序がある。",
+    "caution": "字間だけが広がる場合は08。06と併存可。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.tracking_spread",
+    "definition_rev": 1,
+    "look_for": "字形の幅を保ちつつ、文字同士の間隔が変わる。",
+    "caution": "文字列全体の横伸縮と区別する。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.number_count_up",
+    "definition_rev": 1,
+    "look_for": "同じ指標の値が中間値を経て増える。",
+    "caution": "章番号の切替やカウントダウンは除く。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.text_echo",
+    "definition_rev": 1,
+    "look_for": "同じ字形の複製が異なる位置や時刻で追従する。",
+    "caution": "固定の影や連続的なブラーだけでは不足。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.stripe_wipe",
+    "definition_rev": 1,
+    "look_for": "複数の帯が画面を分割し、前後の場面を入れ替える。",
+    "caution": "縞背景だけでは不足。帯の時間差は必須条件にしない。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.whip_pan",
+    "definition_rev": 1,
+    "look_for": "前景と背景が急速に流れ、転換後も移動方向がつながる。",
+    "caution": "単一場面のパンや前景だけの移動は除く。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.wedge_wipe",
+    "definition_rev": 1,
+    "look_for": "斜辺を持つ面が横断して次の場面に変わる。",
+    "caution": "飾りの斜線だけでは不足。複数帯なら11も検討。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.iris_wipe",
+    "definition_rev": 1,
+    "look_for": "円形の開口が変わり、その内外で別の画に切り替わる。",
+    "caution": "背景が同じリング装飾は除く。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.zoom_match_cut",
+    "definition_rev": 1,
+    "look_for": "カットの両側で拡大方向と中心対象の位置や輪郭がつながる。",
+    "caution": "一場面だけの寄りや単発の拡大復帰は除く。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.beat_pulse",
+    "definition_rev": 1,
+    "look_for": "拡縮の頂点や着地が複数の拍に一貫して対応する。",
+    "caution": "無音かつ対応する拍時刻なしなら保留。BPMだけでは不足。",
+    "extra_evidence": "audio_or_aligned_beats"
+  },
+  {
+    "technique_id": "tech.impact_punch",
+    "definition_rev": 1,
+    "look_for": "表示中の対象が単発で急拡大し、元の画角へ復帰する。",
+    "caution": "初登場は01、拍と反復するものは16も検討。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.radial_burst",
+    "definition_rev": 1,
+    "look_for": "中心から複数の短線や粒が外へ飛散する。",
+    "caution": "連続した円の単純な拡大と区別する。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.vortex_ring",
+    "definition_rev": 1,
+    "look_for": "弧が回転しながら輪を構成または展開する。",
+    "caution": "回転のない円形ワイプは14。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.layer_parallax",
+    "definition_rev": 1,
+    "look_for": "奥行きの違う面どうしで相対的な位置が変わる。",
+    "caution": "一枚絵の等速スクロールと区別。3D実装は断定しない。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.shake_hit",
+    "definition_rev": 1,
+    "look_for": "衝撃後、画面の変位が複数回反転して減衰する。",
+    "caution": "持続する手持ち揺れや拡大復帰だけでは不足。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.light_sweep",
+    "definition_rev": 1,
+    "look_for": "明るい帯が対象の輪郭内を横切る。",
+    "caution": "固定光源や一様な明滅では不足。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.glitch_hit",
+    "definition_rev": 1,
+    "look_for": "局所的な帯や画素が瞬間的にずれて復帰する。",
+    "caution": "全画面の剛体移動や圧縮乱れだけでは不足。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.line_boil",
+    "definition_rev": 1,
+    "look_for": "中心を保ったまま線の輪郭自体が描き替わる。",
+    "caution": "画面全体の揺れやコマ保持だけと区別。",
+    "extra_evidence": null
+  },
+  {
+    "technique_id": "tech.stepped_motion",
+    "definition_rev": 1,
+    "look_for": "動いている区間で保持と更新が繰り返される。",
+    "caution": "元映像の連続フレームで確認。変換・再生時のコマ落ちは保留。",
+    "extra_evidence": "consecutive_original_frames"
+  }
+]
