@@ -138,7 +138,13 @@ export interface MotionPresetLandmark {
 }
 
 export interface MotionPresetImplementation {
-  target: "after_effects_jsx" | "blender_py" | "resolve_nodes";
+  target:
+    | "after_effects_jsx"
+    | "blender_py"
+    | "resolve_nodes"
+    | "davinci_resolve_py"
+    | "premiere_xmeml"
+    | "local_wav_dsp";
   status: "Extracted" | "Curated" | "Reproduced" | "Verified";
   verified_at?: string;
   script_path?: string;
@@ -552,6 +558,9 @@ const PUBLIC_BUNDLED_PRESET_MP4S = new Set([
   "Preset_12_CardCascade_v1.mp4",
   "Preset_13_WhipPan_v1.mp4",
   "Preset_14_RadialBurst_v1.mp4",
+  "Preset_Color_TealOrange_Resolve_8Node_v4.mp4",
+  "Preset_Live_SpeedRamp_Premiere_BeforeEdit_v4.mp4",
+  "case_e_benchmark_15s_v2.mp4",
 ]);
 
 export function resolveLocalPresetVideoUrl(reproducedMp4?: string): string | null {

@@ -1352,6 +1352,43 @@ export default function MotionDetailModal({
                           ) : null;
                         })()}
                         {p.status === "Verified" && (() => {
+                          const targets = (p.implementations ?? []).map((imp) => imp.target);
+                          const isAePreset = targets.includes("after_effects_jsx");
+                          if (!isAePreset) {
+                            const primaryTarget = targets[0] ?? "";
+                            const toolBadge =
+                              primaryTarget === "davinci_resolve_py" || primaryTarget === "resolve_nodes"
+                                ? "DaVinci Resolve Studio 21.1 · 直列8ノード DRX + 3D LUT"
+                                : primaryTarget === "premiere_xmeml"
+                                ? "Adobe Premiere Pro 2027 · ネイティブ XML v4（タイムリマップ対応）"
+                                : primaryTarget === "local_wav_dsp"
+                                ? "ローカル 48kHz Stereo · 3ステム分離（VO / BGM / SE）"
+                                : "編集ソフト対応テンプレート";
+                            const toolNote =
+                              primaryTarget === "davinci_resolve_py" || primaryTarget === "resolve_nodes"
+                                ? "※ 直列8ノード DRX テンプレートと 3D LUT（Rec.709）で後から各ノードを手動調整できます。"
+                                : primaryTarget === "premiere_xmeml"
+                                ? "※ FCP7 XML v4 を読み込み後、タイムリマップの速度キーフレームをタイムライン上で自由に再編集できます。"
+                                : primaryTarget === "local_wav_dsp"
+                                ? "※ 48kHz Stereo の3ステム分離と -14.0 LUFS / True Peak 基準で後から音量バランスを手動調整できます。"
+                                : "※ 対象編集ソフト上で非破壊・手動調整可能な形式で再現できます。";
+                            return (
+                              <div
+                                className="space-y-1.5 pt-1"
+                                data-testid="non-ae-preset-info"
+                                data-target={primaryTarget}
+                              >
+                                <div className="flex flex-wrap items-center gap-1 text-[10px] font-mono">
+                                  <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/30">
+                                    {toolBadge}
+                                  </span>
+                                </div>
+                                <p className="text-[10px] text-white/60 leading-relaxed">
+                                  {toolNote}
+                                </p>
+                              </div>
+                            );
+                          }
                           const exportable = canExportCustomAeJsx(p);
                           const caps = getCustomAeJsxCapabilities(p);
                           return (
