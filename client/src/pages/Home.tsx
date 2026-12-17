@@ -15,7 +15,7 @@ import VideoModal, { type VideoModalFilter } from "@/components/VideoModal";
 import InspirationMode from "@/components/InspirationMode";
 import SceneCard from "@/components/SceneCard";
 import MotionLibrary from "@/components/motion/MotionLibrary";
-import { searchScenes, loadSceneIndex, filterFallbackScenes, getSceneKeywordCategories, parseQueryWords, type SceneItem, type SceneSearchResult, type KeywordCategory, type SceneScoreFilter } from "@/lib/sceneSearch";
+import { searchScenes, loadSceneIndex, filterFallbackScenes, isWatchedScene, getSceneKeywordCategories, parseQueryWords, type SceneItem, type SceneSearchResult, type KeywordCategory, type SceneScoreFilter } from "@/lib/sceneSearch";
 import { useVideos } from "@/hooks/useVideos";
 import { useYoutubeRealtimeStats } from "@/hooks/useYoutubeRealtimeStats";
 import {
@@ -230,11 +230,13 @@ export default function Home() {
   );
 
   const sceneResults: SceneSearchResult[] = useMemo(() => {
-    if (isTiDbScenesActive && apiSceneSearchData) {
-      return apiSceneSearchData.items as SceneSearchResult[];
-    }
-    return fallbackSceneResults;
-  }, [isTiDbScenesActive, apiSceneSearchData, fallbackSceneResults]);
+    const results = isTiDbScenesActive && apiSceneSearchData
+      ? apiSceneSearchData.items as SceneSearchResult[]
+      : fallbackSceneResults;
+    return effectiveSceneExcludeUnwatched
+      ? results.filter(({ scene }) => isWatchedScene(scene, videosById))
+      : results;
+  }, [isTiDbScenesActive, apiSceneSearchData, fallbackSceneResults, effectiveSceneExcludeUnwatched, videosById]);
 
   const totalIndexedSceneCount = isTiDbScenesActive
     ? apiSceneSearchData?.totalIndexedScenes ?? 0

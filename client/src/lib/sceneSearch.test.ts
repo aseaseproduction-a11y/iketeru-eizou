@@ -1,3 +1,4 @@
+import type { Video } from "./types";
 import { describe, expect, it } from "vitest";
 import { filterFallbackScenes, getSceneKeywordCategories, searchScenes, type SceneItem } from "./sceneSearch";
 
@@ -134,5 +135,54 @@ describe("sceneSearch technique keywords & categories", () => {
     expect(filterFallbackScenes(versionedScenes, { excludeLegacyAnalysis: true }).map((s) => s.id)).toEqual([
       "v1-0",
     ]);
+  });
+});
+
+describe("parent observation state in scene search", () => {
+  const scene = { ...sampleScenes[0], analysisObservationScope: "full_watched" };
+  function pool(parent: Partial<Video>, excludeUnwatched = true, item = scene) {
+    return filterFallbackScenes([item], {
+      videosById: new Map([[item.videoId, { id: item.videoId, ...parent } as Video]]),
+      excludeUnwatched,
+    });
+  }
+
+  it("rejects stale watched scenes for unwatched or pending parents", () => {
+    expect(pool({ analysisObservationScope: "metadata_only_unwatched" })).toEqual([]);
+    const pending = {
+      analysisObservationScope: "full_watched",
+      aiScoreBreakdown: { source: "rubric" as const, evaluationStatus: "pending_review" },
+    };
+    expect(pool(pending)).toEqual([]);
+    expect(pool(pending, false)).toHaveLength(1);
+  });
+
+  it("uses the current explicit watched scope over a stale scene", () => {
+    const stale = { ...scene, analysisObservationScope: "triage_unverified_short" };
+    expect(pool({ analysisObservationScope: "full_video_watched" }, true, stale)[0]
+      ?.analysisObservationScope).toBe("full_video_watched");
+    expect(pool({ analysisObservationScope: null }, true, stale)).toEqual([]);
+  });
+
+  it("excludes orphans only when a parent index is supplied and filtering is enabled", () => {
+    expect(filterFallbackScenes([scene], { videosById: new Map() })).toEqual([]);
+    expect(filterFallbackScenes([scene], { videosById: new Map(), excludeUnwatched: false })).toHaveLength(1);
+    expect(filterFallbackScenes([scene], {})).toHaveLength(1);
+  });
+
+  it("excludes a summary with all six AI evaluation fields cleared even after calibration", () => {
+    const cleared = {
+      analysisObservationScope: "full_watched", calibratedScore: 90,
+      aiOverallScore: null, aiDirectionScore: null, aiTechniqueScore: null,
+      aiOverallRating: "", aiDirectionRating: "", aiTechniqueRating: "",
+    };
+    expect(pool(cleared)).toEqual([]);
+    expect(pool({ ...cleared, aiOverallRating: "B" })).toHaveLength(1);
+    expect(pool(cleared, false)).toHaveLength(1);
+  });
+
+  it("never refills an explicitly empty result set, with or without keywords", async () => {
+    expect((await searchScenes("", 1, [])).length).toBe(0);
+    expect((await searchScenes("人物", 1, [])).length).toBe(0);
   });
 });
