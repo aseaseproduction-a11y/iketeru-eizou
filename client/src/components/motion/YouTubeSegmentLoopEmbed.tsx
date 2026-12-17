@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useId, useImperativeHandle, useRef, useState } from "react";
+import React, { forwardRef, useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
 
 export interface YouTubeSegmentLoopHandle {
   play: () => void;
@@ -16,18 +16,20 @@ interface YouTubeSegmentLoopEmbedProps {
   backgroundMode?: boolean;
   loopSegment?: boolean;
   playbackRate?: number;
+  autoplayTimeoutMs?: number;
   onTimeUpdate?: (sec: number) => void;
   onPlayingChange?: (playing: boolean) => void;
+  onAutoplayTimeout?: () => void;
   onError?: () => void;
   className?: string;
 }
 
 /**
- * Official YouTube embed with strict [startSec .. endSec] segment looping,
- * playbackRate (0.25x/0.5x/1x), play/pause, and seek/step commands via
- * YouTube's enablejsapi=1 postMessage protocol.
- * In backgroundMode (grid cards), stays visually hidden until playback actually starts
- * so restricted/headless browsers keep showing the crisp underlying thumbnail.
+ * Official YouTube embed with:
+ * - Stable iframe src per youtubeId (so changing padFrames / ±8f / ±15f seeks immediately without reloading!)
+ * - Exact [startSec .. endSec] segment looping via enablejsapi=1 postMessage
+ * - Re-sending playbackRate & seekTo once onReady / PLAYING fires
+ * - Autoplay start timeout fallback (calls onAutoplayTimeout so UI cleanly reverts to thumbnail + links)
  */
 const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegmentLoopEmbedProps>(
   function YouTubeSegmentLoopEmbed(
@@ -39,8 +41,10 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
       backgroundMode = false,
       loopSegment = true,
       playbackRate = 1,
+      autoplayTimeoutMs = 7000,
       onTimeUpdate,
       onPlayingChange,
+      onAutoplayTimeout,
       onError,
       className = "w-full h-full border-0",
     },
@@ -49,13 +53,21 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
     const iframeRef = useRef<HTMLIFrameElement | null>(null);
     const lastSeekAtRef = useRef<number>(0);
     const gotDeliveryRef = useRef<boolean>(false);
+    const hasStartedRef = useRef<boolean>(false);
     const currentTimeRef = useRef<number>(startSec);
     const playbackRateRef = useRef<number>(playbackRate);
+    const boundsRef = useRef<{ start: number; end: number; loop: boolean }>({
+      start: startSec,
+      end: endSec,
+      loop: loopSegment,
+    });
     const [hasStartedPlaying, setHasStartedPlaying] = useState<boolean>(false);
     const widgetId = useId();
 
     const safeStart = Math.max(0, Number.isFinite(startSec) ? startSec : 0);
-    const safeEnd = Math.max(safeStart + 2.0, Number.isFinite(endSec) ? endSec : safeStart + 4.5);
+    const safeEnd = Math.max(safeStart + 0.5, Number.isFinite(endSec) ? endSec : safeStart + 4.5);
+
+    boundsRef.current = { start: safeStart, end: safeEnd, loop: loopSegment };
 
     const sendCommand = (func: string, args: unknown[] = []) => {
       const win = iframeRef.current?.contentWindow;
@@ -70,6 +82,14 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
       }
     };
 
+    const applyCurrentSettings = () => {
+      const { start } = boundsRef.current;
+      sendCommand("mute");
+      sendCommand("setPlaybackRate", [playbackRateRef.current]);
+      sendCommand("seekTo", [start, true]);
+      sendCommand("playVideo");
+    };
+
     const sendListeningHandshake = () => {
       const win = iframeRef.current?.contentWindow;
       if (!win) return;
@@ -79,10 +99,7 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
           "https://www.youtube.com"
         );
         sendCommand("addEventListener", ["onStateChange"]);
-        sendCommand("mute");
-        sendCommand("setPlaybackRate", [playbackRateRef.current]);
-        sendCommand("seekTo", [safeStart, true]);
-        sendCommand("playVideo");
+        applyCurrentSettings();
       } catch {
         // ignore
       }
@@ -90,11 +107,12 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
 
     const seekBackToStart = () => {
       const now = Date.now();
-      if (now - lastSeekAtRef.current < 650) return;
+      if (now - lastSeekAtRef.current < 550) return;
       lastSeekAtRef.current = now;
-      currentTimeRef.current = safeStart;
+      const { start } = boundsRef.current;
+      currentTimeRef.current = start;
       sendCommand("setPlaybackRate", [playbackRateRef.current]);
-      sendCommand("seekTo", [safeStart, true]);
+      sendCommand("seekTo", [start, true]);
       sendCommand("playVideo");
     };
 
@@ -130,15 +148,25 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
       [onTimeUpdate, onPlayingChange]
     );
 
+    // Push updated playbackRate immediately without reloading iframe
     useEffect(() => {
       playbackRateRef.current = playbackRate;
       sendCommand("setPlaybackRate", [playbackRate]);
     }, [playbackRate]);
 
+    // When startSec/endSec bounds change (e.g. strict / ±8f / ±15f), seek immediately without reloading iframe!
+    useEffect(() => {
+      currentTimeRef.current = safeStart;
+      sendCommand("setPlaybackRate", [playbackRateRef.current]);
+      sendCommand("seekTo", [safeStart, true]);
+      sendCommand("playVideo");
+    }, [safeStart, safeEnd]);
+
+    // Message listener + fallback timer + autoplay start timeout
     useEffect(() => {
       gotDeliveryRef.current = false;
+      hasStartedRef.current = false;
       lastSeekAtRef.current = 0;
-      currentTimeRef.current = safeStart;
       setHasStartedPlaying(false);
 
       const handleMessage = (ev: MessageEvent) => {
@@ -150,23 +178,25 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
             info?: { currentTime?: number; playerState?: number };
           };
           if (msg.event === "onReady") {
-            sendCommand("mute");
-            sendCommand("setPlaybackRate", [playbackRateRef.current]);
-            sendCommand("seekTo", [safeStart, true]);
-            sendCommand("playVideo");
+            applyCurrentSettings();
             return;
           }
           if (msg.event === "infoDelivery" && msg.info) {
+            const { start, end, loop } = boundsRef.current;
             if (typeof msg.info.playerState === "number") {
               const st = msg.info.playerState;
               if (st === 1) {
-                setHasStartedPlaying(true);
+                if (!hasStartedRef.current) {
+                  hasStartedRef.current = true;
+                  setHasStartedPlaying(true);
+                  // Re-apply desired rate & start bound once actually playing
+                  sendCommand("setPlaybackRate", [playbackRateRef.current]);
+                }
                 onPlayingChange?.(true);
-                sendCommand("setPlaybackRate", [playbackRateRef.current]);
               } else if (st === 2 || st === 0) {
                 onPlayingChange?.(false);
               }
-              if (loopSegment && st === 0) {
+              if (loop && st === 0) {
                 seekBackToStart();
               }
             }
@@ -175,8 +205,11 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
               const ct = msg.info.currentTime;
               currentTimeRef.current = ct;
               onTimeUpdate?.(ct);
-              if (ct > 0) setHasStartedPlaying(true);
-              if (loopSegment && (ct >= safeEnd - 0.12 || ct < safeStart - 0.9)) {
+              if (ct > 0 && !hasStartedRef.current) {
+                hasStartedRef.current = true;
+                setHasStartedPlaying(true);
+              }
+              if (loop && (ct >= end - 0.1 || ct < start - 0.8)) {
                 seekBackToStart();
               }
             }
@@ -188,41 +221,59 @@ const YouTubeSegmentLoopEmbed = forwardRef<YouTubeSegmentLoopHandle, YouTubeSegm
 
       window.addEventListener("message", handleMessage);
 
-      // Fallback loop timer scaled by playbackRate in case infoDelivery events are suppressed
-      const rateSafe = Math.max(0.25, playbackRateRef.current || 1);
-      const spanMs = Math.max(2800, Math.round(((safeEnd - safeStart) / rateSafe + 0.5) * 1000));
+      // Autoplay failure timeout -> cleanly revert to thumbnail overlay if playback never started
+      const startTimeout =
+        autoplayTimeoutMs > 0
+          ? window.setTimeout(() => {
+              if (!hasStartedRef.current) {
+                onAutoplayTimeout?.();
+              }
+            }, autoplayTimeoutMs)
+          : null;
+
+      // Fallback loop interval scaled by playbackRate
       const timer = window.setInterval(() => {
-        if (!loopSegment) return;
-        if (!gotDeliveryRef.current) {
+        const { start, end, loop } = boundsRef.current;
+        if (!loop || gotDeliveryRef.current) return;
+        const rateSafe = Math.max(0.25, playbackRateRef.current || 1);
+        const spanMs = Math.max(2200, Math.round(((end - start) / rateSafe + 0.4) * 1000));
+        if (Date.now() - lastSeekAtRef.current >= spanMs) {
           seekBackToStart();
         }
-      }, spanMs);
+      }, 900);
 
       return () => {
         window.removeEventListener("message", handleMessage);
+        if (startTimeout !== null) window.clearTimeout(startTimeout);
         window.clearInterval(timer);
       };
-    }, [youtubeId, safeStart, safeEnd, loopSegment, widgetId]);
+    }, [youtubeId, autoplayTimeoutMs, widgetId]);
 
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const params = new URLSearchParams({
-      autoplay: "1",
-      mute: "1",
-      controls: backgroundMode ? "0" : "1",
-      start: String(Math.floor(safeStart)),
-      end: String(Math.ceil(safeEnd)),
-      modestbranding: "1",
-      rel: "0",
-      playsinline: "1",
-      enablejsapi: "1",
-    });
-    if (origin) {
-      params.set("origin", origin);
-    }
-    const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?${params.toString()}`;
+    // Stable src per youtubeId + backgroundMode (do NOT include dynamic start/end so padding changes never reload iframe!)
+    const initialStartRef = useRef<number>(safeStart);
+    const embedSrc = useMemo(() => {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const params = new URLSearchParams({
+        autoplay: "1",
+        mute: "1",
+        controls: backgroundMode ? "0" : "1",
+        start: String(Math.floor(initialStartRef.current)),
+        modestbranding: "1",
+        rel: "0",
+        playsinline: "1",
+        enablejsapi: "1",
+      });
+      if (origin) {
+        params.set("origin", origin);
+      }
+      return `https://www.youtube.com/embed/${encodeURIComponent(youtubeId)}?${params.toString()}`;
+    }, [youtubeId, backgroundMode]);
 
+    // Stay visually hidden over thumbnail until real playback starts in backgroundMode
     const visibilityClass =
-      backgroundMode && !hasStartedPlaying ? "opacity-0 transition-opacity duration-300" : "opacity-100 transition-opacity duration-300";
+      backgroundMode && !hasStartedPlaying
+        ? "opacity-0 transition-opacity duration-300"
+        : "opacity-100 transition-opacity duration-300";
 
     return (
       <iframe

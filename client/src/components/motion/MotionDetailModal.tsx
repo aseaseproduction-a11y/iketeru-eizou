@@ -99,12 +99,12 @@ function PilotClipPlayer({
   const usingYouTube = Boolean(videoError && youtubeId && !embedFallback);
 
   const ytSegStart = rev?.span
-    ? Math.max(0, (rev.span.start_frame - padFrames) / fps - 0.2)
-    : Math.max(0, (item.clip_window_sec[0] ?? 0) - 0.2);
+    ? Math.max(0, (rev.span.start_frame - padFrames) / fps)
+    : Math.max(0, item.clip_window_sec[0] ?? 0);
   const ytSegRawEnd = rev?.span
-    ? Math.max(ytSegStart + 2.2, (rev.span.end_frame_exclusive + padFrames) / fps + 0.5)
+    ? Math.max(ytSegStart + 0.5, (rev.span.end_frame_exclusive + padFrames) / fps)
     : Math.min(item.clip_window_sec[1] ?? ytSegStart + 5, ytSegStart + 5);
-  const ytSegEnd = Math.max(ytSegStart + 2.2, Math.min(ytSegRawEnd, ytSegStart + 7));
+  const ytSegEnd = Math.max(ytSegStart + 0.5, Math.min(ytSegRawEnd, ytSegStart + 8));
 
   const approxSrcFrame = usingYouTube
     ? Math.round(curSec * fps)
@@ -262,8 +262,10 @@ function PilotClipPlayer({
                     backgroundMode={false}
                     loopSegment={embedLoopStrict && (!hasVerifiedSpan || loopSpanOnly)}
                     playbackRate={speed}
+                    autoplayTimeoutMs={7000}
                     onTimeUpdate={(sec) => setCurSec(sec)}
                     onPlayingChange={(pl) => setIsPlaying(pl)}
+                    onAutoplayTimeout={() => setEmbedFallback(true)}
                     onError={() => setEmbedFallback(true)}
                     className="relative z-10 w-full h-full border-0"
                   />
@@ -418,7 +420,9 @@ function PilotClipPlayer({
             <ChevronRight className="w-3.5 h-3.5" />
           </button>
           <span className="ml-1 text-[10px] font-mono text-amber-300 tabular-nums">
-            src_f:{approxSrcFrame} ({fps.toFixed(1)}fps)
+            {usingYouTube
+              ? `ct:${curSec.toFixed(2)}s | loop:[${ytSegStart.toFixed(2)}..${ytSegEnd.toFixed(2)}s] | ${speed}x`
+              : `src_f:${approxSrcFrame} (${fps.toFixed(1)}fps)`}
           </span>
         </div>
 

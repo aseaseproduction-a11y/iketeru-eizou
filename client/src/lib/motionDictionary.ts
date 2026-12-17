@@ -635,12 +635,27 @@ export function generateCustomAeJsx(
     ? `  var LOGO_PATH = "${opts.logoPath.replace(/\\/g, "/").replace(/"/g, '\\"')}";`
     : `  var LOGO_PATH = ""; // Optional: set absolute PNG/SVG path to animate your logo instead of text`;
 
+  const setPosHelper = `  function setPos(layer, xyz) {
+    var t = layer.property("ADBE Transform Group");
+    var p = t.property("ADBE Position");
+    if (p.dimensionsSeparated) {
+      t.property("ADBE Position_0").setValue(xyz[0]);
+      t.property("ADBE Position_1").setValue(xyz[1]);
+      if (xyz.length === 3) {
+        t.property("ADBE Position_2").setValue(xyz[2]);
+      }
+    } else {
+      p.setValue(xyz);
+    }
+  }`;
+
   if (preset.preset_id === "preset.cam_dolly_push.ae3d_35mm") {
     return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
 // Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 60f, Base Render: Verified)
 // Template Status: Custom text/color variant (unrendered template; base 1280x720 geometry preserved)
 (function () {
   app.beginUndoGroup("Apply ${preset.preset_id}");
+${setPosHelper}
   var proj = app.project || app.newProject();
   var fps = 30;
   var dur = 2.0; // 60 frames
@@ -660,7 +675,7 @@ ${logoLine}
   fstr.property("ADBE Vector Stroke Color").setValue([0.22, 0.74, 0.97]);
   fstr.property("ADBE Vector Stroke Width").setValue(8);
   fstr.property("ADBE Vector Stroke Opacity").setValue(45);
-  farWall.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, 700]);
+  setPos(farWall, [640, 360, 700]);
 
   // 3D Mid Hero Monolith (Z = 0)
   var hero = comp.layers.addShape();
@@ -669,14 +684,14 @@ ${logoLine}
   var hg = hero.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
   hg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([260, 180]);
   hg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue([0.95, 0.96, 0.98]);
-  hero.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, 0]);
+  setPos(hero, [640, 360, 0]);
 
   var heroSubject;
   if (LOGO_PATH && new File(LOGO_PATH).exists) {
     var logoItem = proj.importFile(new ImportOptions(new File(LOGO_PATH)));
     heroSubject = comp.layers.add(logoItem);
     heroSubject.threeDLayer = true;
-    heroSubject.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, -10]);
+    setPos(heroSubject, [640, 360, -10]);
   } else {
     heroSubject = comp.layers.addText("${safeText}");
     heroSubject.threeDLayer = true;
@@ -685,7 +700,7 @@ ${logoLine}
     td.fillColor = ${accentRgb};
     td.justification = ParagraphJustification.CENTER_JUSTIFY;
     heroSubject.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
-    heroSubject.property("ADBE Transform Group").property("ADBE Position").setValue([640, 372, -10]);
+    setPos(heroSubject, [640, 372, -10]);
   }
 
   // 4 Foreground Parallax Pillars (Z = -420)
@@ -703,7 +718,7 @@ ${logoLine}
     var pg = pil.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
     pg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([90, 180]);
     pg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue([0.96, 0.62, 0.04]);
-    pil.property("ADBE Transform Group").property("ADBE Position").setValue(corners[i]);
+    setPos(pil, corners[i]);
   }
 
   // Two-Node 3D Camera dollying Z: -1350 -> -650 -> -610
@@ -731,6 +746,7 @@ ${logoLine}
 // Template Status: Custom text/color variant (unrendered template)
 (function () {
   app.beginUndoGroup("Apply ${preset.preset_id}");
+${setPosHelper}
   var proj = app.project || app.newProject();
   var fps = 30;
   var comp = proj.items.addComp("Custom_StripeWipe_RotatingShutter", 1920, 1080, 1.0, 2.5, fps);
@@ -741,14 +757,14 @@ ${logoLine}
   var tdA = tA.property("ADBE Text Properties").property("ADBE Text Document").value;
   tdA.fontSize = 110; tdA.fillColor = [0.95, 0.96, 0.98]; tdA.justification = ParagraphJustification.CENTER_JUSTIFY;
   tA.property("ADBE Text Properties").property("ADBE Text Document").setValue(tdA);
-  tA.property("ADBE Transform Group").property("ADBE Position").setValue([960, 560]);
+  setPos(tA, [960, 560]);
 
   var sceneB = comp.layers.addSolid([0.95, 0.96, 0.95], "Scene_B_Placeholder", 1920, 1080, 1.0, 2.5);
   sceneB.inPoint = 36 / fps;
 
   var rig = comp.layers.addNull();
   rig.name = "Shutter_Rig_Null";
-  rig.property("ADBE Transform Group").property("ADBE Position").setValue([960, 540]);
+  setPos(rig, [960, 540]);
   var rot = rig.property("ADBE Transform Group").property("ADBE Rotate Z");
   var rKeys = [[0,0,33,55],[22,76,60,45],[31,90,45,45],[43,105,45,55],[52,128,70,33]];
   var i;
@@ -804,6 +820,7 @@ ${logoLine}
 // Template Status: Custom text/color variant (unrendered template)
 (function () {
   app.beginUndoGroup("Apply ${preset.preset_id}");
+${setPosHelper}
   var proj = app.project || app.newProject();
   var fps = ${preset.render_fps};
 ${logoLine}
@@ -824,9 +841,7 @@ ${logoLine}
     var b = hero.sourceRectAtTime(0.5, false);
     hero.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([b.left + b.width / 2, b.top + b.height / 2]);
   }
-  var heroPos = hero.property("ADBE Transform Group").property("ADBE Position");
-  if (heroPos.dimensionsSeparated) heroPos.dimensionsSeparated = false;
-  heroPos.setValue([960, 540]);
+  setPos(hero, [960, 540]);
   hero.inPoint = 6 / fps;
 
   var sc = hero.property("ADBE Transform Group").property("ADBE Scale");
