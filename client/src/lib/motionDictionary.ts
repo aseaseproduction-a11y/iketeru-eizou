@@ -597,11 +597,26 @@ function hexToAeRgb(hex: string): string {
   return `[${r.toFixed(3)}, ${g.toFixed(3)}, ${b.toFixed(3)}]`;
 }
 
-/** Generate ready-to-run ES3 After Effects JSX from a Verified Preset with user's custom text/colors */
+const SUPPORTED_CUSTOM_JSX_PRESET_IDS = new Set([
+  "preset.overshoot_pop_in.standard_127",
+  "preset.overshoot_pop_in.extreme_168",
+  "preset.stripe_wipe.rotating_shutter",
+  "preset.cam_dolly_push.ae3d_35mm",
+]);
+
+export function canExportCustomAeJsx(preset: MotionPresetItem): boolean {
+  return SUPPORTED_CUSTOM_JSX_PRESET_IDS.has(preset.preset_id);
+}
+
+/** Generate ready-to-run ES3 After Effects JSX template from a Verified Preset (returns null if unsupported; never silently falls back). */
 export function generateCustomAeJsx(
   preset: MotionPresetItem,
   opts: { text: string; accentHex: string; bgHex: string; logoPath?: string }
-): string {
+): string | null {
+  if (!canExportCustomAeJsx(preset)) {
+    return null;
+  }
+
   const safeText = (opts.text || "MOTION").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   const accentRgb = hexToAeRgb(opts.accentHex || "#e53935");
   const bgRgb = hexToAeRgb(opts.bgHex || "#0c0f17");
@@ -609,9 +624,99 @@ export function generateCustomAeJsx(
     ? `  var LOGO_PATH = "${opts.logoPath.replace(/\\/g, "/").replace(/"/g, '\\"')}";`
     : `  var LOGO_PATH = ""; // Optional: set absolute PNG/SVG path to animate your logo instead of text`;
 
+  if (preset.preset_id === "preset.cam_dolly_push.ae3d_35mm") {
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 60f, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template; base 1280x720 geometry preserved)
+(function () {
+  app.beginUndoGroup("Apply ${preset.preset_id}");
+  var proj = app.project || app.newProject();
+  var fps = 30;
+  var dur = 2.0; // 60 frames
+${logoLine}
+  var comp = proj.items.addComp("Custom_${preset.ae_comp_name}", 1280, 720, 1.0, dur, fps);
+
+  // 2D dark backdrop
+  comp.layers.addSolid(${bgRgb}, "BG_Space", 1280, 720, 1.0, dur);
+
+  // 3D Far backdrop frame (Z = +700)
+  var farWall = comp.layers.addShape();
+  farWall.name = "Depth_Far_Frame";
+  farWall.threeDLayer = true;
+  var fg = farWall.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  fg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([1400, 780]);
+  var fstr = fg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Stroke");
+  fstr.property("ADBE Vector Stroke Color").setValue([0.22, 0.74, 0.97]);
+  fstr.property("ADBE Vector Stroke Width").setValue(8);
+  fstr.property("ADBE Vector Stroke Opacity").setValue(45);
+  farWall.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, 700]);
+
+  // 3D Mid Hero Monolith (Z = 0)
+  var hero = comp.layers.addShape();
+  hero.name = "Depth_Mid_Hero";
+  hero.threeDLayer = true;
+  var hg = hero.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  hg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([260, 180]);
+  hg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue([0.95, 0.96, 0.98]);
+  hero.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, 0]);
+
+  var heroSubject;
+  if (LOGO_PATH && new File(LOGO_PATH).exists) {
+    var logoItem = proj.importFile(new ImportOptions(new File(LOGO_PATH)));
+    heroSubject = comp.layers.add(logoItem);
+    heroSubject.threeDLayer = true;
+    heroSubject.property("ADBE Transform Group").property("ADBE Position").setValue([640, 360, -10]);
+  } else {
+    heroSubject = comp.layers.addText("${safeText}");
+    heroSubject.threeDLayer = true;
+    var td = heroSubject.property("ADBE Text Properties").property("ADBE Text Document").value;
+    td.fontSize = 42;
+    td.fillColor = ${accentRgb};
+    td.justification = ParagraphJustification.CENTER_JUSTIFY;
+    heroSubject.property("ADBE Text Properties").property("ADBE Text Document").setValue(td);
+    heroSubject.property("ADBE Transform Group").property("ADBE Position").setValue([640, 372, -10]);
+  }
+
+  // 4 Foreground Parallax Pillars (Z = -420)
+  var corners = [
+    [210, 180, -420],
+    [1070, 180, -420],
+    [210, 540, -420],
+    [1070, 540, -420]
+  ];
+  var i;
+  for (i = 0; i < corners.length; i++) {
+    var pil = comp.layers.addShape();
+    pil.name = "Depth_FG_Pillar_0" + (i + 1);
+    pil.threeDLayer = true;
+    var pg = pil.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+    pg.property("ADBE Vectors Group").addProperty("ADBE Vector Shape - Rect").property("ADBE Vector Rect Size").setValue([90, 180]);
+    pg.property("ADBE Vectors Group").addProperty("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color").setValue([0.96, 0.62, 0.04]);
+    pil.property("ADBE Transform Group").property("ADBE Position").setValue(corners[i]);
+  }
+
+  // Two-Node 3D Camera dollying Z: -1350 -> -650 -> -610
+  var cam = comp.layers.addCamera("Main_3D_Camera", [640, 360]);
+  cam.property("ADBE Camera Options Group").property("ADBE Camera Zoom").setValue(1100);
+  cam.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([640, 360, 0]);
+  var camPos = cam.property("ADBE Transform Group").property("ADBE Position");
+  camPos.setValueAtTime(0 / fps, [640, 360, -1350]);
+  camPos.setValueAtTime(45 / fps, [640, 360, -650]);
+  camPos.setValueAtTime(59 / fps, [640, 360, -610]);
+  var inE = new KeyframeEase(0, 78);
+  var outE = new KeyframeEase(0, 22);
+  camPos.setTemporalEaseAtKey(1, [outE], [outE]);
+  camPos.setTemporalEaseAtKey(2, [inE], [outE]);
+
+  comp.openInViewer();
+  app.endUndoGroup();
+})();`;
+  }
+
   if (preset.preset_id === "preset.stripe_wipe.rotating_shutter") {
-    return `// iketeru-eizou Verified Preset Export (AE 2027 ES3-safe)
-// Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 53f, Verified)
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (30fps / 53f, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template)
 (function () {
   app.beginUndoGroup("Apply ${preset.preset_id}");
   var proj = app.project || app.newProject();
@@ -636,7 +741,7 @@ export function generateCustomAeJsx(
   var rKeys = [[0,0,33,55],[22,76,60,45],[31,90,45,45],[43,105,45,55],[52,128,70,33]];
   var i;
   for (i = 0; i < rKeys.length; i++) rot.setValueAtTime((10 + rKeys[i][0]) / fps, rKeys[i][1]);
-  for (i = 0; i < rKeys.length; i++) rot.setTemporalEaseAtKey(i + 1, [new KeyframeEase(0, rKeys[i][2])], [new KeyframeEase(0, rKeys[i][3])]);
+  for (i = 1; i <= rKeys.length; i++) rot.setTemporalEaseAtKey(i, [new KeyframeEase(0, rKeys[i - 1][2])], [new KeyframeEase(0, rKeys[i - 1][3])]);
 
   var initX = [-828, -716, 716, 828];
   var preClose31 = [-530, -238, 238, 530];
@@ -670,16 +775,20 @@ export function generateCustomAeJsx(
 })();`;
   }
 
-  // Verified Pop-In Presets (Standard 127% @24fps or Extreme 168% @30fps)
-  const landmarks = Array.isArray(preset.timing_landmarks)
-    ? preset.timing_landmarks
-    : [{ frame: 0, scale_pct: 100 }, { frame: 2, scale_pct: 127 }, { frame: 14, scale_pct: 100 }];
-  const keyLines = landmarks
-    .map((lm) => `    [${lm.frame}, ${lm.scale_pct ?? 100}]`)
-    .join(",\n");
+  if (
+    preset.preset_id === "preset.overshoot_pop_in.standard_127" ||
+    preset.preset_id === "preset.overshoot_pop_in.extreme_168"
+  ) {
+    if (!Array.isArray(preset.timing_landmarks) || preset.timing_landmarks.length === 0) {
+      return null;
+    }
+    const keyLines = preset.timing_landmarks
+      .map((lm) => `    [${lm.frame}, ${lm.scale_pct ?? 100}]`)
+      .join(",\n");
 
-  return `// iketeru-eizou Verified Preset Export (AE 2027 ES3-safe)
-// Preset: ${preset.preset_id} v${preset.preset_rev} (${preset.render_fps}fps / ${preset.duration_frames}f = ${preset.reference_duration_ms}ms, Verified)
+    return `// iketeru-eizou Custom AE JSX Template (ES3-safe)
+// Base Preset: ${preset.preset_id} v${preset.preset_rev} (${preset.render_fps}fps / ${preset.duration_frames}f = ${preset.reference_duration_ms}ms, Base Render: Verified)
+// Template Status: Custom text/color variant (unrendered template)
 (function () {
   app.beginUndoGroup("Apply ${preset.preset_id}");
   var proj = app.project || app.newProject();
@@ -719,6 +828,9 @@ ${keyLines}
   comp.openInViewer();
   app.endUndoGroup();
 })();`;
+  }
+
+  return null;
 }
 
 export interface VideoMotionLinkItem {

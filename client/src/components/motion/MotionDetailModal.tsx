@@ -28,6 +28,7 @@ import {
   buildAutoplayEmbedUrl,
   buildExternalVideoUrl,
   buildVideoThumbnailFallback,
+  canExportCustomAeJsx,
   formatTimeSec,
   generateCustomAeJsx,
   resolveLocalPresetVideoUrl,
@@ -526,6 +527,7 @@ export default function MotionDetailModal({
       accentHex: customAccent,
       bgHex: "#0c0f17",
     });
+    if (!jsx) return;
     const blob = new Blob([jsx], { type: "application/javascript;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -541,6 +543,7 @@ export default function MotionDetailModal({
       accentHex: customAccent,
       bgHex: "#0c0f17",
     });
+    if (!jsx) return;
     try {
       await navigator.clipboard.writeText(jsx);
       setCopiedPresetId(preset.preset_id);
@@ -1187,33 +1190,43 @@ export default function MotionDetailModal({
                         {p.verification_summary && (
                           <p className="text-[11px] text-white/75 leading-relaxed">{p.verification_summary}</p>
                         )}
-                        {p.status === "Verified" && (
-                          <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                            <button
-                              type="button"
-                              onClick={() => handleDownloadJsx(p)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-[10px] transition-colors"
-                            >
-                              <Download className="w-3 h-3" />
-                              Verified AE .jsx 保存（自作素材反映）
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => void handleCopyJsx(p)}
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold text-[10px] transition-colors"
-                            >
-                              {copiedPresetId === p.preset_id ? (
-                                <>
-                                  <Check className="w-3 h-3 text-emerald-300" /> コピー済
-                                </>
-                              ) : (
-                                <>
-                                  <Copy className="w-3 h-3" /> .jsx コピー
-                                </>
-                              )}
-                            </button>
+                        {p.status === "Verified" && (() => {
+                          const exportable = canExportCustomAeJsx(p);
+                          return (
+                          <div className="space-y-1 pt-1">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <button
+                                type="button"
+                                disabled={!exportable}
+                                onClick={() => handleDownloadJsx(p)}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:bg-white/10 disabled:text-white/40 disabled:cursor-not-allowed text-black font-bold text-[10px] transition-colors"
+                              >
+                                <Download className="w-3 h-3" />
+                                {exportable ? "AE .jsx テンプレート保存（素材差替版）" : "カスタムJSX未対応"}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={!exportable}
+                                onClick={() => void handleCopyJsx(p)}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold text-[10px] transition-colors"
+                              >
+                                {copiedPresetId === p.preset_id ? (
+                                  <>
+                                    <Check className="w-3 h-3 text-emerald-300" /> コピー済
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-3 h-3" /> .jsx コピー
+                                  </>
+                                )}
+                              </button>
+                            </div>
+                            <p className="text-[10px] text-white/55">
+                              ※ 元 Preset 映像は実機 Verified。保存される .jsx は自作素材差替用テンプレート（未レンダー）です。
+                            </p>
                           </div>
-                        )}
+                          );
+                        })()}
                         {(() => {
                           const presetVideoUrl = resolveLocalPresetVideoUrl(p.reproduced_mp4);
                           if (!presetVideoUrl) return null;
