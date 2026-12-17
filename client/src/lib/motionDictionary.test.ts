@@ -15,7 +15,7 @@ const ALL_PRESETS = MOTION_CARDS.flatMap((c) => c.presets);
 const PRESET_CARDS = MOTION_CARDS.filter((c) => c.presets.length > 0);
 
 describe("Motion Dictionary 18/18 Verified Regression", () => {
-  it("contains 75 cards and 18/18 Verified presets with production_verified kept at 15/18", () => {
+  it("contains 75 cards and 18/18 Verified presets with production_verified at 18/18", () => {
     expect(MOTION_CARDS.length).toBe(75);
     expect(ALL_PRESETS.length).toBe(18);
     const verified = ALL_PRESETS.filter((p) => p.status === "Verified");
@@ -23,7 +23,7 @@ describe("Motion Dictionary 18/18 Verified Regression", () => {
     const editVerified = verified.filter((p: any) => p.verification_axes?.editability_verified).length;
     const prodVerified = verified.filter((p: any) => p.verification_axes?.production_verified).length;
     expect(editVerified).toBe(18);
-    expect(prodVerified).toBe(15);
+    expect(prodVerified).toBe(18);
   });
 
   it("exports valid Z-guarded AE .jsx for all 15 AE presets and rejects 3 non-AE presets", () => {
