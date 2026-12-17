@@ -863,11 +863,11 @@ export function generateCustomAeJsx(
     if (p.dimensionsSeparated) {
       t.property("ADBE Position_0").setValue(xyz[0]);
       t.property("ADBE Position_1").setValue(xyz[1]);
-      if (xyz.length === 3) {
+      if (layer.threeDLayer && xyz.length === 3) {
         t.property("ADBE Position_2").setValue(xyz[2]);
       }
     } else {
-      p.setValue(xyz);
+      p.setValue((!layer.threeDLayer && xyz.length === 3) ? [xyz[0], xyz[1]] : xyz);
     }
   }
   function getUnseparatedPos(layer) {

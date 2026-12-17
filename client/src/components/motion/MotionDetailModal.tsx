@@ -1339,9 +1339,18 @@ export default function MotionDetailModal({
                             ))}
                           </div>
                         )}
-                        {p.verification_summary && (
-                          <p className="text-[11px] text-white/75 leading-relaxed">{p.verification_summary}</p>
-                        )}
+                        {p.notes && (() => {
+                          const cleanNote = p.notes
+                            .replace(/^(?:Verified|Reproduced|Curated|Extracted)\s+v\d+(?:\s*限定承認)?\s*\([^)]*\)\s*[:：]\s*/i, "")
+                            .replace(/（[^）]*(?:独立再レンダー|独立検品|検証|承認)[^）]*）/g, "")
+                            .split("。")
+                            .filter((s) => s.trim() && !/Verified|Reproduced|Extracted|独立検品|独立再レンダー|承認/i.test(s))
+                            .join("。")
+                            .trim();
+                          return cleanNote ? (
+                            <p className="text-[11px] text-white/75 leading-relaxed">{cleanNote}。</p>
+                          ) : null;
+                        })()}
                         {p.status === "Verified" && (() => {
                           const exportable = canExportCustomAeJsx(p);
                           const caps = getCustomAeJsxCapabilities(p);
