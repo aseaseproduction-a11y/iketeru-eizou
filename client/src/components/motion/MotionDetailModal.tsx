@@ -1179,23 +1179,33 @@ export default function MotionDetailModal({
                   </div>
                 </div>
 
-                <div>
-                  <p className="text-[11px] text-muted-foreground mb-1">Preset 検証ステータス</p>
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-xs font-mono border ${
-                      card.presetStatus === "Verified"
-                        ? "bg-emerald-500/20 text-emerald-200 border-emerald-400/50 font-bold"
-                        : card.presetStatus === "Reproduced"
-                        ? "bg-sky-500/20 text-sky-200 border-sky-400/40"
-                        : "bg-amber-500/15 text-amber-300 border-amber-400/30"
-                    }`}
-                  >
-                    {card.presetStatus === "Verified"
-                      ? `🟢 Verified（AE実機検証済 ${card.presets.filter((p) => p.status === "Verified").length}件）`
-                      : card.presetStatus === "Reproduced"
-                      ? `🔵 Reproduced（AEレンダー済 ${card.presets.length}件）`
-                      : `${card.presetStatus}（AE実機検証待ち）`}
-                  </span>
+                {/* 演出効果・使いどころ・注意点 */}
+                <div className="rounded-lg border border-amber-400/25 bg-amber-500/[0.06] p-3 space-y-2">
+                  <div>
+                    <p className="text-[11px] font-bold text-amber-300 mb-0.5">✨ 演出効果（視聴者への効き方）</p>
+                    <p className="text-xs text-white/95 leading-relaxed">{card.effect.summary}</p>
+                  </div>
+                  {card.effect.best_for.length > 0 && (
+                    <div>
+                      <p className="text-[10px] text-white/60 mb-1">向いている場面</p>
+                      <div className="flex flex-wrap gap-1">
+                        {card.effect.best_for.map((use) => (
+                          <span
+                            key={use}
+                            className="px-2 py-0.5 rounded bg-white/10 text-[11px] text-white/90 font-medium"
+                          >
+                            {use}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {card.effect.avoid_when && (
+                    <p className="text-[11px] text-amber-200/80 leading-snug pt-1 border-t border-white/10">
+                      <span className="font-bold text-amber-300">やりすぎ注意：</span>
+                      {card.effect.avoid_when}
+                    </p>
+                  )}
                 </div>
 
                 {card.procraft.functions.length > 0 && (
@@ -1295,7 +1305,7 @@ export default function MotionDetailModal({
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="font-bold text-emerald-200 flex items-center gap-1.5">
                       <Check className="w-4 h-4 text-emerald-400" />
-                      AE 実機検証 Preset（トレイ出力へ自動埋め込み）
+                      再現テンプレート ＆ サンプル映像
                     </h3>
                     <span className="text-[10px] font-mono text-emerald-300/80">
                       {card.presets.length} バリエーション
@@ -1309,14 +1319,8 @@ export default function MotionDetailModal({
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-bold text-white">{p.name_ja}</span>
-                          <span
-                            className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold ${
-                              p.status === "Verified"
-                                ? "bg-emerald-500/25 text-emerald-200 border border-emerald-400/40"
-                                : "bg-sky-500/20 text-sky-200 border border-sky-400/35"
-                            }`}
-                          >
-                            {p.status === "Verified" ? "🟢 Verified" : `🔵 ${p.status}`} v{p.preset_rev}
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/10 text-white/75">
+                            v{p.preset_rev}
                           </span>
                         </div>
                         <p className="text-[11px] font-mono text-amber-300/90">
@@ -1385,8 +1389,8 @@ export default function MotionDetailModal({
                             )}
                             <p className="text-[10px] text-white/55">
                               {caps?.note_ja
-                                ? `※ ${caps.note_ja}（元Preset映像は実機Verified）`
-                                : "※ 元 Preset 映像は実機 Verified。保存される .jsx は自作素材差替用テンプレートです。"}
+                                ? `※ ${caps.note_ja}`
+                                : "※ 保存される .jsx は After Effects で自作素材へ差し替え可能なテンプレートです。"}
                             </p>
                           </div>
                           );

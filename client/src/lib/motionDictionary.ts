@@ -8,6 +8,7 @@ import occurrencesRaw from "@shared/motionDictionary/occurrences.json";
 import presetsRaw from "@shared/motionDictionary/presets.json";
 import dailyQueueRaw from "@shared/motionDictionary/daily_candidate_queue.json";
 import proposalsRaw from "@shared/motionDictionary/new_technique_proposals.json";
+import techniqueEffectsRaw from "@shared/motionDictionary/technique_effects.json";
 
 export type MotionDomainId =
   | "2d_motion"
@@ -174,6 +175,12 @@ export interface MotionLabParams {
   fovDeg: number;    // 25..75 (deg, 3D domain)
 }
 
+export interface TechniqueEffectInfo {
+  summary: string;
+  best_for: string[];
+  avoid_when: string;
+}
+
 export interface MotionCardItem {
   no: number;
   id: string;
@@ -189,6 +196,7 @@ export interface MotionCardItem {
   targets: string[];
   tray_roles: TrayRole[];
   feel_tags: string[];
+  effect: TechniqueEffectInfo;
   primitives: PrimitiveDef[];
   speedCurve: [number, number, number, number];
   labDefaults: MotionLabParams;
@@ -344,6 +352,27 @@ export const DAILY_SYNC_META = {
 export const NEW_TECHNIQUE_PROPOSALS: NewTechniqueProposal[] =
   ((proposalsRaw as unknown as { proposals?: NewTechniqueProposal[] }).proposals ?? []);
 
+const techniqueEffectsMap: Record<string, { effect: string; best_for: string[]; avoid_when: string }> =
+  ((techniqueEffectsRaw as unknown as {
+    effects?: Record<string, { effect: string; best_for: string[]; avoid_when: string }>;
+  }).effects ?? {});
+
+function resolveTechniqueEffect(id: string, fallbackLookFor?: string): TechniqueEffectInfo {
+  const entry = techniqueEffectsMap[id];
+  if (entry) {
+    return {
+      summary: entry.effect,
+      best_for: entry.best_for ?? [],
+      avoid_when: entry.avoid_when ?? "",
+    };
+  }
+  return {
+    summary: fallbackLookFor || "",
+    best_for: [],
+    avoid_when: "",
+  };
+}
+
 const presetsByTechId = new Map<string, MotionPresetItem[]>();
 const rawPresetItems = ((presetsRaw as unknown as { presets?: MotionPresetItem[] }).presets ?? []);
 for (const p of rawPresetItems) {
@@ -389,6 +418,7 @@ const CORE_25_CARDS: MotionCardItem[] = (cardsRaw.cards as Array<{
     targets: tech?.targets ?? [],
     tray_roles: (tech?.tray_roles ?? ["IN"]) as TrayRole[],
     feel_tags: tech?.feel_tags ?? [],
+    effect: resolveTechniqueEffect(card.technique_id, checksById.get(card.technique_id)?.look_for),
     primitives: resolvedPrimitives,
     speedCurve: DEFAULT_2D_SPEED_CURVES[card.technique_id] ?? [0.2, 0.9, 0.2, 1.0],
     labDefaults: { intensity: 100, kelvin: 5600, roughness: 30, fovDeg: 40 },
@@ -486,6 +516,7 @@ const EXTENDED_24_CARDS: MotionCardItem[] = (
     caution: t.caution,
     extra_evidence: null,
   },
+  effect: resolveTechniqueEffect(t.id, t.look_for),
   pilotCandidates: pilotByTechId.get(t.id) ?? [],
   dailyQueueCandidates: dailyQueueMap[t.id] ?? [],
   presets: presetsByTechId.get(t.id) ?? [],

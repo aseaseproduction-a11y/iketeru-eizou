@@ -30,6 +30,7 @@ import {
   buildAutoplayEmbedUrl,
   buildVideoThumbnailFallback,
   extractYouTubeId,
+  canExportCustomAeJsx,
   formatTimeSec,
   type DailyQueueCandidate,
   type MotionCardItem,
@@ -192,7 +193,7 @@ export default function MotionLibrary({
   const [selectedGroup, setSelectedGroup] = useState<string>("ALL");
   const [selectedFeel, setSelectedFeel] = useState<string>("ALL");
   const [query, setQuery] = useState<string>("");
-  const [onlyVerified, setOnlyVerified] = useState<boolean>(false);
+  const [onlyTemplateReady, setOnlyTemplateReady] = useState<boolean>(false);
   const [onlyFirstTen, setOnlyFirstTen] = useState<boolean>(false);
   const [onlyProCraft, setOnlyProCraft] = useState<boolean>(false);
   const [onlyWithPilot, setOnlyWithPilot] = useState<boolean>(false);
@@ -232,7 +233,7 @@ export default function MotionLibrary({
       if (selectedDomain !== "ALL" && card.domain !== selectedDomain) return false;
       if (selectedGroup !== "ALL" && card.group !== selectedGroup) return false;
       if (selectedFeel !== "ALL" && !card.feel_tags.includes(selectedFeel)) return false;
-      if (onlyVerified && card.presetStatus !== "Verified") return false;
+      if (onlyTemplateReady && !card.presets.some((p) => p.status === "Verified" && canExportCustomAeJsx(p))) return false;
       if (onlyFirstTen && !card.first_ten) return false;
       if (onlyProCraft && card.procraft.functions.length === 0) return false;
       if (onlyWithPilot && card.pilotCandidates.length === 0 && card.dailyQueueCandidates.length === 0) {
@@ -243,6 +244,8 @@ export default function MotionLibrary({
           card.name_ja,
           card.id,
           card.group,
+          card.effect.summary,
+          ...card.effect.best_for,
           ...card.software,
           ...card.aliases,
           ...card.recognition.terms,
@@ -260,7 +263,7 @@ export default function MotionLibrary({
     selectedGroup,
     selectedFeel,
     query,
-    onlyVerified,
+    onlyTemplateReady,
     onlyFirstTen,
     onlyProCraft,
     onlyWithPilot,
@@ -316,12 +319,9 @@ export default function MotionLibrary({
     []
   );
 
-  const verifiedPresetTotal = useMemo(
+  const templateReadyTotal = useMemo(
     () =>
-      MOTION_CARDS.reduce(
-        (acc, c) => acc + c.presets.filter((p) => p.status === "Verified").length,
-        0
-      ),
+      MOTION_CARDS.filter((c) => c.presets.some((p) => p.status === "Verified" && canExportCustomAeJsx(p))).length,
     []
   );
 
@@ -343,7 +343,7 @@ export default function MotionLibrary({
                   UNIFIED CREATIVE DICTIONARY v0.3
                 </span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono font-bold">
-                  🟢 Verified Preset {verifiedPresetTotal} / 確定実例 {verifiedOccTotal}
+                  🎬 AEテンプレ {templateReadyTotal}技法 / 実映像サンプル {verifiedOccTotal}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-mono">
                   全{MOTION_CARDS.length}技法 (2D・3D・光色・実写・音響・FX) · 日次キュー {DAILY_SYNC_META.totalQueued}件
@@ -353,8 +353,8 @@ export default function MotionLibrary({
                 統合映像演出・技法図鑑（2D × 3D × 光/色調整 × 実写撮影/編集 × 音響）
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-3xl">
-                2Dモーション・3Dカメラ（舞台裏軌道ビュー）・物理ライティング＆ルックを1画面に統合。
-                「抽象デモ ⇄ プロ実映像」を瞬時に切り替え、選んだ技法を検証済み Preset 数値ごと AI 映像制作へ直結します。
+                2Dモーション・3Dカメラ・光/色調整・実写撮影/編集・音響の演出効果と使いどころを一覧比較。
+                「抽象デモ ⇄ プロ実映像」を切り替えながら、選んだ技法をレシピや AE テンプレートとしてすぐ制作に活かせます。
               </p>
             </div>
           </div>
@@ -408,7 +408,7 @@ export default function MotionLibrary({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="技法名・Blender・Resolve・感触・Primitive で横断検索…"
+                placeholder="技法名・演出効果（高級感・テンポ・視線誘導）・ツール・感触で検索…"
                 className="w-full bg-black/40 border border-white/10 rounded-lg pl-8 pr-8 py-2 text-xs text-white placeholder:text-muted-foreground/50 outline-none focus:border-cinematic-red/50"
               />
               {query && (
@@ -424,14 +424,14 @@ export default function MotionLibrary({
 
             <button
               type="button"
-              onClick={() => setOnlyVerified((v) => !v)}
+              onClick={() => setOnlyTemplateReady((v) => !v)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-                onlyVerified
+                onlyTemplateReady
                   ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50"
                   : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
               }`}
             >
-              🟢 Verified Presetあり
+              🎬 AEテンプレあり
             </button>
             <button
               type="button"
@@ -706,9 +706,9 @@ export default function MotionLibrary({
             <span>
               表示中: <strong className="text-white">{filteredCards.length}</strong> / {MOTION_CARDS.length}
             </span>
-            {onlyVerified && (
+            {onlyTemplateReady && (
               <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[10px] font-bold">
-                Verifiedのみ
+                AEテンプレあり
               </span>
             )}
           </div>
@@ -800,11 +800,11 @@ export default function MotionLibrary({
                     ) : null}
                   </div>
 
-                  {/* Top-right Verified / ProCraft badge */}
+                  {/* Top-right AE template / ProCraft badge */}
                   <div className="absolute top-1.5 right-1.5 flex items-center gap-1">
-                    {card.presetStatus === "Verified" && (
-                      <span className="px-1.5 py-0.5 rounded bg-emerald-400 text-black text-[9px] font-extrabold shadow">
-                        🟢 Verified
+                    {card.presets.some((p) => p.status === "Verified" && canExportCustomAeJsx(p)) && (
+                      <span className="px-1.5 py-0.5 rounded bg-emerald-400/90 text-black text-[9px] font-extrabold shadow">
+                        AEテンプレ
                       </span>
                     )}
                     {card.procraft.functions.length > 0 && (
@@ -840,7 +840,10 @@ export default function MotionLibrary({
                   <h3 className="text-sm font-bold text-white mt-0.5 group-hover:text-red-200 transition-colors">
                     {card.name_ja}
                   </h3>
-                  <p className="text-[10px] font-mono text-muted-foreground/70 truncate">
+                  <p className="text-[11px] text-white/75 line-clamp-2 leading-snug mt-1">
+                    {card.effect.summary}
+                  </p>
+                  <p className="text-[10px] font-mono text-muted-foreground/65 truncate mt-1">
                     {card.shortId} · {card.software.join(" / ")}
                   </p>
                 </div>
@@ -907,7 +910,7 @@ export default function MotionLibrary({
               setSelectedGroup("ALL");
               setSelectedFeel("ALL");
               setQuery("");
-              setOnlyVerified(false);
+              setOnlyTemplateReady(false);
               setOnlyFirstTen(false);
               setOnlyProCraft(false);
               setOnlyWithPilot(false);
