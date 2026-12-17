@@ -981,16 +981,18 @@ export default function MotionDetailModal({
               )}
 
               {/* BYO Asset Studio (Try with user's own text/logo/color & export AE .jsx) */}
-              {(card.domain === "2d_motion" || card.domain === "micro_fx") && (
+              {(card.domain === "2d_motion" ||
+                card.domain === "micro_fx" ||
+                card.presets.some((p) => canExportCustomAeJsx(p))) && (
                 <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 flex flex-wrap items-center gap-2 text-[10px]">
                   <span className="font-bold text-amber-300 flex-shrink-0">🎨 自分の素材で試す:</span>
-                  <input
-                    type="text"
+                  <textarea
+                    rows={1}
                     value={customText}
                     onChange={(e) => setCustomText(e.target.value)}
-                    placeholder="任意テキスト (例: TITLE)"
-                    maxLength={12}
-                    className="w-28 bg-black/50 border border-white/15 rounded px-2 py-1 text-[11px] text-white outline-none focus:border-cinematic-red"
+                    placeholder="任意テキスト（改行可・日本語可）"
+                    maxLength={80}
+                    className="w-44 min-h-[26px] max-h-16 bg-black/50 border border-white/15 rounded px-2 py-1 text-[11px] text-white outline-none focus:border-cinematic-red resize-y leading-tight"
                   />
                   <label className="inline-flex items-center gap-1 cursor-pointer text-white/80">
                     <span>色</span>
@@ -1001,12 +1003,26 @@ export default function MotionDetailModal({
                       className="w-5 h-5 rounded bg-transparent border-0 cursor-pointer"
                     />
                   </label>
+                  <div className="inline-flex items-center gap-1">
+                    {["#e53935", "#ffffff", "#000000", "#00ff88", "#222632"].map((sw) => (
+                      <button
+                        key={sw}
+                        type="button"
+                        onClick={() => setCustomAccent(sw)}
+                        title={`ブランドカラー ${sw}`}
+                        className={`w-4 h-4 rounded-sm border ${
+                          customAccent.toLowerCase() === sw ? "border-amber-300 scale-110" : "border-white/30"
+                        }`}
+                        style={{ backgroundColor: sw }}
+                      />
+                    ))}
+                  </div>
                   <label className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors">
                     <Upload className="w-3 h-3" />
-                    <span>{customLogoName ? `ロゴ: ${customLogoName.slice(0, 12)}` : "ロゴ画像(PNG/SVG)"}</span>
+                    <span>{customLogoName ? `ロゴ: ${customLogoName.slice(0, 14)}` : "ロゴ画像(PNG/SVG)"}</span>
                     <input
                       type="file"
-                      accept="image/*"
+                      accept="image/*,.svg"
                       className="hidden"
                       onChange={(e) => handleUploadLogo(e.target.files?.[0] ?? null)}
                     />
