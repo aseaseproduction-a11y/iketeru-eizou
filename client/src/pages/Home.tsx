@@ -657,7 +657,7 @@ export default function Home() {
                 <Zap className="w-4 h-4 text-cinematic-red" />
                 <span>モーション図鑑</span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cinematic-red/20 text-red-200 font-bold border border-cinematic-red/30">
-                  25技法
+                  75技法
                 </span>
               </button>
 

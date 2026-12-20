@@ -730,7 +730,7 @@ export default function VideoModal({
               ) : (
                 <h2 className="text-base sm:text-lg font-bold text-foreground leading-snug mb-3">
                   {video.title}
-                </h2>
+                <a className="block text-sm" style={{color:"#ffbe72"}} href={"/studio/?v="+encodeURIComponent(video.id)+(initialStartTime!=null?"&t="+initialStartTime:"")}>この映像のデザインと動き ↗</a></h2>
               )}
 
               {observationWarning && (

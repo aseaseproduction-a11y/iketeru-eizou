@@ -66,7 +66,12 @@
       "check": true
     },
     {
-      "src": "^(?:/((?!design(?:/|$)).*))$",
+      "src": "^/studio/?$",
+      "dest": "/studio/index.html",
+      "check": true
+    },
+    {
+      "src": "^(?:/((?!(?:design|studio)(?:/|$)).*))$",
       "dest": "/index.html",
       "check": true
     }

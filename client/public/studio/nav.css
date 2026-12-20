@@ -1,0 +1,110 @@
+.ikBar,
+.ikBar * {
+  box-sizing: border-box;
+}
+.ikBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #15171a;
+  color: #fff;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  font:
+    700 14px/1.4 "Yu Gothic UI",
+    Meiryo,
+    sans-serif;
+  letter-spacing: 0;
+}
+.ikBar .ikMark {
+  background: #e44128;
+  color: white;
+  border-radius: 9px;
+  font:
+    bold 15px/32px Arial,
+    sans-serif;
+  width: 32px;
+  text-align: center;
+}
+.ikBar .ikNav {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
+  margin: 0;
+  align-items: center;
+  font: inherit;
+  white-space: nowrap;
+}
+.ikBar .ikNav a,
+.ikBar a.ikRoom {
+  color: #fff;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  font: inherit;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+  padding: 18px 2px 15px;
+}
+.ikBar .ikNav [aria-current="page"] {
+  color: #ffb696;
+  border-color: #f16a41;
+}
+.ikBar a.ikRoom {
+  background: #303337;
+  color: #ffcaab;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: none;
+  font-size: 13px;
+}
+.ikBar a:hover,
+.ikBar a:focus-visible {
+  color: #ffc099;
+  background: #353637;
+}
+.ikBar a:focus-visible {
+  outline: 2px solid #ffbf88;
+}
+@media (max-width: 660px) {
+  .ikBar {
+    padding: 0 5px;
+    gap: 10px;
+    min-height: 46px;
+    font-size: clamp(11px, 3.45vw, 14px);
+  }
+  .ikBar .ikNav {
+    gap: clamp(6px, 2.1vw, 14px);
+  }
+  .ikBar .ikNav a {
+    padding: 15px 0 12px;
+  }
+  .ikBar .ikMark {
+    display: none;
+  }
+  .ikBar a.ikRoom {
+    padding: 6px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 440px) {
+  .ikBar a.ikRoom {
+    font-size: 0;
+    padding: 4px;
+  }
+  .ikBar a.ikRoom:before {
+    content: "制作室";
+    font-size: 11px;
+  }
+  .ikBar {
+    gap: 6px;
+  }
+}
+@media (max-width: 319px) {
+  .ikBar {
+    flex-wrap: wrap;
+    gap: 1px;
+  }
+}

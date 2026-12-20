@@ -749,7 +749,7 @@ export default function MotionDetailModal({
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto p-5 space-y-5 flex-1">
+        <div className="overflow-y-auto p-5 space-y-5 flex-1"><a className="block text-sm" style={{color:"#ffbe72"}} href={"/studio/?m="+encodeURIComponent(card.id)}>この動きの参考映像とデザイン ↗</a>
           {/* Interactive abstract preview stage + synced Overhead Schematic + speed/frame scrub */}
           {(() => {
             const hasOverhead =
