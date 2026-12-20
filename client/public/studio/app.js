@@ -14,6 +14,147 @@ const P = new URLSearchParams(location.search),
   byD = id => design.find(d => d.id === id),
   norm = t => String(t).normalize("NFKC").toLowerCase();
 const opt = (v, t) => '<option value="' + E(v) + '">' + E(t) + "</option>";
+// Only a predefined operation code can enter via the URL fragment.
+const operations = new Map([
+  [
+    "edge",
+    [
+      "輪郭の外に見出しを置く",
+      "主役を動かさず、見出しだけを輪郭の外へ移す。",
+      "文字を縮めないと収まらない場合は、独立した文字面に切り替える。",
+      "開始・中間・終了時に、主役と見出しの重なりがないか比べる。",
+    ],
+  ],
+  [
+    "band",
+    [
+      "日時と場所を下端にまとめる",
+      "日付・会場など支給済みの開催情報を下端に集め、同じ基準線にそろえる。",
+      "情報が一つだけの場合や、字幕・操作部品とぶつかる場合は下端に集めない。",
+      "最小の掲載幅で日時と場所を一緒に拾えるか確かめる。",
+    ],
+  ],
+  [
+    "plane",
+    [
+      "場面の中の面を使う",
+      "場面に元からある無地の面へ題名だけを移す。支給の条件文は水平のまま固定する。",
+      "面が傾きすぎる場合や、背景の意味が変わる場合は見送る。",
+      "題名の全字が動きの途中でも面から外れないか確かめる。",
+    ],
+  ],
+  [
+    "back",
+    [
+      "文字の背面だけを整える",
+      "見出しの背面にだけ単色の面を敷く。写真、文字の位置と大きさは固定する。",
+      "商品や表情が隠れる場合は面を取り除き、別案で文字位置を試す。",
+      "背景の明暗が切り替わる瞬間に、全文と保護部位が同時に見えるか確認する。",
+    ],
+  ],
+  [
+    "air",
+    [
+      "主役の周囲を空ける",
+      "主役の大きさを固定し、任意の装飾だけを輪郭から離す。必須要素は残す。",
+      "狭い枠で注記が押し出される場合や、余白が主役と説明を分断する場合は見送る。",
+      "縮小時に主役を識別できるか、意味のある近接が保たれるかを比べる。",
+    ],
+  ],
+  [
+    "tone",
+    [
+      "必須文字だけ明暗差を広げる",
+      "写真と背景色を保ち、必須文字の明るさだけを背景から離す。",
+      "文字の下に明暗が混在してどちらの文字色でも一部が消える場合は面を分ける。",
+      "最小幅で価格・条件・固有名詞の一字ずつを原稿と照合する。",
+    ],
+  ],
+  [
+    "axis",
+    [
+      "読み始めの位置をそろえる",
+      "同じ情報群に属する見出しと補足の左端をそろえる。文字のサイズ、間隔、原稿を保つ。",
+      "左右の独立した列や、数値の桁を読む表では一律に左へそろえない。",
+      "表示幅を変えても同じ群の読み始めがそろい、別の群と混ざらないかを確認する。",
+    ],
+  ],
+  [
+    "scale",
+    [
+      "見出しと本文に強弱をつける",
+      "本文と注記の大きさを固定し、見出しの太さだけを一段強める。",
+      "見出しが折り返す、あるいは必須条件より強い印象を与えて誤認を招く場合は戻す。",
+      "縮小した状態で見出し、本文、注記の順と改行位置を原案と比べる。",
+    ],
+  ],
+  [
+    "quiet",
+    [
+      "細部の少ない場所を使う",
+      "支給素材を九分割して細部の少ない場所を探し、題名だけを移す。参照作の位置は流用しない。",
+      "顔、商品、ロゴ、動く対象の通り道と重なる場合は移動しない。",
+      "背景の変化が最大のフレームと最小表示幅で全文を読めるか確認する。",
+    ],
+  ],
+  [
+    "cta",
+    [
+      "主操作だけを塗りにする",
+      "優先する操作を依頼者と確認し、主ボタンだけを塗りに、補助ボタンを枠線にする。文言・順序・寸法と押せる範囲は同じに保つ。",
+      "同等に提示すべき選択肢では差を付けない。補助ボタンの文字や輪郭が背景に沈む場合は戻す。",
+      "最小幅で、主操作を一つ特定できるか、補助操作も読めて押せるかを別々に確認する。",
+    ],
+  ],
+]);
+for (const [code, item] of operations)
+  $("operation").add(new Option(item[0], code));
+function operationFromLink() {
+  const code = new URLSearchParams(location.hash.slice(1)).get("op");
+  return operations.has(code) ? code : "";
+}
+let trialId = operationFromLink();
+function displayTrial() {
+  $("operation").value = trialId;
+  $("trial").hidden = !trialId;
+  const r = operations.get(trialId);
+  if (r) {
+    $("act").textContent = r[1];
+    $("stop").textContent = "見送る条件　" + r[2];
+    $("check").textContent = "比べ方　" + r[3];
+  }
+}
+function setTrial(code) {
+  trialId = operations.has(code) ? code : "";
+  displayTrial();
+  if (trialId) {
+    $("design").value = "";
+    $("motion").value = $("fm").value || "";
+  } else if (active) {
+    $("design").value =
+      byD($("fd").value)?.id ||
+      design.find(d => d.group === active.d[0]?.[0])?.id ||
+      "";
+    $("motion").value = $("fm").value || ordered(active)[0] || "";
+  }
+  history.replaceState(
+    null,
+    "",
+    location.pathname + location.search + (trialId ? "#op=" + trialId : "")
+  );
+  compose();
+}
+$("operation").onchange = e => setTrial(e.target.value);
+$("resetOp").onclick = () => setTrial("");
+$("editBrief").onclick = () => {
+  if (!active) {
+    msg("絞り込みを解除してシーンを選んでください");
+    return;
+  }
+  $("job").focus({ preventScroll: true });
+  $("build").scrollIntoView({ block: "start" });
+};
+displayTrial();
 const dopt = design.map(d => opt(d.id, d.name + " ／ " + d.example)).join(""),
   mopt = Object.entries(motion)
     .map(([id, v]) => opt(id, v.name))
@@ -432,8 +573,8 @@ function select(id) {
       (x.a == null ? "" : "&t=" + Math.floor(x.a));
   let ds = byD($("fd").value) || design.find(d => d.group === x.d[0]?.[0]),
     ms = $("fm").value || mi[0] || "";
-  $("design").value = ds?.id || "";
-  $("motion").value = ms;
+  $("design").value = trialId ? "" : ds?.id || "";
+  $("motion").value = trialId ? $("fm").value : ms;
   $("detail").innerHTML =
     "<small>" +
     kind(x) +
@@ -542,7 +683,11 @@ function select(id) {
   if ($("fd").value) url.set("d", $("fd").value);
   if ($("fm").value) url.set("m", $("fm").value);
   if (mode && mode !== "frames" && mode !== "stable") url.set("mode", mode);
-  history.replaceState(null, "", "/studio/?" + url);
+  history.replaceState(
+    null,
+    "",
+    "/studio/?" + url + (trialId ? "#op=" + trialId : "")
+  );
 }
 function compose() {
   if (!active) return;
@@ -579,7 +724,7 @@ function compose() {
         '">' +
         E(d.example) +
         "を開く ↗</a>"
-      : "<p>候補なし。必要な場合は下で作例を選択。</p>") +
+      : "<p>上で選んだ操作、または下で指定した作例を使用。</p>") +
     '</div><div class="card"><small>02　イケ動</small>' +
     (m
       ? "<h3>" +
@@ -593,6 +738,7 @@ function compose() {
         '">動きとレシピを見る ↗</a>'
       : "<p>動きは未特定。下から技法を追加できます。</p>") +
     "</div></div>";
+  const trial = operations.get(trialId);
   const brief = [
     "依頼　" +
       ($("job").value.trim() ||
@@ -600,26 +746,39 @@ function compose() {
     "固定　" +
       protect +
       " 支給原稿と数値を保持。参考の素材・ロゴ・文言を転用しない。",
-    d && !blocked
-      ? "構図　" + d.why + " 見送り例　" + d.limit
-      : "構図　現状を維持。",
+    trial
+      ? "構図の比較　" +
+        trial[1] +
+        " 見送る条件　" +
+        trial[2] +
+        " 比べ方　" +
+        trial[3]
+      : d && !blocked
+        ? "構図　" + d.why + " 見送り例　" + d.limit
+        : "構図　現状を維持。",
     m && !negative
       ? "動きの提案　" + m.name + "。" + m.check + " 除外条件　" + m.limit
-      : "動き　追加しない。",
+      : trial
+        ? "動き　原案の動きを固定する。"
+        : "動き　追加しない。",
     d && !blocked && m && !negative
       ? "静止画の作例からの着想　" + d.idea + " 題材は置き換える。"
       : "",
-    f?.temporal?.usable
-      ? "選択した手元の動画の" +
-        f.samples +
-        "時点で候補になった" +
-        pos[f.temporal.pick] +
-        "に" +
-        (f.temporal.polarity[f.temporal.pick] === "dark" ? "濃い" : "明るい") +
-        "文字を試す。支給素材でも先頭・中間・末尾で主役と重ならないことを確認。重なれば位置か表示時間を変える。"
-      : f?.grid
-        ? "文字位置は保留。動きと文字を別の時間に分けるか、独立した文字面を比較する。"
-        : "",
+    trial
+      ? ""
+      : f?.temporal?.usable
+        ? "選択した手元の動画の" +
+          f.samples +
+          "時点で候補になった" +
+          pos[f.temporal.pick] +
+          "に" +
+          (f.temporal.polarity[f.temporal.pick] === "dark"
+            ? "濃い"
+            : "明るい") +
+          "文字を試す。支給素材でも先頭・中間・末尾で主役と重ならないことを確認。重なれば位置か表示時間を変える。"
+        : f?.grid
+          ? "文字位置は保留。動きと文字を別の時間に分けるか、独立した文字面を比較する。"
+          : "",
     "出力　写真、文字、装飾を独立した編集可能なレイヤーに分ける。原案と一操作だけ変えた案を比較し、主役の欠け・必須文字の判読・動きの必要性を確認する。効果がなければ原案を残す。",
   ]
     .filter(Boolean)
@@ -672,6 +831,7 @@ $("detail").onclick = e => {
   let b = e.target.closest("button");
   if (!b) return;
   let { d, m, frame, jump } = b.dataset;
+  if (d && trialId) setTrial("");
   if (d) $("design").value = d;
   if (m) $("motion").value = m;
   if (d || m) compose();
@@ -689,6 +849,13 @@ $("detail").onclick = e => {
 };
 for (let id of ["motion", "design", "crop", "keep", "job"])
   $(id).oninput = () => {
+    if (id === "design" && trialId) {
+      const selected = $("design").value,
+        motion = $("motion").value;
+      setTrial("");
+      $("design").value = selected;
+      $("motion").value = motion;
+    }
     if (id === "job" && $("crop").value === "part") {
       $("crop").value = "unknown";
       $("keep").value = "";
@@ -734,13 +901,14 @@ function meta() {
     end: active.b,
     design: topic,
     motion: chosen,
+    operation: trialId || null,
     evidence: active.m[chosen]?.[0] || "unconfirmed",
   };
 }
 $("json").onclick = () =>
   dl("ikede-" + active.id, {
     ...meta(),
-    version: "5.4-web",
+    version: "5.5-web",
     imageMetrics: frames[active.id]
       ? { ...frames[active.id], images: undefined }
       : null,
