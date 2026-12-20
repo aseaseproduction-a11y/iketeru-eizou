@@ -303,7 +303,27 @@ export default function SceneCard({ scene, index, matchedTerms = [], score, vide
           <div className="flex items-start justify-between gap-1.5">
             <h4 className="text-xs font-semibold text-white/90 line-clamp-1 group-hover:text-cinematic-red transition-colors flex-1">
               {scene.videoTitle}
-            </h4><a style={{color:"#ffbe72"}} className="text-xs" onClick={e=>e.stopPropagation()} href={"/studio/?s="+encodeURIComponent(scene.id)}>構図と動き ↗</a>
+            </h4>
+            <a
+              className="shrink-0 text-xs text-[#ffbe72] hover:underline"
+              href={"/studio/?" + new URLSearchParams({
+                s: scene.id, v: scene.videoId,
+                t: String(scene.startSeconds), end: String(scene.endSeconds),
+              })}
+              onClick={event => {
+                event.stopPropagation();
+                // Keep only the current public description in this tab, never the search query.
+                try {
+                  sessionStorage.setItem("ik-studio-scene", JSON.stringify({
+                    id: scene.id, v: scene.videoId,
+                    a: scene.startSeconds, b: scene.endSeconds,
+                    text: scene.visual, tags: scene.keywords, sound: scene.audio,
+                  }));
+                } catch { /* The URL still carries the interval. */ }
+              }}
+            >
+              構図と動き ↗
+            </a>
             {typeof scene.calibratedScore === "number" ? (
               <span
                 title={`校正済みスコア: ${scene.calibratedScore.toFixed(1)}点`}

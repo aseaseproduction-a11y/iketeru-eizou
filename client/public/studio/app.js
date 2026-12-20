@@ -62,6 +62,109 @@ const rating = x =>
   Number(x.related.length > 0) * 2 +
   Number(x.a != null) * 3 +
   Number(x.id === "rON_9zSnU2k_c1") * 200;
+// Live scene search covers more videos than the bundled, offline index.
+function receiveScene() {
+  const id = P.get("s"),
+    v = P.get("v"),
+    a = Number(P.get("t")),
+    b = Number(P.get("end"));
+  if (
+    !id ||
+    !v ||
+    !P.has("t") ||
+    !P.has("end") ||
+    !/^[a-zA-Z0-9_-]{1,100}$/.test(v) ||
+    !id.startsWith(v + "_s") ||
+    !/^\d{1,8}$/.test(id.slice(v.length + 2)) ||
+    !(
+      Number.isFinite(a) &&
+      Number.isFinite(b) &&
+      a >= 0 &&
+      a < b &&
+      b <= 604800
+    )
+  )
+    return;
+  const old = all.get(id);
+  if (old && old.v === v && old.a === a && old.b === b) return;
+  if (!Object.hasOwn(videos, v)) {
+    if (["__proto__", "constructor", "prototype"].includes(v)) return;
+    videos[v] = { title: "映像 " + v };
+  }
+  let info = null;
+  try {
+    const last = JSON.parse(sessionStorage.getItem("ik-studio-scene"));
+    if (
+      last?.id === id &&
+      last.v === v &&
+      Number(last.a) === a &&
+      Number(last.b) === b
+    )
+      info = last;
+  } catch {}
+  const row = {
+    id,
+    v,
+    a,
+    b,
+    live: true,
+    text: String(
+      info?.text ||
+        "シーン検索から引き継いだ区間。構図と動きは手動で選択できます。"
+    ),
+    sound: String(info?.sound || ""),
+    tags: Array.isArray(info?.tags) ? info.tags.map(String) : [],
+    d: [],
+    m: {},
+    related: [],
+  };
+  if (info) {
+    const text = [row.text, ...row.tags].join(" ");
+    const patterns = [
+      "余白|空間|コピー|見出し|タイトル|ロゴ|テロップ|背景|タイポ|キャッチ",
+      "日時|日付|イベント|告知|写真と文字|近接|上下|セット",
+      "寄り|クローズ|拡大|接写|アップ|ズーム|マクロ|大写し|質感|迫力",
+      "ラベル|引出|グラフ|注釈|矢印|指示線|線画|吹き出し",
+      "歌詞|字幕|文章|一文字|タイポ|キネティック|テキスト|メッセージ|文字|ナレーション",
+      "価格|数値|数字|料金|金額|売上|カウント|統計|パーセント",
+      "ボタン|操作|CTA|アプリ|クリック|タップ|ウェブ",
+      "パネル|カード|スプリット|UI|枠|画面分割|帯|分割|矩形|情報群|グリッド",
+      "工程|手順|ステップ|矢印|手続|フロー|順番",
+      "強調|差し色|アクセント|色変|モノクロ|一色|ハイライト|コントラスト|反転",
+      "料金|価格|割引|金額",
+      "淡い|白背景|明るい背景",
+      "白文字|白抜き|逆光|白テロップ",
+    ];
+    patterns.forEach((pat, i) => {
+      const hit = text.match(new RegExp(pat, "i"));
+      if (hit) row.d.push([i + 1, hit[0]]);
+    });
+    const haystack = norm(text + " " + row.sound);
+    for (const [mid, mo] of Object.entries(motion)) {
+      const hit = mo.terms.find(
+        word => word.length >= 3 && haystack.includes(norm(word))
+      );
+      if (hit) row.m[mid] = ["term", hit];
+    }
+  }
+  if (old) rows.splice(rows.indexOf(old), 1);
+  const placeholder = all.get(v + "_library");
+  if (placeholder) {
+    rows.splice(rows.indexOf(placeholder), 1);
+    all.delete(placeholder.id);
+  }
+  for (const x of rows) {
+    if (x.v !== v) continue;
+    x.related = x.related.filter(k => k !== id);
+    if (/_c\d+$/.test(x.id) && Math.min(b, x.b) > Math.max(a, x.a)) {
+      x.related.push(id);
+      row.related.push(x.id);
+    }
+  }
+  all.set(id, row);
+  rows.push(row);
+}
+receiveScene();
 for (const x of rows) {
   const titles = x.d.flatMap(([i]) =>
     design.filter(d => d.group === i).flatMap(d => [d.name, d.example, d.tags])
@@ -156,6 +259,16 @@ function search(target) {
   const score = x => rating(x) + (m && x.m[m]?.[0] === "present" ? 500 : 0);
   matches.sort((a, b) => (pin ? a.a - b.a : score(b) - score(a)));
   const t = P.has("t") && pin ? Number(P.get("t")) : null;
+  if (target && !all.has(target)) {
+    active = null;
+    matches = [];
+    setModes();
+    list();
+    $("build").hidden = true;
+    $("detail").innerHTML =
+      "<h2>区間を確認できませんでした</h2><p>シーン検索から開き直すか、条件を解除してください。</p>";
+    return;
+  }
   let dest =
     matches.find(x => x.id === target) ||
     (t !== null
@@ -372,9 +485,11 @@ function select(id) {
     "</p><p>区間は" +
     (x.a == null
       ? "未登録"
-      : kind(x) === "カット"
-        ? "モーション図鑑の公開区間"
-        : "映像サイトのシーン索引") +
+      : x.live
+        ? "シーン検索から引き継いだ時刻（リンク指定）"
+        : kind(x) === "カット"
+          ? "モーション図鑑の公開区間"
+          : "映像サイトのシーン索引") +
     "。構図は関連語から選んだ応用候補。" +
     (f?.grid
       ? "手元の動画を黒帯も含めて9領域に分け、隣接画素の明暗差から輪郭を推定。各領域でサンプル間の輝度変化、輪郭率、白または黒の文字との推定明暗比を比較。全フレームの安全性を保証しません。時刻は抽出対象の概算で、フレーム確定値ではありません。"
@@ -419,6 +534,11 @@ function select(id) {
   compose();
   const url = new URLSearchParams({ s: x.id });
   if (pin) url.set("v", pin);
+  if (x.live) {
+    url.set("v", x.v);
+    url.set("t", String(x.a));
+    url.set("end", String(x.b));
+  }
   if ($("fd").value) url.set("d", $("fd").value);
   if ($("fm").value) url.set("m", $("fm").value);
   if (mode && mode !== "frames" && mode !== "stable") url.set("mode", mode);
