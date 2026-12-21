@@ -1,3 +1,4 @@
+import {converge, convergeDeck} from "./ConvergePanel";
 import {dart, dartDeck} from "./DartPanel";
 import {press, pressDeck} from "./PressPanel";
 import {drift, driftDeck} from "./DriftPanel";
@@ -5,7 +6,7 @@ import {silk, silkDeck} from "./SilkPanel";
 import {orchard, orchardDeck} from "./OrchardPanel";
 import {deck,vault} from "./VaultPanel";
 import { expose } from "./letterEngine.js";
-type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430";
+type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430" | "B934";
 const sheets: Partial<Record<Letter, HTMLImageElement>> = {};
 function sheet(id: Letter) {
   if (!sheets[id]) {
@@ -1112,7 +1113,7 @@ export default function MotionPreviewCanvas({
           return;
         }
         if (atlas.naturalWidth) {
-          ctx.drawImage(atlas, n % (letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10) * 320, Math.floor(n / (letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10)) * 180, 320, 180, 0, 0, 320, 180);
+          ctx.drawImage(atlas, n % (letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10) * 320, Math.floor(n / (letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10)) * 180, 320, 180, 0, 0, 320, 180);
         } else ctx.clearRect(0,0,320,180);
         return;
       }
@@ -1136,7 +1137,7 @@ export default function MotionPreviewCanvas({
     if (atlas && !atlas.complete) atlas.addEventListener("load", repaint);
     const detach = () => atlas?.removeEventListener("load", repaint);
     if (manualFrame !== null) {
-      const clamped = ((manualFrame % PREVIEW_TOTAL_FRAMES) + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES;
+      const clamped = letter==="B934"?Math.min(convergeDeck.count-1,Math.max(0,manualFrame)):((manualFrame % PREVIEW_TOTAL_FRAMES) + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES;
       frameRef.current = clamped;
       draw(clamped);
       return detach;
@@ -1173,37 +1174,37 @@ export default function MotionPreviewCanvas({
   );
 }
 
-export function useImpactReady(active: boolean, harbor=false, isVault=false, isOrchard=false, isSilk=false, isDrift=false, isPress=false, isDart=false) {
+export function useImpactReady(active: boolean, harbor=false, isVault=false, isOrchard=false, isSilk=false, isDrift=false, isPress=false, isDart=false, isConverge=false) {
   const [state,setState]=React.useState("loading");
   useEffect(()=>{
     if (!active) return;
     let alive=true;
-    Promise.all(isDart ? [sheet("B430").decode()] : isPress ? [sheet("D766").decode()] : isDrift ? [sheet("A757").decode()] : isSilk ? [sheet("Y278").decode()] : isOrchard ? [sheet("S423").decode()] : isVault ? [sheet("T204").decode()] : harbor ? [sheet("harbor").decode()] : [sheet("punch").decode(),sheet("shake").decode()])
+    Promise.all(isConverge ? [sheet("B934").decode()] : isDart ? [sheet("B430").decode()] : isPress ? [sheet("D766").decode()] : isDrift ? [sheet("A757").decode()] : isSilk ? [sheet("Y278").decode()] : isOrchard ? [sheet("S423").decode()] : isVault ? [sheet("T204").decode()] : harbor ? [sheet("harbor").decode()] : [sheet("punch").decode(),sheet("shake").decode()])
       .then(()=>{if(alive)setState("ready")})
       .catch(()=>{if(alive)setState("failed")});
     return ()=>{alive=false;};
-  },[active,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart]);
+  },[active,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge]);
   return state;
 }
 
 export function ImpactPreview({id,playing}:{id:string;playing:boolean}) {
-  const harbor=id==="tech.cam_rack_focus_dof"; const isVault=id===vault.tech;const isDart=id===dart.tech; const isPress=id===press.tech; const isDrift=id===drift.tech; const isSilk=id===silk.tech; const isOrchard=id===orchard.tech;const ready=useImpactReady(true,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart); const last=isDart?dartDeck.count-1:isPress?pressDeck.count-1:isDrift?driftDeck.count-1:isSilk?silkDeck.count-1:isOrchard?orchardDeck.count-1:isVault?deck.count-1:59;
+  const harbor=id==="tech.cam_rack_focus_dof"; const isVault=id===vault.tech;const isConverge=id===converge.tech;const isDart=id===dart.tech; const isPress=id===press.tech; const isDrift=id===drift.tech; const isSilk=id===silk.tech; const isOrchard=id===orchard.tech;const ready=useImpactReady(true,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge); const last=isConverge?convergeDeck.count-1:isDart?dartDeck.count-1:isPress?pressDeck.count-1:isDrift?driftDeck.count-1:isSilk?silkDeck.count-1:isOrchard?orchardDeck.count-1:isVault?deck.count-1:59;
   const [frame,seek]=React.useState(17);
   useEffect(()=>{
     if (ready!=="ready") return;
-    if (!playing) {seek(isDart?25:isPress?12:isDrift?21:isSilk?35:isOrchard?26:isVault?22:harbor?36:17);return;}
+    if (!playing) {seek(isConverge?25:isDart?25:isPress?12:isDrift?21:isSilk?35:isOrchard?26:isVault?22:harbor?36:17);return;}
     const start=performance.now();
     let token=0;
     const draw=(now:number)=>{
-      const f=Math.max(0,Math.min(last,Math.floor((now-start)*(isDart?dartDeck.fps:isPress?pressDeck.fps:isDrift?driftDeck.fps:isSilk?silkDeck.fps:isOrchard?orchardDeck.fps:isVault?deck.fps:30)/1000)));
+      const f=Math.max(0,Math.min(last,Math.floor((now-start)*(isConverge?convergeDeck.fps:isDart?dartDeck.fps:isPress?pressDeck.fps:isDrift?driftDeck.fps:isSilk?silkDeck.fps:isOrchard?orchardDeck.fps:isVault?deck.fps:30)/1000)));
       seek(f);
       if(f<last)token=requestAnimationFrame(draw);
     };
     token=requestAnimationFrame(draw);
     return ()=>cancelAnimationFrame(token);
-  },[ready,playing,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,last]);
+  },[ready,playing,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,last]);
   return <div className="relative">
-    <MotionPreviewCanvas key={ready} letter={isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":harbor?"harbor":id==="tech.impact_punch"?"punch":"shake"} techniqueId={id} playing={false} manualFrame={frame}/>
+    <MotionPreviewCanvas key={ready} letter={isConverge?"B934":isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":harbor?"harbor":id==="tech.impact_punch"?"punch":"shake"} techniqueId={id} playing={false} manualFrame={frame}/>
     {frame===last && <span className="absolute bottom-1 right-1 rounded bg-black/75 text-[10px] px-2 py-1 text-white">単発終了</span>}
   </div>;
 }

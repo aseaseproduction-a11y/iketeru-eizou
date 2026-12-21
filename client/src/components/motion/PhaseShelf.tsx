@@ -82,6 +82,8 @@ export function Shelf({q,open,label}:{label:(t:string)=>string,q:string,open:(id
  <div className="flex flex-wrap gap-2">{current.technique_ids.map(t=><button type="button" key={t} className={chip} data-component={t} onClick={()=>open(t)}>{label(t)} ↗</button>)}</div>
  <p>上から　{current.ae.layers_top_down.join(" → ")} ／ {current.ae.fps}fps</p>
  <ol>{current.ae.steps.map((s,i)=><li key={i}>{i+1}. {s}</li>)}</ol>
+ {current.combo_id==="combo.p3a.07"&&<div className="flex flex-wrap gap-3"><button className={chip} data-demo33="" onClick={()=>open("tech.card_cascade")}>代表デモを見る</button><a data-study33="" className={chip} href="?example=B934#converge">2案を同期比較</a></div>}
+ {"verification_note" in current && typeof current.verification_note==="string" && <p className="border-l-2 border-amber-300 pl-3 text-amber-100">{current.verification_note}</p>}
  <p>適用　{current.apply} ／ 除外　{current.exclude}</p><p>{ap(current.anti_pattern_ids)}</p>
  <p className="text-teal-200">比較する一点　{current.ab_test}</p>
  <p>根拠　{current.source_ids.join(" ・ ")}　{current.evidence_class}</p>

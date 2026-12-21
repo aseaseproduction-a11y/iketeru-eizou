@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 33,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -815,6 +815,75 @@
    ],
    "template": "旧版は30fps・60コマで2球を30/6fpsで比較。DARTは24fps・48コマで同じ鳥の更新間隔だけを変更。",
    "notes": "F24→25→26を順に押し、嘴の先を追います。B430はF25もF24を保ち、F26で一気に進む2コマ打ち。L873は毎コマ進みます。姿勢のキレを強調するならB430、位置を追わせるならL873。跳躍で対象を見失う場面や滑らかな操作説明には間引きを避けます。F34から両案とも水面直前で静止。"
+  },
+  {
+   "id": "converge",
+   "title": "CONVERGE　3面からひとつの結論へ",
+   "tags": "カードの連鎖展開 時間差収束 3面 三面 同時切替 Canva ONE FOR ALL B934 D541 combo.p3a.07",
+   "cues": [
+    0,
+    23,
+    25,
+    28,
+    40,
+    74
+   ],
+   "tech": "tech.card_cascade",
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "loop": false,
+   "cols": 15,
+   "rows": [
+    {
+     "id": "B934",
+     "label": "時間差収束",
+     "txt": "中点 F23 / F25 / F28",
+     "params": {
+      "start": [
+       20,
+       22,
+       25
+      ],
+      "midpoints": [
+       23,
+       25,
+       28
+      ],
+      "end": 31
+     },
+     "sources": {
+      "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
+      "B934_320.mp4": "b15a4e167660a27e641aecfe9050961739a4807c17bc677fceeb24cf54a1d87d"
+     },
+     "webp": "60d3367d045d52ec72bce929e1357e8f07af0a833b6a213a8e37066baaf97f59"
+    },
+    {
+     "id": "D541",
+     "label": "同時切替",
+     "txt": "中点 F25 / F25 / F25",
+     "params": {
+      "start": [
+       22,
+       22,
+       22
+      ],
+      "midpoints": [
+       25,
+       25,
+       25
+      ],
+      "end": 28
+     },
+     "sources": {
+      "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
+      "D541_320.mp4": "7d0b56d1426b7a0241f92a4bb56379e45260b5ec8cd1a87d7fd6eebccd43562a"
+     },
+     "webp": "f626768eac726b6b0bf8aea53fb988b53a32f7e574f3a88b4e2123affc3be3da"
+    }
+   ],
+   "template": "旧版は30fps・60コマのカード展開。今回は30fps・75コマ。3面を各6帯に分け、6fで切り替えます。F40からコピーを固定。",
+   "notes": "F23・25・28で左右の変化と中央の見え方を追い、F40で結論を確認。複数機能を一つの提案に束ねるWeb CMにはB934。拍に全員を揃える設計にはD541。独立した数値を読み比べ続ける場面では収束を避けます。"
   }
  ]
 }
