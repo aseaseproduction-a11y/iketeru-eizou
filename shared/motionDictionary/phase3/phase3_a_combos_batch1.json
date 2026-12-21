@@ -1,0 +1,863 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase3_metrics_batch1.json#/records",
+ "combos": [
+  {
+   "combo_id": "combo.p3a.01",
+   "status": "candidate",
+   "verified": false,
+   "title": "商品列の奥に光の消失点を置く",
+   "video_id": "BYwPol2pCFI",
+   "rating": "A+",
+   "source_title": "クリアアサヒ＜生＞ CM「クリアな生ビールをはじめようか」篇 60秒 木村拓哉",
+   "source": {
+    "video_id": "BYwPol2pCFI",
+    "title": "クリアアサヒ＜生＞ CM「クリアな生ビールをはじめようか」篇 60秒 木村拓哉",
+    "rating": "A+",
+    "time_window_sec": [
+     4.7130417,
+     7.5075
+    ],
+    "frame_window": [
+     113,
+     179
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    4.7130417,
+    7.5075
+   ],
+   "frame_window": [
+    113,
+    179
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.cam_dolly_push",
+    "tech.light_cinematic_rim",
+    "tech.live_low_angle_hero"
+   ],
+   "preset_refs": [
+    "proposal.b2.cam_dolly_push",
+    "proposal.b2.light_cinematic_rim"
+   ],
+   "without_preset": [
+    "tech.live_low_angle_hero"
+   ],
+   "observation": "F123で顔の寄りから、中央の逆光と左右のグラス列が作る通路へ。平均Yは約63→61で近い一方、RGB差は約50。F174で側面に変わる。",
+   "interaction": "光量を大きく変えず、輪郭の反復で中央へ誘導し、次の寄りで一つの商品へ絞る。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "前列",
+     "商品列",
+     "奥の光",
+     "床"
+    ],
+    "steps": [
+     "Blenderで無地の容器を左右各5個、左右対称に配置。床近くから撮る。",
+     "消失点の奥に矩形光。F10で接写から通路へ、F10〜60で奥行きの12%だけ前進。",
+     "F61に側面へ切替。Resolveで背景と商品の輝度を別に調整して縁を保つ。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "化粧品や飲料の品揃えを見せる",
+   "exclude": "容器の表示を全て同時に読む場面",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "奥の光の水平位置だけ中央対右20%。第一注視点と商品列の認識を比較。",
+   "source_ids": [
+    "recipe:BYwPol2pCFI",
+    "metrics:combo.p3a.01"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ドリー・プッシュイン",
+    "シネマティック・エッジリムライト",
+    "ローアングル広角・ヒーロー煽り",
+    "化粧品や飲料の品揃えを見せる"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.02",
+   "status": "candidate",
+   "verified": false,
+   "title": "手元の接写を全身動作の間に挟む",
+   "video_id": "cYyaRePolog",
+   "rating": "A",
+   "source_title": "バスケ日本代表・河村勇輝、全国地上波CM初出演！華麗なドリブルを披露　「ザバスMILK PROTEIN」新TVCM『Be A Challenger』篇",
+   "source": {
+    "video_id": "cYyaRePolog",
+    "title": "バスケ日本代表・河村勇輝、全国地上波CM初出演！華麗なドリブルを披露　「ザバスMILK PROTEIN」新TVCM『Be A Challenger』篇",
+    "rating": "A",
+    "time_window_sec": [
+     16.1494667,
+     18.8855333
+    ],
+    "frame_window": [
+     484,
+     565
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    16.1494667,
+    18.8855333
+   ],
+   "frame_window": [
+    484,
+    565
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.live_foreground_wipe_reveal",
+    "tech.live_action_match_cut",
+    "tech.live_jump_cut_rhythm"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_action_match_cut"
+   ],
+   "without_preset": [
+    "tech.live_foreground_wipe_reveal",
+    "tech.live_jump_cut_rhythm"
+   ],
+   "observation": "F505に球と手が大きく入り、F512〜518では手と球が交互に手前を横切る。F519で対面する二人が見え、F533で逆側、F553で手前の手へ。",
+   "interaction": "接写で速さを感じさせた後、引きで位置関係を回収する。画面を占める物体の通過を切替の目印にする。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "前景",
+     "手元",
+     "全体",
+     "環境音"
+    ],
+    "steps": [
+     "同一動作を全景と手元で別撮りし、Resolveで接触位置にマーカー。",
+     "30fpsでF21〜34を接写、F35は全景、F49は反対側に切替。動きの方向を前後3fで照合。",
+     "F69で前景が大きく入る別角度に移り、環境音は独立保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "スポーツ用品のSNS冒頭、手仕事の紹介",
+   "exclude": "手順を一度で正確に読む安全説明",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "接写区間の長さのみ14f対7f。終了は共通で前の全景を伸縮し、速度感と方位の理解を比較。",
+   "source_ids": [
+    "recipe:cYyaRePolog",
+    "metrics:combo.p3a.02"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "前景オブジェクト遮蔽ワイプ",
+    "アクションつなぎ・モーションマッチカット",
+    "ジャンプカット・ビート省略リズム",
+    "スポーツ用品のSNS冒頭、手仕事の紹介"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.03",
+   "status": "candidate",
+   "verified": false,
+   "title": "問いの一語を反復して実写へ受け渡す",
+   "video_id": "tk9mbNFEKZw",
+   "rating": "A",
+   "source_title": "採用動画制作サービス｜動画制作・映像制作のLOCUS",
+   "source": {
+    "video_id": "tk9mbNFEKZw",
+    "title": "採用動画制作サービス｜動画制作・映像制作のLOCUS",
+    "rating": "A",
+    "time_window_sec": [
+     38.1381,
+     41.0743667
+    ],
+    "frame_window": [
+     1143,
+     1230
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    38.1381,
+    41.0743667
+   ],
+   "frame_window": [
+    1143,
+    1230
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.text_mask_slide",
+    "tech.text_echo",
+    "tech.live_smash_cut_contrast"
+   ],
+   "preset_refs": [
+    "proposal.b1.text_mask_slide",
+    "proposal.b2.live_smash_cut_contrast"
+   ],
+   "without_preset": [
+    "tech.text_echo"
+   ],
+   "observation": "F1207の写真と見出しからF1208で英単語が画面を占める。F1226に握手の階調が反転しF1228に戻って文字列が重なる。F1227に音声一次差分の区間最大。",
+   "interaction": "単語を先に単独で読ませ、反復時には柄として扱うことで、次の動作に意味を持たせる。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "主語",
+     "文字複製",
+     "実写",
+     "地色"
+    ],
+    "steps": [
+     "AEで新しい短語を1行に組み、30fpsのF0〜17に固定マットから見せる。",
+     "F18で実写へ、2f後に同語の行を5本、傾き−8°で重ねる。反転は実務案では省く。",
+     "手元の周囲は行間を1.4倍にして重なりを避ける。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "採用サイトの価値観と職場映像の接続",
+   "exclude": "注記や顔に重なる複製文字",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "反復行数のみ1対5。自由想起語と握手の認識を別に測る。",
+   "source_ids": [
+    "recipe:tk9mbNFEKZw",
+    "metrics:combo.p3a.03"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "文字のマスクスライド",
+    "文字のオフセット残像",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "採用サイトの価値観と職場映像の接続"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.04",
+   "status": "candidate",
+   "verified": false,
+   "title": "固定メニューを残して返信だけを積む",
+   "video_id": "221783177",
+   "rating": "A",
+   "source_title": "Astro: Your Inbox Just Got Smarter",
+   "source": {
+    "video_id": "221783177",
+    "title": "Astro: Your Inbox Just Got Smarter",
+    "rating": "A",
+    "time_window_sec": [
+     44.2916667,
+     47.1666667
+    ],
+    "frame_window": [
+     1063,
+     1131
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    44.2916667,
+    47.1666667
+   ],
+   "frame_window": [
+    1063,
+    1131
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.panel_expand",
+    "tech.card_cascade",
+    "tech.char_stagger"
+   ],
+   "preset_refs": [
+    "proposal.b1.panel_expand",
+    "proposal.b1.card_cascade",
+    "proposal.b1.char_stagger"
+   ],
+   "without_preset": [],
+   "observation": "F1065では右側の行は一つ。F1070に二つ目、F1098には下に小さな返答が見える。左の選択行は同位置に残る。",
+   "interaction": "基準位置が静止している間に、最小の更新単位だけを足すと操作の因果が伝わりやすい。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "応答記号",
+     "行カード",
+     "入力欄",
+     "固定ナビ"
+    ],
+    "steps": [
+     "AEで自作UIを左幅25%と本文に分割。F0で選択位置を固定。",
+     "F7とF30に本文カードを各6fで下から8px移動し不透明度を上げる。",
+     "F42に応答記号を一文字ずつ2f差で置く。ナビは別親で保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "SaaSの返信機能やサポート導線",
+   "exclude": "どのメニューに移ったかを示す画面遷移",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "左ナビの追従量だけ0対8px。変化箇所の正答と現在位置の理解を比較。",
+   "source_ids": [
+    "recipe:221783177",
+    "metrics:combo.p3a.04"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "UIパネル展開",
+    "カードの連鎖展開",
+    "一文字ずつの連鎖出現",
+    "SaaSの返信機能やサポート導線"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.05",
+   "status": "candidate",
+   "verified": false,
+   "title": "人数を先に見せて文の一部に収める",
+   "video_id": "5CfITO98wMc",
+   "rating": "A",
+   "source_title": "Web CM  IT / 通信 / ネットサービス   「さぁ、次はなんだ？」｜第1弾｜Netflix",
+   "source": {
+    "video_id": "5CfITO98wMc",
+    "title": "Web CM  IT / 通信 / ネットサービス   「さぁ、次はなんだ？」｜第1弾｜Netflix",
+    "rating": "A",
+    "time_window_sec": [
+     2.0854167,
+     4.8381667
+    ],
+    "frame_window": [
+     50,
+     115
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    2.0854167,
+    4.8381667
+   ],
+   "frame_window": [
+    50,
+    115
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.snap_slide",
+    "tech.text_mask_slide",
+    "tech.zoom_match_cut"
+   ],
+   "preset_refs": [
+    "proposal.b1.snap_slide",
+    "proposal.b1.text_mask_slide"
+   ],
+   "without_preset": [
+    "tech.zoom_match_cut"
+   ],
+   "observation": "F58で数字を含む帯が見え、F65では人数の単位まで出る。F67付近で横へ流れ、F77以後に複数の語が同じ画面に収まる。",
+   "interaction": "大きな数を読ませた後、縮めた数字を残すと後続の説明と結び付けられる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "数値帯",
+     "単位",
+     "説明帯",
+     "背景"
+    ],
+    "steps": [
+     "AEで架空の数値と単位を別レイヤーにし、数値は変化させない。",
+     "F8で数値を表示、F15で単位のマットを開く。F17〜27に親を100→54%へ縮小して左上へ。",
+     "説明帯を右から追加。縮小の前後で桁の並びを固定しF30から24f保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "導入社数・採用人数・達成値の説明",
+   "exclude": "分母や期間を省略できない比較",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "単位の出現だけ数値と同時対7f後。値と単位を組で回答してもらう。",
+   "source_ids": [
+    "recipe:5CfITO98wMc",
+    "metrics:combo.p3a.05"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "スナップスライド",
+    "文字のマスクスライド",
+    "ズーム・マッチカット",
+    "導入社数・採用人数・達成値の説明"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.06",
+   "status": "candidate",
+   "verified": false,
+   "title": "端末の中の映像を全画面へ広げる",
+   "video_id": "FRIxN3i8HY4",
+   "rating": "A",
+   "source_title": "Spotify CM 「Go Stream パフォーマンスビデオ Mrs. GREEN APPLE」篇 15秒",
+   "source": {
+    "video_id": "FRIxN3i8HY4",
+    "title": "Spotify CM 「Go Stream パフォーマンスビデオ Mrs. GREEN APPLE」篇 15秒",
+    "rating": "A",
+    "time_window_sec": [
+     5.2052,
+     7.8745333
+    ],
+    "frame_window": [
+     156,
+     235
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    5.2052,
+    7.8745333
+   ],
+   "frame_window": [
+    156,
+    235
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_card_flip",
+    "tech.card_cascade",
+    "tech.zoom_match_cut"
+   ],
+   "preset_refs": [
+    "proposal.b2.space_3d_card_flip",
+    "proposal.b1.card_cascade"
+   ],
+   "without_preset": [
+    "tech.zoom_match_cut"
+   ],
+   "observation": "斜めの端末が正面に近づき、F205には人物が縦の3面に並ぶ。F214→215で顔の寄りに変わりRGB差は約73。",
+   "interaction": "小画面の中で先に対象を覚えさせ、同じ顔が大きくなる瞬間に利用体験へ移す。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "端末枠",
+     "画面3枚",
+     "全画面",
+     "地色"
+    ],
+    "steps": [
+     "AEの3Dカードに独自撮影した演奏手元を配置。30fpsでF0〜20にY回転−22→0°。",
+     "F24〜42に左右のカードを2f差で並べ中央は固定。",
+     "F59で中央画と同一時刻の全画面へ切替。手首の位置を±4px以内に合わせる。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "アプリの再生機能、縦型広告から本編への接続",
+   "exclude": "切替時に主役が枠の外へ出る映像",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "全画面化直前の表示面数だけ1対3。中央画の寸法は固定し主役の再発見を比較。",
+   "source_ids": [
+    "recipe:FRIxN3i8HY4",
+    "metrics:combo.p3a.06"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D カード・フリップ転換",
+    "カードの連鎖展開",
+    "ズーム・マッチカット",
+    "アプリの再生機能、縦型広告から本編への接続"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.07",
+   "status": "candidate",
+   "verified": false,
+   "title": "3面の広告を順番に同じ結論へ揃える",
+   "video_id": "1102448321",
+   "rating": "A",
+   "source_title": "Canva - H1 - UK Brand Campaign - Social Ads",
+   "source": {
+    "video_id": "1102448321",
+    "title": "Canva - H1 - UK Brand Campaign - Social Ads",
+    "rating": "A",
+    "time_window_sec": [
+     8.2333333,
+     11.0333333
+    ],
+    "frame_window": [
+     247,
+     330
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    8.2333333,
+    11.0333333
+   ],
+   "frame_window": [
+    247,
+    330
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.panel_expand",
+    "tech.card_cascade",
+    "tech.stripe_wipe"
+   ],
+   "preset_refs": [
+    "proposal.b1.panel_expand",
+    "proposal.b1.card_cascade",
+    "proposal.b1.stripe_wipe"
+   ],
+   "without_preset": [],
+   "observation": "各面の変化量最大は左F270・中央F272・右F275。F283には共通の配色へ移り、後半は3面が同じ説明を示す。",
+   "interaction": "並列した別々の用途を順に閉じることで、共通機能へ視線を運ぶ。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "3枚の局所マット",
+     "3種類の例",
+     "共通面",
+     "背景"
+    ],
+    "steps": [
+     "AEで320幅に幅80pxの自作パネル3枚を配置。",
+     "各面に同じ6fの帯切替を入れ、30fpsでF23・25・28に動作の中点を置く。",
+     "F40で共通の説明を出し、最後の25fは全て静止。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "機能比較から共通プランへ移るWeb CM",
+   "exclude": "意味の異なる数値表を同時に読む場面",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP03"
+   ],
+   "ab_test": "中央時刻を固定し左右の位相だけ同時対−2f／＋3f。合流感と比較のしやすさを別々に評価。",
+   "source_ids": [
+    "recipe:1102448321",
+    "metrics:combo.p3a.07"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "UIパネル展開",
+    "カードの連鎖展開",
+    "ストライプ帯ワイプ",
+    "機能比較から共通プランへ移るWeb CM"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.08",
+   "status": "candidate",
+   "verified": false,
+   "title": "話者の机に立体の要点を置く",
+   "video_id": "DTXlkJH6TJA",
+   "rating": "A",
+   "source_title": "パソコン1台で、10億人の人生を変えられるかもしれない｜メルカリ CTO 名村卓",
+   "source": {
+    "video_id": "DTXlkJH6TJA",
+    "title": "パソコン1台で、10億人の人生を変えられるかもしれない｜メルカリ CTO 名村卓",
+    "rating": "A",
+    "time_window_sec": [
+     38.1214167,
+     41.0827083
+    ],
+    "frame_window": [
+     914,
+     984
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    38.1214167,
+    41.0827083
+   ],
+   "frame_window": [
+    914,
+    984
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_extrude_typo",
+    "tech.live_j_l_cut_audio_bridge",
+    "tech.light_cinematic_rim"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_j_l_cut_audio_bridge",
+    "proposal.b2.light_cinematic_rim"
+   ],
+   "without_preset": [
+    "tech.space_3d_extrude_typo"
+   ],
+   "observation": "F916の着席人物からF917に机と厚みのある文字面へ。F976までほぼ同じ配置でF977に着席画へ戻る。",
+   "interaction": "話者が消えても机の色と光を残し、発言の要点に読む時間を渡す。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "立体字",
+     "机",
+     "縁光",
+     "話者音声"
+    ],
+    "steps": [
+     "Blenderで自作の短文を薄く押し出し、机と同じ消失方向に配置。面光源で側面を分離。",
+     "Resolveで着席画からF3に机へ。60f保持しF63に元の画角へ。",
+     "話者と室内音を別トラックにしてLカットで前の声を残す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "採用インタビューの要点、企業方針",
+   "exclude": "話者の表情そのものが重要な発言",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP05"
+   ],
+   "ab_test": "文字側面の厚みだけ0対字高の12%。正面字高を保ち、場へのなじみと判読を比較。",
+   "source_ids": [
+    "recipe:DTXlkJH6TJA",
+    "metrics:combo.p3a.08"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D 押し出し立体タイポ回転",
+    "Jカット / Lカット（音声先行・残響つなぎ）",
+    "シネマティック・エッジリムライト",
+    "採用インタビューの要点、企業方針"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.09",
+   "status": "candidate",
+   "verified": false,
+   "title": "三つの現場を残して下段を告知に譲る",
+   "video_id": "FpzBhk-iVt8",
+   "rating": "A",
+   "source_title": "パナソニック デジタル　プロモーションムービー（2026年Version）",
+   "source": {
+    "video_id": "FpzBhk-iVt8",
+    "title": "パナソニック デジタル　プロモーションムービー（2026年Version）",
+    "rating": "A",
+    "time_window_sec": [
+     22.6559667,
+     25.2252
+    ],
+    "frame_window": [
+     679,
+     755
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    22.6559667,
+    25.2252
+   ],
+   "frame_window": [
+    679,
+    755
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.stripe_wipe",
+    "tech.panel_expand",
+    "tech.text_mask_slide"
+   ],
+   "preset_refs": [
+    "proposal.b1.stripe_wipe",
+    "proposal.b1.panel_expand",
+    "proposal.b1.text_mask_slide"
+   ],
+   "without_preset": [],
+   "observation": "F734まで3人を縦分割。F735に3面の人物と構図が替わり、下端が濃色の説明面に変わる。下段の局所RGB差は83.79。",
+   "interaction": "縦の仕切りを保持して告知へ切り替えると、複数の現場が一つの事業に属する関係を保てる。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "告知文字",
+     "下段パネル",
+     "3分割マット",
+     "現場"
+    ],
+    "steps": [
+     "Resolveで3現場を等幅に置き、目線を高さ42%に揃える。",
+     "30fpsのF56に次の3面へ直切り。下部24%にパネルを4fで開く。",
+     "F60から説明を6fの固定マットで表示。顔と文字の重なりを確認。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "複数拠点の周年・採用・サービス開始告知",
+   "exclude": "各人の発言に独立字幕が必要",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "境界線の位置だけ維持対横8%移動。顔の中心は固定し内容の連続性を比較。",
+   "source_ids": [
+    "recipe:FpzBhk-iVt8",
+    "metrics:combo.p3a.09"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ストライプ帯ワイプ",
+    "UIパネル展開",
+    "文字のマスクスライド",
+    "複数拠点の周年・採用・サービス開始告知"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.10",
+   "status": "candidate",
+   "verified": false,
+   "title": "原因と結果を円の大小で分ける",
+   "video_id": "ewxB-3Fm3Ds",
+   "rating": "A",
+   "source_title": "【2022年10月】AaaS for start up 企業【動画広告】",
+   "source": {
+    "video_id": "ewxB-3Fm3Ds",
+    "title": "【2022年10月】AaaS for start up 企業【動画広告】",
+    "rating": "A",
+    "time_window_sec": [
+     13.0547083,
+     16.016
+    ],
+    "frame_window": [
+     313,
+     383
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    13.0547083,
+    16.016
+   ],
+   "frame_window": [
+    313,
+    383
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.overshoot_pop_in",
+    "tech.panel_expand",
+    "tech.tracking_spread"
+   ],
+   "preset_refs": [
+    "proposal.b1.overshoot_pop_in",
+    "proposal.b1.panel_expand",
+    "proposal.b1.tracking_spread"
+   ],
+   "without_preset": [],
+   "observation": "F313は2つの黄円と文字。F332で円同士が接し右の語が大きくなる。F355以後は下段の帯が残り、F370に左右が離れる。",
+   "interaction": "結合後に片方だけを大きくすると、数値を増やさずに説明の重点を移せる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "独立した語",
+     "円2枚",
+     "補足帯",
+     "地色"
+    ],
+    "steps": [
+     "AEで同径の円を左右に置き、F0〜16で中心間隔を直径の85%へ。",
+     "F16〜36に右円を145%に拡大。右の字は別親で字送りを20→0へ。",
+     "F30に下段を開き、F48で左右に分離。語は変形させない。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "施策と効果を示す概念図",
+   "exclude": "実測比率を意味する円グラフ",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP05"
+   ],
+   "ab_test": "右円の最終倍率だけ100対145%。文字サイズは固定し重要語と誤った数量推定を確認。",
+   "source_ids": [
+    "recipe:ewxB-3Fm3Ds",
+    "metrics:combo.p3a.10"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "オーバーシュート・ポップイン",
+    "UIパネル展開",
+    "トラッキング展開",
+    "施策と効果を示す概念図"
+   ]
+  }
+ ]
+}

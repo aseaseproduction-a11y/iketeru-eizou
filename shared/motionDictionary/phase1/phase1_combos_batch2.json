@@ -1,0 +1,371 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase1_presets_batch2.json#/evidence",
+ "combos": [
+  {
+   "combo_id": "combo.b2.01",
+   "title": "音を抜き、風切り音で切替を予告",
+   "technique_ids": [
+    "tech.audio_riser_silence_drop",
+    "tech.audio_whoosh_impact_sync",
+    "tech.live_smash_cut_contrast"
+   ],
+   "preset_refs": [
+    "proposal.b2.audio_riser_silence_drop",
+    "proposal.b2.audio_whoosh_impact_sync",
+    "proposal.b2.live_smash_cut_contrast"
+   ],
+   "interaction": "空白で予告音の頭を分離し、画の切替に打点を残す。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "衝撃音",
+     "予告音",
+     "上昇音",
+     "音楽",
+     "後画",
+     "前画"
+    ],
+    "steps": [
+     "F15末で上昇音と音楽をフェードアウト。F16〜17は全音を休止。",
+     "F18から風切り音のみ。F20にヒットと音楽復帰。48kHzで2fは4000サンプル。",
+     "F20に暗→明を直接接続。画面中心は共通。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "スポーツの場面転換",
+   "exclude": "発話の途中",
+   "ab_test": "同じ予告音の開始だけF18対F20。着地点の明瞭さを比較。",
+   "tags": [
+    "ライザー上昇 → 瞬間無音 → ドロップ",
+    "ウッシュ → インパクト着地同期",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "スポーツの場面転換"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-021",
+    "hikari-021"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "combo_id": "combo.b2.02",
+   "title": "影を保ち発光部だけに粒子を重ねる",
+   "technique_ids": [
+    "tech.light_noir_hard_shadow",
+    "tech.light_neon_cyber_bloom",
+    "tech.light_film_halation"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_noir_hard_shadow",
+    "proposal.b2.light_neon_cyber_bloom",
+    "proposal.b2.light_film_halation"
+   ],
+   "interaction": "暗い隙間を残しながら発光の均一さを緩和する。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "粒子",
+     "芯",
+     "滲み",
+     "影",
+     "元画"
+    ],
+    "steps": [
+     "Curvesで暗部下限12。遮光境界をF2〜18で275pxへ。",
+     "芯は4pxで保持。複製にExtract→Glow、しきい値75%、半径6px。",
+     "明部マット上の中間灰に単色Noise 1.2%を加えオーバーレイ。追加のぼけは使わない。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "夜景の発光サイン",
+   "exclude": "圧縮荒れの目立つ暗部",
+   "ab_test": "Noise量0対1.2%。暗部のちらつきと芯の分離を確認。",
+   "tags": [
+    "ハードシャドウ・ブラインド遮蔽",
+    "ネオン・デュアルカラーブルーム",
+    "フィルム・ハレーション ＆ グレイン",
+    "夜景の発光サイン"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-021",
+    "ae-fx-021",
+    "colhb-049"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "combo_id": "combo.b2.03",
+   "title": "次の環境音を先に出して動作を渡す",
+   "technique_ids": [
+    "tech.live_j_l_cut_audio_bridge",
+    "tech.live_action_match_cut"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_j_l_cut_audio_bridge",
+    "proposal.b2.live_action_match_cut"
+   ],
+   "interaction": "次の場所を耳で予告し、動作の継続を目で追えるようにする。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "次の音",
+     "前の音",
+     "後画",
+     "前画"
+    ],
+    "steps": [
+     "F9〜14で視線の先の手元を右6px/f、下1px/fで追う。F12の位置差4px以内。",
+     "F8に次の環境音を開始（Jカット）。F12で画をつなぐ。",
+     "前の音はF15直前まで残す（Lカット）。両端は2fフェード。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "作業工程の連続",
+   "exclude": "左右反転や台詞の重複",
+   "ab_test": "次音の入口だけF8対F12。前音の終端は固定。",
+   "tags": [
+    "Jカット / Lカット（音声先行・残響つなぎ）",
+    "アクションつなぎ・モーションマッチカット",
+    "作業工程の連続"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eiga60-047",
+    "vgt22-snd-028",
+    "kozu-hosoku-013"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "combo_id": "combo.b2.04",
+   "title": "視点を寄せながら奥から手元へ合焦",
+   "technique_ids": [
+    "tech.live_shallow_dof_isolation",
+    "tech.cam_rack_focus_dof",
+    "tech.cam_dolly_push"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_shallow_dof_isolation",
+    "proposal.b2.cam_rack_focus_dof",
+    "proposal.b2.cam_dolly_push"
+   ],
+   "interaction": "寄りの最中もピントの終点を手元に固定する。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "カメラ",
+     "手元",
+     "奥の対象"
+    ],
+    "steps": [
+     "3D面を奥540px、手前360pxに置き、絞り24px。重ねぼかしなし。",
+     "F0〜28で前進0→18px、到着側82%。",
+     "F6〜14の焦点距離を540→360pxの補間値から各時点の前進量を引いて駆動。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "手仕事の細部",
+   "exclude": "被写体が奥行き方向に移動",
+   "ab_test": "前進量0対18px。合焦面を世界座標で固定して奥行き感を比較。",
+   "tags": [
+    "浅被写界深度・前ボケ主題分離",
+    "ラックフォーカス（被写界深度送り）",
+    "ドリー・プッシュイン",
+    "手仕事の細部"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "bibi-012",
+    "eiga60-033",
+    "eom2-015"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "combo_id": "combo.b2.05",
+   "title": "寒暖の交代から縦組見出しを開く",
+   "technique_ids": [
+    "tech.light_duotone_cross",
+    "tech.color_teal_orange_cinema",
+    "tech.text_mask_slide"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_duotone_cross",
+    "proposal.b2.color_teal_orange_cinema",
+    "proposal.b1.text_mask_slide"
+   ],
+   "interaction": "色が切り替わった側を文字の読み始めにする。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "縦組文字",
+     "固定マット",
+     "配色面",
+     "色合わせ",
+     "背景"
+    ],
+    "steps": [
+     "背景にLumetri Color、次の調整層でTritone→Curves、混合25%。",
+     "左右のTintで寒暖を分けF8に左右だけ交換。文字は色補正の外へ置く。",
+     "縦組を上端揃え、F10〜22に横1.15em移動、到着側86%。マットのぼかし0。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "章題と扉絵",
+   "exclude": "肌色や指定色の再現優先",
+   "ab_test": "文字開始F8対F10。色切替直後の読み出しを比較。",
+   "tags": [
+    "補色クロスライト（ティール＆オレンジ）",
+    "ティール＆オレンジ・シネマ配色",
+    "文字のマスクスライド",
+    "章題と扉絵"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-019",
+    "colhb-026",
+    "eng-design-025",
+    "ae-fx-023"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "combo_id": "combo.b2.06",
+   "title": "影の収束を強拍の明転で切る",
+   "technique_ids": [
+    "tech.light_noir_hard_shadow",
+    "tech.live_smash_cut_contrast",
+    "tech.beat_pulse"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_noir_hard_shadow",
+    "proposal.b2.live_smash_cut_contrast",
+    "proposal.b1.beat_pulse"
+   ],
+   "interaction": "影の終点と明転後の印を重ねて打点を一つにする。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "印",
+     "後画",
+     "影",
+     "前画",
+     "音楽"
+    ],
+    "steps": [
+     "F2〜11で遮光境界を275pxまで送り、暗部下限12。",
+     "強拍をF12に置き、F12の直切りで中央値42→155へ。",
+     "後画の印をF12で106%、F18で100%へ。到着側82%。"
+    ],
+    "origin": "相対F0起点。単体設定よりこの手順を優先。"
+   },
+   "apply": "単発の章切替",
+   "exclude": "強い明暗反復",
+   "ab_test": "画を固定し音楽の強拍位置F12対F14。同期感を比較。",
+   "tags": [
+    "ハードシャドウ・ブラインド遮蔽",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "ビート同期パルス",
+    "単発の章切替"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ",
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP01",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-004",
+    "vgt22-snd-021"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  }
+ ]
+}

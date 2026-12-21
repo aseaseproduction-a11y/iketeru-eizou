@@ -1,0 +1,696 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase2_metrics.json#/records",
+ "combos": [
+  {
+   "combo_id": "combo.p2s.01",
+   "status": "candidate",
+   "verified": false,
+   "title": "反射帯を固定して回転を読む",
+   "video_id": "291465830",
+   "rating": "S",
+   "source_title": "Goodbye Design",
+   "source": {
+    "video_id": "291465830",
+    "title": "Goodbye Design",
+    "rating": "S",
+    "time_window_sec": [
+     0.4,
+     2.8333333
+    ],
+    "frame_window": [
+     12,
+     84
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    0.4,
+    2.8333333
+   ],
+   "frame_window": [
+    12,
+    84
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_sweep",
+    "tech.cam_orbit_arc",
+    "tech.light_cinematic_rim"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_cinematic_rim"
+   ],
+   "without_preset": [
+    "tech.light_sweep",
+    "tech.cam_orbit_arc"
+   ],
+   "observation": "F20→32→48で平均輝度11.2→55.1→72.5。盤面上の色点と針の向きが変わり、上部の帯状反射はほぼ同じ場所に残る。",
+   "interaction": "可動点に対して反射を静止基準にすると、面の回転と素材の光沢を同時に読める。カメラ周回は逆向きの相対運動への翻案。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "縁光",
+     "反射",
+     "回転体",
+     "背景"
+    ],
+    "steps": [
+     "Blenderで自作の金属独楽と偏心点を親子化。斜め上のカメラを固定しF0〜48に軸を60°回す。",
+     "長い面光源を世界に固定し、手前の輪郭だけに細い逆光を足す。",
+     "AEで反射パスの不透明度をF0〜12で0→70%。回転速度は一定。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "製品の面精度を見せる",
+   "exclude": "静止時に点が隠れる面",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP04"
+   ],
+   "ab_test": "反射帯の角速度だけ0対本体と同速。回転方向の正答を比較。",
+   "source_ids": [
+    "recipe:291465830",
+    "metrics:combo.p2s.01"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "ハイライト走査",
+    "オービット・アーク回り込み",
+    "シネマティック・エッジリムライト",
+    "製品の面精度を見せる"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.02",
+   "status": "candidate",
+   "verified": false,
+   "title": "赤い軸を渡して横流れに崩す",
+   "video_id": "mxYqXOL5uLk",
+   "rating": "S",
+   "source_title": "TVアニメ『TRIGUN STAMPEDE』ノンクレジットOP映像",
+   "source": {
+    "video_id": "mxYqXOL5uLk",
+    "title": "TVアニメ『TRIGUN STAMPEDE』ノンクレジットOP映像",
+    "rating": "S",
+    "time_window_sec": [
+     64.2308333,
+     66.7750417
+    ],
+    "frame_window": [
+     1540,
+     1600
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    64.2308333,
+    66.7750417
+   ],
+   "frame_window": [
+    1540,
+    1600
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.live_action_match_cut",
+    "tech.color_part_color_monochrome",
+    "tech.whip_pan"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_action_match_cut",
+    "proposal.b1.whip_pan"
+   ],
+   "without_preset": [
+    "tech.color_part_color_monochrome"
+   ],
+   "observation": "F1543→1544は背面から正面。中央付近の赤が残る。F1571→1572で紫の水平帯に白い頭部が流れ込む。",
+   "interaction": "形が切れる瞬間は色で結び、次の境界では輪郭を横に解いて速度感を作る。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "アクセント",
+     "横流れ",
+     "後画",
+     "前画"
+    ],
+    "steps": [
+     "AEで抽象的な赤い帆を前後2方向から自作。F8の切替で赤の重心を320幅の中央±4pxへ。",
+     "F36で別角度へ。F34〜38に背景だけを左へ80px、Direction Blurを0→36→0px。",
+     "Resolveで周辺彩度を35%に抑え、帆の赤を同じ明度にする。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "方向を変える短い導入",
+   "exclude": "意図的に位置を見失わせる場面",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "後画の赤の横位置だけ0対48pxずらす。再発見の速さを比較。",
+   "source_ids": [
+    "recipe:mxYqXOL5uLk",
+    "metrics:combo.p2s.02"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "アクションつなぎ・モーションマッチカット",
+    "パートカラー・特定色域強調モノクロ",
+    "ウィップパン転換",
+    "方向を変える短い導入"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.03",
+   "status": "candidate",
+   "verified": false,
+   "title": "暗転の底に前の地形を残す",
+   "video_id": "266093174",
+   "rating": "S",
+   "source_title": "RENDER",
+   "source": {
+    "video_id": "266093174",
+    "title": "RENDER",
+    "rating": "S",
+    "time_window_sec": [
+     11.3113,
+     13.2465667
+    ],
+    "frame_window": [
+     339,
+     396
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    11.3113,
+    13.2465667
+   ],
+   "frame_window": [
+    339,
+    396
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_depth_carousel",
+    "tech.light_neon_cyber_bloom",
+    "tech.light_noir_hard_shadow"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_neon_cyber_bloom",
+    "proposal.b2.light_noir_hard_shadow"
+   ],
+   "without_preset": [
+    "tech.space_3d_depth_carousel"
+   ],
+   "observation": "F348→349で平均34.9→1.7。F379は3.0、F386は45.1。下部の白い起伏が一度消えかけ、複数の面に広がる。",
+   "interaction": "光量を落としても輪郭の一部を残し、次の増光で平面が奥行きに変わる手掛かりを作る。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "発光線",
+     "前面",
+     "後面",
+     "黒地"
+    ],
+    "steps": [
+     "Blenderで異なる深度に自作の等高線面を3枚配置。斜めから見る。",
+     "AEでF9に前面を100→4%、F38〜46に3面を順に100%へ。",
+     "縁の複製だけにGlow半径4px。黒地は固定し面の外を切る。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "空間展示の再点灯",
+   "exclude": "瞬滅に敏感な視聴環境",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "消灯区間の前面だけ0対4%。同じ場所の再出現と感じるか比較。",
+   "source_ids": [
+    "recipe:266093174",
+    "metrics:combo.p2s.03"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D カバーフロー・リング回遊",
+    "ネオン・デュアルカラーブルーム",
+    "ハードシャドウ・ブラインド遮蔽",
+    "空間展示の再点灯"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.04",
+   "status": "candidate",
+   "verified": false,
+   "title": "文字の行をそのまま交通の層に変える",
+   "video_id": "DVVm2ORs4DM",
+   "rating": "S",
+   "source_title": "【JR東日本】コンセプトムービー",
+   "source": {
+    "video_id": "DVVm2ORs4DM",
+    "title": "【JR東日本】コンセプトムービー",
+    "rating": "S",
+    "time_window_sec": [
+     29.1291,
+     31.2312
+    ],
+    "frame_window": [
+     873,
+     935
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    29.1291,
+    31.2312
+   ],
+   "frame_window": [
+    873,
+    935
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.stripe_wipe",
+    "tech.text_mask_slide",
+    "tech.layer_parallax"
+   ],
+   "preset_refs": [
+    "proposal.b1.stripe_wipe",
+    "proposal.b1.text_mask_slide"
+   ],
+   "without_preset": [
+    "tech.layer_parallax"
+   ],
+   "observation": "F874で画面がコードの行に寄り、F887では上段から車両が侵入。F899に中央下へ文字が残り、F921で全段が埋まる。F922は別の実写へ。",
+   "interaction": "行間を進路として先に覚えさせ、文字を隠す帯自体に次の画の意味を持たせる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "固定行マット",
+     "移動帯",
+     "行文字",
+     "紙"
+    ],
+    "steps": [
+     "AEで自作の時刻表を高さ24pxの6行に分割。",
+     "F8から3fずつ遅らせ、同じ高さの帯を左右交互に16fで導入。帯の下の文字だけマットで隠す。",
+     "遠近2群を毎コマ2pxと4pxで流し、F44で全段を別画へ直結。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "情報から街の動きへ移る導入",
+   "exclude": "全文の読了が必須",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "帯と行の縦位相だけ0対12px。文字が移動体に変わる感覚を比較。",
+   "source_ids": [
+    "recipe:DVVm2ORs4DM",
+    "metrics:combo.p2s.04"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "ストライプ帯ワイプ",
+    "文字のマスクスライド",
+    "多層パララックス",
+    "情報から街の動きへ移る導入"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.05",
+   "status": "candidate",
+   "verified": false,
+   "title": "手前の波が接触の瞬間だけを隠す",
+   "video_id": "RZPOe63cjgY",
+   "rating": "S",
+   "source_title": "CAPAREZZA - A COMIC BOOK SAVED MY LIFE  (Official Video)",
+   "source": {
+    "video_id": "RZPOe63cjgY",
+    "title": "CAPAREZZA - A COMIC BOOK SAVED MY LIFE  (Official Video)",
+    "rating": "S",
+    "time_window_sec": [
+     41.125,
+     43.4166667
+    ],
+    "frame_window": [
+     987,
+     1041
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    41.125,
+    43.4166667
+   ],
+   "frame_window": [
+    987,
+    1041
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.stepped_motion",
+    "tech.layer_parallax",
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "preset_refs": [
+    "proposal.b1.stepped_motion"
+   ],
+   "without_preset": [
+    "tech.layer_parallax",
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "observation": "F996の上空からF1003で甲板に到達。F1006〜1017は波に船体が沈み、F1018で白い縁が左右へ離れる。奇数コマの変化量が極小。",
+   "interaction": "低い更新頻度の着地を前景で短く覆い、再出現時の沈み込みから重量を想像させる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "手前の稜線",
+     "荷物と台",
+     "奥の稜線"
+    ],
+    "steps": [
+     "AEで荷物をF0〜12に70px落下、台をF12〜18に9px沈める。",
+     "荷物と台にPosterize Time 12。前景と奥を別の速度で横移動。",
+     "F12〜15だけ前景が台を覆い、F22に水平へ戻す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "切り絵の着地",
+   "exclude": "接触点が説明の主役",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "遮蔽開始だけF12対F16。重さと接触の把握を別々に評価。",
+   "source_ids": [
+    "recipe:RZPOe63cjgY",
+    "metrics:combo.p2s.05"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "コマ落としモーション",
+    "多層パララックス",
+    "前景オブジェクト遮蔽ワイプ",
+    "切り絵の着地"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.06",
+   "status": "candidate",
+   "verified": false,
+   "title": "めくりが終わるたびに形だけを更新する",
+   "video_id": "vpyeQeTDGFA",
+   "rating": "S",
+   "source_title": "Honda \"Paper\" by PES | Emmy Nominated Commercial",
+   "source": {
+    "video_id": "vpyeQeTDGFA",
+    "title": "Honda \"Paper\" by PES | Emmy Nominated Commercial",
+    "rating": "S",
+    "time_window_sec": [
+     35.4520833,
+     37.9545833
+    ],
+    "frame_window": [
+     850,
+     909
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    35.4520833,
+    37.9545833
+   ],
+   "frame_window": [
+    850,
+    909
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_card_flip",
+    "tech.live_foreground_wipe_reveal",
+    "tech.live_action_match_cut"
+   ],
+   "preset_refs": [
+    "proposal.b2.space_3d_card_flip",
+    "proposal.b2.live_action_match_cut"
+   ],
+   "without_preset": [
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "observation": "F860→861、868→869、892→893に紙端と影が移り、中央の車体が入れ替わる。背景の手と紙の縁は残る。",
+   "interaction": "紙の表裏が同時に見える瞬間に輪郭の基準点を一致させると、別物をひとつの変化として追える。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "紙端",
+     "表と裏",
+     "接地影",
+     "台紙"
+    ],
+    "steps": [
+     "AEで自作の椅子3種の脚を同じ座標に固定。",
+     "上端を軸に3D紙を8fごとにめくり、紙端が脚に重なるF8・16で次の面へ切替。",
+     "影は紙の角度に連動、手前の面だけが奥を隠す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "形状の変遷",
+   "exclude": "サイズ比較で倍率の固定が必要な図",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP03"
+   ],
+   "ab_test": "交換時刻だけ遮蔽中央対2f後。連続した変形に感じるか比較。",
+   "source_ids": [
+    "recipe:vpyeQeTDGFA",
+    "metrics:combo.p2s.06"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D カード・フリップ転換",
+    "前景オブジェクト遮蔽ワイプ",
+    "アクションつなぎ・モーションマッチカット",
+    "形状の変遷"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.07",
+   "status": "candidate",
+   "verified": false,
+   "title": "枠を残し明暗だけ先に反転する",
+   "video_id": "fzRWpcvPJYo",
+   "rating": "S",
+   "source_title": "magic number / 初音ミク",
+   "source": {
+    "video_id": "fzRWpcvPJYo",
+    "title": "magic number / 初音ミク",
+    "rating": "S",
+    "time_window_sec": [
+     0.9,
+     3.2666667
+    ],
+    "frame_window": [
+     27,
+     97
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    0.9,
+    3.2666667
+   ],
+   "frame_window": [
+    27,
+    97
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.color_part_color_monochrome",
+    "tech.live_smash_cut_contrast",
+    "tech.beat_pulse"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_smash_cut_contrast",
+    "proposal.b1.beat_pulse"
+   ],
+   "without_preset": [
+    "tech.color_part_color_monochrome"
+   ],
+   "observation": "F28・58・88に30f間隔で画面が変わる。赤い枠が明暗両側をつなぐ。初回F28の音声はほぼ無信号でF32に急増。",
+   "interaction": "色の目印を残して背景の極性を切り替え、画の出現と音の到着を二つの出来事に分ける。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "色枠",
+     "明暗2面",
+     "記号",
+     "打音"
+    ],
+    "steps": [
+     "AEの30fpsで抽象記号と朱色の矩形を分離。F0・30・60に白黒面を切り替える。",
+     "枠は同位置、線幅4px。記号は打音で104→100%へ4fで戻す。",
+     "比較時は映像を固定し、独立した初回クリックの位置だけを動かす。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "タイトルの冒頭",
+   "exclude": "反転の反復を避ける媒体",
+   "anti_pattern_ids": [
+    "AP05",
+    "AP06"
+   ],
+   "ab_test": "初回クリックだけF0対F4。視覚の先行と同期感を評価。",
+   "source_ids": [
+    "recipe:fzRWpcvPJYo",
+    "metrics:combo.p2s.07"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "パートカラー・特定色域強調モノクロ",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "ビート同期パルス",
+    "タイトルの冒頭"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.08",
+   "status": "candidate",
+   "verified": false,
+   "title": "めくる面の奥で一文字だけ先に読む",
+   "video_id": "vS6wzjpCvec",
+   "rating": "S",
+   "source_title": "サカナクション - アルクアラウンド（MUSIC VIDEO） -BEST ALBUM「魚図鑑」(3/28release)-",
+   "source": {
+    "video_id": "vS6wzjpCvec",
+    "title": "サカナクション - アルクアラウンド（MUSIC VIDEO） -BEST ALBUM「魚図鑑」(3/28release)-",
+    "rating": "S",
+    "time_window_sec": [
+     134.6345,
+     136.7366
+    ],
+    "frame_window": [
+     4035,
+     4097
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    134.6345,
+    136.7366
+   ],
+   "frame_window": [
+    4035,
+    4097
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.cam_rack_focus_dof",
+    "tech.char_stagger",
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "preset_refs": [
+    "proposal.b2.cam_rack_focus_dof",
+    "proposal.b1.char_stagger"
+   ],
+   "without_preset": [
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "observation": "F4046では左下を白い面が横切る。F4056〜4075で中央の大きな字が周囲より濃く読め、F4078から画がばらける。",
+   "interaction": "前景の紙が抜ける位置と合焦帯を重ね、実写空間の余白を読み順に変換する。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "手前紙",
+     "中央字",
+     "周囲字",
+     "背景"
+    ],
+    "steps": [
+     "AEで実写に見立てた暗い台と白い3D紙を配置。",
+     "中央字をF8、周囲をF12から露出。手前紙はF6〜14で下へ抜く。",
+     "中央のぼけをF6〜10で6→0px、周囲はF14まで3px保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "短い展示タイトル",
+   "exclude": "長文や小さな注釈",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP05"
+   ],
+   "ab_test": "中央合焦の完了だけF10対F16。最初に読める字を記録。",
+   "source_ids": [
+    "recipe:vS6wzjpCvec",
+    "metrics:combo.p2s.08"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声"
+   ],
+   "tags": [
+    "ラックフォーカス（被写界深度送り）",
+    "一文字ずつの連鎖出現",
+    "前景オブジェクト遮蔽ワイプ",
+    "短い展示タイトル"
+   ]
+  }
+ ]
+}

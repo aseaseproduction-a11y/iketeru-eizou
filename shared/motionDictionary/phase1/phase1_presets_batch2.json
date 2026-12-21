@@ -1,0 +1,1505 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "units": "24fps、相対F0起点、pxは320幅、Yは8bit換算。音量は素材基準の相対ゲイン。holdは切替イベントのみ。",
+ "curves": {
+  "snap80": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 80
+  },
+  "snap82": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 82
+  },
+  "snap83": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 83
+  },
+  "snap84": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 84
+  },
+  "snap85": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 85
+  },
+  "snap86": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 86
+  },
+  "snap87": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 87
+  },
+  "hold": {
+   "interpolation": "HOLD",
+   "scope": "更新時刻のみ。展開量・移動の原曲線は連続"
+  }
+ },
+ "evidence": {
+  "PRO30": {
+   "projects": 30,
+   "layers": 15780,
+   "comps": 1938,
+   "layers_0_effects": 11076,
+   "layers_1_to_2_effects": 3917,
+   "layers_3_plus_effects": 787,
+   "total_segments": 22480,
+   "linear": 7376,
+   "bezier": 14897,
+   "hold": 207,
+   "bezier_strong_70_100": 313,
+   "fx_listed": {
+    "Fill": 2410,
+    "Drop Shadow": 684,
+    "Turbulent Displace": 110,
+    "Shift Channels": 43,
+    "Linear Wipe": 13,
+    "Posterize Time": 112,
+    "Tint": 200,
+    "Lumetri": 9,
+    "CurvesCustom": 59,
+    "Slider Control": 783,
+    "Tritone": 4,
+    "Glo2": 25,
+    "Noise2": 28
+   }
+  },
+  "G18": {
+   "total_comps": 3098,
+   "total_layers": 28707,
+   "total_segments": 4587,
+   "total_expressions": 6644,
+   "total_3d_layers": 23,
+   "total_adj_layers": 49,
+   "avg_within_2fx_pct": 92.6,
+   "avg_ease_median_pct": 81.9,
+   "projects": 18,
+   "fx_listed": {
+    "Fill": 908,
+    "Drop Shadow": 1180,
+    "Turbulent Displace": 961,
+    "Shift Channels": 267,
+    "Linear Wipe": 173,
+    "Lumetri": 745,
+    "CurvesCustom": 1106,
+    "Slider Control": 1031,
+    "Tritone": 1259,
+    "Glo2": 682,
+    "Noise2": 337
+   },
+   "positive_median_count": 4,
+   "weighted_le2_pct": 94.41,
+   "same_project_top_lists": [
+    {
+     "fx": [
+      "Turbulent Displace",
+      "Posterize Time"
+     ],
+     "projects": 1
+    },
+    {
+     "fx": [
+      "Shift Channels",
+      "Turbulent Displace"
+     ],
+     "projects": 1
+    },
+    {
+     "fx": [
+      "Linear Wipe",
+      "Drop Shadow"
+     ],
+     "projects": 0
+    },
+    {
+     "fx": [
+      "Slider Control",
+      "Fill"
+     ],
+     "projects": 3
+    },
+    {
+     "fx": [
+      "CurvesCustom",
+      "Tritone"
+     ],
+     "projects": 2
+    }
+   ]
+  },
+  "rules": {
+   "bibi-003": "ローカル軸で移動",
+   "bibi-012": "焦点面を距離で追う",
+   "bibi-034": "発光とにじみを分離",
+   "hikari-001": "半影の幅",
+   "hikari-004": "硬い光と低照度",
+   "hikari-009": "逆光で輪郭分離",
+   "hikari-019": "寒暖光の対置",
+   "hikari-021": "影に階調を残す",
+   "colhb-026": "色差を局所化",
+   "colhb-033": "部分補正の境界をぼかす",
+   "colhb-047": "明暗から先に合わせる",
+   "colhb-049": "粒状感を合わせる",
+   "ae-fx-043": "合成画の粒を照合",
+   "ae-fx-021": "明部のみ抽出",
+   "ae-fx-023": "マットの寸法を照合",
+   "eiga60-033": "主題をぼけから分離",
+   "eiga60-034": "目への合焦",
+   "eiga60-047": "動きの途中で接続",
+   "kozu-hosoku-013": "向きを揃えて関係を結ぶ",
+   "matamitai-045": "ショットの目的を絞る",
+   "vgt22-snd-020": "不自然な無音化を避ける",
+   "vgt22-snd-021": "拍の表裏を使い分ける",
+   "vgt22-snd-028": "環境音で場面を示す",
+   "eom2-015": "大きな軌跡から設計",
+   "eng-design-025": "揃え位置を固定"
+  },
+  "boundary": "FXは掲載リストの合計。同案件内の併記から同層の順序は断定しない。全設定値と連携順序は検証前の設計案。"
+ },
+ "presets": [
+  {
+   "preset_id": "proposal.b2.cam_dolly_push",
+   "technique_id": "tech.cam_dolly_push",
+   "title": "ドリー・プッシュイン",
+   "old": {
+    "summary": "duration_f=45、intensity=100、fov_deg=35 ／ 認定版 preset.cam_dolly_push.ae3d_35mm 30fps 60f（別設定）",
+    "verified_presets": [
+     "preset.cam_dolly_push.ae3d_35mm"
+    ],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "duration_f": 45,
+      "intensity": 100,
+      "fov_deg": 35
+     }
+    ]
+   },
+   "reason": "画角を保ち奥行きの差で寄る",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 35,
+    "controls": {
+     "fov_deg": 35,
+     "camera_forward_px": [
+      [
+       0,
+       0
+      ],
+      [
+       28,
+       36
+      ]
+     ],
+     "subject_depth_px": 480
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "カメラ",
+      "fx": []
+     },
+     {
+      "role": "被写体",
+      "fx": []
+     },
+     {
+      "role": "遠景",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "正面の注目点を絞る",
+   "exclude": "手前が画角外に出る接写",
+   "tags": [
+    "ドリー・プッシュイン",
+    "cam_dolly_push",
+    "正面の注目点を絞る"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP01",
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "bibi-003",
+    "eom2-015"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.space_3d_card_flip",
+   "technique_id": "tech.space_3d_card_flip",
+   "title": "3D カード・フリップ転換",
+   "old": {
+    "summary": "duration_f=20、intensity=100、fov_deg=45",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "duration_f": 20,
+      "intensity": 100,
+      "fov_deg": 45
+     }
+    ]
+   },
+   "reason": "中心軸を共有して側面の二重像を防ぐ",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "y_deg": [
+      [
+       2,
+       0
+      ],
+      [
+       18,
+       180
+      ]
+     ],
+     "back_y_deg": 180,
+     "anchor": "center",
+     "visibility": "法線と視線の内積で表裏を切替。切替Fは実際の90度交差を優先"
+    },
+    "curve": "snap84",
+    "layers_top_down": [
+     {
+      "role": "回転ヌル",
+      "fx": []
+     },
+     {
+      "role": "表",
+      "fx": []
+     },
+     {
+      "role": "裏",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "表裏で情報を対比",
+   "exclude": "細字を回転中に読む場面",
+   "tags": [
+    "3D カード・フリップ転換",
+    "space_3d_card_flip",
+    "表裏で情報を対比"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "bibi-003",
+    "matamitai-045"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.cam_rack_focus_dof",
+   "technique_id": "tech.cam_rack_focus_dof",
+   "title": "ラックフォーカス（被写界深度送り）",
+   "old": {
+    "summary": "duration_f=28、intensity=100、fov_deg=35",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "duration_f": 28,
+      "intensity": 100,
+      "fov_deg": 35
+     }
+    ]
+   },
+   "reason": "焦点距離の送り先を二面に固定",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "focus_px": [
+      [
+       6,
+       540
+      ],
+      [
+       14,
+       360
+      ]
+     ],
+     "aperture_px": 24,
+     "blur_pct": 100,
+     "fov_deg": 35
+    },
+    "curve": "snap83",
+    "layers_top_down": [
+     {
+      "role": "カメラ",
+      "fx": []
+     },
+     {
+      "role": "近景",
+      "fx": []
+     },
+     {
+      "role": "遠景",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "奥から手元へ誘導",
+   "exclude": "前後の文字を同時に読む",
+   "tags": [
+    "ラックフォーカス（被写界深度送り）",
+    "cam_rack_focus_dof",
+    "奥から手元へ誘導"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "bibi-012",
+    "eiga60-034"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.light_cinematic_rim",
+   "technique_id": "tech.light_cinematic_rim",
+   "title": "シネマティック・エッジリムライト",
+   "old": {
+    "summary": "kelvin=3800、intensity=135、roughness=25",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 3800,
+      "intensity": 135,
+      "roughness": 25
+     }
+    ]
+   },
+   "reason": "背景から片側の輪郭だけを分離",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "edge_px": 3,
+     "feather_px": 1,
+     "opacity_pct": [
+      [
+       2,
+       0
+      ],
+      [
+       12,
+       42
+      ]
+     ],
+     "side": "左奥"
+    },
+    "curve": "snap80",
+    "layers_top_down": [
+     {
+      "role": "縁マット",
+      "fx": []
+     },
+     {
+      "role": "暖色リム",
+      "fx": [
+       "Tint",
+       "Curves"
+      ]
+     },
+     {
+      "role": "被写体",
+      "fx": []
+     },
+     {
+      "role": "背景",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Tint",
+     "Curves"
+    ]
+   },
+   "apply": "逆光で暗い主役",
+   "exclude": "両側の輪郭が同じ強さ",
+   "tags": [
+    "シネマティック・エッジリムライト",
+    "light_cinematic_rim",
+    "逆光で暗い主役",
+    "Tint",
+    "Curves"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-009",
+    "colhb-033"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.light_neon_cyber_bloom",
+   "technique_id": "tech.light_neon_cyber_bloom",
+   "title": "ネオン・デュアルカラーブルーム",
+   "old": {
+    "summary": "kelvin=8500、intensity=145、roughness=20",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 8500,
+      "intensity": 145,
+      "roughness": 20
+     }
+    ]
+   },
+   "reason": "芯を別に保持し暗部への漏れを抑える",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "core_px": 4,
+     "threshold_pct": 75,
+     "radius_px": 6,
+     "glow_intensity": 0.6,
+     "add_pct": [
+      [
+       0,
+       0
+      ],
+      [
+       10,
+       35
+      ]
+     ]
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "芯",
+      "fx": []
+     },
+     {
+      "role": "明部複製",
+      "fx": [
+       "Extract",
+       "Glow"
+      ]
+     },
+     {
+      "role": "海",
+      "fx": [
+       "Curves"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Extract",
+     "Glow",
+     "Curves"
+    ]
+   },
+   "apply": "近接した発光線",
+   "exclude": "霧の均一な拡散",
+   "tags": [
+    "ネオン・デュアルカラーブルーム",
+    "light_neon_cyber_bloom",
+    "近接した発光線",
+    "Extract",
+    "Glow",
+    "Curves"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "ae-fx-021",
+    "bibi-034"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.light_film_halation",
+   "technique_id": "tech.light_film_halation",
+   "title": "フィルム・ハレーション ＆ グレイン",
+   "old": {
+    "summary": "kelvin=4400、intensity=95、roughness=60",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 4400,
+      "intensity": 95,
+      "roughness": 60
+     }
+    ]
+   },
+   "reason": "にじみと粒子を独立調整",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "highlight_min_y": 195,
+     "blur_px": 3,
+     "add_pct": 14,
+     "mono_noise_pct": 1.2
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "粒子",
+      "fx": [
+       "Noise"
+      ]
+     },
+     {
+      "role": "明部",
+      "fx": [
+       "Extract",
+       "Fast Box Blur"
+      ]
+     },
+     {
+      "role": "元画",
+      "fx": [
+       "Curves"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Noise",
+     "Extract",
+     "Fast Box Blur",
+     "Curves"
+    ]
+   },
+   "apply": "実写と合成面の粒状感調整",
+   "exclude": "既に圧縮ノイズの強い画",
+   "tags": [
+    "フィルム・ハレーション ＆ グレイン",
+    "light_film_halation",
+    "実写と合成面の粒状感調整",
+    "Noise",
+    "Extract",
+    "Fast Box Blur",
+    "Curves"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "colhb-049",
+    "ae-fx-043"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.light_noir_hard_shadow",
+   "technique_id": "tech.light_noir_hard_shadow",
+   "title": "ハードシャドウ・ブラインド遮蔽",
+   "old": {
+    "summary": "kelvin=5200、intensity=130、roughness=40",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 5200,
+      "intensity": 130,
+      "roughness": 40
+     }
+    ]
+   },
+   "reason": "本影にも階調を残す",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "shadow_edge_x_px": [
+      [
+       2,
+       0
+      ],
+      [
+       18,
+       275
+      ]
+     ],
+     "penumbra_px": 3,
+     "black_floor_y": 12
+    },
+    "curve": "snap85",
+    "layers_top_down": [
+     {
+      "role": "遮光マット",
+      "fx": []
+     },
+     {
+      "role": "暗部",
+      "fx": [
+       "Curves"
+      ]
+     },
+     {
+      "role": "元画",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Curves"
+    ]
+   },
+   "apply": "光の残る側へ誘導",
+   "exclude": "両側の文字を読ませる",
+   "tags": [
+    "ハードシャドウ・ブラインド遮蔽",
+    "light_noir_hard_shadow",
+    "光の残る側へ誘導",
+    "Curves"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-001",
+    "hikari-004",
+    "hikari-021"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.light_duotone_cross",
+   "technique_id": "tech.light_duotone_cross",
+   "title": "補色クロスライト（ティール＆オレンジ）",
+   "old": {
+    "summary": "kelvin=4200、intensity=115、roughness=30",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 4200,
+      "intensity": 115,
+      "roughness": 30
+     }
+    ]
+   },
+   "reason": "補色照明を二面の着色で近似",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "cold_rgb": [
+      23,
+      74,
+      87
+     ],
+     "warm_rgb": [
+      238,
+      156,
+      85
+     ],
+     "mix_pct": 58,
+     "split_x_px": 160,
+     "feather_px": 32
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "左マット",
+      "fx": []
+     },
+     {
+      "role": "寒色",
+      "fx": [
+       "Tint"
+      ]
+     },
+     {
+      "role": "暖色",
+      "fx": [
+       "Tint"
+      ]
+     },
+     {
+      "role": "原画",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Tint"
+    ]
+   },
+   "apply": "二つの領域の対比",
+   "exclude": "現物の色合わせ",
+   "tags": [
+    "補色クロスライト（ティール＆オレンジ）",
+    "light_duotone_cross",
+    "二つの領域の対比",
+    "Tint"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-019",
+    "colhb-026"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.live_shallow_dof_isolation",
+   "technique_id": "tech.live_shallow_dof_isolation",
+   "title": "浅被写界深度・前ボケ主題分離",
+   "old": {
+    "summary": "intensity=100、fov_deg=24、kelvin=5600、roughness=30",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 100,
+      "fov_deg": 24,
+      "kelvin": 5600,
+      "roughness": 30
+     }
+    ]
+   },
+   "reason": "前景と背景のぼけ量を分ける",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "near_blur_px": 9,
+     "far_blur_px": 4,
+     "subject_blur_px": 0,
+     "matte_expand_px": 2
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "前景",
+      "fx": [
+       "Camera Lens Blur"
+      ]
+     },
+     {
+      "role": "主役",
+      "fx": []
+     },
+     {
+      "role": "背景",
+      "fx": [
+       "Camera Lens Blur"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Camera Lens Blur"
+    ]
+   },
+   "apply": "目に合焦した人物",
+   "exclude": "髪の境界が分離できない素材",
+   "tags": [
+    "浅被写界深度・前ボケ主題分離",
+    "live_shallow_dof_isolation",
+    "目に合焦した人物",
+    "Camera Lens Blur"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eiga60-033",
+    "eiga60-034"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.live_action_match_cut",
+   "technique_id": "tech.live_action_match_cut",
+   "title": "アクションつなぎ・モーションマッチカット",
+   "old": {
+    "summary": "intensity=100、fov_deg=35、kelvin=5600、roughness=30",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 100,
+      "fov_deg": 35,
+      "kelvin": 5600,
+      "roughness": 30
+     }
+    ]
+   },
+   "reason": "切替を跨ぐ3fずつの速度を合わせる",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "cut_f": 12,
+     "anchor_px": [
+      134,
+      82
+     ],
+     "max_error_px": 4,
+     "travel_px_f": [
+      6,
+      1
+     ],
+     "window_f": 3
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "後カット",
+      "fx": []
+     },
+     {
+      "role": "前カット",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "同方向に振り抜く動作",
+   "exclude": "逆向きの運動",
+   "tags": [
+    "アクションつなぎ・モーションマッチカット",
+    "live_action_match_cut",
+    "同方向に振り抜く動作"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eiga60-047",
+    "kozu-hosoku-013"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.live_j_l_cut_audio_bridge",
+   "technique_id": "tech.live_j_l_cut_audio_bridge",
+   "title": "Jカット / Lカット（音声先行・残響つなぎ）",
+   "old": {
+    "summary": "intensity=100、fov_deg=35、kelvin=5600、roughness=30",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 100,
+      "fov_deg": 35,
+      "kelvin": 5600,
+      "roughness": 30
+     }
+    ]
+   },
+   "reason": "次音の先行と前音の余韻を別トラックにする",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "cut_f": 12,
+     "next_audio_in_f": 8,
+     "prev_audio_out_exclusive_f": 15,
+     "fade_f": 2
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "次環境音",
+      "fx": []
+     },
+     {
+      "role": "前環境音",
+      "fx": []
+     },
+     {
+      "role": "後画",
+      "fx": []
+     },
+     {
+      "role": "前画",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "音で場所の変化を予告",
+   "exclude": "台詞同士の重複",
+   "tags": [
+    "Jカット / Lカット（音声先行・残響つなぎ）",
+    "live_j_l_cut_audio_bridge",
+    "音で場所の変化を予告"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-028",
+    "matamitai-045"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.live_smash_cut_contrast",
+   "technique_id": "tech.live_smash_cut_contrast",
+   "title": "スマッシュカット（静⇄動・暗⇄明 急転換）",
+   "old": {
+    "summary": "intensity=135、fov_deg=35、kelvin=5600、roughness=30",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 135,
+      "fov_deg": 35,
+      "kelvin": 5600,
+      "roughness": 30
+     }
+    ]
+   },
+   "reason": "明暗を反転して同じ位置へ着地",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "cut_f": 12,
+     "median_y_before": 42,
+     "median_y_after": 155,
+     "anchor_px": [
+      160,
+      102
+     ],
+     "crossfade_f": 0
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "後画",
+      "fx": [
+       "Curves"
+      ]
+     },
+     {
+      "role": "前画",
+      "fx": [
+       "Curves"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Curves"
+    ]
+   },
+   "apply": "静から動へ一度の急転",
+   "exclude": "連続した強い点滅",
+   "tags": [
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "live_smash_cut_contrast",
+    "静から動へ一度の急転",
+    "Curves"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "hikari-021",
+    "colhb-047"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.color_teal_orange_cinema",
+   "technique_id": "tech.color_teal_orange_cinema",
+   "title": "ティール＆オレンジ・シネマ配色",
+   "old": {
+    "summary": "kelvin=4600、intensity=115、roughness=35、fov_deg=35 ／ 認定版 preset.color_teal_orange.resolve_8node 30fps 159f（別設定）",
+    "verified_presets": [
+     "preset.color_teal_orange.resolve_8node"
+    ],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "kelvin": 4600,
+      "intensity": 115,
+      "roughness": 35,
+      "fov_deg": 35
+     }
+    ]
+   },
+   "reason": "明暗を合わせてから寒暖を分ける",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "shadow_rgb": [
+      18,
+      52,
+      61
+     ],
+     "midtone_rgb": [
+      133,
+      126,
+      117
+     ],
+     "highlight_rgb": [
+      240,
+      182,
+      125
+     ],
+     "mix_pct": 25,
+     "skin_protect_pct": 100
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "肌の原画マット",
+      "fx": []
+     },
+     {
+      "role": "調整",
+      "fx": [
+       "Tritone",
+       "Curves"
+      ]
+     },
+     {
+      "role": "色合わせ",
+      "fx": [
+       "Lumetri Color"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Tritone",
+     "Curves",
+     "Lumetri Color"
+    ]
+   },
+   "apply": "夜景の人物",
+   "exclude": "色指定のある物撮り",
+   "tags": [
+    "ティール＆オレンジ・シネマ配色",
+    "color_teal_orange_cinema",
+    "夜景の人物",
+    "Tritone",
+    "Curves",
+    "Lumetri Color"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "colhb-047",
+    "colhb-026"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.audio_whoosh_impact_sync",
+   "technique_id": "tech.audio_whoosh_impact_sync",
+   "title": "ウッシュ → インパクト着地同期",
+   "old": {
+    "summary": "intensity=115、kelvin=5600、roughness=30、fov_deg=35",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 115,
+      "kelvin": 5600,
+      "roughness": 30,
+      "fov_deg": 35
+     }
+    ]
+   },
+   "reason": "予告音と着地音を分離",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 23,
+    "controls": {
+     "impact_f": 12,
+     "whoosh_in_f": 10,
+     "whoosh_gain_db": -9,
+     "hit_gain_db": -6,
+     "sample_rate_hz": 48000
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "衝撃SE",
+      "fx": []
+     },
+     {
+      "role": "風切りSE",
+      "fx": []
+     },
+     {
+      "role": "カット",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "短い動作の着地",
+   "exclude": "子音と衝突する強拍",
+   "tags": [
+    "ウッシュ → インパクト着地同期",
+    "audio_whoosh_impact_sync",
+    "短い動作の着地"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-021",
+    "eom2-015"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  },
+  {
+   "preset_id": "proposal.b2.audio_riser_silence_drop",
+   "technique_id": "tech.audio_riser_silence_drop",
+   "title": "ライザー上昇 → 瞬間無音 → ドロップ",
+   "old": {
+    "summary": "intensity=130、kelvin=5600、roughness=30、fov_deg=35",
+    "verified_presets": [],
+    "source": "extended_domains.json",
+    "values": [
+     {
+      "intensity": 130,
+      "kelvin": 5600,
+      "roughness": 30,
+      "fov_deg": 35
+     }
+    ]
+   },
+   "reason": "音楽と上昇音だけを4f抜く。上昇は線形",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 35,
+    "controls": {
+     "rise_f": [
+      0,
+      15
+     ],
+     "gain_db": [
+      -24,
+      -6
+     ],
+     "fade_out_f": 1,
+     "mute_half_open_f": [
+      16,
+      20
+     ],
+     "drop_f": 20
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "着地音",
+      "fx": []
+     },
+     {
+      "role": "上昇音",
+      "fx": []
+     },
+     {
+      "role": "音楽",
+      "fx": []
+     },
+     {
+      "role": "環境音",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "章の転換",
+   "exclude": "台詞や環境音まで断絶",
+   "tags": [
+    "ライザー上昇 → 瞬間無音 → ドロップ",
+    "audio_riser_silence_drop",
+    "章の転換"
+   ],
+   "status": "candidate",
+   "verified": false,
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-020",
+    "vgt22-snd-021"
+   ],
+   "unmeasured": [
+    "AE実機一致・FX同層順序",
+    "映像の視認性と選好",
+    "音声の聴感・同期・ピーク",
+    "設定値の効果量"
+   ]
+  }
+ ],
+ "inventory": [
+  {
+   "id": "preset.overshoot_pop_in.standard_127",
+   "tech": "tech.overshoot_pop_in",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.overshoot_pop_in.extreme_168",
+   "tech": "tech.overshoot_pop_in",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.stripe_wipe.rotating_shutter",
+   "tech": "tech.stripe_wipe",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.cam_dolly_push.ae3d_35mm",
+   "tech": "tech.cam_dolly_push",
+   "handling": "候補併記"
+  },
+  {
+   "id": "preset.color_teal_orange.resolve_8node",
+   "tech": "tech.color_teal_orange_cinema",
+   "handling": "候補併記"
+  },
+  {
+   "id": "preset.live_speed_ramp.fast380_slow30",
+   "tech": "tech.live_speed_ramp",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.audio_case_e.duck_whoosh_14lufs",
+   "tech": "tech.audio_bgm_ducking_voice",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.char_stagger.accel_decel_18f",
+   "tech": "tech.char_stagger",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.text_mask_slide.fixed_matte_7f",
+   "tech": "tech.text_mask_slide",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.tracking_spread.center_contract_54f",
+   "tech": "tech.tracking_spread",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.snap_slide.easeout_12f",
+   "tech": "tech.snap_slide",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.impact_punch.scale_rot_10f",
+   "tech": "tech.impact_punch",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.line_draw.trim_18f",
+   "tech": "tech.line_draw",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.beat_pulse.bpm120_4beat",
+   "tech": "tech.beat_pulse",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.panel_expand.ui_card_16f",
+   "tech": "tech.panel_expand",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.card_cascade.stagger4f_3cards",
+   "tech": "tech.card_cascade",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.whip_pan.horizontal_blur_10f",
+   "tech": "tech.whip_pan",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.radial_burst.trim8ray_14f",
+   "tech": "tech.radial_burst",
+   "handling": "維持"
+  }
+ ]
+}

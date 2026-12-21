@@ -1,3 +1,11 @@
+import {Proposal} from "./PhaseShelf";
+import {dart, dartDeck, DartPanel} from "./DartPanel";
+import {press, pressDeck, PressPanel} from "./PressPanel";
+import {drift, driftDeck, DriftPanel} from "./DriftPanel";
+import {silk, silkDeck, SilkPanel} from "./SilkPanel";
+import {orchard, orchardDeck, OrchardPanel} from "./OrchardPanel";
+import {deck, vault, VaultPanel} from "./VaultPanel";
+import { useImpactReady } from "./MotionPreviewCanvas";
 import React, { useEffect, useRef, useState } from "react";
 import {
   X,
@@ -52,6 +60,7 @@ import YouTubeSegmentLoopEmbed, {
 } from "./YouTubeSegmentLoopEmbed";
 
 interface MotionDetailModalProps {
+  switchImpact?: (id: string) => void;
   card: MotionCardItem | null;
   onClose: () => void;
   onAddToTray: (card: MotionCardItem, role: TrayRole) => void;
@@ -581,6 +590,7 @@ function PilotClipPlayer({
 }
 
 export default function MotionDetailModal({
+  switchImpact,
   card,
   onClose,
   onAddToTray,
@@ -589,6 +599,23 @@ export default function MotionDetailModal({
   onOpenVideoModal,
 }: MotionDetailModalProps) {
   const [playing, setPlaying] = useState(true);
+  const [bits, changeBits] = useState(0);
+  const [legacyMode, showLegacy] = useState(false);
+  const letter = card?.id === "tech.tracking_spread" ? "forma" : card?.id === "tech.text_echo" ? "rush" : undefined;
+  const harbor=card?.id==="tech.cam_rack_focus_dof";
+  const isVault=card?.id===vault.tech;
+  const isOrchard=card?.id===orchard.tech;
+  const isSilk=card?.id===silk.tech; const isDrift=card?.id===drift.tech; const isPress=card?.id===press.tech; const isDart=card?.id===dart.tech; const customDeck=isVault || isOrchard || isSilk || isDrift || isPress || isDart;
+  const activeDeck=isDart?dartDeck:isPress?pressDeck:isDrift?driftDeck:isSilk?silkDeck:isOrchard?orchardDeck:deck;
+  const useDeck=customDeck && !legacyMode;
+  const rate=useDeck?activeDeck.fps:PREVIEW_FPS;
+  const count=useDeck?activeDeck.count:PREVIEW_TOTAL_FRAMES;
+  const last=count-1;
+  const hit = isDart ? "B430" : isPress ? "D766" : isDrift ? "A757" : isSilk ? "Y278" : isOrchard ? "S423" : isVault ? "T204" : harbor ? "harbor" : card?.id === "tech.impact_punch" ? "punch" : card?.id === "tech.shake_hit" ? "shake" : undefined;
+  const isForma = letter === "forma";
+  const initial = isForma ? 18.5 : 3;
+  const [adjust, tune] = useState<number | null>(null);
+  const isPassage = !!card && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut"].includes(card.id);
   const [speed, setSpeed] = useState<number>(1);
   const [manualFrame, setManualFrame] = useState<number | null>(null);
   const [currentFrame, setCurrentFrame] = useState<number>(0);
@@ -667,9 +694,11 @@ export default function MotionDetailModal({
   useEffect(() => {
     if (!card) return;
     setSelectedRole(card.tray_roles[0] ?? "IN");
-    setPlaying(true);
-    setManualFrame(null);
-    setSpeed(1);
+    if (!hit) {
+      setPlaying(true);
+      setManualFrame(null);
+      setSpeed(1);changeBits(0);showLegacy(false);
+    }
     setActiveTab("recipe");
     setShowRejectedSamples(false);
     setLabParams(card.labDefaults);
@@ -681,25 +710,52 @@ export default function MotionDetailModal({
     if (!card) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (hit && e.target instanceof HTMLInputElement) return;
       if (e.key === "ArrowRight") {
         setPlaying(false);
-        setManualFrame((prev) => ((prev ?? currentFrame) + 1) % PREVIEW_TOTAL_FRAMES);
+        setManualFrame((prev) => hit ? Math.min(last,(prev ?? currentFrame)+1) : ((prev ?? currentFrame) + 1) % PREVIEW_TOTAL_FRAMES);
       }
       if (e.key === "ArrowLeft") {
         setPlaying(false);
-        setManualFrame((prev) => ((prev ?? currentFrame) - 1 + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES);
+        setManualFrame((prev) => hit ? Math.max(0,(prev ?? currentFrame)-1) : ((prev ?? currentFrame) - 1 + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [card, currentFrame, onClose]);
+  }, [card, currentFrame, onClose, last, hit]);
 
+  // Manual frame drives both renderers. A new replay begins only after an explicit action.
+  const inPair = !!hit;
+  const status = useImpactReady(inPair,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart);
+  const [restart, bump] = useState(0);
+  useEffect(() => {
+    if (status!=="ready" || !inPair || !playing || manualFrame !== null) return;
+    const origin = performance.now();
+    const first = currentFrame;
+    let token = 0;
+    function advance(now: number) {
+      const f = first + Math.floor(Math.max(0,now-origin)*rate*speed/1000);
+      setCurrentFrame(Math.min(f,last));
+      if (f >= count) {setPlaying(false);setManualFrame(last);return;}
+      token=requestAnimationFrame(advance);
+    }
+    token=requestAnimationFrame(advance);
+    return () => cancelAnimationFrame(token);
+  }, [inPair, playing, manualFrame, speed, restart, status, count, rate, last]);
   if (!card) return null;
 
   const displayFrame = manualFrame ?? currentFrame;
+  const freezeAt = (n: number) => { setPlaying(false); setManualFrame(n); };
+  const playOnce = (fromStart=false) => {
+    if (hit) {setCurrentFrame(fromStart || displayFrame===last ? 0 : displayFrame);bump(i=>i+1);}
+    setManualFrame(null);setPlaying(true);
+  };
+  const value = adjust ?? initial;
+  const points = isForma ? [[3, "密"], [34, "開"]] as const : [[16, "追従"], [34, "収束"], [43, "退場"]] as const;
   const added = isInTray(card.id);
 
   const stepAbstractFrame = (delta: number) => {
+    if (hit) return freezeAt(Math.max(0,Math.min(last, displayFrame+delta)));
     setPlaying(false);
     setManualFrame(
       (((manualFrame ?? currentFrame) + delta) % PREVIEW_TOTAL_FRAMES + PREVIEW_TOTAL_FRAMES) %
@@ -709,7 +765,7 @@ export default function MotionDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto ${customDeck ? "bg-[#050508]" : "bg-black/80 backdrop-blur-sm"}`}
       onClick={onClose}
     >
       <div
@@ -717,7 +773,7 @@ export default function MotionDetailModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+        <div className="shrink-0 px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-white/80">
@@ -749,13 +805,13 @@ export default function MotionDetailModal({
         </div>
 
         {/* Scrollable body */}
-        <div className="overflow-y-auto p-5 space-y-5 flex-1"><a className="block text-sm" style={{color:"#ffbe72"}} href={"/studio/?m="+encodeURIComponent(card.id)}>この動きの参考映像とデザイン ↗</a>
+        <div className="min-h-0 overflow-y-auto p-5 space-y-5 flex-1"><a className="block text-sm" style={{color:"#ffbe72"}} href={"/studio/?m="+encodeURIComponent(card.id)}>この動きの参考映像とデザイン ↗</a>
           {/* Interactive abstract preview stage + synced Overhead Schematic + speed/frame scrub */}
           {(() => {
-            const hasOverhead =
+            const hasOverhead = (!harbor && !customDeck || legacyMode) && (
               card.domain === "light_look" ||
               card.domain === "3d_camera" ||
-              card.domain === "live_edit";
+              card.domain === "live_edit");
             const showDual = hasOverhead && stageLayout === "dual";
             const showOverheadOnly = hasOverhead && stageLayout === "overhead";
             return (
@@ -799,7 +855,7 @@ export default function MotionDetailModal({
                     </button>
                   </div>
                   <span className="text-[10px] text-sky-300/80 font-mono">
-                    TOP VIEW 同期中 (f:{String(currentFrame).padStart(2, "0")})
+                    {isPassage && !legacyMode ? "俯瞰は旧版の参考図" : "TOP VIEW 同期中"} (f:{String(isPassage ? displayFrame : currentFrame).padStart(2, "0")})
                   </span>
                 </div>
               )}
@@ -833,13 +889,14 @@ export default function MotionDetailModal({
                   dragRef.current.active = false;
                 }}
               >
-                {card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
-                  <ExtendedDomainCanvas
+                {(harbor || customDeck) && !legacyMode ? <MotionPreviewCanvas key={status} techniqueId={card.id} letter={isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":"harbor"} playing={false} manualFrame={displayFrame}/> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
+                  <ExtendedDomainCanvas key={card.id}
+                    legacy={legacyMode} displayBits={bits}
                     techniqueId={card.id}
                     domain={card.domain}
-                    playing={playing && manualFrame === null}
+                    playing={!harbor && !customDeck && playing && manualFrame === null}
                     playbackRate={speed}
-                    manualFrame={manualFrame}
+                    manualFrame={harbor || customDeck ? displayFrame : manualFrame}
                     onFrameChange={setCurrentFrame}
                     labParams={labParams}
                     backstageView={backstageView}
@@ -849,12 +906,13 @@ export default function MotionDetailModal({
                   />
                 ) : (
                   <MotionPreviewCanvas
+                    letter={letter ?? hit} adjustment={value} original={legacyMode}
                     techniqueId={card.id}
-                    playing={playing && manualFrame === null}
+                    playing={!harbor && !customDeck && playing && manualFrame === null}
                     playbackRate={speed}
-                    manualFrame={manualFrame}
+                    manualFrame={hit ? displayFrame : manualFrame}
                     onFrameChange={setCurrentFrame}
-                    customAsset={{
+                    customAsset={(letter || hit) && !legacyMode ? undefined : {
                       text: customText,
                       image: customLogoImg,
                       accentHex: customAccent,
@@ -863,7 +921,7 @@ export default function MotionDetailModal({
                   />
                 )}
 
-                {card.domain === "3d_camera" && (
+                {card.domain === "3d_camera" && (!harbor && !customDeck || legacyMode) && (
                   <div className="absolute top-2 right-2 flex items-center gap-1 p-0.5 rounded-lg bg-black/75 border border-white/15">
                     <button
                       type="button"
@@ -899,12 +957,44 @@ export default function MotionDetailModal({
               )}
               </div>
 
+              {isDart && <DartPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,dartDeck.count-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {isPress && <PressPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,pressDeck.count-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {isDrift && <DriftPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,driftDeck.count-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {isSilk && <SilkPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,silkDeck.count-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {isOrchard && <OrchardPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,orchardDeck.count-1));showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {isVault && <VaultPanel legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,deck.count-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
+              {harbor && <section data-harbor="" className="rounded-lg border border-white/10 bg-white/[.03] p-3 space-y-2 text-xs">
+<div className="flex items-center justify-between gap-2 flex-wrap">
+<strong>{legacyMode?"旧版　青い板":"HARBOR　先行合焦"} ・ F{displayFrame}</strong>
+<span role="status" className="text-amber-300">{status!=="ready"?(status==="failed"?"画像を読み込めません":"準備中"):displayFrame===last?"F59 終了　次の再生は先頭から":"単発再生 ・ 2秒 / 30fps"}</span></div>
+<div className="flex flex-wrap gap-2">
+<button type="button" data-again="" className="rounded bg-white text-black px-3 py-2" onClick={()=>{setSpeed(1);playOnce(true)}}>先頭から1回再生</button>
+<button type="button" data-old="" aria-pressed={legacyMode} className="rounded bg-white/10 px-3 py-2" onClick={()=>{freezeAt(displayFrame);setStageLayout("camera");setBackstageView(false);showLegacy(!legacyMode)}}>同じコマで{legacyMode?"新版":"旧版"}へ</button>
+</div>
+<div className="flex flex-wrap gap-1">{[28,32,36,40,44].map((n,j)=><button key={n} type="button" data-stop={n} aria-pressed={displayFrame===n} className={displayFrame===n?"rounded bg-amber-300 text-black p-2":"rounded bg-white/10 p-2"} onClick={()=>freezeAt(n)}>F{n} {["中央始動","中央停止","手前合焦","手前始動","手前停止"][j]}</button>)}</div>
+{legacyMode?<p>観察点は新版の時刻です。旧版は透明度で奥行きを示します。</p>:<p>中央の針が止まったら右下の刻印へ。手前の針が回る4コマ前にピントが合います。</p>}
+<p data-optics="" className="text-white/80 leading-relaxed">新版の再現設定　水平35° / F1.6 / 奥・中央・手前 1.35・1.03・0.78m。焦点送り F29→36（7f）、逆距離ベジェ (0.31, 0, 0.86, 1)。図鑑の既定値28fは別設定です。</p>
+</section>}
+
+              <Proposal id={card.id}/>
               {/* Interactive Parameter Lab for 3D, Light/Color, Live-Action & Audio domains */}
-              {card.domain !== "2d_motion" && card.domain !== "micro_fx" && (
+              {(!harbor && !customDeck || legacyMode) && card.domain !== "2d_motion" && card.domain !== "micro_fx" && (
                 <div className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 space-y-2">
                   <div className="flex items-center justify-between text-[10px] text-amber-300 font-bold">
                     <span className="flex items-center gap-1">
-                      <Sliders className="w-3 h-3" /> パラメータ・ラボ（リアルタイム調整）
+                      <Sliders className="w-3 h-3" /> {isPassage && !legacyMode ? "強度・画角は旧版と参考図に適用" : "パラメータ・ラボ（リアルタイム調整）"}
                     </span>
                     <button
                       type="button"
@@ -982,7 +1072,7 @@ export default function MotionDetailModal({
               )}
 
               {/* BYO Asset Studio (Try with user's own text/logo/color & export AE .jsx) */}
-              {(card.domain === "2d_motion" ||
+              {(!(letter || hit) || legacyMode) && (card.domain === "2d_motion" ||
                 card.domain === "micro_fx" ||
                 card.presets.some((p) => canExportCustomAeJsx(p))) && (() => {
                 const capList = card.presets
@@ -1064,6 +1154,69 @@ export default function MotionDetailModal({
                 );
               })()}
 
+              {hit && !harbor && !customDeck && (
+                <div data-impact={hit} className="space-y-2 rounded-lg border border-white/10 px-3 py-2 text-xs">
+                  {status!=="ready" && <span role="status">{status==="failed"?"読み込みに失敗しました。再度開いてください。":"比較映像を準備中"}</span>}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(["punch","shake"] as const).map(k=>
+                      <button type="button" key={k} data-compare={k} disabled={status!=="ready"} aria-pressed={hit===k}
+                        className={hit===k ? "rounded bg-white px-2 py-1 text-black" : "rounded bg-white/10 px-2 py-1"}
+                        onClick={()=>{freezeAt(displayFrame);switchImpact?.(k==="punch"?"tech.impact_punch":"tech.shake_hit")}}>
+                        {k==="punch"?"パンチ":"シェイク"}</button>)}
+                    <button type="button" data-old="" aria-pressed={legacyMode} className="rounded bg-white/10 px-2 py-1"
+                      onClick={()=>{freezeAt(displayFrame);showLegacy(!legacyMode)}}>{legacyMode?"同じコマで新版へ":"同じコマで旧版へ"}</button>
+                    <button type="button" data-again="" className="rounded bg-white/10 px-2 py-1"
+                      onClick={()=>{setSpeed(1);playOnce(true)}}>先頭から等速で1回</button>
+                  </div>
+                  <p className="text-white/85">{legacyMode ? "旧版を表示中。素材の調整は旧版に適用されます。" : "左右の白いつまみに注目。間隔が広がるか、同じ向きに動くかを同じコマで比較できます。"}</p>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {[14,16,17,19,21].map(n=><button type="button" key={n} data-stop={n} aria-pressed={displayFrame===n}
+                      className={displayFrame===n ? "rounded bg-white px-2 py-1 text-black" : "rounded bg-white/10 px-2 py-1"}
+                      onClick={()=>freezeAt(n)}>F{n}</button>)}
+                    <span className="text-white/70">{!playing && displayFrame===last ? "終了 ・ 次の再生は先頭から" : "単発再生 ・ 切替で一時停止"}</span>
+                  </div>
+                </div>
+              )}
+              {letter && (
+                <div data-letter={letter} className="rounded-lg bg-white/[0.04] border border-white/10 px-3 py-2 text-xs space-y-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {points.map(([n, label]) => <button key={n} type="button" data-cue={n}
+                      onClick={() => freezeAt(n)} aria-pressed={displayFrame===n}
+                      className={displayFrame===n ? "rounded px-2 py-1 bg-white text-black" : "rounded px-2 py-1 bg-white/10"}>
+                      F{n} {label}
+                    </button>)}
+                    <button type="button" data-toggle="" aria-pressed={legacyMode} className="rounded px-2 py-1 bg-white/10"
+                      onClick={() => {freezeAt(displayFrame);showLegacy(!legacyMode);}}>
+                      {legacyMode ? "同じコマで新版へ" : "同じコマで旧版へ"}
+                    </button>
+                  </div>
+                  {!legacyMode && <>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <label className="flex items-center gap-2">
+                        {isForma ? "字間の増分" : "各層の遅延"}
+                        <input type="range" data-adjust="" min={0} max={isForma ? 24 : 3} step={isForma ? .5 : 1}
+                          value={value} onChange={e=>tune(Number(e.target.value))} className="w-28 accent-red-500"/>
+                        <output>{value}{isForma ? " px" : " f"}</output>
+                      </label>
+                      <button type="button" data-reset="" className="rounded px-2 py-1 bg-white/10"
+                        onClick={()=>{freezeAt(displayFrame);tune(null);}}>同じコマで既定値へ</button>
+                    </div>
+                    <p className="text-white/80">{isForma ? "F3 と F34 を往復。赤い R と字形の大きさは固定し、両端の F と A が字間の分だけ動きます。" : "F16 で白い語に続く色の順を追い、F34 で一語に。F43 は勢いを見せるため色が交差します。"}</p>
+                  </>}
+                  <p className="text-white/60">{legacyMode ? "旧版の表示中。素材の変更は旧版用です。" : "調整は試写用です。自分の素材で試す場合は旧版へ。"}</p>
+                </div>
+              )}
+              {isPassage && <div data-study="passage" className="flex items-center gap-2 flex-wrap text-xs">
+                <button type="button" aria-pressed={legacyMode} className="rounded bg-white/10 px-2 py-1" onClick={()=>showLegacy(!legacyMode)}>{legacyMode?"新版へ戻る":"同じコマで旧版を見る"}</button>
+                {!legacyMode && ["技法名","矢印","三分割線"].map((v,i)=><button type="button" key={v} aria-pressed={!!(bits & (1<<i))} className={"rounded px-2 py-1 "+(bits & (1<<i)?"bg-white text-black":"bg-white/10")} onClick={()=>changeBits(n=>n^(1<<i))}>{v}</button>)}
+                <button type="button" className="rounded px-2 py-1 bg-white/10" onClick={()=>{setManualFrame(0); setPlaying(false);setSpeed(1);changeBits(0);showLegacy(false)}}>先頭へ</button>
+                <span className="text-white/85">{legacyMode ? "旧版を表示中" : <>
+                 {card.id === "tech.live_gimbal_orbit_follow" && "静物を中央に保ちながら側面を見せる例。移動被写体への追従は検証外。"}
+                 {card.id === "tech.live_whip_incamera_transition" && "柱が画面を覆う間に場面を切り替える。"}
+                 {card.id === "tech.live_action_match_cut" && "輪の白印を目で追い、切替前後の時計回りの回転を見比べる。"}
+                 暗転して再開。固定映像（30fps）
+                </>}</span>
+              </div>}
               {/* Scrubber & speed controls */}
               <div className="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-white/[0.03] border border-white/10">
                 <div className="flex items-center gap-1.5">
@@ -1074,8 +1227,7 @@ export default function MotionDetailModal({
                         setPlaying(false);
                         setManualFrame(currentFrame);
                       } else {
-                        setManualFrame(null);
-                        setPlaying(true);
+                        playOnce();
                       }
                     }}
                     className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold text-white flex items-center gap-1"
@@ -1107,7 +1259,7 @@ export default function MotionDetailModal({
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                   <span className="text-[11px] font-mono text-white/75 tabular-nums ml-1">
-                    {String(displayFrame).padStart(2, "0")}f / {PREVIEW_TOTAL_FRAMES}f ({PREVIEW_FPS}fps)
+                    {String(displayFrame).padStart(2, "0")}f / {count}f ({useDeck?rate.toFixed(3):rate}fps)
                   </span>
                 </div>
 
@@ -1118,8 +1270,7 @@ export default function MotionDetailModal({
                       type="button"
                       onClick={() => {
                         setSpeed(s);
-                        setManualFrame(null);
-                        setPlaying(true);
+                        playOnce();
                       }}
                       className={`px-2 py-0.5 rounded text-[11px] font-mono transition-colors ${
                         speed === s
@@ -1136,8 +1287,16 @@ export default function MotionDetailModal({
               <input
                 type="range"
                 min={0}
-                max={PREVIEW_TOTAL_FRAMES - 1}
+                max={last}
                 value={displayFrame}
+                  onPointerDown={isPassage || letter || hit ? (e) => {
+                    setPlaying(false);
+                    setManualFrame(Number(e.currentTarget.value));
+                  } : undefined}
+                  onInput={isPassage || letter || hit ? (e) => {
+                    setPlaying(false);
+                    setManualFrame(Number(e.currentTarget.value));
+                  } : undefined}
                 onChange={(e) => {
                   setPlaying(false);
                   setManualFrame(Number(e.target.value));
@@ -1311,6 +1470,11 @@ export default function MotionDetailModal({
                       {card.presets.length} バリエーション
                     </span>
                   </div>
+                    {card.id === "tech.impact_punch" && (
+                      <p data-punch-settings="" className="text-xs text-amber-200">
+                        別設定の作例（デモは約127%寄り／テンプレは118%・−3.5°・10f）
+                      </p>
+                    )}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {card.presets.map((p) => (
                       <div

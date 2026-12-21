@@ -1,0 +1,1634 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "units": "相対F、pxは320幅換算。キー間の極値だけ速度0。通過点は非ゼロ。",
+ "curves": {
+  "snap80": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 80
+  },
+  "snap82": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 82
+  },
+  "snap83": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 83
+  },
+  "snap84": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 84
+  },
+  "snap85": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 85
+  },
+  "snap86": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 86
+  },
+  "snap87": {
+   "departure_out_pct": 14,
+   "arrival_in_pct": 87
+  },
+  "hold": {
+   "interpolation": "HOLD",
+   "scope": "更新時刻のみ。展開量・移動の原曲線は連続"
+  }
+ },
+ "evidence": {
+  "PRO30": {
+   "projects": 30,
+   "layers": 15780,
+   "comps": 1938,
+   "layers_0_effects": 11076,
+   "layers_1_to_2_effects": 3917,
+   "layers_3_plus_effects": 787,
+   "total_segments": 22480,
+   "linear": 7376,
+   "bezier": 14897,
+   "hold": 207,
+   "bezier_strong_70_100": 313,
+   "fx_listed": {
+    "Fill": 2410,
+    "Drop Shadow": 684,
+    "Turbulent Displace": 110,
+    "Shift Channels": 43,
+    "Linear Wipe": 13,
+    "Posterize Time": 112,
+    "Tint": 200,
+    "Lumetri": 9,
+    "CurvesCustom": 59,
+    "Slider Control": 783,
+    "Tritone": 4,
+    "Glo2": 25,
+    "Noise2": 28
+   }
+  },
+  "G18": {
+   "total_comps": 3098,
+   "total_layers": 28707,
+   "total_segments": 4587,
+   "total_expressions": 6644,
+   "total_3d_layers": 23,
+   "total_adj_layers": 49,
+   "avg_within_2fx_pct": 92.6,
+   "avg_ease_median_pct": 81.9,
+   "projects": 18,
+   "fx_listed": {
+    "Fill": 908,
+    "Drop Shadow": 1180,
+    "Turbulent Displace": 961,
+    "Shift Channels": 267,
+    "Linear Wipe": 173,
+    "Lumetri": 745,
+    "CurvesCustom": 1106,
+    "Slider Control": 1031,
+    "Tritone": 1259,
+    "Glo2": 682,
+    "Noise2": 337
+   },
+   "positive_median_count": 4,
+   "weighted_le2_pct": 94.41,
+   "same_project_top_lists": [
+    {
+     "fx": [
+      "Turbulent Displace",
+      "Posterize Time"
+     ],
+     "projects": 1
+    },
+    {
+     "fx": [
+      "Shift Channels",
+      "Turbulent Displace"
+     ],
+     "projects": 1
+    },
+    {
+     "fx": [
+      "Linear Wipe",
+      "Drop Shadow"
+     ],
+     "projects": 0
+    },
+    {
+     "fx": [
+      "Slider Control",
+      "Fill"
+     ],
+     "projects": 3
+    },
+    {
+     "fx": [
+      "CurvesCustom",
+      "Tritone"
+     ],
+     "projects": 2
+    }
+   ]
+  },
+  "rules": {
+   "motion": 559,
+   "telop": 466,
+   "planning": 371,
+   "shooting": 523,
+   "color": 84,
+   "brief_count": 2011,
+   "basic": 2003,
+   "including_supplementary_unique": 2715,
+   "additional_sources": [
+    {
+     "rule": "logo-idea-002",
+     "listed_in_5_skills": true,
+     "count": 50,
+     "target": "tech.overshoot_pop_in",
+     "adaptation": "語の一部だけでも識別できるか"
+    },
+    {
+     "rule": "vs-ill-010",
+     "listed_in_5_skills": true,
+     "count": 59,
+     "target": "tech.glitch_hit",
+     "adaptation": "顔の近くでは色ずれを避ける"
+    },
+    {
+     "rule": "ae-auto-047",
+     "listed_in_5_skills": true,
+     "count": 55,
+     "target": "tech.snap_slide",
+     "adaptation": "次元数を確認して速度配列を渡す"
+    },
+    {
+     "rule": "geom-pat-001",
+     "listed_in_5_skills": true,
+     "count": 42,
+     "target": "tech.stripe_wipe",
+     "adaptation": "帯間隔を並進で統一"
+    },
+    {
+     "rule": "kateru-001",
+     "listed_in_5_skills": true,
+     "count": 52,
+     "target": "tech.char_stagger",
+     "adaptation": "最初に伝える語を一つに限定"
+    },
+    {
+     "rule": "dez-nyu-005",
+     "listed_in_5_skills": true,
+     "count": 50,
+     "target": "tech.panel_expand",
+     "adaptation": "グリッド基準で展開"
+    },
+    {
+     "rule": "dez-tsuku-004",
+     "listed_in_5_skills": true,
+     "count": 53,
+     "target": "tech.text_mask_slide",
+     "adaptation": "細い抜き文字を除外"
+    },
+    {
+     "rule": "oni-fb-001",
+     "listed_in_5_skills": true,
+     "count": 58,
+     "target": "tech.card_cascade",
+     "adaptation": "初秒で主役が分かるか"
+    },
+    {
+     "rule": "quiz-dez-004",
+     "listed_in_5_skills": false,
+     "count": 27,
+     "target": "tech.tracking_spread",
+     "adaptation": "役割ごとに字高を分ける"
+    },
+    {
+     "rule": "vgt22-col-001",
+     "listed_in_5_skills": true,
+     "count": 39,
+     "target": "tech.glitch_hit",
+     "adaptation": "色ずれを作品の対象とトーンに合わせる"
+    },
+    {
+     "rule": "vgt24-col-001",
+     "listed_in_5_skills": true,
+     "count": 46,
+     "target": "tech.glitch_hit",
+     "adaptation": "肌の色から不要なチャンネル変化を除外"
+    },
+    {
+     "rule": "vgt24-raw-002",
+     "listed_in_5_skills": true,
+     "count": 41,
+     "target": "tech.stepped_motion",
+     "adaptation": "テンポを変える区間を限定"
+    },
+    {
+     "rule": "vgt25-zr-001",
+     "listed_in_5_skills": true,
+     "count": 37,
+     "target": "tech.whip_pan",
+     "adaptation": "実現可能な移動方向を先に決定"
+    },
+    {
+     "rule": "all-cd-001",
+     "listed_in_5_skills": true,
+     "count": 48,
+     "target": "tech.beat_pulse",
+     "adaptation": "拍の役割から動作を決める"
+    },
+    {
+     "rule": "vgt24-m1-001",
+     "listed_in_5_skills": true,
+     "count": 43,
+     "target": "tech.impact_punch",
+     "adaptation": "強調点を一つ残す"
+    },
+    {
+     "rule": "vgt24-ega-006",
+     "listed_in_5_skills": true,
+     "count": 39,
+     "target": "tech.line_draw",
+     "adaptation": "動線を静止案と見比べる"
+    }
+   ]
+  },
+  "boundary": "FXは掲載リストの合計。同案件内の併記から同層の順序は断定しない。全設定値と連携順序は検証前の設計案。"
+ },
+ "presets": [
+  {
+   "preset_id": "proposal.b1.overshoot_pop_in",
+   "technique_id": "tech.overshoot_pop_in",
+   "title": "オーバーシュート・ポップイン",
+   "status": "candidate",
+   "old": {
+    "summary": "24fps F2=127%、F6=93.5%。別版は30fps F3=168%",
+    "verified_presets": [
+     "preset.overshoot_pop_in.standard_127",
+     "preset.overshoot_pop_in.extreme_168"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 24,
+      "frames": 15,
+      "rev": 2
+     },
+     {
+      "fps": 30,
+      "frames": 9,
+      "rev": 2
+     }
+    ]
+   },
+   "reason": "小さい字の反動を抑える",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 14,
+    "controls": {
+     "scale_pct": [
+      [
+       0,
+       75
+      ],
+      [
+       3,
+       112
+      ],
+      [
+       6,
+       98
+      ],
+      [
+       10,
+       100
+      ]
+     ],
+     "anchor": "center"
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "見出し",
+      "fx": [
+       "Fill"
+      ]
+     },
+     {
+      "role": "制御ヌル",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Fill"
+    ]
+   },
+   "apply": "短い語の出現",
+   "exclude": "細字や反動禁止",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eom1-023",
+    "logo-idea-002"
+   ],
+   "tags": [
+    "オーバーシュート・ポップイン",
+    "overshoot_pop_in",
+    "短い語の出現",
+    "Fill"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.snap_slide",
+   "technique_id": "tech.snap_slide",
+   "title": "スナップスライド",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 12f・ブラーあり",
+    "verified_presets": [
+     "preset.snap_slide.easeout_12f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 12,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "文字にブラーをかけない",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 11,
+    "controls": {
+     "x_offset_px": [
+      [
+       0,
+       -96
+      ],
+      [
+       9,
+       0
+      ]
+     ],
+     "shutter_deg": 0
+    },
+    "curve": "snap85",
+    "layers_top_down": [
+     {
+      "role": "文字",
+      "fx": []
+     },
+     {
+      "role": "位置ヌル",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "視線の着地点へ寄せる",
+   "exclude": "全画面横断",
+   "anti_pattern_ids": [
+    "AP01"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eom1-023",
+    "eng-design-025",
+    "ae-auto-047"
+   ],
+   "tags": [
+    "スナップスライド",
+    "snap_slide",
+    "視線の着地点へ寄せる"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.panel_expand",
+   "technique_id": "tech.panel_expand",
+   "title": "UIパネル展開",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 16f・184×76→684×324",
+    "verified_presets": [
+     "preset.panel_expand.ui_card_16f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 16,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "最終サイズから逆算し子文字の変形を防ぐ",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 15,
+    "controls": {
+     "size_pct": [
+      [
+       0,
+       32,
+       24
+      ],
+      [
+       12,
+       100,
+       100
+      ]
+     ],
+     "text_on": 4,
+     "radius_px": 14
+    },
+    "curve": "snap84",
+    "layers_top_down": [
+     {
+      "role": "文字",
+      "fx": []
+     },
+     {
+      "role": "角丸シェイプ",
+      "fx": [
+       "Fill"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Fill"
+    ]
+   },
+   "apply": "情報パネル",
+   "exclude": "文字ごと拡縮する構成",
+   "anti_pattern_ids": [
+    "AP02"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vook-04-024",
+    "dez-nyu-005"
+   ],
+   "tags": [
+    "UIパネル展開",
+    "panel_expand",
+    "情報パネル",
+    "Fill"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.card_cascade",
+   "technique_id": "tech.card_cascade",
+   "title": "カードの連鎖展開",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 3枚を4fずつ遅延",
+    "verified_presets": [
+     "preset.card_cascade.stagger4f_3cards"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 20,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "小画面で後続が先頭を隠さない",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 19,
+    "controls": {
+     "start_f": [
+      0,
+      3,
+      6
+     ],
+     "local_y_px": [
+      [
+       0,
+       28
+      ],
+      [
+       10,
+       0
+      ]
+     ],
+     "opacity_pct": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       100
+      ]
+     ]
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "手前カード",
+      "fx": []
+     },
+     {
+      "role": "中カード",
+      "fx": []
+     },
+     {
+      "role": "奥カード",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "順序のある3項目",
+   "exclude": "同時比較が必要",
+   "anti_pattern_ids": [
+    "AP02"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vook-03-011",
+    "eom1-019",
+    "oni-fb-001"
+   ],
+   "tags": [
+    "カードの連鎖展開",
+    "card_cascade",
+    "順序のある3項目"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.line_draw",
+   "technique_id": "tech.line_draw",
+   "title": "線画の描き起こし",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 18f・単方向描画",
+    "verified_presets": [
+     "preset.line_draw.trim_18f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 18,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "書き順と到達点を制御",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 17,
+    "controls": {
+     "trim_end_pct": [
+      [
+       0,
+       0
+      ],
+      [
+       15,
+       100
+      ]
+     ],
+     "stroke_px": 6,
+     "offset_deg": 0
+    },
+    "curve": "snap80",
+    "layers_top_down": [
+     {
+      "role": "パスのトリミング",
+      "fx": []
+     },
+     {
+      "role": "塗りなし",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "経路と下線",
+   "exclude": "複雑な交差パス",
+   "anti_pattern_ids": [
+    "AP03"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vook-03-022",
+    "eom1-029",
+    "vgt24-ega-006"
+   ],
+   "tags": [
+    "線画の描き起こし",
+    "line_draw",
+    "経路と下線"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.text_mask_slide",
+   "technique_id": "tech.text_mask_slide",
+   "title": "文字のマスクスライド",
+   "status": "candidate",
+   "old": {
+    "summary": "25fps 7f・固定マット下端414px",
+    "verified_presets": [
+     "preset.text_mask_slide.fixed_matte_7f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 25,
+      "frames": 7,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "異なる字高でも完全に隠す",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 17,
+    "controls": {
+     "y_em": [
+      [
+       0,
+       1.15
+      ],
+      [
+       12,
+       0
+      ]
+     ],
+     "matte_gap_em": 0.18,
+     "feather_px": 0
+    },
+    "curve": "snap86",
+    "layers_top_down": [
+     {
+      "role": "固定アルファマット",
+      "fx": []
+     },
+     {
+      "role": "文字",
+      "fx": []
+     },
+     {
+      "role": "背景",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "見出しの切り出し",
+   "exclude": "細い抜き文字",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "ae-fx-023",
+    "eng-design-011",
+    "dez-tsuku-004"
+   ],
+   "tags": [
+    "文字のマスクスライド",
+    "text_mask_slide",
+    "見出しの切り出し"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.char_stagger",
+   "technique_id": "tech.char_stagger",
+   "title": "一文字ずつの連鎖出現",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 6字の開始0/1/2/4/6/9f",
+    "verified_presets": [
+     "preset.char_stagger.accel_decel_18f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 18,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "末尾の読み始めを早める",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 17,
+    "controls": {
+     "start_f": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      7
+     ],
+     "local_y_em": [
+      [
+       0,
+       0.55
+      ],
+      [
+       8,
+       0
+      ]
+     ],
+     "opacity_pct": [
+      [
+       0,
+       0
+      ],
+      [
+       3,
+       100
+      ]
+     ]
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "6字を個別配置",
+      "fx": []
+     },
+     {
+      "role": "基準線",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "短い見出し",
+   "exclude": "固有の読み順を乱す行分割",
+   "anti_pattern_ids": [
+    "AP02"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eng-design-025",
+    "vook-03-011",
+    "kateru-001"
+   ],
+   "tags": [
+    "一文字ずつの連鎖出現",
+    "char_stagger",
+    "短い見出し"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.tracking_spread",
+   "technique_id": "tech.tracking_spread",
+   "title": "トラッキング展開",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 54f・字送り52→0",
+    "verified_presets": [
+     "preset.tracking_spread.center_contract_54f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 54,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "語頭と語末の漂いを抑える",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 23,
+    "controls": {
+     "tracking_1_1000em": [
+      [
+       0,
+       36
+      ],
+      [
+       18,
+       0
+      ]
+     ],
+     "align": "center"
+    },
+    "curve": "snap83",
+    "layers_top_down": [
+     {
+      "role": "文字アニメーター",
+      "fx": []
+     },
+     {
+      "role": "基準ヌル",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "中央の一語",
+   "exclude": "端揃え本文",
+   "anti_pattern_ids": [
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eng-design-025",
+    "eng-design-011",
+    "quiz-dez-004"
+   ],
+   "tags": [
+    "トラッキング展開",
+    "tracking_spread",
+    "中央の一語"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.stripe_wipe",
+   "technique_id": "tech.stripe_wipe",
+   "title": "ストライプ帯ワイプ",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 53f・全遮蔽F22〜42",
+    "verified_presets": [
+     "preset.stripe_wipe.rotating_shutter"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 53,
+      "rev": 4
+     }
+    ]
+   },
+   "reason": "短いカットで全遮蔽を2fに限定",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 15,
+    "controls": {
+     "bands": 5,
+     "delay_f": 1,
+     "local_cover_pct": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       100
+      ]
+     ],
+     "global_exit_pct": [
+      [
+       10,
+       100
+      ],
+      [
+       15,
+       0
+      ]
+     ],
+     "cut_f": 10
+    },
+    "curve": "snap80",
+    "layers_top_down": [
+     {
+      "role": "帯プリコンポ",
+      "fx": [
+       "Linear Wipe"
+      ]
+     },
+     {
+      "role": "次画",
+      "fx": []
+     },
+     {
+      "role": "前画",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Linear Wipe"
+    ]
+   },
+   "apply": "帯で接続",
+   "exclude": "透ける帯",
+   "anti_pattern_ids": [
+    "AP03"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "geom-pat-001",
+    "ae-fx-023"
+   ],
+   "tags": [
+    "ストライプ帯ワイプ",
+    "stripe_wipe",
+    "帯で接続",
+    "Linear Wipe"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.whip_pan",
+   "technique_id": "tech.whip_pan",
+   "title": "ウィップパン転換",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 10f・中点ブラー108px",
+    "verified_presets": [
+     "preset.whip_pan.horizontal_blur_10f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 10,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "切替境界で速度を止めない",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 11,
+    "controls": {
+     "offset_px": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       -160
+      ],
+      [
+       10,
+       -320
+      ]
+     ],
+     "directional_blur_px": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       56
+      ],
+      [
+       10,
+       0
+      ]
+     ],
+     "cut_f": 5,
+     "interpolation": "上下流で位置は線形、通過速度−32px/f、ブラーのみ減速"
+    },
+    "curve": "snap82",
+    "layers_top_down": [
+     {
+      "role": "映像プリコンポ",
+      "fx": [
+       "Motion Tile",
+       "Directional Blur"
+      ]
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Motion Tile",
+     "Directional Blur"
+    ]
+   },
+   "apply": "追い抜き接続",
+   "exclude": "小さな文字の説明",
+   "anti_pattern_ids": [
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eom2-015",
+    "vgt25-ae-035",
+    "vgt25-zr-001"
+   ],
+   "tags": [
+    "ウィップパン転換",
+    "whip_pan",
+    "追い抜き接続",
+    "Motion Tile",
+    "Directional Blur"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.beat_pulse",
+   "technique_id": "tech.beat_pulse",
+   "title": "ビート同期パルス",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 120BPM・15f間隔・116%",
+    "verified_presets": [
+     "preset.beat_pulse.bpm120_4beat"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 60,
+      "rev": 2
+     }
+    ]
+   },
+   "reason": "拍頭を変えず反動を控える",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 59,
+    "controls": {
+     "bpm": 120,
+     "onsets": [
+      0,
+      15,
+      30,
+      45
+     ],
+     "local_scale_pct": [
+      [
+       0,
+       110
+      ],
+      [
+       4,
+       99
+      ],
+      [
+       7,
+       100
+      ]
+     ]
+    },
+    "curve": "snap84",
+    "layers_top_down": [
+     {
+      "role": "拍ヌル",
+      "fx": [
+       "Slider Control"
+      ]
+     },
+     {
+      "role": "主役",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Slider Control"
+    ]
+   },
+   "apply": "拍を見せる",
+   "exclude": "拍位置不明",
+   "anti_pattern_ids": [
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-021",
+    "eom1-023",
+    "all-cd-001"
+   ],
+   "tags": [
+    "ビート同期パルス",
+    "beat_pulse",
+    "拍を見せる",
+    "Slider Control"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.impact_punch",
+   "technique_id": "tech.impact_punch",
+   "title": "インパクト・パンチ",
+   "status": "candidate",
+   "old": {
+    "summary": "30fps 10f・118%と−3.5°",
+    "verified_presets": [
+     "preset.impact_punch.scale_rot_10f"
+    ],
+    "source": "presets.json",
+    "values": [
+     {
+      "fps": 30,
+      "frames": 10,
+      "rev": 1
+     }
+    ]
+   },
+   "reason": "字幕や水平線の傾きを防ぐ",
+   "proposal": {
+    "fps": 30,
+    "last_frame": 9,
+    "controls": {
+     "scale_pct": [
+      [
+       0,
+       100
+      ],
+      [
+       2,
+       113
+      ],
+      [
+       5,
+       99
+      ],
+      [
+       9,
+       100
+      ]
+     ],
+     "rotation_deg": 0
+    },
+    "curve": "snap87",
+    "layers_top_down": [
+     {
+      "role": "字幕固定",
+      "fx": []
+     },
+     {
+      "role": "画面ヌル",
+      "fx": []
+     },
+     {
+      "role": "主役",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": []
+   },
+   "apply": "接地を強調",
+   "exclude": "連続した小衝突",
+   "anti_pattern_ids": [
+    "AP01"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eom1-023",
+    "vook-04-024",
+    "vgt24-m1-001"
+   ],
+   "tags": [
+    "インパクト・パンチ",
+    "impact_punch",
+    "接地を強調"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.glitch_hit",
+   "technique_id": "tech.glitch_hit",
+   "title": "グリッチヒット",
+   "status": "candidate",
+   "old": {
+    "summary": "旧デモF16〜26・左右4px・切片高さ16px",
+    "verified_presets": [],
+    "source": "MotionPreviewCanvas.tsx",
+    "values": []
+   },
+   "reason": "ずれをカット近傍に限定",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 11,
+    "controls": {
+     "cut_f": 6,
+     "red_dx_px": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       3
+      ],
+      [
+       6,
+       -3
+      ],
+      [
+       7,
+       0
+      ]
+     ],
+     "region_height_px": 32,
+     "amount_px": 2,
+     "size_px": 22
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "赤",
+      "fx": [
+       "Shift Channels",
+       "Turbulent Displace"
+      ]
+     },
+     {
+      "role": "緑青",
+      "fx": [
+       "Shift Channels"
+      ]
+     },
+     {
+      "role": "元画",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Shift Channels",
+     "Turbulent Displace",
+     "Shift Channels"
+    ]
+   },
+   "apply": "一瞬の信号断",
+   "exclude": "字幕や点滅に敏感な場面",
+   "anti_pattern_ids": [
+    "AP04",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "ae-auto-042",
+    "vgt25-ae-034",
+    "vs-ill-010",
+    "vgt22-col-001",
+    "vgt24-col-001"
+   ],
+   "tags": [
+    "グリッチヒット",
+    "glitch_hit",
+    "一瞬の信号断",
+    "Shift Channels",
+    "Turbulent Displace",
+    "Shift Channels"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.line_boil",
+   "technique_id": "tech.line_boil",
+   "title": "手描きラインボイル",
+   "status": "candidate",
+   "old": {
+    "summary": "旧デモ30fps・4f保持・半径42px±3.75",
+    "verified_presets": [],
+    "source": "MotionPreviewCanvas.tsx",
+    "values": []
+   },
+   "reason": "線が細いときの形崩れを抑制",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 47,
+    "controls": {
+     "amount_px": 1.5,
+     "size_px": 18,
+     "evolution_deg_per_s": 150,
+     "hold_f": 2,
+     "stroke_px": 5
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "輪郭",
+      "fx": [
+       "Turbulent Displace",
+       "Posterize Time"
+      ]
+     },
+     {
+      "role": "塗り固定",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Turbulent Displace",
+     "Posterize Time"
+    ]
+   },
+   "apply": "有機的な輪郭",
+   "exclude": "罫線・小さい文字",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vook-03-014",
+    "eom1-010"
+   ],
+   "tags": [
+    "手描きラインボイル",
+    "line_boil",
+    "有機的な輪郭",
+    "Turbulent Displace",
+    "Posterize Time"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  },
+  {
+   "preset_id": "proposal.b1.stepped_motion",
+   "technique_id": "tech.stepped_motion",
+   "title": "コマ落としモーション",
+   "status": "candidate",
+   "old": {
+    "summary": "旧デモ30fps・5f保持で6fps",
+    "verified_presets": [],
+    "source": "MotionPreviewCanvas.tsx",
+    "values": []
+   },
+   "reason": "背景の動きと主役の更新を分ける",
+   "proposal": {
+    "fps": 24,
+    "last_frame": 47,
+    "controls": {
+     "sample_fps": 12,
+     "hold_f": 2,
+     "motion_range": [
+      6,
+      34
+     ],
+     "blend": false,
+     "expression": "h=2; framesToTime(h*Math.floor(timeToFrames(time)/h))"
+    },
+    "curve": "hold",
+    "layers_top_down": [
+     {
+      "role": "主役プリコンポ",
+      "fx": [
+       "Posterize Time"
+      ]
+     },
+     {
+      "role": "固定背景",
+      "fx": []
+     }
+    ],
+    "drop_shadow": false,
+    "tags_fx": [
+     "Posterize Time"
+    ]
+   },
+   "apply": "決め姿勢を読む",
+   "exclude": "連続追跡が必要",
+   "anti_pattern_ids": [
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "ae-fx-055",
+    "eom1-010",
+    "vgt24-raw-002"
+   ],
+   "tags": [
+    "コマ落としモーション",
+    "stepped_motion",
+    "決め姿勢を読む",
+    "Posterize Time"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ]
+  }
+ ],
+ "inventory": [
+  {
+   "id": "preset.overshoot_pop_in.standard_127",
+   "tech": "tech.overshoot_pop_in",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.overshoot_pop_in.extreme_168",
+   "tech": "tech.overshoot_pop_in",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.stripe_wipe.rotating_shutter",
+   "tech": "tech.stripe_wipe",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.cam_dolly_push.ae3d_35mm",
+   "tech": "tech.cam_dolly_push",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.color_teal_orange.resolve_8node",
+   "tech": "tech.color_teal_orange_cinema",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.live_speed_ramp.fast380_slow30",
+   "tech": "tech.live_speed_ramp",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.audio_case_e.duck_whoosh_14lufs",
+   "tech": "tech.audio_bgm_ducking_voice",
+   "handling": "維持"
+  },
+  {
+   "id": "preset.char_stagger.accel_decel_18f",
+   "tech": "tech.char_stagger",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.text_mask_slide.fixed_matte_7f",
+   "tech": "tech.text_mask_slide",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.tracking_spread.center_contract_54f",
+   "tech": "tech.tracking_spread",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.snap_slide.easeout_12f",
+   "tech": "tech.snap_slide",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.impact_punch.scale_rot_10f",
+   "tech": "tech.impact_punch",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.line_draw.trim_18f",
+   "tech": "tech.line_draw",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.beat_pulse.bpm120_4beat",
+   "tech": "tech.beat_pulse",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.panel_expand.ui_card_16f",
+   "tech": "tech.panel_expand",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.card_cascade.stagger4f_3cards",
+   "tech": "tech.card_cascade",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.whip_pan.horizontal_blur_10f",
+   "tech": "tech.whip_pan",
+   "handling": "並置"
+  },
+  {
+   "id": "preset.radial_burst.trim8ray_14f",
+   "tech": "tech.radial_burst",
+   "handling": "維持"
+  }
+ ]
+}

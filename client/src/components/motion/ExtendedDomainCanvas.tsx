@@ -6,7 +6,58 @@ const H = 180;
 const TOTAL_F = 60;
 const FPS = 30;
 
+const passages: Record<string, [string, string]> = {
+  "tech.live_whip_incamera_transition": ["arc","前景の柱で切り替える"],
+  "tech.live_gimbal_orbit_follow": ["orbit","静物を中心に回り込む"],
+  "tech.live_action_match_cut": ["match","白印の流れで回転を追う"],
+};
+const atlases = new Map<string, HTMLImageElement>();
+function viewSheet(key: string) {
+  let im = atlases.get(key);
+  if(!im) {
+    im = new Image();
+    im.src = (location.protocol === "file:" ? "./" : "/") + "passage/" + key + ".webp";
+    atlases.set(key,im);
+  }
+  return im;
+}
+function guidance(g:CanvasRenderingContext2D, scene:string,t:number, bits:number,label:string) {
+  g.save();
+  g.lineWidth=1.2;
+  g.strokeStyle="#fff2b7";
+  g.shadowColor="#000a";g.shadowBlur=3;
+  if(bits&4) {
+    g.beginPath();g.strokeStyle="#fffc";g.lineWidth=.6;
+    for(let i=1;i<3;i++){g.moveTo(i*320/3,0);g.lineTo(i*320/3,180);g.moveTo(0,i*60);g.lineTo(320,i*60)}
+    g.stroke();
+  }
+  if(bits&2) {
+    g.strokeStyle="#fff5ac";g.fillStyle="#fff5ac";g.lineWidth=1.8;
+    const arrow=(x:number,y:number,a:number)=>{
+      g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,0);g.lineTo(-8,-4);g.lineTo(-8,4);g.closePath();g.fill();g.restore();
+    };
+    g.beginPath();
+    if(scene==="match") {
+      const x=160+Math.max(-58,Math.min(58,(t-30)*2.35));
+      g.arc(x,96,60,-2.5,-.52);g.stroke();arrow(x+60*Math.cos(-.52),96+60*Math.sin(-.52),Math.PI*.5-.52);
+    }else if(scene==="orbit"){
+      g.ellipse(160,128,97,27,0,.22,2.93);g.stroke();arrow(65,134,-2.35);
+    }else{
+      g.moveTo(275,96);g.lineTo(46,96);g.stroke();arrow(46,96,Math.PI)
+    }
+  }
+  if(bits&1){
+    g.fillStyle="#08121bd9";g.fillRect(6,6,236,22);
+    g.fillStyle="white";g.font="bold 11px Meiryo, sans-serif";g.textAlign="left";g.fillText(label,12,21);
+    g.textAlign="right";g.fillText("F"+String(t).padStart(2,"0"),235,21)
+  }
+  g.restore();
+}
+
+
 interface ExtendedDomainCanvasProps {
+  displayBits?: number;
+  legacy?: boolean;
   techniqueId: string;
   domain: MotionDomainId;
   playing: boolean;
@@ -1130,11 +1181,13 @@ export default function ExtendedDomainCanvas({
   backstageView = false,
   backstageYaw = 0,
   backstagePitch = 0,
+  displayBits = 0,
+  legacy = false,
   showFrameHud = false,
   className = "",
 }: ExtendedDomainCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const frameRef = useRef<number>(manualFrame ?? 18);
+  const frameRef = useRef<number>(manualFrame ?? (passages[techniqueId] ? 0 : 18));
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -1142,7 +1195,17 @@ export default function ExtendedDomainCanvas({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const pick = !legacy ? passages[techniqueId] : undefined;
+    const atlas = pick && viewSheet(pick[0]);
+    function repaint(){ draw(frameRef.current); }
     const draw = (f: number) => {
+      if(pick && atlas) {
+        if(!atlas.complete || !atlas.naturalWidth){ctx.clearRect(0,0,320,180);return;}
+        const n = Math.floor(f)%60;
+        ctx.drawImage(atlas,320*(n%10),180*Math.floor(n/10),320,180,0,0,320,180);
+        guidance(ctx,pick[0],n,displayBits,pick[1]);
+        return;
+      }
       if (domain === "3d_camera") {
         render3DTechnique(ctx, techniqueId, f, labParams, backstageView, backstageYaw, backstagePitch);
       } else if (domain === "live_edit") {
@@ -1164,22 +1227,24 @@ export default function ExtendedDomainCanvas({
       }
     };
 
+    if(atlas && !atlas.complete) atlas.addEventListener("load", repaint);
+    const detach = () => { atlas?.removeEventListener("load",repaint); };
     if (manualFrame !== null) {
       const clamped = ((manualFrame % TOTAL_F) + TOTAL_F) % TOTAL_F;
       frameRef.current = clamped;
       draw(clamped);
-      return;
+      return detach;
     }
 
     if (!playing) {
       draw(frameRef.current);
-      return;
+      return detach;
     }
 
     let rafId = 0;
     let lastTs = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(0.1, (now - lastTs) / 1000);
+      const dt = Math.max(0, Math.min(0.1, (now - lastTs) / 1000));
       lastTs = now;
       frameRef.current = (frameRef.current + dt * FPS * playbackRate) % TOTAL_F;
       const intF = Math.floor(frameRef.current);
@@ -1188,7 +1253,7 @@ export default function ExtendedDomainCanvas({
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    return () => {detach();cancelAnimationFrame(rafId)};
   }, [
     techniqueId,
     domain,
@@ -1201,6 +1266,7 @@ export default function ExtendedDomainCanvas({
     backstageYaw,
     backstagePitch,
     showFrameHud,
+    displayBits, legacy,
   ]);
 
   return (

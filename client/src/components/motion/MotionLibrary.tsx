@@ -1,3 +1,7 @@
+import {Shelf,related,normalizeTerm} from "./PhaseShelf";
+import {Studies,findStudies} from "./Studies";
+import { ImpactPreview } from "./MotionPreviewCanvas";
+import LessonShelf, {searchLessons} from "./LessonShelf";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
@@ -192,7 +196,7 @@ export default function MotionLibrary({
   const [selectedDomain, setSelectedDomain] = useState<MotionDomainId | "ALL">("ALL");
   const [selectedGroup, setSelectedGroup] = useState<string>("ALL");
   const [selectedFeel, setSelectedFeel] = useState<string>("ALL");
-  const [query, setQuery] = useState<string>("");
+  const [query, setQuery] = useState<string>(()=>new URLSearchParams(window.location.search).get("example")??"");
   const [onlyTemplateReady, setOnlyTemplateReady] = useState<boolean>(false);
   const [onlyFirstTen, setOnlyFirstTen] = useState<boolean>(false);
   const [onlyProCraft, setOnlyProCraft] = useState<boolean>(false);
@@ -227,8 +231,11 @@ export default function MotionLibrary({
     return Array.from(new Set(list.map((c) => c.group)));
   }, [selectedDomain]);
 
+  const lessonHits = selectedGroup==="ALL" && selectedFeel==="ALL" && !onlyTemplateReady && !onlyFirstTen && !onlyProCraft && !onlyWithPilot
+    ? searchLessons(query,selectedDomain) : [];
+  const applied = selectedDomain==="ALL" && selectedGroup==="ALL" && selectedFeel==="ALL" && !onlyTemplateReady && !onlyFirstTen && !onlyProCraft && !onlyWithPilot ? findStudies(normalizeTerm(query)) : [];
   const filteredCards = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalizeTerm(query);
     return MOTION_CARDS.filter((card) => {
       if (selectedDomain !== "ALL" && card.domain !== selectedDomain) return false;
       if (selectedGroup !== "ALL" && card.group !== selectedGroup) return false;
@@ -254,7 +261,7 @@ export default function MotionLibrary({
         ]
           .join(" ")
           .toLowerCase();
-        if (!hay.includes(q)) return false;
+        if (q.startsWith("tech.") && MOTION_CARDS_BY_ID.has(q) && card.id!==q) return false; if (!normalizeTerm(hay).includes(q) && !related(q,card.id) && !(["tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion"].includes(card.id) && findStudies(q).some(g=>g.tech===card.id))) return false;
       }
       return true;
     });
@@ -400,6 +407,14 @@ export default function MotionLibrary({
             })}
           </div>
 
+          <button type="button" data-phase-jump="" className="w-fit rounded-lg border border-teal-300/40 px-3 py-2 text-xs text-teal-200" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定案 30件 ＋ プロ複合演出 48組　↓</button>
+          <div className="flex flex-wrap items-center gap-2 text-xs" data-series="passage">
+  <span className="text-white/70">新しい抽象デモ</span>
+  {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし"].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
+    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion"][i];
+    const c=MOTION_CARDS_BY_ID.get(id); if(c)setActiveCard(c)
+  }}>{txt} ↗</button>)}
+</div>
           {/* Search & quick filters */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[220px] max-w-md">
@@ -408,7 +423,7 @@ export default function MotionLibrary({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="技法名・演出効果（高級感・テンポ・視線誘導）・ツール・感触で検索…"
+                placeholder="技法・制作事例・用途で検索（追走、波形、香水）"
                 className="w-full bg-black/40 border border-white/10 rounded-lg pl-8 pr-8 py-2 text-xs text-white placeholder:text-muted-foreground/50 outline-none focus:border-cinematic-red/50"
               />
               {query && (
@@ -468,6 +483,9 @@ export default function MotionLibrary({
             </button>
           </div>
 
+          <Studies hits={applied} query={query} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id);if(card)setActiveCard(card)}} />
+          <Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/>
+          <LessonShelf hits={lessonHits} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id); if(card) setActiveCard(card)}} />
           {/* Sub-group pills */}
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-[11px] text-muted-foreground mr-1">カテゴリ:</span>
@@ -612,7 +630,7 @@ export default function MotionLibrary({
                     </button>
                   </div>
                 </div>
-                {cc.domain !== "2d_motion" && cc.domain !== "micro_fx" ? (
+                {(cc.id==="tech.cam_rack_focus_dof" || cc.id==="tech.live_smash_cut_contrast" || cc.id==="tech.layer_parallax" || cc.id==="tech.light_noir_hard_shadow" || cc.id==="tech.light_neon_cyber_bloom" || cc.id==="tech.text_mask_slide" || cc.id==="tech.stepped_motion") ? <ImpactPreview id={cc.id} playing={true} /> : cc.domain !== "2d_motion" && cc.domain !== "micro_fx" ? (
                   <ExtendedDomainCanvas
                     techniqueId={cc.id}
                     domain={cc.domain}
@@ -621,6 +639,8 @@ export default function MotionLibrary({
                     backstageView={cc.domain === "3d_camera"}
                     showFrameHud
                   />
+                ) : (cc.id==="tech.impact_punch" || cc.id==="tech.shake_hit") ? (
+                  <ImpactPreview key={compareCards.map(v=>v.id).join("-")} id={cc.id} playing />
                 ) : (
                   <MotionPreviewCanvas techniqueId={cc.id} playing showFrameHud />
                 )}
@@ -718,7 +738,7 @@ export default function MotionLibrary({
       {/* Unified 75-Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredCards.map((card) => {
-          const playing = playbackMode === "auto" || hoveredCardId === card.id;
+          const playing = activeCard?.id !== "tech.live_smash_cut_contrast" && activeCard?.id !== "tech.layer_parallax" && activeCard?.id !== "tech.light_noir_hard_shadow" && activeCard?.id !== "tech.light_neon_cyber_bloom" && activeCard?.id !== "tech.text_mask_slide" && activeCard?.id !== "tech.stepped_motion" && (playbackMode === "auto" || hoveredCardId === card.id);
           const added = isInTray(card.id);
           const inCompare = compareIds.includes(card.id);
           const verifiedSample =
@@ -749,7 +769,7 @@ export default function MotionLibrary({
                       matchedVideo={realVideoId ? videosById?.get(realVideoId) : undefined}
                       forceActive={hoveredCardId === card.id}
                     />
-                  ) : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
+                  ) : (card.id==="tech.cam_rack_focus_dof" || card.id==="tech.live_smash_cut_contrast" || card.id==="tech.layer_parallax" || card.id==="tech.light_noir_hard_shadow" || card.id==="tech.light_neon_cyber_bloom" || card.id==="tech.text_mask_slide" || card.id==="tech.stepped_motion") ? <ImpactPreview id={card.id} playing={playing} /> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
                     <ExtendedDomainCanvas
                       techniqueId={card.id}
                       domain={card.domain}
@@ -757,6 +777,8 @@ export default function MotionLibrary({
                       labParams={card.labDefaults}
                       showFrameHud={hoveredCardId === card.id}
                     />
+                  ) : (card.id==="tech.impact_punch" || card.id==="tech.shake_hit") ? (
+                    <ImpactPreview id={card.id} playing={playing} />
                   ) : (
                     <MotionPreviewCanvas
                       techniqueId={card.id}
@@ -899,7 +921,7 @@ export default function MotionLibrary({
       </div>
 
       {/* Empty state */}
-      {filteredCards.length === 0 && (
+      {filteredCards.length === 0 && !lessonHits.length && !applied.length && (
         <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center space-y-2">
           <Sparkles className="w-6 h-6 text-muted-foreground mx-auto" />
           <p className="text-sm text-white font-semibold">条件に一致する技法がありません</p>
@@ -923,7 +945,17 @@ export default function MotionLibrary({
       )}
 
       {/* Detail modal */}
-      <MotionDetailModal
+      <MotionDetailModal switchImpact={id=>{
+          const item = MOTION_CARDS_BY_ID.get(id);
+          if (!item) return;
+          const url = new URL(window.location.href);
+          if (url.searchParams.get("tech") !== id) {
+            url.searchParams.set("tech", id);
+            window.history.replaceState(window.history.state, "", url.href);
+          }
+          setActiveCard(item);
+        }}
+        key={activeCard && ["tech.impact_punch","tech.shake_hit"].includes(activeCard.id) ? "impact" : activeCard && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion"].includes(activeCard.id) ? activeCard.id : "default"}
         card={activeCard}
         onClose={() => setActiveCard(null)}
         onAddToTray={(card, role) => handleAddToTray(card, role)}

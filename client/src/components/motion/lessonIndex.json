@@ -1,0 +1,191 @@
+[
+ {
+  "id": "C262",
+  "name": "被写体の加速",
+  "aim": "選手自身の踏み込みと勢いを見せたいとき",
+  "motion": "カメラを等速に保ち、選手だけを加速。車輪角は走行距離に連動。",
+  "perception": "足が前を越えて下まで回り、路面の流れが弱まらない。精査で加速感を推薦。",
+  "advance": 312.7,
+  "pattern": 49,
+  "avoid": "カメラの減速を主因と誤認しない。足と車輪だけの因果は未分離。",
+  "wheel_deg_per_frame": 71.1,
+  "subject_end": 10.32,
+  "camera_end": 8.2,
+  "reference": "F40–47 / 960×540 / 24 fps",
+  "existing": [
+   "tech.live_gimbal_orbit_follow",
+   "tech.layer_parallax",
+   "tech.live_speed_ramp"
+  ],
+  "candidate_only": true,
+  "group": "track",
+  "series": "追走 ・ スポーツ",
+  "domains": [
+   "live_edit"
+  ],
+  "tags": "追走解除 カメラ 自転車 スピード 加速",
+  "title": "選手とカメラ、どちらが動く？",
+  "file": "C262_960.mp4",
+  "links": [
+   "追従撮影",
+   "視差",
+   "速度変化"
+  ]
+ },
+ {
+  "id": "E761",
+  "name": "追従を外す",
+  "aim": "カメラが追い切れず選手が先へ出る瞬間",
+  "motion": "選手は等速。並走した後でカメラだけを減速。",
+  "perception": "前進量は同じ。足と前輪の回転が穏やかで、奥の模様の流れも緩む。",
+  "advance": 312.7,
+  "pattern": 38,
+  "avoid": "選手の加速そのものを証明する用途には使わない。",
+  "wheel_deg_per_frame": 58.8,
+  "subject_end": 8.2,
+  "camera_end": 6.08,
+  "reference": "F40–47 / 960×540 / 24 fps",
+  "existing": [
+   "tech.live_gimbal_orbit_follow",
+   "tech.layer_parallax"
+  ],
+  "candidate_only": true,
+  "group": "track",
+  "series": "追走 ・ スポーツ",
+  "domains": [
+   "live_edit"
+  ],
+  "tags": "追走解除 カメラ 自転車 スピード 加速",
+  "title": "選手とカメラ、どちらが動く？",
+  "file": "E761_960.mp4",
+  "links": [
+   "追従撮影",
+   "視差"
+  ]
+ },
+ {
+  "id": "V163",
+  "name": "固定追従",
+  "aim": "被写体の位置を保ち背景に速度を語らせる",
+  "motion": "選手とカメラを同じ速度に固定。",
+  "perception": "選手は画面左に留まり、背景の流れが強く感じられる。",
+  "advance": 0,
+  "pattern": 49,
+  "avoid": "終盤の前進を求める場合は不足。背景一部の照合は低相関。",
+  "wheel_deg_per_frame": 58.4,
+  "subject_end": 8.2,
+  "camera_end": 8.2,
+  "reference": "F40–47 / 960×540 / 24 fps",
+  "existing": [
+   "tech.live_gimbal_orbit_follow",
+   "tech.layer_parallax"
+  ],
+  "candidate_only": true,
+  "group": "track",
+  "series": "追走 ・ スポーツ",
+  "domains": [
+   "live_edit"
+  ],
+  "tags": "追走解除 カメラ 自転車 スピード 加速",
+  "title": "選手とカメラ、どちらが動く？",
+  "file": "V163_960.mp4",
+  "links": [
+   "追従撮影",
+   "視差"
+  ]
+ },
+ {
+  "id": "C912",
+  "name": "拍の直前に立たせる",
+  "aim": "拍の強さを優先",
+  "motion": "中段六片の立ち上がりだけを最大2fずらし、頂点を揃える。",
+  "perception": "直前まで低く、押し出しが強い。精査で僅差推薦。",
+  "avoid": "語末Eの中段のみ。文字全体の遅延、他の字形への一般化を避ける。",
+  "reference": "F104–108 / 320px、各片の最大高",
+  "height": [
+   25,
+   31,
+   45,
+   55,
+   57
+  ],
+  "candidate_only": true,
+  "existing": [
+   "tech.beat_pulse",
+   "tech.char_stagger"
+  ],
+  "group": "type",
+  "series": "PULSE ・ タイポグラフィ",
+  "domains": [
+   "2d_motion"
+  ],
+  "tags": "音楽 イベント 字形 同期 拍 波形 文字",
+  "title": "同じ拍へ、違う立ち上がりで",
+  "file": "C912_320.mp4",
+  "links": [
+   "拍同期",
+   "文字ずらし"
+  ]
+ },
+ {
+  "id": "J473",
+  "name": "波形を早く見せる",
+  "aim": "短い表示で波形の意味を先に伝える",
+  "motion": "六片の立ち上がりとピークを揃える。",
+  "perception": "拍前から山形が分かる。早い提示向き。",
+  "avoid": "語末Eの中段のみ。文字全体の遅延、他の字形への一般化を避ける。",
+  "reference": "F104–108 / 320px、各片の最大高",
+  "height": [
+   31,
+   41,
+   51,
+   55,
+   57
+  ],
+  "candidate_only": true,
+  "existing": [
+   "tech.beat_pulse",
+   "tech.char_stagger"
+  ],
+  "group": "type",
+  "series": "PULSE ・ タイポグラフィ",
+  "domains": [
+   "2d_motion"
+  ],
+  "tags": "音楽 イベント 字形 同期 拍 波形 文字",
+  "title": "同じ拍へ、違う立ち上がりで",
+  "file": "J473_320.mp4",
+  "links": [
+   "拍同期",
+   "文字ずらし"
+  ]
+ },
+ {
+  "id": "W407",
+  "group": "film",
+  "series": "NŌCTE ・ 香水",
+  "tags": "商品 質感 反射光 視線誘導 段階的開示 アクセントカラー 露光 音の引き算 音響",
+  "title": "商品を見せる順序と光の受け渡し",
+  "name": "暗部に残すガラスの輪郭",
+  "aim": "商品全景の直前に期待を作り、最後にブランドを読ませたいとき。04bの掲載推薦版を縮小参照。",
+  "domains": [
+   "light_look",
+   "live_edit",
+   "sound_mix"
+  ],
+  "file": "W407.mp4",
+  "reference": "24 fps　F44 金属 → F90 厚底 → F144 全景 → F176 Ō",
+  "motion": "肩、キャップの縦溝、厚底の順に光を渡す。全景前に音を引き、6秒で低音と全形を合わせる。紫を瓶底に残してŌの横線に視線を戻す。",
+  "perception": "音あり本編は独立検収で掲載推薦。反射と文字の発光が重なる比較例では自然さを評価。全景を先に出した方が強い素材もある。",
+  "avoid": "小画面や無音で商品説明を急ぐ用途には6秒の開示待ちが長い。縮小時は色の面積を再確認。終端露光と音の引き算の単独優位は未確定。",
+  "existing": [
+   "tech.light_cinematic_rim",
+   "tech.light_sweep"
+  ],
+  "candidate_only": true,
+  "links": [
+   "リムライト",
+   "光の走査"
+  ]
+ }
+]

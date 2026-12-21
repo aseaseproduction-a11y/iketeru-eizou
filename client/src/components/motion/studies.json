@@ -1,0 +1,820 @@
+{
+ "version": 25,
+ "fps": 30,
+ "frames": 60,
+ "width": 320,
+ "height": 180,
+ "groups": [
+  {
+   "id": "type",
+   "title": "TIDE　文字を組む順序",
+   "tags": "縦画 曲線 横画 文字 時間差 組版 タイトル",
+   "cues": [
+    15,
+    20,
+    37
+   ],
+   "tech": "tech.char_stagger",
+   "template": "AE 04 は文字ごとに F6・7・8・10・12・15 で出現、F23 着地。図鑑の旧デモは F4 から3f間隔。ここでは画の種類ごとに始動し、同時に完成。",
+   "notes": "縦画を先に見せると仕組みが読み取れます。C927 は途中で D が P に見えるため、短い露出での読字に注意。",
+   "rows": [
+    {
+     "id": "C927",
+     "label": "仕組みの説明",
+     "txt": "縦画から横画へ順に追う。",
+     "params": {
+      "start": [
+       3,
+       9,
+       15
+      ],
+      "end": 37,
+      "delay": 6
+     },
+     "sources": {
+      "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
+      "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
+     },
+     "webp": "f7843fd6427b4ba915d32a6587ddc1f3d1751de418bc26d1f5bd8a8fbd0cf493"
+    },
+    {
+     "id": "F422",
+     "label": "展示タイトル",
+     "txt": "四文字が同時に立ち上がる。",
+     "params": {
+      "start": [
+       9,
+       9,
+       9
+      ],
+      "end": 37,
+      "delay": 0
+     },
+     "sources": {
+      "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
+      "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
+     },
+     "webp": "13ffa9ec35d6ab65e0c034b1474382e66e166ff1fb07c056467244c1b041113a"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 60,
+   "cols": 10,
+   "loop": false
+  },
+  {
+   "id": "chain",
+   "title": "五球　反発と余韻",
+   "tags": "五球 5球 勢い 余韻 反発 連鎖 飛沫 OK Go The One Moment",
+   "cues": [
+    17,
+    28,
+    46
+   ],
+   "tech": "tech.card_cascade",
+   "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 高さの減衰は反発係数の二乗。",
+   "notes": "OK Go『The One Moment』の重なりを球へ転用。F28 で5px超浮いた球は左3個、右5個。右は F27〜31 に視線が分散しやすく、数を読ませる用途には注意。",
+   "rows": [
+    {
+     "id": "Q901",
+     "label": "手順を追う",
+     "txt": "着地後すぐに落ち着く。",
+     "params": {
+      "start": [
+       3,
+       9,
+       15,
+       21,
+       27
+      ],
+      "flight": 14,
+      "height": 203,
+      "rebound": 0.19,
+      "cutoff": 5
+     },
+     "sources": {
+      "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
+      "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
+     },
+     "webp": "d202c2d7c470e43664cf2c34d9eb2d0187d8d702899a676d6374e8ba5fc4f904"
+    },
+    {
+     "id": "M299",
+     "label": "展示で勢いを見せる",
+     "txt": "次の跳躍に反発が残る。",
+     "params": {
+      "start": [
+       3,
+       9,
+       15,
+       21,
+       27
+      ],
+      "flight": 14,
+      "height": 203,
+      "rebound": 0.62,
+      "cutoff": 5
+     },
+     "sources": {
+      "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
+      "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
+     },
+     "webp": "2898a2460c582029c972f9a40074f43650e6ba98c3186bc415d1561368a88fda"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 60,
+   "cols": 10,
+   "loop": false
+  },
+  {
+   "id": "folio",
+   "title": "FOLIO　月の札に転用",
+   "tags": "五球 余韻 月 札 連鎖 揺り返し",
+   "cues": [
+    17,
+    23,
+    29,
+    41
+   ],
+   "tech": "tech.card_cascade",
+   "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 FOLIO はヒンジの角度を指定。反発係数は使わない。",
+   "notes": "順番の勢いはほぼ同点。月の形を静かに見せるなら X585。右は赤・黄・桃の札から F41 の水色へ、視線が戻る点に注意。",
+   "rows": [
+    {
+     "id": "X585",
+     "label": "完成画を保持",
+     "txt": "最初の戻りで静止。",
+     "params": {
+      "start": [
+       2,
+       8,
+       14,
+       20,
+       26
+      ],
+      "keys": [
+       [
+        0,
+        -81
+       ],
+       [
+        2,
+        -71
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        9,
+        -22
+       ],
+       [
+        12,
+        -12
+       ]
+      ],
+      "tangent": 11
+     },
+     "sources": {
+      "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
+      "still.blend": "561580cd2f4aae13513c0347e8231483cc250917e7f217262ef3a8cfc892ad52",
+      "still_angles.json": "609c7c747c6652cb6b1e67627c7f22674360ee8941a823501f0bc1cc50238438"
+     },
+     "webp": "17717f08ca6065190cb3825b4ce3e8105952a516f56423b352a9c7be922aa634"
+    },
+    {
+     "id": "W413",
+     "label": "機械の柔らかさ",
+     "txt": "同じ戻りの後にもう一度傾く。",
+     "params": {
+      "start": [
+       2,
+       8,
+       14,
+       20,
+       26
+      ],
+      "keys": [
+       [
+        0,
+        -81
+       ],
+       [
+        2,
+        -71
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        9,
+        -22
+       ],
+       [
+        12,
+        -12
+       ],
+       [
+        15,
+        0
+       ],
+       [
+        19,
+        -20
+       ],
+       [
+        23,
+        -7
+       ],
+       [
+        27,
+        -14
+       ],
+       [
+        30,
+        -12
+       ]
+      ],
+      "tangent": 11
+     },
+     "sources": {
+      "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
+      "sway.blend": "7244f694aad4528201d7d62889ad76375c7cd142562b87d088097a2eedff6c7e",
+      "sway_angles.json": "9ac2200803d540170101f495d1599b685ff2855deca337c2d2bd1ad64232ddf6"
+     },
+     "webp": "0a95b22f1c05fb6e51e18c5c7bf2456080b186201628c695022df4c5013598c9"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 60,
+   "cols": 10,
+   "loop": false
+  },
+  {
+   "id": "harbor",
+   "title": "HARBOR　動作の予告",
+   "tags": "先行合焦 ピント送り 動作の予告 ラックフォーカス 奥行き 航路標識 Goodbye Design",
+   "cues": [
+    28,
+    32,
+    36,
+    40,
+    44
+   ],
+   "tech": "tech.cam_rack_focus_dof",
+   "template": "図鑑の既定は28f、曲線 (0.35,0,0.25,1)。両案は逆距離で7f。動作時刻は共通。",
+   "notes": "『Goodbye Design』から抽出。中央が止まる前に視線を右下へ引きすぎないか、手前が動く前に刻印が読めるかを確認。人間の予測精度は未実測。",
+   "rows": [
+    {
+     "id": "Y335",
+     "label": "4f 先行・刷新推薦",
+     "txt": "手前の刻印を先に読む。",
+     "params": {
+      "start": [
+       16,
+       28,
+       40
+      ],
+      "turn": 42,
+      "duration": 4,
+      "initial": 54,
+      "lead": 4,
+      "focus": [
+       29,
+       36
+      ],
+      "curve": [
+       0.31,
+       0,
+       0.86,
+       1
+      ],
+      "planes": [
+       1.35,
+       1.03,
+       0.78
+      ],
+      "fov": 35,
+      "aperture": 1.6
+     },
+     "sources": {
+      "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
+      "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
+      "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
+      "Harbor_lead.blend": "644efcf78ddb0eaf62e28c9be9d5927600c044b56b9e1fe2744bf0cd319f11c0",
+      "Y335_320.mp4": "3773cf841cc6c7f25f11a031d8a0619f1669658994fb260224c20da0f9fd4083"
+     },
+     "webp": "3152f44ef94617112c99e120cc9d2ebf9a8e75ac919205493bd89d6cb0acffad"
+    },
+    {
+     "id": "U689",
+     "label": "同時合焦・対照",
+     "txt": "針の始動と合焦が重なる。",
+     "params": {
+      "start": [
+       16,
+       28,
+       40
+      ],
+      "turn": 42,
+      "duration": 4,
+      "initial": 54,
+      "lead": 0,
+      "focus": [
+       33,
+       40
+      ],
+      "curve": [
+       0.31,
+       0,
+       0.86,
+       1
+      ],
+      "planes": [
+       1.35,
+       1.03,
+       0.78
+      ],
+      "fov": 35,
+      "aperture": 1.6
+     },
+     "sources": {
+      "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
+      "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
+      "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
+      "Harbor_standard.blend": "268026080a3b6de0e02510820073fd850df679575fc4f85f19194bce13d8d05f",
+      "U689_320.mp4": "85a9df8bb70fdd553705bd9c40835e48f148faec9cdcb9585ba2bc369bbafaf7"
+     },
+     "webp": "85914997f7af3b77c29e0941c427cbd2fa863d45b09d6ade04e10294e099a6e3"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 60,
+   "cols": 10,
+   "loop": false
+  },
+  {
+   "id": "vault",
+   "title": "VAULT　明暗の切替と空間開示",
+   "tags": "VAULT スマッシュカット 明暗反転 遅延点灯 空間開示 モンストロ Ado 二段階空間開示",
+   "cues": [
+    19,
+    20,
+    22,
+    24,
+    26
+   ],
+   "tech": "tech.live_smash_cut_contrast",
+   "fpsNum": 24000,
+   "fpsDen": 1001,
+   "frames": 48,
+   "loop": false,
+   "cols": 8,
+   "rows": [
+    {
+     "id": "T204",
+     "label": "二段階で空間を開示",
+     "txt": "中央の開口から周囲の柱へ。",
+     "params": {
+      "start": [
+       24
+      ],
+      "lens": 36,
+      "distance": [
+       20,
+       15.7,
+       100
+      ],
+      "cut": 20,
+      "onset": 24,
+      "rise": [
+       0.52,
+       0.86,
+       1
+      ],
+      "end": 47
+     },
+     "sources": {
+      "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
+      "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
+      "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
+      "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
+      "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
+      "T204_320.mp4": "fc84d547a5185632772c61e4649a7d2af2fdb425a53101b67d2608e363a27c44"
+     },
+     "webp": "0f963ee064964be7bcd9d4bffe0dd839595b3c8e9b2fca1638d31fdad6979021"
+    },
+    {
+     "id": "G223",
+     "label": "切替と同時に点灯",
+     "txt": "切替直後から左右の幅を示す。",
+     "params": {
+      "start": [
+       20
+      ],
+      "lens": 36,
+      "distance": [
+       20,
+       15.7,
+       100
+      ],
+      "cut": 20,
+      "onset": 20,
+      "rise": [
+       0.52,
+       0.86,
+       1
+      ],
+      "end": 47
+     },
+     "sources": {
+      "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
+      "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
+      "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
+      "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
+      "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
+      "G223_320.mp4": "b9f14d3fad51e46e3c3184ac7cb2dbdf7449b2d35d51c9e5a355d42a581028bf"
+     },
+     "webp": "de11a8efbdb5e9a22af36b81d9527d194258a3c97f3cf45f9598f3512577d93d"
+    }
+   ],
+   "template": "旧版は黒地から白地へ F30 で文字が切り替わる30fps・60fの模式図。VAULTは実写編集の既定ラボ値（強度135・35°・5600K）やAEテンプレートとは別のBlender作例。",
+   "notes": "Ado『モンストロ』の明暗反転から着想。中央の開口を見つけ直してから左右の広がりに気づけるかを比較。累積点灯はT204が4f分短く、両案とも最後まで点灯を維持。人の視線は未実測。"
+  },
+  {
+   "id": "orchard",
+   "title": "ORCHARD　窓の速度差と奥行き",
+   "tags": "ORCHARD 多層パララックス パララックス 果樹園 洋梨 奥行き モノトーン YOASOBI S423 V908 視差 遮蔽",
+   "cues": [
+    0,
+    12,
+    26,
+    33,
+    53
+   ],
+   "tech": "tech.layer_parallax",
+   "fpsNum": 24000,
+   "fpsDen": 1001,
+   "frames": 54,
+   "loop": false,
+   "cols": 9,
+   "rows": [
+    {
+     "id": "S423",
+     "label": "4層の奥行き分離",
+     "txt": "下窓が葉に沿って進む。",
+     "params": {
+      "start": [
+       0
+      ],
+      "end": 53,
+      "backgroundSpeed": 1.04,
+      "windowA": 2.06,
+      "windowB": 3.06,
+      "leaf": 3.22,
+      "anchor": 26,
+      "exposure": 180,
+      "blur": 1.03
+     },
+     "sources": {
+      "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
+      "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
+      "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
+      "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
+      "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
+      "S423_320.mp4": "8bda3def1c5d64fffaf2a78e2c9e45317cc3a800d918b15403c5670a9ac1a038"
+     },
+     "webp": "a5447b05b17cba46f5960796ee3d16db06b8e4a69735474735dfe8305f557bea"
+    },
+    {
+     "id": "V908",
+     "label": "2窓同速",
+     "txt": "上下の窓の間隔が一定。",
+     "params": {
+      "start": [
+       0
+      ],
+      "end": 53,
+      "backgroundSpeed": 1.04,
+      "windowA": 2.06,
+      "windowB": 2.06,
+      "leaf": 3.22,
+      "anchor": 26,
+      "exposure": 180,
+      "blur": 1.03
+     },
+     "sources": {
+      "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
+      "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
+      "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
+      "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
+      "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
+      "V908_320.mp4": "841ac6a5902af8fdf17dc5cdcbbab5dc5f64a2c8b33a912d1508ba8c6f96bcd6"
+     },
+     "webp": "c35a51acb0337f0031b035c200b56ec4270d7bf8203bb5cda97bd5d4c7b5a22f"
+    }
+   ],
+   "template": "旧版はグリッドと青い三角・灰色の四角・赤い棒を動かす30fps・60fの模式図。下記はORCHARD固有の実測元設定。既定テンプレートとは別設定。",
+   "notes": "YOASOBI『モノトーン』の層ごとの速度差から着想。葉と窓Bの左端が重なる時間を比べます。奥行きの説明にはS423、2枚を同じ速さで送る対照にはV908。"
+  },
+  {
+   "id": "silk",
+   "title": "SILK　影の行き先と透過光",
+   "tags": "SILK ハードシャドウ ノワール 影 遮光板 逆光 絹 扇 Insomnia RIIZE Y278 U618 残光 リムライト 半影",
+   "cues": [
+    0,
+    9,
+    33,
+    35,
+    36,
+    53
+   ],
+   "tech": "tech.light_noir_hard_shadow",
+   "fpsNum": 24000,
+   "fpsDen": 1001,
+   "frames": 54,
+   "loop": false,
+   "cols": 9,
+   "rows": [
+    {
+     "id": "Y278",
+     "label": "左の光を引き継ぐ",
+     "txt": "影は右から左。左端に光を残す。",
+     "params": {
+      "start": [
+       9
+      ],
+      "end": 35,
+      "cut": 36,
+      "edge": 3,
+      "origin": 240,
+      "sign": -1,
+      "travel": 138,
+      "power": 2.2,
+      "exposure": 180,
+      "sourceMM": 45,
+      "gapMM": 200,
+      "distanceMM": 3000,
+      "center35": 90.68,
+      "center36": 93.44595134757597,
+      "transmission": 0.93
+     },
+     "sources": {
+      "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
+      "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
+      "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
+      "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
+      "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
+      "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
+      "Y278_320.mp4": "49d4cc3513715738f0a1bb5e8236d78882a64a0f04c87322a1ad5ee0e71afcf6"
+     },
+     "webp": "716ea2c4072d33bcf047d0e185ae827e1e4dcd4207c0a89bc3b6ffc3d23b0536"
+    },
+    {
+     "id": "U618",
+     "label": "視線を右から左へ振る",
+     "txt": "影は左から右。右端に光を残す。",
+     "params": {
+      "start": [
+       9
+      ],
+      "end": 35,
+      "cut": 36,
+      "edge": 3,
+      "origin": 80,
+      "sign": 1,
+      "travel": 138,
+      "power": 2.2,
+      "exposure": 180,
+      "sourceMM": 45,
+      "gapMM": 200,
+      "distanceMM": 3000,
+      "center35": 228.355,
+      "center36": 93.44595134757597,
+      "transmission": 0.93
+     },
+     "sources": {
+      "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
+      "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
+      "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
+      "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
+      "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
+      "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
+      "U618_320.mp4": "b185a239b3ebe07e8fd659bbcb8a0d026ff9cbd649a286cf457eaf7035ad0c47"
+     },
+     "webp": "0d8be03cd2ac357cdeabeb079d22ab5b0f69b02e39961f5de2c96b1b8b328209"
+    }
+   ],
+   "template": "旧版は灰色球と水平縞の模式図（30fps・60f）。図鑑の既定値は5200K、強度130、粗さ40。下記の扇と移動遮光板は別設定です。",
+   "notes": "RIIZE『Insomnia』の光の収束から着想。F35の細い光とF36の左輪郭を見比べます。着地点を保つならY278、横断の衝撃や振り向きを演出するならU618。両端を強く照らす画や競合する文字には不向きです。次の光が左にある一組のため左右方向の好みは未分離。視線の実測はありません。"
+  },
+  {
+   "id": "drift",
+   "title": "DRIFT　クラゲの輪郭と光の滲み",
+   "tags": "DRIFT ブルーム ネオン クラゲ 発光 滲み FGO A757 D539 デュアルカラー 拡散 水中",
+   "cues": [
+    0,
+    9,
+    21,
+    33,
+    47
+   ],
+   "tech": "tech.light_neon_cyber_bloom",
+   "fpsNum": 24,
+   "fpsDen": 1,
+   "frames": 48,
+   "loop": false,
+   "cols": 8,
+   "rows": [
+    {
+     "id": "A757",
+     "label": "近接する輪郭の分離",
+     "txt": "狭い拡散で縁を締める。",
+     "params": {
+      "start": [
+       9
+      ],
+      "end": 47,
+      "sigma": 1.6,
+      "width": 4,
+      "energy": 300,
+      "lag": 2,
+      "exposure": 180
+     },
+     "sources": {
+      "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
+      "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
+      "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
+      "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
+      "A757_320.mp4": "ceef2a02e87abe1162d94bba1dc9d3abfb237ff954fc02a065143a0ce81fae26"
+     },
+     "webp": "54239d0d7ca84f05ecd0070465f66290af5cb9e7c6542c5ee08f91d5bc677bd8"
+    },
+    {
+     "id": "D539",
+     "label": "水中に広がる光",
+     "txt": "柔らかな滲みで包む。",
+     "params": {
+      "start": [
+       9
+      ],
+      "end": 47,
+      "sigma": 5.6,
+      "width": 4,
+      "energy": 300,
+      "lag": 2,
+      "exposure": 180
+     },
+     "sources": {
+      "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
+      "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
+      "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
+      "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
+      "D539_320.mp4": "6ffab828a51a765c18eedf2ec3b3a9fbe384ebce0ec239afd1f5e7fc4c4d1449"
+     },
+     "webp": "ae2d213a4e0a6e6de43090b47a22c729702bb670097322b9c92d75a30546e7d6"
+    }
+   ],
+   "template": "旧版は灰色球と左右の4px直線（30fps・60f）。図鑑の既定値は8500K・強度145・粗さ20。DRIFTは動く発光輪郭の別設定です。",
+   "notes": "F21でシアンの傘の縁と珊瑚色の触腕が最接近します。間の暗い隙間と、縁直近の光の締まりを見比べてください。320pxでは差が繊細です。近い輪郭を切れよく分けるならA757、水中や霧中で柔らかく包むならD539。細部の分離が必要な場面で広げすぎず、光源同士が重なる場合は再検証します。"
+  },
+  {
+   "id": "press",
+   "title": "PRESS　見出しと中央罫の余白",
+   "tags": "PRESS マスクスライド 文字 見出し 活版 行間 余白 タイポグラフィ スリット D766 U685",
+   "cues": [
+    0,
+    6,
+    8,
+    12,
+    18,
+    24,
+    47
+   ],
+   "tech": "tech.text_mask_slide",
+   "fpsNum": 24,
+   "fpsDen": 1,
+   "frames": 48,
+   "loop": false,
+   "cols": 8,
+   "rows": [
+    {
+     "id": "D766",
+     "label": "境界の余白と読み分け",
+     "txt": "罫から離して二行を見せる。",
+     "params": {
+      "start": [
+       6
+      ],
+      "end": 24,
+      "pressGap": 28,
+      "travel": 42
+     },
+     "sources": {
+      "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
+      "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
+      "D766_320.mp4": "c776b7dc10e8da7aa73a8d8f7f8bcf852d3b6b1dfc59604c98183fbc4527e16a"
+     },
+     "webp": "301ed866e9e578327f059160eaa68ce5532e3dcfebbc83d7ffe1f932f18dd594"
+    },
+    {
+     "id": "U685",
+     "label": "スリットと塊感",
+     "txt": "罫に寄せて一体感を出す。",
+     "params": {
+      "start": [
+       6
+      ],
+      "end": 24,
+      "pressGap": 4,
+      "travel": 42
+     },
+     "sources": {
+      "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
+      "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
+      "U685_320.mp4": "417813aaabaa1a0d5dbd914a19e355014514116f45ab57ca1c7e0ca66494efcd"
+     },
+     "webp": "90de3c4ffcb2d0c2d5dd93099965d8a6e449dad57d44320225838aa74209cc62"
+    }
+   ],
+   "template": "旧版は30fps・60コマ。PRESSは活版風の二行を別々の固定マットから同時に出す24fps・48コマの作例です。",
+   "notes": "F08〜F12　U685は中央罫の細い切れ目から文字が出るように見えます。D766では罫と文字の間に紙が残ります。F24〜F47　密集した一塊の迫力ならU685、二行を読み分ける余白ならD766。小さな画面で罫と画が混じる場合は狭い案を避け、上下に空間がない場合は広い案を避けます。読字速度は未測定です。"
+  },
+  {
+   "id": "dart",
+   "title": "DART　カワセミの急降下と2コマ打ち",
+   "tags": "コマ落とし ステップ 2コマ打ち 12fps カワセミ DART Posterize Time B430 L873",
+   "cues": [
+    0,
+    6,
+    17,
+    24,
+    25,
+    26,
+    34,
+    47
+   ],
+   "tech": "tech.stepped_motion",
+   "fpsNum": 24,
+   "fpsDen": 1,
+   "frames": 48,
+   "loop": false,
+   "cols": 8,
+   "rows": [
+    {
+     "id": "B430",
+     "label": "2コマ保持",
+     "txt": "姿勢を刻む12fps",
+     "params": {
+      "start": [
+       6
+      ],
+      "end": 34,
+      "holdFrames": 2,
+      "wing": [
+       -35,
+       10
+      ]
+     },
+     "sources": {
+      "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
+      "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
+      "B430_320.mp4": "53da7017fb21d13d9f53bd47ca7fa265efd7a922f6e4179a61cbc0addb385283"
+     },
+     "webp": "570446d2b662536194b694ee292535d244cdd1f9556cc6f77d10b3128364058c"
+    },
+    {
+     "id": "L873",
+     "label": "連続更新",
+     "txt": "軌道を追う24fps",
+     "params": {
+      "start": [
+       6
+      ],
+      "end": 34,
+      "holdFrames": 1,
+      "wing": [
+       -35,
+       10
+      ]
+     },
+     "sources": {
+      "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
+      "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
+      "L873_320.mp4": "27f9024582487b05ca49f4eacf0c51f6dc42cc4694369f0701afffd9b3e043ef"
+     },
+     "webp": "4e3fbd4269aeed6e149e90dbd764426e601943e759a613f76cd29d3cae6ad09f"
+    }
+   ],
+   "template": "旧版は30fps・60コマで2球を30/6fpsで比較。DARTは24fps・48コマで同じ鳥の更新間隔だけを変更。",
+   "notes": "F24→25→26を順に押し、嘴の先を追います。B430はF25もF24を保ち、F26で一気に進む2コマ打ち。L873は毎コマ進みます。姿勢のキレを強調するならB430、位置を追わせるならL873。跳躍で対象を見失う場面や滑らかな操作説明には間引きを避けます。F34から両案とも水面直前で静止。"
+  }
+ ]
+}

@@ -1,3 +1,20 @@
+import {dart, dartDeck} from "./DartPanel";
+import {press, pressDeck} from "./PressPanel";
+import {drift, driftDeck} from "./DriftPanel";
+import {silk, silkDeck} from "./SilkPanel";
+import {orchard, orchardDeck} from "./OrchardPanel";
+import {deck,vault} from "./VaultPanel";
+import { expose } from "./letterEngine.js";
+type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430";
+const sheets: Partial<Record<Letter, HTMLImageElement>> = {};
+function sheet(id: Letter) {
+  if (!sheets[id]) {
+    const im = new Image();
+    im.src = "/passage/" + id + ".webp";
+    sheets[id] = im;
+  }
+  return sheets[id]!;
+}
 import React, { useEffect, useRef } from "react";
 
 export const PREVIEW_FPS = 30;
@@ -10,6 +27,9 @@ export interface CustomPreviewAsset {
 }
 
 interface MotionPreviewCanvasProps {
+  letter?: Letter;
+  adjustment?: number;
+  original?: boolean;
   /** Single technique mode */
   techniqueId?: string;
   /** Playground mode: combine multiple technique IDs on one stage */
@@ -1062,6 +1082,7 @@ function renderCombinedStage(ctx: CanvasRenderingContext2D, ids: string[], rawFr
 }
 
 export default function MotionPreviewCanvas({
+  letter, adjustment, original,
   techniqueId,
   combinedTechniqueIds,
   playing,
@@ -1073,15 +1094,28 @@ export default function MotionPreviewCanvas({
   showFrameHud = false,
 }: MotionPreviewCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const frameRef = useRef<number>(manualFrame ?? 18);
+  const frameRef = useRef<number>(manualFrame ?? (letter ? 0 : 18));
 
-  useEffect(() => {
+  React.useLayoutEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const atlas = letter && !original ? sheet(letter) : undefined;
     const draw = (f: number) => {
+      if (letter && atlas) {
+        const n = Math.floor(f);
+        const first = letter === "forma";
+        if ((letter === "forma" || letter === "rush") && adjustment !== undefined && adjustment !== (first ? 18.5 : 3)) {
+          expose(ctx, first ? 0 : 1, n, first ? { travel: adjustment } : { delay: adjustment }, first ? 5 : 9);
+          return;
+        }
+        if (atlas.naturalWidth) {
+          ctx.drawImage(atlas, n % (letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10) * 320, Math.floor(n / (letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10)) * 180, 320, 180, 0, 0, 320, 180);
+        } else ctx.clearRect(0,0,320,180);
+        return;
+      }
       if (combinedTechniqueIds) {
         renderCombinedStage(ctx, combinedTechniqueIds, f);
       } else if (techniqueId) {
@@ -1098,23 +1132,26 @@ export default function MotionPreviewCanvas({
       }
     };
 
+    const repaint = () => draw(frameRef.current);
+    if (atlas && !atlas.complete) atlas.addEventListener("load", repaint);
+    const detach = () => atlas?.removeEventListener("load", repaint);
     if (manualFrame !== null) {
       const clamped = ((manualFrame % PREVIEW_TOTAL_FRAMES) + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES;
       frameRef.current = clamped;
       draw(clamped);
-      return;
+      return detach;
     }
 
     if (!playing) {
       // Static crisp representative pose (frame 16 shows mid-motion clarity)
       draw(frameRef.current);
-      return;
+      return detach;
     }
 
     let rafId = 0;
     let lastTs = performance.now();
     const tick = (now: number) => {
-      const dtSec = Math.min(0.1, (now - lastTs) / 1000);
+      const dtSec = Math.max(0, Math.min(0.1, (now - lastTs) / 1000));
       lastTs = now;
       frameRef.current = (frameRef.current + dtSec * PREVIEW_FPS * playbackRate) % PREVIEW_TOTAL_FRAMES;
       const intFrame = Math.floor(frameRef.current);
@@ -1123,8 +1160,8 @@ export default function MotionPreviewCanvas({
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [techniqueId, combinedTechniqueIds, playing, playbackRate, manualFrame, onFrameChange, customAsset, showFrameHud]);
+    return () => { detach(); cancelAnimationFrame(rafId); };
+  }, [techniqueId, combinedTechniqueIds, playing, playbackRate, manualFrame, onFrameChange, customAsset, showFrameHud, letter, adjustment, original]);
 
   return (
     <canvas
@@ -1134,4 +1171,39 @@ export default function MotionPreviewCanvas({
       className={`block w-full aspect-video rounded-lg bg-[#0c0f17] ${className}`}
     />
   );
+}
+
+export function useImpactReady(active: boolean, harbor=false, isVault=false, isOrchard=false, isSilk=false, isDrift=false, isPress=false, isDart=false) {
+  const [state,setState]=React.useState("loading");
+  useEffect(()=>{
+    if (!active) return;
+    let alive=true;
+    Promise.all(isDart ? [sheet("B430").decode()] : isPress ? [sheet("D766").decode()] : isDrift ? [sheet("A757").decode()] : isSilk ? [sheet("Y278").decode()] : isOrchard ? [sheet("S423").decode()] : isVault ? [sheet("T204").decode()] : harbor ? [sheet("harbor").decode()] : [sheet("punch").decode(),sheet("shake").decode()])
+      .then(()=>{if(alive)setState("ready")})
+      .catch(()=>{if(alive)setState("failed")});
+    return ()=>{alive=false;};
+  },[active,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart]);
+  return state;
+}
+
+export function ImpactPreview({id,playing}:{id:string;playing:boolean}) {
+  const harbor=id==="tech.cam_rack_focus_dof"; const isVault=id===vault.tech;const isDart=id===dart.tech; const isPress=id===press.tech; const isDrift=id===drift.tech; const isSilk=id===silk.tech; const isOrchard=id===orchard.tech;const ready=useImpactReady(true,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart); const last=isDart?dartDeck.count-1:isPress?pressDeck.count-1:isDrift?driftDeck.count-1:isSilk?silkDeck.count-1:isOrchard?orchardDeck.count-1:isVault?deck.count-1:59;
+  const [frame,seek]=React.useState(17);
+  useEffect(()=>{
+    if (ready!=="ready") return;
+    if (!playing) {seek(isDart?25:isPress?12:isDrift?21:isSilk?35:isOrchard?26:isVault?22:harbor?36:17);return;}
+    const start=performance.now();
+    let token=0;
+    const draw=(now:number)=>{
+      const f=Math.max(0,Math.min(last,Math.floor((now-start)*(isDart?dartDeck.fps:isPress?pressDeck.fps:isDrift?driftDeck.fps:isSilk?silkDeck.fps:isOrchard?orchardDeck.fps:isVault?deck.fps:30)/1000)));
+      seek(f);
+      if(f<last)token=requestAnimationFrame(draw);
+    };
+    token=requestAnimationFrame(draw);
+    return ()=>cancelAnimationFrame(token);
+  },[ready,playing,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,last]);
+  return <div className="relative">
+    <MotionPreviewCanvas key={ready} letter={isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":harbor?"harbor":id==="tech.impact_punch"?"punch":"shake"} techniqueId={id} playing={false} manualFrame={frame}/>
+    {frame===last && <span className="absolute bottom-1 right-1 rounded bg-black/75 text-[10px] px-2 py-1 text-white">単発終了</span>}
+  </div>;
 }

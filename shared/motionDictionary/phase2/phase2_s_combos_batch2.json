@@ -1,0 +1,695 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase2_metrics_batch2.json#/records",
+ "combos": [
+  {
+   "combo_id": "combo.p2s.09",
+   "status": "candidate",
+   "verified": false,
+   "title": "小さな飛翔を支点に舞台を広げる",
+   "video_id": "X0hyTmlsBUI",
+   "rating": "S",
+   "source_title": "Origami | OSCARS® Shortlisted Short Film by Kei Kanamori",
+   "source": {
+    "video_id": "X0hyTmlsBUI",
+    "title": "Origami | OSCARS® Shortlisted Short Film by Kei Kanamori",
+    "rating": "S",
+    "time_window_sec": [
+     54.9166667,
+     57.8333333
+    ],
+    "frame_window": [
+     1318,
+     1387
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    54.9166667,
+    57.8333333
+   ],
+   "frame_window": [
+    1318,
+    1387
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.live_action_match_cut",
+    "tech.space_ribbon_fold",
+    "tech.live_shallow_dof_isolation"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_action_match_cut",
+    "proposal.b2.live_shallow_dof_isolation"
+   ],
+   "without_preset": [
+    "tech.space_ribbon_fold"
+   ],
+   "observation": "F1321はぼけた紫の花と上方の黄。F1322で全景に変わり、小さな黄が左、赤白の折れ面が右で開く。RGB差は約51。",
+   "interaction": "同色の目印で縮尺の変化を渡し、大きな折り面を遅れて読ませる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "小片",
+     "折り面",
+     "近景",
+     "遠景"
+    ],
+    "steps": [
+     "Blenderで自作の布片と折り看板を別リグに置く。寄りは手前をぼかす。",
+     "F8で全景へ切替。黄の片は切替両側で同方向へ3px/f、全景では左1/4へ。",
+     "F12〜26に看板を蝶番軸で60°開く。小片の通過速度は維持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "小物から舞台の広さへ移る導入",
+   "exclude": "同色の点が多数ある画面",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "切替後の小片だけ黄対等輝度の青。最初に発見したものと空間の連続性を比較。",
+   "source_ids": [
+    "recipe:X0hyTmlsBUI",
+    "metrics:combo.p2s.09"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "アクションつなぎ・モーションマッチカット",
+    "3D リボン・アコーディオン展開",
+    "浅被写界深度・前ボケ主題分離",
+    "小物から舞台の広さへ移る導入"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.10",
+   "status": "candidate",
+   "verified": false,
+   "title": "色面を反転しても筆記の位置を残す",
+   "video_id": "BerwUFzdj4U",
+   "rating": "S",
+   "source_title": "【Animation MV】flower rhapsody / さくらみこ (official)",
+   "source": {
+    "video_id": "BerwUFzdj4U",
+    "title": "【Animation MV】flower rhapsody / さくらみこ (official)",
+    "rating": "S",
+    "time_window_sec": [
+     59.1666667,
+     61.9166667
+    ],
+    "frame_window": [
+     1420,
+     1485
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    59.1666667,
+    61.9166667
+   ],
+   "frame_window": [
+    1420,
+    1485
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_duotone_cross",
+    "tech.text_mask_slide",
+    "tech.stepped_motion"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_duotone_cross",
+    "proposal.b1.text_mask_slide",
+    "proposal.b1.stepped_motion"
+   ],
+   "without_preset": [],
+   "observation": "F1429→1430で暖色から水色へ。縮小面の平均R−Bは58.30→−50.65。淡い字が中央に残り、F1479で暖色の接写へ。",
+   "interaction": "色と図形が替わる間に文字を座標として使う。主役の更新頻度と文字の表示を分ける。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "文字",
+     "固定マット",
+     "図形",
+     "配色面"
+    ],
+    "steps": [
+     "AEで独自の短い語を2行配置。固定マットからF0〜6で表示。",
+     "図形だけ12fps更新、F10で暖冷2面を交換。文字位置は固定。",
+     "F59に暖色の接写へ直結。文字は直前まで保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "明るいMVの曲名導入",
+   "exclude": "細字が白に溶ける場合",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "交換時の文字位置だけ固定対横32px移動。読み直しの回数を比較。",
+   "source_ids": [
+    "recipe:BerwUFzdj4U",
+    "metrics:combo.p2s.10"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "補色クロスライト（ティール＆オレンジ）",
+    "文字のマスクスライド",
+    "コマ落としモーション",
+    "明るいMVの曲名導入"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.11",
+   "status": "candidate",
+   "verified": false,
+   "title": "点を継いで奥行きを白い余白へ畳む",
+   "video_id": "fRsjv-JKyf8",
+   "rating": "S",
+   "source_title": "『ホロライブ・オルタナティブ』 2ndティザーPV",
+   "source": {
+    "video_id": "fRsjv-JKyf8",
+    "title": "『ホロライブ・オルタナティブ』 2ndティザーPV",
+    "rating": "S",
+    "time_window_sec": [
+     12.1666667,
+     14.625
+    ],
+    "frame_window": [
+     292,
+     350
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    12.1666667,
+    14.625
+   ],
+   "frame_window": [
+    292,
+    350
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_depth_carousel",
+    "tech.light_neon_cyber_bloom",
+    "tech.live_smash_cut_contrast"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_neon_cyber_bloom",
+    "proposal.b2.live_smash_cut_contrast"
+   ],
+   "without_preset": [
+    "tech.space_3d_depth_carousel"
+   ],
+   "observation": "F299に斜めの端末、F310に中心の小球、F320に暗い同心状の空間、F331に白地。中央領域平均はF330の89.84から254.07へ。",
+   "interaction": "10〜11fの刻みを保ち、最後だけ奥行きの手掛かりを消すと、中心の点が次の情報の受け皿になる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "小見出し",
+     "発光点",
+     "奥行き面",
+     "背景"
+    ],
+    "steps": [
+     "Blenderで3枚の孔あき面を奥行き方向に配置。F7・18・28で斜面、正面、奥の点へ。",
+     "AEで光点の複製だけにGlow半径5px。F39で白地へ切り同じ中心に短い見出し。",
+     "発光は前カット内で完結し白面へ残さない。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "告知の最後に小さな情報を置く",
+   "exclude": "明滅を繰り返す構成",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP06"
+   ],
+   "ab_test": "白面の文字中心だけ固定対横40px。再発見に必要な時間を比較。",
+   "source_ids": [
+    "recipe:fRsjv-JKyf8",
+    "metrics:combo.p2s.11"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D カバーフロー・リング回遊",
+    "ネオン・デュアルカラーブルーム",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "告知の最後に小さな情報を置く"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.12",
+   "status": "candidate",
+   "verified": false,
+   "title": "冷色の近景で夕景を挟み、戻りに打音を置く",
+   "video_id": "MIBqS9kcDg0",
+   "rating": "S",
+   "source_title": "Tohji - Aglio e olio",
+   "source": {
+    "video_id": "MIBqS9kcDg0",
+    "title": "Tohji - Aglio e olio",
+    "rating": "S",
+    "time_window_sec": [
+     34.159125,
+     36.8284583
+    ],
+    "frame_window": [
+     819,
+     882
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    34.159125,
+    36.8284583
+   ],
+   "frame_window": [
+    819,
+    882
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_duotone_cross",
+    "tech.live_jump_cut_rhythm",
+    "tech.beat_pulse"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_duotone_cross",
+    "proposal.b1.beat_pulse"
+   ],
+   "without_preset": [
+    "tech.live_jump_cut_rhythm"
+   ],
+   "observation": "F830で青緑の横顔から夕方の海へ、F871で近景へ戻る。暗部率はF829の55.88%→F830の6.71%→F871の58.72%。F871で音声一次差分が区間最大。",
+   "interaction": "色替えに帰還を加え、反復を耳でも区切る。音と復帰の一致は相関。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "近景",
+     "遠景",
+     "色調整",
+     "打音"
+    ],
+    "steps": [
+     "Resolveで冷色近景と暖色遠景を別ノードで調整。",
+     "AEでF11から41fだけ遠景へ。F52で近景に戻し輪郭を104%→100%へ4fで収める。",
+     "独立した打音を帰還時に置き音量と波形は固定。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "サビ前後の反復",
+   "exclude": "場所の連続性が必要",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "ab_test": "打音だけ帰還同時対3f前。戻った感覚と拍の強さを別票で比較。",
+   "source_ids": [
+    "recipe:MIBqS9kcDg0",
+    "metrics:combo.p2s.12"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "補色クロスライト（ティール＆オレンジ）",
+    "ジャンプカット・ビート省略リズム",
+    "ビート同期パルス",
+    "サビ前後の反復"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.13",
+   "status": "candidate",
+   "verified": false,
+   "title": "明るい窓を暗い水面の細い反射に変える",
+   "video_id": "yow8PBNcINU",
+   "rating": "S",
+   "source_title": "Ｚ会グループ × loundraw × FLAT STUDIO　応援ムービー『いつかの私より』",
+   "source": {
+    "video_id": "yow8PBNcINU",
+    "title": "Ｚ会グループ × loundraw × FLAT STUDIO　応援ムービー『いつかの私より』",
+    "rating": "S",
+    "time_window_sec": [
+     21.125,
+     23.75
+    ],
+    "frame_window": [
+     507,
+     569
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    21.125,
+    23.75
+   ],
+   "frame_window": [
+    507,
+    569
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_golden_backlight",
+    "tech.light_soft_caustic_pool",
+    "tech.color_part_color_monochrome"
+   ],
+   "preset_refs": [],
+   "without_preset": [
+    "tech.light_golden_backlight",
+    "tech.light_soft_caustic_pool",
+    "tech.color_part_color_monochrome"
+   ],
+   "observation": "F526の窓辺からF527に金色の反射を見下ろす画へ。全体平均は約187→115に下がり、中央は179.98。明部率は56.49%→27.36%。",
+   "interaction": "全体を暗くしながら明るさを細い通路へ凝縮し、視線の向かう方向を作る。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "反射帯",
+     "ゆらぎ",
+     "暗い地",
+     "環境光"
+    ],
+    "steps": [
+     "Blenderで浅い波面に低い角度から暖色の面光源。",
+     "AEでF20に白い室内から俯瞰へ。反射だけをマットで残し周囲を低彩度化。",
+     "Resolveで反射のピークを抑え暗部に模様を残す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "内面から時間経過を示す転換",
+   "exclude": "全域の情報が必要な地図",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "反射帯の横位置だけ中央対端。面積と全体平均を保ち最初の注視位置を比較。",
+   "source_ids": [
+    "recipe:yow8PBNcINU",
+    "metrics:combo.p2s.13"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ゴールデンアワー逆光フレア",
+    "ソフト光溜まり・アンビエント脈動",
+    "パートカラー・特定色域強調モノクロ",
+    "内面から時間経過を示す転換"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.14",
+   "status": "candidate",
+   "verified": false,
+   "title": "逆光の全景で宙に浮く姿勢を示す",
+   "video_id": "7sxVHYZ_PnA",
+   "rating": "S-",
+   "source_title": "Harry Styles - Aperture (Official Video)",
+   "source": {
+    "video_id": "7sxVHYZ_PnA",
+    "title": "Harry Styles - Aperture (Official Video)",
+    "rating": "S-",
+    "time_window_sec": [
+     204.5,
+     207.1666667
+    ],
+    "frame_window": [
+     4908,
+     4971
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    204.5,
+    207.1666667
+   ],
+   "frame_window": [
+    4908,
+    4971
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.live_low_angle_hero",
+    "tech.live_action_match_cut",
+    "tech.light_cinematic_rim"
+   ],
+   "preset_refs": [
+    "proposal.b2.live_action_match_cut",
+    "proposal.b2.light_cinematic_rim"
+   ],
+   "without_preset": [
+    "tech.live_low_angle_hero"
+   ],
+   "observation": "F4917で暗い寄りから窓を背にした全景、F4965で再び寄り。全景48fで体が横を向き、支える側の足と床も見える。",
+   "interaction": "寄りで隠れた支持関係を逆光の全景で示し、戻りで姿勢の連続性を残す。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "輪郭光",
+     "可動物",
+     "支点",
+     "床"
+    ],
+    "steps": [
+     "Blenderで可動彫刻を支点に固定。低位置の寄りからF9で正面全景、F57で低位置へ。",
+     "横長の面光源を奥に置き床と支点の接触を見せる。",
+     "回転角は全カメラ共通。境界前後3fを同じ角速度で通す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "重さや支点を見せたい展示",
+   "exclude": "仕掛けを隠す演出",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP04"
+   ],
+   "ab_test": "全景の床の可視性のみ変更。回転の分かりやすさと浮遊感を比較。",
+   "source_ids": [
+    "recipe:7sxVHYZ_PnA",
+    "metrics:combo.p2s.14"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ローアングル広角・ヒーロー煽り",
+    "アクションつなぎ・モーションマッチカット",
+    "シネマティック・エッジリムライト",
+    "重さや支点を見せたい展示"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.15",
+   "status": "candidate",
+   "verified": false,
+   "title": "窓と卓上だけが遠ざかる固定見出し",
+   "video_id": "dePs7UPp6GQ",
+   "rating": "S",
+   "source_title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
+   "source": {
+    "video_id": "dePs7UPp6GQ",
+    "title": "Mrs. GREEN APPLE「Brand New」Official Music Video",
+    "rating": "S",
+    "time_window_sec": [
+     206.9984583,
+     209.6677917
+    ],
+    "frame_window": [
+     4963,
+     5026
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    206.9984583,
+    209.6677917
+   ],
+   "frame_window": [
+    4963,
+    5026
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.cam_dolly_push",
+    "tech.color_part_color_monochrome",
+    "tech.text_mask_slide"
+   ],
+   "preset_refs": [
+    "proposal.b2.cam_dolly_push",
+    "proposal.b1.text_mask_slide"
+   ],
+   "without_preset": [
+    "tech.color_part_color_monochrome"
+   ],
+   "observation": "中央に黄色の見出しが残り、窓枠と卓上の物が小さく見えてくる。黄色重心の振れ幅は220px換算で横0.51px、縦0.11px。",
+   "interaction": "背景の後退に対し文字の画面寸法を固定すると、字と空間の距離が広がる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "独自見出し",
+     "固定マット",
+     "卓上",
+     "窓"
+    ],
+    "steps": [
+     "AEで窓と机を3D面に置きF0〜60にカメラを基準距離の18%後退。",
+     "背景だけ彩度を下げる。文字は画面固定、冒頭に共通の6fマット露出。",
+     "出現後の字高は320幅で40px。影なし。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "実写タイトルの持続",
+   "exclude": "顔と見出しが重なる画角",
+   "anti_pattern_ids": [
+    "AP04",
+    "AP05"
+   ],
+   "ab_test": "文字の縮小追従率だけ0対100%。見出し保持と奥行き感を比較。",
+   "source_ids": [
+    "recipe:dePs7UPp6GQ",
+    "metrics:combo.p2s.15"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ドリー・プッシュイン",
+    "パートカラー・特定色域強調モノクロ",
+    "文字のマスクスライド",
+    "実写タイトルの持続"
+   ]
+  },
+  {
+   "combo_id": "combo.p2s.16",
+   "status": "candidate",
+   "verified": false,
+   "title": "回り込みの途中で暗い布を抜ける",
+   "video_id": "gn5lk6isyGc",
+   "rating": "S",
+   "source_title": "ポカリスエット 2021年 新CM「でも君が見えた」篇",
+   "source": {
+    "video_id": "gn5lk6isyGc",
+    "title": "ポカリスエット 2021年 新CM「でも君が見えた」篇",
+    "rating": "S",
+    "time_window_sec": [
+     40.2068333,
+     42.9429
+    ],
+    "frame_window": [
+     1205,
+     1286
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    40.2068333,
+    42.9429
+   ],
+   "frame_window": [
+    1205,
+    1286
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.live_gimbal_orbit_follow",
+    "tech.live_foreground_wipe_reveal",
+    "tech.light_cinematic_rim"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_cinematic_rim"
+   ],
+   "without_preset": [
+    "tech.live_gimbal_orbit_follow",
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "observation": "F1205は手前が暗く、F1216は2人の間に光が戻る。暗部率91.12%→18.70%。F1274〜1275で近い横顔が向き合う。",
+   "interaction": "接点を軸に視点を回し、遮蔽と逆光で距離の変化を刻む。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "手前布",
+     "接点",
+     "奥の光",
+     "床"
+    ],
+    "steps": [
+     "Blenderで二つの器の縁が触れる点に注視用ヌル。F0〜65で弧を110°進む。",
+     "暗い布を手前に固定しF10〜15で光が抜ける配置。奥の面光源を縁だけに当てる。",
+     "接点は画面中央付近に残し通過速度をゼロにしない。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "二者の関係を近づけるCM",
+   "exclude": "遮蔽で接点が長く隠れる場面",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP04"
+   ],
+   "ab_test": "布の角位置だけ変えて光の出現を6fずらす。接点の追いやすさを比較。",
+   "source_ids": [
+    "recipe:gn5lk6isyGc",
+    "metrics:combo.p2s.16"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ジンバル追従・回り込みトラッキング",
+    "前景オブジェクト遮蔽ワイプ",
+    "シネマティック・エッジリムライト",
+    "二者の関係を近づけるCM"
+   ]
+  }
+ ]
+}

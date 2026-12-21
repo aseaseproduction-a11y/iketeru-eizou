@@ -1,0 +1,366 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase1_presets_batch1.json#/evidence",
+ "combos": [
+  {
+   "combo_id": "combo.b1.01",
+   "title": "罫の到着から見出しを開く",
+   "technique_ids": [
+    "tech.line_draw",
+    "tech.text_mask_slide",
+    "tech.tracking_spread"
+   ],
+   "preset_refs": [
+    "proposal.b1.line_draw",
+    "proposal.b1.text_mask_slide",
+    "proposal.b1.tracking_spread"
+   ],
+   "interaction": "線の到着点を読み始めの基準にし、移動中に字間を収める。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "固定マット",
+     "文字",
+     "罫",
+     "紙"
+    ],
+    "steps": [
+     "Trim Paths終了0→100%をF0〜10、到着側82%。",
+     "F8〜20に文字を1.15em上げる。固定マット、ぼかし0、到着側86%。",
+     "字送り36→0をF12〜22、中心固定。影なし。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "短い節見出し",
+   "exclude": "長文、縦横混在",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "eng-design-011",
+    "vook-03-022",
+    "ae-fx-023"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "文字の開始F8とF0で読み始めの位置を比較",
+   "status": "candidate",
+   "tags": [
+    "線画の描き起こし",
+    "文字のマスクスライド",
+    "トラッキング展開",
+    "短い節見出し"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  },
+  {
+   "combo_id": "combo.b1.02",
+   "title": "輪郭だけを二コマで呼吸させる",
+   "technique_ids": [
+    "tech.line_boil",
+    "tech.stepped_motion"
+   ],
+   "preset_refs": [
+    "proposal.b1.line_boil",
+    "proposal.b1.stepped_motion"
+   ],
+   "interaction": "形の小さなずれが姿勢更新と揃い、固定した塗りが輪郭の揺れを受け止める。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "線プリコンポ",
+     "静止塗り",
+     "背景"
+    ],
+    "steps": [
+     "5px線にTurbulent Displace量1.5、サイズ18、展開150°/秒。",
+     "続けてPosterize Time 12。補間はHold、ブレンドなし。",
+     "F24で展開を固定し残像を調べる。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "手描き風の動物や地図",
+   "exclude": "細い数値、精密ロゴ",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP04"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vook-03-014",
+    "eom1-010"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "12と24fpsで輪郭の落ち着きを比較",
+   "status": "candidate",
+   "tags": [
+    "手描きラインボイル",
+    "コマ落としモーション",
+    "手描き風の動物や地図",
+    "Posterize Time",
+    "Turbulent Displace"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  },
+  {
+   "combo_id": "combo.b1.03",
+   "title": "切替をまたぐ局所信号ずれ",
+   "technique_ids": [
+    "tech.glitch_hit",
+    "tech.whip_pan"
+   ],
+   "preset_refs": [
+    "proposal.b1.whip_pan",
+    "proposal.b1.glitch_hit"
+   ],
+   "interaction": "横移動が最速の間だけ赤い縁を残し、次画の向きを予告する。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "局所赤分離",
+     "緑青",
+     "接続プリコンポ"
+    ],
+    "steps": [
+     "F5でカット。F0〜10に0→−320pxを線形。中央の32px帯だけ処理。",
+     "赤と緑青をShift Channelsで分け、赤にTurbulent Displace量2・サイズ22。黒背景に加算して帯内の元画と置換。",
+     "赤だけF4 +3px、F5 −3px、F6 0pxのHold。帯外は元画を維持。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "通信断や場面転調",
+   "exclude": "読ませる字幕、全白フラッシュ",
+   "anti_pattern_ids": [
+    "AP04",
+    "AP05"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt25-ae-034",
+    "ae-auto-042"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "ずれを0対2コマで比較",
+   "status": "candidate",
+   "tags": [
+    "グリッチヒット",
+    "ウィップパン転換",
+    "通信断や場面転調",
+    "Directional Blur",
+    "Motion Tile",
+    "Shift Channels",
+    "Turbulent Displace"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  },
+  {
+   "combo_id": "combo.b1.04",
+   "title": "親パネルの後からカードを配る",
+   "technique_ids": [
+    "tech.panel_expand",
+    "tech.card_cascade",
+    "tech.snap_slide"
+   ],
+   "preset_refs": [
+    "proposal.b1.snap_slide",
+    "proposal.b1.panel_expand",
+    "proposal.b1.card_cascade"
+   ],
+   "interaction": "親の縁が移動先を先に示すので、カードの順序を追える。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "カード3枚",
+     "クリップ枠",
+     "パネル"
+    ],
+    "steps": [
+     "パネル寸法32×24%→100%をF0〜12、着地84%。",
+     "カードはF4/7/10に開始。各8fでX −48→0、着地85%。",
+     "表示枠を親の内側に固定。必要な背景に限りFill 1個。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "3項目の順序説明",
+   "exclude": "同時比較、順位を付けたくない項目",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP03"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "dez-nyu-005",
+    "vook-03-011",
+    "vook-04-024"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "開始間隔0と3fで順序の取り違えを比較",
+   "status": "candidate",
+   "tags": [
+    "UIパネル展開",
+    "カードの連鎖展開",
+    "スナップスライド",
+    "3項目の順序説明",
+    "Fill"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  },
+  {
+   "combo_id": "combo.b1.05",
+   "title": "一拍だけ画面を押し込む",
+   "technique_ids": [
+    "tech.beat_pulse",
+    "tech.impact_punch"
+   ],
+   "preset_refs": [
+    "proposal.b1.beat_pulse",
+    "proposal.b1.impact_punch"
+   ],
+   "interaction": "親の寄りを初拍だけに制限し、後の拍は主役の大きさで刻む。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "固定字幕",
+     "主役",
+     "画面ヌル",
+     "別音声"
+    ],
+    "steps": [
+     "120BPMでF6/18/30/42に音のマーカー。",
+     "初拍の親だけF4→6→10で100→109→100%、戻り82%。",
+     "主役は初拍を100%に固定し後続拍だけ108→100%を5f、戻り84%。Slider Controlで振幅を共通化。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "リズムの起点",
+   "exclude": "音源の拍が未確定",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP06"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "vgt22-snd-021",
+    "eom1-023"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "初拍の親の寄り有無だけで強拍の認識を比較",
+   "status": "candidate",
+   "tags": [
+    "ビート同期パルス",
+    "インパクト・パンチ",
+    "リズムの起点",
+    "Slider Control"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  },
+  {
+   "combo_id": "combo.b1.06",
+   "title": "帯の下で次の語を仕込む",
+   "technique_ids": [
+    "tech.stripe_wipe",
+    "tech.char_stagger",
+    "tech.text_mask_slide"
+   ],
+   "preset_refs": [
+    "proposal.b1.text_mask_slide",
+    "proposal.b1.char_stagger",
+    "proposal.b1.stripe_wipe"
+   ],
+   "interaction": "完全に隠れる時間に背景を交換し、帯が抜ける方向に読み順を受け渡す。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "帯5枚",
+     "マット",
+     "6文字",
+     "次画",
+     "前画"
+    ],
+    "steps": [
+     "各帯を1f差で5fかけて閉じる。F9〜10を完全遮蔽しF10で背景切替。",
+     "Linear WipeでF11〜16に帯を開く。境界ぼかし0。",
+     "文字開始F12/13/14/15/17/19、各8fで0.55em上昇、着地82%。"
+    ],
+    "origin": "F0は作例先頭。記載値を単体設定より優先。"
+   },
+   "apply": "章扉、短い告知",
+   "exclude": "背景のつながりを見せたい場面",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP03"
+   ],
+   "source_ids": [
+    "PRO30",
+    "G18",
+    "geom-pat-001",
+    "eng-design-025",
+    "ae-fx-023"
+   ],
+   "unmeasured": [
+    "AE実機での一致",
+    "新設定の描画と小画面視認性",
+    "人間の選好・読字",
+    "音響同期",
+    "同一レイヤーの実使用順"
+   ],
+   "ab_test": "全遮蔽の長さ1と2fで切替の露出を比較",
+   "status": "candidate",
+   "tags": [
+    "ストライプ帯ワイプ",
+    "一文字ずつの連鎖出現",
+    "文字のマスクスライド",
+    "章扉、短い告知",
+    "Linear Wipe"
+   ],
+   "evidence_class": "構成仮説。実測は集計と旧設定のみ"
+  }
+ ]
+}

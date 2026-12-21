@@ -1,0 +1,868 @@
+{
+ "version": "1.0",
+ "mode": "manual_only",
+ "published": false,
+ "verified": false,
+ "anti_patterns": {
+  "AP01": "反動の重ね過ぎ",
+  "AP02": "主従が逆転する遅延",
+  "AP03": "マット漏れ・細線消失",
+  "AP04": "背景まで変位または間引き",
+  "AP05": "文字の縁が競合",
+  "AP06": "拍と視覚ピークのずれ"
+ },
+ "evidence_ref": "phase3_metrics_batch2.json#/records",
+ "combos": [
+  {
+   "combo_id": "combo.p3a.11",
+   "status": "candidate",
+   "verified": false,
+   "title": "光の束を一語に畳むブランド終止",
+   "video_id": "ioQ6kSe-vAE",
+   "rating": "A+",
+   "source_title": "DNEG x James Bond | Showreel",
+   "source": {
+    "video_id": "ioQ6kSe-vAE",
+    "title": "DNEG x James Bond | Showreel",
+    "rating": "A+",
+    "time_window_sec": [
+     0.2916667,
+     3.1666667
+    ],
+    "frame_window": [
+     7,
+     75
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    0.2916667,
+    3.1666667
+   ],
+   "frame_window": [
+    7,
+    75
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_sweep",
+    "tech.iris_wipe",
+    "tech.tracking_spread"
+   ],
+   "preset_refs": [
+    "proposal.b1.tracking_spread"
+   ],
+   "without_preset": [
+    "tech.light_sweep",
+    "tech.iris_wipe"
+   ],
+   "observation": "黒地の放射状の光がF28で中央へ集まり、F36では中心の明部が横に広がる。F43で白い文字列を読め、F52と68で位置がほぼ同じ。",
+   "interaction": "先に視線を中央へ絞ると、細い文字にも注目を引き継げる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "自作文字",
+     "光の帯",
+     "円マット",
+     "黒地"
+    ],
+    "steps": [
+     "AEで短い社名を中央揃え。F12〜24に字間を80から0へ。",
+     "シェイプの光帯を放射配置し円マットの径をF6〜22で画幅の90%から30%へ。",
+     "光帯だけをF24までに消し文字を24f保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "ブランドエンドカード",
+   "exclude": "左右に長い協賛社列",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "円の収束完了だけF18対F22。初見で社名を読めたか。",
+   "source_ids": [
+    "recipe:ioQ6kSe-vAE",
+    "metrics:combo.p3a.11"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "ハイライト走査",
+    "円形アイリス転換",
+    "トラッキング展開",
+    "ブランドエンドカード"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.12",
+   "status": "candidate",
+   "verified": false,
+   "title": "前景を抜いて左右交互に送る長尺タイポ",
+   "video_id": "MCmi6ISIGRg",
+   "rating": "A+",
+   "source_title": "Moe Shop - Love Taste (Fan-made MV)",
+   "source": {
+    "video_id": "MCmi6ISIGRg",
+    "title": "Moe Shop - Love Taste (Fan-made MV)",
+    "rating": "A+",
+    "time_window_sec": [
+     72.8666667,
+     75.7333333
+    ],
+    "frame_window": [
+     2186,
+     2271
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    72.8666667,
+    75.7333333
+   ],
+   "frame_window": [
+    2186,
+    2271
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.snap_slide",
+    "tech.char_stagger",
+    "tech.live_foreground_wipe_reveal",
+    "tech.beat_pulse"
+   ],
+   "preset_refs": [
+    "proposal.b1.snap_slide",
+    "proposal.b1.char_stagger",
+    "proposal.b1.beat_pulse"
+   ],
+   "without_preset": [
+    "tech.live_foreground_wipe_reveal"
+   ],
+   "observation": "F2186〜2194に左の文字面が大きく変わる。F2197に斜めの黒帯。F2206では中央の人物の左右に異なる配色の語が並ぶ。",
+   "interaction": "位置の変わらない前景が読む起点になり、次の語へ目を戻しやすい。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "前景",
+     "二行の語",
+     "地",
+     "クリック"
+    ],
+    "steps": [
+     "自作の踊る図形を中央に置き、左右各38%を文字域に。",
+     "AEで15fごとに交互に帯を6fで滑り込ませ、字を1fずつ送り、前景の後ろを通す。",
+     "クリックで帯だけ103%から3fで戻す。4小節繰り返す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "イベント告知の長いフレーズ",
+   "exclude": "正確な全文の常時掲示",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP06"
+   ],
+   "ab_test": "帯の着地だけクリックと同時対2f先行。第4句の再認を比較。",
+   "source_ids": [
+    "recipe:MCmi6ISIGRg",
+    "metrics:combo.p3a.12"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "スナップスライド",
+    "一文字ずつの連鎖出現",
+    "前景オブジェクト遮蔽ワイプ",
+    "ビート同期パルス",
+    "イベント告知の長いフレーズ"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.13",
+   "status": "candidate",
+   "verified": false,
+   "title": "回転展示で正面の色を切り替える",
+   "video_id": "L2rDaGCCXSE",
+   "rating": "A+",
+   "source_title": "NEW DAYS (Prod. by ミツキヨ) / KMNZ [Official Music Video]",
+   "source": {
+    "video_id": "L2rDaGCCXSE",
+    "title": "NEW DAYS (Prod. by ミツキヨ) / KMNZ [Official Music Video]",
+    "rating": "A+",
+    "time_window_sec": [
+     99.8666667,
+     102.7
+    ],
+    "frame_window": [
+     2996,
+     3080
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    99.8666667,
+    102.7
+   ],
+   "frame_window": [
+    2996,
+    3080
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.cam_orbit_arc",
+    "tech.light_iridescent_holo",
+    "tech.layer_parallax"
+   ],
+   "preset_refs": [],
+   "without_preset": [
+    "tech.cam_orbit_arc",
+    "tech.light_iridescent_holo",
+    "tech.layer_parallax"
+   ],
+   "observation": "F3007〜3008で中央の機器の面が変わる。F3022〜3037でも中央に二つの円が並び、周囲の大小の立方体は画面端へ広がる。",
+   "interaction": "周辺の視差が回転を伝えれば、材質が変わっても同じ製品として追える。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "近景片",
+     "製品",
+     "遠景片",
+     "白地"
+    ],
+    "steps": [
+     "Blenderで無地のスピーカーを原点に置き、前後2面に色片を分ける。",
+     "F0〜36にカメラを水平−20°から20°へ回す。前面の色は視線角で変える。",
+     "正面を通るF18付近だけ反射色を6fで補間。輪郭は固定。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "製品の仕上げ違いを回転展示",
+   "exclude": "色校正用の静物",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP04"
+   ],
+   "ab_test": "色変化の中点だけ正面通過と同時対6f後。形の連続性を問う。",
+   "source_ids": [
+    "recipe:L2rDaGCCXSE",
+    "metrics:combo.p3a.13"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "オービット・アーク回り込み",
+    "ホログラム・イリデッセンス反射",
+    "多層パララックス",
+    "製品の仕上げ違いを回転展示"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.14",
+   "status": "candidate",
+   "verified": false,
+   "title": "織り目をほどいて比較グリッドを作る",
+   "video_id": "1077023305",
+   "rating": "A+",
+   "source_title": "THE TIME, オープニングムービー",
+   "source": {
+    "video_id": "1077023305",
+    "title": "THE TIME, オープニングムービー",
+    "rating": "A+",
+    "time_window_sec": [
+     6.1728333,
+     8.9089
+    ],
+    "frame_window": [
+     185,
+     266
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    6.1728333,
+    8.9089
+   ],
+   "frame_window": [
+    185,
+    266
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_ribbon_fold",
+    "tech.stripe_wipe",
+    "tech.space_3d_depth_carousel"
+   ],
+   "preset_refs": [
+    "proposal.b1.stripe_wipe"
+   ],
+   "without_preset": [
+    "tech.space_ribbon_fold",
+    "tech.space_3d_depth_carousel"
+   ],
+   "observation": "F197で青と黄の大きな斜線、F211〜239で白地に細かな格子、F251で間が開きF266に青い縦列が三つ見える。",
+   "interaction": "同じ帯を区切りへ変えることで、章扉から比較表へ視線を引き継げる。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "手前帯",
+     "比較3面",
+     "奥帯",
+     "白地"
+    ],
+    "steps": [
+     "AEで幅の等しい3面を奥に並べ、交点ごとに帯を前後に分割。",
+     "F0〜16で折り目を開き、縦帯を列境界へ移す。",
+     "F12〜24で奥の3面を等倍に揃え、帯マットで比較項目を開く。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "三つのプランを比較する章扉",
+   "exclude": "既に小さな数値が並ぶ表",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP05"
+   ],
+   "ab_test": "面が前進し始める時刻だけF12対F16。中央列の発見を比較。",
+   "source_ids": [
+    "recipe:1077023305",
+    "metrics:combo.p3a.14"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D リボン・アコーディオン展開",
+    "ストライプ帯ワイプ",
+    "3D カバーフロー・リング回遊",
+    "三つのプランを比較する章扉"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.15",
+   "status": "candidate",
+   "verified": false,
+   "title": "下描きの交点に紙片を集める",
+   "video_id": "188949262",
+   "rating": "A+",
+   "source_title": "sissonne live trois",
+   "source": {
+    "video_id": "188949262",
+    "title": "sissonne live trois",
+    "rating": "A+",
+    "time_window_sec": [
+     0.1334667,
+     3.0363667
+    ],
+    "frame_window": [
+     4,
+     90
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    0.1334667,
+    3.0363667
+   ],
+   "frame_window": [
+    4,
+    90
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.line_draw",
+    "tech.card_cascade",
+    "tech.line_boil"
+   ],
+   "preset_refs": [
+    "proposal.b1.line_draw",
+    "proposal.b1.card_cascade",
+    "proposal.b1.line_boil"
+   ],
+   "without_preset": [],
+   "observation": "F9に細い円、F27に補助線、F29から印刷物風の断片。F65で市松状に顔が見え、F79では明るい紙に線文字。",
+   "interaction": "補助線を紙片の配置基準にすると、ばらばらの形から一つの像を予期できる。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "輪郭線",
+     "自作の紙片",
+     "補助線",
+     "紙"
+    ],
+    "steps": [
+     "Trim Pathsで円を12fで描く。",
+     "交点に自作の靴の断片を4枚置き、F12から2f差で展開。",
+     "輪郭にだけTurbulent Displaceを1px、12fps保持。着地後は固定。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "手描きコラージュの小売広告",
+   "exclude": "精密な線幅を保証する製図",
+   "anti_pattern_ids": [
+    "AP02",
+    "AP03"
+   ],
+   "ab_test": "補助線を消す位置だけ最初の紙片対最後の紙片。商品認識を比較。",
+   "source_ids": [
+    "recipe:188949262",
+    "metrics:combo.p3a.15"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "線画の描き起こし",
+    "カードの連鎖展開",
+    "手描きラインボイル",
+    "手描きコラージュの小売広告"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.16",
+   "status": "candidate",
+   "verified": false,
+   "title": "色相の反転で場面の温度を変える",
+   "video_id": "H4oQ7Fb0k5Y",
+   "rating": "A+",
+   "source_title": "【歌ってみた】モエチャッカファイア【 いずれ菖蒲か杜若 / にじさんじ】",
+   "source": {
+    "video_id": "H4oQ7Fb0k5Y",
+    "title": "【歌ってみた】モエチャッカファイア【 いずれ菖蒲か杜若 / にじさんじ】",
+    "rating": "A+",
+    "time_window_sec": [
+     16.0416667,
+     18.9583333
+    ],
+    "frame_window": [
+     385,
+     454
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    16.0416667,
+    18.9583333
+   ],
+   "frame_window": [
+    385,
+    454
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.light_duotone_cross",
+    "tech.glitch_hit",
+    "tech.light_anamorphic_flare"
+   ],
+   "preset_refs": [
+    "proposal.b2.light_duotone_cross",
+    "proposal.b1.glitch_hit"
+   ],
+   "without_preset": [
+    "tech.light_anamorphic_flare"
+   ],
+   "observation": "F407の青緑からF408の金色、F416の青と赤紫へ移る。F441の青緑と赤からF442で暗く輪郭のぼけた画に変わる。",
+   "interaction": "輪郭を保ったまま寒暖を反転し、横光を境界に残すと場所の転換と感情の変化を分けられる。",
+   "ae": {
+    "fps": 24,
+    "layers_top_down": [
+     "横光",
+     "色ずれ",
+     "二色化素材"
+    ],
+    "steps": [
+     "Resolveで独自の夜景を二系統に分け、同じ黒レベルで寒暖を切り替える。",
+     "F20に明部だけ2px色ずれを入れ2fで解除。",
+     "AEで細い横光をF18〜22だけ残す。全画面点滅は避ける。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "短編の回想導入",
+   "exclude": "商品色が判断材料になる場面",
+   "anti_pattern_ids": [
+    "AP04",
+    "AP05"
+   ],
+   "ab_test": "寒暖の切替だけF20対F24。回想の入口が伝わるか。",
+   "source_ids": [
+    "recipe:H4oQ7Fb0k5Y",
+    "metrics:combo.p3a.16"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "補色クロスライト（ティール＆オレンジ）",
+    "グリッチヒット",
+    "アナモルフィック水平ストリーク",
+    "短編の回想導入"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.17",
+   "status": "candidate",
+   "verified": false,
+   "title": "路面標示を浮かせる経路案内",
+   "video_id": "441587476",
+   "rating": "A+",
+   "source_title": "WOW AR",
+   "source": {
+    "video_id": "441587476",
+    "title": "WOW AR",
+    "rating": "A+",
+    "time_window_sec": [
+     0.3,
+     3.1333333
+    ],
+    "frame_window": [
+     9,
+     93
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    0.3,
+    3.1333333
+   ],
+   "frame_window": [
+    9,
+    93
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.space_3d_extrude_typo",
+    "tech.cam_dolly_push",
+    "tech.layer_parallax"
+   ],
+   "preset_refs": [
+    "proposal.b2.cam_dolly_push"
+   ],
+   "without_preset": [
+    "tech.space_3d_extrude_typo",
+    "tech.layer_parallax"
+   ],
+   "observation": "F22で路面の文字が読め、F36で白い部分が分かれる。F80〜93で帯状の断片の背後に街路が見える。",
+   "interaction": "地面との接点を先に見せると、立ち上がった標識の向きと進行方向を対応づけやすい。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "立体文字",
+     "路面",
+     "遠景"
+    ],
+    "steps": [
+     "Blenderで自作道路の消失点に沿って文字を寝かせる。",
+     "カメラをF0〜45に道路長の8%前進させる。",
+     "F12から20fで文字を押し出し、遠景より近い文字だけを浮かせる。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "施設のAR順路案内",
+   "exclude": "位置精度を要する運転中の案内",
+   "anti_pattern_ids": [
+    "AP03",
+    "AP04"
+   ],
+   "ab_test": "文字の浮上開始のみF12対F20。曲がる方向の正答を比較。",
+   "source_ids": [
+    "recipe:441587476",
+    "metrics:combo.p3a.17"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "3D 押し出し立体タイポ回転",
+    "ドリー・プッシュイン",
+    "多層パララックス",
+    "施設のAR順路案内"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.18",
+   "status": "candidate",
+   "verified": false,
+   "title": "進捗バーの先を完了画面の入口にする",
+   "video_id": "jsEVOjI690Y",
+   "rating": "A+",
+   "source_title": "【Ae × Blender】ポップな表現は「地道な実験」から生まれる。モーショングラフィックス制作の裏側と試行錯誤｜hama",
+   "source": {
+    "video_id": "jsEVOjI690Y",
+    "title": "【Ae × Blender】ポップな表現は「地道な実験」から生まれる。モーショングラフィックス制作の裏側と試行錯誤｜hama",
+    "rating": "A+",
+    "time_window_sec": [
+     10.2769333,
+     12.9796333
+    ],
+    "frame_window": [
+     308,
+     388
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    10.2769333,
+    12.9796333
+   ],
+   "frame_window": [
+    308,
+    388
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.number_count_up",
+    "tech.panel_expand",
+    "tech.wedge_wipe"
+   ],
+   "preset_refs": [
+    "proposal.b1.panel_expand"
+   ],
+   "without_preset": [
+    "tech.number_count_up",
+    "tech.wedge_wipe"
+   ],
+   "observation": "F314でほぼ白一色、F315で横光に細まり、F339に横棒、F355に83%、F377に87%が見える。F384で黄緑の斜めの面へ。",
+   "interaction": "数字の定位置を保ち、バーの先端から次の面を開くと処理と結果が結び付く。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "数値",
+     "くさび形マット",
+     "バー",
+     "結果面"
+    ],
+    "steps": [
+     "AEでバー幅と整数表示を同じスライダーに連結し、F0〜36で70から100へ。",
+     "数値は右揃え。F36から8fで結果面を扇状に開く。",
+     "終端は20f保持し全白は使わない。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "スマホの処理完了フィードバック",
+   "exclude": "進捗が未確定の実処理",
+   "anti_pattern_ids": [
+    "AP01",
+    "AP05"
+   ],
+   "ab_test": "開きの中心だけバー右端対画面中央。完了認知と数値記憶を比較。",
+   "source_ids": [
+    "recipe:jsEVOjI690Y",
+    "metrics:combo.p3a.18"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "数値カウントアップ",
+    "UIパネル展開",
+    "斜めウェッジワイプ",
+    "スマホの処理完了フィードバック"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.19",
+   "status": "candidate",
+   "verified": false,
+   "title": "文字の輪を渦へ渡す音声番組ジングル",
+   "video_id": "783131091",
+   "rating": "A+",
+   "source_title": "NHKエデュケーショナル／NHKみんなのうた／「たのしいね」",
+   "source": {
+    "video_id": "783131091",
+    "title": "NHKエデュケーショナル／NHKみんなのうた／「たのしいね」",
+    "rating": "A+",
+    "time_window_sec": [
+     5.4333333,
+     8.2
+    ],
+    "frame_window": [
+     163,
+     245
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    5.4333333,
+    8.2
+   ],
+   "frame_window": [
+    163,
+    245
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.vortex_ring",
+    "tech.char_stagger",
+    "tech.iris_wipe"
+   ],
+   "preset_refs": [
+    "proposal.b1.char_stagger"
+   ],
+   "without_preset": [
+    "tech.vortex_ring",
+    "tech.iris_wipe"
+   ],
+   "observation": "F167〜226で桃色の円の周りの文字位置が変わる。F234で輪が崩れ、F237と242には渦状の図形。音声一次差分の区間最大はF237。",
+   "interaction": "文字の終点を渦の中心に揃えると、読み終わりを音で区切りやすい。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "円周文字",
+     "渦",
+     "円マット",
+     "独自の短音"
+    ],
+    "steps": [
+     "円パスに番組名を配し1fずつ表示。",
+     "12fの読字時間を置きF36に渦の回転を始め、8fで円を閉じる。",
+     "独立音声層に短音を一つ置き、映像は保持。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "音声番組の映像ジングル",
+   "exclude": "長文を順に読ませる字幕",
+   "anti_pattern_ids": [
+    "AP05",
+    "AP06"
+   ],
+   "ab_test": "短音の開始だけF36対F39。語尾と転換のどちらに聞こえたか。",
+   "source_ids": [
+    "recipe:783131091",
+    "metrics:combo.p3a.19"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "渦巻きリング展開",
+    "一文字ずつの連鎖出現",
+    "円形アイリス転換",
+    "音声番組の映像ジングル"
+   ]
+  },
+  {
+   "combo_id": "combo.p3a.20",
+   "status": "candidate",
+   "verified": false,
+   "title": "周年数字を中央の人物で受け止める",
+   "video_id": "197075256",
+   "rating": "A+",
+   "source_title": "WOW20th Anniversary Movie Logo ‘20th Anniversary Hadoken’",
+   "source": {
+    "video_id": "197075256",
+    "title": "WOW20th Anniversary Movie Logo ‘20th Anniversary Hadoken’",
+    "rating": "A+",
+    "time_window_sec": [
+     24.0333333,
+     26.8666667
+    ],
+    "frame_window": [
+     721,
+     805
+    ],
+    "observation_basis": "direct_decode"
+   },
+   "time_window_sec": [
+    24.0333333,
+    26.8666667
+   ],
+   "frame_window": [
+    721,
+    805
+   ],
+   "observation_basis": "direct_decode",
+   "technique_ids": [
+    "tech.glitch_hit",
+    "tech.live_freeze_frame_callout",
+    "tech.color_part_color_monochrome",
+    "tech.live_smash_cut_contrast"
+   ],
+   "preset_refs": [
+    "proposal.b1.glitch_hit",
+    "proposal.b2.live_smash_cut_contrast"
+   ],
+   "without_preset": [
+    "tech.live_freeze_frame_callout",
+    "tech.color_part_color_monochrome"
+   ],
+   "observation": "F739と754で大きな数字、F756で赤の中に中央の人物、F759〜760で明るい青から濃紺へ移り赤い文字が残る。F780は直前とのRGB差が0。",
+   "interaction": "色と情報量が急変しても人物を同じ位置で止めると、数字から団体名へ焦点を戻しやすい。",
+   "ae": {
+    "fps": 30,
+    "layers_top_down": [
+     "自作の数字",
+     "人物",
+     "限定色の背景"
+    ],
+    "steps": [
+     "撮り下ろした人物を画面中央に合わせ数字を背後へ置く。",
+     "F16〜17で周辺だけ走査線をずらしF18で暗い背景に切る。",
+     "人物を12f静止。Resolveで背景の彩度を落とし一色の社名を残す。"
+    ],
+    "origin": "独自作例F0。記載値を単体案より優先。"
+   },
+   "apply": "周年SNS冒頭のフック",
+   "exclude": "反復点滅や細かい免責表示を伴う広告",
+   "anti_pattern_ids": [
+    "AP04",
+    "AP05"
+   ],
+   "ab_test": "人物を止める長さだけ6対12f。全尺を揃え周年数と名称の想起を測る。",
+   "source_ids": [
+    "recipe:197075256",
+    "metrics:combo.p3a.20"
+   ],
+   "evidence_class": "原尺観察と数値は記録。因果・再現値は仮説。",
+   "unmeasured": [
+    "人間の連続視聴・視線・好み",
+    "原制作の設定・ソフト",
+    "再現と実機一致",
+    "音声の聴感"
+   ],
+   "tags": [
+    "グリッチヒット",
+    "フリーズフレーム・切り抜き停止紹介",
+    "パートカラー・特定色域強調モノクロ",
+    "スマッシュカット（静⇄動・暗⇄明 急転換）",
+    "周年SNS冒頭のフック"
+   ]
+  }
+ ]
+}
