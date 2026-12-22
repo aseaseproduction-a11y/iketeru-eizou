@@ -33,7 +33,7 @@ export default function Header({
   const hasMinusSearch = search.includes('-');
 
   return (
-    <header className="sticky top-0 z-40 bg-[oklch(0.10_0.005_285/0.95)] backdrop-blur-xl border-b border-white/[0.06]"><div className="ikBar"><span className="ikMark">IK</span><nav className="ikNav" aria-label="サイト間の移動"><a href="/" aria-current="page">イケてる映像</a><a href="/motion">モーション図鑑</a><a href="/structure"><span className="sm:hidden">構成図鑑</span><span className="hidden sm:inline">構成・感情曲線図鑑</span></a><a href="/design/">イケてるデザイン</a></nav><a href="/studio/" className="ikRoom">制作室 ↗</a></div>
+    <header className="sticky top-0 z-40 bg-[#0b0c0f]/95 backdrop-blur-xl border-b border-white/[0.06]"><div className="ikBar"><span className="ikMark">IK</span><nav className="ikNav" aria-label="サイト間の移動"><a href="/" aria-current="page">イケてる映像</a><a href="/motion">モーション図鑑</a><a href="/structure"><span className="sm:hidden">構成図鑑</span><span className="hidden sm:inline">構成・感情曲線図鑑</span></a><a href="/design/">イケてるデザイン</a><a href="/design/pro/">プロ技法</a></nav><a href="/studio/" className="ikRoom">制作室 ↗</a></div>
       <div className="flex items-center gap-3 px-4 lg:px-5 h-14">
         {/* Mobile menu button */}
         <button
