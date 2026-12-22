@@ -261,7 +261,8 @@ export default function StructurePortalPage() {
             <a href="/">イケてる映像</a>
             <a href="/motion">モーション図鑑</a>
             <a href="/structure" aria-current="page">
-              構成・感情曲線図鑑
+              <span className="sm:hidden">構成図鑑</span>
+              <span className="hidden sm:inline">構成・感情曲線図鑑</span>
             </a>
             <a href="/design/">イケてるデザイン</a>
           </nav>
