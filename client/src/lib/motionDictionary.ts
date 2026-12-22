@@ -9,6 +9,7 @@ import presetsRaw from "@shared/motionDictionary/presets.json";
 import dailyQueueRaw from "@shared/motionDictionary/daily_candidate_queue.json";
 import proposalsRaw from "@shared/motionDictionary/new_technique_proposals.json";
 import techniqueEffectsRaw from "@shared/motionDictionary/technique_effects.json";
+import motionAntiPatternsRaw from "../components/motion/motion_anti_patterns.json";
 
 export type MotionDomainId =
   | "2d_motion"
@@ -2169,12 +2170,36 @@ export const TRAY_PRESET_RECIPES: Array<{
   },
 ];
 
+interface MotionAntiPatternGuardEntry {
+  id: string;
+  category: "ai_slop" | "amateur";
+  severity: "P0" | "P1";
+  title: string;
+  threshold: string;
+  pro_fix: string;
+  related_techs: string[];
+}
+
+function getApplicableAntiPatterns(techIds: string[]): MotionAntiPatternGuardEntry[] {
+  const all = ((motionAntiPatternsRaw as { items?: MotionAntiPatternGuardEntry[] }).items ?? []);
+  const p0 = all.filter((item) => item.severity === "P0");
+  const p1 = all.filter((item) => item.severity !== "P0" && item.related_techs.some((t) => techIds.includes(t)));
+  return [...p0, ...p1];
+}
+
 export function buildTrayJsonExport(targetName: string, entries: TrayEntry[]): string {
+  const techIds = entries.map((e) => e.techniqueId);
+  const guards = getApplicableAntiPatterns(techIds);
   const payload = {
     schema: "iketeru.motion_recipe_tray.v0.3",
     target: targetName || "メインビジュアル",
     fps_reference: 30,
     transition_rule: "OUT/IN 転換技法はカット境界に1回のみ適用（二重適用禁止）",
+    anti_pattern_guard: {
+      schema: "iketeru.motion_anti_patterns.v1.0",
+      banned_ids: guards.map((g) => g.id),
+      rules: guards.map((g) => ({ id: g.id, severity: g.severity, category: g.category, title: g.title, ban: g.threshold, fix: g.pro_fix })),
+    },
     stack: entries.map((e, idx) => {
       const card = MOTION_CARDS_BY_ID.get(e.techniqueId);
       return {
@@ -2237,6 +2262,14 @@ export function buildTrayAiPromptExport(targetName: string, entries: TrayEntry[]
       lines.push(
         `  - 🟢 Verified Preset: \`${vp.preset_id}\` v${vp.preset_rev} (${vp.render_fps}fps / ${vp.duration_frames}f = ${vp.reference_duration_ms}ms)${lm ? ` | ${lm}` : ""}`
       );
+    }
+  }
+  const guards = getApplicableAntiPatterns(entries.map((e) => e.techniqueId));
+  if (guards.length > 0) {
+    lines.push("", "### 絶対禁止アンチパターン（AI臭・素人NG 自動ガード：MAP-001〜MAP-020）");
+    for (const g of guards) {
+      const cat = g.category === "ai_slop" ? "AI臭NG" : "素人NG";
+      lines.push(`- **[${g.id}][${g.severity}/${cat}] ${g.title}** — 禁止: ${g.threshold} ／ 正解: ${g.pro_fix}`);
     }
   }
   return lines.join("\n");

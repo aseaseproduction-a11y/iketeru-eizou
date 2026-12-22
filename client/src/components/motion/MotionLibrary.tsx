@@ -1,4 +1,5 @@
 import {Shelf,related,normalizeTerm} from "./PhaseShelf";
+import MotionAntiPatterns from "./MotionAntiPatterns";
 import {Studies,findStudies} from "./Studies";
 import { ImpactPreview } from "./MotionPreviewCanvas";
 import LessonShelf, {searchLessons} from "./LessonShelf";
@@ -407,7 +408,10 @@ export default function MotionLibrary({
             })}
           </div>
 
-          <button type="button" data-phase-jump="" className="w-fit rounded-lg border border-teal-300/40 px-3 py-2 text-xs text-teal-200" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定案 30件 ＋ プロ複合演出 48組　↓</button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" data-phase-jump="" className="w-fit rounded-lg border border-teal-300/40 px-3 py-2 text-xs text-teal-200 hover:bg-teal-500/10" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定案 30件 ＋ プロ複合演出 48組　↓</button>
+            <button type="button" data-map-jump="" className="w-fit rounded-lg border border-rose-400/45 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("motion-anti-patterns")?.scrollIntoView({block:"start"}))}}>🚫 アンチパターン 20か条（AI臭 10 ＋ 素人NG 10）↓</button>
+          </div>
           <div className="flex flex-wrap items-center gap-2 text-xs" data-series="passage">
   <span className="text-white/70">新しい抽象デモ</span>
   {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン","ストライプ帯ワイプ","数値カウントアップ","補色クロスライト","UIパネル展開","オーバーシュート・ポップイン","線画の描き起こし","スナップスライド","円形アイリス転換","ズーム・マッチカット","手描きラインボイル"].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
@@ -945,6 +949,7 @@ export default function MotionLibrary({
       )}
 
       {!query.trim() && <div className="mt-8"><Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} visualMode={cardVisualMode} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/></div>}
+      <MotionAntiPatterns query={query} openTech={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}} techName={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} />
 
       {/* Detail modal */}
       <MotionDetailModal switchImpact={id=>{
