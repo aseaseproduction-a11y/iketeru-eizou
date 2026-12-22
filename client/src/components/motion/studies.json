@@ -1,5 +1,5 @@
 {
- "version": 41,
+ "version": 43,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1107,6 +1107,66 @@
       "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
      },
      "webp": "8f362a0fdb94d9f829570d9496d28416d83776712afd4b0150406486c1b39a9d"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "thread",
+   "title": "THREAD　固定メニューを残して返信だけを積む",
+   "tags": "THREAD SaaS UIパネル展開 ナビゲーション 選択位置 返信 チャット combo.p3a.04 C517 M992",
+   "cues": [
+    0,
+    8,
+    9,
+    14,
+    16,
+    22,
+    30,
+    31,
+    36,
+    38,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.panel_expand",
+   "template": "旧版は30fps・60コマのUIパネル展開。今回は30fps・75コマ（2.500秒）。F8・F30で右の返信パネルが開き、F14・F36で文字が現れる。変わるのは左メニュー3項目の縦追従係数λ（固定0 vs 8/24px追従1）のみ。F50〜74静止。",
+   "notes": "左メニューA/B/Cを完全固定するC517は現在地Bの基準軸が揺らがず、右側の新着パネル展開（GO?→OK!→SENT）へ視線が自然に集中する。縦追従するM992は固定ナビゲーションの階層が崩れやすく対照教材として有用。人間の記憶率・視線は未実測。",
+   "rows": [
+    {
+     "id": "C517",
+     "label": "左メニュー固定",
+     "txt": "左の選択面Bは微動だにせず固定され、右側の返信パネルだけが展開する（λ=0）。",
+     "params": {
+      "thread_mode": "fixed",
+      "lambda_y": 0,
+      "dy_min_320": 0,
+      "dy_min_960": 0
+     },
+     "sources": {
+      "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
+     },
+     "webp": "5fee05f248f0e3b99c2ba2aeac480b0d85509716d471fdccdb706dcb067d0f2d"
+    },
+    {
+     "id": "M992",
+     "label": "左メニュー追従",
+     "txt": "右側と同時に左の3項目も8/24px上がって戻る対照作例（λ=1）。",
+     "params": {
+      "thread_mode": "follow",
+      "lambda_y": 1,
+      "dy_min_320": -8,
+      "dy_min_960": -24
+     },
+     "sources": {
+      "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
+     },
+     "webp": "80fb1f730222829ca83c78e92f173117b0a0a69cc09d1208ae921c1adc5f9815"
     }
    ],
    "fpsNum": 30,

@@ -1,3 +1,4 @@
+import {threadSettings,threadTime,aeThread} from "./ThreadPanel"
 import {flipSettings,flipTime,aeFlip} from "./FlipSidePanel"
 import {doneSettings,doneTime,aeDone} from "./DonePanel"
 import {transitSettings,transitTime,aeTransit} from "./TransitPanel"
@@ -19,6 +20,7 @@ export function findStudies(q:string){
 }
 function settings(row:Example){
  const p=row.params, a=p.start
+ if("thread_mode" in p)return threadSettings(row)
  if("flip_mode" in p)return flipSettings(row)
  if("done_mode" in p)return doneSettings(row)
  if("dy_320" in p)return transitSettings(row)
@@ -54,7 +56,7 @@ function Pair({g,openTech,jump}:{g:Study;openTech:(id:string)=>void;jump:(id:str
  },[rate,last,fps])
  const cls="rounded px-3 py-2 bg-white/10 hover:bg-white/20"
  return <article id={g.id} data-use={g.id} className="mt-3 space-y-3 text-sm">
-  <div className="flex items-center gap-3 flex-wrap"><strong>{g.title}</strong><span className="text-xs text-white/70">{g.id==="flipside"?flipTime+" ・ F0–74 ・ 単発再生":g.id==="done"?doneTime+" ・ F0–74 ・ 単発再生":g.id==="transit"?transitTime+" ・ F0–74 ・ 単発再生":g.id==="echo"?echoTime+" ・ F0–74 ・ 単発再生":g.id==="converge"?convergeTime+" ・ F0–74 ・ 単発再生":g.id==="dart"?dartTime+" ・ F0–47 ・ 単発再生":g.id==="press"?pressTime+" ・ F0–47 ・ 単発再生":g.id==="drift"?driftTime+" ・ F0–47 ・ 単発再生":g.id==="silk"?silkTime+" ・ F0–53 ・ 単発再生":g.id==="orchard"?orchardTime+" ・ F0–53 ・ 単発再生":g.id==="vault"?clockLabel+" ・ F0–47":"2秒 ・ 30fps ・ F0–59"}</span>
+  <div className="flex items-center gap-3 flex-wrap"><strong>{g.title}</strong><span className="text-xs text-white/70">{g.id==="thread"?threadTime+" ・ F0–74 ・ 単発再生":g.id==="flipside"?flipTime+" ・ F0–74 ・ 単発再生":g.id==="done"?doneTime+" ・ F0–74 ・ 単発再生":g.id==="transit"?transitTime+" ・ F0–74 ・ 単発再生":g.id==="echo"?echoTime+" ・ F0–74 ・ 単発再生":g.id==="converge"?convergeTime+" ・ F0–74 ・ 単発再生":g.id==="dart"?dartTime+" ・ F0–47 ・ 単発再生":g.id==="press"?pressTime+" ・ F0–47 ・ 単発再生":g.id==="drift"?driftTime+" ・ F0–47 ・ 単発再生":g.id==="silk"?silkTime+" ・ F0–53 ・ 単発再生":g.id==="orchard"?orchardTime+" ・ F0–53 ・ 単発再生":g.id==="vault"?clockLabel+" ・ F0–47":"2秒 ・ 30fps ・ F0–59"}</span>
   {["chain","folio"].includes(g.id)&&<button type="button" data-other="" className="text-amber-200 underline text-xs" onClick={()=>jump(g.id==="chain"?"folio":"chain")}>{g.id==="chain"?"五球から FOLIO へ":"五球へ戻る"}</button>}</div>
   <div className="grid gap-3 md:grid-cols-2 max-w-3xl">{g.rows.map((r,j)=><div key={r.id} className="space-y-1 min-w-0">
     <b className="text-xs text-amber-200">{r.id}　{r.label}</b>
@@ -68,12 +70,12 @@ function Pair({g,openTech,jump}:{g:Study;openTech:(id:string)=>void;jump:(id:str
   <input aria-label={g.id+" 比較フレーム"} type="range" min="0" max={last} value={at} onChange={e=>{play(0);seek(+e.target.value)}}/><b>F{at}{at===last?" 終了":""}</b></div>
   <p className="text-white/85 text-xs leading-relaxed">{g.notes}</p>
   <details><summary className="text-amber-200 cursor-pointer">再現設定 ・ 既定値との差 ・ SHA-256</summary>
-    <p className="text-xs mt-3">{g.template}</p>{g.id==="flipside"&&<p className="text-xs mt-2">{aeFlip}</p>}{g.id==="done"&&<p className="text-xs mt-2">{aeDone}</p>}{g.id==="transit"&&<p className="text-xs mt-2">{aeTransit}</p>}{g.id==="echo"&&<p className="text-xs mt-2">{aeEcho}</p>}{g.id==="converge"&&<p className="text-xs mt-2">{aeConverge}</p>}{g.id==="dart"&&<><p className="text-xs">{aeDart}</p><p className="text-xs">{g.notes}</p></>}{g.id==="press"&&<><p className="text-xs">{aePress}</p><p className="text-xs">{g.notes}</p></>}{g.id==="drift"&&<><p className="text-xs">{aeDrift}</p><p className="text-xs">{g.notes}</p></>}{g.id==="silk"&&<><p className="text-xs">{aeSilk}</p><p className="text-xs">{g.notes}</p></>}
+    <p className="text-xs mt-3">{g.template}</p>{g.id==="thread"&&<p className="text-xs mt-2">{aeThread}</p>}{g.id==="flipside"&&<p className="text-xs mt-2">{aeFlip}</p>}{g.id==="done"&&<p className="text-xs mt-2">{aeDone}</p>}{g.id==="transit"&&<p className="text-xs mt-2">{aeTransit}</p>}{g.id==="echo"&&<p className="text-xs mt-2">{aeEcho}</p>}{g.id==="converge"&&<p className="text-xs mt-2">{aeConverge}</p>}{g.id==="dart"&&<><p className="text-xs">{aeDart}</p><p className="text-xs">{g.notes}</p></>}{g.id==="press"&&<><p className="text-xs">{aePress}</p><p className="text-xs">{g.notes}</p></>}{g.id==="drift"&&<><p className="text-xs">{aeDrift}</p><p className="text-xs">{g.notes}</p></>}{g.id==="silk"&&<><p className="text-xs">{aeSilk}</p><p className="text-xs">{g.notes}</p></>}
     {g.rows.map(r=><div key={r.id} className="text-xs mt-3 space-y-1"><p><b>{r.id}</b>　{settings(r)}</p>
     <details><summary className="cursor-pointer">出典と照合値</summary>{Object.entries({...r.sources,[r.id+".webp"]:r.webp}).map(([file,h])=><div key={file} className="font-mono break-all text-white/75">{file}　{h}</div>)}</details>
     </div>)}
   </details>
-  {g.id==="flipside"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.10">複合演出へ</a>}{g.id==="done"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p3a.18">複合演出へ</a>}{g.id==="transit"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.04">複合演出へ</a>}{g.id==="echo"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.15">複合演出へ</a>}{g.id==="converge"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p3a.07">複合演出へ</a>}
+  {g.id==="thread"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p3a.04">複合演出へ</a>}{g.id==="flipside"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.10">複合演出へ</a>}{g.id==="done"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p3a.18">複合演出へ</a>}{g.id==="transit"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.04">複合演出へ</a>}{g.id==="echo"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p2s.15">複合演出へ</a>}{g.id==="converge"&&<a className="text-xs text-teal-200 underline mr-4" href="?combo=combo.p3a.07">複合演出へ</a>}
   <button type="button" data-related="" className="text-xs underline" onClick={()=>{play(0);openTech(g.tech)}}>関連技法へ　{g.tech}</button>
  </article>
 }
@@ -87,6 +89,6 @@ function Shelf({hits,query,openTech}:{hits:Study[];query:string;openTech:(id:str
 export function Studies(props:{hits:Study[];query:string;openTech:(id:string)=>void}){
  const [expanded,set]=useState(false)
  if(!props.hits.length)return null
- if(!props.query.trim()&&!expanded)return <button type="button" className="text-amber-200 text-xs py-2" data-expand="" onClick={()=>set(true)}>応用比較を開く　TIDE ・ 五球 ・ FOLIO ・ HARBOR ・ VAULT ・ ORCHARD ・ SILK ・ DRIFT ・ PRESS ・ DART ・ CONVERGE ・ ECHO ・ TRANSIT ・ DONE ・ FLIP SIDE</button>
+ if(!props.query.trim()&&!expanded)return <button type="button" className="text-amber-200 text-xs py-2" data-expand="" onClick={()=>set(true)}>応用比較を開く　TIDE ・ 五球 ・ FOLIO ・ HARBOR ・ VAULT ・ ORCHARD ・ SILK ・ DRIFT ・ PRESS ・ DART ・ CONVERGE ・ ECHO ・ TRANSIT ・ DONE ・ FLIP SIDE ・ THREAD</button>
  return <Shelf key={props.query} {...props}/>
 }
