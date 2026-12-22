@@ -1,5 +1,5 @@
 {
- "version": 57,
+ "version": 59,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1569,6 +1569,77 @@
       "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
      },
      "webp": "5f8505e60ffa18af49924e04fa030dde0079e7c6fa6da4f502481e21b2ddaf2b"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "level",
+   "title": "LEVEL　帯の奥から一文字ずつ立ち上げる",
+   "tags": "LEVEL 一文字ずつの連鎖出現 文字の順次出現 時間差 字幕 章扉 告知 combo.b1.06 F223 H141",
+   "cues": [
+    0,
+    14,
+    23,
+    24,
+    25,
+    34,
+    38,
+    40,
+    42,
+    46,
+    50,
+    74
+   ],
+   "tech": "tech.char_stagger",
+   "template": "旧版は30fps・60コマの一文字ずつの連鎖出現。今回は30fps・75コマ（2.500秒）。横帯5枚の下で背景を紺へ交換し、中央のVをF40に揃えたまま、隣り合う文字の出現間隔だけを1コマ差（F38〜42始動・F46完成）と3コマ差（F34〜46始動・F50完成）で比較。F50〜74は静止。",
+   "notes": "独立検収では短い告知と章扉に1コマ差（F223）を推薦。帯抜け後に4fの呼吸を置いてから一気に波打ち、単語のまとまりとF46早期着地で優位。左からの順序リズムを強調したい静かな章扉の比較教材として3コマ差（H141）を併置。複数人の知覚・選好、AE実機一致は未実測。",
+   "rows": [
+    {
+     "id": "F223",
+     "label": "1コマ差",
+     "txt": "F38で最初のLが現れ、5文字が重なって波打ちF46で全文が揃う代表デモ。",
+     "params": {
+      "level_mode": "tight",
+      "gap": 1,
+      "starts": [
+       38,
+       39,
+       40,
+       41,
+       42
+      ],
+      "first_full": 46
+     },
+     "sources": {
+      "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
+     },
+     "webp": "6b7e3f374fef9476512d07878eb7d1c0cb9303a812aa3d901159359305fa049f"
+    },
+    {
+     "id": "H141",
+     "label": "3コマ差",
+     "txt": "F34で最初のLが現れ、1文字ずつ明確な時間差でF50に揃う比較対照。",
+     "params": {
+      "level_mode": "wide",
+      "gap": 3,
+      "starts": [
+       34,
+       37,
+       40,
+       43,
+       46
+      ],
+      "first_full": 50
+     },
+     "sources": {
+      "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
+     },
+     "webp": "8b275b37df81e6bce7d4a889d2f77850f32a1b30166f98e2667c9de92f309a89"
     }
    ],
    "fpsNum": 30,
