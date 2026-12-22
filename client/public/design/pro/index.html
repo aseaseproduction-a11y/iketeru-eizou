@@ -140,6 +140,23 @@
     @media (max-width: 900px) { .quickMatrix { grid-template-columns: repeat(2, 1fr); } .qCard { border-bottom: 1px solid var(--rule); } }
     @media (max-width: 480px) { .quickMatrix { grid-template-columns: 1fr; } .qCard { border-right: none; } }
 
+    /* Layer 0 Foundation Constitution (DT-BASE-001..016) */
+    .baseSection { margin-top: 36px; border: 1px solid var(--rule-strong); background: #0d1015; }
+    .baseHeader { padding: 20px 24px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; background: #12151c; }
+    .baseHeader h2 { margin: 0; font-size: clamp(18px, 2vw, 24px); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .baseBadge { font-family: var(--mono); font-size: 11px; background: var(--vermilion); color: #fff; padding: 3px 8px; letter-spacing: 0.06em; }
+    .baseGrid { display: grid; grid-template-columns: repeat(2, 1fr); }
+    .baseCard { padding: 18px 22px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+    .baseCard:nth-child(2n) { border-right: none; }
+    .baseTop { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11px; }
+    .baseId { color: var(--vermilion); font-weight: 800; }
+    .basePillar { color: var(--ink-52); border: 1px solid var(--rule); padding: 2px 7px; }
+    .baseCard h3 { margin: 2px 0; font-size: 15px; line-height: 1.38; color: #fff; }
+    .baseCard p { margin: 0; font-size: 12.8px; line-height: 1.62; color: var(--ink-72); }
+    .baseMeta { margin-top: 4px; padding-top: 8px; border-top: 1px dashed var(--rule); font-size: 11.8px; line-height: 1.55; color: var(--ink-52); }
+    .baseMeta b { color: var(--ink); }
+    @media (max-width: 900px) { .baseGrid { grid-template-columns: 1fr; } .baseCard { border-right: none; } }
+
     .rowRight { padding: 28px 0 28px 32px; display: flex; flex-direction: column; gap: 16px; }
     .rowHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
     .rowHeader h3 { margin: 0; font-size: clamp(20px, 2vw, 25px); line-height: 1.28; letter-spacing: -0.02em; font-weight: 800; max-width: 38ch; }
@@ -277,10 +294,18 @@
     </section>
 
     <section class="quickMatrix" id="quickMatrix" aria-label="目的別チートシート">
+      <button class="qCard" data-qfilter="base" type="button"><span class="qTag">LAYER 0 / 絶対厳守</span><span class="qTitle">AI制作の基礎破綻をゼロにする</span><span class="qIds">DT-BASE-001〜016（技術書14冊＋実戦）</span></button>
       <button class="qCard" data-qfilter="web_lp" type="button"><span class="qTag">GOAL 01 / LP・WEB</span><span class="qTitle">LPの「量産AI臭」を消す</span><span class="qIds">DT-PRO-001〜007</span></button>
-      <button class="qCard" data-qfilter="ui_product" type="button"><span class="qTag">GOAL 02 / UI・SLIDE</span><span class="qTitle">UI・スライドを精密化する</span><span class="qIds">DT-PRO-008, 009, 015, 018</span></button>
-      <button class="qCard" data-qfilter="youtube_thumbnail" type="button"><span class="qTag">GOAL 03 / THUMBNAIL</span><span class="qTitle">サムネの0.3秒視認とCTR</span><span class="qIds">DT-PRO-010, 011, 020</span></button>
-      <button class="qCard" data-qfilter="poster_graphic" type="button"><span class="qTag">GOAL 04 / BRAND・KV</span><span class="qTitle">ポスター・ブランドの格を上げる</span><span class="qIds">DT-PRO-014, 017, 019</span></button>
+      <button class="qCard" data-qfilter="youtube_thumbnail" type="button"><span class="qTag">GOAL 02 / THUMBNAIL</span><span class="qTitle">サムネの0.3秒視認とCTR</span><span class="qIds">DT-PRO-010, 011, 020</span></button>
+      <button class="qCard" data-qfilter="ui_product" type="button"><span class="qTag">GOAL 03 / UI・SLIDE・KV</span><span class="qTitle">UI・スライド・ブランドを精密化</span><span class="qIds">DT-PRO-008〜009, 014〜019</span></button>
+    </section>
+
+    <section class="baseSection" id="foundationSection" aria-label="Layer 0 デザイン基礎憲法">
+      <div class="baseHeader">
+        <h2><span class="baseBadge">LAYER 0 / MANDATORY</span>絶対厳守のデザイン基礎憲法（DT-BASE-001 〜 016）</h2>
+        <button class="btn btnSm" id="copyBaseBtn" type="button">AI教育用：基礎憲法16か条をコピー <span class="btnDot"></span></button>
+      </div>
+      <div class="baseGrid" id="baseGrid"></div>
     </section>
 
     <div class="filterBar">
@@ -509,6 +534,30 @@
         });
       }
 
+      document.getElementById('baseGrid').innerHTML = (data.foundation_rules || []).map(b => `
+        <article class="baseCard">
+          <div class="baseTop">
+            <span class="baseId">${esc(b.id)}</span>
+            <span class="basePillar">${esc(b.pillar)}</span>
+          </div>
+          <h3>${esc(b.name)}</h3>
+          <p>${esc(b.rule)}</p>
+          <div class="baseMeta">
+            <div><b>典型NG：</b>${esc(b.bad_example)}</div>
+            <div><b>機械監査：</b>${esc(b.machine_check)}</div>
+          </div>
+        </article>
+      `).join('');
+
+      document.getElementById('copyBaseBtn').addEventListener('click', async () => {
+        const txt = [
+          '# 絶対厳守のデザイン基礎憲法（DT-BASE-001〜016）※動画・画像・LP・スライド生成前に必ず全件遵守',
+          ...(data.foundation_rules || []).map(b => `- ${b.id}【${b.name}】${b.rule} ／ 機械監査: ${b.machine_check}`)
+        ].join('\n');
+        await navigator.clipboard.writeText(txt);
+        showToast('AI教育用：デザイン基礎憲法16か条をコピーしました');
+      });
+
       document.getElementById('apLedger').innerHTML = data.ai_anti_patterns.map(a => `
         <article class="apRow">
           <div class="apRowTop">
@@ -565,6 +614,10 @@
         const card = e.target.closest('.qCard');
         if (!card) return;
         const targetFilter = card.dataset.qfilter;
+        if (targetFilter === 'base') {
+          document.getElementById('foundationSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         currentFilter = targetFilter;
         document.querySelectorAll('#filterTabs .fTab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === targetFilter)));
         renderRecipes();
