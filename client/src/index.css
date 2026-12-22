@@ -65,7 +65,8 @@
   --secondary: #181b21;
   --secondary-foreground: rgba(243, 244, 246, 0.84);
   --muted: #181b21;
-  --muted-foreground: rgba(243, 244, 246, 0.62);
+  /* DT-BASE-010: WCAG AA >= 7.5:1 muted text contrast on #090a0c / #111317 */
+  --muted-foreground: rgba(243, 244, 246, 0.74);
   --accent: #1d2027;
   --accent-foreground: #f3f4f6;
   --destructive: oklch(0.577 0.245 27.325);
@@ -92,9 +93,15 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html, body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: 'Noto Sans JP', 'Space Grotesk', system-ui, sans-serif;
+    /* DT-BASE-002: Japanese proportional punctuation kerning & clean leading */
+    font-feature-settings: "palt" 1;
+    line-height: 1.65;
     /* DT-PRO-009: Subtle architectural vertical hairline guide on dark portals */
     background-image: linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
     background-size: 25% 100%;
@@ -102,9 +109,12 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
-  /* DT-PRO-001: Tight sculpted display typography across all portals */
-  h1, h2 {
+  /* DT-BASE-002 + DT-BASE-005 + DT-PRO-001: Tight sculpted display typography & orphan prevention */
+  h1, h2, h3 {
     letter-spacing: -0.025em;
+    line-height: 1.24;
+    word-break: auto-phrase;
+    text-wrap: balance;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
