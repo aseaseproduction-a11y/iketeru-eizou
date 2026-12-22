@@ -261,7 +261,7 @@ export default function MotionLibrary({
         ]
           .join(" ")
           .toLowerCase();
-        if (q.startsWith("tech.") && MOTION_CARDS_BY_ID.has(q) && card.id!==q) return false; if (!normalizeTerm(hay).includes(q) && !related(q,card.id) && !(["tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.cam_dolly_push"].includes(card.id) && findStudies(q).some(g=>g.tech===card.id))) return false;
+        if (q.startsWith("tech.") && MOTION_CARDS_BY_ID.has(q) && card.id!==q) return false; if (!normalizeTerm(hay).includes(q) && !related(q,card.id) && !(["tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push"].includes(card.id) && findStudies(q).some(g=>g.tech===card.id))) return false;
       }
       return true;
     });
@@ -411,7 +411,7 @@ export default function MotionLibrary({
           <div className="flex flex-wrap items-center gap-2 text-xs" data-series="passage">
   <span className="text-white/70">新しい抽象デモ</span>
   {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン"].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
-    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.cam_dolly_push"][i];
+    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push"][i];
     const c=MOTION_CARDS_BY_ID.get(id); if(c)setActiveCard(c)
   }}>{txt} ↗</button>)}
 </div>
@@ -484,7 +484,7 @@ export default function MotionLibrary({
           </div>
 
           <Studies hits={applied} query={query} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id);if(card)setActiveCard(card)}} />
-          <Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/>
+          {query.trim() && <Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/>}
           <LessonShelf hits={lessonHits} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id); if(card) setActiveCard(card)}} />
           {/* Sub-group pills */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -944,6 +944,8 @@ export default function MotionLibrary({
         </div>
       )}
 
+      {!query.trim() && <div className="mt-8"><Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/></div>}
+
       {/* Detail modal */}
       <MotionDetailModal switchImpact={id=>{
           const item = MOTION_CARDS_BY_ID.get(id);
@@ -955,7 +957,7 @@ export default function MotionLibrary({
           }
           setActiveCard(item);
         }}
-        key={activeCard && ["tech.impact_punch","tech.shake_hit"].includes(activeCard.id) ? "impact" : activeCard && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.cam_dolly_push"].includes(activeCard.id) ? activeCard.id : "default"}
+        key={activeCard && ["tech.impact_punch","tech.shake_hit"].includes(activeCard.id) ? "impact" : activeCard && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push"].includes(activeCard.id) ? activeCard.id : "default"}
         card={activeCard}
         onClose={() => setActiveCard(null)}
         onAddToTray={(card, role) => handleAddToTray(card, role)}
