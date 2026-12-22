@@ -374,3 +374,64 @@ export function buildHookDirectorBrief(
     `【推奨Layer 2構成レシピ（ST-*）】${recipe.recommended_structure_ids.join(", ")}`,
   ].join("\n");
 }
+
+// --- Daily Viral SNS Radar Auto-Promoted A- Feed ---
+
+export interface DailyViralPromotedItem {
+  date: string;
+  video_id: string;
+  platform: string;
+  region: "jp" | "global" | string;
+  title: string;
+  url: string;
+  ai_rating: string;
+  ai_score: number;
+  matched_hook_id: string | null;
+  matched_hook_name: string | null;
+  primary_action: string | null;
+  matched_structure_id: string | null;
+  matched_structure_name: string | null;
+  verified_observation_scope?: string;
+  verified_pdrive_mp4?: boolean;
+  measured_telemetry?: {
+    measured_duration_sec?: number;
+    measured_cuts_per_10s?: number;
+    audio?: {
+      dynamic_range_db?: number;
+      breather_ratio_pct?: number;
+    };
+  } | null;
+  motion_hits_unverified?: Array<{
+    technique_id: string;
+    name_ja: string;
+    matched_terms?: string[];
+  }>;
+  marketing_signal?: {
+    region?: string;
+    discovery_source?: string;
+    primary_action?: string;
+    target_audience?: string;
+    target_emotion?: string;
+    engagement_note?: string;
+  };
+}
+
+export interface DailyViralPromotedBundle {
+  schema_version: string;
+  updated_at: string;
+  reverified_against_live_tidb?: boolean;
+  total_promoted_a_minus_plus: number;
+  rejected_at_promotion_count?: number;
+  items: DailyViralPromotedItem[];
+}
+
+export function filterPromotedForRecipe(
+  items: DailyViralPromotedItem[],
+  opts: { hookId?: string; structureId?: string },
+): DailyViralPromotedItem[] {
+  return items.filter((it) => {
+    if (opts.hookId && it.matched_hook_id !== opts.hookId) return false;
+    if (opts.structureId && it.matched_structure_id !== opts.structureId) return false;
+    return true;
+  });
+}

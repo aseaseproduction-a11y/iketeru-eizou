@@ -8,9 +8,11 @@ import {
   buildHookDirectorBrief,
   buildStructureDirectorBrief,
   filterHookRecipes,
+  filterPromotedForRecipe,
   filterStructureRecipes,
   makeExternalTimestampUrl,
   scaleBeatsToDuration,
+  type DailyViralPromotedBundle,
   type HookBundle,
   type StructureBundle,
   type StructureRecipe,
@@ -179,6 +181,7 @@ export default function StructurePortalPage() {
   const { allVideos } = useVideos();
   const [bundle, setBundle] = useState<StructureBundle | null>(null);
   const [hookBundle, setHookBundle] = useState<HookBundle | null>(null);
+  const [dailyPromoted, setDailyPromoted] = useState<DailyViralPromotedBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [tab, setTab] = useState<"hooks" | "hook_ap" | "recipes" | "antipatterns">("recipes");
   const [hookQuery, setHookQuery] = useState("");
@@ -220,20 +223,32 @@ export default function StructurePortalPage() {
       fetch("/structure-data/hook_bundle.json")
         .then((res) => (res.ok ? res.json() : null))
         .catch(() => null),
+      fetch("/structure-data/daily_viral_promoted.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
     ])
-      .then(([stJson, hkJson]: [StructureBundle, HookBundle | null]) => {
-        if (!active) return;
-        setBundle(stJson);
-        if (stJson.catalog.recipes[0]) {
-          setSelectedId(stJson.catalog.recipes[0].id);
-        }
-        if (hkJson) {
-          setHookBundle(hkJson);
-          if (hkJson.catalog.recipes[0]) {
-            setSelectedHookId(hkJson.catalog.recipes[0].id);
+      .then(
+        ([stJson, hkJson, promoJson]: [
+          StructureBundle,
+          HookBundle | null,
+          DailyViralPromotedBundle | null,
+        ]) => {
+          if (!active) return;
+          setBundle(stJson);
+          if (stJson.catalog.recipes[0]) {
+            setSelectedId(stJson.catalog.recipes[0].id);
           }
-        }
-      })
+          if (hkJson) {
+            setHookBundle(hkJson);
+            if (hkJson.catalog.recipes[0]) {
+              setSelectedHookId(hkJson.catalog.recipes[0].id);
+            }
+          }
+          if (promoJson) {
+            setDailyPromoted(promoJson);
+          }
+        },
+      )
       .catch((err) => {
         if (active) setLoadError(String(err));
       });
@@ -278,6 +293,20 @@ export default function StructurePortalPage() {
     if (!activeRecipe) return [];
     return scaleBeatsToDuration(activeRecipe.beats, targetDurSec);
   }, [activeRecipe, targetDurSec]);
+
+  const promotedForActiveStructure = useMemo(() => {
+    if (!dailyPromoted || !activeRecipe) return [];
+    return filterPromotedForRecipe(dailyPromoted.items || [], {
+      structureId: activeRecipe.id,
+    });
+  }, [dailyPromoted, activeRecipe]);
+
+  const promotedForActiveHook = useMemo(() => {
+    if (!dailyPromoted || !activeHook) return [];
+    return filterPromotedForRecipe(dailyPromoted.items || [], {
+      hookId: activeHook.id,
+    });
+  }, [dailyPromoted, activeHook]);
 
   const activeBeat = scaledBeats[selectedBeatIdx] || scaledBeats[0] || null;
 
@@ -1027,6 +1056,71 @@ export default function StructurePortalPage() {
                           );
                         })}
                       </div>
+
+                      {promotedForActiveStructure.length > 0 && (
+                        <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                          <h4 className="text-xs sm:text-sm font-bold text-cyan-300 mb-3 flex items-center gap-2">
+                            <Sparkles className="w-4 h-4" />
+                            日次SNS話題作レーダー 自動昇格作（A-以上・本編フル視聴再検証済 · {promotedForActiveStructure.length}本）
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {promotedForActiveStructure.map((item) => {
+                              const matchedVideo = videosById.get(item.video_id);
+                              const tel = item.measured_telemetry;
+                              return (
+                                <div
+                                  key={item.video_id}
+                                  className="rounded-xl bg-cyan-500/[0.07] border border-cyan-400/30 p-3.5"
+                                >
+                                  <div className="flex items-center justify-between gap-2 mb-1">
+                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">
+                                      日次昇格 {item.date} · {item.platform} · {item.region === "global" ? "海外" : "国内"}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-emerald-300">
+                                      {item.ai_rating} ({item.ai_score})
+                                    </span>
+                                  </div>
+                                  <div className="text-sm font-bold text-foreground mb-1">
+                                    {item.title}
+                                  </div>
+                                  {tel?.measured_duration_sec && (
+                                    <div className="text-[11px] font-mono text-slate-300 mb-1.5">
+                                      実測 {tel.measured_duration_sec}s · {tel.measured_cuts_per_10s ?? "-"} cuts/10s · DR {tel.audio?.dynamic_range_db ?? "-"}dB · 抜き {tel.audio?.breather_ratio_pct ?? "-"}%
+                                    </div>
+                                  )}
+                                  {item.matched_hook_id && (
+                                    <div className="text-[11px] text-amber-200 mb-2">
+                                      企画フック: {item.matched_hook_id}（{item.matched_hook_name}）
+                                    </div>
+                                  )}
+                                  <div className="flex items-center gap-3 pt-1.5 border-t border-white/[0.08]">
+                                    {matchedVideo && (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setSelectedStartTime(0);
+                                          setSelectedVideo(matchedVideo);
+                                        }}
+                                        className="text-xs text-emerald-300 hover:underline font-semibold"
+                                      >
+                                        モーダルで再生
+                                      </button>
+                                    )}
+                                    <a
+                                      href={item.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-xs text-cyan-200 hover:underline inline-flex items-center gap-1 ml-auto"
+                                    >
+                                      元動画を開く <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </section>
                   )}
                 </div>
@@ -1328,6 +1422,77 @@ export default function StructurePortalPage() {
                           );
                         })}
                       </div>
+
+                      {promotedForActiveHook.length > 0 && (
+                        <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                          <h4 className="text-xs sm:text-sm font-bold text-cyan-300 mb-3 flex items-center gap-2">
+                            <Sparkles className="w-4 h-4" />
+                            日次SNS話題作レーダー 自動昇格作（A-以上・本編フル視聴再検証済 · {promotedForActiveHook.length}本）
+                          </h4>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {promotedForActiveHook.map((item) => {
+                              const matchedVideo = videosById.get(item.video_id);
+                              const tel = item.measured_telemetry;
+                              return (
+                                <div
+                                  key={item.video_id}
+                                  className="rounded-xl bg-cyan-500/[0.07] border border-cyan-400/30 p-3.5"
+                                >
+                                  <div className="flex items-center justify-between gap-2 mb-1">
+                                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">
+                                      日次昇格 {item.date} · {item.platform} · {item.region === "global" ? "海外" : "国内"}
+                                    </span>
+                                    <span className="font-mono text-xs font-bold text-emerald-300">
+                                      {item.ai_rating} ({item.ai_score})
+                                    </span>
+                                  </div>
+                                  <div className="text-sm font-bold text-foreground mb-1">
+                                    {item.title}
+                                  </div>
+                                  {item.marketing_signal?.engagement_note && (
+                                    <div className="text-[11px] text-amber-200 mb-1">
+                                      {item.marketing_signal.engagement_note}
+                                    </div>
+                                  )}
+                                  {tel?.measured_duration_sec && (
+                                    <div className="text-[11px] font-mono text-slate-300 mb-1">
+                                      実測 {tel.measured_duration_sec}s · {tel.measured_cuts_per_10s ?? "-"} cuts/10s · DR {tel.audio?.dynamic_range_db ?? "-"}dB
+                                    </div>
+                                  )}
+                                  {item.motion_hits_unverified && item.motion_hits_unverified.length > 0 && (
+                                    <div className="text-[10px] text-muted-foreground mb-2">
+                                      参考モーション候補（テキスト照合・未確定）：
+                                      {item.motion_hits_unverified.slice(0, 2).map((m) => m.name_ja).join(" / ")}
+                                    </div>
+                                  )}
+                                  <div className="flex items-center gap-3 pt-1.5 border-t border-white/[0.08]">
+                                    {matchedVideo && (
+                                      <button
+                                        type="button"
+                                        onClick={() => {
+                                          setSelectedStartTime(0);
+                                          setSelectedVideo(matchedVideo);
+                                        }}
+                                        className="text-xs text-emerald-300 hover:underline font-semibold"
+                                      >
+                                        モーダルで再生
+                                      </button>
+                                    )}
+                                    <a
+                                      href={item.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-xs text-cyan-200 hover:underline inline-flex items-center gap-1 ml-auto"
+                                    >
+                                      元動画を開く <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </section>
                 )}
