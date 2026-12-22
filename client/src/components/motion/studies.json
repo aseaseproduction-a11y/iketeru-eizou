@@ -1,5 +1,5 @@
 {
- "version": 45,
+ "version": 47,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1223,6 +1223,63 @@
       "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
      },
      "webp": "a7baa11a3b8b10d814213c0c735c7defe802a1993231ec5bd7d07eb566e4393e"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "form",
+   "title": "FORM　罫の到着から見出しを開く",
+   "tags": "FORM 罫線 描き起こし 章扉 見出し 企業VP combo.b1.01 X729 G560",
+   "cues": [
+    0,
+    10,
+    11,
+    18,
+    26,
+    27,
+    34,
+    42,
+    50,
+    74
+   ],
+   "tech": "tech.line_draw",
+   "template": "旧版は30fps・60コマの線画の描き起こし。今回は30fps・75コマ（2.500秒）。F11〜26で同じ水平罫を引き、見出しFORMの開始時刻sだけを16コマずらす（到着後s=26 vs 同時s=10）。F50〜74は同画静止。",
+   "notes": "罫線が引き切って着地した直後に見出しを開くX729は、初動で動く要素が線1本に絞られるため視線が迷わずFの左端へ導かれ章扉の落ち着きが生まれる。同時開始のG560は最短読字時間が必要な短尺向け比較対照。人間の読字・選好は未実測。",
+   "rows": [
+    {
+     "id": "X729",
+     "label": "罫の到着後",
+     "txt": "金色の水平罫がF26で着地した直後のF27から見出しFORMが開き、F50で全文表示。",
+     "params": {
+      "form_mode": "arrival",
+      "s": 26,
+      "visible": 27,
+      "complete": 50
+     },
+     "sources": {
+      "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
+     },
+     "webp": "5e6047e419ffd4ca3591e4bc495c31e6c26adcd891ec2fe05783399cb557758e"
+    },
+    {
+     "id": "G560",
+     "label": "同時開始",
+     "txt": "罫線の描き始めと同時にF11から見出しFORMが開き、F34で全文表示する対照作例。",
+     "params": {
+      "form_mode": "together",
+      "s": 10,
+      "visible": 11,
+      "complete": 34
+     },
+     "sources": {
+      "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
+     },
+     "webp": "f89cf70fa818cef6a2d424f621ca5d8b11d5ec39208000aaa085f04eded8bd4e"
     }
    ],
    "fpsNum": 30,
