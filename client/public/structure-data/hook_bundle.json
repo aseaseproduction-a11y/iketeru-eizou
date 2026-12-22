@@ -1,16 +1,23 @@
 {
   "catalog": {
     "schema_version": "hook_recipe_v1",
-    "generated_at": "2026-12-22T17:15:23+09:00",
+    "generated_at": "2026-12-22T17:36:54+09:00",
     "layer": "layer1_concept_hook",
     "corpus_summary": {
-      "total_unique_evidence_videos": 47,
-      "recipe_count": 8,
-      "anti_pattern_count": 8,
+      "total_unique_evidence_videos": 81,
+      "recipe_count": 16,
+      "anti_pattern_count": 10,
       "calibration_breakdown": {
-        "calibrated_verified": 33,
-        "calibrated_unverified_genre": 6,
-        "legacy_uncalibrated": 8
+        "calibrated_verified": 51,
+        "calibrated_unverified_genre": 14,
+        "legacy_uncalibrated": 16
+      },
+      "action_breakdown": {
+        "bookmark_save": 5,
+        "purchase_or_cv": 3,
+        "quote_rt_buzz": 4,
+        "reply_discussion": 2,
+        "share_empathy": 2
       }
     },
     "recipes": [
@@ -59,6 +66,18 @@
           "原則4（冒頭数秒で掴む）：日常の安心感を1秒以内で裏切る違和感を仕込む",
           "原則10（媒体特性）：無音自動再生のタイムラインで『実写の投稿に見える』擬態を使う"
         ],
+        "marketing_design": {
+          "target_audience": "X/TikTokの無音自動再生を流し見している一般SNS層（日常のリアル動画に反応し、露骨な広告・AIデモを0.3秒で弾く層）",
+          "target_emotion": "脳バグ・現実違和感の驚き",
+          "emotion_before_after": "無関心な日常スクロール → 『え、これ現実じゃなかったの!?』という二度見と快感",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "引用RT・ツッコミ拡散",
+          "desired_action_detail": "『これCGなの!?』『最初マジの実写かと思った』と驚きを一言添えて引用リポスト・リプレイさせる。",
+          "x_sns_success_keys": [
+            "冒頭0.5秒は『誰かがスマホで撮った日常投稿』へ擬態し、広告臭・AIデモ臭をゼロにする",
+            "『CGです』と最初にバラさず、現実から1ミリだけズレた物理現象で二度見を誘発する"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "gn5lk6isyGc",
@@ -69,6 +88,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 60.07,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "普通の爽やかな学校の廊下が全長85mの可動セットごと海のように物理的にうねり出す1ミリ裏切りの極致。",
             "db_pitch_excerpt": "大塚製薬「ポカリスエット」の2021年ブランドCM「でも君が見えた」篇（60秒）です。"
           },
@@ -81,6 +101,7 @@
             "calibrated_rank": "S+",
             "calibrated_score": 97.0,
             "duration_sec": 238.56,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "誰もが知る列車の車窓風景というド日常の視界を、楽曲ビート完全同期のタイムラインへ裏切る。",
             "db_pitch_excerpt": "鬼才ミシェル・ゴンドリーがケミカル・ブラザーズのために手掛けた、ミュージックビデオ史に輝く239秒の不朽の名作『Star Guitar』です。"
           },
@@ -93,6 +114,7 @@
             "calibrated_rank": "S+",
             "calibrated_score": 97.0,
             "duration_sec": 234.68,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "何の変哲もない白い部屋とソファという極小の日常空間で、床と壁の物理法則だけを狂わせる。",
             "db_pitch_excerpt": "1996年にジョナサン・グレイザー監督が手がけ、映像史の教科書に刻まれたJamiroquai「Virtual Insanity」の公式ミュージックビデオです。"
           },
@@ -105,6 +127,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 332.97,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "現実の渋谷交差点と山手線という実在都市を、眼鏡をかけた瞬間の街頭ビジョン・ARハッキングで侵食する。",
             "db_pitch_excerpt": "Rhizomatiksの真鍋大度とPELEの清水憲一郎がタッグを組み、東京・渋谷の都市空間と鉄道網を舞台に構築した333秒のハイブリッドVFXミュージックビデオです。"
           },
@@ -117,6 +140,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 60.23,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "子ども・猫・楽器といった見慣れた日常風景が、目に見えない音の振動だけで静かに波打つ。",
             "db_pitch_excerpt": "音楽という目に見えない空気の振動を、日常の風景が優しく波打つタイムディスプレイスメント表現で可視化した60秒のブランドIDです。"
           },
@@ -129,6 +153,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 227.25,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "普通のジムでの筋トレ風景から、突然の腕巨大化・並走・衝突という物理逸脱へ振り切る。",
             "db_pitch_excerpt": "TVアニメ『チェンソーマン』OPテーマ、米津玄師『KICK BACK』の227秒公式MVです。"
           }
@@ -179,6 +204,18 @@
           "原則6（映像で語る）：制約の凄さをナレーションで自慢せず、画面上の連鎖で証明する",
           "原則7（足さずに削る）：制約から外れる要素はすべて削ぎ落とす"
         ],
+        "marketing_design": {
+          "target_audience": "クラフト・検証・ピタゴラ系が好きな幅広いSNS層および制作者・テック関心層",
+          "target_emotion": "狂気への畏敬・完走カタルシス",
+          "emotion_before_after": "『本当にそれだけでやるの？』の半信半疑 → 『作った人頭おかしい（褒め言葉）』の尊敬",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "ブックマーク保存・再視聴",
+          "desired_action_detail": "『どうやって繋いだんだ』と何度も見返すブックマーク保存＋制作の狂気を語る拡散を起こす。",
+          "x_sns_success_keys": [
+            "ポスト本文や冒頭1秒で制約条件を『数値・名詞』で言い切る（例：『64台のスマホだけ』『畳のイグサ100%』）",
+            "ルールが途中で破綻しないかをハラハラ見守る構造にして60秒完視聴率を極大化する"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "_ve4M4UsJQo",
@@ -189,6 +226,7 @@
             "calibrated_rank": "S+",
             "calibrated_score": 97.5,
             "duration_sec": 120.05,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "BGMもナレーションも排し、分解したHonda実車パーツだけの120秒物理連鎖という極限縛りを完走。",
             "db_pitch_excerpt": "分解したHonda Accordの実車パーツだけを使い、120秒間ノンストップの物理連鎖（ルーブ・ゴールドバーグ機構）を描き切った広告史に残るS級CMです。"
           },
@@ -201,6 +239,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 94.5,
             "duration_sec": 187.43,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "モノクロ実写の歩く2人の『Tシャツの柄だけ』がフルカラーで動く1行ワンアイデアを3分間貫通。",
             "db_pitch_excerpt": "1. モノクロ実写の歩く2人の「Tシャツの柄だけ」をフルカラーでアニメーションさせる、1行で伝わる歴史的ワンアイデアが圧巻。"
           },
@@ -213,6 +252,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 236.52,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "冒頭『64 Videos on 64 Phones』の一文宣言から、実機スマホ64台の物理配置だけで世界を拡張。",
             "db_pitch_excerpt": "「64 Videos on 64 Phones」という一文から幕を開け、64台のスマートフォン実機を物理的に並べて一つの壮大な映像世界を作り上げるOK Goの衝撃的な公式MVです。"
           },
@@ -225,6 +265,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 95.5,
             "duration_sec": 252.35,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "現実時間わずか4.2秒の物理破壊イベントを超ハイスピードで252秒のMVへ引き伸ばす極端時間制約。",
             "db_pitch_excerpt": "OK GoとMorton Saltがタッグを組み、わずか4.2秒の出来事を252秒のMVへと引き伸ばした伝説的ワンテイク作品です。"
           },
@@ -237,6 +278,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 95.5,
             "duration_sec": 320.92,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "UNI-CUBと傘2,000人の完全ワンカットという破綻不能な一発勝負制約で最後まで目を離させない。",
             "db_pitch_excerpt": "クリエイティブディレクター原野守弘、関和亮監督ら日本の精鋭チームとOK GoがHonda『UNI-CUB』を用いて制作した、321秒完全ワンカットの伝説的MVです。"
           },
@@ -249,6 +291,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 148.91,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "社員の『手』と白い長テーブルの仕掛け穴だけで80年の歴史を149秒ワンカットで描き切る。",
             "db_pitch_excerpt": "株式会社関電工の創立80周年を記念し、社員自らの「手」だけを使って80年の歩みを描いた149秒の完全ワンカット・ブランドムービーです。"
           }
@@ -299,6 +342,18 @@
           "原則6（映像で語る）：ボケやシュールさをテロップで説明・解説しない（冷めるため）",
           "原則10（媒体特性）：言語不要・無音でも0.5秒で異物感が伝わる高視認性構図にする"
         ],
+        "marketing_design": {
+          "target_audience": "シュール・不条理ユーモアを好む若年〜30代SNS層・カルチャー感度が高い層",
+          "target_emotion": "不条理な笑い・ツッコミ欲",
+          "emotion_before_after": "退屈なタイムライン → 『何を見せられてるんだｗ でも画質ガチすぎて草』の爆笑",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "引用RT・ツッコミ拡散",
+          "desired_action_detail": "ボケを解説せずツッコミ余白を残し、視聴者自身の言葉で引用RT大喜利を発生させる。",
+          "x_sns_success_keys": [
+            "映像側で絶対に説明・ツッコミを言わない（視聴者にツッコミ役を譲ることで引用RTが爆増する）",
+            "馬鹿馬鹿しい発想ほど『映画級の大真面目な照明・質感』で描いてギャップを最大化する"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "136094891",
@@ -309,6 +364,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 85.12,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『時計×金槌』『目玉焼き×ネクタイ』など無関係な2つの日常物を最高峰VFXで衝突させる不条理の教科書。",
             "db_pitch_excerpt": "「時計×金槌」「目玉焼き×ネクタイ」など無関係な2つの日常物を大量配置し、中央のロゴと共存・衝突させる英国発のシュールなリブランディング映像です。"
           },
@@ -321,6 +377,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 61.3,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "精巧なミニチュアNYでスマートリングを着けた『人間の手』が犬を散歩させ通勤する愛嬌ある擬人化。",
             "db_pitch_excerpt": "スマートリングŌURAが「Wear Your Best Life」のメッセージで贈る、61秒の傑作ブランドCMです。"
           },
@@ -333,6 +390,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 243.6,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『私の小さな家』の和室という超ローカル日常が、襖を開けるたびに無限入れ子（ドロステ構造）へ狂っていく。",
             "db_pitch_excerpt": "奇才Oscar Hudson監督が「私の小さな家」と書かれた一間の和室を無限の入れ子構造（ドロステ効果）へと拡張した、Bonoboの244秒公式MVです。"
           },
@@ -345,6 +403,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 241.09,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "黄色い教室の子供たち・精巧ジオラマ・特撮怪獣CGという異物同士を狂気的テンポで衝突させる。",
             "db_pitch_excerpt": "King Gnu「SPECIALZ」の歪んだ狂気と高揚感を、実写・精巧ジオラマ・2Dアニメ・特撮怪獣CGを総動員して描いたOSRIN監督の記念碑的MVです。"
           },
@@ -357,6 +416,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 312.89,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "4:3昭和歌謡テレビ・虹色セット・真顔ステップ・チアダンサーという意図的ズレで2.8億再生の中毒性を獲得。",
             "db_pitch_excerpt": "累計2.8億回超再生を誇る、日本ミュージックビデオ史上の金字塔・サカナクション「新宝島」です。"
           },
@@ -369,6 +429,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 155.06,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "古いNokia白黒液晶携帯のDND画面からドット地図・クレイ・団地中庭へシュール連鎖させるメディア衝突。",
             "db_pitch_excerpt": "フランス気鋭の監督Léa Esmailiと世界的VFXスタジオMathematicが手を組んだ、Yvnnis「EMOTICONE」の155秒ミクストメディアMVです。"
           }
@@ -419,6 +480,18 @@
           "原則6（映像で語る）：制作苦労を字幕で長々語らず、PiP比較やカメラの引き一発で見せる",
           "原則1（具体の1人）：クリエイター・制作者・ファンが『分かる！』と刺さる具体ディテールを入れる"
         ],
+        "marketing_design": {
+          "target_audience": "クリエイター・デザイナー・マーケター・制作裏話好きの知的好奇心層",
+          "target_emotion": "種明かしの快感・作り手への共感",
+          "emotion_before_after": "『どうせCG/AIでしょ』の冷めた目線 → 『こうやって作ってたのか！／分かるw』の熱量共有",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "ブックマーク保存・再視聴",
+          "desired_action_detail": "『制作の参考になる』『同業者に見せたい』でブックマーク保存・仲間内シェアを連鎖させる。",
+          "x_sns_success_keys": [
+            "完成カットと制作現場（タイムラプス・リグ・チャット画面）の対比を冒頭2秒以内に見せる",
+            "『CGに見えるけど実は実撮』『修正依頼のリアル』など、他人に話したくなる1行トリビアを仕込む"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "1032202784",
@@ -429,6 +502,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 109.97,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "朝の『新しいロゴアニメが欲しい』チャット依頼から夕方の承認までの脳内狂気を『BRAIN CAM』でエンタメ化。",
             "db_pitch_excerpt": "朝の「新しいロゴアニメが欲しい」というチャット依頼から夕方の承認まで、デザイナーの脳内で繰り広げられる“狂気の試行錯誤”を一本の物語にしました。"
           },
@@ -441,6 +515,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 171.27,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "シンデレラ風MVを撮る実写スタジオ現場に2Dアニメの星街すいせいが主演女優として参加する1.8億再生メタ構造。",
             "db_pitch_excerpt": "累計1.8億回再生を突破し、近年の日本のミュージックビデオ史におけるマイルストーンとなった星街すいせい「ビビデバ」の公式MVです。"
           },
@@ -453,6 +528,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 90.01,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "脚本・スケッチ・CG設計・実写VFXという映画制作の全工程自体を90秒の連続変態ドラマへ昇華。",
             "db_pitch_excerpt": "映画が生まれる脚本・スケッチ・CG設計・実写VFXの全工程を90秒の連続変態で可視化したHONDAの象徴的ブランドフィルム。"
           },
@@ -465,6 +541,7 @@
             "calibrated_rank": "A",
             "calibrated_score": 82.0,
             "duration_sec": 94.72,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "解説ゼロで14時間定点タイムラプス＋HOURSカウンター＋本編PiP同期だけでインカメラの熱量を証明。",
             "db_pitch_excerpt": "・14時間におよぶスタジオでの巨大セット転換と照明変化を固定俯瞰タイムラプスで圧縮し、完成CMの同期ワイプと対比させたメイキング映像です。"
           },
@@ -477,6 +554,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 78.34,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "3DCG流体ではなく特注アクリル水槽内の実物撮影だったという種明かしをブランドフィルムの核に据える。",
             "db_pitch_excerpt": "Apple Musicのブランドアイデンティティ刷新プロジェクト「Made by Sound」の制作背景を明かす、78秒のインカメラ・デザインフィルムです。"
           },
@@ -489,6 +567,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 48.74,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "金属リグのロケット・筆塗り人形・Dragonframe画面など手仕事の舞台裏そのものを魅力的な作品へ凝縮。",
             "db_pitch_excerpt": "Apple Gamesキャンペーン映像の制作舞台裏を49秒に凝縮した、Apple公式のストップモーション＆CGIメイキングムービーです。"
           }
@@ -539,6 +618,18 @@
           "原則6（映像で語る）：機能説明の長いテロップを削り、物理変形で意味を伝える",
           "原則8（リズムと緩急）：触覚の気持ちよいアクション前後に短い『間』を置いて快感を増幅する"
         ],
+        "marketing_design": {
+          "target_audience": "B2B/SaaS・新商品・難解サービスの検討層およびデザイン・ガジェット好き層",
+          "target_emotion": "アハ体験（直感的納得）・触覚快感",
+          "emotion_before_after": "『難しそう・読むの面倒』の敬遠 → 『1秒で意味が分かった＆なんか気持ちいい』の好意",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "購買・応募・問い合わせCV",
+          "desired_action_detail": "サービスの価値を一撃で理解させ、LP遷移・資料請求・商品チェックへ自然に送り出す。",
+          "x_sns_success_keys": [
+            "機能スペックの羅列を捨て、1つの抽象ベネフィットを1つの物理シズル現象へ1対1翻訳する",
+            "無音でも15〜30秒で『結局何のサービスか』が伝わるラストの製品・ロゴ着地を忘れない"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "1200030245",
@@ -549,6 +640,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.5,
             "duration_sec": 33.17,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『森がそのまま料理になる』概念を、机上の設計図から白いお皿の上で季節を巡って育つミニチュアの森へ翻訳。",
             "db_pitch_excerpt": "「森がそのまま料理になる」というフードフォレストの概念を、机上の設計図から白いお皿の上で季節を巡って育つミニチュアの森として描いた33秒の映像です。"
           },
@@ -561,6 +653,7 @@
             "calibrated_rank": "A",
             "calibrated_score": 85.0,
             "duration_sec": 15.02,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『耳を開けば物語が心身を満たす』を、透明ガラス頭部へ鮮烈オレンジインクが注がれる15秒物理メタファーで表現。",
             "db_pitch_excerpt": "「耳を開けば物語が心身を満たす」というオーディオブックの本質を、ヘッドホンを着けた透明なガラス頭部へ鮮やかなインクが注がれる物理メタファーで描いた15秒ブランドフィルムです。"
           },
@@ -573,6 +666,7 @@
             "calibrated_rank": "A",
             "calibrated_score": 84.0,
             "duration_sec": 13.53,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『解けるヒト、飛べるヒト。』を、絡んだ多色チューブが一直線に解けて赤い『!』になる13.5秒ワンアイデアへ凝縮。",
             "db_pitch_excerpt": "1. 採用コピー「解けるヒト、飛べるヒト。」を、絡んだ多色チューブが解けて赤い「!」へ変身する13.5秒で可視化。"
           },
@@ -585,6 +679,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 90.5,
             "duration_sec": 60.01,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "難解なエンタープライズSaaSをすりガラス・マット球体の触覚的Fluent Design 3Dへ昇華。",
             "db_pitch_excerpt": "世界的スタジオTendrilがMicrosoftのために制作した、エンタープライズ向けSaaS「SharePoint」の革新性を触覚的3D表現で描く60秒の最高峰プロダクトフィルムです。"
           },
@@ -597,6 +692,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 66.05,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "退屈な広告UI説明を、モンスタートラックやグラフから顧客群へのウィット豊かな触覚コラージュへ変換。",
             "db_pitch_excerpt": "MailChimpのFacebook広告連携を、ミント・ピンク・イエローの三幕構成と触覚的なコラージュ質感で描いた世界最高峰のSaaS紹介映像です。"
           },
@@ -609,6 +705,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.5,
             "duration_sec": 72.7,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "和食由来の自然素材とコスメをジェル・蜂蜜・クリームの極上シズル3DCGで言語不要のサムストップ映像へ。",
             "db_pitch_excerpt": "和食由来の自然素材と化粧品パッケージをポップで触覚的な3DCG世界へ融合させ、言語を超えたグローバルSNS訴求を実現したブランドリールです。"
           }
@@ -659,6 +756,18 @@
           "原則5（うねりを入れる）：葛藤や二面性を隠さず、感情の明暗コントラストを構造化する",
           "原則1（具体の1人）：誰もが心当たりある本音やジレンマに刺す"
         ],
+        "marketing_design": {
+          "target_audience": "ストーリー・人間ドラマ・本音・二面性考察を好むSNS視聴者および採用・ブランド検討層",
+          "target_emotion": "価値観反転の鳥肌・深い納得",
+          "emotion_before_after": "表の印象による先入観 → 中盤の180度反転による衝撃と2周目見返し衝動",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプ欄参加・考察議論",
+          "desired_action_detail": "『最初のあのカットが伏線だったのか』『ラストで泣いた』とリプ欄での感想・考察を誘発する。",
+          "x_sns_success_keys": [
+            "前半で視聴者に意図的な思い込み（フリ）を作らせ、中盤以降で意味ごとひっくり返す",
+            "2周目で見返した人だけが気づく極小の伏線を冒頭3秒に1つ忍ばせる"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "ZRtdQ81jPUQ",
@@ -669,6 +778,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 225.77,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "マゼンタの完璧な偶像から赤黒ホラー走査線の虚無、そして白の救済空間へ価値観ごと反転し7億再生を記録。",
             "db_pitch_excerpt": "動画工房の最高峰作画と超絶モーショングラフィックスが融合し、世界中で7億回以上再生されたYOASOBI「アイドル」の公式MVです。"
           },
@@ -681,6 +791,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 176.03,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "仕事の意味を見失った冷たいオフィスから、自分のクレヨンが親子の絵となり宇宙の父へ届く視点反転で号泣を誘う。",
             "db_pitch_excerpt": "パーソルグループの企業ブランドムービー「将来の夢」篇（2分56秒）です。"
           },
@@ -693,6 +804,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 239.99,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "華やかな笑いの祭典の『裏側』にある舞台袖の祈り・涙・落選の悔しさを真っ向から対比させる。",
             "db_pitch_excerpt": "M-1グランプリ2022の公式プロモーション映像（ABCテレビ・テレビ朝日系／楽曲：ウルフルズ『暴れだす V』）を、緻密なドキュメンタリー映像とキネティックタイポグラフィで構築した240秒の傑作PVです。"
           },
@@ -705,6 +817,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 130.1,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "華やかな広告実績の裏で悩み議論し汗をかく泥臭い現場を交差させ、就活生の本音に刺す。",
             "db_pitch_excerpt": "博報堂の2026年新卒採用ブランデッドムービー「汗かいて、心を動かす。」（130秒）です。"
           },
@@ -717,6 +830,7 @@
             "calibrated_rank": "A",
             "calibrated_score": 84.0,
             "duration_sec": 97.11,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "100年の栄光だけでなく葛藤期の不安定さを鋭い問いとモノクロ×臙脂で反転させ誇りへ昇華。",
             "db_pitch_excerpt": "1. 臙脂色・白い手描き線・モノクロ写真・鋭い問いの4要素だけで100年の誇りと葛藤を描く周年記念傑作。"
           }
@@ -767,6 +881,18 @@
           "原則2（1動画1テーマ）：貫通アンカーとなる記号を1つだけ決め最後まで手放さない",
           "原則8（リズムと緩急）：極限ミニマルだからこそ、わずかな動きや色反転が巨大な衝撃になる"
         ],
+        "marketing_design": {
+          "target_audience": "感度の高いデザイン・音楽・ファッション・カルチャー層（タイムラインの視覚ノイズに疲れている層）",
+          "target_emotion": "洗練への憧れ・視覚的中毒",
+          "emotion_before_after": "雑多なタイムラインの視覚疲労 → 『うわ、サムネの時点でセンス異次元』の即停止",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "ブックマーク保存・再視聴",
+          "desired_action_detail": "リファレンス保存・アカウントフォロー・ブランド指名記憶を強烈に定着させる。",
+          "x_sns_success_keys": [
+            "色数を2〜3色・記号を1〜2個へ極限圧縮し、サムネ1フレーム目の異物感で勝負する",
+            "AI定番の『暗闇×シアンマゼンタ発光』を厳禁し、印刷ポスター並みの余白と明度差で抜く"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "261640164",
@@ -777,6 +903,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 90.0,
             "duration_sec": 166.4,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "黒・白・朱赤のわずか3色だけで、墨滲み・グリフ・3Dワイヤー・人物シルエットを統一した個人制作モーションの頂点。",
             "db_pitch_excerpt": "黒・白・朱赤のわずか3色と、墨滲み・幾何学グリフ・3Dワイヤーフレーム・人物シルエットだけで構築された、個人制作モーションの頂点に立つ先鋭的MV／BGAである。"
           },
@@ -789,6 +916,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 73.54,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『赤丸と緑四角』のたった2図形を主役に据え、2D・3D・落書き・ゲームHUDを破綻なく横断。",
             "db_pitch_excerpt": "赤丸と緑四角の2つの図形を主役に据えることで、2D・3D・落書き・ゲームHUDなど多彩な表現スタイルを破綻なく横断する構成を実現しました。"
           },
@@ -801,6 +929,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 89.5,
             "duration_sec": 68.76,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "原点となる『たった1枚の三角形』と白黒建築空間だけでブランド哲学と造形美を69秒間貫通。",
             "db_pitch_excerpt": "日本を代表するスタジオWOW inc.が手掛けた『BAO BAO ISSEY MIYAKE』の69秒ブランドフィルム『BAO BAO ORIGIN』です。"
           },
@@ -813,6 +942,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 86.5,
             "duration_sec": 206.75,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "画面右端に常駐する縦長『オーディオHUD柱』1本をアンカーにし、高コントラスト映像に絶対的統一感を付与。",
             "db_pitch_excerpt": "TOWA TEIのアルバム『ZAMBIENT』より、CAVIARの中村剛が監督を務めた207秒のグラフィック・アートMV「KATABUI」です。"
           },
@@ -825,6 +955,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 53.38,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "実写もCGキャラも一切排し、巨大な赤いアウトライン文字の低速スライドと光学滲みだけで異世界没入を実現。",
             "db_pitch_excerpt": "実写やCGキャラクターを一切使わず、巨大な赤いアウトライン文字の低速スライドと80年代アナログ光学の滲みだけで異世界への没入感を作り上げる歴史的タイトルシークエンスです。"
           },
@@ -837,6 +968,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 15.06,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "固定カメラ×コンクリート壁×鋭利な幾何学光面という極小要素だけで中毒的な空間分割錯視を生む。",
             "db_pitch_excerpt": "固定カメラとコンクリート壁のミニマルな空間で、鋭利な幾何学光面と男女ダンサーの動きを衝突させました。"
           }
@@ -887,6 +1019,18 @@
           "原則6（映像で語る）：『懐かしいでしょう』と語らず、小物・音・光のディテールだけで記憶を呼び起こす",
           "原則11（現場の証拠）：実在の土地・手仕事・証言を安易なイメージカットへ置き換えない"
         ],
+        "marketing_design": {
+          "target_audience": "特定の世代・出身地域・共通体験を持つ当事者層（同世代・地元民・ファン層）",
+          "target_emotion": "強烈なノスタルジー・個人記憶のフラッシュバック",
+          "emotion_before_after": "日常の無感情 → 『うわ、あの頃の記憶が一気に蘇って泣いた』の熱い共感",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感シェア・仲間へ共有",
+          "desired_action_detail": "『これ当時の自分だ』『〇〇思い出した』と自分の思い出語りを添えたリプ＆同世代シェアを連鎖させる。",
+          "x_sns_success_keys": [
+            "『みんなに届く抽象表現』を捨て、具体年代・具体小物・実在地名へピンポイントに彫り込む",
+            "コメント欄が『自分の思い出語り大会』になる余白を残す"
+          ]
+        },
         "evidence_videos": [
           {
             "video_id": "It-5v1kgaak",
@@ -897,6 +1041,7 @@
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 253.14,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "1996年夏のゲームボーイ通信ケーブルと『No.151ミュウ』、セーブ消失という強烈に具体的な集合記憶へ直撃。",
             "db_pitch_excerpt": "ryo（supercell）とProject VOLTAGE High↑による『1996』の253秒・24fps公式アニメーションMVです。"
           },
@@ -909,6 +1054,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 180.09,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "『祝！川内』『祝！出水』など実在の沿線地名と手を振る住民たちという嘘のない集合体験で歴史的拡散を獲得。",
             "db_pitch_excerpt": "九州新幹線全線開業を記念し、鹿児島から博多まで沿線各所で手を振る住民の「九州縦断ウェーブ」を3分間に凝縮したJR九州の歴史的ブランデッドCMです。"
           },
@@ -921,6 +1067,7 @@
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 1059.29,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "1973年に世界的コピーを生んだ実在の女性コピーライター最期の日々という圧倒的具体性で心を掴む。",
             "db_pitch_excerpt": "ロレアル パリの世界的スローガン「Because I'm Worth It.」を1973年に生み出した女性コピーライター、イロン・スペクトの最期の日々を記録した17分超の短編ドキュメンタリーです。"
           },
@@ -933,6 +1080,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 1490.33,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "74年間ドイツを拒んだ90歳女性の旅という唯一無二の実話と当事者の声だけで観る者を釘付けにする。",
             "db_pitch_excerpt": "第93回アカデミー賞短編ドキュメンタリー賞に輝いた、The Guardian公開の24分50秒の人間記録です。"
           },
@@ -945,6 +1093,7 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 60.12,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "古民家の縁側・うちわの影・素足のリズム・阿波おどりという日本の夏の五感記憶を繊細に繋ぐ。",
             "db_pitch_excerpt": "河合優実さん主演・神木隆之介さんナレーション・斉藤和義さんの「上を向いて歩こう」に乗せて、ひと夏の心の解放を描くサントリー生ビールの60秒TV-CMです。"
           },
@@ -957,8 +1106,999 @@
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 460.64,
+            "duration_source": "telemetry_mp4",
             "hook_mechanism_note": "観光ポスターではなく山菜採り・赤かぶ漬け・干し餅・古川祭という実在する暮らしの手仕事で心に残す。",
             "db_pitch_excerpt": "岐阜県飛騨市が制作した、観光では出会えない市民の暮らしと文化、四季の風景を紡ぐ7分41秒のシティプロモーション映像。"
+          }
+        ]
+      },
+      {
+        "id": "HK-009",
+        "name": "社会的本音・あるある代弁＆風刺共感型",
+        "english_name": "Relatable Pain & Social Satire",
+        "tagline": "誰もが心の中で思っていた不満・同調圧力・理不尽を、映像で痛快に代弁する",
+        "summary": "『SNSの承認欲求と模倣』『責任転嫁と渋滞』『同調圧力と監視』『クライアントや社会の理不尽あるある』など、ターゲット層が普段言葉にできずに溜め込んでいる本音やストレスを、鋭い比喩と皮肉なユーモアで代弁するマーケティング企画型。視聴者に『自分の代わりに言ってくれた』という強い快感を与え、Xで最も拡散力の高い『代弁引用RT』を引き起こす。",
+        "marketing_design": {
+          "target_audience": "日常の仕事・人間関係・SNS疲れ・同調圧力にモヤモヤを抱える20〜40代現役SNS層",
+          "target_emotion": "痛快な代弁カタルシス・皮肉な共感",
+          "emotion_before_after": "言語化できない日常のモヤモヤ → 『まさにこれ！よくぞ言ってくれた！』の解放と共有欲",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "引用RT・ツッコミ拡散",
+          "desired_action_detail": "『これ私じゃん』『全社会人に見てほしい』と自己投影コメント付きの引用リポストを大量発生させる。",
+          "x_sns_success_keys": [
+            "ターゲットの具体的な『あるある場面（通知・会議・SNS画面・満員電車）』を冒頭2秒で突きつける",
+            "説教臭くせず、皮肉なユーモアや誇張メタファーで『笑いながら刺さる』温度に調整する"
+          ]
+        },
+        "core_mechanism": "Xで最も引用リポストされやすいのは『自分の意見や感情を、自分より上手に代弁してくれるコンテンツ』である。綺麗なだけの理想論ではなく、人間が実際に感じているストレス・承認欲求・本音を具体モチーフへ昇華すると、視聴者は自分のアイデンティティ表明として動画を拡散する。",
+        "premise_formula": "[ターゲット層が毎日感じる具体的ストレス/矛盾] × [皮肉な誇張メタファー/コメディ] → [思わず頷く本音オチ]",
+        "opening_0_2s_rule": "冒頭2秒で『うわ、これ自分のことだ／胃が痛い』と当事者が一瞬で反応する象徴的シチュエーションや1行テキストを突きつける。",
+        "curiosity_gap_question": "この共感できる理不尽・ストレスが、映像の中でどこまで皮肉にエスカレートして決着するのか？",
+        "shareable_oneliner_pattern": "「わかりすぎて首もげた」「これ全◯◯（職種・世代）に見てほしいやつ」",
+        "anti_ai_cliche_guard": "特定個人への攻撃や単なる愚痴・説教に堕ちないこと。構造やあるある現象をユーモアと映像比喩へ昇華する。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-010",
+          "ST-015"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 30-90秒バズ動画",
+            "Web CM・コンテスト企画",
+            "社会風刺MV"
+          ],
+          "genres": [
+            "web-cm",
+            "youtube-sns",
+            "mv",
+            "film"
+          ],
+          "viewer_effects": [
+            "ユーモア",
+            "不穏",
+            "カタルシス",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "炎上リスクを極端に避ける必要がある保守的な官公庁・金融の公式告知",
+          "ターゲットの本音リサーチが浅く『的外れな説教』になってしまう場合"
+        ],
+        "planning_principles": [
+          "原則1（具体の1人）：ターゲットが心の中で毒づいている具体的瞬間を1つだけ切り取る",
+          "原則6（映像で語る）：不満を長文テロップで語らず、拘束・椅子取りゲーム・渋滞などの強い視覚比喩で見せる"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "cSHluvSoWQY",
+            "title": "企業 / 商品VP / コンテスト作品  実写   立命館大学「アートやデザインは無関係だと思っている若者を振り向かせる動画」第12回BOVAゴールド",
+            "url": "https://www.youtube.com/watch?v=cSHluvSoWQY",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 178.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "第12回BOVAゴールド受賞。重厚な地下室パロディで現代のあるあるストレスを笑いに変えたメタ・デザインコメディ。",
+            "db_pitch_excerpt": "第12回BOVAゴールドを受賞した、立命館大学課題の2分58秒メタ・デザインコメディ動画です。"
+          },
+          {
+            "video_id": "oUevY6uH4Qg",
+            "title": "∴煮ル果実「トラフィック・ジャム」with Flower【Official】- Traffic jam",
+            "url": "https://www.youtube.com/watch?v=oUevY6uH4Qg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 240.3,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "『衝突・渋滞・責任転嫁』の社会風刺を、道路標識のアシッドイエロー×漆黒の統一世界観で痛烈に代弁。",
+            "db_pitch_excerpt": "「衝突・渋滞・責任転嫁」という社会風刺のテーマを、道路標識を想起させるアシッドイエロー×漆黒の2色基調と強い楕円ビネットによって息苦しいほどの統一感で描き切った240秒のボカロMVです。"
+          },
+          {
+            "video_id": "cybOVzgtL2Q",
+            "title": "簒奪 / 重音テトSV",
+            "url": "https://youtu.be/cybOVzgtL2Q",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 192.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "現代のSNS承認欲求と模倣をテーマに、3DCGのSNSアカウント風の板と作業机空間で当事者の本音へ刺す。",
+            "db_pitch_excerpt": "buzzG『簒奪 / 重音テトSV』の、現代の承認欲求と模倣をテーマにした192秒公式MVです。"
+          },
+          {
+            "video_id": "lw7pcm1W5tw",
+            "title": "ピノキオピー - ノンブレス・オブリージュ feat. 初音ミク / Non-breath oblige",
+            "url": "https://www.youtube.com/watch?v=lw7pcm1W5tw",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 209.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "同調圧力と監視の視線を『椅子取りゲーム』など鮮烈な手描き比喩群で描き、圧倒的共感と議論を呼んだ。",
+            "db_pitch_excerpt": "角の生えた少年が同調圧力と監視の視線に追い詰められていく過程を、えいりな刃物の圧倒的な手描きアニメーションと鮮烈な比喩群で描きました。"
+          },
+          {
+            "video_id": "378099584",
+            "title": "DOOMSDAY",
+            "url": "https://vimeo.com/378099584",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.0,
+            "duration_sec": 136.0,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "SDGsと終末時計という重いテーマを、本音インタビューとユーモアを混ぜて自分事化させた式典OP。",
+            "db_pitch_excerpt": "1. SDGsと終末時計23:59という重い主題を、審査員の本音インタビューと報道引用にユーモアを混ぜて描いた2分16秒の式典OPである。"
+          }
+        ]
+      },
+      {
+        "id": "HK-010",
+        "name": "前半謎かけ→後半一気回収の知的アハ・考察誘発型",
+        "english_name": "Mystery Setup & Aha Payoff",
+        "tagline": "前半はあえて『意味不明な違和感』で引き込み、後半で全伏線を一撃回収して2周目再生と考察を爆発させる",
+        "summary": "『前半35秒は完全に意味不明、後半30秒で全部の謎が解けるCM』『純白固定×鏡文字の違和感から一転する考察MV』のように、あえて冒頭で答えを隠して強い謎（ツァイガルニク効果）を作り、終盤で一気に種明かしする企画型。Xアルゴリズムで極めて高く評価される『完視聴率』『2周目リプレイ』『リプ欄での考察・答え合わせ』を構造的に量産する。",
+        "marketing_design": {
+          "target_audience": "考察・伏線回収・ミステリー・トリックを好み、コメント欄を開いて他の人の解釈を見たくなるSNS層",
+          "target_emotion": "モヤモヤの期待張力 → 全伏線回収のアハ快感",
+          "emotion_before_after": "『え、どういうこと？何が起きてるの？』の集中 → 『そういうことか！もう1回見よう！』の鳥肌",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプ欄参加・考察議論",
+          "desired_action_detail": "『冒頭のあれ伏線だったのか』『◯秒目の違和感に気づいた人いる？』とリプ欄の議論と2周目再生を爆発させる。",
+          "x_sns_success_keys": [
+            "冒頭3秒で『答えの分からない奇妙な違和感』を明確に提示し、離脱前に謎のフックを掛ける",
+            "後半の種明かしは1秒で脳がスッキリする明快なオチ（駄洒落・正体判明・視点反転）にする"
+          ]
+        },
+        "core_mechanism": "人間の脳は『未完了の謎』を放置できない（ツァイガルニク効果）。前半で意図的に不自然な行動や記号を積み上げ、後半で1つのロジックによって全カットの意味が反転・接続する快感を設計すると、視聴者は必ず確認のためにもう1周再生し、発見をリプ欄へ書き込みたくなる。",
+        "premise_formula": "[冒頭の奇妙で意味不明なルール/行動（謎）] × [3つの伏線カット] → [後半一撃の種明かし＆全カット意味反転]",
+        "opening_0_2s_rule": "冒頭2秒で説明を一切省き、『なぜこの人／物体はこんな奇妙なことをしているのか？』という違和感のド真ん中から始める。",
+        "curiosity_gap_question": "前半のこの不可解な光景と記号は、一体何の正体・オチに繋がっているのか？",
+        "shareable_oneliner_pattern": "「前半マジで意味わからんのに後半で全部繋がって声出た」「2周目見返したら最初から全部ヒント出てた」",
+        "anti_ai_cliche_guard": "ただ意味不明なだけで回収が弱い『雰囲気ポエム』にしないこと。種明かしは中学生でも1秒で腑に落ちる明快さにする。",
+        "recommended_structure_ids": [
+          "ST-003",
+          "ST-010",
+          "ST-012"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒XバズCM・ティザー",
+            "考察系MV・ショートドラマ",
+            "ブランド謎解きキャンペーン"
+          ],
+          "genres": [
+            "tv-cm",
+            "web-cm",
+            "teaser-trailer",
+            "mv"
+          ],
+          "viewer_effects": [
+            "期待感",
+            "緊張感",
+            "カタルシス",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "6秒バンパーなど謎を回収する尺が物理的に足りない超短尺",
+          "後半の種明かしより前にターゲットが離脱してしまうほど前半が退屈な場合"
+        ],
+        "planning_principles": [
+          "原則3（ラストから逆算）：種明かしの1行を最初に決め、そこから前半の伏線カットを逆算設計する",
+          "原則4（冒頭数秒で掴む）：意味不明でも『絵として気になる強い違和感』を冒頭2秒に置く"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "a77rMT94J5I",
+            "title": "TV CM  食品 / 飲料 / 飲食   サントリー天然水 特製ジンジャーエール CM『あとで解説します』篇",
+            "url": "https://www.youtube.com/watch?v=a77rMT94J5I",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 68.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "『前半35秒は完全に意味不明、後半30秒で全部の謎が駄洒落で解ける』前代未聞の二段構えアハ回収CM。",
+            "db_pitch_excerpt": "「前半35秒は完全に意味不明、後半30秒で全部の謎が駄洒落で解ける」という前代未聞の二段構えで構成された、サントリー天然水 特製ジンジャーエールの68秒CMです。"
+          },
+          {
+            "video_id": "efXqozK4A40",
+            "title": "プシ / r-906 feat.初音ミク",
+            "url": "https://www.youtube.com/watch?v=efXqozK4A40",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 252.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "前半の純白背景×正面固定×鏡文字という無防備な違和感から一転し、視聴者の考察と2周目再生を誘発。",
+            "db_pitch_excerpt": "前半の「純白背景×正面固定立ち絵×鏡文字」という極限の引き算によって視聴者の感覚を無防備にした後、中盤から大量のブラウン管モニターと単眼の異形化へと急転直下するサイコロジカル・ホラーMVです。"
+          },
+          {
+            "video_id": "Vgqhpza-E7w",
+            "title": "清 竜人25 再結成",
+            "url": "https://www.youtube.com/watch?v=Vgqhpza-E7w",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 82.5,
+            "duration_sec": 48.8,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "グレー背景に赤い薔薇の端正な違和感で謎と考察を煽り、再結成への期待を最大化した49秒ティザー。",
+            "db_pitch_excerpt": "一夫多妻制アイドルグループ「清 竜人25」の再結成を告げる49秒のティザー映像として、グレー背景に赤い薔薇を持つ端正なスタジオ実写を軸に据えながら、60sモッズ・手描き落書き・ボディビル雑コラ・巨大3Dロゴなど約10種の"
+          },
+          {
+            "video_id": "299825333",
+            "title": "Station ID「SCHOOLYARD」 30sec.",
+            "url": "https://vimeo.com/299825333",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "夏の校庭と異質な透明シャボン玉の伏線対比から終盤へ回収する30秒ステーションID。",
+            "db_pitch_excerpt": "ノスタルジックな「夏の校庭」を舞台に、フラットなアニメ調3DCGと艶やかな透明シャボン玉の異質な質感対比で、音楽が解き放つ自由な想像力を視覚化した30秒ID。"
+          },
+          {
+            "video_id": "-TBB-K6Sk0U",
+            "title": "水曜日のカンパネラ『見ざる聞かざる言わざる』MV",
+            "url": "https://www.youtube.com/watch?v=-TBB-K6Sk0U",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "duration_sec": 114.2,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "シュールな謎かけと鮮烈な色彩対比で最後まで展開を読ませず引き込むアニメーションMV。",
+            "db_pitch_excerpt": "水曜日のカンパネラの楽曲『見ざる聞かざる言わざる』（114秒）に対し、気鋭のアニメーション作家・ぬQが鮮烈な色彩対比とシュールな世界観で応えたアニメーションMVです。"
+          }
+        ]
+      },
+      {
+        "id": "HK-011",
+        "name": "仮説実証・実験証明型",
+        "english_name": "Hypothesis & Visual Proof Experiment",
+        "tagline": "『本当にそうなるのか？』という1つの仮説を、理屈抜きで目の前の視覚実験として証明する",
+        "summary": "『雨音は無数の水滴音の集積ではないか（1×1→256×256分割実証）』『たった1行の計算ルールから複雑世界は生まれるか』『イヤホンの進化を工学データと耐久実験で解剖』『数千枚の手描き紙だけで動かす挑戦』など、1つの仮説や技術挑戦をリアルタイムに証明していく企画型。広告臭を消しながら『なるほど！すごい！』という知的信頼と高いブックマーク保存率を獲得できる。",
+        "marketing_design": {
+          "target_audience": "知的好奇心が高い層・ガジェット/テック好き・『根拠や仕組みが知りたい』合理派の検討層",
+          "target_emotion": "知的興奮・実証への納得と強い信頼",
+          "emotion_before_after": "『本当にそんなこと可能なの？』の疑問 → 『目の前で証明された！すごい＆勉強になった』の信頼",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "ブックマーク保存・再視聴",
+          "desired_action_detail": "『これ面白い検証だから保存しとこう』『技術力が本物だ』とブックマーク保存＋企業/製品への深い信頼を獲得する。",
+          "x_sns_success_keys": [
+            "冒頭3秒で『検証する仮説・実験条件』を1文または数値カウンターで明示する",
+            "言葉で『すごい』と主張せず、分割数・測定数値・実物テストの変化を段階的に見せて納得させる"
+          ]
+        },
+        "core_mechanism": "マーケティングで最も信頼を失うのは『根拠のない自画自賛』であり、最も信頼と拡散を生むのは『目の前での実証（Show, Don't Tell）』である。仮説→実験→段階的証明という科学ドキュメンタリー構造をエンタメ化すると、宣伝であっても視聴者が自ら保存・拡散する。",
+        "premise_formula": "[1行の仮説・検証テーマ] × [目に見える段階的実験・数値計測] → [誰も反論できない圧倒的証明]",
+        "opening_0_2s_rule": "冒頭2秒で『仮説の問い』または『実験の初期状態（1×1の1滴・素の1パーツ・測定開始0.00）』を提示する。",
+        "curiosity_gap_question": "この仮説・実験を限界まで押し進めたとき、最終的にどんな現象・結果が現れるのか？",
+        "shareable_oneliner_pattern": "「この検証おもしろすぎ、最後マジで◯◯になって鳥肌」「言葉で説明するより100倍説得力ある」",
+        "anti_ai_cliche_guard": "実験結果が嘘っぽく見えるご都合CG演出にしないこと。段階的な変化のルールと物理的な納得感を徹底する。",
+        "recommended_structure_ids": [
+          "ST-001",
+          "ST-017",
+          "ST-009"
+        ],
+        "best_for": {
+          "media_formats": [
+            "検証系X/YouTube動画",
+            "プロダクト技術証明VP",
+            "教育・サイエンス系CG"
+          ],
+          "genres": [
+            "web-cm",
+            "how-to",
+            "documentary",
+            "corporate"
+          ],
+          "viewer_effects": [
+            "知性",
+            "信頼感",
+            "高揚感",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "根拠や検証プロセスがなく、ただの雰囲気イメージだけで押し切りたい情緒案件",
+          "検証の結論が当たり前すぎて視聴者に新しい発見がない場合"
+        ],
+        "planning_principles": [
+          "原則6（映像で語る）：性能や仮説を口頭説明せず、視覚的な比較・増殖・計測変化そのもので証明する",
+          "原則5（うねりを入れる）：実験の初期→加速→臨界点（ブレイクスルー）の段階を明確に分ける"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "99898665",
+            "title": "雨音の由来",
+            "url": "https://vimeo.com/99898665",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 105.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "『雨音は無数の水滴音の集積ではないか』という仮説を1x1から256x256分割増殖で完全実証したNHKテクネ傑作。",
+            "db_pitch_excerpt": "「雨音は無数の水滴が物に当たる音の集積ではないか」という仮説を、1x1から256x256への画面分割増殖で実証したtha制作のNHKテクネ歴史的傑作。"
+          },
+          {
+            "video_id": "286155835",
+            "title": "Max Cooper - Rule 110 | Official Video by Raven Kwok",
+            "url": "https://vimeo.com/286155835",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "duration_sec": 244.6,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "『たった1行のルール（Rule 110）』から複雑宇宙が生まれるジェネラティブ仮説を4分間徹底実証。",
+            "db_pitch_excerpt": "ジェネラティブ・アートの鬼才Raven Kwokと音楽家Max Cooperがタッグを組んだ4分4秒のミュージックビデオ『Rule 110』です。"
+          },
+          {
+            "video_id": "poYWNrf1dLU",
+            "title": "企業 / 商品VP / コンテスト作品  Web CM   Behind the Design of Powerbeats Pro 2 I Beats",
+            "url": "https://www.youtube.com/watch?v=poYWNrf1dLU",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 164.35,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "Beats Powerbeats Pro 2の工学的進化をCAD・測定数値・耐久検証の3章で論理的に証明。",
+            "db_pitch_excerpt": "Beatsのスポーツイヤホン「Powerbeats Pro 2」の工学的進化を164秒で解剖する、ハイエンド・プロダクトデザインVPです。"
+          },
+          {
+            "video_id": "8ufp9DB_oOU",
+            "title": "MIRROR",
+            "url": "https://www.youtube.com/watch?v=8ufp9DB_oOU",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.5,
+            "duration_sec": 143.3,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "『映像を立体構造のまま自在に操る』技術的挑戦を実写×VFXの実証フィルムとして結実。",
+            "db_pitch_excerpt": "「映像を立体構造のまま自在に操る」技術的挑戦を143秒のアートフィルムとして結実させた、Khaki × AM4 studioによる実験的VFX作品です。"
+          },
+          {
+            "video_id": "vpyeQeTDGFA",
+            "title": "Honda \"Paper\" by PES | Emmy Nominated Commercial",
+            "url": "https://www.youtube.com/watch?v=vpyeQeTDGFA",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "S",
+            "calibrated_score": 96.0,
+            "duration_sec": 121.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "数千枚の手描きイラストと本物のストップモーションという物理挑戦でHondaの技術史を証明。",
+            "db_pitch_excerpt": "世界的ストップモーション作家PESがHondaのために手掛けた、121秒のグローバル・ブランディングCM『Paper』です。"
+          }
+        ]
+      },
+      {
+        "id": "HK-012",
+        "name": "極限引き算シズル・五感衝動買い喚起型",
+        "english_name": "Pure Sensory Sizzle & Craving Trigger",
+        "tagline": "理屈と説明を全部削ぎ落とし、湯気・音・質感の3要素だけで『今すぐ欲しい／食べたい』衝動を直撃する",
+        "summary": "『漆黒スタジオ＋熱湯の湯気＋茶碗を抱えてかき込む音だけのお茶づけ』『草原ボトルから大海原へ11秒引き続ける化粧水』『和食素材×コスメの蜂蜜・ジェルシズル』など、要素を極限まで引き算して人間の五感（味覚・触覚・嗅覚記憶）を直接刺激する購買直結型。深夜の飯テロやコスメ・飲料の衝動買い・リプ宣言（『明日絶対買う』）を最短距離で引き起こす。",
+        "marketing_design": {
+          "target_audience": "深夜・通勤中・空腹時・買い物前の潜在購買層（理屈の比較表より五感の直感で動くBtoC消費者）",
+          "target_emotion": "抗えない生理的欲求・心地よい衝動",
+          "emotion_before_after": "買う気のなかった通常状態 → 『うわ、今すぐ食べたい／使ってみたい！』の即時購買衝動",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "購買・応募・問い合わせCV",
+          "desired_action_detail": "『深夜にこれは反則』『明日買って帰る』という飯テロ/物欲リプ拡散と実店舗・ECでの直接購買CVを生む。",
+          "x_sns_success_keys": [
+            "画面内の要素を最大3点（主役商品・質感アクション・背景余白）へ絞り、スマホ小画面でもシズルを潰さない",
+            "テロップや機能説明を削り、湯気・液体・咀嚼音・自然光の圧倒的解像度へ予算を1点集中する"
+          ]
+        },
+        "core_mechanism": "消費者の購買意思決定の多くは『理屈』ではなく『五感シミュレーション（脳内で味や手触りが再生される瞬間）』で決まる。情報を詰め込むほど五感集中が邪魔されるため、極限の引き算と超マクロ質感によって脳のミラーニューロンを直接発火させる。",
+        "premise_formula": "[極限に絞った主役プロダクト] × [五感記憶を直撃する1つの質感アクション（湯気/滴り/音）] × [徹底した背景引き算]",
+        "opening_0_2s_rule": "冒頭1フレーム目から超マクロの質感ピーク（熱湯が注がれる瞬間・ジェルが弾ける瞬間・瑞々しい自然光）を画面中央へドカンと置く。",
+        "curiosity_gap_question": "この極上の質感・シズルが次の瞬間どう変化し、どんな体験として完成するのか？",
+        "shareable_oneliner_pattern": "「深夜にこれ流れてきて完全に負けた、明日買う」「説明ゼロなのに欲しくなるのズルすぎ」",
+        "anti_ai_cliche_guard": "プラスチック的で乾いた『いかにも3DCGの作り物』質感にしないこと。不完全な気泡・湯気・光の屈折など生きた物理ディテールを宿らせる。",
+        "recommended_structure_ids": [
+          "ST-005",
+          "ST-007",
+          "ST-001"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15-30秒BtoC購買CM",
+            "X/Instagram 飯テロ・コスメシズル動画",
+            "店頭サイネージ"
+          ],
+          "genres": [
+            "tv-cm",
+            "web-cm",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "没入感",
+            "爽快感",
+            "温もり",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "複雑なB2B業務フローや料金体系の論理的比較が主目的の案件",
+          "素材や質感のリアリティが不足しており、逆に安っぽく見えてしまう場合"
+        ],
+        "planning_principles": [
+          "原則7（足さずに削る）：主役のシズルを邪魔するコピー・装飾・サブ要素はすべて削ぐ",
+          "原則10（媒体特性）：スマホの小さな画面と無音状態でも『美味しそう／気持ちよさそう』が伝わる寄りで組む"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "9Wpdg4LWY48",
+            "title": "永谷園 お茶づけ海苔 CM 出演:松村雅史「ただいまお茶づけ中2022」篇 30秒",
+            "url": "https://www.youtube.com/watch?v=9Wpdg4LWY48",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "漆黒スタジオ×スポット光で『熱湯の湯気』『かき込む姿』『黒電話メモ』の3要素だけへ絞り食欲を直撃。",
+            "db_pitch_excerpt": "漆黒のスタジオ空間と計算されたスポット照明により、「熱湯の湯気」「茶碗を抱えてかき込む姿」「黒電話のメモ」の3要素だけに極限まで絞り込んだ、永谷園お茶づけ海苔の30秒TV CMです。"
+          },
+          {
+            "video_id": "775615428",
+            "title": "無印良品のスキンケア 「おしみなく、自然。」MUJI SKINCARE",
+            "url": "https://vimeo.com/775615428",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 14.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "草原の化粧水ボトルから大海原の岬へ11秒引き続ける3カット引き算構成で『おしみなく、自然。』を体感化。",
+            "db_pitch_excerpt": "1. 草原の化粧水ボトルから大海原の岬へと11秒間引き続けるワンカットで「おしみなく、自然。」を体感させる15秒CM。"
+          },
+          {
+            "video_id": "388669348",
+            "title": "WASO - instagram CG movie reel",
+            "url": "https://vimeo.com/388669348",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.5,
+            "duration_sec": 72.7,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "和食由来の自然素材×コスメをジェル・蜂蜜・クリームの極上触覚3DCGで言語不要のサムストップへ。",
+            "db_pitch_excerpt": "和食由来の自然素材と化粧品パッケージをポップで触覚的な3DCG世界へ融合させ、言語を超えたグローバルSNS訴求を実現したブランドリールです。"
+          },
+          {
+            "video_id": "704998562",
+            "title": "モスバーガーWebCM　トム・ブラウン『超合体漫才』篇",
+            "url": "https://vimeo.com/704998562",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 106.6,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "前半の高速MAD拡散フックから終盤の本格フードシズルへ急転換し、SNS拡散と食欲喚起を両立。",
+            "db_pitch_excerpt": "タレントの持ちネタ（合体漫才）を商品の具材構成に直結させ、中央値0.6秒の超高速MAD風コラージュと終盤の本格フードシズルの落差でSNS拡散と食欲喚起を両立させた、企画突破力の高いWeb CMリファレンスです。"
+          },
+          {
+            "video_id": "774363499",
+            "title": "PLEATS PLEASE ISSEY MIYAKE “ENCHANT and ONE STEP” 2022 HOLIDAY-MOVIE",
+            "url": "https://vimeo.com/774363499",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 57.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "実物プリーツ生地のマクロ撮影とクレイ3Dの触覚対比で、布地の魅力を言語なしで伝えるSNS映像。",
+            "db_pitch_excerpt": "1. プリーツ生地とドット柄を「ゲレンデ・宇宙・岩壁」に見立て、3人の3Dキャラが遊ぶイッセイミヤケのホリデー映像。"
+          }
+        ]
+      },
+      {
+        "id": "HK-013",
+        "name": "超高速ミーム・ネット文脈×商品合体バズ型",
+        "english_name": "Meme / Cultural IP Remix × Brand Hook",
+        "tagline": "ネットカルチャー・持ちネタ・MAD文脈の既存認知を借りて初速バズを起こし、商品・オチへ着地させる",
+        "summary": "『トム・ブラウンの合体漫才をそのままハンバーガーの具材構造へ直結させた0.6秒MAD風WebCM』『SNSチャットUI×画風急変ギャグの20周年祭』『怒涛のトランスから透過背景の空串オチ』など、X/TikTokの視聴者がすでに共有しているネット文脈・ミームリズムを意図的に取り込み、圧倒的な初速拡散と商品名記憶を両立させる企画型。",
+        "marketing_design": {
+          "target_audience": "X/TikTokでお笑い・MAD・ネットミーム・アニメ/ゲーム文脈を日常消費している10〜30代拡散コア層",
+          "target_emotion": "爆笑・『公式がやりすぎｗ』の愛あるツッコミ",
+          "emotion_before_after": "広告への無関心・スキップ態勢 → 『公式が狂ったｗ 最後まで見ちゃった』の熱狂拡散",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "引用RT・ツッコミ拡散",
+          "desired_action_detail": "『公式が病気（褒め言葉）』『この編集作ったやつ天才』の引用RT連鎖から一般層トレンド入りを狙う。",
+          "x_sns_success_keys": [
+            "0.5〜0.8秒単位の超高速テンポと音ハメで『脳が処理するより先に笑わせる』リズムを組む",
+            "ネタだけで終わらせず、必ず終盤で『本物の商品シズル／ブランド核心』へ鮮やかに着地させてCVへ繋ぐ"
+          ]
+        },
+        "core_mechanism": "完全オリジナルの文脈をゼロから説明するより、ターゲット層が既に知っている『型・持ちネタ・ネット文法』を予想外の組み合わせで商品・テーマへ合体させる方が、0.5秒の理解速度と引用RTのハードル低下において圧倒的に有利である。",
+        "premise_formula": "[ターゲット層が知る既存ミーム/ネット文法] × [商品・テーマの構造的共通点] → [やりすぎ高速編集＋本気着地]",
+        "opening_0_2s_rule": "冒頭1秒以内に『あ、このノリ知ってる！』と文脈が瞬時に通じる象徴的リズム・UI・掛け声を叩き込む。",
+        "curiosity_gap_question": "この暴走するネットノリが、最後にどうやって商品やオチと合体するのか？",
+        "shareable_oneliner_pattern": "「公式がやりすぎてるｗ でも最後ちゃんとおいしそうで腹立つ」「テンポ良すぎて一生リピートしてる」",
+        "anti_ai_cliche_guard": "企業側がネットミームを雑に真似て『寒い内輪ネタ』にしないこと。必ず商品の本質（具材・構造・機能）とネタを必然的に接続する。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-002",
+          "ST-011"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/TikTok 15-60秒バズWeb CM",
+            "コラボ記念PV",
+            "エンタメ・飲食プロモ"
+          ],
+          "genres": [
+            "web-cm",
+            "youtube-sns",
+            "mv"
+          ],
+          "viewer_effects": [
+            "ユーモア",
+            "中毒性",
+            "カオス",
+            "祝祭感"
+          ]
+        },
+        "avoid_when": [
+          "ラグジュアリー・医療・葬祭など品格と静謐さが最優先のブランド",
+          "ネタと商品の接点がなく、タレントやミームだけ記憶されて商品名が残らない場合"
+        ],
+        "planning_principles": [
+          "原則1（目的とターゲット）：拡散コア層が普段使っている言語・リズム・笑いのツボを正確に狙う",
+          "原則3（ラストから逆算）：カオスなボケの後に『最も記憶させたい商品・シズル・オチ』を置く"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "704998562",
+            "title": "モスバーガーWebCM　トム・ブラウン『超合体漫才』篇",
+            "url": "https://vimeo.com/704998562",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 106.6,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "持ちネタ『合体漫才』をモスバーガーの具材構成へ直結し、0.6秒MAD風編集と終盤シズルの落差でSNS拡散と食欲を両立。",
+            "db_pitch_excerpt": "タレントの持ちネタ（合体漫才）を商品の具材構成に直結させ、中央値0.6秒の超高速MAD風コラージュと終盤の本格フードシズルの落差でSNS拡散と食欲喚起を両立させた、企画突破力の高いWeb CMリファレンスです。"
+          },
+          {
+            "video_id": "X8z23t428kU",
+            "title": "【東方MV】Help me, ERINNNNNN!!【ビートまりお】",
+            "url": "https://www.youtube.com/watch?v=X8z23t428kU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "duration_sec": 310.7,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "SNSチャットUI・画風急変ギャグ・学園コメディ・ライブ一体感を怒涛に詰め込んだネットカルチャー20周年祭。",
+            "db_pitch_excerpt": "伝説的アレンジ楽曲の20周年企画として、東方キャラクターたちが織りなす学園コメディ、SNSチャットUI、真剣画風への急変ギャグ、そして熱狂のライブステージまでを311秒に凝縮した超密度アニメMVです。"
+          },
+          {
+            "video_id": "36889665",
+            "title": "Polygonair",
+            "url": "https://vimeo.com/36889665",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 255.2,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "幾何学空間から民族舞踊トランスを経て『透過背景の空串』オチへ落とす、SNS拡散を意識した奇想天外構成。",
+            "db_pitch_excerpt": "TYMOTE（井口皓太×石井伶）が手がけた、幾何学ワイヤー空間からアイソメトリック祭壇、民族舞踊トランス、そして「透過背景の空串」オチまでを7幕で駆け抜ける奇想天外なアートMVです。"
+          },
+          {
+            "video_id": "0beWrfj7AvE",
+            "title": "超特急「ガチ夢中！」MUSIC VIDEO",
+            "url": "https://www.youtube.com/watch?v=0beWrfj7AvE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 265.8,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "過剰な熱量の振付×VFXで観客のツッコミと中毒リピートを引き出すエンタメMV。",
+            "db_pitch_excerpt": "超特急『ガチ夢中！』（266秒）の公式MVとして、Tomoya Kuge監督・FANTASTIC MOTIONのVFX・kazuki＆akane氏の振付により、何かに熱中する人々の日常へ体長十数センチの『ミニチュア袴応援"
+          },
+          {
+            "video_id": "LIlZCmETvsY",
+            "title": "サカナクション / 新宝島　-Music Video-",
+            "url": "https://www.youtube.com/watch?v=LIlZCmETvsY",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "duration_sec": 312.89,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "4:3昭和歌謡の既知フォーマットを真顔ステップで現代ミーム化し2.8億再生へ導いた金字塔。",
+            "db_pitch_excerpt": "累計2.8億回超再生を誇る、日本ミュージックビデオ史上の金字塔・サカナクション「新宝島」です。"
+          }
+        ]
+      },
+      {
+        "id": "HK-014",
+        "name": "知識カタログ・多バリエーション保存図鑑型",
+        "english_name": "Save-Worthy Visual Catalog / Encyclopedia",
+        "tagline": "『1回じゃ見切れない密度のバリエーション・知識・造形』を連番整理し、ブックマーク保存と一時停止を量産する",
+        "summary": "『朝食モチーフを50通りの視覚様式で連番展示するViewtiful』『文字図形だけで意味を作るWord as Image』『300年の美少女史を30秒絵巻に凝縮』『フォント設計思想を動きで一覧証明するLINE Seed』のように、1つの統一軸で多彩なバリエーション・比較・知識をカタログ化する企画型。Xでアルゴリズム最強シグナルの『ブックマーク保存＋一時停止＋フォロー』を狙い撃つ。",
+        "marketing_design": {
+          "target_audience": "クリエイター・デザイナー・ビジネス学習層・趣味コレクターなど『有益・美しい資料を保存する習慣がある層』",
+          "target_emotion": "圧倒的情報密度への快感・収集欲・『手元に残したい』保存衝動",
+          "emotion_before_after": "流し見 → 『これ全部見たい！保存して一時停止でチェックしよう！』の即ブックマーク",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "ブックマーク保存・再視聴",
+          "desired_action_detail": "ブックマーク保存数・一時停止滞在時間・アカウントフォロー率を劇的に引き上げ、長期的なインプレッション資産を作る。",
+          "x_sns_success_keys": [
+            "『50通り』『300年史』『全7ステップ』など規模と網羅性を連番UI・カウンターで見せる",
+            "1カットの情報密度を上げつつ配置アンカー（中央固定・グリッド）を統一し、一時停止したくなる中毒性を作る"
+          ]
+        },
+        "core_mechanism": "SNSのタイムラインは消費されて消えるが、『一覧性・網羅性・比較価値・デザイン参考価値』がある動画はユーザーが自分のライブラリとして保存（ブックマーク）し、何度も開いて一時停止するためアルゴリズム評価が跳ね上がる。",
+        "premise_formula": "[1つの明確なテーマ/軸] × [連番・比較・年代順の多バリエーション展示] × [統一フレーム・中央固定]",
+        "opening_0_2s_rule": "冒頭2秒で『01 / 50』のような連番・スケール感と最初の2バリエーションをテンポよく見せ、『全編見る価値があるカタログだ』と瞬時に伝える。",
+        "curiosity_gap_question": "このテーマが次はどんな予想外のバリエーション・時代・表現へ進化していくのか？",
+        "shareable_oneliner_pattern": "「情報密度とセンスがバグってる、即ブクマした」「一時停止しながら全部見たくなるやつ」",
+        "anti_ai_cliche_guard": "ただ無秩序に画像を高速スライドショーするだけにしないこと。必ず『1つの貫通ルール（中央軸・連番・色彩連続性・歴史順）』で束ねる。",
+        "recommended_structure_ids": [
+          "ST-004",
+          "ST-008",
+          "ST-014"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/Instagram 保存狙い図鑑動画",
+            "展覧会・書籍・フォントPR",
+            "ショーリール・ノウハウ解説"
+          ],
+          "genres": [
+            "motion-graphics",
+            "web-cm",
+            "showreel",
+            "how-to"
+          ],
+          "viewer_effects": [
+            "知性",
+            "洗練",
+            "中毒性",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "1人の主人公の静かな感情の揺れをじっくり描きたい人間ドラマ",
+          "バリエーションの質にムラがあり、ただの水増しリストに見える場合"
+        ],
+        "planning_principles": [
+          "原則2（1動画1テーマ）：バリエーションが豊富でも『貫くテーマ・軸』は必ず1つに固定する",
+          "原則8（リズムと緩急）：高速カタログの中にも中盤で1回スピードを落とす『見せ場』を挟む"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "237533255",
+            "title": "Frasco - Viewtiful",
+            "url": "https://vimeo.com/237533255",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 229.2,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "朝食モチーフを『50 Views + α』の連番で50通りの視覚様式へ展開した保存必至のビジュアル図鑑。",
+            "db_pitch_excerpt": "朝食モチーフ（卵・コーヒー・トースト等）と歌詞タイポグラフィを「50 Views + α」の連番で50通りの視覚様式（2D/3D/インフォグラフィック/コラージュ等）に変奏し、最後のView 50で1枚のリアルな実写朝食"
+          },
+          {
+            "video_id": "30168074",
+            "title": "Word as Image (by Ji Lee)",
+            "url": "https://vimeo.com/30168074",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.0,
+            "duration_sec": 175.0,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "『単語の文字図形だけで意味を作る』知的カタログで視聴者の保存・書籍購買衝動を直撃。",
+            "db_pitch_excerpt": "「単語を構成する文字の図形要素だけを使い、外部パーツは一切足さない」という厳格なルールから生まれた、世界的タイポグラフィ書籍のブックトレーラー。"
+          },
+          {
+            "video_id": "778764684",
+            "title": "LINE Seed JP Promotion Movie",
+            "url": "https://vimeo.com/778764684",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.5,
+            "duration_sec": 76.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "LINE初の日本語書体の設計思想を動きで一覧証明し、クリエイター層のSNS保存・拡散を獲得。",
+            "db_pitch_excerpt": "1. LINE初の日本語コーポレート書体の設計思想（角丸・広いふところ・日英調和）を、動きそのもので証明する80秒映像。"
+          },
+          {
+            "video_id": "353341268",
+            "title": "CF | 美少女の美術史展 / Bishojo：Young Pretty Girls in Art History",
+            "url": "https://vimeo.com/353341268",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "浮世絵から現代アニメまで300年の美少女史を30秒横スクロール絵巻へ凝縮した展覧会CM。",
+            "db_pitch_excerpt": "浮世絵から近代美人画、現代の漫画・アニメへと連なる300年の美少女史を、怒涛のキネティック・タイポグラフィと横スクロール絵巻で駆け抜ける30秒の展覧会CMです。"
+          },
+          {
+            "video_id": "275938335",
+            "title": "FILMOGRAPHY 2018 “Hyper Montage”",
+            "url": "https://vimeo.com/275938335",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "duration_sec": 84.5,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "全く異なる十数作品を色彩と運動の連続性で1本のカタログへ再作曲したハイパー・モンタージュ。",
+            "db_pitch_excerpt": "ドラマOP・アイドルMV・アニメ・公共図解など全く異なる十数作品を、色彩と運動の連続性で再作曲した「ハイパー・モンタージュ」形式のショーリールです。"
+          }
+        ]
+      },
+      {
+        "id": "HK-015",
+        "name": "当事者ピンポイント応援・自分事化ドラマ型",
+        "english_name": "Hyper-Targeted Identity & Encouragement",
+        "tagline": "『特定のライフステージで悩む1人』へ狙いを極端に絞り、涙とブランド愛着・応募/登録CVを生む",
+        "summary": "『勉強と部活が空回りして立ち止まる受験生（Z会×loundraw）』『仕事の意味を見失う若手社員（パーソル）』『結婚準備の複雑さに悩むカップル（EST.DAY）』『汗かいて悩む就活生（博報堂）』のように、ターゲットを特定の人生局面の当事者へ極端に絞り込み、『自分のための動画だ』と感じさせる企画型。深い共感シェアと高CVを両立する。",
+        "marketing_design": {
+          "target_audience": "受験・就活・転職・結婚・独立など『今まさに不安や選択を抱えている特定ライフステージの当事者層』",
+          "target_emotion": "深い自己投影・『ひとりじゃない』の安心と前向きな涙",
+          "emotion_before_after": "孤独な不安・停滞感 → 『自分のことを見てくれてる、もう少し頑張ろう』の温かい自己肯定とブランド信頼",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "購買・応募・問い合わせCV",
+          "desired_action_detail": "当事者・友人・親からの温かいシェア拡散を起こしつつ、ブランド指名検索・サービス登録・採用エントリーへ直結させる。",
+          "x_sns_success_keys": [
+            "冒頭3秒で『当事者しか知らない具体的な悩みのディテール（赤点の答案・深夜のデスク・大量の比較タブ）』を描く",
+            "ブランド側が上から『頑張れ』と説教せず、当事者の葛藤に寄り添った後で静かに解決・背中押しを提示する"
+          ]
+        },
+        "core_mechanism": "『誰にでも当てはまる応援』は誰の心も動かさない。特定の1人の痛み・時間帯・小物を徹底的に解像度高く描くことで、該当ターゲットは『自分の物語だ』と強く自己投影し、解決策を提示するブランドへの信頼とCV率が跳ね上がる。",
+        "premise_formula": "[特定当事者の孤独な葛藤シーン] → [小さな視点転換・解決のきっかけ] → [当事者の背中を押すブランド着地]",
+        "opening_0_2s_rule": "冒頭2秒で『あ、これ今の私だ』と当事者が息を呑む具体的な生活の1カット（手元のメモ・スマホ画面・ため息の背中）を映す。",
+        "curiosity_gap_question": "立ち止まった主人公は、どうやってこの壁を乗り越えて前に進むのか？",
+        "shareable_oneliner_pattern": "「まさに今の自分のことで涙出た」「◯◯頑張ってる友達にそのまま送った」",
+        "anti_ai_cliche_guard": "『キラキラした笑顔のモデルが走るだけ』のテンプレ広告にしないこと。必ず当事者のリアルな停滞・葛藤（ネガティブ谷）を先に描く。",
+        "recommended_structure_ids": [
+          "ST-003",
+          "ST-015",
+          "ST-016"
+        ],
+        "best_for": {
+          "media_formats": [
+            "採用・教育・サービス登録CV動画",
+            "ブランデッドアニメ/実写ドラマ",
+            "SNS共感キャンペーン"
+          ],
+          "genres": [
+            "branded-movie",
+            "corporate",
+            "tv-cm",
+            "web-cm"
+          ],
+          "viewer_effects": [
+            "温もり",
+            "切なさ",
+            "カタルシス",
+            "信頼感"
+          ]
+        },
+        "avoid_when": [
+          "情緒より価格・スペックの瞬間比較が求められるタイムセール広告",
+          "ターゲット当事者へのヒアリングや生活実感の裏付けがないまま想像だけで描く場合"
+        ],
+        "planning_principles": [
+          "原則1（具体的な1人の観客）：『受験生全員』ではなく『部活引退後に模試で落ち込んだ高3の夜』まで具体化する",
+          "原則5（葛藤とうねり）：いきなり解決や成功を出さず、葛藤→転換→解放の感情曲線を守る"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "yow8PBNcINU",
+            "title": "Ｚ会グループ × loundraw × FLAT STUDIO　応援ムービー『いつかの私より』",
+            "url": "https://youtu.be/yow8PBNcINU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.0,
+            "duration_sec": 120.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "勉強や部活が空回りして立ち止まる女子高生へ直撃し、受験生と保護者の深い共感・応援を生んだZ会アニメ。",
+            "db_pitch_excerpt": "Ｚ会グループとloundraw・FLAT STUDIOがタッグを組んだ2分間の受験生応援アニメーションです。"
+          },
+          {
+            "video_id": "Dso87EK2Cx0",
+            "title": "博報堂 新卒採用ムービー2026",
+            "url": "https://www.youtube.com/watch?v=Dso87EK2Cx0",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 130.1,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "華やかな広告の裏で悩み議論し汗をかく生々しい現場を描き、本気の就活生のエントリー意欲を喚起。",
+            "db_pitch_excerpt": "博報堂の2026年新卒採用ブランデッドムービー「汗かいて、心を動かす。」（130秒）です。"
+          },
+          {
+            "video_id": "JGTLNXhkkkU",
+            "title": "パーソルグループ ブランドムービー 「将来の夢」篇",
+            "url": "https://www.youtube.com/watch?v=JGTLNXhkkkU",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 176.03,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "冷たいオフィスで仕事の意味を見失った若手社員が、自分のクレヨンの行方を知って報われる自己投影ドラマ。",
+            "db_pitch_excerpt": "パーソルグループの企業ブランドムービー「将来の夢」篇（2分56秒）です。"
+          },
+          {
+            "video_id": "289483100",
+            "title": "EST.DAY",
+            "url": "https://vimeo.com/289483100",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 81.5,
+            "duration_sec": 67.0,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "複雑な結婚準備に悩むカップルへ『コーヒー片手にスマホ1つ』の手軽さを1俯瞰テーブルで直感提示。",
+            "db_pitch_excerpt": "複雑な結婚式準備の工程を、コーヒー片手にスマホを操作する1つの俯瞰テーブル構図の中に集約し、DIYウェディングの手軽さと楽しさを直感的に伝えます。"
+          },
+          {
+            "video_id": "898073746",
+            "title": "POLÈNE - The Air Odyssey",
+            "url": "https://vimeo.com/898073746",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "duration_sec": 24.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "バッグの直接物撮りを排し、世界観への憧れ層へ縦型25秒の手描き情緒でブランド好意を醸成。",
+            "db_pitch_excerpt": "1. パリのブティックの綿毛から飛び立った白い鳥が世界の自然を旅し、想いを届ける25秒の縦型手描きアニメーションです。"
+          }
+        ]
+      },
+      {
+        "id": "HK-016",
+        "name": "ご当地・推し・コミュニティ帰属トリガー型",
+        "english_name": "Tribe / Local Pride / Fandom Activation",
+        "tagline": "『うちの地元／自分の推し／俺たちの界隈』の誇りと帰属意識に火をつけ、コア層の一斉拡散でトレンドを作る",
+        "summary": "『広島の3D都市モデルから地域名産が飛び出す箱庭CG（PLATEAU）』『鹿児島から博多まで実在地名字幕で手を振る住民ウェーブ』『ファン投票ベストバウト1位の立体漫画PV』『推しグループの総力ティザー』のように、すでに強い帰属意識と熱量を持つコミュニティ（地元・ファンダム・世代）を起点に一斉拡散の火種を作るマーケティング企画型。",
+        "marketing_design": {
+          "target_audience": "特定の地域出身者・居住者、アニメ/ゲーム/音楽の推しファンダム、特定カルチャーの帰属コミュニティ層",
+          "target_emotion": "地元愛・推しへの誇り・『祭り』への参加欲",
+          "emotion_before_after": "通常の待機状態 → 『うちの地元／推しがこんなすごい映像になった！みんな見て！』の熱狂拡散",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感シェア・仲間へ共有",
+          "desired_action_detail": "コア層による初速一斉リポストと『◯◯駅映った！』『あの名シーン最高！』の祭りリプ欄でトレンド波及を起こす。",
+          "x_sns_success_keys": [
+            "当事者が見つけた瞬間に叫びたくなる『実在地名・ご当地名物・ファンだけが知る小ネタ』を随所に散りばめる",
+            "動画単体で完結させず、リプ欄で『自分の地元／一番好きなシーン』を語りたくなる参加余白を設計する"
+          ]
+        },
+        "core_mechanism": "Xの拡散は『熱量の低い1万人』より『熱量の高い100人の同時拡散』から始まる。地元・推し・界隈への敬意と解像度の高いディテールをCG/映像で本気昇華すると、コミュニティ全員が『自分たちの誇り』として広報マンになってくれる。",
+        "premise_formula": "[実在の地元/推し/コミュニティ資産] × [プロの本気CG/映像による愛ある昇華] × [ファン発見用ディテール散布]",
+        "opening_0_2s_rule": "冒頭2秒でコミュニティ全員が一瞬で認識できる象徴ランドマーク・地名・キャラ・名シーンを堂々と提示する。",
+        "curiosity_gap_question": "自分の知っているあの場所・あの推し・あの名物が、次はどう登場してクライマックスへ集結するのか？",
+        "shareable_oneliner_pattern": "「うちの地元（推し）がガチの映像作品になってて泣いた」「◯秒目の小ネタ気づいた人ガチ勢」",
+        "anti_ai_cliche_guard": "リサーチ不足の『表面的な観光パンフ／にわか愛』はコミュニティから逆反発を食らう。当事者しか知らないディテールへの敬意を徹底する。",
+        "recommended_structure_ids": [
+          "ST-018",
+          "ST-011",
+          "ST-004"
+        ],
+        "best_for": {
+          "media_formats": [
+            "地域・ご当地バズCG/PR",
+            "IP・アニメ・ゲーム周年ティザー",
+            "コミュニティ参加型キャンペーン"
+          ],
+          "genres": [
+            "branded-movie",
+            "teaser-trailer",
+            "web-cm",
+            "opening"
+          ],
+          "viewer_effects": [
+            "祝祭感",
+            "高揚感",
+            "温もり",
+            "ノスタルジー"
+          ]
+        },
+        "avoid_when": [
+          "既存の地域性・IP・コミュニティ文脈が全く存在しない新規無名プロダクトの単独訴求",
+          "当事者の文化や細部へのリサーチを省いて雑に扱う場合"
+        ],
+        "planning_principles": [
+          "原則1（ターゲット）：コア層の『分かってくれてる感』を最優先し、そこから一般層へ波及させる",
+          "原則12（第三者チェック）：必ずその地域・界隈の当事者目線で違和感がないか検品する"
+        ],
+        "evidence_videos": [
+          {
+            "video_id": "1179837107",
+            "title": "POP OUT CITY by PLATEAU",
+            "url": "https://vimeo.com/1179837107",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 113.6,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "国交省3D都市モデルPLATEAUの広島市データから地域名産品が飛び出す、ご当地誇り直撃の箱庭CG。",
+            "db_pitch_excerpt": "国土交通省の3D都市モデルPLATEAUの広島市データを舞台に、少年の魔法をきっかけに地域の名産品が街から飛び出す箱庭ファンタジー。"
+          },
+          {
+            "video_id": "tK2pu1i1OqQ",
+            "title": "九州新幹線全線開業「祝！九州」",
+            "url": "https://youtu.be/tK2pu1i1OqQ",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 180.09,
+            "duration_source": "telemetry_mp4",
+            "hook_mechanism_note": "『祝！川内』『祝！出水』の実在地名字幕と沿線住民のウェーブで地域コミュニティの熱狂を日本中へ波及。",
+            "db_pitch_excerpt": "九州新幹線全線開業を記念し、鹿児島から博多まで沿線各所で手を振る住民の「九州縦断ウェーブ」を3分間に凝縮したJR九州の歴史的ブランデッドCMです。"
+          },
+          {
+            "video_id": "fRsjv-JKyf8",
+            "title": "『ホロライブ・オルタナティブ』 2ndティザーPV",
+            "url": "https://youtu.be/fRsjv-JKyf8?si=c9QqpfXr8R4DBtuz",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 98.4,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "日本のトップアニメーター陣の総力でファンコミュニティの誇りと期待を爆発させた周年ティザーPV。",
+            "db_pitch_excerpt": "VTuberプロジェクト『ホロライブ・オルタナティブ』の第2弾ティザーPV（98秒）です。"
+          },
+          {
+            "video_id": "r_r3qI7khgE",
+            "title": "『SAKAMOTO DAYS』南雲vs楽【ベストバウト第1位】",
+            "url": "https://youtu.be/r_r3qI7khgE",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 62.0,
+            "duration_source": "db_scenes",
+            "hook_mechanism_note": "ファン投票『ベストバウト第1位』をモノクロ原画の3D立体バトルへ昇華し界隈の一斉拡散を獲得。",
+            "db_pitch_excerpt": "『SAKAMOTO DAYS』ベストバウト第1位記念PV（62秒）は、モノクロ漫画原画を3D空間で立体動体化し、極限のバトルスピードを体感させる出版プロモーション映像です。"
+          },
+          {
+            "video_id": "-Dm-7u930DI",
+            "title": "『少年とガンダム｜機動戦士ガンダム50周年 -Road to 50- プロローグムービー』",
+            "url": "https://youtu.be/-Dm-7u930DI",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 346.4,
+            "duration_source": "db_metrics",
+            "hook_mechanism_note": "歴代作品を見て育った少年と家族の記憶を畳部屋から実物大立像まで繋ぐ、50周年コミュニティ誇り映画。",
+            "db_pitch_excerpt": "機動戦士ガンダム50周年に向け、歴代作品を見て育った一人の少年の成長と家族の記憶を描いた5分46秒のプロローグムービーです。"
           }
         ]
       }
@@ -1075,22 +2215,57 @@
           "HK-004",
           "HK-005"
         ]
+      },
+      {
+        "id": "HK-AP-009",
+        "name": "ターゲット層・インサイト不在（『全員向け＝誰にも刺さらない』）",
+        "severity": "P1",
+        "symptom": "『幅広い層に』『みんなに楽しんでもらう』とターゲットが曖昧なまま企画し、誰のどんな日常・悩み・帰属意識に刺すのかが定義されていない。",
+        "why_it_fails": "マーケティングの基本として、誰にでも当たるように丸めた企画はタイムラインで誰の指も止められない。具体の1人・1界隈に深く刺すからこそ周囲へ波及する。",
+        "ai_slop_example": "『SNSユーザー全員が驚くかっこいいCG映像』のように、視聴者の属性もインサイトも存在しないブリーフ。",
+        "executable_check_rule": "企画オブジェクトの `target_audience` が空・10文字未満、または『みんな』『全員』『幅広い層』『一般層』等の抽象語のみで具体的属性・インサイトがない場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-009",
+          "HK-015",
+          "HK-016"
+        ]
+      },
+      {
+        "id": "HK-AP-010",
+        "name": "狙う行動（Action KPI）と感情変化の不在（『見せるだけ』企画）",
+        "severity": "P1",
+        "symptom": "『面白い映像を作る』『綺麗な映像を見せる』だけで止まり、視聴後にどんな感情へ動かし、何の行動（引用RT・保存・リプ・購買/応募）を取ってほしいかが設計されていない。",
+        "why_it_fails": "Xでバズる動画も売れるCMも、行動から逆算して『ツッコミ余白（引用RT）』『一覧保存価値（ブクマ）』『伏線疑問（リプ）』『五感衝動（購買）』のいずれかを仕込んでいる。行動設計がないと『ふーん』で流れ去る。",
+        "ai_slop_example": "『とにかく迫力ある60秒CGを作って拡散を狙う』とだけ書き、保存させるのかツッコませるのか買わせるのかが決まっていない。",
+        "executable_check_rule": "企画オブジェクトの `desired_action`（狙う行動KPI）または `target_emotion`（起こしたい感情変化）が空・6文字未満の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-010",
+          "HK-012",
+          "HK-014"
+        ]
       }
     ]
   },
   "audit": {
-    "audited_at": "2026-12-22T17:15:24+09:00",
+    "audited_at": "2026-12-22T17:36:54+09:00",
     "status": "PASS",
-    "recipes_checked": 8,
-    "anti_patterns_checked": 8,
-    "evidence_entries_checked": 47,
-    "unique_evidence_videos_verified": 47,
+    "recipes_checked": 16,
+    "anti_patterns_checked": 10,
+    "evidence_entries_checked": 87,
+    "unique_evidence_videos_verified": 81,
     "calibration_breakdown": {
-      "calibrated_verified": 33,
-      "calibrated_unverified_genre": 6,
-      "legacy_uncalibrated": 8
+      "calibrated_verified": 51,
+      "calibrated_unverified_genre": 14,
+      "legacy_uncalibrated": 16
     },
-    "hook_recipes_sha256": "5d645cf529f56c1a1e0454d80925d757b1ffca46bbcd465df5371b9ebde5cd74",
+    "action_breakdown": {
+      "bookmark_save": 5,
+      "purchase_or_cv": 3,
+      "quote_rt_buzz": 4,
+      "reply_discussion": 2,
+      "share_empathy": 2
+    },
+    "hook_recipes_sha256": "046ef8f333f3e1bef1827aef82ae346ab5171349df7db3645e36fceb7adf9e69",
     "error_count": 0,
     "warning_count": 0,
     "errors": [],

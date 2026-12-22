@@ -182,6 +182,7 @@ export default function StructurePortalPage() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [tab, setTab] = useState<"hooks" | "hook_ap" | "recipes" | "antipatterns">("recipes");
   const [hookQuery, setHookQuery] = useState("");
+  const [hookAction, setHookAction] = useState<string>("all");
   const [selectedHookId, setSelectedHookId] = useState("HK-001");
   const [domain, setDomain] = useState<
     "all" | "cm_promo" | "mv_oped" | "doc_corp_interview"
@@ -243,8 +244,11 @@ export default function StructurePortalPage() {
 
   const filteredHooks = useMemo(() => {
     if (!hookBundle) return [];
-    return filterHookRecipes(hookBundle.catalog.recipes, { query: hookQuery });
-  }, [hookBundle, hookQuery]);
+    return filterHookRecipes(hookBundle.catalog.recipes, {
+      query: hookQuery,
+      primaryAction: hookAction,
+    });
+  }, [hookBundle, hookQuery, hookAction]);
 
   const activeHook = useMemo(() => {
     if (!hookBundle) return null;
@@ -1033,16 +1037,39 @@ export default function StructurePortalPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <aside className="lg:col-span-4 space-y-2.5">
                   <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs text-amber-100 leading-relaxed">
-                    <strong>Layer 1（企画・着想・フック図鑑）</strong>：構成（ST-*）の前に「何を撮るか／既視感をどう壊すか／引用RTしたくなる一言は何か」を設計する最上位レイヤー（AUDIT {hookBundle.audit.status} · 根拠 {hookBundle.audit.unique_evidence_videos_verified}本検証済）。
+                    <strong>Layer 1（企画・着想・マーケティング図鑑）</strong>：構成（ST-*）の前に「誰に・どんな感情で・何の行動を起こさせるか」を設計する最上位レイヤー（{hookBundle.catalog.recipes.length}型・AUDIT {hookBundle.audit.status}・根拠 {hookBundle.audit.unique_evidence_videos_verified}本検証済）。
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      { id: "all", label: `すべて (${hookBundle.catalog.recipes.length})` },
+                      { id: "quote_rt_buzz", label: "引用RT拡散" },
+                      { id: "bookmark_save", label: "保存・再視聴" },
+                      { id: "reply_discussion", label: "リプ・考察" },
+                      { id: "share_empathy", label: "共感シェア" },
+                      { id: "purchase_or_cv", label: "購買・CV" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setHookAction(opt.id)}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border transition-colors ${
+                          hookAction === opt.id
+                            ? "bg-amber-300 text-black border-amber-300"
+                            : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-foreground"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
                   </div>
                   <input
                     type="search"
                     value={hookQuery}
                     onChange={(e) => setHookQuery(e.target.value)}
-                    placeholder="企画フック検索（日常 / 縛り / シュール / メタ / 3色…）"
+                    placeholder="企画・マーケ検索（あるある / 保存 / シズル / 謎 / ご当地…）"
                     className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-amber-400/60"
                   />
-                  <div className="space-y-2">
+                  <div className="space-y-2 max-h-[760px] overflow-y-auto pr-1">
                     {filteredHooks.map((hk) => {
                       const isSel = activeHook?.id === hk.id;
                       return (
@@ -1060,8 +1087,8 @@ export default function StructurePortalPage() {
                             <span className="font-mono text-xs font-bold text-amber-300">
                               {hk.id}
                             </span>
-                            <span className="text-[11px] text-muted-foreground">
-                              根拠 {hk.evidence_videos.length}本 · {hk.recommended_structure_ids.join(" / ")}
+                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/[0.08] text-amber-200">
+                              {hk.marketing_design.primary_action_label}
                             </span>
                           </div>
                           <div className="text-sm font-bold text-foreground">
@@ -1114,6 +1141,50 @@ export default function StructurePortalPage() {
                       <p className="text-sm text-slate-200 leading-relaxed mb-4">
                         {activeHook.summary}
                       </p>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4 text-xs">
+                        <div className="rounded-xl bg-sky-500/10 border border-sky-400/30 p-3">
+                          <div className="font-bold text-sky-300 mb-1">
+                            ① 誰に（ターゲット層）
+                          </div>
+                          <p className="text-slate-100 leading-relaxed">
+                            {activeHook.marketing_design.target_audience}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-fuchsia-500/10 border border-fuchsia-400/30 p-3">
+                          <div className="font-bold text-fuchsia-300 mb-1">
+                            ② どんな感情へ（感情変化）
+                          </div>
+                          <p className="text-slate-100 font-semibold mb-1">
+                            {activeHook.marketing_design.target_emotion}
+                          </p>
+                          <p className="text-slate-300 leading-relaxed">
+                            {activeHook.marketing_design.emotion_before_after}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-emerald-500/10 border border-emerald-400/30 p-3">
+                          <div className="font-bold text-emerald-300 mb-1">
+                            ③ どんな行動へ（Action KPI）
+                          </div>
+                          <p className="text-emerald-200 font-bold mb-1">
+                            {activeHook.marketing_design.primary_action_label}
+                          </p>
+                          <p className="text-slate-200 leading-relaxed">
+                            {activeHook.marketing_design.desired_action_detail}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5 mb-4 text-xs">
+                        <div className="font-bold text-amber-300 mb-1.5">
+                          X / SNS で行動を発火させる実戦ポイント
+                        </div>
+                        <ul className="list-disc pl-4 space-y-1 text-slate-200">
+                          {activeHook.marketing_design.x_sns_success_keys.map((k, idx) => (
+                            <li key={idx}>{k}</li>
+                          ))}
+                        </ul>
+                      </div>
 
                       <div className="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3.5 mb-4">
                         <div className="text-[11px] font-bold text-amber-300 mb-1">
@@ -1217,7 +1288,8 @@ export default function StructurePortalPage() {
                                     {calBadge.label}
                                   </span>
                                   <span className="font-mono text-[11px] text-slate-300">
-                                    {ev.calibrated_rank} ({ev.calibrated_score}) · {ev.duration_sec}s
+                                    {ev.calibrated_rank} ({ev.calibrated_score})
+                                    {ev.duration_sec !== null ? ` · ${ev.duration_sec}s` : ""}
                                   </span>
                                 </div>
                                 <div className="text-sm font-bold text-foreground mb-1">

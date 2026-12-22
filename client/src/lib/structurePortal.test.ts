@@ -94,23 +94,33 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     expect(brief).toContain("60秒");
   });
 
-  it("loads Fail-Closed PASS Layer 1 Hook Bundle with 8 HK-* recipes, 8 HK-AP-* anti-patterns, and builds director brief", () => {
+  it("loads Fail-Closed PASS Layer 1 Marketing & Hook Bundle with 16 HK-* recipes, 10 HK-AP-* anti-patterns, action filters, and director brief", () => {
     const hkBundle: HookBundle = JSON.parse(fs.readFileSync(HOOK_BUNDLE_PATH, "utf-8"));
     expect(hkBundle.audit.status).toBe("PASS");
     expect(hkBundle.audit.error_count).toBe(0);
-    expect(hkBundle.catalog.recipes).toHaveLength(8);
-    expect(hkBundle.catalog.anti_patterns).toHaveLength(8);
-    expect(hkBundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(45);
+    expect(hkBundle.catalog.recipes).toHaveLength(16);
+    expect(hkBundle.catalog.anti_patterns).toHaveLength(10);
+    expect(hkBundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(75);
 
     const matched = filterHookRecipes(hkBundle.catalog.recipes, { query: "日常" });
     expect(matched.map((r) => r.id)).toContain("HK-001");
+
+    const bySave = filterHookRecipes(hkBundle.catalog.recipes, { primaryAction: "bookmark_save" });
+    expect(bySave).toHaveLength(5);
+    expect(bySave.map((r) => r.id)).toContain("HK-014");
+
+    const byCv = filterHookRecipes(hkBundle.catalog.recipes, { primaryAction: "purchase_or_cv" });
+    expect(byCv).toHaveLength(3);
+    expect(byCv.map((r) => r.id)).toContain("HK-012");
 
     const hkBrief = buildHookDirectorBrief(
       hkBundle.catalog.recipes[0],
       hkBundle.catalog.anti_patterns,
     );
     expect(hkBrief).toContain("HK-001");
-    expect(hkBrief).toContain("HK-AP-001");
+    expect(hkBrief).toContain("HK-AP-010");
+    expect(hkBrief).toContain("【誰に（ターゲット層）】");
+    expect(hkBrief).toContain("【起こしたい行動KPI】");
     expect(hkBrief).toContain("ST-002");
   });
 });

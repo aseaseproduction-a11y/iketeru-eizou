@@ -237,6 +237,23 @@ export function buildStructureDirectorBrief(
 
 // --- Layer 1: Concept & Hook Recipe Atlas (HK-001..008 / HK-AP-001..008) ---
 
+export type HookPrimaryAction =
+  | "quote_rt_buzz"
+  | "bookmark_save"
+  | "reply_discussion"
+  | "share_empathy"
+  | "purchase_or_cv";
+
+export interface HookMarketingDesign {
+  target_audience: string;
+  target_emotion: string;
+  emotion_before_after: string;
+  primary_action: HookPrimaryAction;
+  primary_action_label: string;
+  desired_action_detail: string;
+  x_sns_success_keys: string[];
+}
+
 export interface HookEvidenceVideo {
   video_id: string;
   title: string;
@@ -248,7 +265,8 @@ export interface HookEvidenceVideo {
   score_source: "calibrated" | "legacy_overall_100";
   calibrated_rank: string;
   calibrated_score: number;
-  duration_sec: number;
+  duration_sec: number | null;
+  duration_source: "telemetry_mp4" | "db_metrics" | "db_scenes" | "unmeasured";
   hook_mechanism_note: string;
   db_pitch_excerpt: string;
 }
@@ -259,6 +277,7 @@ export interface HookRecipe {
   english_name: string;
   tagline: string;
   summary: string;
+  marketing_design: HookMarketingDesign;
   core_mechanism: string;
   premise_formula: string;
   opening_0_2s_rule: string;
@@ -320,24 +339,37 @@ export interface HookBundle {
 
 export function filterHookRecipes(
   recipes: HookRecipe[],
-  opts: { query?: string },
+  opts: { query?: string; primaryAction?: string },
 ): HookRecipe[] {
   const q = (opts.query || "").trim().toLowerCase();
-  if (!q) return recipes;
-  return recipes.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+  const act = (opts.primaryAction || "").trim();
+  return recipes.filter((r) => {
+    if (act && act !== "all" && r.marketing_design?.primary_action !== act) {
+      return false;
+    }
+    if (q && !JSON.stringify(r).toLowerCase().includes(q)) {
+      return false;
+    }
+    return true;
+  });
 }
 
 export function buildHookDirectorBrief(
   recipe: HookRecipe,
   antiPatterns: HookAntiPattern[],
 ): string {
+  const md = recipe.marketing_design;
   return [
-    `【Layer 1 適用企画フックレシピ】${recipe.id}：${recipe.name}（${recipe.english_name}）`,
-    `【回避アンチパターン（脱AIデモ臭）】${antiPatterns.map((a) => a.id).join(", ")}`,
+    `【Layer 1 適用企画・マーケティングレシピ】${recipe.id}：${recipe.name}（${recipe.english_name}）`,
+    `【回避アンチパターン（脱AIデモ臭＆マーケ欠落）】${antiPatterns.map((a) => a.id).join(", ")}`,
+    `【誰に（ターゲット層）】${md.target_audience}`,
+    `【どんな感情へ】${md.target_emotion}（${md.emotion_before_after}）`,
+    `【起こしたい行動KPI】${md.primary_action_label} — ${md.desired_action_detail}`,
     `【企画公式】${recipe.premise_formula}`,
     `【0〜2秒無音自動再生フック】${recipe.opening_0_2s_rule}`,
     `【視聴者の問い（Curiosity Gap）】${recipe.curiosity_gap_question}`,
     `【引用RT・共有1行パターン】${recipe.shareable_oneliner_pattern}`,
+    `【X/SNS実戦ポイント】${md.x_sns_success_keys.join(" / ")}`,
     `【脱AI/VFXデモ臭ガード】${recipe.anti_ai_cliche_guard}`,
     `【推奨Layer 2構成レシピ（ST-*）】${recipe.recommended_structure_ids.join(", ")}`,
   ].join("\n");
