@@ -1,5 +1,5 @@
 {
- "version": 53,
+ "version": 55,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1453,6 +1453,63 @@
       "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
      },
      "webp": "a889e49cb5c7f5f2661c779fdecbfc3e882f6c15ba43960545de8149f2efd803"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "mimi",
+   "title": "MIMI　猫の輪郭だけを描き替える",
+   "tags": "MIMI 猫 手描き ラインボイル 輪郭 2コマ保持 combo.b1.02 R320 W833",
+   "cues": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    24,
+    25,
+    26,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.line_boil",
+   "template": "旧版は30fps・60コマの手描きラインボイル。今回は30fps・75コマ（2.500秒）。顔・目鼻・ひげを固定し、外周の金色輪郭だけを共通12種から2コマ保持（R320・25回切替）または毎コマ更新（W833・49回切替）で描き替え、F50〜74は基準輪郭で静止。",
+   "notes": "2コマ保持（15Hzリズム）のR320は、外周の輪郭線が手描きのように有機的に呼吸して見え、穏やかな猫の表情も安定して保てる。毎コマ更新（30Hz）のW833は勢いや震えを出す短尺導入・比較対照向け。人間のちらつき感・選好は未実測。",
+   "rows": [
+    {
+     "id": "R320",
+     "label": "2コマ保持",
+     "txt": "同じ輪郭を2コマずつ保持（25回切替）。手描きの温かみと顔の安定を両立する代表デモ。",
+     "params": {
+      "mimi_mode": "twos",
+      "step": 2,
+      "changes": 25
+     },
+     "sources": {
+      "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
+     },
+     "webp": "a91e7446a0c1ab6ab796479aff92bdc8d8767e41ce1a4a4e680f588c7f0cadae"
+    },
+    {
+     "id": "W833",
+     "label": "毎コマ更新",
+     "txt": "毎コマ輪郭を描き替える（49回切替）。速い振動感や勢いを比較する対照作例。",
+     "params": {
+      "mimi_mode": "ones",
+      "step": 1,
+      "changes": 49
+     },
+     "sources": {
+      "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
+     },
+     "webp": "c095e4ba52710b551082c04b74860724853f4ed5a3b8aa90bdc5778223cdfce9"
     }
    ],
    "fpsNum": 30,

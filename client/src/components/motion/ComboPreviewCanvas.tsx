@@ -13,6 +13,7 @@ const VERIFIED_WEBP_MAP: Record<string, string> = {
   "combo.b1.04": "tech.snap_slide",
   "combo.p3a.11": "tech.iris_wipe",
   "combo.p3a.05": "tech.zoom_match_cut",
+  "combo.b1.02": "tech.line_boil",
 };
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
