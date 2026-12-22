@@ -17,6 +17,9 @@ const VERIFIED_WEBP_MAP: Record<string, string> = {
   "combo.b1.03": "tech.glitch_hit",
   "combo.b1.06": "tech.char_stagger",
   "combo.b1.05": "tech.beat_pulse",
+  "combo.p2s.01": "tech.light_sweep",
+  "combo.p2s.02": "tech.whip_pan",
+  "combo.p3a.19": "tech.vortex_ring",
 };
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));

@@ -1,5 +1,5 @@
 {
- "version": 61,
+ "version": 62,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1699,6 +1699,483 @@
       "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
      },
      "webp": "7ad55701bd1b9fa649f9ee35974411f395b33f6b1ab3105c5769c802684cebcb"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "dial",
+   "title": "DIAL　反射帯を基準に回転を読む",
+   "tags": "DIAL ハイライト走査 製品紹介 ダイヤル 操作説明 combo.p2s.01 B954 I255",
+   "cues": [
+    0,
+    5,
+    10,
+    11,
+    16,
+    24,
+    30,
+    36,
+    42,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.light_sweep",
+   "template": "金の指標は両案とも時計回りに60°回ります。水色の帯が上に残るときと、盤と一緒に回るときの違いを見てください。",
+   "notes": "独立検収では製品紹介と操作説明にB954を推薦。帯が上に残るため、金の指標がどれだけ回ったかを追いやすいとの所見です。",
+   "rows": [
+    {
+     "id": "B954",
+     "label": "上に残る反射",
+     "txt": "F10で帯が上部に着き、その後は水平を保ちます。",
+     "params": {
+      "mode": "fixed",
+      "dial_mode": "fixed",
+      "follow_ratio": 0,
+      "center": [
+       160,
+       90
+      ],
+      "turn_start": 10,
+      "turn_end": 50,
+      "turn_deg": 60,
+      "band_size": [
+       68,
+       12
+      ],
+      "sweep_y": [
+       4,
+       3,
+       1,
+       -3,
+       -9,
+       -16,
+       -23,
+       -28,
+       -32,
+       -35,
+       -36
+      ],
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "B954_320.mp4": "480ff690b0556231f5a0d0c3925a422e24e376176e282cfde97cac8ca78be1a3",
+      "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
+     },
+     "webp": "6afca44a70137aeb29058cd11e8c5dc5e1cafc4bf6f2ce0d878185dd41b41d9c"
+    },
+    {
+     "id": "I255",
+     "label": "盤と回る反射",
+     "txt": "帯が盤と同じ角度だけ回り、指標との位置関係を保ちます。",
+     "params": {
+      "mode": "coupled",
+      "dial_mode": "coupled",
+      "follow_ratio": 1,
+      "center": [
+       160,
+       90
+      ],
+      "turn_start": 10,
+      "turn_end": 50,
+      "turn_deg": 60,
+      "band_size": [
+       68,
+       12
+      ],
+      "sweep_y": [
+       4,
+       3,
+       1,
+       -3,
+       -9,
+       -16,
+       -23,
+       -28,
+       -32,
+       -35,
+       -36
+      ],
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "I255_320.mp4": "09578bc37c064eaccf7b49073556dad759cae4a322c5c39abe87d9a33bf4efd5",
+      "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
+     },
+     "webp": "40d7316a7074b5082887f6abef926958a7fc5a85a4d11c4695c81efdfcbad2b6"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "whip",
+   "title": "WHIP　流れる画面に赤い軸を渡す",
+   "tags": "WHIP ウィップパン転換 視線誘導 横移動 場面転換 combo.p2s.02 K478 X665",
+   "cues": [
+    0,
+    10,
+    17,
+    22,
+    24,
+    25,
+    26,
+    27,
+    30,
+    38,
+    50,
+    74
+   ],
+   "tech": "tech.whip_pan",
+   "template": "上下の線が左へ流れる途中で背景が切り替わります。赤い軸を見たまま、次の場面で目を動かす必要があるか確かめてください。",
+   "notes": "独立検収では場面転換と視線誘導にK478を推薦。X665は切替の瞬間に注目先を変えたい場合の比較例です。",
+   "rows": [
+    {
+     "id": "K478",
+     "label": "中央を引き継ぐ",
+     "txt": "切替前後とも赤い軸を中央のx=160に置きます。",
+     "params": {
+      "mode": "axis0",
+      "whip_mode": "axis0",
+      "offset_x_px": 0,
+      "cut": 26,
+      "axis_before_x": 160,
+      "axis_y": 90,
+      "top_tangent_px_per_frame": -48,
+      "lower_speed_ratio": 0.625,
+      "travel_frames": [
+       10,
+       26,
+       50
+      ],
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "K478_320.mp4": "9967d1e5dec2be95f5c119dae118a23d67e75f435bd378640fc743e99773a2e0",
+      "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
+     },
+     "webp": "d0f28659e1436475208a2e3e917b1871ded41a5568dc26a3e007acbad31c1499"
+    },
+    {
+     "id": "X665",
+     "label": "右へ受け渡す",
+     "txt": "F26で赤い軸だけを右へ48px移し、x=208に置きます。",
+     "params": {
+      "mode": "axis48",
+      "whip_mode": "axis48",
+      "offset_x_px": 48,
+      "cut": 26,
+      "axis_before_x": 160,
+      "axis_y": 90,
+      "top_tangent_px_per_frame": -48,
+      "lower_speed_ratio": 0.625,
+      "travel_frames": [
+       10,
+       26,
+       50
+      ],
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "X665_320.mp4": "3d4135cdf23f846508a63ef320380de71dd9806493fc551c710d6f8314f1917c",
+      "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
+     },
+     "webp": "3e440d67521bb5f4e0f08bc1bcdcac4f89a6c280fda1c793d34ac35f29e24474"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "wedge",
+   "title": "WEDGE　斜めの帯で次の段を見せる",
+   "tags": "WEDGE 斜めウェッジワイプ 章扉 告知 追従 W723 I109",
+   "cues": [
+    0,
+    8,
+    12,
+    16,
+    19,
+    22,
+    25,
+    28,
+    33,
+    40,
+    50,
+    74
+   ],
+   "tech": "tech.wedge_wipe",
+   "template": "金の帯が上り階段を隠し、その後ろから下り階段が現れます。帯と次の図柄の間に残る暗い面に注目してください。",
+   "notes": "独立検収では章の切替と短い告知にW723を推薦。I109は次の内容を見せる前に間を取りたいときの比較例です。",
+   "rows": [
+    {
+     "id": "W723",
+     "label": "帯のすぐ後ろから",
+     "txt": "次の面の動きを金の帯から1コマ遅らせます。",
+     "params": {
+      "mode": "lag1",
+      "wedge_mode": "lag1",
+      "lag_frames": 1,
+      "lead_frames": [
+       8,
+       40
+      ],
+      "horizontal_band_px": 28,
+      "reveal_offset_px": -48,
+      "slope_dx_dy": -0.5,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "W723_320.mp4": "3dbe894a19500ceb2fd9e86e5e52e8a817e4fa5eadeb5c37e14c43945ee9691d",
+      "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
+     },
+     "webp": "9e5a836bdf4ec0d2168718860d448f45c1984c9de5357ab9c9cec28584844a09"
+    },
+    {
+     "id": "I109",
+     "label": "暗い面に間を置く",
+     "txt": "次の面の動きを金の帯から5コマ遅らせます。",
+     "params": {
+      "mode": "lag5",
+      "wedge_mode": "lag5",
+      "lag_frames": 5,
+      "lead_frames": [
+       8,
+       40
+      ],
+      "horizontal_band_px": 28,
+      "reveal_offset_px": -48,
+      "slope_dx_dy": -0.5,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "I109_320.mp4": "011f3d52139f55dd9bcbd0fc94d2c5e55bb3f42218508da445b68f42486ae99e",
+      "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
+     },
+     "webp": "94b1a767db40f95688440c3b68c8e094cbf69e262aebf76d6256460cdde631df"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "burst",
+   "title": "BURST　十字から斜めへ光を広げる",
+   "tags": "BURST 放射スプラッシュ 達成 注意喚起 二段階 N468 N305",
+   "cues": [
+    0,
+    11,
+    12,
+    15,
+    16,
+    19,
+    21,
+    24,
+    29,
+    37,
+    50,
+    74
+   ],
+   "tech": "tech.radial_burst",
+   "template": "金の十字に続いて、斜めの4本が伸びます。中心に目を置き、8本が一度に広がって見えるか、二段に分かれて見えるか比べてください。",
+   "notes": "独立検収では達成の合図にN468、短い注意喚起にN305を推薦。両案とも各組の4本は1コマずつずらしています。",
+   "rows": [
+    {
+     "id": "N468",
+     "label": "二段に広げる",
+     "txt": "主軸の最初の線から9コマ後、F21で斜めの線が始まります。",
+     "params": {
+      "mode": "gap9",
+      "burst_mode": "gap9",
+      "gap_frames": 9,
+      "center": [
+       160,
+       90
+      ],
+      "rays": 8,
+      "main_start": [
+       12,
+       13,
+       14,
+       15
+      ],
+      "step_frames": 1,
+      "extend_frames": 26,
+      "stroke_px": 12,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "N468_320.mp4": "9764d3054ef90f5103ae2d535d537adef8bbfc438e8932658703ed0e35235cd7",
+      "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
+     },
+     "webp": "fcddc26bad9225a13f00802daf61c20cc38b219130f279eb8187ed5c40a1eef3"
+    },
+    {
+     "id": "N305",
+     "label": "一拍にまとめる",
+     "txt": "主軸の最初の線から4コマ後、F16で斜めの線が始まります。",
+     "params": {
+      "mode": "gap4",
+      "burst_mode": "gap4",
+      "gap_frames": 4,
+      "center": [
+       160,
+       90
+      ],
+      "rays": 8,
+      "main_start": [
+       12,
+       13,
+       14,
+       15
+      ],
+      "step_frames": 1,
+      "extend_frames": 26,
+      "stroke_px": 12,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "N305_320.mp4": "aa3a2b82bf06f0ea0280706f1f63c87d94a58143c92b740f1c9e500ea7125148",
+      "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
+     },
+     "webp": "7e180f98837cf1b98d1912e58ab574df35160372434fbcd6208271051231f122"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "vortex",
+   "title": "VORTEX　文字の輪から渦へつなぐ",
+   "tags": "VORTEX 渦巻きリング展開 ECHO 番組導入 コーナー転換 逆回転 combo.p3a.19 U783 X427",
+   "cues": [
+    0,
+    3,
+    12,
+    15,
+    16,
+    17,
+    21,
+    26,
+    32,
+    40,
+    50,
+    74
+   ],
+   "tech": "tech.vortex_ring",
+   "template": "E、C、H、Oの順に文字が時計回りに現れ、二重の渦へ移ります。赤い中心を見ながら、内輪と外輪の切れ目を追ってください。",
+   "notes": "独立検収では文字の向きを引き継ぐU783をコーナー転換に推薦。番組導入で緊張感を出す用途にはX427を挙げています。無音での比較です。",
+   "rows": [
+    {
+     "id": "U783",
+     "label": "同じ向きに回す",
+     "txt": "外輪も内輪も時計回りに180°回ります。",
+     "params": {
+      "mode": "co",
+      "vortex_mode": "co",
+      "inner_turn_deg": 180,
+      "center": [
+       160,
+       90
+      ],
+      "letters": "ECHO",
+      "letter_start": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "letter_hold": 15,
+      "outer_start": 18,
+      "inner_start": 19,
+      "outer_turn_deg": 180,
+      "stop": 50,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "U783_320.mp4": "d9fa50026f484777ea72415de152f22eb62d288ee8a861bab22dfad1255b2844",
+      "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
+     },
+     "webp": "8dd57d269e830d7d7fe6144ff8ce44cc1d120defea907f60e9b47d8f625354aa"
+    },
+    {
+     "id": "X427",
+     "label": "内輪だけ逆に回す",
+     "txt": "外輪は時計回り、内輪は反時計回りに180°回ります。",
+     "params": {
+      "mode": "counter",
+      "vortex_mode": "counter",
+      "inner_turn_deg": -180,
+      "center": [
+       160,
+       90
+      ],
+      "letters": "ECHO",
+      "letter_start": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "letter_hold": 15,
+      "outer_start": 18,
+      "inner_start": 19,
+      "outer_turn_deg": 180,
+      "stop": 50,
+      "hold": [
+       50,
+       74
+      ]
+     },
+     "sources": {
+      "X427_320.mp4": "c6da74c351a14b8106f3bfa7a04673563dbe118375ecf6580405547c5d3a05db",
+      "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
+     },
+     "webp": "76505fa8727544047f80dd39f62dd08d77feee575eddb0d64ad258f5ab29b920"
     }
    ],
    "fpsNum": 30,
