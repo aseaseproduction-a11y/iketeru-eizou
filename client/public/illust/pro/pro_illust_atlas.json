@@ -1,0 +1,919 @@
+{
+  "schema_version": "3.0",
+  "updated_at": "2026-12-22T23:49:07+09:00",
+  "project": "イケてるイラスト図鑑 v3.0（基礎憲法20＋プロ50技法＋アンチパターン43＋確定12レシピ）",
+  "ai_reading_protocol": {
+    "rule": "全レシピ・全NGを並列一括読み込みしない。必ず Stage 1（根本基礎20＋共通NG）→ Stage 2（5ドメイン目的別ルーティングで2〜4技法選択）→ Stage 3（必要時のみ技術書50ルール・個人好み7軸）の3段階でロードすること。",
+    "stage_1_mandatory_foundation": {
+      "description": "あらゆるイラスト・図解・背景・アイコン制作の前に必ず遵守する根本憲法と共通禁止事項。",
+      "foundation_rule_ids": [
+        "IL-BASE-001",
+        "IL-BASE-002",
+        "IL-BASE-003",
+        "IL-BASE-004",
+        "IL-BASE-005",
+        "IL-BASE-006",
+        "IL-BASE-007",
+        "IL-BASE-008",
+        "IL-BASE-009",
+        "IL-BASE-010",
+        "IL-BASE-011",
+        "IL-BASE-012",
+        "IL-BASE-013",
+        "IL-BASE-014",
+        "IL-BASE-015",
+        "IL-BASE-016",
+        "IL-BASE-017",
+        "IL-BASE-018",
+        "IL-BASE-019",
+        "IL-BASE-020"
+      ],
+      "ai_slop_ng_ids": [
+        "NG-009",
+        "NG-010",
+        "NG-011",
+        "NG-012",
+        "NG-014",
+        "NG-015",
+        "NG-016",
+        "NG-017",
+        "NG-018",
+        "NG-019",
+        "NG-020",
+        "NG-021",
+        "NG-022",
+        "NG-023",
+        "NG-024",
+        "NG-025"
+      ],
+      "amateur_ng_ids": [
+        "NG-026",
+        "NG-027",
+        "NG-028",
+        "NG-029",
+        "NG-030",
+        "NG-031",
+        "NG-032",
+        "NG-033",
+        "NG-034",
+        "NG-035",
+        "NG-036",
+        "NG-037",
+        "NG-038",
+        "NG-039",
+        "NG-040",
+        "NG-041",
+        "NG-042",
+        "NG-043"
+      ],
+      "pipeline_critical_ng_ids": [
+        "NG-001",
+        "NG-002",
+        "NG-003",
+        "NG-004",
+        "NG-005",
+        "NG-006",
+        "NG-007",
+        "NG-008",
+        "NG-013"
+      ]
+    },
+    "stage_2_purpose_routing": {
+      "description": "案件の用途に一致するドメインを1つ（複合案件は2つまで）選び、該当する確定レシピ(IL-*)とプロ技法(IL-PRO-*)から2〜4技法だけを選択適用する。",
+      "routes": {
+        "editorial_anime": {
+          "label": "キャラ演出・MV（個人好み7軸領域含む）",
+          "pro_ids": [
+            "IL-PRO-001",
+            "IL-PRO-002",
+            "IL-PRO-003",
+            "IL-PRO-004",
+            "IL-PRO-005",
+            "IL-PRO-006",
+            "IL-PRO-007",
+            "IL-PRO-008",
+            "IL-PRO-009",
+            "IL-PRO-010",
+            "IL-PRO-011",
+            "IL-PRO-012"
+          ],
+          "adopted_ids": [
+            "IL-001",
+            "IL-002",
+            "IL-003",
+            "IL-004",
+            "IL-005",
+            "IL-006",
+            "IL-012"
+          ]
+        },
+        "background_world": {
+          "label": "背景美術・2.5Dパララックス空間",
+          "pro_ids": [
+            "IL-PRO-013",
+            "IL-PRO-014",
+            "IL-PRO-015",
+            "IL-PRO-016",
+            "IL-PRO-017",
+            "IL-PRO-018",
+            "IL-PRO-019",
+            "IL-PRO-020",
+            "IL-PRO-021",
+            "IL-PRO-022"
+          ],
+          "adopted_ids": [
+            "IL-009"
+          ]
+        },
+        "infographic_diagram": {
+          "label": "インフォグラフィックス・図解（SVG最優先）",
+          "pro_ids": [
+            "IL-PRO-023",
+            "IL-PRO-024",
+            "IL-PRO-025",
+            "IL-PRO-026",
+            "IL-PRO-027",
+            "IL-PRO-028",
+            "IL-PRO-029",
+            "IL-PRO-030",
+            "IL-PRO-031",
+            "IL-PRO-032"
+          ],
+          "adopted_ids": [
+            "IL-007",
+            "IL-011"
+          ]
+        },
+        "motion_graphic": {
+          "label": "モーショングラフィックス・CM図形",
+          "pro_ids": [
+            "IL-PRO-033",
+            "IL-PRO-034",
+            "IL-PRO-035",
+            "IL-PRO-036",
+            "IL-PRO-037",
+            "IL-PRO-038",
+            "IL-PRO-039",
+            "IL-PRO-040",
+            "IL-PRO-041",
+            "IL-PRO-042"
+          ],
+          "adopted_ids": [
+            "IL-008"
+          ]
+        },
+        "brand_icon_ui": {
+          "label": "ブランド・アイコン・アイソメトリックUI",
+          "pro_ids": [
+            "IL-PRO-043",
+            "IL-PRO-044",
+            "IL-PRO-045",
+            "IL-PRO-046",
+            "IL-PRO-047",
+            "IL-PRO-048",
+            "IL-PRO-049",
+            "IL-PRO-050"
+          ],
+          "adopted_ids": [
+            "IL-010"
+          ]
+        }
+      }
+    },
+    "stage_3_optional_deep_ref": {
+      "description": "細かな画材・デッサン・個人好みの追い込みが必要な場合のみ reference_book_rules.json（50ルール）および taste_axes.json（個人好み7軸）を参照する。",
+      "files": [
+        "reference_book_rules.json",
+        "taste_axes.json",
+        "recipes.json"
+      ]
+    }
+  },
+  "foundation_rules": [
+    {
+      "id": "IL-BASE-001",
+      "pillar": "構図・シルエット",
+      "name": "黒1色シルエットで0.5秒識別できるポーズ＆外形整理",
+      "rule": "キャラ・主役は100%黒シルエットに変換しても行動・感情・手足の位置が即座に判別できる外形を設計する。",
+      "linked_ng": "NG-026"
+    },
+    {
+      "id": "IL-BASE-002",
+      "pillar": "明度・コントラスト",
+      "name": "グレースケール3段階分離（明・中・暗）＆主役明度差30%以上",
+      "rule": "彩色前に必ず明度設計を確定し、白黒変換しても主役と直下背景が明確に分離する明度差を確保する。",
+      "linked_ng": "NG-027"
+    },
+    {
+      "id": "IL-BASE-003",
+      "pillar": "配色・面積比",
+      "name": "3〜4色統制（70:25:5）＆高彩度アクセントの焦点集中",
+      "rule": "画面の70%を低〜中彩度ベースで抑え、高彩度アクセントは視線焦点5〜15%にのみ投入する。",
+      "linked_ng": "NG-031"
+    },
+    {
+      "id": "IL-BASE-004",
+      "pillar": "光・影設計",
+      "name": "単一主光源ベクトル統一＆色付き影（黒乗算禁止）＋接地影(AO)",
+      "rule": "主光源を1方向へ統一し、影は色相シフトした色付き影で塗り、足元/接地部に濃いAOを入れて定着させる。",
+      "linked_ng": "NG-023"
+    },
+    {
+      "id": "IL-BASE-005",
+      "pillar": "空間・パース",
+      "name": "全レイヤー共通アイレベル統一＆空気遠近法3層分離",
+      "rule": "前景・中景・背景で共通の地平線（アイレベル）を守り、遠景ほどコントラストと彩度を落として奥行きを作る。",
+      "linked_ng": "NG-034"
+    },
+    {
+      "id": "IL-BASE-006",
+      "pillar": "接線・トリミング",
+      "name": "タンジェント（ギリギリ接触）全廃＆関節避けトリミング",
+      "rule": "頭頂部や肘が背景線・画面端に0px接触するのを避け、カットラインは関節と関節の中間で切る。",
+      "linked_ng": "NG-028"
+    },
+    {
+      "id": "IL-BASE-007",
+      "pillar": "動き・人体",
+      "name": "コントラポスト＆C/S字アクションライン（棒立ちシンメトリー禁止）",
+      "rule": "肩と腰の傾きに変化をつけ、1本の流れるアクションラインで自然な重心と生命感を出す。",
+      "linked_ng": "NG-029"
+    },
+    {
+      "id": "IL-BASE-008",
+      "pillar": "視線誘導・疎密",
+      "name": "焦点1点高密度×周辺60%『疎』＆リードスペース確保",
+      "rule": "視線を止めたい焦点にディテールとコントラストを集め、視線方向の先に余白（リードスペース）を取る。",
+      "linked_ng": "NG-035"
+    },
+    {
+      "id": "IL-BASE-009",
+      "pillar": "線質・エッジ",
+      "name": "線幅強弱（1.5〜2.5倍）＆ハード/ソフトエッジの使い分け",
+      "rule": "外周・影側・近景を太く、内部・光側・遠景を細くし、均質なエアブラシ溶けや単調線を排除する。",
+      "linked_ng": "NG-032"
+    },
+    {
+      "id": "IL-BASE-010",
+      "pillar": "色馴染み",
+      "name": "背景環境光のキャラ反射（乗算15〜30%）＆リムライト統合",
+      "rule": "背景のキーカラーをキャラの影と輪郭リムライトへ反映し、切り貼り合成感を完全に消す。",
+      "linked_ng": "NG-043"
+    },
+    {
+      "id": "IL-BASE-011",
+      "pillar": "脱AI質感",
+      "name": "画材・ルック明示（フラット塗り/紙目/リソグラフ等）＆プラ光沢禁止",
+      "rule": "中庸なAI平均値（プラスチック光沢・無根拠グロー・紫ネオン）を禁止し、明確な画材ルールを指定する。",
+      "linked_ng": "NG-014"
+    },
+    {
+      "id": "IL-BASE-012",
+      "pillar": "手・顔・構造検品",
+      "name": "200%拡大検品（指5本・瞳焦点・衣装整合・偽文字ゼロ）",
+      "rule": "縮小確認だけで通さず、顔・両手・衣装構造・背景看板の偽文字ゼロを拡大検品で保証する。",
+      "linked_ng": "NG-006"
+    },
+    {
+      "id": "IL-BASE-013",
+      "pillar": "媒体セーフエリア",
+      "name": "動画16:9/9:16・テロップ領域との完全棲み分け",
+      "rule": "DT-BASE-008のセーフエリアを事前確保し、顔や重要図解がプレイヤーUIや歌詞テロップに被らない構図にする。",
+      "linked_ng": "NG-038"
+    },
+    {
+      "id": "IL-BASE-014",
+      "pillar": "描画手段の厳守",
+      "name": "人物・絵画背景は画像生成/手描き、図解・アイコンはSVGコード分離",
+      "rule": "人物キャラや絵画調背景をCanvas/SVGベジェのコード描画で描かない（NG-013厳守）。",
+      "linked_ng": "NG-013"
+    },
+    {
+      "id": "IL-BASE-015",
+      "pillar": "映像稼働パーツ分け",
+      "name": "全出力Motion-Ready（階層化SVG <g id> または32bit RGBA透過PNG）",
+      "rule": "焼き込み1枚絵・偽透過（白/市松背景）・<image>埋め込みSVGを禁止し、layer_manifest.jsonを添付する。",
+      "linked_ng": "NG-007"
+    },
+    {
+      "id": "IL-BASE-016",
+      "pillar": "塗り足し＆座標統一",
+      "name": "共通キャンバス寸法統一＆可動部15〜40pxオクルージョン塗り足し",
+      "rule": "AE/Remotionで動かしても背後に穴が空かないよう隠れ面を塗り足し、白フチハローをゼロにする。",
+      "linked_ng": "NG-008"
+    },
+    {
+      "id": "IL-BASE-017",
+      "pillar": "文字完全分離",
+      "name": "イラスト画像への文字焼き込み禁止（編集可能テキスト/JSON分離）",
+      "rule": "図解ラベル・セリフ・タイトルは画像に焼き込まず、別レイヤーまたはJSONデータとして分離納品する。",
+      "linked_ng": "NG-007"
+    },
+    {
+      "id": "IL-BASE-018",
+      "pillar": "図解トークン統一",
+      "name": "SVG/アイコンのグリッド(24/32px)・線幅・角丸・等角30°完全統一",
+      "rule": "同一図解・アイコン群内で線幅・角丸・投影角度をトークン固定し、文字と図形の重なりゼロを保つ。",
+      "linked_ng": "NG-040"
+    },
+    {
+      "id": "IL-BASE-019",
+      "pillar": "一貫性＆モデル検証",
+      "name": "連作キャラ設定固定＆SD Forgeモデルハッシュ強制アサート",
+      "rule": "シリーズ間で配色HEX・髪型・衣装を固定し、SD生成時はPNG Infoのsd_model_hash一致を機械検証する。",
+      "linked_ng": "NG-005"
+    },
+    {
+      "id": "IL-BASE-020",
+      "pillar": "両極検品＆機械監査",
+      "name": "縮小20%（構図）×拡大200%（細部）＋verify_illust_delivery.py自動PASS",
+      "rule": "自己申告PASSを禁止し、機械6層監査（終了コード0）と縮小/拡大目視確認を必須ゲートにする。",
+      "linked_ng": "NG-042"
+    }
+  ],
+  "pro_recipes": [
+    {
+      "id": "IL-PRO-001",
+      "domain": "editorial_anime",
+      "name": "2段階セルフラット塗り×青灰スレート色付き影（レトロ印刷ルック）",
+      "core_principle": "黒ベタ影と多段グラデを捨て、クリーム紙地(#F3EDE2)＋青灰影(#5C6F82)の2段階フラット塗りで空気感と印刷美を両立。",
+      "parameters": {
+        "bg_hex": "#F3EDE2",
+        "shadow_hex": "#5C6F82",
+        "accent_ratio": "10-15%",
+        "layers": "bg/char/sway/paper_overlay"
+      },
+      "paired_ng": "NG-002"
+    },
+    {
+      "id": "IL-PRO-002",
+      "domain": "editorial_anime",
+      "name": "極端ローアングル見上げ大パース×手前脚/靴フレームはみ出し",
+      "core_principle": "足元近くまでカメラを落とし、手前の靴や膝を大きくデフォルメして頭上空間へ抜けを作る MV 最強フック構図。",
+      "parameters": {
+        "camera_pitch": "+30 to +45 deg",
+        "perspective": "3-point dramatic",
+        "bleed_edge": "bottom/side overflow"
+      },
+      "paired_ng": "NG-029"
+    },
+    {
+      "id": "IL-PRO-003",
+      "domain": "editorial_anime",
+      "name": "フレーム枠ぶち抜き全身×引き算グラフィック幾何背景",
+      "core_principle": "背景を描き込まず単色パネル枠だけを背後に置き、キャラの頭・足・マフラーを枠外へはみ出させて立体的な飛び出し感を生む。",
+      "parameters": {
+        "panel_inset": "12-16%",
+        "overflow_parts": "head, scarf, shoes",
+        "bg_colors": "<=3"
+      },
+      "paired_ng": "NG-028"
+    },
+    {
+      "id": "IL-PRO-004",
+      "domain": "editorial_anime",
+      "name": "超近接前景パーツ（手・小道具）×ボケ分離の物語フック構図",
+      "core_principle": "カメラ直前に手やカード・傘などの小道具を大きく配置して奥のキャラと2層分離し、1枚でストーリーと奥行きを語る。",
+      "parameters": {
+        "z_layers": "fg_prop(blur 2px) / mid_char / bg",
+        "occlusion_bleed": "30px+"
+      },
+      "paired_ng": "NG-006"
+    },
+    {
+      "id": "IL-PRO-005",
+      "domain": "editorial_anime",
+      "name": "なびく長尺布・髪（マフラー/リボン）による視線S字誘導",
+      "core_principle": "静止画の中に風の向きと時間の流れを刻むため、マフラーや髪先を画面端へ抜けるS字動線で配置し別レイヤー揺れ対応にする。",
+      "parameters": {
+        "motion_layer": "sway_scarf_hair separate RGBA",
+        "loop_sec": "2.4-3.6s"
+      },
+      "paired_ng": "NG-008"
+    },
+    {
+      "id": "IL-PRO-006",
+      "domain": "editorial_anime",
+      "name": "半目ニヤリ・非対称眉・アホ毛による『生きた表情演技』設計",
+      "core_principle": "無個性な正面笑顔を避け、左右非対称の眉・わずかな半目・口角の上がり差・跳ね髪でキャラの性格を一瞬で伝える。",
+      "parameters": {
+        "eye_aperture": "75-85%",
+        "brow_asymmetry": "distinct",
+        "face_crop_qc": "200% mandatory"
+      },
+      "paired_ng": "NG-018"
+    },
+    {
+      "id": "IL-PRO-007",
+      "domain": "editorial_anime",
+      "name": "逆光リムライト15%細縁取り×暗部色付きシャドウのシネマティック人物",
+      "core_principle": "キャラ全体を暗部の色付き影に沈め、髪と肩の輪郭20〜30%だけに鋭く細い逆光リムライトを走らせて映画的立体感を作る。",
+      "parameters": {
+        "rim_width": "2-4px",
+        "rim_coverage": "20-30% edge",
+        "no_excess_bloom": true
+      },
+      "paired_ng": "NG-022"
+    },
+    {
+      "id": "IL-PRO-008",
+      "domain": "editorial_anime",
+      "name": "モノクロインク線画＋差し色1色（朱赤/黄/シアン）集中ポップ",
+      "core_principle": "人物と背景をチャコール×オフホワイトの無彩色インクで統一し、瞳・マフラー・小道具1点だけに高彩度差し色を落とす。",
+      "parameters": {
+        "chromatic_area": "5-10%",
+        "ink_hex": "#1E2229",
+        "paper_hex": "#F5F2EB"
+      },
+      "paired_ng": "NG-031"
+    },
+    {
+      "id": "IL-PRO-009",
+      "domain": "editorial_anime",
+      "name": "画面端片寄せ（三分割）×反対側60%ネガティブスペース（歌詞・タイトル共生）",
+      "core_principle": "MVやサムネ向けにキャラを左右どちらかの35%へ寄せ、残り65%を静かな空や壁で抜いてテロップ可読性を極大化する。",
+      "parameters": {
+        "subject_zone": "35% width",
+        "telop_safe_zone": "60% clean negative space"
+      },
+      "paired_ng": "NG-038"
+    },
+    {
+      "id": "IL-PRO-010",
+      "domain": "editorial_anime",
+      "name": "ハイアングル俯瞰×螺旋階段/交差点の対角線フォーカルポイント",
+      "core_principle": "真上〜斜め上から見下ろし、階段や横断歩道の強い斜線収束点にキャラを置いて視線を強制吸引する。",
+      "parameters": {
+        "camera_angle": "high 45-65 deg",
+        "leading_lines": "diagonal convergence"
+      },
+      "paired_ng": "NG-029"
+    },
+    {
+      "id": "IL-PRO-011",
+      "domain": "editorial_anime",
+      "name": "表情差分・瞬き・口パク対応『顔パーツ5層分離』MVキャラクター仕様",
+      "core_principle": "MV稼働用に『顔ベース／目（開・半・閉）／口（閉・あ・い）／前髪／後ろ髪』を共通キャンバスRGBAで分離設計する。",
+      "parameters": {
+        "canvas_sync": "100% identical WxH",
+        "bleed_px": "20px under bangs",
+        "manifest": "layer_manifest.json"
+      },
+      "paired_ng": "NG-007"
+    },
+    {
+      "id": "IL-PRO-012",
+      "domain": "editorial_anime",
+      "name": "リソグラフ2〜3色版ズレ質感（オーバープリント・ハーフトーン）",
+      "core_principle": "シアン・蛍光ピンク・マスタード等の2〜3版だけで構成し、わずかな版ズレ(1〜2px)と紙の粒状感で脱AI印刷アートへ昇華。",
+      "parameters": {
+        "inks": "2-3 spot colors",
+        "misregistration": "1-2px",
+        "overlay_separate": true
+      },
+      "paired_ng": "NG-014"
+    },
+    {
+      "id": "IL-PRO-013",
+      "domain": "background_world",
+      "name": "2.5D 4層Zパララックス美術（前景ボケ/中景主舞台/遠景街並み/空）＋120%オーバーサイズ",
+      "core_principle": "カメラ横パン・ズーム時に端が切れないよう全4層を120%幅で描き、Z距離に応じた移動速度差（1.4x / 1.0x / 0.5x / 0.2x）で映画的奥行きを生む。",
+      "parameters": {
+        "layers": 4,
+        "oversize": "120%",
+        "parallax_ratio": "1.4 / 1.0 / 0.5 / 0.2"
+      },
+      "paired_ng": "NG-008"
+    },
+    {
+      "id": "IL-PRO-014",
+      "domain": "background_world",
+      "name": "明度階段4段による空気遠近法（近景暗→中景中→遠景明→空最明）",
+      "core_principle": "前景シルエットを最も暗く高コントラストにし、距離が離れるほど空の明度・色相へ溶け込ませて一目で空間深度を伝える。",
+      "parameters": {
+        "value_steps": "fg 15% / mid 45% / far 72% / sky 90%"
+      },
+      "paired_ng": "NG-034"
+    },
+    {
+      "id": "IL-PRO-015",
+      "domain": "background_world",
+      "name": "マジックアワー補色対比（群青の夜空×窓明かりの暖橙点光源）",
+      "core_principle": "暮れなずむ青紫〜群青の空と街影に対し、建物の窓や街灯だけに暖かな琥珀色(#F59E0B)を点在させて情緒と視線核を作る。",
+      "parameters": {
+        "ambient": "#1E2A4A",
+        "key_lights": "#F59E0B (3-8% area)",
+        "glow_layer": "separate additive"
+      },
+      "paired_ng": "NG-023"
+    },
+    {
+      "id": "IL-PRO-016",
+      "domain": "background_world",
+      "name": "一点透視トンネル・坂道・商店街の強烈な奥行き収束",
+      "core_principle": "消失点1点を画面の三分割交点へ置き、電線・ガードレール・屋根ラインを一点へ収束させて疾走感と物語性を生む。",
+      "parameters": {
+        "perspective": "1-point off-center",
+        "vanishing_point": "rule-of-thirds intersection"
+      },
+      "paired_ng": "NG-017"
+    },
+    {
+      "id": "IL-PRO-017",
+      "domain": "background_world",
+      "name": "雨上がり濡れ路面リフレクション（上下対称ミラー＋さざ波歪み）",
+      "core_principle": "アスファルトの水たまりにネオンや空を映り込ませ、実景より彩度を抑えた縦方向ブレ反射でドラマ性と地面の説得力を高める。",
+      "parameters": {
+        "reflection_alpha": "40-65%",
+        "vertical_blur": "subtle ripple",
+        "separate_layer": true
+      },
+      "paired_ng": "NG-030"
+    },
+    {
+      "id": "IL-PRO-018",
+      "domain": "background_world",
+      "name": "木漏れ日・ブラインド光（ゴボ照明）による室内ドラマチック明暗分割",
+      "core_principle": "平坦な室内背景を窓枠やブラインドの斜め光帯で切り裂き、光帯の中だけ高彩度・高ディテールにして主役スポットを作る。",
+      "parameters": {
+        "light_angle": "35-50 deg diagonal",
+        "shadow_color": "cool slate tint"
+      },
+      "paired_ng": "NG-030"
+    },
+    {
+      "id": "IL-PRO-019",
+      "domain": "background_world",
+      "name": "入道雲×電柱シルエットの夏アニメ王道スカイライン（下20%地平線）",
+      "core_principle": "地平線を下20%まで下げて画面の80%を巨大な立体入道雲に捧げ、手前の電柱・屋根を濃いシルエットで締める解放感構図。",
+      "parameters": {
+        "horizon_y": "80% from top",
+        "cloud_tiers": "3-step warm-light / cool-shadow"
+      },
+      "paired_ng": "NG-034"
+    },
+    {
+      "id": "IL-PRO-020",
+      "domain": "background_world",
+      "name": "手前シルエット額縁（フレーム・イン・フレーム：窓枠/鳥居/トンネル）",
+      "core_principle": "最前景に暗い窓枠や枝葉・アーチを配置して画面を額装し、中景の明るい主舞台へ視線を強制トンネル誘導する。",
+      "parameters": {
+        "fg_darkness": "L < 20%",
+        "fg_blur": "4-8px optional",
+        "frame_coverage": "15-25%"
+      },
+      "paired_ng": "NG-027"
+    },
+    {
+      "id": "IL-PRO-021",
+      "domain": "background_world",
+      "name": "建築ドローイング線画＋水彩ウォッシュ抜け感（余白滲み背景）",
+      "core_principle": "画面端までベタ塗りせず、中心の建築ディテールから外周へ向かって水彩の滲みと紙白へフェードアウトさせる上品な背景。",
+      "parameters": {
+        "edge_fade": "vignette to paper #F7F4EE",
+        "line_color": "#333A45"
+      },
+      "paired_ng": "NG-035"
+    },
+    {
+      "id": "IL-PRO-022",
+      "domain": "background_world",
+      "name": "SF/サイバー建築の脱AIルール：実在工業ディテール＋制限2色パレット",
+      "core_principle": "紫×シアンのAIサイバーテンプレを禁じ、コンクリート/鉄骨の工業質感＋霧の無彩色＋警告色1色（橙/赤）でリアリティを出す。",
+      "parameters": {
+        "palette": "neutral concrete 80% + 1 signal color 10%",
+        "ban": "purple-cyan neon"
+      },
+      "paired_ng": "NG-009"
+    },
+    {
+      "id": "IL-PRO-023",
+      "domain": "infographic_diagram",
+      "name": "印刷エディトリアル基準SVG図解（明ベース紙地＋3色統制＋等幅2px線）",
+      "core_principle": "ダークネオンや3D箱を捨て、白/オフホワイト紙地にチャコール線(2px)＋主色1＋アクセント1の3色だけで2秒理解を実現する。",
+      "parameters": {
+        "format": "svg_grouped",
+        "stroke": "2px uniform",
+        "colors": "<=3",
+        "bg": "#F9F8F6"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-024",
+      "domain": "infographic_diagram",
+      "name": "左→右パイプライン変換図（入力→処理→出力の3段等間隔＋パストリム接続）",
+      "core_principle": "複雑なデータや業務フローを3〜4ノードの水平パイプラインへ還元し、矢印パスを独立`<g id>`にしてAE/Remotionで線が伸びる演出に対応。",
+      "parameters": {
+        "nodes": "3-4 horizontal",
+        "arrow_group": "<g id='flow_arrows'>",
+        "min_gap": "24px"
+      },
+      "paired_ng": "NG-025"
+    },
+    {
+      "id": "IL-PRO-025",
+      "domain": "infographic_diagram",
+      "name": "主役数値48px+ × 補助単位16px の極端ジャンプ率KPIカード図解",
+      "core_principle": "図解内の最重要数値だけを極端に大きく(3倍以上)取り、単位やラベルを小さく添えてグラフなしでも結論を一撃伝達する。",
+      "parameters": {
+        "num_to_label_ratio": ">=3.0",
+        "tabular_nums": true,
+        "text_layer": "separate"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-026",
+      "domain": "infographic_diagram",
+      "name": "Before / After 2分割コントラスト比較図（左：低彩度問題 → 右：明快解決）",
+      "core_principle": "左右2分割で左側を低彩度グレー（または薄赤警告）、右側を主色アクセントで鮮明に対比させ、改善効果を一瞬で納得させる。",
+      "parameters": {
+        "split": "48% : 48% + 4% arrow",
+        "left_tone": "muted gray",
+        "right_tone": "brand primary"
+      },
+      "paired_ng": "NG-041"
+    },
+    {
+      "id": "IL-PRO-027",
+      "domain": "infographic_diagram",
+      "name": "3層アーキテクチャ積層スタック図（等間隔水平レイヤー＋左縦ラベル）",
+      "core_principle": "システム構成や概念階層を3〜4段の水平フラット層で積み上げ、左端に縦のフェーズ帯を添えて階層構造を迷いなく示す。",
+      "parameters": {
+        "layers": "3-4 stacked",
+        "radius": "4-6px uniform",
+        "shadow": "none"
+      },
+      "paired_ng": "NG-010"
+    },
+    {
+      "id": "IL-PRO-028",
+      "domain": "infographic_diagram",
+      "name": "タイムライン・ロードマップ水平軸（太軸1本＋節点ドット＋上下交互配置）",
+      "core_principle": "時系列の出来事を中央の水平1本軸に乗せ、上下交互に短ラベルを配置して情報衝突を防ぎつつ時間の流れを直感化する。",
+      "parameters": {
+        "axis_stroke": "3px",
+        "node_r": "6-8px",
+        "alternating": "top/bottom"
+      },
+      "paired_ng": "NG-025"
+    },
+    {
+      "id": "IL-PRO-029",
+      "domain": "infographic_diagram",
+      "name": "マトリクス2×2四象限ポジショニング図（右上主役ゾーン1点ハイライト）",
+      "core_principle": "2軸の交差で競合や概念を整理し、自社の勝ち筋である右上象限だけを淡色ティント＋アクセント点で強調する。",
+      "parameters": {
+        "axes": "2px dark",
+        "highlight_quadrant": "top-right tint 12%"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-030",
+      "domain": "infographic_diagram",
+      "name": "ベン図・重なり統合図（半透明乗算2〜3円＋中央交差部のみ高コントラスト）",
+      "core_principle": "2〜3要素の交差価値を示す際、枠線と極薄塗りの円を重ね、中央の交点だけ濃い色＋明確なラベルで結論を一点集中させる。",
+      "parameters": {
+        "circles": "2-3 max",
+        "fill_opacity": "0.14",
+        "intersection": "high contrast"
+      },
+      "paired_ng": "NG-010"
+    },
+    {
+      "id": "IL-PRO-031",
+      "domain": "infographic_diagram",
+      "name": "書棚・グリッド標本型（大量アイテムを規則的モザイクで可視化）",
+      "core_principle": "100冊・200件などの物量を単調な棒グラフにせず、色分けされた小さな矩形グリッド標本（IL-011型）として視覚的迫力に変える。",
+      "parameters": {
+        "unit_grid": "uniform matrix",
+        "highlight_subset": "1 accent color"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-032",
+      "domain": "infographic_diagram",
+      "name": "注釈コールアウト引き出し線図（対象図形＋水平折れ線＋端ドット）",
+      "core_principle": "製品やUIの構造説明では直接文字を被せず、対象点から45°→水平の細い引き出し線と端ドットで外側余白へラベルを逃がす。",
+      "parameters": {
+        "leader_angle": "45 deg then horizontal",
+        "dot_r": "3px",
+        "no_text_overlap": true
+      },
+      "paired_ng": "NG-025"
+    },
+    {
+      "id": "IL-PRO-033",
+      "domain": "motion_graphic",
+      "name": "スイスモダン大色面分割×タイポ共生グリッド（角丸ゼロ・1px罫線）",
+      "core_principle": "画面を黄金比/非対称グリッドで大胆なソリッド色面へ分割し、トラックマットワイプで次々と切り替わるCM/OP王道設計。",
+      "parameters": {
+        "format": "svg_grouped",
+        "radius": "0px",
+        "colors": "2-3 solid",
+        "motion": "track matte wipe"
+      },
+      "paired_ng": "NG-010"
+    },
+    {
+      "id": "IL-PRO-034",
+      "domain": "motion_graphic",
+      "name": "フェーズシフト（同形図形の1〜2fずらし反復リズム）",
+      "core_principle": "同一の幾何図形や帯を等間隔でずらして積層し、時間差(1〜2f)で波打たせるだけでプロ品質のモーショングラフィックを生む。",
+      "parameters": {
+        "copies": "4-8",
+        "stagger_frames": "1-2f @30fps",
+        "easing": "asymmetric whip-in"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-035",
+      "domain": "motion_graphic",
+      "name": "キネティック・タイポ×幾何シェイプ衝突（文字が図形を押し出す連動）",
+      "core_principle": "文字と図形を別々に動かさず、文字の出現に合わせて背景の帯や円が押し出される/反転する物理連動設計。",
+      "parameters": {
+        "interaction": "push / invert matte",
+        "font_weight": "800-900"
+      },
+      "paired_ng": "NG-007"
+    },
+    {
+      "id": "IL-PRO-036",
+      "domain": "motion_graphic",
+      "name": "ボールド単色図形モーフィング（円→三角→矩形のシームレス変態）",
+      "core_principle": "シーン転換をフェードで逃げず、前カットの主図形が次カットのアイコンや枠へ直接モーフィングするマッチカット設計。",
+      "parameters": {
+        "transition": "shape morph match-cut",
+        "motion_blur": "selective 180 deg"
+      },
+      "paired_ng": "NG-010"
+    },
+    {
+      "id": "IL-PRO-037",
+      "domain": "motion_graphic",
+      "name": "スプリットスクリーン2/3分割対比モーション（反対方向スライド進入）",
+      "core_principle": "画面を縦または横に2〜3分割し、各帯を反対方向から非対称イージングで噛み合わせてスピード感と情報整理を両立する。",
+      "parameters": {
+        "split": "2 or 3 bands",
+        "entry": "opposite vectors",
+        "easing": "IN 92 / OUT 10"
+      },
+      "paired_ng": "NG-011"
+    },
+    {
+      "id": "IL-PRO-038",
+      "domain": "motion_graphic",
+      "name": "アナログ紙目・フィルムグレイン最前面分離オーバーレイ（2〜4%質感）",
+      "core_principle": "ベクターの冷たさを消すため、紙目やフィルム粒状感を最前面の独立レイヤー（不透明度3〜6%・乗算/ソフトライト）で載せる。",
+      "parameters": {
+        "grain_opacity": "3-6%",
+        "fps_step": "8-12fps posterize time",
+        "baked": false
+      },
+      "paired_ng": "NG-012"
+    },
+    {
+      "id": "IL-PRO-039",
+      "domain": "motion_graphic",
+      "name": "建築グリッド補助線＋座標クロスヘア（+）の精密テクノロジー演出",
+      "core_principle": "光るネオン線の代わりに、不透明度8〜12%の極細1pxグリッドと四隅の極小クロスヘア(+)だけで最先端の精密感を演出する。",
+      "parameters": {
+        "grid_opacity": "0.08-0.12",
+        "crosshair_size": "8-12px",
+        "no_neon_glow": true
+      },
+      "paired_ng": "NG-009"
+    },
+    {
+      "id": "IL-PRO-040",
+      "domain": "motion_graphic",
+      "name": "斜め断層ワイプ（60〜70°スライス）による高エネルギー場面転換",
+      "core_principle": "垂直/水平ワイプではなく60〜70°の急角度斜線スライスで色面と写真を切り替え、CM・スポーツ・テック映像に勢いを与える。",
+      "parameters": {
+        "slice_angle": "60-70 deg",
+        "duration_frames": "8-14f"
+      },
+      "paired_ng": "NG-010"
+    },
+    {
+      "id": "IL-PRO-041",
+      "domain": "motion_graphic",
+      "name": "リピートパターン・タイポ帯マーキー（背景層30%低コントラスト流し）",
+      "core_principle": "主役の背後に極大タイポや幾何マークの帯を低コントラスト（不透明度8〜15%）で定速流しし、画面の密度と速度感を底上げする。",
+      "parameters": {
+        "bg_marquee_opacity": "0.08-0.15",
+        "direction": "horizontal or -12 deg"
+      },
+      "paired_ng": "NG-027"
+    },
+    {
+      "id": "IL-PRO-042",
+      "domain": "motion_graphic",
+      "name": "カード展開＆スポットライト隔離（複数要素→1点拡大フォーカストランジション）",
+      "core_principle": "一覧の複数カードから注目1枚だけを残して他を縮小・減光し、解説画面へシームレスに繋ぐ説明動画の王道演出。",
+      "parameters": {
+        "dim_others": "opacity 0.18",
+        "focus_scale": "1.0 -> 1.35"
+      },
+      "paired_ng": "NG-025"
+    },
+    {
+      "id": "IL-PRO-043",
+      "domain": "brand_icon_ui",
+      "name": "統一24/32pxグリッド×等幅ストローク(2px)×共通角丸アイコンセット",
+      "core_principle": "アイコン群は必ず共通グリッド・固定線幅(2px)・統一端キャップ(round/square)・光学重心補正で揃え、ブランド一体感を作る。",
+      "parameters": {
+        "grid": "24px or 32px",
+        "stroke": "2px",
+        "optical_padding": "2px"
+      },
+      "paired_ng": "NG-040"
+    },
+    {
+      "id": "IL-PRO-044",
+      "domain": "brand_icon_ui",
+      "name": "30°厳密アイソメトリック等角投影パーツ（3面明度階段：天面明・左中・右暗）",
+      "core_principle": "等角投影イラストは全要素を正確に30°軸で揃え、天面(100%)・左面(80%)・右面(60%)の3段階明度ルールで影なしでも立体化する。",
+      "parameters": {
+        "iso_angle": "30 deg",
+        "face_lum": "top 100% / left 80% / right 60%",
+        "format": "svg_grouped"
+      },
+      "paired_ng": "NG-040"
+    },
+    {
+      "id": "IL-PRO-045",
+      "domain": "brand_icon_ui",
+      "name": "デュオトーン2色構造アイコン（主線チャコール＋淡色ティント面ずらし）",
+      "core_principle": "単調なモノクロ線画から一歩抜きん出るため、主線の内側にブランド色の淡いティント面をわずかにオフセット配置して洗練させる。",
+      "parameters": {
+        "stroke": "#1E293B",
+        "tint_offset": "2-3px",
+        "tint_opacity": "0.22"
+      },
+      "paired_ng": "NG-012"
+    },
+    {
+      "id": "IL-PRO-046",
+      "domain": "brand_icon_ui",
+      "name": "幾何学ミニマル・シンボルマーク（16pxファビコン縮小でも潰れない3パーツ以内）",
+      "core_principle": "ロゴやブランド記号は基本図形3パーツ以内で構成し、16×16pxまで縮小しても識別できる極限の単純さと独自性を確保する。",
+      "parameters": {
+        "max_primitives": 3,
+        "min_test_size": "16x16px",
+        "mono_test": "100% black PASS"
+      },
+      "paired_ng": "NG-026"
+    },
+    {
+      "id": "IL-PRO-047",
+      "domain": "brand_icon_ui",
+      "name": "工業製品・オーディオ機器のフラット正面図（ブラウントーン×1点差し色ノブ）",
+      "core_principle": "ガジェット・道具系イラスト（IL-010型）では正面フラット図に精密な目盛りと1点だけの差し色ノブ/LEDを配して所有欲を刺激する。",
+      "parameters": {
+        "view": "orthographic front",
+        "palette": "matte neutral + 1 signal accent"
+      },
+      "paired_ng": "NG-012"
+    },
+    {
+      "id": "IL-PRO-048",
+      "domain": "brand_icon_ui",
+      "name": "UIマイクロイラスト（エンプティステート・完了画面用の2色スポット図解）",
+      "core_principle": "アプリの空状態や成功画面には重い写真を使わず、背景に溶ける2色＋極細線の軽やかなスポットイラスト（幅120〜200px）を配する。",
+      "parameters": {
+        "size": "120-200px",
+        "colors": "neutral + 1 brand color",
+        "format": "svg_grouped"
+      },
+      "paired_ng": "NG-021"
+    },
+    {
+      "id": "IL-PRO-049",
+      "domain": "brand_icon_ui",
+      "name": "バッジ・エンブレム・スタンプ設計（二重円＋上下カーブ文字＋中央1記号）",
+      "core_principle": "認証マークやシリーズ印は二重円リングと中央1記号に絞り、要素を詰め込まずに縮小耐性と公式感を両立する。",
+      "parameters": {
+        "rings": "2 max",
+        "center_icon": "1 bold glyph",
+        "min_size": "48px"
+      },
+      "paired_ng": "NG-040"
+    },
+    {
+      "id": "IL-PRO-050",
+      "domain": "brand_icon_ui",
+      "name": "パーツ分解・エクスプローデッドビュー（30°軸に沿った部品展開図）",
+      "core_principle": "製品やシステムの内部構造を30°等角軸に沿って等間隔に浮遊展開し、各パーツを`<g id>`分離して組み立てアニメーション可能にする。",
+      "parameters": {
+        "explode_axis": "vertical or 30 deg",
+        "layers": "each component in <g id>"
+      },
+      "paired_ng": "NG-007"
+    }
+  ]
+}
