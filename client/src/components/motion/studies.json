@@ -1,5 +1,5 @@
 {
- "version": 43,
+ "version": 45,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1167,6 +1167,62 @@
       "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
      },
      "webp": "80fb1f730222829ca83c78e92f173117b0a0a69cc09d1208ae921c1adc5f9815"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "inout",
+   "title": "IN → OUT　原因と結果を円の大小で分ける",
+   "tags": "IN OUT 原因 結果 概念図 オーバーシュート ポップイン combo.p3a.10 T520 C462",
+   "cues": [
+    0,
+    26,
+    27,
+    32,
+    38,
+    40,
+    45,
+    50,
+    74
+   ],
+   "tech": "tech.overshoot_pop_in",
+   "template": "旧版は30fps・60コマのオーバーシュート・ポップイン。今回は30fps・75コマ（2.500秒）。INとOUTの文字を固定し、F38で目標を8ポイント越えて戻る右円の最終倍率G（145%強調 vs 100%等径）のみ変更。NOT TO SCALEを常時表示。",
+   "notes": "結果OUTの円を100→153→145%へ弾み着地させるT520は、小画面でも結果強調の階層が一目で伝わる。概念図限定＋NOT TO SCALE推奨。実測数値・売上・比率のグラフでは面積拡大が誤認を招くため等径（C462）または別表現を使う。人間の誤認率・選好は未実測。",
+   "rows": [
+    {
+     "id": "T520",
+     "label": "結果を強調",
+     "txt": "右円OUTが100%から153%へ大きく弾み、145%で定着する概念強調案（NOT TO SCALE常時表示）。",
+     "params": {
+      "inout_mode": "emphasis",
+      "G": 145,
+      "peak": 153,
+      "peak_frame": 38
+     },
+     "sources": {
+      "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
+     },
+     "webp": "8281495f3ef093b06f2cabbfdcca00761dbbf8d5ac5139ca98e46462b3ce9e7e"
+    },
+    {
+     "id": "C462",
+     "label": "等径に戻す",
+     "txt": "右円OUTが100%から108%へ微脈動したのち100%の等径へ戻る中立対照作例。",
+     "params": {
+      "inout_mode": "equal",
+      "G": 100,
+      "peak": 108,
+      "peak_frame": 38
+     },
+     "sources": {
+      "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
+     },
+     "webp": "a7baa11a3b8b10d814213c0c735c7defe802a1993231ec5bd7d07eb566e4393e"
     }
    ],
    "fpsNum": 30,

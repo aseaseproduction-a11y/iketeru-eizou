@@ -1,3 +1,4 @@
+import {inoutStudy, inoutDeck, InOutPanel} from "./InOutPanel";
 import {threadStudy, threadDeck, ThreadPanel} from "./ThreadPanel";
 import {flipStudy, flipDeck, FlipSidePanel} from "./FlipSidePanel";
 import {doneStudy, doneDeck, DonePanel} from "./DonePanel";
@@ -611,13 +612,13 @@ export default function MotionDetailModal({
   const harbor=card?.id==="tech.cam_rack_focus_dof";
   const isVault=card?.id===vault.tech;
   const isOrchard=card?.id===orchard.tech;
-  const isSilk=card?.id===silk.tech; const isDrift=card?.id===drift.tech; const isPress=card?.id===press.tech; const isDart=card?.id===dart.tech; const isThread=card?.id===threadStudy.tech;const isFlip=card?.id===flipStudy.tech;const isDone=card?.id===doneStudy.tech;const isTransit=card?.id===transit.tech;const isEcho=card?.id===echo.tech;const isConverge=card?.id===converge.tech;const customDeck=isThread || isFlip || isDone || isTransit || isEcho || isConverge || isVault || isOrchard || isSilk || isDrift || isPress || isDart;
-  const activeDeck=isThread?threadDeck:isFlip?flipDeck:isDone?doneDeck:isTransit?transitDeck:isEcho?echoDeck:isConverge?convergeDeck:isDart?dartDeck:isPress?pressDeck:isDrift?driftDeck:isSilk?silkDeck:isOrchard?orchardDeck:deck;
+  const isSilk=card?.id===silk.tech; const isDrift=card?.id===drift.tech; const isPress=card?.id===press.tech; const isDart=card?.id===dart.tech; const isInOut=card?.id===inoutStudy.tech;const isThread=card?.id===threadStudy.tech;const isFlip=card?.id===flipStudy.tech;const isDone=card?.id===doneStudy.tech;const isTransit=card?.id===transit.tech;const isEcho=card?.id===echo.tech;const isConverge=card?.id===converge.tech;const customDeck=isInOut || isThread || isFlip || isDone || isTransit || isEcho || isConverge || isVault || isOrchard || isSilk || isDrift || isPress || isDart;
+  const activeDeck=isInOut?inoutDeck:isThread?threadDeck:isFlip?flipDeck:isDone?doneDeck:isTransit?transitDeck:isEcho?echoDeck:isConverge?convergeDeck:isDart?dartDeck:isPress?pressDeck:isDrift?driftDeck:isSilk?silkDeck:isOrchard?orchardDeck:deck;
   const useDeck=customDeck && !legacyMode;
   const rate=useDeck?activeDeck.fps:PREVIEW_FPS;
   const count=useDeck?activeDeck.count:PREVIEW_TOTAL_FRAMES;
   const last=count-1;
-  const hit = isThread ? "C517" : isFlip ? "C575" : isDone ? "M676" : isTransit ? "F794" : isEcho ? "Z514" : isConverge ? "B934" : isDart ? "B430" : isPress ? "D766" : isDrift ? "A757" : isSilk ? "Y278" : isOrchard ? "S423" : isVault ? "T204" : harbor ? "harbor" : card?.id === "tech.impact_punch" ? "punch" : card?.id === "tech.shake_hit" ? "shake" : undefined;
+  const hit = isInOut ? "T520" : isThread ? "C517" : isFlip ? "C575" : isDone ? "M676" : isTransit ? "F794" : isEcho ? "Z514" : isConverge ? "B934" : isDart ? "B430" : isPress ? "D766" : isDrift ? "A757" : isSilk ? "Y278" : isOrchard ? "S423" : isVault ? "T204" : harbor ? "harbor" : card?.id === "tech.impact_punch" ? "punch" : card?.id === "tech.shake_hit" ? "shake" : undefined;
   const isForma = letter === "forma";
   const initial = isForma ? 18.5 : 3;
   const [adjust, tune] = useState<number | null>(null);
@@ -732,7 +733,7 @@ export default function MotionDetailModal({
 
   // Manual frame drives both renderers. A new replay begins only after an explicit action.
   const inPair = !!hit;
-  const status = useImpactReady(inPair,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread);
+  const status = useImpactReady(inPair,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut);
   const [restart, bump] = useState(0);
   useEffect(() => {
     if (status!=="ready" || !inPair || !playing || manualFrame !== null) return;
@@ -895,7 +896,7 @@ export default function MotionDetailModal({
                   dragRef.current.active = false;
                 }}
               >
-                {(harbor || customDeck) && !legacyMode ? <MotionPreviewCanvas key={status} techniqueId={card.id} letter={isThread?"C517":isFlip?"C575":isDone?"M676":isTransit?"F794":isEcho?"Z514":isConverge?"B934":isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":"harbor"} playing={false} manualFrame={displayFrame}/> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
+                {(harbor || customDeck) && !legacyMode ? <MotionPreviewCanvas key={status} techniqueId={card.id} letter={isInOut?"T520":isThread?"C517":isFlip?"C575":isDone?"M676":isTransit?"F794":isEcho?"Z514":isConverge?"B934":isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":"harbor"} playing={false} manualFrame={displayFrame}/> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
                   <ExtendedDomainCanvas key={card.id}
                     legacy={legacyMode} displayBits={bits}
                     techniqueId={card.id}
@@ -963,6 +964,9 @@ export default function MotionDetailModal({
               )}
               </div>
 
+              {isInOut && <InOutPanel close={onClose} legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
+                swap={()=>{freezeAt(Math.min(displayFrame,PREVIEW_TOTAL_FRAMES-1));setStageLayout("camera");showLegacy(!legacyMode)}}
+                replay={()=>{setSpeed(1);playOnce(true)}}/>}
               {isThread && <ThreadPanel close={onClose} legacy={legacyMode} at={displayFrame} ready={status} seek={freezeAt}
                 swap={()=>{freezeAt(Math.min(displayFrame,PREVIEW_TOTAL_FRAMES-1));setStageLayout("camera");showLegacy(!legacyMode)}}
                 replay={()=>{setSpeed(1);playOnce(true)}}/>}

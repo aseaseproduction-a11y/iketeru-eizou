@@ -8,6 +8,7 @@ const VERIFIED_WEBP_MAP: Record<string, string> = {
   "combo.p3a.18": "tech.number_count_up",
   "combo.p2s.10": "tech.light_duotone_cross",
   "combo.p3a.04": "tech.panel_expand",
+  "combo.p3a.10": "tech.overshoot_pop_in",
 };
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));
