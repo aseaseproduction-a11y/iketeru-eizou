@@ -1,5 +1,5 @@
 {
- "version": 55,
+ "version": 57,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1510,6 +1510,65 @@
       "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
      },
      "webp": "c095e4ba52710b551082c04b74860724853f4ed5a3b8aa90bdc5778223cdfce9"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "relay",
+   "title": "RELAY　場面をまたぐ2コマの信号ずれ",
+   "tags": "RELAY グリッチヒット 局所変位 信号 配信 章扉 combo.b1.03 J345 Z881",
+   "cues": [
+    0,
+    19,
+    24,
+    25,
+    26,
+    27,
+    32,
+    40,
+    48,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.glitch_hit",
+   "template": "旧版は30fps・60コマのグリッチヒット。今回は30fps・75コマ（2.500秒）。5本縦棒が左移動しながらF26で金右下がり→ミント右上がりへ切り替わる瞬間、中央32px帯だけを2コマ（F25右6px・F26左6px・F27復帰）ずらす案と変位なし案を比較。F50〜74は静止。",
+   "notes": "カット境界を跨ぐ2コマだけ中央帯が鋭く振れて即復帰するJ345は、外側の括弧が不動のため意図的な配信章扉・信号切替演出として強いキレがあり、終端48コマの判読性も損なわない。静かな説明映像では変位なしのZ881を選択。複数人の知覚・選好は未実測。",
+   "rows": [
+    {
+     "id": "J345",
+     "label": "2コマの信号ずれ",
+     "txt": "中央32px帯だけをF25で右6px、F26で左6pxずらし、F27で即復帰する代表デモ。",
+     "params": {
+      "relay_mode": "hit",
+      "enableHit": true,
+      "cut": 26,
+      "frames_shifted": 2
+     },
+     "sources": {
+      "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
+     },
+     "webp": "0416a62899a1cb2b4c0336d577581a5ed088fecbbff260b01f44c4ca00c97c47"
+    },
+    {
+     "id": "Z881",
+     "label": "ずれなし",
+     "txt": "同じ横移動と色・傾き切替から2コマの局所変位だけを抜いたクリーン比較対照。",
+     "params": {
+      "relay_mode": "clean",
+      "enableHit": false,
+      "cut": 26,
+      "frames_shifted": 0
+     },
+     "sources": {
+      "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
+     },
+     "webp": "5f8505e60ffa18af49924e04fa030dde0079e7c6fa6da4f502481e21b2ddaf2b"
     }
    ],
    "fpsNum": 30,
