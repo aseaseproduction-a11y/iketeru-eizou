@@ -1,11 +1,11 @@
 {
-  "schema_version": "4.3",
+  "schema_version": "5.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22T17:41:15+09:00",
+  "updated_at": "2026-12-22T20:40:45+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v4.3: デザインハンドブック（レイアウト/フォント/配色/写真）・実務マニュアル（DRM/バナー/LP/Web/DTP/ロゴ/スライド）・実務ノート知見を完全匿名化して統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準23技法（DT-PRO-001〜023）＋AIアンチパターン24件（DAP-001〜024）＋実測28事例。",
+  "note": "v5.0: Wave 5（工業UI/出版3D/データ記事/ライブUI/日本語80px純白SaaS/スライドパレード：目視確認済み無遮蔽6事例）を6軸解剖・統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準29技法（DT-PRO-001〜029）＋AIアンチパターン30件（DAP-001〜030）＋実測34事例。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -701,6 +701,171 @@
         "Presentation_Slide",
         "Video_Telop"
       ]
+    },
+    {
+      "id": "DT-PRO-024",
+      "name": "インダストリアル計器ヘッダー×1px均等マットグリッド＆隅番地タイポ",
+      "category": "ui_product",
+      "score_lift_hypothesis": "64 -> 96（工業デザインUI実測）",
+      "paired_anti_pattern": "DAP-025",
+      "evidence_cases": [
+        "PRO-HW-001"
+      ],
+      "core_principle": "上端15%を純黒(#0F0F0F)＋極細線図アイコンの計器盤ヘッダーで引き締め、下85%を無彩色マットグレー(#DBDADD)の1px実線均等グリッドに分割。各セル右上隅に極小連番(1,2,3...)だけを配し、角丸・影・有彩色を完全排除してプロダクト造形そのものを主役化する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-HW-001": {
+            "visual_png": "lum=166.3, dom=#DBDADD(26.2%)/#D8D8DB(21.6%)/#0F0F0F(21.4%), sha16=93c9d3b0eff01528"
+          }
+        },
+        "recommended_proposal": {
+          "surface_split": "上端15%=#0F0F0F計器バー / 下85%=#DBDADD 1px分割4列グリッド（border-radius:0, box-shadow:none）",
+          "cell_meta": "右上隅10〜11pxサンセリフ連番のみ配置"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP",
+        "Brand_Catalog"
+      ]
+    },
+    {
+      "id": "DT-PRO-025",
+      "name": "アーカイブ暗幕×斜体セリフ帯ティッカー×3Dプロダクト浮遊額装",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "63 -> 95（出版・ブランド展示実測）",
+      "paired_anti_pattern": "DAP-026",
+      "evidence_cases": [
+        "PRO-EDT-001"
+      ],
+      "core_principle": "深い無彩色ダーク(#12120F)の上端に極小等幅メタ([ NEW & FEATURED ])＋特大イタリック・セリフ体の横帯タイトルを流し、中央の大判風景額縁の中に主役プロダクト（書籍・パッケージ等）を3Dパースで堂々と浮遊させ、下端も極小等幅アクション([+])で挟み込む美術館カタログ構成。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-EDT-001": {
+            "visual_png": "lum=95.0, dom=#12120F(21.0%)/#5D524A(17.8%)/#766F69(16.9%), sha16=9ea1f7038d5099b6"
+          }
+        },
+        "recommended_proposal": {
+          "type_pair": "極小等幅UPPERCASE([ META ]) × 特大イタリック・セリフ帯",
+          "stage_ratio": "上下メタ帯各8〜10% / 中央ワイド額縁80%＋3D主役中央浮遊"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-026",
+      "name": "発刊番号ヘッダー×高彩度1色額縁マットカード（データ記事・スライド目次）",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "62 -> 94（ビジュアルエッセイ実測）",
+      "paired_anti_pattern": "DAP-027",
+      "evidence_cases": [
+        "PRO-DVZ-001"
+      ],
+      "core_principle": "純白(#FFFFFF 56%+)の紙面上に3列カードを並べ、各カード上端に『1px罫線＋左：丸囲み号数(#230)＋右：大文字日付(DEC 2026)』を反復配置。各サムネはカード固有の高彩度1色太マット枠（ピンク・深紅・コバルト等）で白地図解を額装し、下に短見出し＋2行要約を置く。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-DVZ-001": {
+            "visual_png": "lum=222.6, dom=#FFFFFF(56.1%)/#957388(18.8%)/#DFE1DD(11.2%), sha16=e12b9219316826e4"
+          }
+        },
+        "recommended_proposal": {
+          "card_anatomy": "1px top rule → [#号数ピル | DATE] → 高彩度1色太マット枠(16〜24px)内ビジュアル → 太見出し＋2行要約",
+          "canvas_ratio": "純白背景55%以上を保ち、彩度はカードマット枠のみに集中"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Web_LP",
+        "UI_Product"
+      ]
+    },
+    {
+      "id": "DT-PRO-027",
+      "name": "純黒ボイド×極限マイナス字間Medium見出し×下端ライブ入力カーソルUI",
+      "category": "ui_product",
+      "score_lift_hypothesis": "65 -> 96（次世代ツールUI実測）",
+      "paired_anti_pattern": "DAP-028",
+      "evidence_cases": [
+        "PRO-UI-006"
+      ],
+      "core_principle": "純黒(#000000 49%)空間に太すぎないMedium(w:500)かつ極限詰め(54px / lh 1.0 / ls -2.16px / jump 3.86)の2行左揃え見出し＋純白ピルCTAを置き、画面下端から発光ブルー背景＋特大タイピングカーソル(|)付きの生操作キャンバスをせり上がらせて『動く製品』を0.5秒で体感させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-006": {
+            "dom_css": "h1=54px, lh=1.0, ls=-2.16px, w=500, body=14px, jump=3.86",
+            "visual_png": "lum=27.6, dom=#000000(49.2%)/#1F2162(21.4%), sha16=505d3a9a93fcbf96"
+          }
+        },
+        "recommended_proposal": {
+          "headline_spec": "font-weight:500, line-height:1.0, letter-spacing:-0.04em, jump>=3.5",
+          "bottom_stage": "下端30%に発光アクセント＋ライブ入力カーソル付き実UIを断ち切り配置"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP",
+        "Video_Telop"
+      ]
+    },
+    {
+      "id": "DT-PRO-028",
+      "name": "純白75%余白×80px日本語Medium極大見出し(lh 1.0)×下端ブラウザ窓覗き込み",
+      "category": "web_lp",
+      "score_lift_hypothesis": "64 -> 95（日本語SaaS FV実測）",
+      "paired_anti_pattern": "DAP-029",
+      "evidence_cases": [
+        "PRO-UI-007"
+      ],
+      "core_principle": "日本語SaaS・ツールFVで画面の75%以上を純白(#FFFFFF)で解放し、中央に80px・lh 1.0・w:500（極太に頼らずサイズで圧倒）の2行日本語見出し＋1行サブ＋純黒ピルCTAを配置。下端に実プロダクトのブラウザ窓を穏やかな自然色フレーム越しに覗かせて知的さと親しみやすさを両立する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-007": {
+            "dom_css": "h1=80px, lh=1.0, w=500 (日本語2行)",
+            "visual_png": "lum=234.8, dom=#FFFFFF(75.7%)/#617B63(10.9%), sha16=f4899c8ce48e2734"
+          }
+        },
+        "recommended_proposal": {
+          "jp_hero_spec": "純白背景>=70%, 日本語H1 64〜80px / lh 1.0〜1.08 / w:500〜600, CTA純黒ピル1点",
+          "product_peek": "下端25〜30%に実画面ブラウザ窓を配置（説明イラスト禁止）"
+        }
+      },
+      "transferable_domains": [
+        "Web_LP",
+        "UI_Product",
+        "Presentation_Slide"
+      ]
+    },
+    {
+      "id": "DT-PRO-029",
+      "name": "単色深海キャンバス×白ピル1点CTA×下端4枚実作例スライド横帯パレード",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "62 -> 95（クリエイティブツールFV実測）",
+      "paired_anti_pattern": "DAP-030",
+      "evidence_cases": [
+        "PRO-SLD-002"
+      ],
+      "core_principle": "制作ツール・スライド・クリエイティブサービスのFVでは機能説明を並べる代わりに、上70%を深い単色ブルー(#0839B9→#042970)＋72px(lh 1.0 / jump 4.0)白見出し＋純白ピルCTA1点に絞り、下30%をテイストの異なる4枚の実作例スライド（写真・人物・引用・巨大数値73%）の横並びパレードで埋めて出力の幅と品質を一撃証明する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-SLD-002": {
+            "dom_css": "h1=72px, lh=1.0, w=600, body=18px, jump=4.0",
+            "visual_png": "lum=106.6, dom=#0839B9(24.3%)/#042970(23.8%), sha16=3145830e7c8ae6d5"
+          }
+        },
+        "recommended_proposal": {
+          "upper_70": "単色深海背景＋72px白見出し(lh 1.0)＋純白ピルCTA1点",
+          "lower_30": "異テイスト4枚の実作例カード横帯（写真・人物・引用・KPI数値）"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Web_LP",
+        "Web_Banner"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -847,6 +1012,42 @@
       "name": "『14pt文字ぎっしり均質スライド＆外部アイコン崩壊』読ませる気ゼロ資料病",
       "symptom": "全ページ同じ密度の細かい文字（12〜16pt）を詰め込み緩急がなく、標準アイコン未変換やGoogleスライド変換で本番環境にて文字ズレ・アイコン消失が起きる。",
       "fix_recipe": "DT-PRO-023"
+    },
+    {
+      "id": "DAP-025",
+      "name": "『角丸カード×ドロップシャドウ×グラデ背景』の量産ECモック病",
+      "symptom": "工業製品や高精細プロダクトを凡庸な角丸白カード＋薄いドロップシャドウ＋青CTAで並べ、製品本来の造形美と精密さを殺す。",
+      "fix_recipe": "DT-PRO-024"
+    },
+    {
+      "id": "DAP-026",
+      "name": "『白背景切り抜き商品＋ゴシック箇条書き』の事務的カタログ病",
+      "symptom": "書籍やブランド商品を白背景の左写真・右箇条書きスペック表で並べるだけで、世界観や所有欲を生む額装演出が皆無。",
+      "fix_recipe": "DT-PRO-025"
+    },
+    {
+      "id": "DAP-027",
+      "name": "『無個性グレー枠×均質サムネ一覧』のデータベース表病",
+      "symptom": "記事やスライド一覧を全部同じ薄いグレー枠と均質比率で並べ、視線の引っかかりや『めくりたくなる雑誌感』がゼロ。",
+      "fix_recipe": "DT-PRO-026"
+    },
+    {
+      "id": "DAP-028",
+      "name": "『抽象イラスト並置×静止モックアップ』の汎用SaaS LP病",
+      "symptom": "ダーク背景に紫グラデ球体と概念イラスト3列を並べるだけで、実際のプロダクト操作感やライブ感が1ミリも伝わらない。",
+      "fix_recipe": "DT-PRO-027"
+    },
+    {
+      "id": "DAP-029",
+      "name": "『和文36px控えめ見出し＋青グラデ＋装飾バッジ乱立』の量産法人SaaS病",
+      "symptom": "日本語FVの見出しを36〜44pxに縮めて装飾要素を増やしすぎ、余白の品格もメッセージの迫力も失う。",
+      "fix_recipe": "DT-PRO-028"
+    },
+    {
+      "id": "DAP-030",
+      "name": "『機能アイコン一覧だけで実作例を見せない』空疎ツール紹介病",
+      "symptom": "クリエイティブツールや制作サービスのFVで『高速・簡単・高品質』のアイコン3列を並べ、肝心の完成アウトプット品質を見せない。",
+      "fix_recipe": "DT-PRO-029"
     }
   ],
   "dissected_cases": [
@@ -2271,6 +2472,318 @@
         "Video_Telop",
         "Web_Banner"
       ]
+    },
+    {
+      "case_id": "PRO-HW-001",
+      "title": "Teenage Engineering",
+      "url": "https://teenage.engineering/",
+      "source_gallery": "Wave 5: Industrial Hardware UI",
+      "domain_category": "ui_product",
+      "png_sha256_16": "93c9d3b0eff01528",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "teenage engineering",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "h1_font": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 22,
+          "body_bg_css": "rgb(0, 0, 0)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 166.3,
+          "dominant_colors": [
+            {
+              "hex": "#DBDADD",
+              "pct": 26.2
+            },
+            {
+              "hex": "#D8D8DB",
+              "pct": 21.6
+            },
+            {
+              "hex": "#0F0F0F",
+              "pct": 21.4
+            },
+            {
+              "hex": "#B0B0B3",
+              "pct": 12.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "上端15%の純黒計器盤ヘッダー(#0F0F0F)と下85%のマットグレー(#DBDADD)1px均等4列3Dレリーフグリッドの極端な明暗対比。",
+        "type_and_scale_engineering": "極小サンセリフとセル右上隅の連番数字(1,2,3,4...)のみ。装飾的なH1を排し、プロダクト造形とグリッド番地で語る。",
+        "color_and_surface_architecture": "無彩色3層(#DBDADD 26.2% / #D8D8DB 21.6% / #0F0F0F 21.4%、平均輝度166.3)。有彩色ゼロで工業製品の立体陰影を最大化。",
+        "grid_and_whitespace_mechanics": "1px実線で厳密分割された4列グリッド。角丸・ドロップシャドウを完全排除し、設計図面のような緊張感を維持。",
+        "signature_pro_move": "インダストリアル計器ヘッダー×1px均等マットグリッド×隅番地タイポ（DT-PRO-024）。",
+        "why_ai_fails_to_reproduce": "AIは商品一覧を自動で角丸カード＋影＋青CTA＋大きめ見出しにしてしまい、無彩色1px図面グリッドの禁欲さに到達できない。"
+      }
+    },
+    {
+      "case_id": "PRO-EDT-001",
+      "title": "Stripe Press",
+      "url": "https://press.stripe.com/",
+      "source_gallery": "Wave 5: Editorial Publishing",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "9ea1f7038d5099b6",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Stripe Press",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "h1_font": null,
+          "body_size_px": 16,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0,
+          "body_bg_css": "rgb(0, 0, 0)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 95.0,
+          "dominant_colors": [
+            {
+              "hex": "#12120F",
+              "pct": 21.0
+            },
+            {
+              "hex": "#5D524A",
+              "pct": 17.8
+            },
+            {
+              "hex": "#766F69",
+              "pct": 16.9
+            },
+            {
+              "hex": "#969497",
+              "pct": 15.7
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "深い無彩色ダーク(#12120F)の上端に流れる大判イタリック・セリフ書名帯と、中央風景額縁内に浮遊する3Dハードカバー書籍。",
+        "type_and_scale_engineering": "極小等幅メタ([ NEW & FEATURED RELEASES ] / OPEN BOOK [+])と優雅なイタリック・セリフ体の異質ペアリング。",
+        "color_and_surface_architecture": "暗幕ベース(#12120F 21.0%)＋風景の低彩度アースカラー(#5D524A 17.8% / #766F69 16.9%、平均輝度95.0)で書籍の質感を引き立てる。",
+        "grid_and_whitespace_mechanics": "上下を極細メタデータバーで挟み、中央のワイド額縁1点に視線を完全集中させる美術館カタログ構図。",
+        "signature_pro_move": "アーカイブ暗幕×斜体セリフ帯ティッカー×3Dプロダクト浮遊構図（DT-PRO-025）。",
+        "why_ai_fails_to_reproduce": "AIは書籍・商品紹介を白背景の左写真・右箇条書きの事務カタログにしてしまい、物語性のある額装演出が作れない。"
+      }
+    },
+    {
+      "case_id": "PRO-DVZ-001",
+      "title": "The Pudding",
+      "url": "https://pudding.cool/",
+      "source_gallery": "Wave 5: Visual Essays / Data Storytelling",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "e12b9219316826e4",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "The Pudding",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "h1_font": null,
+          "body_size_px": 16,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0,
+          "body_bg_css": "rgb(255, 255, 255)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 222.6,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 56.1
+            },
+            {
+              "hex": "#957388",
+              "pct": 18.8
+            },
+            {
+              "hex": "#DFE1DD",
+              "pct": 11.2
+            },
+            {
+              "hex": "#F9F7F6",
+              "pct": 10.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白(#FFFFFF 56.1%)紙面に並ぶ3列カードの『高彩度1色太マット額縁（ピンク・深紅・コバルト）』と上端の号数(#230)・日付ヘッダー。",
+        "type_and_scale_engineering": "小文字太見出し＋極小丸囲み号数＋大文字日付＋2行要約の4段リズムで雑誌目次のような可読性を構築。",
+        "color_and_surface_architecture": "白紙56.1%を土台に、各カード固有の1色マット枠だけで強い彩度コントラストを生む（平均輝度222.6）。",
+        "grid_and_whitespace_mechanics": "上端1px罫線＋左右メタ＋正方形近傍の額装ビジュアル＋下端2行テキストの厳格な3列反復グリッド。",
+        "signature_pro_move": "発刊番号ヘッダー×高彩度1色額縁マットカード（DT-PRO-026）。",
+        "why_ai_fails_to_reproduce": "AIは記事一覧を薄いグレー枠＋角丸＋均質写真で出力し、各記事を主役化するカラーマット額装や号数メタを設計しない。"
+      }
+    },
+    {
+      "case_id": "PRO-UI-006",
+      "title": "Framer",
+      "url": "https://www.framer.com/",
+      "source_gallery": "Wave 5: Interactive Canvas Product UI",
+      "domain_category": "ui_product",
+      "png_sha256_16": "505d3a9a93fcbf96",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Framer: Free website builder and AI design agent",
+          "h1_text": "Framer is the pro website builder with a world-class design agent",
+          "h1_size_px": 54,
+          "h1_line_height_ratio": 1,
+          "h1_letter_spacing": "-2.16px",
+          "h1_weight": "500",
+          "h1_font": "\"GT Walsheim Medium\", \"GT Walsheim Medium Placeholder\", sans-serif",
+          "body_size_px": 14,
+          "jump_ratio": 3.86,
+          "nav_links_in_vp": 13,
+          "body_bg_css": "rgb(0, 0, 0)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 27.6,
+          "dominant_colors": [
+            {
+              "hex": "#000000",
+              "pct": 49.2
+            },
+            {
+              "hex": "#1F2162",
+              "pct": 21.4
+            },
+            {
+              "hex": "#000034",
+              "pct": 9.6
+            },
+            {
+              "hex": "#7D83A6",
+              "pct": 8.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒(#000000 49.2%)ボイドに浮かぶ極限詰め見出しと、下端からせり上がる発光ブルーのライブ入力カーソルUI。",
+        "type_and_scale_engineering": "H1 54px / lh 1.0 / ls -2.16px / w:500 vs 本文14px（ジャンプ率3.86）。太すぎないMediumウェイト×極限マイナス字間で現代的精密感を演出。",
+        "color_and_surface_architecture": "純黒49.2%＋深紺発光(#1F2162 21.4% / #000034 9.6%、平均輝度27.6)に純白ピルCTA1点だけを点す。",
+        "grid_and_whitespace_mechanics": "左揃え見出しブロックの下に十分な黒余白を取り、下端30%を実操作キャンバスの予告帯として断ち切り配置。",
+        "signature_pro_move": "純黒ボイド×極限マイナス字間Medium見出し×下端ライブ入力UI（DT-PRO-027）。",
+        "why_ai_fails_to_reproduce": "AIはSaaSダーク画面に紫グラデ球体と3列機能カードを並べてしまい、純黒＋生入力カーソルの緊張感を出せない。"
+      }
+    },
+    {
+      "case_id": "PRO-UI-007",
+      "title": "Notion",
+      "url": "https://www.notion.com/",
+      "source_gallery": "Wave 5: Editorial Minimal SaaS",
+      "domain_category": "web_lp",
+      "png_sha256_16": "f4899c8ce48e2734",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "チームとエージェントのための共有ブレイン。 | Notion (ノーション)",
+          "h1_text": "チームとエージェントのための共有ブレイン。",
+          "h1_size_px": 80,
+          "h1_line_height_ratio": 1,
+          "h1_letter_spacing": "normal",
+          "h1_weight": "500",
+          "h1_font": "\"Die Grotesk\", Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, ",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 7,
+          "body_bg_css": "rgb(255, 255, 255)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 234.8,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 75.7
+            },
+            {
+              "hex": "#617B63",
+              "pct": 10.9
+            },
+            {
+              "hex": "#C3D1CA",
+              "pct": 6.4
+            },
+            {
+              "hex": "#F8F8F7",
+              "pct": 4.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白(#FFFFFF 75.7%)空間に鎮座する80px日本語極大見出し(lh 1.0)と、下端から覗く実プロダクトのブラウザ窓。",
+        "type_and_scale_engineering": "日本語H1 80px / lh 1.0 / w:500。極太(900)に頼らず80pxのサイズと行間1.0の密度で知的な圧倒感を実現。",
+        "color_and_surface_architecture": "純白75.7%＋純黒ピルCTA＋下端の穏やかな自然色フレーム(#617B63 10.9%、平均輝度234.8)。",
+        "grid_and_whitespace_mechanics": "中央1軸に『80px見出し→1行サブ→2ボタン→下端実画面』だけを積み上げ、左右に広大な白余白を確保。",
+        "signature_pro_move": "純白75%余白×80px日本語Medium見出し(lh 1.0)×下端ブラウザ窓覗き込み（DT-PRO-028）。",
+        "why_ai_fails_to_reproduce": "AIは日本語LPの見出しを36〜44pxに縮めて装飾バッジや青グラデ背景を足してしまい、80px純白の潔さに到達しない。"
+      }
+    },
+    {
+      "case_id": "PRO-SLD-002",
+      "title": "Gamma",
+      "url": "https://gamma.app/",
+      "source_gallery": "Wave 5: AI Presentation Design System",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "3145830e7c8ae6d5",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Gamma｜最高のAIプレゼン作成ツール＆ウェブサイトビルダー",
+          "h1_text": "制限なしのビジュアルストーリーテリング。",
+          "h1_size_px": 72,
+          "h1_line_height_ratio": 1,
+          "h1_letter_spacing": "normal",
+          "h1_weight": "600",
+          "h1_font": "ESBuild, sans-serif",
+          "body_size_px": 18,
+          "jump_ratio": 4,
+          "nav_links_in_vp": 0,
+          "body_bg_css": "rgb(255, 255, 255)"
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 106.6,
+          "dominant_colors": [
+            {
+              "hex": "#0839B9",
+              "pct": 24.3
+            },
+            {
+              "hex": "#042970",
+              "pct": 23.8
+            },
+            {
+              "hex": "#B2CDD1",
+              "pct": 14.8
+            },
+            {
+              "hex": "#FCF6F0",
+              "pct": 14.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "深いコバルトブルー(#0839B9→#042970)の単色背景と、下端30%を横切る4枚の多彩な実作例スライドパレード。",
+        "type_and_scale_engineering": "日本語H1 72px / lh 1.0 / w:600 vs 本文18px（ジャンプ率4.0）。白ピルCTA1点へ迷わず視線を落とす。",
+        "color_and_surface_architecture": "上70%を単色深海ブルー(#0839B9 24.3% / #042970 23.8%、平均輝度106.6)で統一し、下30%のカラフル実作例スライドを最大限に際立たせる。",
+        "grid_and_whitespace_mechanics": "上段は中央1軸の超シンプル構成、下段は4列の横帯ショーケースという上下2層分業レイアウト。",
+        "signature_pro_move": "単色深海キャンバス×白ピル1点CTA×下端4枚実作例スライド横帯パレード（DT-PRO-029）。",
+        "why_ai_fails_to_reproduce": "AIは制作ツールLPで抽象アイコン3列を並べてしまい、実際の出力クオリティを4テイスト並べて一撃証明する構成を作らない。"
+      }
     }
   ],
   "foundation_rules": [
