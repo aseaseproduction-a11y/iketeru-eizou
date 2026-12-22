@@ -257,6 +257,9 @@ export default function MusicPortalPage() {
           t.categoryLabel,
           t.intentionJudgment,
           t.measurements?.estimated_key || "",
+          t.groundTruthVerification?.chords?.verified_sounding_key || "",
+          t.groundTruthVerification?.chords?.opening_roman_progression || "",
+          t.groundTruthVerification?.chords?.mid_chorus_roman_progression || "",
           t.analysisMarkdown,
           ...t.sectionRows.map((s) => `${s.chordRomanSummary} ${s.arrangementAndGrooveNote}`),
         ]
@@ -651,14 +654,32 @@ export default function MusicPortalPage() {
                                 {track.measurements.integrated_lufs} LUFS
                               </span>
                             )}
-                            {track.lyricsSourceType === "faster_whisper_auto" && (
+                            {track.isInstrumental ? (
+                              <span className="px-2 py-0.5 rounded bg-sky-500/15 text-sky-200 border border-sky-400/35">
+                                インスト楽曲
+                              </span>
+                            ) : track.groundTruthVerification?.lyrics?.verified ? (
+                              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-200 border border-emerald-400/40">
+                                ✓ 正本歌詞検索×音声照合済
+                              </span>
+                            ) : track.lyricsSourceType === "faster_whisper_auto" ? (
                               <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-200 border border-amber-400/40">
                                 【自動聞き取り・要確認】
                               </span>
-                            )}
-                            {track.lyricsSourceType === "whisper_insufficient_excluded" && (
+                            ) : track.lyricsSourceType === "whisper_insufficient_excluded" ? (
                               <span className="px-2 py-0.5 rounded bg-zinc-700/60 text-zinc-300 border border-zinc-500/40">
                                 【歌詞聞き取り除外・音響のみ評価】
+                              </span>
+                            ) : null}
+                            {track.groundTruthVerification?.chords?.verified && (
+                              <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-200 border border-indigo-400/40">
+                                ✓ コード譜×実音照合済
+                                {track.groundTruthVerification.chords.audio_cosine_similarity
+                                  ? ` (${Math.round(
+                                      track.groundTruthVerification.chords.audio_cosine_similarity *
+                                        100,
+                                    )}%)`
+                                  : ""}
                               </span>
                             )}
                           </div>
@@ -827,19 +848,117 @@ export default function MusicPortalPage() {
                             )}
                           </div>
 
-                          {detailTrack.lyricsSourceType === "faster_whisper_auto" && (
-                            <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-400/40 text-xs text-amber-200">
-                              <strong>【自動聞き取り・要確認】</strong>{" "}
-                              本曲の韻律・語彙分析はローカル faster-whisper（4項目品質ゲート通過済）
-                              自動文字起こしに基づいています。公開画面には生歌詞を一切表示せず、聞き取り不確かな箇所の断定採点は除外しています。
+                          {detailTrack.groundTruthVerification && (
+                            <div className="p-3.5 rounded-lg bg-black/40 border border-white/[0.10] space-y-2.5 text-xs">
+                              <div className="font-semibold text-zinc-200">
+                                外部正本検索 × 実音声クロス照合ステータス
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {detailTrack.groundTruthVerification.lyrics && (
+                                  <span
+                                    className={`px-2 py-0.5 rounded border ${
+                                      detailTrack.groundTruthVerification.lyrics.verified
+                                        ? "bg-emerald-500/15 text-emerald-200 border-emerald-400/40"
+                                        : "bg-amber-500/15 text-amber-200 border-amber-400/40"
+                                    }`}
+                                  >
+                                    歌詞:{" "}
+                                    {detailTrack.groundTruthVerification.lyrics.badge ||
+                                      detailTrack.groundTruthVerification.lyrics.status}
+                                  </span>
+                                )}
+                                {detailTrack.groundTruthVerification.chords && (
+                                  <span
+                                    className={`px-2 py-0.5 rounded border ${
+                                      detailTrack.groundTruthVerification.chords.verified
+                                        ? "bg-indigo-500/15 text-indigo-200 border-indigo-400/40"
+                                        : "bg-zinc-700/50 text-zinc-300 border-zinc-500/40"
+                                    }`}
+                                  >
+                                    コード:{" "}
+                                    {detailTrack.groundTruthVerification.chords.badge ||
+                                      detailTrack.groundTruthVerification.chords.status}
+                                  </span>
+                                )}
+                              </div>
+
+                              {detailTrack.groundTruthVerification.chords?.verified && (
+                                <div className="pt-1.5 border-t border-white/[0.07] space-y-1.5">
+                                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-zinc-300 font-mono">
+                                    <span>
+                                      7th/テンション率:{" "}
+                                      {Math.round(
+                                        (detailTrack.groundTruthVerification.chords
+                                          .extension_7th_tension_ratio ?? 0) * 100,
+                                      )}
+                                      %
+                                    </span>
+                                    <span>
+                                      ノンダイアトニック率:{" "}
+                                      {Math.round(
+                                        (detailTrack.groundTruthVerification.chords
+                                          .non_diatonic_spice_ratio ?? 0) * 100,
+                                      )}
+                                      %
+                                    </span>
+                                    <span>
+                                      セカンダリードミナント:{" "}
+                                      {detailTrack.groundTruthVerification.chords
+                                        .secondary_dominant_count ?? 0}
+                                      回
+                                    </span>
+                                    <span>
+                                      m7(b5):{" "}
+                                      {detailTrack.groundTruthVerification.chords
+                                        .half_diminished_m7b5_count ?? 0}
+                                      回
+                                    </span>
+                                    <span>
+                                      分数コード:{" "}
+                                      {detailTrack.groundTruthVerification.chords
+                                        .slash_inversion_count ?? 0}
+                                      回
+                                    </span>
+                                  </div>
+                                  {detailTrack.groundTruthVerification.chords
+                                    .opening_roman_progression && (
+                                    <div className="text-[11px] font-mono text-amber-200/95">
+                                      <span className="text-zinc-400">実音照合・冒頭度数進行: </span>
+                                      {
+                                        detailTrack.groundTruthVerification.chords
+                                          .opening_roman_progression
+                                      }
+                                    </div>
+                                  )}
+                                  {detailTrack.groundTruthVerification.chords
+                                    .mid_chorus_roman_progression && (
+                                    <div className="text-[11px] font-mono text-rose-200/95">
+                                      <span className="text-zinc-400">実音照合・中盤/サビ進行: </span>
+                                      {
+                                        detailTrack.groundTruthVerification.chords
+                                          .mid_chorus_roman_progression
+                                      }
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           )}
-                          {detailTrack.lyricsSourceType === "whisper_insufficient_excluded" && (
-                            <div className="p-3 rounded-lg bg-zinc-800/80 border border-zinc-500/40 text-xs text-zinc-200">
-                              <strong>【歌詞自動聞き取り精度不足・音響のみ評価】</strong>{" "}
-                              自動文字起こしが品質基準（行数・信頼度・音韻数・文字化けゼロ）に未達のため、誤認採点を防ぐ Fail-Closed ルールにより歌詞スコアおよび LR-* レシピ抽出を除外し、音響2部門のみで客観評価しています。
-                            </div>
-                          )}
+
+                          {!detailTrack.groundTruthVerification?.lyrics?.verified &&
+                            detailTrack.lyricsSourceType === "faster_whisper_auto" && (
+                              <div className="p-3 rounded-lg bg-amber-500/10 border border-amber-400/40 text-xs text-amber-200">
+                                <strong>【自動聞き取り・要確認】</strong>{" "}
+                                本曲は外部歌詞DB未収録のため、ローカル faster-whisper（4項目品質ゲート通過済）自動文字起こしに基づいています。公開画面には生歌詞を一切表示せず、聞き取り不確かな箇所の断定採点は除外しています。
+                              </div>
+                            )}
+                          {!detailTrack.groundTruthVerification?.lyrics?.verified &&
+                            detailTrack.lyricsSourceType === "whisper_insufficient_excluded" && (
+                              <div className="p-3 rounded-lg bg-zinc-800/80 border border-zinc-500/40 text-xs text-zinc-200">
+                                <strong>【歌詞自動聞き取り精度不足・音響のみ評価】</strong>{" "}
+                                外部歌詞DB未収録かつ自動文字起こしが品質基準（行数・信頼度・音韻数・文字化けゼロ）に未達のため、誤認採点を防ぐ Fail-Closed ルールにより歌詞スコアおよび LR-* レシピ抽出を除外し、音響2部門のみで客観評価しています。
+                              </div>
+                            )}
 
                           {/* 物理音響テレメトリ */}
                           <div className="pt-3 border-t border-white/[0.08] space-y-2.5">

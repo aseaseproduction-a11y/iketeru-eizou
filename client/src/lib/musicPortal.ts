@@ -138,6 +138,32 @@ export interface ExtractedRecipeCandidate {
   productionPromptSnippet: string;
 }
 
+export interface GroundTruthVerification {
+  lyrics?: {
+    status: string;
+    badge?: string;
+    verified?: boolean;
+    source?: string;
+    has_lrc_timestamps?: boolean;
+    whisper_phonetic_overlap?: number | null;
+  };
+  chords?: {
+    status: string;
+    badge?: string;
+    verified?: boolean;
+    verified_sounding_key?: string;
+    audio_cosine_similarity?: number | null;
+    extension_7th_tension_ratio?: number;
+    non_diatonic_spice_ratio?: number;
+    secondary_dominant_count?: number;
+    half_diminished_m7b5_count?: number;
+    sus4_count?: number;
+    slash_inversion_count?: number;
+    opening_roman_progression?: string;
+    mid_chorus_roman_progression?: string;
+  };
+}
+
 export interface MusicTrackRecord {
   trackId: string;
   title: string;
@@ -151,6 +177,7 @@ export interface MusicTrackRecord {
   stratum?: string;
   isInstrumental: boolean;
   lyricsSourceType: LyricsSourceType;
+  groundTruthVerification?: GroundTruthVerification;
   measurements: TrackMeasurements;
   prosodySummary?: TrackProsodySummary;
   intentionJudgment: string;

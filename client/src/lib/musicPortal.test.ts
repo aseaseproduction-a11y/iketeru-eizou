@@ -88,17 +88,29 @@ describe("Direct-link Music & Lyrics Portal helpers & isolation guards", () => {
     expect(bundle.tracks.length).toBeGreaterThanOrEqual(10);
     expect(bundle.recipes.length).toBeGreaterThanOrEqual(25);
 
+    let verifiedGroundTruthCount = 0;
     for (const tr of bundle.tracks) {
       expect(tr.scores.overallScore).toBeGreaterThanOrEqual(0);
       expect(tr.scores.overallScore).toBeLessThanOrEqual(100);
       expect(tr.sectionRows[0].startMmss).toBe("00:00");
       expect(tr.analysisMarkdown).not.toContain("`");
-      if (tr.lyricsSourceType === "faster_whisper_auto") {
+      expect(tr.groundTruthVerification).toBeDefined();
+      if (
+        tr.groundTruthVerification?.lyrics?.verified ||
+        tr.groundTruthVerification?.chords?.verified
+      ) {
+        verifiedGroundTruthCount += 1;
+      }
+      if (
+        !tr.groundTruthVerification?.lyrics?.verified &&
+        tr.lyricsSourceType === "faster_whisper_auto"
+      ) {
         expect(tr.analysisMarkdown).toContain("【自動聞き取り・要確認】");
         // 4項目品質ゲート: 8行以上・60モーラ以上必須
         expect(tr.prosodySummary.line_count).toBeGreaterThanOrEqual(8);
         expect(tr.prosodySummary.total_mora_count).toBeGreaterThanOrEqual(60);
       }
     }
+    expect(verifiedGroundTruthCount).toBeGreaterThanOrEqual(5);
   });
 });

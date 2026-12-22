@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T05:34:11.453995+00:00",
+  "generatedAt": "2026-12-22T06:25:21.908940+00:00",
   "policyNote": "Fail-Closed監査通過済・生歌詞非掲載・直リンク専用公開データ",
   "tracks": [
     {
@@ -189,15 +189,21 @@
             "estimated_roman_progression": "bIII - I - Vm - I - bIII - Vm - I - Im",
             "non_diatonic_spice_ratio": 0.538
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
-        "line_count": 35,
-        "total_mora_count": 460,
-        "concrete_noun_count": 53,
+        "line_count": 36,
+        "total_mora_count": 488,
+        "concrete_noun_count": 48,
         "verb_count": 51,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.407,
+        "percussive_consonant_ratio": 0.408,
         "detected_end_rhymes_count": 2
       },
       "intentionJudgment": "意図と実装の混在",
@@ -468,7 +474,23 @@
         "第2・第3区間は合計54.19秒にわたり区間平均-8.39 LUFSが連続し、発音密度差も0.08回/秒。音量と密度による場面差が小さく、長時間の均質化に注意。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 73%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.734
+        },
+        "chords": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_skIr9K9baW4",
@@ -689,16 +711,111 @@
             "estimated_roman_progression": "Im - IIdim - IV - IIdim - Im - IV - bVII - Vm",
             "non_diatonic_spice_ratio": 0.625
           }
+        ],
+        "chord_ground_truth_verification": {
+          "status": "verified_sheet_audio_matched",
+          "badge": "外部コード譜×実音照合済 (一致度 90%)",
+          "verified": true,
+          "verified_sounding_key": "F# minor",
+          "capo_on_sheet": 0,
+          "extra_audio_shift_semitones": 0,
+          "written_audio_cosine": 0.886,
+          "audio_cosine_similarity": 0.899,
+          "total_chord_events": 150,
+          "extension_7th_tension_ratio": 0.927,
+          "non_diatonic_spice_ratio": 0.26,
+          "secondary_dominant_count": 17,
+          "half_diminished_m7b5_count": 2,
+          "sus4_count": 0,
+          "slash_inversion_count": 57,
+          "opening_roman_progression": "IIm7/V - IIm7/IV - Vm7 - bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI - bVImaj7 - Vm7",
+          "mid_chorus_roman_progression": "bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI - bVImaj7 - Vm7 - bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI",
+          "full_roman_sequence_60": [
+            "IIm7/V",
+            "IIm7/IV",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "bIIm7",
+            "bIIm7/#IV",
+            "IVm7",
+            "bVImaj7/bVII",
+            "bVIIm",
+            "bVImaj7/bVII",
+            "bIIm7",
+            "bIIm7/#IV",
+            "IVm7",
+            "bVImaj7/bVII",
+            "bVIIm",
+            "bVImaj7/bVII",
+            "IVm7/bVII",
+            "bVI/I",
+            "IVm7/bVII",
+            "Im7",
+            "IVm7/bVII",
+            "bVI/I",
+            "IVm7/bVII",
+            "Im7",
+            "IVm7/bVII",
+            "bVI/I",
+            "bVI",
+            "bVI7/IV",
+            "bIImaj7/bIII",
+            "IIm7(b5)",
+            "I7/II",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "IVm7",
+            "Vm7"
+          ]
+        },
+        "audio_harmonic_chroma_12": [
+          0.27529,
+          0.37723,
+          0.31966,
+          0.26619,
+          0.27545,
+          0.24076,
+          0.42409,
+          0.30135,
+          0.3965,
+          0.34615,
+          0.24159,
+          0.32438
         ]
       },
       "prosodySummary": {
-        "line_count": 60,
-        "total_mora_count": 518,
-        "concrete_noun_count": 121,
-        "verb_count": 31,
+        "line_count": 51,
+        "total_mora_count": 633,
+        "concrete_noun_count": 153,
+        "verb_count": 26,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.332,
-        "detected_end_rhymes_count": 25
+        "percussive_consonant_ratio": 0.327,
+        "detected_end_rhymes_count": 30
       },
       "intentionJudgment": "意図と実装の混在",
       "scores": {
@@ -1045,7 +1162,98 @@
         "主要区間の平均音量差が最大2.46LUに収まり、音量だけによる展開の対比は限定的。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 45%)",
+          "verified": true,
+          "source": "chordwiki_verified_page",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.453
+        },
+        "chords": {
+          "status": "verified_sheet_audio_matched",
+          "badge": "外部コード譜×実音照合済 (一致度 90%)",
+          "verified": true,
+          "verified_sounding_key": "F# minor",
+          "capo_on_sheet": 0,
+          "extra_audio_shift_semitones": 0,
+          "written_audio_cosine": 0.886,
+          "audio_cosine_similarity": 0.899,
+          "total_chord_events": 150,
+          "extension_7th_tension_ratio": 0.927,
+          "non_diatonic_spice_ratio": 0.26,
+          "secondary_dominant_count": 17,
+          "half_diminished_m7b5_count": 2,
+          "sus4_count": 0,
+          "slash_inversion_count": 57,
+          "opening_roman_progression": "IIm7/V - IIm7/IV - Vm7 - bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI - bVImaj7 - Vm7",
+          "mid_chorus_roman_progression": "bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI - bVImaj7 - Vm7 - bVImaj7 - VIImaj7 - #IVmaj7 - bVImaj7/bIII - bVII/bVI",
+          "full_roman_sequence_60": [
+            "IIm7/V",
+            "IIm7/IV",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "bIIm7",
+            "bIIm7/#IV",
+            "IVm7",
+            "bVImaj7/bVII",
+            "bVIIm",
+            "bVImaj7/bVII",
+            "bIIm7",
+            "bIIm7/#IV",
+            "IVm7",
+            "bVImaj7/bVII",
+            "bVIIm",
+            "bVImaj7/bVII",
+            "IVm7/bVII",
+            "bVI/I",
+            "IVm7/bVII",
+            "Im7",
+            "IVm7/bVII",
+            "bVI/I",
+            "IVm7/bVII",
+            "Im7",
+            "IVm7/bVII",
+            "bVI/I",
+            "bVI",
+            "bVI7/IV",
+            "bIImaj7/bIII",
+            "IIm7(b5)",
+            "I7/II",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "bVImaj7",
+            "VIImaj7",
+            "#IVmaj7",
+            "bVImaj7/bIII",
+            "bVII/bVI",
+            "bVImaj7",
+            "Vm7",
+            "IVm7",
+            "Vm7"
+          ]
+        }
+      }
     },
     {
       "trackId": "yt_IqT6cHCT1TE",
@@ -1065,7 +1273,7 @@
         "duration_mmss": "03:52",
         "sample_rate": 44100,
         "estimated_bpm": 172.3,
-        "estimated_key": "D# major",
+        "estimated_key": "Eb major",
         "integrated_lufs": -8.29,
         "short_term_lufs_max": -6.33,
         "short_term_lufs_min": -33.51,
@@ -1266,16 +1474,111 @@
             "estimated_roman_progression": "IIm - IV - I - IIm - IV - VIm - IIIm - IV",
             "non_diatonic_spice_ratio": 0.231
           }
+        ],
+        "chord_ground_truth_verification": {
+          "status": "verified_sheet_transposed_to_audio",
+          "badge": "外部コード譜×実音移調照合済 (+6半音補正・一致度 82%)",
+          "verified": true,
+          "verified_sounding_key": "Eb major",
+          "capo_on_sheet": 1,
+          "extra_audio_shift_semitones": 6,
+          "written_audio_cosine": 0.669,
+          "audio_cosine_similarity": 0.819,
+          "total_chord_events": 185,
+          "extension_7th_tension_ratio": 0.897,
+          "non_diatonic_spice_ratio": 0.686,
+          "secondary_dominant_count": 120,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 18,
+          "opening_roman_progression": "IVmaj7 - bIIImaj7 - bIImaj7 - V7 - VIm - VIm7/V - VIm/III - VIm/II - IIm7 - IIIm7",
+          "mid_chorus_roman_progression": "VIm - V - IIm7 - IIIm7 - VIm7 - IIm7 - IIIm7 - VIm7 - IIm7 - IIIm7 - VIm7 - IIm7",
+          "full_roman_sequence_60": [
+            "IVmaj7",
+            "bIIImaj7",
+            "bIImaj7",
+            "V7",
+            "VIm",
+            "VIm7/V",
+            "VIm/III",
+            "VIm/II",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm",
+            "VIm7/V",
+            "VIm/III",
+            "VIm/II",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IVmaj7",
+            "IIIm7",
+            "III7",
+            "VIm7",
+            "I7/V",
+            "IVmaj7",
+            "IIIm7",
+            "IIm7",
+            "IVmaj7",
+            "III7",
+            "VIm7",
+            "III7/bVI",
+            "I/V",
+            "I",
+            "IIm7",
+            "IIIm7",
+            "IVmaj7",
+            "IIm7",
+            "IIIm7",
+            "VIm",
+            "V",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7"
+          ]
+        },
+        "audio_harmonic_chroma_12": [
+          0.44437,
+          0.34963,
+          0.37472,
+          0.40117,
+          0.30696,
+          0.38651,
+          0.30158,
+          0.45483,
+          0.4657,
+          0.34237,
+          0.44848,
+          0.34948
         ]
       },
       "prosodySummary": {
-        "line_count": 47,
-        "total_mora_count": 610,
-        "concrete_noun_count": 76,
-        "verb_count": 52,
+        "line_count": 33,
+        "total_mora_count": 597,
+        "concrete_noun_count": 59,
+        "verb_count": 47,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.333,
-        "detected_end_rhymes_count": 7
+        "percussive_consonant_ratio": 0.33,
+        "detected_end_rhymes_count": 3
       },
       "intentionJudgment": "意図と実装の混在",
       "scores": {
@@ -1623,7 +1926,98 @@
         "ステレオ相関0.901、Side/Mid比-12.83 dB。中央に音が集中する構成であり、終盤の密度上昇時に主役と伴奏の重なりを要確認。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 70%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.704
+        },
+        "chords": {
+          "status": "verified_sheet_transposed_to_audio",
+          "badge": "外部コード譜×実音移調照合済 (+6半音補正・一致度 82%)",
+          "verified": true,
+          "verified_sounding_key": "Eb major",
+          "capo_on_sheet": 1,
+          "extra_audio_shift_semitones": 6,
+          "written_audio_cosine": 0.669,
+          "audio_cosine_similarity": 0.819,
+          "total_chord_events": 185,
+          "extension_7th_tension_ratio": 0.897,
+          "non_diatonic_spice_ratio": 0.686,
+          "secondary_dominant_count": 120,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 18,
+          "opening_roman_progression": "IVmaj7 - bIIImaj7 - bIImaj7 - V7 - VIm - VIm7/V - VIm/III - VIm/II - IIm7 - IIIm7",
+          "mid_chorus_roman_progression": "VIm - V - IIm7 - IIIm7 - VIm7 - IIm7 - IIIm7 - VIm7 - IIm7 - IIIm7 - VIm7 - IIm7",
+          "full_roman_sequence_60": [
+            "IVmaj7",
+            "bIIImaj7",
+            "bIImaj7",
+            "V7",
+            "VIm",
+            "VIm7/V",
+            "VIm/III",
+            "VIm/II",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm",
+            "VIm7/V",
+            "VIm/III",
+            "VIm/II",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IVmaj7",
+            "IIIm7",
+            "III7",
+            "VIm7",
+            "I7/V",
+            "IVmaj7",
+            "IIIm7",
+            "IIm7",
+            "IVmaj7",
+            "III7",
+            "VIm7",
+            "III7/bVI",
+            "I/V",
+            "I",
+            "IIm7",
+            "IIIm7",
+            "IVmaj7",
+            "IIm7",
+            "IIIm7",
+            "VIm",
+            "V",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7",
+            "IIIm7",
+            "VIm7",
+            "IIm7"
+          ]
+        }
+      }
     },
     {
       "trackId": "yt_vS6wzjpCvec",
@@ -1844,15 +2238,110 @@
             "estimated_roman_progression": "I - IV - bIII - #IVdim - III - bVI - Im",
             "non_diatonic_spice_ratio": 0.308
           }
+        ],
+        "chord_ground_truth_verification": {
+          "status": "verified_sheet_audio_matched",
+          "badge": "外部コード譜×実音照合済 (一致度 86%)",
+          "verified": true,
+          "verified_sounding_key": "B minor",
+          "capo_on_sheet": 0,
+          "extra_audio_shift_semitones": 0,
+          "written_audio_cosine": 0.861,
+          "audio_cosine_similarity": 0.861,
+          "total_chord_events": 137,
+          "extension_7th_tension_ratio": 0.182,
+          "non_diatonic_spice_ratio": 0.299,
+          "secondary_dominant_count": 1,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 8,
+          "opening_roman_progression": "bVI - IVm - bIImaj7 - bIII - IVm - bIImaj7 - bIII - IVm - bIImaj7 - bIII",
+          "mid_chorus_roman_progression": "bIII/IV - IVm - bIII/IV - IVm - bIII - IVm - bIII - IVm - bIII - IVm - bIII - bIII/bVII",
+          "full_roman_sequence_60": [
+            "bVI",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bII",
+            "bIII",
+            "IVm",
+            "bII",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bVI",
+            "I",
+            "bII",
+            "bVI",
+            "bIIm",
+            "IVm",
+            "bII",
+            "bVI",
+            "I",
+            "bII",
+            "bVI",
+            "bIIm",
+            "IVm",
+            "bIII/IV",
+            "IVm",
+            "bIII/IV",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "bIII/bVII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "bIImaj7"
+          ]
+        },
+        "audio_harmonic_chroma_12": [
+          0.21017,
+          0.19123,
+          0.34142,
+          0.25349,
+          0.36217,
+          0.18606,
+          0.26033,
+          0.33566,
+          0.1953,
+          0.2545,
+          0.23305,
+          0.42778
         ]
       },
       "prosodySummary": {
-        "line_count": 40,
-        "total_mora_count": 480,
-        "concrete_noun_count": 48,
-        "verb_count": 53,
+        "line_count": 26,
+        "total_mora_count": 475,
+        "concrete_noun_count": 44,
+        "verb_count": 49,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.344,
+        "percussive_consonant_ratio": 0.339,
         "detected_end_rhymes_count": 3
       },
       "intentionJudgment": "意図と実装の混在",
@@ -2191,7 +2680,98 @@
         "90〜250 Hzに32.70％のエネルギーが集中。低域の重複と中域の明瞭度はステムでの確認が必要。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 74%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.738
+        },
+        "chords": {
+          "status": "verified_sheet_audio_matched",
+          "badge": "外部コード譜×実音照合済 (一致度 86%)",
+          "verified": true,
+          "verified_sounding_key": "B minor",
+          "capo_on_sheet": 0,
+          "extra_audio_shift_semitones": 0,
+          "written_audio_cosine": 0.861,
+          "audio_cosine_similarity": 0.861,
+          "total_chord_events": 137,
+          "extension_7th_tension_ratio": 0.182,
+          "non_diatonic_spice_ratio": 0.299,
+          "secondary_dominant_count": 1,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 8,
+          "opening_roman_progression": "bVI - IVm - bIImaj7 - bIII - IVm - bIImaj7 - bIII - IVm - bIImaj7 - bIII",
+          "mid_chorus_roman_progression": "bIII/IV - IVm - bIII/IV - IVm - bIII - IVm - bIII - IVm - bIII - IVm - bIII - bIII/bVII",
+          "full_roman_sequence_60": [
+            "bVI",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bIII",
+            "IVm",
+            "bII",
+            "bIII",
+            "IVm",
+            "bII",
+            "bIII",
+            "IVm",
+            "bIImaj7",
+            "bVI",
+            "I",
+            "bII",
+            "bVI",
+            "bIIm",
+            "IVm",
+            "bII",
+            "bVI",
+            "I",
+            "bII",
+            "bVI",
+            "bIIm",
+            "IVm",
+            "bIII/IV",
+            "IVm",
+            "bIII/IV",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "bIII/bVII",
+            "IVm",
+            "bIII",
+            "IVm",
+            "bIII",
+            "bIImaj7"
+          ]
+        }
+      }
     },
     {
       "trackId": "yt_H6QFLov4WUA",
@@ -2412,7 +2992,13 @@
             "estimated_roman_progression": "I - V - VIm - I - V - IIIm - VIm - I",
             "non_diatonic_spice_ratio": 0.214
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
         "line_count": 20,
@@ -2775,7 +3361,21 @@
         "自動認識第12行が15モーラに対して56.71秒を占めるため、当該行の韻着地と歌詞区間対応は検証が必要。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "faster_whisper_fallback",
+          "badge": "【外部歌詞DB未収録・自動聞き取り要確認】",
+          "verified": false,
+          "source": "faster_whisper_large_v3"
+        },
+        "chords": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_CKCF-7qxDuc",
@@ -3012,7 +3612,13 @@
             "estimated_roman_progression": "Im - V - IV - I",
             "non_diatonic_spice_ratio": 0.667
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
         "line_count": 30,
@@ -3358,7 +3964,21 @@
         "末尾223秒以降にデジタルゼロ検出点が集中。納品時の末尾余白の長さは要確認。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "faster_whisper_fallback",
+          "badge": "【外部歌詞DB未収録・自動聞き取り要確認】",
+          "verified": false,
+          "source": "faster_whisper_large_v3"
+        },
+        "chords": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_M_24AlRm1cs",
@@ -3579,16 +4199,111 @@
             "estimated_roman_progression": "I - V - Vm - bIII - IV - IVm - bVIIm - IVm",
             "non_diatonic_spice_ratio": 0.438
           }
+        ],
+        "chord_ground_truth_verification": {
+          "status": "verified_sheet_transposed_to_audio",
+          "badge": "外部コード譜×実音移調照合済 (-4半音補正・一致度 82%)",
+          "verified": true,
+          "verified_sounding_key": "C# minor",
+          "capo_on_sheet": 4,
+          "extra_audio_shift_semitones": -4,
+          "written_audio_cosine": 0.74,
+          "audio_cosine_similarity": 0.815,
+          "total_chord_events": 202,
+          "extension_7th_tension_ratio": 0.035,
+          "non_diatonic_spice_ratio": 0.238,
+          "secondary_dominant_count": 0,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 22,
+          "opening_roman_progression": "bVI - V - Im - bIII/bVII - IVm - Vm - IV/VI - V - bVI - V",
+          "mid_chorus_roman_progression": "IV/VI - V/VII - bVI - V - Im - bIII - bVI - V - Im - bVII - bVI - bVII",
+          "full_roman_sequence_60": [
+            "bVI",
+            "V",
+            "Im",
+            "bIII/bVII",
+            "IVm",
+            "Vm",
+            "IV/VI",
+            "V",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "bVI",
+            "V",
+            "Im",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "IVm",
+            "Vm",
+            "IV/VI",
+            "V/VII",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "bVI",
+            "V",
+            "Im",
+            "bIII/bVII",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "V/VII",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "bVI",
+            "bVII",
+            "Im",
+            "bVII",
+            "Im",
+            "bVII",
+            "VIIdim",
+            "Im",
+            "bVI",
+            "V",
+            "Im"
+          ]
+        },
+        "audio_harmonic_chroma_12": [
+          0.38311,
+          0.45749,
+          0.34783,
+          0.4155,
+          0.42746,
+          0.33101,
+          0.40826,
+          0.36554,
+          0.51217,
+          0.38866,
+          0.34614,
+          0.41648
         ]
       },
       "prosodySummary": {
-        "line_count": 67,
-        "total_mora_count": 718,
-        "concrete_noun_count": 92,
-        "verb_count": 57,
+        "line_count": 52,
+        "total_mora_count": 782,
+        "concrete_noun_count": 98,
+        "verb_count": 58,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.345,
-        "detected_end_rhymes_count": 6
+        "percussive_consonant_ratio": 0.322,
+        "detected_end_rhymes_count": 2
       },
       "intentionJudgment": "高密度レイヤー（足し算設計）",
       "scores": {
@@ -3905,7 +4620,98 @@
         "250Hz以下56.82%の低域集中と高音量の組み合わせによるマスキングおよびピーク制御負荷の懸念"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 50%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.502
+        },
+        "chords": {
+          "status": "verified_sheet_transposed_to_audio",
+          "badge": "外部コード譜×実音移調照合済 (-4半音補正・一致度 82%)",
+          "verified": true,
+          "verified_sounding_key": "C# minor",
+          "capo_on_sheet": 4,
+          "extra_audio_shift_semitones": -4,
+          "written_audio_cosine": 0.74,
+          "audio_cosine_similarity": 0.815,
+          "total_chord_events": 202,
+          "extension_7th_tension_ratio": 0.035,
+          "non_diatonic_spice_ratio": 0.238,
+          "secondary_dominant_count": 0,
+          "half_diminished_m7b5_count": 0,
+          "sus4_count": 0,
+          "slash_inversion_count": 22,
+          "opening_roman_progression": "bVI - V - Im - bIII/bVII - IVm - Vm - IV/VI - V - bVI - V",
+          "mid_chorus_roman_progression": "IV/VI - V/VII - bVI - V - Im - bIII - bVI - V - Im - bVII - bVI - bVII",
+          "full_roman_sequence_60": [
+            "bVI",
+            "V",
+            "Im",
+            "bIII/bVII",
+            "IVm",
+            "Vm",
+            "IV/VI",
+            "V",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "bVI",
+            "V",
+            "Im",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "IVm",
+            "Vm",
+            "IV/VI",
+            "V/VII",
+            "bVI",
+            "V",
+            "Im",
+            "bIII",
+            "bVI",
+            "V",
+            "Im",
+            "bIII/bVII",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "V/VII",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "Vm",
+            "bVI",
+            "V",
+            "Im",
+            "bVI",
+            "bVII",
+            "Im",
+            "bVII",
+            "Im",
+            "bVII",
+            "VIIdim",
+            "Im",
+            "bVI",
+            "V",
+            "Im"
+          ]
+        }
+      }
     },
     {
       "trackId": "yt_U-RDB7Vd0_s",
@@ -4110,7 +4916,13 @@
             "estimated_roman_progression": "I - Im - I - IV - I - IV - VIIm - Im",
             "non_diatonic_spice_ratio": 0.267
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
         "line_count": 0,
@@ -4344,7 +5156,20 @@
         "冒頭および末尾のデジタルゼロ検出21件。編集意図と書き出し境界の整合は未確認。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "instrumental_none",
+          "badge": "インスト楽曲",
+          "verified": true
+        },
+        "chords": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_It-5v1kgaak",
@@ -4565,16 +5390,22 @@
             "estimated_roman_progression": "IVm - bVI - Im - bIIm - Im - VII",
             "non_diatonic_spice_ratio": 1.0
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
-        "line_count": 24,
-        "total_mora_count": 217,
-        "concrete_noun_count": 29,
-        "verb_count": 19,
+        "line_count": 48,
+        "total_mora_count": 762,
+        "concrete_noun_count": 93,
+        "verb_count": 65,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.378,
-        "detected_end_rhymes_count": 2
+        "percussive_consonant_ratio": 0.412,
+        "detected_end_rhymes_count": 4
       },
       "intentionJudgment": "意図と実装の混在",
       "scores": {
@@ -4868,7 +5699,23 @@
         "250Hz以下に43.13%のエネルギーが集中し、低中域との重なりに注意が必要。実際のマスキングは未確認。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 49%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.486
+        },
+        "chords": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_9VYJF5DqxxY",
@@ -4888,7 +5735,7 @@
         "duration_mmss": "04:29",
         "sample_rate": 44100,
         "estimated_bpm": 172.3,
-        "estimated_key": "F# minor",
+        "estimated_key": "F# major",
         "integrated_lufs": -7.11,
         "short_term_lufs_max": -5.79,
         "short_term_lufs_min": -33.17,
@@ -5071,16 +5918,22 @@
             "estimated_roman_progression": "bVIIm - IVm - bVI - bVIIm - Im - bVIIm - IVm - bVI",
             "non_diatonic_spice_ratio": 0.357
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
-        "line_count": 31,
-        "total_mora_count": 345,
-        "concrete_noun_count": 42,
-        "verb_count": 38,
+        "line_count": 24,
+        "total_mora_count": 365,
+        "concrete_noun_count": 45,
+        "verb_count": 37,
         "cliche_hit_count": 0,
-        "percussive_consonant_ratio": 0.316,
-        "detected_end_rhymes_count": 0
+        "percussive_consonant_ratio": 0.299,
+        "detected_end_rhymes_count": 2
       },
       "intentionJudgment": "意図と実装の混在",
       "scores": {
@@ -5378,7 +6231,23 @@
         "58.72〜245.09秒の区間平均ラウドネス差が0.43 LUに収まり、本編の音量対比が小さい。"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "verified_search_audio_matched",
+          "badge": "正本歌詞検索×音声照合済 (音韻一致 63%)",
+          "verified": true,
+          "source": "local_or_cached_verified_lyrics",
+          "has_lrc_timestamps": false,
+          "whisper_phonetic_overlap": 0.628
+        },
+        "chords": {
+          "status": "rejected_wrong_song_candidate",
+          "badge": "【外部コード同名別曲棄却・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     },
     {
       "trackId": "yt_yu3YGphrBbI",
@@ -5578,7 +6447,13 @@
             "estimated_roman_progression": "Im - VIm - IV - bVII - bVIIm - bVIm - IV - bVIIm",
             "non_diatonic_spice_ratio": 0.722
           }
-        ]
+        ],
+        "chord_ground_truth_verification": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
       },
       "prosodySummary": {
         "line_count": 0,
@@ -5778,7 +6653,20 @@
         "統合-6.33 LUFSの高音圧と正のTrue Peakが併存するマスターの余裕不足"
       ],
       "analysisPromptSha256": "f328ef9c4fdfd4081b3471a3e9613230cc771ee70f92788b4ed62a2d4c048bab",
-      "calibratedRunId": "pilot_30_v1"
+      "calibratedRunId": "pilot_30_v1",
+      "groundTruthVerification": {
+        "lyrics": {
+          "status": "instrumental_none",
+          "badge": "インスト楽曲",
+          "verified": true
+        },
+        "chords": {
+          "status": "audio_chroma_estimated_only",
+          "badge": "【外部コード譜未収録・音響クロマ推定】",
+          "verified": false,
+          "audio_cosine_similarity": null
+        }
+      }
     }
   ],
   "recipes": [
