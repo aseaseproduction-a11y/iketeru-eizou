@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from "react"
-import { X, Play, Film, Sparkles } from "lucide-react"
+import { X, Play, Film, Sparkles, MousePointerClick } from "lucide-react"
 import settings from "../../../../shared/motionDictionary/phase1/phase1_presets_batch1.json"
 import combinations from "../../../../shared/motionDictionary/phase1/phase1_combos_batch1.json"
 import second from "../../../../shared/motionDictionary/phase1/phase1_presets_batch2.json"
@@ -18,6 +18,8 @@ import type { Video } from "@/lib/types"
 import MotionPreviewCanvas, { ImpactPreview } from "./MotionPreviewCanvas"
 import ExtendedDomainCanvas from "./ExtendedDomainCanvas"
 import YouTubeSegmentLoopEmbed from "./YouTubeSegmentLoopEmbed"
+import ComboPreviewCanvas from "./ComboPreviewCanvas"
+import { COMBO_EFFECTS } from "./comboEffects"
 
 const REFRESHED_IMPACT_IDS = new Set([
   "tech.cam_rack_focus_dof",
@@ -31,10 +33,7 @@ const REFRESHED_IMPACT_IDS = new Set([
   "tech.cam_dolly_push",
 ])
 
-const COMBO_PRIMARY_DEMO: Record<string, string> = {
-  "combo.p3a.07": "tech.card_cascade",
-  "combo.p2s.15": "tech.cam_dolly_push",
-}
+const VERIFIED_COMBO_IDS = new Set(["combo.p3a.07", "combo.p2s.15"])
 
 const terms:Record<string,string>={"combo.p2s.01": "反射帯 回転", "combo.p2s.02": "赤い軸", "combo.p2s.03": "暗転", "combo.p2s.04": "時刻表 交通", "combo.p2s.05": "波", "combo.p2s.06": "紙めくり", "combo.p2s.07": "明暗反転 打音", "combo.p2s.08": "前景紙", "combo.p2s.09": "折り紙 飛翔", "combo.p2s.10": "色面反転 筆記", "combo.p2s.11": "白い余白", "combo.p2s.12": "冷暖 帰還", "combo.p2s.13": "窓 水面反射", "combo.p2s.14": "逆光全景 浮遊", "combo.p2s.15": "固定見出し 背景後退", "combo.p2s.16": "暗い布 回り込み", "combo.p3a.01": "商品列 消失点", "combo.p3a.02": "スポーツ 手元", "combo.p3a.03": "採用動画 握手", "combo.p3a.04": "返信 固定メニュー", "combo.p3a.05": "人数 数値訴求", "combo.p3a.06": "端末 全画面化", "combo.p3a.07": "3面 広告比較", "combo.p3a.08": "インタビュー 立体文字", "combo.p3a.09": "現場 企業告知", "combo.p3a.10": "原因と結果 概念図", "combo.p3a.11": "ロゴアニメ ブランド終止", "combo.p3a.12": "キネティック 長尺タイポ", "combo.p3a.13": "回転展示 質感切替", "combo.p3a.14": "グリッド 織り目", "combo.p3a.15": "紙片 コラージュ", "combo.p3a.16": "色相反転 回想", "combo.p3a.17": "路面標示 経路案内", "combo.p3a.18": "進捗バー 完了画面", "combo.p3a.19": "ジングル 円周文字", "combo.p3a.20": "周年数字 決め止め"}
 const ps=[...settings.presets,...second.presets],cs=[...combinations.combos,...more.combos,...real.combos,...nextReal.combos,...work.combos,...work2.combos]
@@ -46,7 +45,10 @@ function match(q:string,values:string[]){
 }
 const isReal=(x:typeof cs[number]):x is typeof real.combos[number]=>"source" in x
 const presetHit=(q:string,p:typeof ps[number])=>match(q,[p.title,p.technique_id,p.preset_id,...p.tags,p.apply])
-const comboHit=(q:string,c:typeof cs[number])=>match(q,[c.title,c.combo_id,...c.tags,c.apply,...c.technique_ids,...c.preset_refs,...c.ae.steps,...(isReal(c)?[c.source.title,c.observation,c.interaction,terms[c.combo_id]??""]:[])])
+const comboHit=(q:string,c:typeof cs[number])=>{
+ const eff=COMBO_EFFECTS[c.combo_id]
+ return match(q,[c.title,c.combo_id,...c.tags,c.apply,...c.technique_ids,...c.preset_refs,...c.ae.steps,...(eff?[eff.effect,...eff.bestFor]:[]),...(isReal(c)?[c.source.title,c.observation,c.interaction,terms[c.combo_id]??""]:[])])
+}
 export function related(q:string,id:string){
  if(q.startsWith("tech."))return q===id
  return ps.some(p=>p.technique_id===id&&presetHit(q,p))||cs.some(c=>c.technique_ids.includes(id)&&comboHit(q,c))
@@ -75,13 +77,13 @@ export function Proposal({id}:{id:string}){
  <p>未実測　{p.unmeasured.join(" ／ ")}</p><Copy item={p}/></div></details>
 }
 
-function ComboAbstractPreview({techId}:{techId:string}){
+function TechSinglePreview({techId}:{techId:string}){
  const card=MOTION_CARDS_BY_ID.get(techId)
  if(REFRESHED_IMPACT_IDS.has(techId)){
   return <div className="w-full aspect-video rounded-lg overflow-hidden bg-black/40 border border-white/10"><ImpactPreview id={techId} playing={true}/></div>
  }
  if(!card){
-  return <div className="w-full aspect-video rounded-lg bg-black/40 border border-white/10 flex items-center justify-center text-white/50 text-xs">抽象デモ未登録（{techId}）</div>
+  return <div className="w-full aspect-video rounded-lg bg-black/40 border border-white/10 flex items-center justify-center text-white/50 text-xs">構成技法デモ（{techId}）</div>
  }
  if(card.domain!=="2d_motion"&&card.domain!=="micro_fx"){
   return <div className="w-full aspect-video rounded-lg overflow-hidden bg-black/40 border border-white/10"><ExtendedDomainCanvas techniqueId={card.id} domain={card.domain} playing={true}/></div>
@@ -105,17 +107,15 @@ export function Shelf({
  const [id,set]=useState(()=>new URLSearchParams(location.search).get("combo")||"")
  const section=(key:string)=>key.startsWith("combo.p3a.")?3:key.startsWith("combo.p2s.")?2:key.startsWith("combo.b")?1:0
  const [filter,setFilter]=useState(()=>section(id))
- const [previewTech,setPreviewTech]=useState("")
+ const [previewMode,setPreviewMode]=useState<string>("__combo__")
+ const [autoPlay,setAutoPlay]=useState(true)
+ const [hoverId,setHoverId]=useState("")
  const hits=cs.filter(c=>comboHit(q,c))
  const active=q?(hits.length&&hits.every(c=>section(c.combo_id)===section(hits[0].combo_id))?section(hits[0].combo_id):0):filter
  const pp=ps.filter(p=>presetHit(q,p)),cc=hits.filter(c=>!active||section(c.combo_id)===active)
  useEffect(()=>{if(q)setFilter(0)},[q])
  const current=cc.find(c=>c.combo_id===id)
- useEffect(()=>{
-  if(!current){setPreviewTech("");return}
-  const preferred=COMBO_PRIMARY_DEMO[current.combo_id]||current.technique_ids.find(t=>REFRESHED_IMPACT_IDS.has(t))||current.technique_ids[0]||""
-  setPreviewTech(preferred)
- },[current?.combo_id])
+ useEffect(()=>{setPreviewMode("__combo__")},[current?.combo_id])
  useEffect(()=>{
   if(!current)return
   const onKey=(e:KeyboardEvent)=>{if(e.key==="Escape")choose("")}
@@ -137,16 +137,54 @@ export function Shelf({
  const startSec=current&&isReal(current)?Math.max(0,current.time_window_sec[0]??0):0
  const endSec=current&&isReal(current)?Math.max(startSec+2.5,current.time_window_sec[1]??startSec+4):4
  const thumbUrl=current&&isReal(current)&&isOnline?(matchedVideo?.thumbnailUrl||buildVideoThumbnailFallback(current.source.video_id)):""
+ const currentEffect=current?COMBO_EFFECTS[current.combo_id]:undefined
 
- return <section id="phase-cards" data-phase="" className="min-w-0 rounded-xl border border-teal-300/25 bg-teal-400/5 p-4 space-y-3 text-xs leading-relaxed [overflow-wrap:anywhere]">
- <div className="flex flex-wrap items-center gap-2"><b className="text-sm">プロ複合演出（候補）{cc.length}組</b>{badge}<span className="text-white/60">項目をクリックすると抽象デモ・プロ実映像・AE手順をモーダル表示します</span></div>
+ return <section id="phase-cards" data-phase="" className="min-w-0 rounded-xl border border-teal-300/25 bg-teal-400/5 p-4 space-y-4 text-xs leading-relaxed [overflow-wrap:anywhere]">
+ <div className="flex flex-wrap items-center justify-between gap-3">
+  <div className="flex flex-wrap items-center gap-2">
+   <b className="text-sm sm:text-base text-white">プロ複合演出（候補）{cc.length}組</b>
+   {badge}
+  </div>
+  <div className="inline-flex items-center rounded-lg border border-white/15 bg-black/30 p-0.5 text-[11px]">
+   <button type="button" onClick={()=>setAutoPlay(true)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><Play className="w-3 h-3"/>自動再生</button>
+   <button type="button" onClick={()=>setAutoPlay(false)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(!autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><MousePointerClick className="w-3 h-3"/>ホバー</button>
+  </div>
+ </div>
+
  <div data-filters="" className="flex flex-wrap gap-2">{["すべて","Phase 1","S評価","A+/A実務"].map((text,i)=><button type="button" key={text} data-filter={i} aria-pressed={active===i} disabled={!!q} onClick={()=>{setFilter(i);if(id&&i&&section(id)!==i)choose("")}} className={chip+(active===i?" bg-teal-950 text-teal-200 border-teal-300":"")}>{text} ({hits.filter(c=>!i||section(c.combo_id)===i).length})</button>)}</div>
  {!!q&&<p>検索中は一致する区分を自動表示します。絞り込みを変えるには検索欄を空にしてください。</p>}
+
  {["第1弾　2D・タイポ・転換・拍","第2弾　光・色・カメラ・編集・音","Phase 2　実在S評価作品","Phase 3　実在A+/A実務転用"].map((title,i)=>{
  const group=cc.filter(c=>c.combo_id.startsWith(i===3?"combo.p3a.":i===2?"combo.p2s.":"combo.b"+(i+1)+"."))
  if(!group.length)return null
- return <div key={title}><h4 className="mb-2 font-semibold text-white/80">{title}（{group.length}組）</h4>
- <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{group.map(c=><button type="button" key={c.combo_id} data-combo={c.combo_id} aria-pressed={c===current} className={chip+(c===current?" text-teal-200 border-teal-300 bg-teal-950/60":"")} onClick={()=>choose(c.combo_id)}><span className="text-teal-300">{c.combo_id.slice(-2)}　</span>{c.title}</button>)}</div>
+ return <div key={title} className="space-y-2.5">
+  <h4 className="font-semibold text-white/85 text-xs sm:text-sm">{title}（{group.length}組）</h4>
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+   {group.map(c=>{
+    const eff=COMBO_EFFECTS[c.combo_id]
+    const isPlaying=autoPlay||hoverId===c.combo_id
+    return <button type="button" key={c.combo_id} data-combo={c.combo_id} aria-pressed={c===current}
+     onMouseEnter={()=>setHoverId(c.combo_id)} onMouseLeave={()=>setHoverId("")}
+     onClick={()=>choose(c.combo_id)}
+     className={"group text-left rounded-xl border p-2.5 bg-[#0e131c]/90 hover:bg-[#131a26] transition-all flex flex-col gap-2 "+(c===current?"border-teal-300 ring-1 ring-teal-300/40":"border-white/10 hover:border-teal-300/50")}>
+     <div className="relative w-full">
+      <ComboPreviewCanvas comboId={c.combo_id} playing={isPlaying}/>
+      <div className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1">
+       <span className="px-1.5 py-0.5 rounded bg-black/75 border border-white/15 font-mono text-[10px] text-teal-200">{c.combo_id.slice(-2)}</span>
+       {VERIFIED_COMBO_IDS.has(c.combo_id)&&<span className="px-1.5 py-0.5 rounded bg-emerald-500/85 text-black font-bold text-[10px]">検証済デモ</span>}
+      </div>
+      {isReal(c)&&<span className="pointer-events-none absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 border border-amber-300/40 text-amber-200 text-[10px] font-semibold">{c.source.rating} 実映像</span>}
+     </div>
+     <div className="space-y-1.5 px-0.5 flex-1 flex flex-col">
+      <div className="font-bold text-[13px] text-white group-hover:text-teal-200 transition-colors leading-snug">{c.title}</div>
+      {eff&&<p className="text-[11px] text-white/70 leading-relaxed line-clamp-2">{eff.effect}</p>}
+      <div className="pt-1 mt-auto flex flex-wrap gap-1">
+       {(eff?.bestFor??[c.apply]).slice(0,3).map(tag=><span key={tag} className="px-1.5 py-0.5 rounded bg-white/[0.06] border border-white/10 text-[10px] text-white/75">{tag}</span>)}
+      </div>
+     </div>
+    </button>
+   })}
+  </div>
  </div>})}
 
  {current&&<div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-label={current.title} onClick={e=>{if(e.target===e.currentTarget)choose("")}}>
@@ -164,12 +202,13 @@ export function Shelf({
    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div className="space-y-2 rounded-xl border border-white/10 bg-black/30 p-3">
      <div className="flex items-center justify-between gap-2">
-      <span className="inline-flex items-center gap-1.5 font-semibold text-teal-200"><Sparkles className="w-3.5 h-3.5"/>抽象デモ（ライブ）</span>
-      {previewTech&&<button type="button" onClick={()=>{const t=previewTech;choose("");open(t)}} className="text-[11px] text-teal-300 underline hover:text-teal-100">詳細・AEテンプレへ ↗</button>}
+      <span className="inline-flex items-center gap-1.5 font-semibold text-teal-200"><Sparkles className="w-3.5 h-3.5"/>{previewMode==="__combo__"?"複合演出デモ（専用）":"構成技法デモ"}</span>
+      {previewMode!=="__combo__"&&<button type="button" onClick={()=>{const t=previewMode;choose("");open(t)}} className="text-[11px] text-teal-300 underline hover:text-teal-100">詳細・AEテンプレへ ↗</button>}
      </div>
-     {previewTech&&<ComboAbstractPreview techId={previewTech}/>}
+     {previewMode==="__combo__"?<ComboPreviewCanvas comboId={current.combo_id} playing={true}/>:<TechSinglePreview techId={previewMode}/>}
      <div className="flex flex-wrap gap-1.5 pt-1">
-      {current.technique_ids.map(t=><button type="button" key={t} onClick={()=>setPreviewTech(t)} className={"rounded px-2 py-1 text-[11px] border "+(previewTech===t?"border-teal-300 bg-teal-500/20 text-teal-100":"border-white/15 bg-white/5 text-white/75 hover:bg-white/10")}>{label(t)}</button>)}
+      <button type="button" onClick={()=>setPreviewMode("__combo__")} className={"rounded px-2 py-1 text-[11px] border "+(previewMode==="__combo__"?"border-teal-300 bg-teal-500/25 text-teal-100 font-semibold":"border-white/15 bg-white/5 text-white/75 hover:bg-white/10")}>複合デモ（専用）</button>
+      {current.technique_ids.map(t=><button type="button" key={t} onClick={()=>setPreviewMode(t)} className={"rounded px-2 py-1 text-[11px] border "+(previewMode===t?"border-teal-300 bg-teal-500/20 text-teal-100":"border-white/15 bg-white/5 text-white/75 hover:bg-white/10")}>{label(t)}</button>)}
      </div>
     </div>
 
@@ -213,6 +252,16 @@ export function Shelf({
      )}
     </div>
    </div>
+
+   {currentEffect&&<div data-combo-effect="" className="rounded-xl border border-amber-400/30 bg-amber-500/[0.07] p-3.5 space-y-2">
+    <div className="font-bold text-amber-200 flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5"/>演出効果（どういった目的で使うと効果的か）</div>
+    <p className="text-white/90 text-xs sm:text-[13px] leading-relaxed">{currentEffect.effect}</p>
+    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+     <span className="text-[11px] text-white/60 mr-1">向いている場面:</span>
+     {currentEffect.bestFor.map(tag=><span key={tag} className="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[11px] text-white/90">{tag}</span>)}
+    </div>
+    <p className="text-[11px] text-amber-200/90"><b>使いどころ注意：</b>{currentEffect.caution}</p>
+   </div>}
 
    {isReal(current)?<div data-source="" className="space-y-2">
     <div className="rounded-md border border-white/15 p-3"><b>出典　{current.source.title}</b><p>評価 {current.source.rating}　原尺 F{current.frame_window.join("〜F")}（{current.time_window_sec.join("〜")} 秒・{current.observation_basis}）</p></div>
