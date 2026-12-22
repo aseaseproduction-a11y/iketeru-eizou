@@ -484,7 +484,7 @@ export default function MotionLibrary({
           </div>
 
           <Studies hits={applied} query={query} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id);if(card)setActiveCard(card)}} />
-          {query.trim() && <Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/>}
+          {query.trim() && <Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} visualMode={cardVisualMode} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/>}
           <LessonShelf hits={lessonHits} openTech={id=>{const card=MOTION_CARDS_BY_ID.get(id); if(card) setActiveCard(card)}} />
           {/* Sub-group pills */}
           <div className="flex flex-wrap items-center gap-1.5">
@@ -944,7 +944,7 @@ export default function MotionLibrary({
         </div>
       )}
 
-      {!query.trim() && <div className="mt-8"><Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/></div>}
+      {!query.trim() && <div className="mt-8"><Shelf label={id=>MOTION_CARDS_BY_ID.get(id)?.name_ja??id} q={query} videosById={videosById} onOpenVideoModal={onOpenVideoModal} visualMode={cardVisualMode} open={id=>{const item=MOTION_CARDS_BY_ID.get(id);if(item)setActiveCard(item)}}/></div>}
 
       {/* Detail modal */}
       <MotionDetailModal switchImpact={id=>{

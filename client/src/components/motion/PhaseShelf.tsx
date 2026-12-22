@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from "react"
+import React,{useState,useEffect,useRef} from "react"
 import { X, Play, Film, Sparkles, MousePointerClick } from "lucide-react"
 import settings from "../../../../shared/motionDictionary/phase1/phase1_presets_batch1.json"
 import combinations from "../../../../shared/motionDictionary/phase1/phase1_combos_batch1.json"
@@ -10,6 +10,7 @@ import work from "../../../../shared/motionDictionary/phase3/phase3_a_combos_bat
 import work2 from "../../../../shared/motionDictionary/phase3/phase3_a_combos_batch2.json"
 import {
   MOTION_CARDS_BY_ID,
+  buildAutoplayEmbedUrl,
   buildVideoThumbnailFallback,
   extractYouTubeId,
   formatTimeSec,
@@ -91,25 +92,152 @@ function TechSinglePreview({techId}:{techId:string}){
  return <div className="w-full aspect-video rounded-lg overflow-hidden bg-black/40 border border-white/10"><MotionPreviewCanvas techniqueId={card.id} playing={true}/></div>
 }
 
+interface RealRefInfo {
+ videoId: string
+ title: string
+ rating?: string
+ startSec: number
+ endSec: number
+ matchedVideo?: Video
+ isFallbackFromTech?: boolean
+}
+
+function resolveRealRef(c: typeof cs[number], videosById?: Map<string, Video>): RealRefInfo | null {
+ if (isReal(c)) {
+  const startSec = Math.max(0, c.time_window_sec[0] ?? 0)
+  const endSec = Math.max(startSec + 2.8, Math.min(c.time_window_sec[1] ?? startSec + 4, startSec + 4.8))
+  return {
+   videoId: c.source.video_id,
+   title: c.source.title,
+   rating: c.source.rating,
+   startSec,
+   endSec,
+   matchedVideo: videosById?.get(c.source.video_id),
+   isFallbackFromTech: false,
+  }
+ }
+ // For Phase 1 (reference book / PRO30 combos), look up a constituent technique's verified real video sample
+ for (const t of c.technique_ids) {
+  const card = MOTION_CARDS_BY_ID.get(t)
+  const p0 = card?.pilotSamples?.[0]
+  if (p0) {
+   const s = p0.clip_window_sec?.[0] ?? 0
+   const e = Math.max(s + 2.8, Math.min(p0.clip_window_sec?.[1] ?? s + 4, s + 4.8))
+   return {
+    videoId: p0.video_id,
+    title: p0.video_title || p0.video_id,
+    startSec: s,
+    endSec: e,
+    matchedVideo: videosById?.get(p0.video_id),
+    isFallbackFromTech: true,
+   }
+  }
+  const d0 = card?.dailyCandidates?.[0]
+  if (d0) {
+   const s = d0.start_sec ?? 0
+   const e = Math.max(s + 2.8, Math.min(d0.end_sec ?? s + 4, s + 4.8))
+   return {
+    videoId: d0.video_id,
+    title: d0.video_title || d0.video_id,
+    startSec: s,
+    endSec: e,
+    matchedVideo: videosById?.get(d0.video_id),
+    isFallbackFromTech: true,
+   }
+  }
+ }
+ return null
+}
+
+function ComboRealGridPreview({
+ refInfo,
+ playing,
+ isOnline,
+}: {
+ refInfo: RealRefInfo
+ playing: boolean
+ isOnline: boolean
+}) {
+ const boxRef = useRef<HTMLDivElement | null>(null)
+ const [inView, setInView] = useState(false)
+
+ useEffect(() => {
+  const el = boxRef.current
+  if (!el || typeof IntersectionObserver === "undefined") { setInView(true); return }
+  const io = new IntersectionObserver(entries => { if (entries[0]) setInView(entries[0].isIntersecting) }, { rootMargin: "80px", threshold: 0.1 })
+  io.observe(el)
+  return () => io.disconnect()
+ }, [])
+
+ if (!isOnline) {
+  return <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-black/60 border border-white/10 p-3 flex flex-col justify-center gap-1 text-left">
+   <span className="text-[11px] font-bold text-white/90 line-clamp-2">{refInfo.title}</span>
+   <span className="text-[10px] font-mono text-amber-300">{formatTimeSec(refInfo.startSec)}〜{formatTimeSec(refInfo.endSec)}</span>
+   <span className="text-[10px] text-white/50">オフライン版は外部動画遮断（Web版で実映像再生）</span>
+  </div>
+ }
+
+ const thumb = buildVideoThumbnailFallback(refInfo.videoId, refInfo.matchedVideo?.thumbnail)
+ const ytId = extractYouTubeId(refInfo.videoId, refInfo.matchedVideo?.videoUrl)
+ const embedUrl = buildAutoplayEmbedUrl(refInfo.videoId, {
+  startSec: refInfo.startSec,
+  endSec: refInfo.endSec,
+  dbEmbedUrl: refInfo.matchedVideo?.embedUrl,
+  dbVideoUrl: refInfo.matchedVideo?.videoUrl,
+  backgroundMode: true,
+ })
+ const isVimeo = Boolean(!ytId && (embedUrl && /vimeo\.com/i.test(embedUrl) || /^\d+$/.test(refInfo.videoId)))
+ const shouldPlayYt = Boolean(ytId && playing && inView)
+
+ return <div ref={boxRef} className="relative w-full aspect-video rounded-lg overflow-hidden bg-black border border-white/10 flex items-center justify-center">
+  {thumb ? (
+   <img src={thumb} alt={refInfo.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-85" />
+  ) : (
+   <span className="text-[11px] text-white/60 font-mono">{refInfo.videoId}</span>
+  )}
+  {shouldPlayYt && ytId && (
+   <YouTubeSegmentLoopEmbed
+    youtubeId={ytId}
+    startSec={refInfo.startSec}
+    endSec={refInfo.endSec}
+    title={refInfo.title}
+    backgroundMode
+    loopSegment
+    className="absolute inset-0 w-full h-full border-0 pointer-events-none scale-[1.06]"
+   />
+  )}
+  <div className="absolute inset-x-0 bottom-0 z-10 bg-gradient-to-t from-black/90 via-black/40 to-transparent px-2 py-1 flex items-center justify-between text-[10px] pointer-events-none">
+   <span className="text-white/95 truncate max-w-[64%] drop-shadow">{refInfo.title}</span>
+   <span className="font-mono text-amber-300 flex-shrink-0 drop-shadow">
+    {isVimeo ? `Vimeo ${formatTimeSec(refInfo.startSec)}〜` : `🔁 ${formatTimeSec(refInfo.startSec)}-${formatTimeSec(refInfo.endSec)}`}
+   </span>
+  </div>
+ </div>
+}
+
 export function Shelf({
  q,
  open,
  label,
  videosById,
  onOpenVideoModal,
+ visualMode,
 }:{
  label:(t:string)=>string
  q:string
  open:(id:string)=>void
  videosById?:Map<string,Video>
  onOpenVideoModal?:(video:Video,startSec?:number)=>void
+ visualMode?:"abstract"|"real"
 }){
  const [id,set]=useState(()=>new URLSearchParams(location.search).get("combo")||"")
  const section=(key:string)=>key.startsWith("combo.p3a.")?3:key.startsWith("combo.p2s.")?2:key.startsWith("combo.b")?1:0
  const [filter,setFilter]=useState(()=>section(id))
  const [previewMode,setPreviewMode]=useState<string>("__combo__")
  const [autoPlay,setAutoPlay]=useState(true)
+ const [cardMode,setCardMode]=useState<"abstract"|"real">(visualMode??"abstract")
  const [hoverId,setHoverId]=useState("")
+ useEffect(()=>{if(visualMode)setCardMode(visualMode)},[visualMode])
  const hits=cs.filter(c=>comboHit(q,c))
  const active=q?(hits.length&&hits.every(c=>section(c.combo_id)===section(hits[0].combo_id))?section(hits[0].combo_id):0):filter
  const pp=ps.filter(p=>presetHit(q,p)),cc=hits.filter(c=>!active||section(c.combo_id)===active)
@@ -132,11 +260,9 @@ export function Shelf({
  if(!pp.length&&!cc.length)return null
 
  const isOnline=!!(videosById&&videosById.size>0)
- const matchedVideo=current&&isReal(current)&&isOnline?videosById.get(current.source.video_id):undefined
- const ytId=current&&isReal(current)&&isOnline?(extractYouTubeId(matchedVideo?.url||current.source.video_id)||(/^[A-Za-z0-9_-]{11}$/.test(current.source.video_id)?current.source.video_id:null)):null
- const startSec=current&&isReal(current)?Math.max(0,current.time_window_sec[0]??0):0
- const endSec=current&&isReal(current)?Math.max(startSec+2.5,current.time_window_sec[1]??startSec+4):4
- const thumbUrl=current&&isReal(current)&&isOnline?(matchedVideo?.thumbnailUrl||buildVideoThumbnailFallback(current.source.video_id)):""
+ const currentReal=current?resolveRealRef(current,videosById):null
+ const currentYtId=currentReal&&isOnline?extractYouTubeId(currentReal.videoId,currentReal.matchedVideo?.videoUrl):null
+ const currentThumb=currentReal&&isOnline?buildVideoThumbnailFallback(currentReal.videoId,currentReal.matchedVideo?.thumbnail):""
  const currentEffect=current?COMBO_EFFECTS[current.combo_id]:undefined
 
  return <section id="phase-cards" data-phase="" className="min-w-0 rounded-xl border border-teal-300/25 bg-teal-400/5 p-4 space-y-4 text-xs leading-relaxed [overflow-wrap:anywhere]">
@@ -145,9 +271,15 @@ export function Shelf({
    <b className="text-sm sm:text-base text-white">プロ複合演出（候補）{cc.length}組</b>
    {badge}
   </div>
-  <div className="inline-flex items-center rounded-lg border border-white/15 bg-black/30 p-0.5 text-[11px]">
-   <button type="button" onClick={()=>setAutoPlay(true)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><Play className="w-3 h-3"/>自動再生</button>
-   <button type="button" onClick={()=>setAutoPlay(false)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(!autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><MousePointerClick className="w-3 h-3"/>ホバー</button>
+  <div className="flex flex-wrap items-center gap-2">
+   <div data-combo-visual-toggle="" className="inline-flex items-center rounded-lg border border-white/15 bg-black/40 p-0.5 text-[11px]">
+    <button type="button" data-combo-mode="abstract" onClick={()=>setCardMode("abstract")} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(cardMode==="abstract"?"bg-cinematic-red text-white font-bold":"text-white/65 hover:text-white")}><Sparkles className="w-3 h-3"/>抽象デモ</button>
+    <button type="button" data-combo-mode="real" onClick={()=>setCardMode("real")} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(cardMode==="real"?"bg-cinematic-red text-white font-bold":"text-white/65 hover:text-white")}><Film className="w-3 h-3"/>プロ実映像</button>
+   </div>
+   <div className="inline-flex items-center rounded-lg border border-white/15 bg-black/30 p-0.5 text-[11px]">
+    <button type="button" onClick={()=>setAutoPlay(true)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><Play className="w-3 h-3"/>自動再生</button>
+    <button type="button" onClick={()=>setAutoPlay(false)} className={"inline-flex items-center gap-1 px-2.5 py-1 rounded-md "+(!autoPlay?"bg-teal-500/25 text-teal-100 font-semibold":"text-white/60 hover:text-white")}><MousePointerClick className="w-3 h-3"/>ホバー</button>
+   </div>
   </div>
  </div>
 
@@ -163,17 +295,23 @@ export function Shelf({
    {group.map(c=>{
     const eff=COMBO_EFFECTS[c.combo_id]
     const isPlaying=autoPlay||hoverId===c.combo_id
+    const rInfo=cardMode==="real"?resolveRealRef(c,videosById):null
     return <button type="button" key={c.combo_id} data-combo={c.combo_id} aria-pressed={c===current}
      onMouseEnter={()=>setHoverId(c.combo_id)} onMouseLeave={()=>setHoverId("")}
      onClick={()=>choose(c.combo_id)}
      className={"group text-left rounded-xl border p-2.5 bg-[#0e131c]/90 hover:bg-[#131a26] transition-all flex flex-col gap-2 "+(c===current?"border-teal-300 ring-1 ring-teal-300/40":"border-white/10 hover:border-teal-300/50")}>
      <div className="relative w-full">
-      <ComboPreviewCanvas comboId={c.combo_id} playing={isPlaying}/>
-      <div className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1">
+      {cardMode==="real"&&rInfo?(
+       <ComboRealGridPreview refInfo={rInfo} playing={isPlaying} isOnline={isOnline}/>
+      ):(
+       <ComboPreviewCanvas comboId={c.combo_id} playing={isPlaying}/>
+      )}
+      <div className="pointer-events-none absolute top-1.5 left-1.5 flex items-center gap-1 z-20">
        <span className="px-1.5 py-0.5 rounded bg-black/75 border border-white/15 font-mono text-[10px] text-teal-200">{c.combo_id.slice(-2)}</span>
-       {VERIFIED_COMBO_IDS.has(c.combo_id)&&<span className="px-1.5 py-0.5 rounded bg-emerald-500/85 text-black font-bold text-[10px]">検証済デモ</span>}
+       {cardMode==="abstract"&&VERIFIED_COMBO_IDS.has(c.combo_id)&&<span className="px-1.5 py-0.5 rounded bg-emerald-500/85 text-black font-bold text-[10px]">検証済デモ</span>}
+       {cardMode==="real"&&rInfo?.isFallbackFromTech&&<span className="px-1.5 py-0.5 rounded bg-sky-500/85 text-black font-bold text-[10px]">構成技法の参考実映像</span>}
       </div>
-      {isReal(c)&&<span className="pointer-events-none absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 border border-amber-300/40 text-amber-200 text-[10px] font-semibold">{c.source.rating} 実映像</span>}
+      {isReal(c)&&<span className="pointer-events-none absolute top-1.5 right-1.5 z-20 px-1.5 py-0.5 rounded bg-black/75 border border-amber-300/40 text-amber-200 text-[10px] font-semibold">{c.source.rating} 実映像</span>}
      </div>
      <div className="space-y-1.5 px-0.5 flex-1 flex flex-col">
       <div className="font-bold text-[13px] text-white group-hover:text-teal-200 transition-colors leading-snug">{c.title}</div>
@@ -214,40 +352,40 @@ export function Shelf({
 
     <div className="space-y-2 rounded-xl border border-white/10 bg-black/30 p-3">
      <div className="flex items-center justify-between gap-2">
-      <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200"><Film className="w-3.5 h-3.5"/>プロ実映像</span>
-      {isReal(current)&&<span className="text-[11px] text-white/60 font-mono">{formatTimeSec(startSec)}〜{formatTimeSec(endSec)}</span>}
+      <span className="inline-flex items-center gap-1.5 font-semibold text-amber-200"><Film className="w-3.5 h-3.5"/>{currentReal?.isFallbackFromTech?"関連プロ実映像（構成技法より）":"プロ実映像"}</span>
+      {currentReal&&<span className="text-[11px] text-white/60 font-mono">{formatTimeSec(currentReal.startSec)}〜{formatTimeSec(currentReal.endSec)}</span>}
      </div>
-     {isReal(current)?(
+     {currentReal?(
       isOnline?(
-       ytId?(
+       currentYtId?(
         <div className="space-y-2">
          <div className="w-full aspect-video rounded-lg overflow-hidden bg-black border border-white/10">
-          <YouTubeSegmentLoopEmbed youtubeId={ytId} startSec={startSec} endSec={endSec} title={current.source.title} muted={true}/>
+          <YouTubeSegmentLoopEmbed youtubeId={currentYtId} startSec={currentReal.startSec} endSec={currentReal.endSec} title={currentReal.title} muted={true}/>
          </div>
-         {matchedVideo&&onOpenVideoModal&&<button type="button" onClick={()=>{choose("");onOpenVideoModal(matchedVideo,Math.floor(startSec))}} className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-cinematic-red/90 hover:bg-cinematic-red px-3 py-2 text-xs font-bold text-white"><Play className="w-3.5 h-3.5"/>イケてる映像モーダルで再生（{formatTimeSec(startSec)}〜）</button>}
+         {currentReal.matchedVideo&&onOpenVideoModal&&<button type="button" onClick={()=>{choose("");onOpenVideoModal(currentReal.matchedVideo!,Math.floor(currentReal.startSec))}} className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-cinematic-red/90 hover:bg-cinematic-red px-3 py-2 text-xs font-bold text-white"><Play className="w-3.5 h-3.5"/>イケてる映像モーダルで再生（{formatTimeSec(currentReal.startSec)}〜）</button>}
         </div>
        ):(
         <div className="space-y-2">
          <div className="relative w-full aspect-video rounded-lg overflow-hidden bg-black/60 border border-white/10 flex items-center justify-center">
-          {thumbUrl?<img src={thumbUrl} alt={current.source.title} className="w-full h-full object-cover"/>:<div className="text-center p-4 text-white/60 text-xs">{current.source.title}</div>}
-          {matchedVideo&&onOpenVideoModal&&<button type="button" onClick={()=>{choose("");onOpenVideoModal(matchedVideo,Math.floor(startSec))}} className="absolute inset-0 bg-black/45 hover:bg-black/30 flex flex-col items-center justify-center gap-1.5 text-white font-bold transition-colors"><span className="w-11 h-11 rounded-full bg-cinematic-red flex items-center justify-center shadow-lg"><Play className="w-5 h-5 fill-white"/></span><span className="text-xs px-2.5 py-1 rounded bg-black/70">該当秒（{formatTimeSec(startSec)}〜）から再生</span></button>}
+          {currentThumb?<img src={currentThumb} alt={currentReal.title} className="w-full h-full object-cover"/>:<div className="text-center p-4 text-white/60 text-xs">{currentReal.title}</div>}
+          {currentReal.matchedVideo&&onOpenVideoModal&&<button type="button" onClick={()=>{choose("");onOpenVideoModal(currentReal.matchedVideo!,Math.floor(currentReal.startSec))}} className="absolute inset-0 bg-black/45 hover:bg-black/30 flex flex-col items-center justify-center gap-1.5 text-white font-bold transition-colors"><span className="w-11 h-11 rounded-full bg-cinematic-red flex items-center justify-center shadow-lg"><Play className="w-5 h-5 fill-white"/></span><span className="text-xs px-2.5 py-1 rounded bg-black/70">該当秒（{formatTimeSec(currentReal.startSec)}〜）から再生</span></button>}
          </div>
-         {matchedVideo&&onOpenVideoModal?(
-          <button type="button" onClick={()=>{choose("");onOpenVideoModal(matchedVideo,Math.floor(startSec))}} className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-cinematic-red/90 hover:bg-cinematic-red px-3 py-2 text-xs font-bold text-white"><Play className="w-3.5 h-3.5"/>プロ実映像を再生（{current.source.title}）</button>
-         ):(/^\d+$/.test(current.source.video_id)?<a href={"https://vimeo.com/"+current.source.video_id} target="_blank" rel="noreferrer" className="block text-center rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 px-3 py-2 text-xs text-teal-200 underline">Vimeo で原作品を開く ↗</a>:null)}
+         {currentReal.matchedVideo&&onOpenVideoModal?(
+          <button type="button" onClick={()=>{choose("");onOpenVideoModal(currentReal.matchedVideo!,Math.floor(currentReal.startSec))}} className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-cinematic-red/90 hover:bg-cinematic-red px-3 py-2 text-xs font-bold text-white"><Play className="w-3.5 h-3.5"/>プロ実映像を再生（{currentReal.title}）</button>
+         ):(/^\d+$/.test(currentReal.videoId)?<a href={"https://vimeo.com/"+currentReal.videoId} target="_blank" rel="noreferrer" className="block text-center rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 px-3 py-2 text-xs text-teal-200 underline">Vimeo で原作品を開く ↗</a>:null)}
         </div>
        )
       ):(
        <div className="w-full aspect-video rounded-lg bg-black/50 border border-white/10 p-4 flex flex-col justify-center gap-1.5 text-white/75">
-        <b>{current.source.title}（評価 {current.source.rating}）</b>
-        <p className="text-[11px] text-white/60">原尺 F{current.frame_window.join("〜F")}（{formatTimeSec(startSec)}〜{formatTimeSec(endSec)}）</p>
+        <b>{currentReal.title}{currentReal.rating?`（評価 ${currentReal.rating}）`:""}</b>
+        <p className="text-[11px] text-white/60">{formatTimeSec(currentReal.startSec)}〜{formatTimeSec(currentReal.endSec)}</p>
         <p className="text-[11px] text-amber-200/80">ローカルオフライン版では外部動画通信を遮断しています。Web公開版で該当秒から実映像を再生できます。</p>
        </div>
       )
      ):(
       <div className="w-full aspect-video rounded-lg bg-black/50 border border-white/10 p-4 flex flex-col justify-center gap-2 text-white/75">
        <b>編集データ・参考書由来の複合演出（Phase 1）</b>
-       <p className="text-[11px] text-white/60">単一作品の切り抜きではなく、プロ編集統計と参考書基準から設計した複合パターンです。下の「構成技法」ボタンから各技法のプロ実映像サンプルを参照できます。</p>
+       <p className="text-[11px] text-white/60">単一作品の切り抜きではなく、プロ編集統計と参考書基準から設計した複合パターンです。下の「構成技法」ボタンから各技法の詳細を参照できます。</p>
       </div>
      )}
     </div>
