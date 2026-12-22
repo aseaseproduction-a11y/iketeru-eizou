@@ -234,3 +234,111 @@ export function buildStructureDirectorBrief(
   );
   return lines.join("\n");
 }
+
+// --- Layer 1: Concept & Hook Recipe Atlas (HK-001..008 / HK-AP-001..008) ---
+
+export interface HookEvidenceVideo {
+  video_id: string;
+  title: string;
+  url: string;
+  calibration_status:
+    | "calibrated_verified"
+    | "calibrated_unverified_genre"
+    | "legacy_uncalibrated";
+  score_source: "calibrated" | "legacy_overall_100";
+  calibrated_rank: string;
+  calibrated_score: number;
+  duration_sec: number;
+  hook_mechanism_note: string;
+  db_pitch_excerpt: string;
+}
+
+export interface HookRecipe {
+  id: string;
+  name: string;
+  english_name: string;
+  tagline: string;
+  summary: string;
+  core_mechanism: string;
+  premise_formula: string;
+  opening_0_2s_rule: string;
+  curiosity_gap_question: string;
+  shareable_oneliner_pattern: string;
+  anti_ai_cliche_guard: string;
+  recommended_structure_ids: string[];
+  best_for: {
+    media_formats: string[];
+    genres: string[];
+    viewer_effects: string[];
+  };
+  avoid_when: string[];
+  planning_principles: string[];
+  evidence_videos: HookEvidenceVideo[];
+}
+
+export interface HookAntiPattern {
+  id: string;
+  name: string;
+  severity: "P0" | "P1" | "P2";
+  symptom: string;
+  why_it_fails: string;
+  ai_slop_example: string;
+  executable_check_rule: string;
+  fix_recipe_ids: string[];
+}
+
+export interface HookBundle {
+  catalog: {
+    schema_version: string;
+    generated_at: string;
+    layer: string;
+    corpus_summary: {
+      total_unique_evidence_videos: number;
+      recipe_count: number;
+      anti_pattern_count: number;
+      calibration_breakdown: {
+        calibrated_verified: number;
+        calibrated_unverified_genre: number;
+        legacy_uncalibrated: number;
+      };
+    };
+    recipes: HookRecipe[];
+    anti_patterns: HookAntiPattern[];
+  };
+  audit: {
+    audited_at: string;
+    status: "PASS" | "FAIL";
+    recipes_checked: number;
+    anti_patterns_checked: number;
+    evidence_entries_checked: number;
+    unique_evidence_videos_verified: number;
+    hook_recipes_sha256: string;
+    error_count: number;
+    warning_count: number;
+  };
+}
+
+export function filterHookRecipes(
+  recipes: HookRecipe[],
+  opts: { query?: string },
+): HookRecipe[] {
+  const q = (opts.query || "").trim().toLowerCase();
+  if (!q) return recipes;
+  return recipes.filter((r) => JSON.stringify(r).toLowerCase().includes(q));
+}
+
+export function buildHookDirectorBrief(
+  recipe: HookRecipe,
+  antiPatterns: HookAntiPattern[],
+): string {
+  return [
+    `【Layer 1 適用企画フックレシピ】${recipe.id}：${recipe.name}（${recipe.english_name}）`,
+    `【回避アンチパターン（脱AIデモ臭）】${antiPatterns.map((a) => a.id).join(", ")}`,
+    `【企画公式】${recipe.premise_formula}`,
+    `【0〜2秒無音自動再生フック】${recipe.opening_0_2s_rule}`,
+    `【視聴者の問い（Curiosity Gap）】${recipe.curiosity_gap_question}`,
+    `【引用RT・共有1行パターン】${recipe.shareable_oneliner_pattern}`,
+    `【脱AI/VFXデモ臭ガード】${recipe.anti_ai_cliche_guard}`,
+    `【推奨Layer 2構成レシピ（ST-*）】${recipe.recommended_structure_ids.join(", ")}`,
+  ].join("\n");
+}

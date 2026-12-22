@@ -2,10 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  buildHookDirectorBrief,
   buildStructureDirectorBrief,
+  filterHookRecipes,
   filterStructureRecipes,
   makeExternalTimestampUrl,
   scaleBeatsToDuration,
+  type HookBundle,
   type StructureBundle,
 } from "./structurePortal";
 
@@ -16,6 +19,15 @@ const BUNDLE_PATH = path.resolve(
   "public",
   "structure-data",
   "structure_bundle.json",
+);
+
+const HOOK_BUNDLE_PATH = path.resolve(
+  __dirname,
+  "..",
+  "..",
+  "public",
+  "structure-data",
+  "hook_bundle.json",
 );
 
 describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
@@ -80,5 +92,25 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     expect(brief).toContain("ST-001");
     expect(brief).toContain("ST-AP-001");
     expect(brief).toContain("60秒");
+  });
+
+  it("loads Fail-Closed PASS Layer 1 Hook Bundle with 8 HK-* recipes, 8 HK-AP-* anti-patterns, and builds director brief", () => {
+    const hkBundle: HookBundle = JSON.parse(fs.readFileSync(HOOK_BUNDLE_PATH, "utf-8"));
+    expect(hkBundle.audit.status).toBe("PASS");
+    expect(hkBundle.audit.error_count).toBe(0);
+    expect(hkBundle.catalog.recipes).toHaveLength(8);
+    expect(hkBundle.catalog.anti_patterns).toHaveLength(8);
+    expect(hkBundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(45);
+
+    const matched = filterHookRecipes(hkBundle.catalog.recipes, { query: "日常" });
+    expect(matched.map((r) => r.id)).toContain("HK-001");
+
+    const hkBrief = buildHookDirectorBrief(
+      hkBundle.catalog.recipes[0],
+      hkBundle.catalog.anti_patterns,
+    );
+    expect(hkBrief).toContain("HK-001");
+    expect(hkBrief).toContain("HK-AP-001");
+    expect(hkBrief).toContain("ST-002");
   });
 });

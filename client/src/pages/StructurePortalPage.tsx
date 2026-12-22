@@ -5,10 +5,13 @@ import VideoModal from "@/components/VideoModal";
 import { useVideos } from "@/hooks/useVideos";
 import type { Video } from "@/lib/types";
 import {
+  buildHookDirectorBrief,
   buildStructureDirectorBrief,
+  filterHookRecipes,
   filterStructureRecipes,
   makeExternalTimestampUrl,
   scaleBeatsToDuration,
+  type HookBundle,
   type StructureBundle,
   type StructureRecipe,
 } from "@/lib/structurePortal";
@@ -175,8 +178,11 @@ function EmotionPhysicsChart({
 export default function StructurePortalPage() {
   const { allVideos } = useVideos();
   const [bundle, setBundle] = useState<StructureBundle | null>(null);
+  const [hookBundle, setHookBundle] = useState<HookBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [tab, setTab] = useState<"recipes" | "antipatterns">("recipes");
+  const [tab, setTab] = useState<"hooks" | "hook_ap" | "recipes" | "antipatterns">("recipes");
+  const [hookQuery, setHookQuery] = useState("");
+  const [selectedHookId, setSelectedHookId] = useState("HK-001");
   const [domain, setDomain] = useState<
     "all" | "cm_promo" | "mv_oped" | "doc_corp_interview"
   >("all");
@@ -205,16 +211,26 @@ export default function StructurePortalPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/structure-data/structure_bundle.json")
-      .then((res) => {
+    Promise.all([
+      fetch("/structure-data/structure_bundle.json").then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
-      })
-      .then((json: StructureBundle) => {
+      }),
+      fetch("/structure-data/hook_bundle.json")
+        .then((res) => (res.ok ? res.json() : null))
+        .catch(() => null),
+    ])
+      .then(([stJson, hkJson]: [StructureBundle, HookBundle | null]) => {
         if (!active) return;
-        setBundle(json);
-        if (json.catalog.recipes[0]) {
-          setSelectedId(json.catalog.recipes[0].id);
+        setBundle(stJson);
+        if (stJson.catalog.recipes[0]) {
+          setSelectedId(stJson.catalog.recipes[0].id);
+        }
+        if (hkJson) {
+          setHookBundle(hkJson);
+          if (hkJson.catalog.recipes[0]) {
+            setSelectedHookId(hkJson.catalog.recipes[0].id);
+          }
         }
       })
       .catch((err) => {
@@ -224,6 +240,18 @@ export default function StructurePortalPage() {
       active = false;
     };
   }, []);
+
+  const filteredHooks = useMemo(() => {
+    if (!hookBundle) return [];
+    return filterHookRecipes(hookBundle.catalog.recipes, { query: hookQuery });
+  }, [hookBundle, hookQuery]);
+
+  const activeHook = useMemo(() => {
+    if (!hookBundle) return null;
+    const inFiltered = filteredHooks.find((r) => r.id === selectedHookId);
+    if (inFiltered) return inFiltered;
+    return filteredHooks[0] || hookBundle.catalog.recipes[0] || null;
+  }, [hookBundle, filteredHooks, selectedHookId]);
 
   const filteredRecipes = useMemo(() => {
     if (!bundle) return [];
@@ -296,26 +324,50 @@ export default function StructurePortalPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {hookBundle && (
+              <>
+                <button
+                  onClick={() => setTab("hooks")}
+                  className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+                    tab === "hooks"
+                      ? "bg-amber-300 text-black border-amber-300"
+                      : "bg-amber-500/10 text-amber-200 border-amber-500/30 hover:bg-amber-500/20"
+                  }`}
+                >
+                  L1 企画・フック（HK-*）
+                </button>
+                <button
+                  onClick={() => setTab("hook_ap")}
+                  className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+                    tab === "hook_ap"
+                      ? "bg-amber-300 text-black border-amber-300"
+                      : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-foreground"
+                  }`}
+                >
+                  脱AIデモ臭AP（HK-AP-*）
+                </button>
+              </>
+            )}
             <button
               onClick={() => setTab("recipes")}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+              className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
                 tab === "recipes"
                   ? "bg-white text-black border-white"
                   : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-foreground"
               }`}
             >
-              構成レシピ図鑑（ST-*）
+              L2 構成レシピ（ST-*）
             </button>
             <button
               onClick={() => setTab("antipatterns")}
-              className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
+              className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors ${
                 tab === "antipatterns"
                   ? "bg-white text-black border-white"
                   : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-foreground"
               }`}
             >
-              回避アンチパターン（ST-AP-*）
+              構成AP（ST-AP-*）
             </button>
           </div>
         </div>
@@ -975,6 +1027,300 @@ export default function StructurePortalPage() {
                   )}
                 </div>
               </>
+            )}
+
+            {tab === "hooks" && hookBundle && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <aside className="lg:col-span-4 space-y-2.5">
+                  <div className="rounded-xl bg-amber-500/10 border border-amber-500/25 p-3 text-xs text-amber-100 leading-relaxed">
+                    <strong>Layer 1（企画・着想・フック図鑑）</strong>：構成（ST-*）の前に「何を撮るか／既視感をどう壊すか／引用RTしたくなる一言は何か」を設計する最上位レイヤー（AUDIT {hookBundle.audit.status} · 根拠 {hookBundle.audit.unique_evidence_videos_verified}本検証済）。
+                  </div>
+                  <input
+                    type="search"
+                    value={hookQuery}
+                    onChange={(e) => setHookQuery(e.target.value)}
+                    placeholder="企画フック検索（日常 / 縛り / シュール / メタ / 3色…）"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/10 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-amber-400/60"
+                  />
+                  <div className="space-y-2">
+                    {filteredHooks.map((hk) => {
+                      const isSel = activeHook?.id === hk.id;
+                      return (
+                        <button
+                          key={hk.id}
+                          type="button"
+                          onClick={() => setSelectedHookId(hk.id)}
+                          className={`w-full text-left rounded-xl p-3.5 border transition-colors ${
+                            isSel
+                              ? "bg-amber-500/15 border-amber-400/60"
+                              : "bg-white/[0.025] border-white/[0.08] hover:border-white/25"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-1">
+                            <span className="font-mono text-xs font-bold text-amber-300">
+                              {hk.id}
+                            </span>
+                            <span className="text-[11px] text-muted-foreground">
+                              根拠 {hk.evidence_videos.length}本 · {hk.recommended_structure_ids.join(" / ")}
+                            </span>
+                          </div>
+                          <div className="text-sm font-bold text-foreground">
+                            {hk.name}
+                          </div>
+                          <div className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                            {hk.tagline}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </aside>
+
+                {activeHook && (
+                  <section className="lg:col-span-8 space-y-4 min-w-0">
+                    <div className="rounded-2xl bg-white/[0.025] border border-white/[0.08] p-5">
+                      <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+                        <div>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/30">
+                              {activeHook.id}
+                            </span>
+                            <span className="text-xs text-muted-foreground">
+                              {activeHook.english_name}
+                            </span>
+                          </div>
+                          <h2 className="text-lg sm:text-xl font-bold mt-1.5">
+                            {activeHook.name}
+                          </h2>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            copyText(
+                              buildHookDirectorBrief(
+                                activeHook,
+                                hookBundle.catalog.anti_patterns,
+                              ),
+                              `${activeHook.id} のAI向け企画フックブリーフをコピーしました`,
+                            )
+                          }
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 text-black text-xs font-bold hover:bg-amber-300 transition-colors"
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                          AI向け企画ブリーフをコピー
+                        </button>
+                      </div>
+
+                      <p className="text-sm text-slate-200 leading-relaxed mb-4">
+                        {activeHook.summary}
+                      </p>
+
+                      <div className="rounded-xl bg-amber-500/10 border border-amber-400/30 p-3.5 mb-4">
+                        <div className="text-[11px] font-bold text-amber-300 mb-1">
+                          1行企画公式（Premise Formula）
+                        </div>
+                        <div className="text-sm font-semibold text-white">
+                          {activeHook.premise_formula}
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4 text-xs">
+                        <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                          <div className="font-bold text-emerald-300 mb-1">
+                            0〜2秒 無音自動再生ルール
+                          </div>
+                          <p className="text-slate-200 leading-relaxed">
+                            {activeHook.opening_0_2s_rule}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                          <div className="font-bold text-sky-300 mb-1">
+                            視聴者の問い（Curiosity Gap）
+                          </div>
+                          <p className="text-slate-200 leading-relaxed">
+                            {activeHook.curiosity_gap_question}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3">
+                          <div className="font-bold text-fuchsia-300 mb-1">
+                            引用RT・口コミ 1行パターン
+                          </div>
+                          <p className="text-slate-200 leading-relaxed">
+                            {activeHook.shareable_oneliner_pattern}
+                          </p>
+                        </div>
+                        <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 p-3">
+                          <div className="font-bold text-rose-300 mb-1">
+                            脱AI/VFXデモ臭 必須ガード
+                          </div>
+                          <p className="text-rose-100 leading-relaxed">
+                            {activeHook.anti_ai_cliche_guard}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.08]">
+                        <span className="text-xs font-semibold text-muted-foreground">
+                          相性の良い Layer 2 構成レシピへ接続：
+                        </span>
+                        {activeHook.recommended_structure_ids.map((stId) => (
+                          <button
+                            key={stId}
+                            type="button"
+                            onClick={() => {
+                              setSelectedId(stId);
+                              setSelectedBeatIdx(0);
+                              setDomain("all");
+                              setTab("recipes");
+                            }}
+                            className="text-xs font-mono font-bold px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/25 transition-colors"
+                          >
+                            {stId} を開く →
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl bg-white/[0.025] border border-white/[0.08] p-5">
+                      <h3 className="text-sm font-bold mb-3 flex items-center gap-2">
+                        <Film className="w-4 h-4 text-amber-300" />
+                        根拠リファレンス作品（DB原文抜粋照合済・{activeHook.evidence_videos.length}本）
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        {activeHook.evidence_videos.map((ev) => {
+                          const matchedVideo = videosById.get(ev.video_id);
+                          const calBadge =
+                            ev.calibration_status === "calibrated_verified"
+                              ? {
+                                  label: "検証済・較正済",
+                                  cls: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+                                }
+                              : ev.calibration_status === "calibrated_unverified_genre"
+                                ? {
+                                    label: "ジャンル未検証・較正済",
+                                    cls: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+                                  }
+                                : {
+                                    label: "視聴済・旧基準採点",
+                                    cls: "bg-slate-500/20 text-slate-300 border-slate-500/30",
+                                  };
+                          return (
+                            <div
+                              key={ev.video_id}
+                              className="rounded-xl bg-white/[0.025] border border-white/[0.08] p-3.5 flex flex-col justify-between gap-2"
+                            >
+                              <div>
+                                <div className="flex items-center justify-between gap-2 mb-1">
+                                  <span
+                                    className={`text-[10px] font-semibold px-1.5 py-0.5 rounded border ${calBadge.cls}`}
+                                  >
+                                    {calBadge.label}
+                                  </span>
+                                  <span className="font-mono text-[11px] text-slate-300">
+                                    {ev.calibrated_rank} ({ev.calibrated_score}) · {ev.duration_sec}s
+                                  </span>
+                                </div>
+                                <div className="text-sm font-bold text-foreground mb-1">
+                                  {ev.title}
+                                </div>
+                                <p className="text-xs text-amber-100/90 leading-relaxed mb-1.5">
+                                  {ev.hook_mechanism_note}
+                                </p>
+                                <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2">
+                                  DB抜粋：{ev.db_pitch_excerpt}
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2 pt-1.5 border-t border-white/[0.06]">
+                                {matchedVideo && (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      setSelectedStartTime(0);
+                                      setSelectedVideo(matchedVideo);
+                                    }}
+                                    className="text-xs text-emerald-300 hover:underline font-semibold"
+                                  >
+                                    モーダルで再生
+                                  </button>
+                                )}
+                                <a
+                                  href={ev.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 ml-auto"
+                                >
+                                  外部リンク <ExternalLink className="w-3 h-3" />
+                                </a>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </section>
+                )}
+              </div>
+            )}
+
+            {tab === "hook_ap" && hookBundle && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {hookBundle.catalog.anti_patterns.map((ap) => (
+                  <div
+                    key={ap.id}
+                    className="rounded-xl bg-white/[0.025] border border-white/[0.08] p-4"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <span className="font-mono text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                        <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                        {ap.id}
+                      </span>
+                      <span
+                        className={`text-[11px] font-bold px-2 py-0.5 rounded ${
+                          ap.severity === "P0"
+                            ? "bg-red-500/20 text-red-300"
+                            : ap.severity === "P1"
+                              ? "bg-amber-500/20 text-amber-300"
+                              : "bg-sky-500/20 text-sky-300"
+                        }`}
+                      >
+                        {ap.severity}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-bold mb-2">{ap.name}</h3>
+                    <p className="text-xs text-slate-200 mb-2">
+                      <strong>症状：</strong>
+                      {ap.symptom}
+                    </p>
+                    <p className="text-xs text-muted-foreground mb-2">
+                      <strong>失敗理由：</strong>
+                      {ap.why_it_fails}
+                    </p>
+                    <p className="text-xs text-rose-300 mb-2">
+                      <strong>典型AIデモ失敗例：</strong>
+                      {ap.ai_slop_example}
+                    </p>
+                    <p className="text-xs text-sky-300 mb-3">
+                      <strong>自動検知ルール：</strong>
+                      {ap.executable_check_rule}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {ap.fix_recipe_ids.map((fid) => (
+                        <button
+                          key={fid}
+                          type="button"
+                          onClick={() => {
+                            setSelectedHookId(fid);
+                            setTab("hooks");
+                          }}
+                          className="text-xs px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+                        >
+                          処方箋 → {fid}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             )}
 
             {tab === "antipatterns" && (
