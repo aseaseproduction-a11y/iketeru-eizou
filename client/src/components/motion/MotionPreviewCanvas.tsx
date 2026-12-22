@@ -21,7 +21,7 @@ import {silk, silkDeck} from "./SilkPanel";
 import {orchard, orchardDeck} from "./OrchardPanel";
 import {deck,vault} from "./VaultPanel";
 import { expose } from "./letterEngine.js";
-type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430" | "B934" | "Z514" | "F794" | "M676" | "C575" | "C517" | "T520" | "X729" | "V945" | "A338" | "E590" | "R320" | "J345" | "F223" | "H545" | "B954" | "K478" | "W723" | "N468" | "U783" | (string & {});
+type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430" | "B934" | "Z514" | "F794" | "M676" | "C575" | "C517" | "T520" | "X729" | "V945" | "A338" | "E590" | "R320" | "J345" | "F223" | "H545" | "B954" | "K478" | "W723" | "N468" | "U783" | "J911" | "J796" | "Z484" | "E337" | "X497" | (string & {});
 const sheets: Partial<Record<Letter, HTMLImageElement>> = {};
 function sheet(id: Letter) {
   if (!sheets[id]) {

@@ -51,9 +51,14 @@ const REFRESHED_IMPACT_IDS = new Set([
   "tech.wedge_wipe",
   "tech.radial_burst",
   "tech.vortex_ring",
+  "tech.cam_orbit_arc",
+  "tech.cam_dolly_zoom",
+  "tech.cam_crane_pedestal",
+  "tech.cam_whip_z_pass",
+  "tech.space_3d_card_flip",
 ])
 
-const VERIFIED_COMBO_IDS = new Set(["combo.p3a.07", "combo.p2s.15", "combo.p2s.04", "combo.p3a.18", "combo.p2s.10", "combo.p3a.04", "combo.p3a.10", "combo.b1.01", "combo.b1.04", "combo.p3a.11", "combo.p3a.05", "combo.b1.02", "combo.b1.03", "combo.b1.06", "combo.b1.05", "combo.p2s.01", "combo.p2s.02", "combo.p3a.19"])
+const VERIFIED_COMBO_IDS = new Set(["combo.p3a.07", "combo.p2s.15", "combo.p2s.04", "combo.p3a.18", "combo.p2s.10", "combo.p3a.04", "combo.p3a.10", "combo.b1.01", "combo.b1.04", "combo.p3a.11", "combo.p3a.05", "combo.b1.02", "combo.b1.03", "combo.b1.06", "combo.b1.05", "combo.p2s.01", "combo.p2s.02", "combo.p3a.19", "combo.p3a.13", "combo.p2s.06"])
 
 const terms:Record<string,string>={"combo.p2s.01": "反射帯 回転", "combo.p2s.02": "赤い軸", "combo.p2s.03": "暗転", "combo.p2s.04": "時刻表 交通", "combo.p2s.05": "波", "combo.p2s.06": "紙めくり", "combo.p2s.07": "明暗反転 打音", "combo.p2s.08": "前景紙", "combo.p2s.09": "折り紙 飛翔", "combo.p2s.10": "色面反転 筆記", "combo.p2s.11": "白い余白", "combo.p2s.12": "冷暖 帰還", "combo.p2s.13": "窓 水面反射", "combo.p2s.14": "逆光全景 浮遊", "combo.p2s.15": "固定見出し 背景後退", "combo.p2s.16": "暗い布 回り込み", "combo.p3a.01": "商品列 消失点", "combo.p3a.02": "スポーツ 手元", "combo.p3a.03": "採用動画 握手", "combo.p3a.04": "返信 固定メニュー", "combo.p3a.05": "人数 数値訴求", "combo.p3a.06": "端末 全画面化", "combo.p3a.07": "3面 広告比較", "combo.p3a.08": "インタビュー 立体文字", "combo.p3a.09": "現場 企業告知", "combo.p3a.10": "原因と結果 概念図", "combo.p3a.11": "ロゴアニメ ブランド終止", "combo.p3a.12": "キネティック 長尺タイポ", "combo.p3a.13": "回転展示 質感切替", "combo.p3a.14": "グリッド 織り目", "combo.p3a.15": "紙片 コラージュ", "combo.p3a.16": "色相反転 回想", "combo.p3a.17": "路面標示 経路案内", "combo.p3a.18": "進捗バー 完了画面", "combo.p3a.19": "ジングル 円周文字", "combo.p3a.20": "周年数字 決め止め"}
 const ps=[...settings.presets,...second.presets],cs=[...combinations.combos,...more.combos,...real.combos,...nextReal.combos,...work.combos,...work2.combos]

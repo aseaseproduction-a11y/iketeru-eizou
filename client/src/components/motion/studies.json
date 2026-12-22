@@ -1,2188 +1,2937 @@
 {
- "version": 62,
- "fps": 30,
- "frames": 60,
- "width": 320,
- "height": 180,
- "groups": [
-  {
-   "id": "type",
-   "title": "TIDE　文字を組む順序",
-   "tags": "縦画 曲線 横画 文字 時間差 組版 タイトル",
-   "cues": [
-    15,
-    20,
-    37
-   ],
-   "tech": "tech.char_stagger",
-   "template": "AE 04 は文字ごとに F6・7・8・10・12・15 で出現、F23 着地。図鑑の旧デモは F4 から3f間隔。ここでは画の種類ごとに始動し、同時に完成。",
-   "notes": "縦画を先に見せると仕組みが読み取れます。C927 は途中で D が P に見えるため、短い露出での読字に注意。",
-   "rows": [
+  "version": 62,
+  "fps": 30,
+  "frames": 60,
+  "width": 320,
+  "height": 180,
+  "groups": [
     {
-     "id": "C927",
-     "label": "仕組みの説明",
-     "txt": "縦画から横画へ順に追う。",
-     "params": {
-      "start": [
-       3,
-       9,
-       15
-      ],
-      "end": 37,
-      "delay": 6
-     },
-     "sources": {
-      "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
-      "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
-     },
-     "webp": "f7843fd6427b4ba915d32a6587ddc1f3d1751de418bc26d1f5bd8a8fbd0cf493"
-    },
-    {
-     "id": "F422",
-     "label": "展示タイトル",
-     "txt": "四文字が同時に立ち上がる。",
-     "params": {
-      "start": [
-       9,
-       9,
-       9
-      ],
-      "end": 37,
-      "delay": 0
-     },
-     "sources": {
-      "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
-      "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
-     },
-     "webp": "13ffa9ec35d6ab65e0c034b1474382e66e166ff1fb07c056467244c1b041113a"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 60,
-   "cols": 10,
-   "loop": false
-  },
-  {
-   "id": "chain",
-   "title": "五球　反発と余韻",
-   "tags": "五球 5球 勢い 余韻 反発 連鎖 飛沫 OK Go The One Moment",
-   "cues": [
-    17,
-    28,
-    46
-   ],
-   "tech": "tech.card_cascade",
-   "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 高さの減衰は反発係数の二乗。",
-   "notes": "OK Go『The One Moment』の重なりを球へ転用。F28 で5px超浮いた球は左3個、右5個。右は F27〜31 に視線が分散しやすく、数を読ませる用途には注意。",
-   "rows": [
-    {
-     "id": "Q901",
-     "label": "手順を追う",
-     "txt": "着地後すぐに落ち着く。",
-     "params": {
-      "start": [
-       3,
-       9,
-       15,
-       21,
-       27
-      ],
-      "flight": 14,
-      "height": 203,
-      "rebound": 0.19,
-      "cutoff": 5
-     },
-     "sources": {
-      "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
-      "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
-     },
-     "webp": "d202c2d7c470e43664cf2c34d9eb2d0187d8d702899a676d6374e8ba5fc4f904"
-    },
-    {
-     "id": "M299",
-     "label": "展示で勢いを見せる",
-     "txt": "次の跳躍に反発が残る。",
-     "params": {
-      "start": [
-       3,
-       9,
-       15,
-       21,
-       27
-      ],
-      "flight": 14,
-      "height": 203,
-      "rebound": 0.62,
-      "cutoff": 5
-     },
-     "sources": {
-      "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
-      "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
-     },
-     "webp": "2898a2460c582029c972f9a40074f43650e6ba98c3186bc415d1561368a88fda"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 60,
-   "cols": 10,
-   "loop": false
-  },
-  {
-   "id": "folio",
-   "title": "FOLIO　月の札に転用",
-   "tags": "五球 余韻 月 札 連鎖 揺り返し",
-   "cues": [
-    17,
-    23,
-    29,
-    41
-   ],
-   "tech": "tech.card_cascade",
-   "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 FOLIO はヒンジの角度を指定。反発係数は使わない。",
-   "notes": "順番の勢いはほぼ同点。月の形を静かに見せるなら X585。右は赤・黄・桃の札から F41 の水色へ、視線が戻る点に注意。",
-   "rows": [
-    {
-     "id": "X585",
-     "label": "完成画を保持",
-     "txt": "最初の戻りで静止。",
-     "params": {
-      "start": [
-       2,
-       8,
-       14,
-       20,
-       26
-      ],
-      "keys": [
-       [
-        0,
-        -81
-       ],
-       [
-        2,
-        -71
-       ],
-       [
-        6,
-        7
-       ],
-       [
-        9,
-        -22
-       ],
-       [
-        12,
-        -12
-       ]
-      ],
-      "tangent": 11
-     },
-     "sources": {
-      "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
-      "still.blend": "561580cd2f4aae13513c0347e8231483cc250917e7f217262ef3a8cfc892ad52",
-      "still_angles.json": "609c7c747c6652cb6b1e67627c7f22674360ee8941a823501f0bc1cc50238438"
-     },
-     "webp": "17717f08ca6065190cb3825b4ce3e8105952a516f56423b352a9c7be922aa634"
-    },
-    {
-     "id": "W413",
-     "label": "機械の柔らかさ",
-     "txt": "同じ戻りの後にもう一度傾く。",
-     "params": {
-      "start": [
-       2,
-       8,
-       14,
-       20,
-       26
-      ],
-      "keys": [
-       [
-        0,
-        -81
-       ],
-       [
-        2,
-        -71
-       ],
-       [
-        6,
-        7
-       ],
-       [
-        9,
-        -22
-       ],
-       [
-        12,
-        -12
-       ],
-       [
+      "id": "type",
+      "title": "TIDE　文字を組む順序",
+      "tags": "縦画 曲線 横画 文字 時間差 組版 タイトル",
+      "cues": [
         15,
-        0
-       ],
-       [
-        19,
-        -20
-       ],
-       [
+        20,
+        37
+      ],
+      "tech": "tech.char_stagger",
+      "template": "AE 04 は文字ごとに F6・7・8・10・12・15 で出現、F23 着地。図鑑の旧デモは F4 から3f間隔。ここでは画の種類ごとに始動し、同時に完成。",
+      "notes": "縦画を先に見せると仕組みが読み取れます。C927 は途中で D が P に見えるため、短い露出での読字に注意。",
+      "rows": [
+        {
+          "id": "C927",
+          "label": "仕組みの説明",
+          "txt": "縦画から横画へ順に追う。",
+          "params": {
+            "start": [
+              3,
+              9,
+              15
+            ],
+            "end": 37,
+            "delay": 6
+          },
+          "sources": {
+            "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
+            "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
+          },
+          "webp": "f7843fd6427b4ba915d32a6587ddc1f3d1751de418bc26d1f5bd8a8fbd0cf493"
+        },
+        {
+          "id": "F422",
+          "label": "展示タイトル",
+          "txt": "四文字が同時に立ち上がる。",
+          "params": {
+            "start": [
+              9,
+              9,
+              9
+            ],
+            "end": 37,
+            "delay": 0
+          },
+          "sources": {
+            "tide.js": "310daf7465afb338a4b99e2792d1c00a8353890d597266f4408d9ee523d7261d",
+            "types.py": "8ac3fe99dcfe141fa14b1d3d15f12ff2fe4ea2fddafb0aa83c1ce330ad178676"
+          },
+          "webp": "13ffa9ec35d6ab65e0c034b1474382e66e166ff1fb07c056467244c1b041113a"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 60,
+      "cols": 10,
+      "loop": false
+    },
+    {
+      "id": "chain",
+      "title": "五球　反発と余韻",
+      "tags": "五球 5球 勢い 余韻 反発 連鎖 飛沫 OK Go The One Moment",
+      "cues": [
+        17,
+        28,
+        46
+      ],
+      "tech": "tech.card_cascade",
+      "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 高さの減衰は反発係数の二乗。",
+      "notes": "OK Go『The One Moment』の重なりを球へ転用。F28 で5px超浮いた球は左3個、右5個。右は F27〜31 に視線が分散しやすく、数を読ませる用途には注意。",
+      "rows": [
+        {
+          "id": "Q901",
+          "label": "手順を追う",
+          "txt": "着地後すぐに落ち着く。",
+          "params": {
+            "start": [
+              3,
+              9,
+              15,
+              21,
+              27
+            ],
+            "flight": 14,
+            "height": 203,
+            "rebound": 0.19,
+            "cutoff": 5
+          },
+          "sources": {
+            "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
+            "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
+          },
+          "webp": "d202c2d7c470e43664cf2c34d9eb2d0187d8d702899a676d6374e8ba5fc4f904"
+        },
+        {
+          "id": "M299",
+          "label": "展示で勢いを見せる",
+          "txt": "次の跳躍に反発が残る。",
+          "params": {
+            "start": [
+              3,
+              9,
+              15,
+              21,
+              27
+            ],
+            "flight": 14,
+            "height": 203,
+            "rebound": 0.62,
+            "cutoff": 5
+          },
+          "sources": {
+            "cascade.py": "1af50c51f2c1b089af8ace2227e69d8f5adaf5ae399d1482783281dd8a1b261e",
+            "chain.json": "b6acb4736770615175e32a352fae091bef9105d273e029ff9e609b0f14192562"
+          },
+          "webp": "2898a2460c582029c972f9a40074f43650e6ba98c3186bc415d1561368a88fda"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 60,
+      "cols": 10,
+      "loop": false
+    },
+    {
+      "id": "folio",
+      "title": "FOLIO　月の札に転用",
+      "tags": "五球 余韻 月 札 連鎖 揺り返し",
+      "cues": [
+        17,
         23,
-        -7
-       ],
-       [
-        27,
-        -14
-       ],
-       [
+        29,
+        41
+      ],
+      "tech": "tech.card_cascade",
+      "template": "AE 12 は3枚、出現 F7・11・15、20f。旧デモは F5 から5f間隔で平行移動。ここでは5個、6f間隔。 FOLIO はヒンジの角度を指定。反発係数は使わない。",
+      "notes": "順番の勢いはほぼ同点。月の形を静かに見せるなら X585。右は赤・黄・桃の札から F41 の水色へ、視線が戻る点に注意。",
+      "rows": [
+        {
+          "id": "X585",
+          "label": "完成画を保持",
+          "txt": "最初の戻りで静止。",
+          "params": {
+            "start": [
+              2,
+              8,
+              14,
+              20,
+              26
+            ],
+            "keys": [
+              [
+                0,
+                -81
+              ],
+              [
+                2,
+                -71
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                9,
+                -22
+              ],
+              [
+                12,
+                -12
+              ]
+            ],
+            "tangent": 11
+          },
+          "sources": {
+            "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
+            "still.blend": "561580cd2f4aae13513c0347e8231483cc250917e7f217262ef3a8cfc892ad52",
+            "still_angles.json": "609c7c747c6652cb6b1e67627c7f22674360ee8941a823501f0bc1cc50238438"
+          },
+          "webp": "17717f08ca6065190cb3825b4ce3e8105952a516f56423b352a9c7be922aa634"
+        },
+        {
+          "id": "W413",
+          "label": "機械の柔らかさ",
+          "txt": "同じ戻りの後にもう一度傾く。",
+          "params": {
+            "start": [
+              2,
+              8,
+              14,
+              20,
+              26
+            ],
+            "keys": [
+              [
+                0,
+                -81
+              ],
+              [
+                2,
+                -71
+              ],
+              [
+                6,
+                7
+              ],
+              [
+                9,
+                -22
+              ],
+              [
+                12,
+                -12
+              ],
+              [
+                15,
+                0
+              ],
+              [
+                19,
+                -20
+              ],
+              [
+                23,
+                -7
+              ],
+              [
+                27,
+                -14
+              ],
+              [
+                30,
+                -12
+              ]
+            ],
+            "tangent": 11
+          },
+          "sources": {
+            "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
+            "sway.blend": "7244f694aad4528201d7d62889ad76375c7cd142562b87d088097a2eedff6c7e",
+            "sway_angles.json": "9ac2200803d540170101f495d1599b685ff2855deca337c2d2bd1ad64232ddf6"
+          },
+          "webp": "0a95b22f1c05fb6e51e18c5c7bf2456080b186201628c695022df4c5013598c9"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 60,
+      "cols": 10,
+      "loop": false
+    },
+    {
+      "id": "harbor",
+      "title": "HARBOR　動作の予告",
+      "tags": "先行合焦 ピント送り 動作の予告 ラックフォーカス 奥行き 航路標識 Goodbye Design",
+      "cues": [
+        28,
+        32,
+        36,
+        40,
+        44
+      ],
+      "tech": "tech.cam_rack_focus_dof",
+      "template": "図鑑の既定は28f、曲線 (0.35,0,0.25,1)。両案は逆距離で7f。動作時刻は共通。",
+      "notes": "『Goodbye Design』から抽出。中央が止まる前に視線を右下へ引きすぎないか、手前が動く前に刻印が読めるかを確認。人間の予測精度は未実測。",
+      "rows": [
+        {
+          "id": "Y335",
+          "label": "4f 先行・刷新推薦",
+          "txt": "手前の刻印を先に読む。",
+          "params": {
+            "start": [
+              16,
+              28,
+              40
+            ],
+            "turn": 42,
+            "duration": 4,
+            "initial": 54,
+            "lead": 4,
+            "focus": [
+              29,
+              36
+            ],
+            "curve": [
+              0.31,
+              0,
+              0.86,
+              1
+            ],
+            "planes": [
+              1.35,
+              1.03,
+              0.78
+            ],
+            "fov": 35,
+            "aperture": 1.6
+          },
+          "sources": {
+            "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
+            "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
+            "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
+            "Harbor_lead.blend": "644efcf78ddb0eaf62e28c9be9d5927600c044b56b9e1fe2744bf0cd319f11c0",
+            "Y335_320.mp4": "3773cf841cc6c7f25f11a031d8a0619f1669658994fb260224c20da0f9fd4083"
+          },
+          "webp": "3152f44ef94617112c99e120cc9d2ebf9a8e75ac919205493bd89d6cb0acffad"
+        },
+        {
+          "id": "U689",
+          "label": "同時合焦・対照",
+          "txt": "針の始動と合焦が重なる。",
+          "params": {
+            "start": [
+              16,
+              28,
+              40
+            ],
+            "turn": 42,
+            "duration": 4,
+            "initial": 54,
+            "lead": 0,
+            "focus": [
+              33,
+              40
+            ],
+            "curve": [
+              0.31,
+              0,
+              0.86,
+              1
+            ],
+            "planes": [
+              1.35,
+              1.03,
+              0.78
+            ],
+            "fov": 35,
+            "aperture": 1.6
+          },
+          "sources": {
+            "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
+            "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
+            "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
+            "Harbor_standard.blend": "268026080a3b6de0e02510820073fd850df679575fc4f85f19194bce13d8d05f",
+            "U689_320.mp4": "85a9df8bb70fdd553705bd9c40835e48f148faec9cdcb9585ba2bc369bbafaf7"
+          },
+          "webp": "85914997f7af3b77c29e0941c427cbd2fa863d45b09d6ade04e10294e099a6e3"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 60,
+      "cols": 10,
+      "loop": false
+    },
+    {
+      "id": "vault",
+      "title": "VAULT　明暗の切替と空間開示",
+      "tags": "VAULT スマッシュカット 明暗反転 遅延点灯 空間開示 モンストロ Ado 二段階空間開示",
+      "cues": [
+        19,
+        20,
+        22,
+        24,
+        26
+      ],
+      "tech": "tech.live_smash_cut_contrast",
+      "fpsNum": 24000,
+      "fpsDen": 1001,
+      "frames": 48,
+      "loop": false,
+      "cols": 8,
+      "rows": [
+        {
+          "id": "T204",
+          "label": "二段階で空間を開示",
+          "txt": "中央の開口から周囲の柱へ。",
+          "params": {
+            "start": [
+              24
+            ],
+            "lens": 36,
+            "distance": [
+              20,
+              15.7,
+              100
+            ],
+            "cut": 20,
+            "onset": 24,
+            "rise": [
+              0.52,
+              0.86,
+              1
+            ],
+            "end": 47
+          },
+          "sources": {
+            "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
+            "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
+            "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
+            "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
+            "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
+            "T204_320.mp4": "fc84d547a5185632772c61e4649a7d2af2fdb425a53101b67d2608e363a27c44"
+          },
+          "webp": "0f963ee064964be7bcd9d4bffe0dd839595b3c8e9b2fca1638d31fdad6979021"
+        },
+        {
+          "id": "G223",
+          "label": "切替と同時に点灯",
+          "txt": "切替直後から左右の幅を示す。",
+          "params": {
+            "start": [
+              20
+            ],
+            "lens": 36,
+            "distance": [
+              20,
+              15.7,
+              100
+            ],
+            "cut": 20,
+            "onset": 20,
+            "rise": [
+              0.52,
+              0.86,
+              1
+            ],
+            "end": 47
+          },
+          "sources": {
+            "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
+            "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
+            "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
+            "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
+            "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
+            "G223_320.mp4": "b9f14d3fad51e46e3c3184ac7cb2dbdf7449b2d35d51c9e5a355d42a581028bf"
+          },
+          "webp": "de11a8efbdb5e9a22af36b81d9527d194258a3c97f3cf45f9598f3512577d93d"
+        }
+      ],
+      "template": "旧版は黒地から白地へ F30 で文字が切り替わる30fps・60fの模式図。VAULTは実写編集の既定ラボ値（強度135・35°・5600K）やAEテンプレートとは別のBlender作例。",
+      "notes": "Ado『モンストロ』の明暗反転から着想。中央の開口を見つけ直してから左右の広がりに気づけるかを比較。累積点灯はT204が4f分短く、両案とも最後まで点灯を維持。人の視線は未実測。"
+    },
+    {
+      "id": "orchard",
+      "title": "ORCHARD　窓の速度差と奥行き",
+      "tags": "ORCHARD 多層パララックス パララックス 果樹園 洋梨 奥行き モノトーン YOASOBI S423 V908 視差 遮蔽",
+      "cues": [
+        0,
+        12,
+        26,
+        33,
+        53
+      ],
+      "tech": "tech.layer_parallax",
+      "fpsNum": 24000,
+      "fpsDen": 1001,
+      "frames": 54,
+      "loop": false,
+      "cols": 9,
+      "rows": [
+        {
+          "id": "S423",
+          "label": "4層の奥行き分離",
+          "txt": "下窓が葉に沿って進む。",
+          "params": {
+            "start": [
+              0
+            ],
+            "end": 53,
+            "backgroundSpeed": 1.04,
+            "windowA": 2.06,
+            "windowB": 3.06,
+            "leaf": 3.22,
+            "anchor": 26,
+            "exposure": 180,
+            "blur": 1.03
+          },
+          "sources": {
+            "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
+            "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
+            "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
+            "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
+            "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
+            "S423_320.mp4": "8bda3def1c5d64fffaf2a78e2c9e45317cc3a800d918b15403c5670a9ac1a038"
+          },
+          "webp": "a5447b05b17cba46f5960796ee3d16db06b8e4a69735474735dfe8305f557bea"
+        },
+        {
+          "id": "V908",
+          "label": "2窓同速",
+          "txt": "上下の窓の間隔が一定。",
+          "params": {
+            "start": [
+              0
+            ],
+            "end": 53,
+            "backgroundSpeed": 1.04,
+            "windowA": 2.06,
+            "windowB": 2.06,
+            "leaf": 3.22,
+            "anchor": 26,
+            "exposure": 180,
+            "blur": 1.03
+          },
+          "sources": {
+            "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
+            "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
+            "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
+            "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
+            "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
+            "V908_320.mp4": "841ac6a5902af8fdf17dc5cdcbbab5dc5f64a2c8b33a912d1508ba8c6f96bcd6"
+          },
+          "webp": "c35a51acb0337f0031b035c200b56ec4270d7bf8203bb5cda97bd5d4c7b5a22f"
+        }
+      ],
+      "template": "旧版はグリッドと青い三角・灰色の四角・赤い棒を動かす30fps・60fの模式図。下記はORCHARD固有の実測元設定。既定テンプレートとは別設定。",
+      "notes": "YOASOBI『モノトーン』の層ごとの速度差から着想。葉と窓Bの左端が重なる時間を比べます。奥行きの説明にはS423、2枚を同じ速さで送る対照にはV908。"
+    },
+    {
+      "id": "silk",
+      "title": "SILK　影の行き先と透過光",
+      "tags": "SILK ハードシャドウ ノワール 影 遮光板 逆光 絹 扇 Insomnia RIIZE Y278 U618 残光 リムライト 半影",
+      "cues": [
+        0,
+        9,
+        33,
+        35,
+        36,
+        53
+      ],
+      "tech": "tech.light_noir_hard_shadow",
+      "fpsNum": 24000,
+      "fpsDen": 1001,
+      "frames": 54,
+      "loop": false,
+      "cols": 9,
+      "rows": [
+        {
+          "id": "Y278",
+          "label": "左の光を引き継ぐ",
+          "txt": "影は右から左。左端に光を残す。",
+          "params": {
+            "start": [
+              9
+            ],
+            "end": 35,
+            "cut": 36,
+            "edge": 3,
+            "origin": 240,
+            "sign": -1,
+            "travel": 138,
+            "power": 2.2,
+            "exposure": 180,
+            "sourceMM": 45,
+            "gapMM": 200,
+            "distanceMM": 3000,
+            "center35": 90.68,
+            "center36": 93.44595134757597,
+            "transmission": 0.93
+          },
+          "sources": {
+            "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
+            "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
+            "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
+            "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
+            "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
+            "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
+            "Y278_320.mp4": "49d4cc3513715738f0a1bb5e8236d78882a64a0f04c87322a1ad5ee0e71afcf6"
+          },
+          "webp": "716ea2c4072d33bcf047d0e185ae827e1e4dcd4207c0a89bc3b6ffc3d23b0536"
+        },
+        {
+          "id": "U618",
+          "label": "視線を右から左へ振る",
+          "txt": "影は左から右。右端に光を残す。",
+          "params": {
+            "start": [
+              9
+            ],
+            "end": 35,
+            "cut": 36,
+            "edge": 3,
+            "origin": 80,
+            "sign": 1,
+            "travel": 138,
+            "power": 2.2,
+            "exposure": 180,
+            "sourceMM": 45,
+            "gapMM": 200,
+            "distanceMM": 3000,
+            "center35": 228.355,
+            "center36": 93.44595134757597,
+            "transmission": 0.93
+          },
+          "sources": {
+            "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
+            "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
+            "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
+            "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
+            "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
+            "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
+            "U618_320.mp4": "b185a239b3ebe07e8fd659bbcb8a0d026ff9cbd649a286cf457eaf7035ad0c47"
+          },
+          "webp": "0d8be03cd2ac357cdeabeb079d22ab5b0f69b02e39961f5de2c96b1b8b328209"
+        }
+      ],
+      "template": "旧版は灰色球と水平縞の模式図（30fps・60f）。図鑑の既定値は5200K、強度130、粗さ40。下記の扇と移動遮光板は別設定です。",
+      "notes": "RIIZE『Insomnia』の光の収束から着想。F35の細い光とF36の左輪郭を見比べます。着地点を保つならY278、横断の衝撃や振り向きを演出するならU618。両端を強く照らす画や競合する文字には不向きです。次の光が左にある一組のため左右方向の好みは未分離。視線の実測はありません。"
+    },
+    {
+      "id": "drift",
+      "title": "DRIFT　クラゲの輪郭と光の滲み",
+      "tags": "DRIFT ブルーム ネオン クラゲ 発光 滲み FGO A757 D539 デュアルカラー 拡散 水中",
+      "cues": [
+        0,
+        9,
+        21,
+        33,
+        47
+      ],
+      "tech": "tech.light_neon_cyber_bloom",
+      "fpsNum": 24,
+      "fpsDen": 1,
+      "frames": 48,
+      "loop": false,
+      "cols": 8,
+      "rows": [
+        {
+          "id": "A757",
+          "label": "近接する輪郭の分離",
+          "txt": "狭い拡散で縁を締める。",
+          "params": {
+            "start": [
+              9
+            ],
+            "end": 47,
+            "sigma": 1.6,
+            "width": 4,
+            "energy": 300,
+            "lag": 2,
+            "exposure": 180
+          },
+          "sources": {
+            "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
+            "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
+            "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
+            "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
+            "A757_320.mp4": "ceef2a02e87abe1162d94bba1dc9d3abfb237ff954fc02a065143a0ce81fae26"
+          },
+          "webp": "54239d0d7ca84f05ecd0070465f66290af5cb9e7c6542c5ee08f91d5bc677bd8"
+        },
+        {
+          "id": "D539",
+          "label": "水中に広がる光",
+          "txt": "柔らかな滲みで包む。",
+          "params": {
+            "start": [
+              9
+            ],
+            "end": 47,
+            "sigma": 5.6,
+            "width": 4,
+            "energy": 300,
+            "lag": 2,
+            "exposure": 180
+          },
+          "sources": {
+            "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
+            "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
+            "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
+            "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
+            "D539_320.mp4": "6ffab828a51a765c18eedf2ec3b3a9fbe384ebce0ec239afd1f5e7fc4c4d1449"
+          },
+          "webp": "ae2d213a4e0a6e6de43090b47a22c729702bb670097322b9c92d75a30546e7d6"
+        }
+      ],
+      "template": "旧版は灰色球と左右の4px直線（30fps・60f）。図鑑の既定値は8500K・強度145・粗さ20。DRIFTは動く発光輪郭の別設定です。",
+      "notes": "F21でシアンの傘の縁と珊瑚色の触腕が最接近します。間の暗い隙間と、縁直近の光の締まりを見比べてください。320pxでは差が繊細です。近い輪郭を切れよく分けるならA757、水中や霧中で柔らかく包むならD539。細部の分離が必要な場面で広げすぎず、光源同士が重なる場合は再検証します。"
+    },
+    {
+      "id": "press",
+      "title": "PRESS　見出しと中央罫の余白",
+      "tags": "PRESS マスクスライド 文字 見出し 活版 行間 余白 タイポグラフィ スリット D766 U685",
+      "cues": [
+        0,
+        6,
+        8,
+        12,
+        18,
+        24,
+        47
+      ],
+      "tech": "tech.text_mask_slide",
+      "fpsNum": 24,
+      "fpsDen": 1,
+      "frames": 48,
+      "loop": false,
+      "cols": 8,
+      "rows": [
+        {
+          "id": "D766",
+          "label": "境界の余白と読み分け",
+          "txt": "罫から離して二行を見せる。",
+          "params": {
+            "start": [
+              6
+            ],
+            "end": 24,
+            "pressGap": 28,
+            "travel": 42
+          },
+          "sources": {
+            "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
+            "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
+            "D766_320.mp4": "c776b7dc10e8da7aa73a8d8f7f8bcf852d3b6b1dfc59604c98183fbc4527e16a"
+          },
+          "webp": "301ed866e9e578327f059160eaa68ce5532e3dcfebbc83d7ffe1f932f18dd594"
+        },
+        {
+          "id": "U685",
+          "label": "スリットと塊感",
+          "txt": "罫に寄せて一体感を出す。",
+          "params": {
+            "start": [
+              6
+            ],
+            "end": 24,
+            "pressGap": 4,
+            "travel": 42
+          },
+          "sources": {
+            "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
+            "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
+            "U685_320.mp4": "417813aaabaa1a0d5dbd914a19e355014514116f45ab57ca1c7e0ca66494efcd"
+          },
+          "webp": "90de3c4ffcb2d0c2d5dd93099965d8a6e449dad57d44320225838aa74209cc62"
+        }
+      ],
+      "template": "旧版は30fps・60コマ。PRESSは活版風の二行を別々の固定マットから同時に出す24fps・48コマの作例です。",
+      "notes": "F08〜F12　U685は中央罫の細い切れ目から文字が出るように見えます。D766では罫と文字の間に紙が残ります。F24〜F47　密集した一塊の迫力ならU685、二行を読み分ける余白ならD766。小さな画面で罫と画が混じる場合は狭い案を避け、上下に空間がない場合は広い案を避けます。読字速度は未測定です。"
+    },
+    {
+      "id": "dart",
+      "title": "DART　カワセミの急降下と2コマ打ち",
+      "tags": "コマ落とし ステップ 2コマ打ち 12fps カワセミ DART Posterize Time B430 L873",
+      "cues": [
+        0,
+        6,
+        17,
+        24,
+        25,
+        26,
+        34,
+        47
+      ],
+      "tech": "tech.stepped_motion",
+      "fpsNum": 24,
+      "fpsDen": 1,
+      "frames": 48,
+      "loop": false,
+      "cols": 8,
+      "rows": [
+        {
+          "id": "B430",
+          "label": "2コマ保持",
+          "txt": "姿勢を刻む12fps",
+          "params": {
+            "start": [
+              6
+            ],
+            "end": 34,
+            "holdFrames": 2,
+            "wing": [
+              -35,
+              10
+            ]
+          },
+          "sources": {
+            "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
+            "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
+            "B430_320.mp4": "53da7017fb21d13d9f53bd47ca7fa265efd7a922f6e4179a61cbc0addb385283"
+          },
+          "webp": "570446d2b662536194b694ee292535d244cdd1f9556cc6f77d10b3128364058c"
+        },
+        {
+          "id": "L873",
+          "label": "連続更新",
+          "txt": "軌道を追う24fps",
+          "params": {
+            "start": [
+              6
+            ],
+            "end": 34,
+            "holdFrames": 1,
+            "wing": [
+              -35,
+              10
+            ]
+          },
+          "sources": {
+            "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
+            "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
+            "L873_320.mp4": "27f9024582487b05ca49f4eacf0c51f6dc42cc4694369f0701afffd9b3e043ef"
+          },
+          "webp": "4e3fbd4269aeed6e149e90dbd764426e601943e759a613f76cd29d3cae6ad09f"
+        }
+      ],
+      "template": "旧版は30fps・60コマで2球を30/6fpsで比較。DARTは24fps・48コマで同じ鳥の更新間隔だけを変更。",
+      "notes": "F24→25→26を順に押し、嘴の先を追います。B430はF25もF24を保ち、F26で一気に進む2コマ打ち。L873は毎コマ進みます。姿勢のキレを強調するならB430、位置を追わせるならL873。跳躍で対象を見失う場面や滑らかな操作説明には間引きを避けます。F34から両案とも水面直前で静止。"
+    },
+    {
+      "id": "converge",
+      "title": "CONVERGE　3面からひとつの結論へ",
+      "tags": "カードの連鎖展開 時間差収束 3面 三面 同時切替 Canva ONE FOR ALL B934 D541 combo.p3a.07",
+      "cues": [
+        0,
+        23,
+        25,
+        28,
+        40,
+        74
+      ],
+      "tech": "tech.card_cascade",
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "loop": false,
+      "cols": 15,
+      "rows": [
+        {
+          "id": "B934",
+          "label": "時間差収束",
+          "txt": "中点 F23 / F25 / F28",
+          "params": {
+            "start": [
+              20,
+              22,
+              25
+            ],
+            "midpoints": [
+              23,
+              25,
+              28
+            ],
+            "end": 31
+          },
+          "sources": {
+            "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
+            "B934_320.mp4": "b15a4e167660a27e641aecfe9050961739a4807c17bc677fceeb24cf54a1d87d"
+          },
+          "webp": "60d3367d045d52ec72bce929e1357e8f07af0a833b6a213a8e37066baaf97f59"
+        },
+        {
+          "id": "D541",
+          "label": "同時切替",
+          "txt": "中点 F25 / F25 / F25",
+          "params": {
+            "start": [
+              22,
+              22,
+              22
+            ],
+            "midpoints": [
+              25,
+              25,
+              25
+            ],
+            "end": 28
+          },
+          "sources": {
+            "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
+            "D541_320.mp4": "7d0b56d1426b7a0241f92a4bb56379e45260b5ec8cd1a87d7fd6eebccd43562a"
+          },
+          "webp": "f626768eac726b6b0bf8aea53fb988b53a32f7e574f3a88b4e2123affc3be3da"
+        }
+      ],
+      "template": "旧版は30fps・60コマのカード展開。今回は30fps・75コマ。3面を各6帯に分け、6fで切り替えます。F40からコピーを固定。",
+      "notes": "F23・25・28で左右の変化と中央の見え方を追い、F40で結論を確認。複数機能を一つの提案に束ねるWeb CMにはB934。拍に全員を揃える設計にはD541。独立した数値を読み比べ続ける場面では収束を避けます。"
+    },
+    {
+      "id": "echo",
+      "title": "ECHO　背景だけが遠ざかる固定見出し",
+      "tags": "ECHO ドリー 後退 固定見出し 空間追従 視差 歩廊 Brand New combo.p2s.15",
+      "cues": [
+        0,
+        8,
+        22,
+        35,
+        50,
+        74
+      ],
+      "tech": "tech.cam_dolly_push",
+      "template": "旧版は30fps・60コマの3Dカメラ演出。今回は30fps・75コマ（2.500秒）。F8から4m後退、F50〜74静止。変わるのは文字の遠近追従率λ（0固定 vs 1追従）のみ。",
+      "notes": "F8後退開始・F22最高速・F35倍率比較・F50静止。語を前面に残してブランド名や曲名を強く記憶させるMV/CMにはZ514。空間内の立体看板として景色ごと引かせる用途にはC117。設計既知の匿名検収による推薦で、人間の記憶率・視線・没入感は未実測。",
+      "rows": [
+        {
+          "id": "Z514",
+          "label": "固定見出し",
+          "txt": "背景が引いても文字サイズを前面に保つ（λ=0・終端168×48px）。",
+          "params": {
+            "lambda": 0,
+            "end_px": [
+              168,
+              48
+            ],
+            "dolly_m": 4
+          },
+          "sources": {
+            "precheck.json": "59beec8f59faee9668846ca4477db7876b9af03870456a6f1c3351f467adb05b"
+          },
+          "webp": "1f945c2f1d397b86221c9f94df3ba63246d273f2e22c4c181d8f15ac1e638a65"
+        },
+        {
+          "id": "C117",
+          "label": "空間追従",
+          "txt": "門型フレームと同じ遠近率で縮小する（λ=1・終端126×36px）。",
+          "params": {
+            "lambda": 1,
+            "end_px": [
+              126,
+              36
+            ],
+            "dolly_m": 4
+          },
+          "sources": {
+            "precheck.json": "59beec8f59faee9668846ca4477db7876b9af03870456a6f1c3351f467adb05b"
+          },
+          "webp": "a890c6cdaeced8d311af80e7f4a8e51180a023a371e530f6139e767b33415b8f"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "transit",
+      "title": "TRANSIT　文字の行を交通の層に変える",
+      "tags": "TRANSIT LINE LINK LOOP 時刻表 交通 帯ワイプ JR東日本 マッチカット combo.p2s.04",
+      "cues": [
+        0,
+        22,
+        29,
         30,
-        -12
-       ]
+        31,
+        50,
+        74
       ],
-      "tangent": 11
-     },
-     "sources": {
-      "Folio.py": "074db91dcedce04d0c7ca53e9ef17a54b05a04ff105f71b09da4d14ff1c1d6f4",
-      "sway.blend": "7244f694aad4528201d7d62889ad76375c7cd142562b87d088097a2eedff6c7e",
-      "sway_angles.json": "9ac2200803d540170101f495d1599b685ff2855deca337c2d2bd1ad64232ddf6"
-     },
-     "webp": "0a95b22f1c05fb6e51e18c5c7bf2456080b186201628c695022df4c5013598c9"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 60,
-   "cols": 10,
-   "loop": false
-  },
-  {
-   "id": "harbor",
-   "title": "HARBOR　動作の予告",
-   "tags": "先行合焦 ピント送り 動作の予告 ラックフォーカス 奥行き 航路標識 Goodbye Design",
-   "cues": [
-    28,
-    32,
-    36,
-    40,
-    44
-   ],
-   "tech": "tech.cam_rack_focus_dof",
-   "template": "図鑑の既定は28f、曲線 (0.35,0,0.25,1)。両案は逆距離で7f。動作時刻は共通。",
-   "notes": "『Goodbye Design』から抽出。中央が止まる前に視線を右下へ引きすぎないか、手前が動く前に刻印が読めるかを確認。人間の予測精度は未実測。",
-   "rows": [
-    {
-     "id": "Y335",
-     "label": "4f 先行・刷新推薦",
-     "txt": "手前の刻印を先に読む。",
-     "params": {
-      "start": [
-       16,
-       28,
-       40
+      "tech": "tech.stripe_wipe",
+      "template": "旧版は30fps・60コマの帯ワイプ。今回は30fps・75コマ（2.500秒）。F23から3語が右へ加速し、F30で交通3層へX速度連続で直切り、F50〜74静止。変わるのは切替後のY座標オフセット（0px vs +22px）のみ。",
+      "notes": "F29→F30で3行の高さと横速度を引き継ぐF794は文字がそのまま各駅・急行・光跡へ変身する快感を生む。半行下げるA109はF30で軌道がガクッと落ちて別カットに見えやすい。設計既知の匿名検収による推薦で、人間の接続感・構図選好は未実測。",
+      "rows": [
+        {
+          "id": "F794",
+          "label": "位置一致",
+          "txt": "文字3行の高さと横速度を引き継ぎ、各駅・急行・光跡へシームレスに繋ぐ（ΔY=0px）。",
+          "params": {
+            "dy_320": 0,
+            "centers_y": [
+              35.5,
+              79.5,
+              123.5
+            ],
+            "cut_frame": 30
+          },
+          "sources": {
+            "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
+          },
+          "webp": "bf3acb3cb3c0e845097760d6e95de9277761ace775587eb8b244fdbb4b96efca"
+        },
+        {
+          "id": "A109",
+          "label": "半行下げ",
+          "txt": "横速度は同一のまま切替後だけ3層を半行（22px）下げる対照作例。",
+          "params": {
+            "dy_320": 22,
+            "centers_y": [
+              57.5,
+              101.5,
+              145.5
+            ],
+            "cut_frame": 30
+          },
+          "sources": {
+            "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
+          },
+          "webp": "8c54fcba6e432da282a602e202b15bb6631a5bc1f8c229811eb2c6180d0f73a0"
+        }
       ],
-      "turn": 42,
-      "duration": 4,
-      "initial": 54,
-      "lead": 4,
-      "focus": [
-       29,
-       36
-      ],
-      "curve": [
-       0.31,
-       0,
-       0.86,
-       1
-      ],
-      "planes": [
-       1.35,
-       1.03,
-       0.78
-      ],
-      "fov": 35,
-      "aperture": 1.6
-     },
-     "sources": {
-      "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
-      "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
-      "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
-      "Harbor_lead.blend": "644efcf78ddb0eaf62e28c9be9d5927600c044b56b9e1fe2744bf0cd319f11c0",
-      "Y335_320.mp4": "3773cf841cc6c7f25f11a031d8a0619f1669658994fb260224c20da0f9fd4083"
-     },
-     "webp": "3152f44ef94617112c99e120cc9d2ebf9a8e75ac919205493bd89d6cb0acffad"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "U689",
-     "label": "同時合焦・対照",
-     "txt": "針の始動と合焦が重なる。",
-     "params": {
-      "start": [
-       16,
-       28,
-       40
+      "id": "done",
+      "title": "DONE　100% から完了へ",
+      "tags": "DONE 進捗バー 完了カード 連続展開 独立切替 UI 数値カウントアップ combo.p3a.18 M676 N689",
+      "cues": [
+        0,
+        20,
+        35,
+        39,
+        40,
+        44,
+        45,
+        49,
+        50,
+        74
       ],
-      "turn": 42,
-      "duration": 4,
-      "initial": 54,
-      "lead": 0,
-      "focus": [
-       33,
-       40
+      "tech": "tech.number_count_up",
+      "template": "旧版は30fps・60コマの数値カウントアップ。今回は30fps・75コマ（2.500秒）。両案ともF35で100%到達し、F45に同位置で✓ DONEを表示。変わるのはF40〜49の進捗面展開係数q（連続展開 vs 独立切替）のみ。",
+      "notes": "F35〜39で100%を読み、F40〜44でバー上辺、F45で完了文字を追う。進行と完了のつながりを一体で見せる場合は連続展開（M676）、数値保持やアニメーション抑制を優先する場合は独立切替（N689）。人間の読了感・選好は未実測。",
+      "rows": [
+        {
+          "id": "M676",
+          "label": "連続展開",
+          "txt": "満ちた進捗バー自体が滑らかに広がり、完了カード✓ DONEへ一体変形して定着する。",
+          "params": {
+            "done_mode": "connected",
+            "full": 35,
+            "done": 45,
+            "q": "u²(6−8u+3u²)"
+          },
+          "sources": {
+            "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
+          },
+          "webp": "0623539ca8423e3f2980fee7718e4223fccd46d56308cab3ecf1a4fa648107bf"
+        },
+        {
+          "id": "N689",
+          "label": "独立切替",
+          "txt": "100%をF44まで保持し、F45で完了カードへ1コマ直切りする対照作例。",
+          "params": {
+            "done_mode": "cut",
+            "full": 35,
+            "done": 45,
+            "q": "F<45?0:1"
+          },
+          "sources": {
+            "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
+          },
+          "webp": "91e13a311c6a8719e81dee45df8cc6afd95645d3c51556cde1a8fe2bd6b459e4"
+        }
       ],
-      "curve": [
-       0.31,
-       0,
-       0.86,
-       1
-      ],
-      "planes": [
-       1.35,
-       1.03,
-       0.78
-      ],
-      "fov": 35,
-      "aperture": 1.6
-     },
-     "sources": {
-      "Harbor.py": "c37f38936e8fc9c7dbfe08f8d7762be115c26a4ee8d8614be3f48b64a71f292d",
-      "optics.py": "57d5168d05a30256d401b9087149ce1b47b1cf305bddd1c92bd9d4b7f0f45516",
-      "proposal.json": "e320506d30a88625bd63fdfd7d130a2026eb6f2227972e8c505c3a314366f17a",
-      "Harbor_standard.blend": "268026080a3b6de0e02510820073fd850df679575fc4f85f19194bce13d8d05f",
-      "U689_320.mp4": "85a9df8bb70fdd553705bd9c40835e48f148faec9cdcb9585ba2bc369bbafaf7"
-     },
-     "webp": "85914997f7af3b77c29e0941c427cbd2fa863d45b09d6ade04e10294e099a6e3"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 60,
-   "cols": 10,
-   "loop": false
-  },
-  {
-   "id": "vault",
-   "title": "VAULT　明暗の切替と空間開示",
-   "tags": "VAULT スマッシュカット 明暗反転 遅延点灯 空間開示 モンストロ Ado 二段階空間開示",
-   "cues": [
-    19,
-    20,
-    22,
-    24,
-    26
-   ],
-   "tech": "tech.live_smash_cut_contrast",
-   "fpsNum": 24000,
-   "fpsDen": 1001,
-   "frames": 48,
-   "loop": false,
-   "cols": 8,
-   "rows": [
-    {
-     "id": "T204",
-     "label": "二段階で空間を開示",
-     "txt": "中央の開口から周囲の柱へ。",
-     "params": {
-      "start": [
-       24
-      ],
-      "lens": 36,
-      "distance": [
-       20,
-       15.7,
-       100
-      ],
-      "cut": 20,
-      "onset": 24,
-      "rise": [
-       0.52,
-       0.86,
-       1
-      ],
-      "end": 47
-     },
-     "sources": {
-      "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
-      "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
-      "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
-      "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
-      "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
-      "T204_320.mp4": "fc84d547a5185632772c61e4649a7d2af2fdb425a53101b67d2608e363a27c44"
-     },
-     "webp": "0f963ee064964be7bcd9d4bffe0dd839595b3c8e9b2fca1638d31fdad6979021"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "G223",
-     "label": "切替と同時に点灯",
-     "txt": "切替直後から左右の幅を示す。",
-     "params": {
-      "start": [
-       20
+      "id": "flipside",
+      "title": "FLIP SIDE　明暗を反転しても文字の位置を保つ",
+      "tags": "FLIP SIDE 補色クロスライト ティール オレンジ 視線 タイポグラフィ 明暗反転 combo.p2s.10 C575 J727",
+      "cues": [
+        0,
+        29,
+        30,
+        31,
+        35,
+        40,
+        49,
+        50,
+        74
       ],
-      "lens": 36,
-      "distance": [
-       20,
-       15.7,
-       100
+      "tech": "tech.light_duotone_cross",
+      "template": "旧版は30fps・60コマの補色クロスライト。今回は30fps・75コマ（2.500秒）。F30で文字と地、左右の暖色・寒色斜面を同時交換。変わるのは2行共通のX変位振幅A（中央固定0 vs 右32/96px跳び復帰）のみ。F50〜74静止。",
+      "notes": "F29→F30で明暗と補色斜面が反転する瞬間、文字位置を完全固定するC575は読み直しゼロで反転のキレが際立つ。右へ跳ぶJ727は短いポップなバンパー向けのキック感が出る反面、視線が一度右へ引かれる。人間の読み直し・選好は未実測。",
+      "rows": [
+        {
+          "id": "C575",
+          "label": "中央固定",
+          "txt": "2行見出しの位置を1pxも動かさず保ったまま、背景と左右補色斜面を極性反転する（A=0px）。",
+          "params": {
+            "flip_mode": "fixed",
+            "A_320": 0,
+            "A_960": 0,
+            "swap": 30
+          },
+          "sources": {
+            "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
+          },
+          "webp": "786d326462c12b72c7ba4d6fdea7d7a6da1d6e2fbf0c651b357f7ce8b8b29886"
+        },
+        {
+          "id": "J727",
+          "label": "横跳び復帰",
+          "txt": "反転と同時に右へ32/96px跳び、F30〜49で中央へ滑らかに復帰する対照作例。",
+          "params": {
+            "flip_mode": "jump",
+            "A_320": 32,
+            "A_960": 96,
+            "swap": 30
+          },
+          "sources": {
+            "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
+          },
+          "webp": "8f362a0fdb94d9f829570d9496d28416d83776712afd4b0150406486c1b39a9d"
+        }
       ],
-      "cut": 20,
-      "onset": 20,
-      "rise": [
-       0.52,
-       0.86,
-       1
-      ],
-      "end": 47
-     },
-     "sources": {
-      "prelight.json": "543bcb6bb0736245823890b869ed83fec951fc1755816cc55df574bae3ab32ea",
-      "Vault.py": "25345f77cd54da2524d6c5a6ab76a823a8728f1cd0e01000b88d38838ddd3925",
-      "Vault_dark.blend": "e5adaa3329a7ea2e6cd7dc7ae32cd46c22ce6b854329e53e9baccb72f1f0920b",
-      "Vault_lit.blend": "44679cd0566eebbe506e2b6522f8917d4504f7047209b20452985ffc3b6d0f88",
-      "finish.py": "6a7984bb9d4de67b0691d9950d0bc483484ecc02b1271910534dc139985949d3",
-      "G223_320.mp4": "b9f14d3fad51e46e3c3184ac7cb2dbdf7449b2d35d51c9e5a355d42a581028bf"
-     },
-     "webp": "de11a8efbdb5e9a22af36b81d9527d194258a3c97f3cf45f9598f3512577d93d"
-    }
-   ],
-   "template": "旧版は黒地から白地へ F30 で文字が切り替わる30fps・60fの模式図。VAULTは実写編集の既定ラボ値（強度135・35°・5600K）やAEテンプレートとは別のBlender作例。",
-   "notes": "Ado『モンストロ』の明暗反転から着想。中央の開口を見つけ直してから左右の広がりに気づけるかを比較。累積点灯はT204が4f分短く、両案とも最後まで点灯を維持。人の視線は未実測。"
-  },
-  {
-   "id": "orchard",
-   "title": "ORCHARD　窓の速度差と奥行き",
-   "tags": "ORCHARD 多層パララックス パララックス 果樹園 洋梨 奥行き モノトーン YOASOBI S423 V908 視差 遮蔽",
-   "cues": [
-    0,
-    12,
-    26,
-    33,
-    53
-   ],
-   "tech": "tech.layer_parallax",
-   "fpsNum": 24000,
-   "fpsDen": 1001,
-   "frames": 54,
-   "loop": false,
-   "cols": 9,
-   "rows": [
-    {
-     "id": "S423",
-     "label": "4層の奥行き分離",
-     "txt": "下窓が葉に沿って進む。",
-     "params": {
-      "start": [
-       0
-      ],
-      "end": 53,
-      "backgroundSpeed": 1.04,
-      "windowA": 2.06,
-      "windowB": 3.06,
-      "leaf": 3.22,
-      "anchor": 26,
-      "exposure": 180,
-      "blur": 1.03
-     },
-     "sources": {
-      "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
-      "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
-      "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
-      "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
-      "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
-      "S423_320.mp4": "8bda3def1c5d64fffaf2a78e2c9e45317cc3a800d918b15403c5670a9ac1a038"
-     },
-     "webp": "a5447b05b17cba46f5960796ee3d16db06b8e4a69735474735dfe8305f557bea"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "V908",
-     "label": "2窓同速",
-     "txt": "上下の窓の間隔が一定。",
-     "params": {
-      "start": [
-       0
+      "id": "thread",
+      "title": "THREAD　固定メニューを残して返信だけを積む",
+      "tags": "THREAD SaaS UIパネル展開 ナビゲーション 選択位置 返信 チャット combo.p3a.04 C517 M992",
+      "cues": [
+        0,
+        8,
+        9,
+        14,
+        16,
+        22,
+        30,
+        31,
+        36,
+        38,
+        49,
+        50,
+        74
       ],
-      "end": 53,
-      "backgroundSpeed": 1.04,
-      "windowA": 2.06,
-      "windowB": 2.06,
-      "leaf": 3.22,
-      "anchor": 26,
-      "exposure": 180,
-      "blur": 1.03
-     },
-     "sources": {
-      "space.json": "6d549a693b19280b182aacb4c757f217df009adf99b0907bd502857387592e23",
-      "orchard.py": "7b23e1ced221fc4f7c8fab4dda3b4db4be868631aa03e375b8ce28d6e44139a7",
-      "plates.py": "5964f9836a957edc0930404f108c4978a701045fec539ab218784a4f5b4b650d",
-      "film.py": "139ede2ba232fffab1ea64ed561e967bc2437a300f2d6c687800b5c9131de8ba",
-      "layers/layer_manifest.json": "f9b010b5099cd00fd44784a386c640cc7a09e97dcc1db496dc17bca6f3a86d32",
-      "V908_320.mp4": "841ac6a5902af8fdf17dc5cdcbbab5dc5f64a2c8b33a912d1508ba8c6f96bcd6"
-     },
-     "webp": "c35a51acb0337f0031b035c200b56ec4270d7bf8203bb5cda97bd5d4c7b5a22f"
-    }
-   ],
-   "template": "旧版はグリッドと青い三角・灰色の四角・赤い棒を動かす30fps・60fの模式図。下記はORCHARD固有の実測元設定。既定テンプレートとは別設定。",
-   "notes": "YOASOBI『モノトーン』の層ごとの速度差から着想。葉と窓Bの左端が重なる時間を比べます。奥行きの説明にはS423、2枚を同じ速さで送る対照にはV908。"
-  },
-  {
-   "id": "silk",
-   "title": "SILK　影の行き先と透過光",
-   "tags": "SILK ハードシャドウ ノワール 影 遮光板 逆光 絹 扇 Insomnia RIIZE Y278 U618 残光 リムライト 半影",
-   "cues": [
-    0,
-    9,
-    33,
-    35,
-    36,
-    53
-   ],
-   "tech": "tech.light_noir_hard_shadow",
-   "fpsNum": 24000,
-   "fpsDen": 1001,
-   "frames": 54,
-   "loop": false,
-   "cols": 9,
-   "rows": [
-    {
-     "id": "Y278",
-     "label": "左の光を引き継ぐ",
-     "txt": "影は右から左。左端に光を残す。",
-     "params": {
-      "start": [
-       9
+      "tech": "tech.panel_expand",
+      "template": "旧版は30fps・60コマのUIパネル展開。今回は30fps・75コマ（2.500秒）。F8・F30で右の返信パネルが開き、F14・F36で文字が現れる。変わるのは左メニュー3項目の縦追従係数λ（固定0 vs 8/24px追従1）のみ。F50〜74静止。",
+      "notes": "左メニューA/B/Cを完全固定するC517は現在地Bの基準軸が揺らがず、右側の新着パネル展開（GO?→OK!→SENT）へ視線が自然に集中する。縦追従するM992は固定ナビゲーションの階層が崩れやすく対照教材として有用。人間の記憶率・視線は未実測。",
+      "rows": [
+        {
+          "id": "C517",
+          "label": "左メニュー固定",
+          "txt": "左の選択面Bは微動だにせず固定され、右側の返信パネルだけが展開する（λ=0）。",
+          "params": {
+            "thread_mode": "fixed",
+            "lambda_y": 0,
+            "dy_min_320": 0,
+            "dy_min_960": 0
+          },
+          "sources": {
+            "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
+          },
+          "webp": "5fee05f248f0e3b99c2ba2aeac480b0d85509716d471fdccdb706dcb067d0f2d"
+        },
+        {
+          "id": "M992",
+          "label": "左メニュー追従",
+          "txt": "右側と同時に左の3項目も8/24px上がって戻る対照作例（λ=1）。",
+          "params": {
+            "thread_mode": "follow",
+            "lambda_y": 1,
+            "dy_min_320": -8,
+            "dy_min_960": -24
+          },
+          "sources": {
+            "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
+          },
+          "webp": "80fb1f730222829ca83c78e92f173117b0a0a69cc09d1208ae921c1adc5f9815"
+        }
       ],
-      "end": 35,
-      "cut": 36,
-      "edge": 3,
-      "origin": 240,
-      "sign": -1,
-      "travel": 138,
-      "power": 2.2,
-      "exposure": 180,
-      "sourceMM": 45,
-      "gapMM": 200,
-      "distanceMM": 3000,
-      "center35": 90.68,
-      "center36": 93.44595134757597,
-      "transmission": 0.93
-     },
-     "sources": {
-      "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
-      "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
-      "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
-      "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
-      "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
-      "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
-      "Y278_320.mp4": "49d4cc3513715738f0a1bb5e8236d78882a64a0f04c87322a1ad5ee0e71afcf6"
-     },
-     "webp": "716ea2c4072d33bcf047d0e185ae827e1e4dcd4207c0a89bc3b6ffc3d23b0536"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "U618",
-     "label": "視線を右から左へ振る",
-     "txt": "影は左から右。右端に光を残す。",
-     "params": {
-      "start": [
-       9
+      "id": "inout",
+      "title": "IN → OUT　原因と結果を円の大小で分ける",
+      "tags": "IN OUT 原因 結果 概念図 オーバーシュート ポップイン combo.p3a.10 T520 C462",
+      "cues": [
+        0,
+        26,
+        27,
+        32,
+        38,
+        40,
+        45,
+        50,
+        74
       ],
-      "end": 35,
-      "cut": 36,
-      "edge": 3,
-      "origin": 80,
-      "sign": 1,
-      "travel": 138,
-      "power": 2.2,
-      "exposure": 180,
-      "sourceMM": 45,
-      "gapMM": 200,
-      "distanceMM": 3000,
-      "center35": 228.355,
-      "center36": 93.44595134757597,
-      "transmission": 0.93
-     },
-     "sources": {
-      "geometry.py": "4a2a7b217a6b534cf543d6ad8fdfb96914ed7941428bcfbd3d5cd9fcc0ce0401",
-      "silk.json": "0265ceccdc58e324fa499a7e4f4e9d3b45c7e17af14f4389d5bb568ad45fba9c",
-      "look.json": "a2d9da74120fb2c336e3c962c90a96250319036e5301cd1b8357070d80df703c",
-      "shader.py": "6aeb4db72f5560bd8c6a93250a8d7625ab450f84223dacc46a1ea009aeb57b70",
-      "film.py": "92318d753fe69ff2618f1b6b3c61f60f9959d6b5c9c6a407b281fccccb0987be",
-      "audit.py": "f3ac59b870be16e7335e79ffd61a4399a4297f8c371e465818ae9bd9229d5b61",
-      "U618_320.mp4": "b185a239b3ebe07e8fd659bbcb8a0d026ff9cbd649a286cf457eaf7035ad0c47"
-     },
-     "webp": "0d8be03cd2ac357cdeabeb079d22ab5b0f69b02e39961f5de2c96b1b8b328209"
-    }
-   ],
-   "template": "旧版は灰色球と水平縞の模式図（30fps・60f）。図鑑の既定値は5200K、強度130、粗さ40。下記の扇と移動遮光板は別設定です。",
-   "notes": "RIIZE『Insomnia』の光の収束から着想。F35の細い光とF36の左輪郭を見比べます。着地点を保つならY278、横断の衝撃や振り向きを演出するならU618。両端を強く照らす画や競合する文字には不向きです。次の光が左にある一組のため左右方向の好みは未分離。視線の実測はありません。"
-  },
-  {
-   "id": "drift",
-   "title": "DRIFT　クラゲの輪郭と光の滲み",
-   "tags": "DRIFT ブルーム ネオン クラゲ 発光 滲み FGO A757 D539 デュアルカラー 拡散 水中",
-   "cues": [
-    0,
-    9,
-    21,
-    33,
-    47
-   ],
-   "tech": "tech.light_neon_cyber_bloom",
-   "fpsNum": 24,
-   "fpsDen": 1,
-   "frames": 48,
-   "loop": false,
-   "cols": 8,
-   "rows": [
-    {
-     "id": "A757",
-     "label": "近接する輪郭の分離",
-     "txt": "狭い拡散で縁を締める。",
-     "params": {
-      "start": [
-       9
+      "tech": "tech.overshoot_pop_in",
+      "template": "旧版は30fps・60コマのオーバーシュート・ポップイン。今回は30fps・75コマ（2.500秒）。INとOUTの文字を固定し、F38で目標を8ポイント越えて戻る右円の最終倍率G（145%強調 vs 100%等径）のみ変更。NOT TO SCALEを常時表示。",
+      "notes": "結果OUTの円を100→153→145%へ弾み着地させるT520は、小画面でも結果強調の階層が一目で伝わる。概念図限定＋NOT TO SCALE推奨。実測数値・売上・比率のグラフでは面積拡大が誤認を招くため等径（C462）または別表現を使う。人間の誤認率・選好は未実測。",
+      "rows": [
+        {
+          "id": "T520",
+          "label": "結果を強調",
+          "txt": "右円OUTが100%から153%へ大きく弾み、145%で定着する概念強調案（NOT TO SCALE常時表示）。",
+          "params": {
+            "inout_mode": "emphasis",
+            "G": 145,
+            "peak": 153,
+            "peak_frame": 38
+          },
+          "sources": {
+            "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
+          },
+          "webp": "8281495f3ef093b06f2cabbfdcca00761dbbf8d5ac5139ca98e46462b3ce9e7e"
+        },
+        {
+          "id": "C462",
+          "label": "等径に戻す",
+          "txt": "右円OUTが100%から108%へ微脈動したのち100%の等径へ戻る中立対照作例。",
+          "params": {
+            "inout_mode": "equal",
+            "G": 100,
+            "peak": 108,
+            "peak_frame": 38
+          },
+          "sources": {
+            "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
+          },
+          "webp": "a7baa11a3b8b10d814213c0c735c7defe802a1993231ec5bd7d07eb566e4393e"
+        }
       ],
-      "end": 47,
-      "sigma": 1.6,
-      "width": 4,
-      "energy": 300,
-      "lag": 2,
-      "exposure": 180
-     },
-     "sources": {
-      "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
-      "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
-      "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
-      "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
-      "A757_320.mp4": "ceef2a02e87abe1162d94bba1dc9d3abfb237ff954fc02a065143a0ce81fae26"
-     },
-     "webp": "54239d0d7ca84f05ecd0070465f66290af5cb9e7c6542c5ee08f91d5bc677bd8"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "D539",
-     "label": "水中に広がる光",
-     "txt": "柔らかな滲みで包む。",
-     "params": {
-      "start": [
-       9
+      "id": "form",
+      "title": "FORM　罫の到着から見出しを開く",
+      "tags": "FORM 罫線 描き起こし 章扉 見出し 企業VP combo.b1.01 X729 G560",
+      "cues": [
+        0,
+        10,
+        11,
+        18,
+        26,
+        27,
+        34,
+        42,
+        50,
+        74
       ],
-      "end": 47,
-      "sigma": 5.6,
-      "width": 4,
-      "energy": 300,
-      "lag": 2,
-      "exposure": 180
-     },
-     "sources": {
-      "drift.json": "13599c82867f138349b0d852b409d0618ac3bdfc8e9041ee030ccd8484693e68",
-      "film.py": "bb54e1d0a64e8320c261c39e0c19f4c12056d56200b62833f3abb4c3237c8e92",
-      "body.py": "6ddb8886a06a7a16d7c00c8ccff8a8f068c0126bf38e2550304aa2c8bf5e40ae",
-      "bloom.py": "7cdf43f5437b9c8f23db57e21fabdc0b9d9996d1ec232af725a91dd2670250ca",
-      "D539_320.mp4": "6ffab828a51a765c18eedf2ec3b3a9fbe384ebce0ec239afd1f5e7fc4c4d1449"
-     },
-     "webp": "ae2d213a4e0a6e6de43090b47a22c729702bb670097322b9c92d75a30546e7d6"
-    }
-   ],
-   "template": "旧版は灰色球と左右の4px直線（30fps・60f）。図鑑の既定値は8500K・強度145・粗さ20。DRIFTは動く発光輪郭の別設定です。",
-   "notes": "F21でシアンの傘の縁と珊瑚色の触腕が最接近します。間の暗い隙間と、縁直近の光の締まりを見比べてください。320pxでは差が繊細です。近い輪郭を切れよく分けるならA757、水中や霧中で柔らかく包むならD539。細部の分離が必要な場面で広げすぎず、光源同士が重なる場合は再検証します。"
-  },
-  {
-   "id": "press",
-   "title": "PRESS　見出しと中央罫の余白",
-   "tags": "PRESS マスクスライド 文字 見出し 活版 行間 余白 タイポグラフィ スリット D766 U685",
-   "cues": [
-    0,
-    6,
-    8,
-    12,
-    18,
-    24,
-    47
-   ],
-   "tech": "tech.text_mask_slide",
-   "fpsNum": 24,
-   "fpsDen": 1,
-   "frames": 48,
-   "loop": false,
-   "cols": 8,
-   "rows": [
-    {
-     "id": "D766",
-     "label": "境界の余白と読み分け",
-     "txt": "罫から離して二行を見せる。",
-     "params": {
-      "start": [
-       6
+      "tech": "tech.line_draw",
+      "template": "旧版は30fps・60コマの線画の描き起こし。今回は30fps・75コマ（2.500秒）。F11〜26で同じ水平罫を引き、見出しFORMの開始時刻sだけを16コマずらす（到着後s=26 vs 同時s=10）。F50〜74は同画静止。",
+      "notes": "罫線が引き切って着地した直後に見出しを開くX729は、初動で動く要素が線1本に絞られるため視線が迷わずFの左端へ導かれ章扉の落ち着きが生まれる。同時開始のG560は最短読字時間が必要な短尺向け比較対照。人間の読字・選好は未実測。",
+      "rows": [
+        {
+          "id": "X729",
+          "label": "罫の到着後",
+          "txt": "金色の水平罫がF26で着地した直後のF27から見出しFORMが開き、F50で全文表示。",
+          "params": {
+            "form_mode": "arrival",
+            "s": 26,
+            "visible": 27,
+            "complete": 50
+          },
+          "sources": {
+            "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
+          },
+          "webp": "5e6047e419ffd4ca3591e4bc495c31e6c26adcd891ec2fe05783399cb557758e"
+        },
+        {
+          "id": "G560",
+          "label": "同時開始",
+          "txt": "罫線の描き始めと同時にF11から見出しFORMが開き、F34で全文表示する対照作例。",
+          "params": {
+            "form_mode": "together",
+            "s": 10,
+            "visible": 11,
+            "complete": 34
+          },
+          "sources": {
+            "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
+          },
+          "webp": "f89cf70fa818cef6a2d424f621ca5d8b11d5ec39208000aaa085f04eded8bd4e"
+        }
       ],
-      "end": 24,
-      "pressGap": 28,
-      "travel": 42
-     },
-     "sources": {
-      "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
-      "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
-      "D766_320.mp4": "c776b7dc10e8da7aa73a8d8f7f8bcf852d3b6b1dfc59604c98183fbc4527e16a"
-     },
-     "webp": "301ed866e9e578327f059160eaa68ce5532e3dcfebbc83d7ffe1f932f18dd594"
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
     },
     {
-     "id": "U685",
-     "label": "スリットと塊感",
-     "txt": "罫に寄せて一体感を出す。",
-     "params": {
-      "start": [
-       6
+      "id": "queue",
+      "title": "QUEUE　親パネルの後からカードを配る",
+      "tags": "QUEUE 工程 UI スナップスライド 減速 手順 combo.b1.04 V945 T142",
+      "cues": [
+        0,
+        16,
+        18,
+        19,
+        24,
+        25,
+        30,
+        37,
+        38,
+        44,
+        49,
+        50,
+        74
       ],
-      "end": 24,
-      "pressGap": 4,
-      "travel": 42
-     },
-     "sources": {
-      "press.json": "e316e0c2fc9e0ddf620ef155900a65c462c6667b55702c627ca3dcfbf6682ccd",
-      "film.py": "463c26ac4ffdab509ae18df4feee82e59944cd308849a2ae18dc29a0ba847881",
-      "U685_320.mp4": "417813aaabaa1a0d5dbd914a19e355014514116f45ab57ca1c7e0ca66494efcd"
-     },
-     "webp": "90de3c4ffcb2d0c2d5dd93099965d8a6e449dad57d44320225838aa74209cc62"
-    }
-   ],
-   "template": "旧版は30fps・60コマ。PRESSは活版風の二行を別々の固定マットから同時に出す24fps・48コマの作例です。",
-   "notes": "F08〜F12　U685は中央罫の細い切れ目から文字が出るように見えます。D766では罫と文字の間に紙が残ります。F24〜F47　密集した一塊の迫力ならU685、二行を読み分ける余白ならD766。小さな画面で罫と画が混じる場合は狭い案を避け、上下に空間がない場合は広い案を避けます。読字速度は未測定です。"
-  },
-  {
-   "id": "dart",
-   "title": "DART　カワセミの急降下と2コマ打ち",
-   "tags": "コマ落とし ステップ 2コマ打ち 12fps カワセミ DART Posterize Time B430 L873",
-   "cues": [
-    0,
-    6,
-    17,
-    24,
-    25,
-    26,
-    34,
-    47
-   ],
-   "tech": "tech.stepped_motion",
-   "fpsNum": 24,
-   "fpsDen": 1,
-   "frames": 48,
-   "loop": false,
-   "cols": 8,
-   "rows": [
+      "tech": "tech.snap_slide",
+      "template": "旧版は30fps・60コマのスナップスライド。今回は30fps・75コマ（2.500秒）。親パネル（#E8E1CD）展開後に3工程カードを6コマ間隔（F18・24・30）で提示し、各72pxを20コマで移動。速度配分係数aだけを変更（速い初動a=-1 vs 緩い初動a=+1）。F50〜74は同画静止。",
+      "notes": "F24でCUTとMIXの左端差はV945が40px、T142が25px。V945は初速が高く先行カードが早く右へ抜けて減速するため、320pxの小画面でも3枚が詰まらず順番を一目で読める。T142は初動を抑えたい場合や速度配分の違いを学ぶ比較対照。人間の記憶率・選好は未実測。",
+      "rows": [
+        {
+          "id": "V945",
+          "label": "速い初動",
+          "txt": "最初の1コマで8px進み、長い減速で20コマ着地。先行カードが早く離れて読みやすい代表デモ。",
+          "params": {
+            "queue_mode": "snap",
+            "a": -1,
+            "step1": 8,
+            "gap_f24": 40
+          },
+          "sources": {
+            "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
+          },
+          "webp": "21db904a028f7d12a90138403e0e23fa2dda26e785a9308dc0e9766a4085c25c"
+        },
+        {
+          "id": "T142",
+          "label": "緩い初動",
+          "txt": "最初の1コマで4px進み、後半まで勢いを残して20コマ着地する比較対照。",
+          "params": {
+            "queue_mode": "glide",
+            "a": 1,
+            "step1": 4,
+            "gap_f24": 25
+          },
+          "sources": {
+            "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
+          },
+          "webp": "f919efbb55c57637b494e2924f9a2cbf9db64121ce3fa393bd98098241c84bcb"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
     {
-     "id": "B430",
-     "label": "2コマ保持",
-     "txt": "姿勢を刻む12fps",
-     "params": {
-      "start": [
-       6
+      "id": "luma",
+      "title": "LUMA　光の束から一語へ",
+      "tags": "LUMA アイリス 円形マット ブランド終止 余韻 combo.p3a.11 A338 Y787",
+      "cues": [
+        0,
+        8,
+        9,
+        13,
+        18,
+        26,
+        31,
+        33,
+        34,
+        50,
+        74
       ],
-      "end": 34,
-      "holdFrames": 2,
-      "wing": [
-       -35,
-       10
+      "tech": "tech.iris_wipe",
+      "template": "旧版は30fps・60コマの円形アイリス転換。今回は30fps・75コマ（2.500秒）。円形マットの収束完了時刻eだけを5コマずらし（早め収束e=26・8f保持 vs 遅め収束e=31・3f保持）、両案ともF34〜74で同じ一語LUMAを固定表示。",
+      "notes": "早めに収束して最小径を8コマ（約267ms）保つA338は、縮小モーションの残像が収まって視線が中央に落ち着いた状態で1文字目のLからすっと読め、ブランド終止としての品格と余韻が生まれる。3コマ保持のY787は待ち時間ゼロで短尺バンパーや強拍直結向けの比較対照。人間の視線・選好は未実測。",
+      "rows": [
+        {
+          "id": "A338",
+          "label": "早めに収束",
+          "txt": "F26で最小径へ到達し、8コマ（約267ms）の一呼吸を置いてからF34でLUMAを表示する代表デモ。",
+          "params": {
+            "luma_mode": "early",
+            "e": 26,
+            "hold_min": 8
+          },
+          "sources": {
+            "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
+          },
+          "webp": "3d46dc0b7dee3f70dc20bbd244d6799b95768bea45d79bce2c5be033eca27e65"
+        },
+        {
+          "id": "Y787",
+          "label": "遅めに収束",
+          "txt": "F31で最小径へ到達し、3コマ（100ms）の短い間ですぐF34のLUMAへ切り替える比較対照。",
+          "params": {
+            "luma_mode": "late",
+            "e": 31,
+            "hold_min": 3
+          },
+          "sources": {
+            "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
+          },
+          "webp": "45cbd75e79ed595ddb2462d7375d87da55bcffd67c694d2d621af7b6aee7d240"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "players",
+      "title": "PLAYERS　人数を先に見せて一行に収める",
+      "tags": "PLAYERS 人数 単位 数字 ズーム・マッチカット combo.p3a.05 E590 P706",
+      "cues": [
+        0,
+        6,
+        7,
+        20,
+        25,
+        26,
+        27,
+        32,
+        40,
+        42,
+        50,
+        74
+      ],
+      "tech": "tech.zoom_match_cut",
+      "template": "旧版は30fps・60コマのズーム・マッチカット。今回は30fps・75コマ（2.500秒）。単位PLAYERSの提示開始だけを7コマずらし（人数先出しF07 vs 同時F00）、F26の背景切替（#102337→#09383D）を跨いで数字の中心と縮小を連続させ、F50〜74で一行揃え静止。",
+      "notes": "冒頭7コマ（約233ms）だけ大きな金色24へ視線を集中させてからPLAYERSを添えるE590は、読順が明確でそのままF26の場面境界と最終一行へ自然に導ける。単位を一瞬でも省けない用途では同時提示のP706を選択。人間の記憶率・選好は未実測。",
+      "rows": [
+        {
+          "id": "E590",
+          "label": "人数を先に",
+          "txt": "F00〜06は24のみ表示し、F07で単位PLAYERSを添えて2拍で読ませる代表デモ。",
+          "params": {
+            "players_mode": "delay",
+            "unit_start": 7,
+            "cut": 26
+          },
+          "sources": {
+            "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
+          },
+          "webp": "1d0638913c508e996274d8a424051429e900b527a6f4d410fe499214d894a8d4"
+        },
+        {
+          "id": "P706",
+          "label": "最初から併記",
+          "txt": "F00から24とPLAYERSを同時提示し、一瞬も単位を省かない比較対照。",
+          "params": {
+            "players_mode": "together",
+            "unit_start": 0,
+            "cut": 26
+          },
+          "sources": {
+            "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
+          },
+          "webp": "a889e49cb5c7f5f2661c779fdecbfc3e882f6c15ba43960545de8149f2efd803"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "mimi",
+      "title": "MIMI　猫の輪郭だけを描き替える",
+      "tags": "MIMI 猫 手描き ラインボイル 輪郭 2コマ保持 combo.b1.02 R320 W833",
+      "cues": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        24,
+        25,
+        26,
+        49,
+        50,
+        74
+      ],
+      "tech": "tech.line_boil",
+      "template": "旧版は30fps・60コマの手描きラインボイル。今回は30fps・75コマ（2.500秒）。顔・目鼻・ひげを固定し、外周の金色輪郭だけを共通12種から2コマ保持（R320・25回切替）または毎コマ更新（W833・49回切替）で描き替え、F50〜74は基準輪郭で静止。",
+      "notes": "2コマ保持（15Hzリズム）のR320は、外周の輪郭線が手描きのように有機的に呼吸して見え、穏やかな猫の表情も安定して保てる。毎コマ更新（30Hz）のW833は勢いや震えを出す短尺導入・比較対照向け。人間のちらつき感・選好は未実測。",
+      "rows": [
+        {
+          "id": "R320",
+          "label": "2コマ保持",
+          "txt": "同じ輪郭を2コマずつ保持（25回切替）。手描きの温かみと顔の安定を両立する代表デモ。",
+          "params": {
+            "mimi_mode": "twos",
+            "step": 2,
+            "changes": 25
+          },
+          "sources": {
+            "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
+          },
+          "webp": "a91e7446a0c1ab6ab796479aff92bdc8d8767e41ce1a4a4e680f588c7f0cadae"
+        },
+        {
+          "id": "W833",
+          "label": "毎コマ更新",
+          "txt": "毎コマ輪郭を描き替える（49回切替）。速い振動感や勢いを比較する対照作例。",
+          "params": {
+            "mimi_mode": "ones",
+            "step": 1,
+            "changes": 49
+          },
+          "sources": {
+            "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
+          },
+          "webp": "c095e4ba52710b551082c04b74860724853f4ed5a3b8aa90bdc5778223cdfce9"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "relay",
+      "title": "RELAY　場面をまたぐ2コマの信号ずれ",
+      "tags": "RELAY グリッチヒット 局所変位 信号 配信 章扉 combo.b1.03 J345 Z881",
+      "cues": [
+        0,
+        19,
+        24,
+        25,
+        26,
+        27,
+        32,
+        40,
+        48,
+        49,
+        50,
+        74
+      ],
+      "tech": "tech.glitch_hit",
+      "template": "旧版は30fps・60コマのグリッチヒット。今回は30fps・75コマ（2.500秒）。5本縦棒が左移動しながらF26で金右下がり→ミント右上がりへ切り替わる瞬間、中央32px帯だけを2コマ（F25右6px・F26左6px・F27復帰）ずらす案と変位なし案を比較。F50〜74は静止。",
+      "notes": "カット境界を跨ぐ2コマだけ中央帯が鋭く振れて即復帰するJ345は、外側の括弧が不動のため意図的な配信章扉・信号切替演出として強いキレがあり、終端48コマの判読性も損なわない。静かな説明映像では変位なしのZ881を選択。複数人の知覚・選好は未実測。",
+      "rows": [
+        {
+          "id": "J345",
+          "label": "2コマの信号ずれ",
+          "txt": "中央32px帯だけをF25で右6px、F26で左6pxずらし、F27で即復帰する代表デモ。",
+          "params": {
+            "relay_mode": "hit",
+            "enableHit": true,
+            "cut": 26,
+            "frames_shifted": 2
+          },
+          "sources": {
+            "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
+          },
+          "webp": "0416a62899a1cb2b4c0336d577581a5ed088fecbbff260b01f44c4ca00c97c47"
+        },
+        {
+          "id": "Z881",
+          "label": "ずれなし",
+          "txt": "同じ横移動と色・傾き切替から2コマの局所変位だけを抜いたクリーン比較対照。",
+          "params": {
+            "relay_mode": "clean",
+            "enableHit": false,
+            "cut": 26,
+            "frames_shifted": 0
+          },
+          "sources": {
+            "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
+          },
+          "webp": "5f8505e60ffa18af49924e04fa030dde0079e7c6fa6da4f502481e21b2ddaf2b"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "level",
+      "title": "LEVEL　帯の奥から一文字ずつ立ち上げる",
+      "tags": "LEVEL 一文字ずつの連鎖出現 文字の順次出現 時間差 字幕 章扉 告知 combo.b1.06 F223 H141",
+      "cues": [
+        0,
+        14,
+        23,
+        24,
+        25,
+        34,
+        38,
+        40,
+        42,
+        46,
+        50,
+        74
+      ],
+      "tech": "tech.char_stagger",
+      "template": "旧版は30fps・60コマの一文字ずつの連鎖出現。今回は30fps・75コマ（2.500秒）。横帯5枚の下で背景を紺へ交換し、中央のVをF40に揃えたまま、隣り合う文字の出現間隔だけを1コマ差（F38〜42始動・F46完成）と3コマ差（F34〜46始動・F50完成）で比較。F50〜74は静止。",
+      "notes": "独立検収では短い告知と章扉に1コマ差（F223）を推薦。帯抜け後に4fの呼吸を置いてから一気に波打ち、単語のまとまりとF46早期着地で優位。左からの順序リズムを強調したい静かな章扉の比較教材として3コマ差（H141）を併置。複数人の知覚・選好、AE実機一致は未実測。",
+      "rows": [
+        {
+          "id": "F223",
+          "label": "1コマ差",
+          "txt": "F38で最初のLが現れ、5文字が重なって波打ちF46で全文が揃う代表デモ。",
+          "params": {
+            "level_mode": "tight",
+            "gap": 1,
+            "starts": [
+              38,
+              39,
+              40,
+              41,
+              42
+            ],
+            "first_full": 46
+          },
+          "sources": {
+            "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
+          },
+          "webp": "6b7e3f374fef9476512d07878eb7d1c0cb9303a812aa3d901159359305fa049f"
+        },
+        {
+          "id": "H141",
+          "label": "3コマ差",
+          "txt": "F34で最初のLが現れ、1文字ずつ明確な時間差でF50に揃う比較対照。",
+          "params": {
+            "level_mode": "wide",
+            "gap": 3,
+            "starts": [
+              34,
+              37,
+              40,
+              43,
+              46
+            ],
+            "first_full": 50
+          },
+          "sources": {
+            "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
+          },
+          "webp": "8b275b37df81e6bce7d4a889d2f77850f32a1b30166f98e2667c9de92f309a89"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "count",
+      "title": "COUNT　「25」の最初の一拍だけ枠ごと寄る",
+      "tags": "COUNT ビート同期パルス 拡縮 起点 スコア 告知 番組導入 combo.b1.05 H545 E711",
+      "cues": [
+        0,
+        6,
+        7,
+        9,
+        10,
+        13,
+        14,
+        21,
+        33,
+        45,
+        50,
+        74
+      ],
+      "tech": "tech.beat_pulse",
+      "template": "旧版は30fps・60コマのビート同期パルス。今回は30fps・75コマ（2.500秒・150BPM相当視覚拍・無音）。下の4本を拍の目印に、後続3拍（F21・33・45）の数字パルスを統一したまま、初拍（F07〜13・頂点F09）だけ数字と角括弧を枠ごと106%拡大する案と原寸固定案を比較。F50〜74は静止。",
+      "notes": "独立検収では番組導入とスコア告知の双方で初拍枠ごと拡大（H545）を推薦。1拍目のダウンビート起点が一目で分かり、後続3拍の数字パルスとの音楽的階層が成立。上限106%で視認性劣化なし。複数人の知覚・選好、音響同期、AE実機一致は未実測。",
+      "rows": [
+        {
+          "id": "H545",
+          "label": "初拍は枠ごと",
+          "txt": "最初に数字と角括弧を一緒に106%まで拡大し、後続3拍は枠固定で数字のみ脈動する代表デモ。",
+          "params": {
+            "count_mode": "on",
+            "push": true,
+            "bpm": 150,
+            "first_peak": 106
+          },
+          "sources": {
+            "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
+          },
+          "webp": "10513683eaf40813677d582d11bbb2d74a996c95ce333dc60a71158a7deac664"
+        },
+        {
+          "id": "E711",
+          "label": "初拍は下の印だけ",
+          "txt": "数字と括弧は初拍原寸のまま下の拍印のみ切り替え、2〜4拍目から数字が脈動する比較対照。",
+          "params": {
+            "count_mode": "off",
+            "push": false,
+            "bpm": 150,
+            "first_peak": 100
+          },
+          "sources": {
+            "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
+          },
+          "webp": "7ad55701bd1b9fa649f9ee35974411f395b33f6b1ab3105c5769c802684cebcb"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "dial",
+      "title": "DIAL　反射帯を基準に回転を読む",
+      "tags": "DIAL ハイライト走査 製品紹介 ダイヤル 操作説明 combo.p2s.01 B954 I255",
+      "cues": [
+        0,
+        5,
+        10,
+        11,
+        16,
+        24,
+        30,
+        36,
+        42,
+        49,
+        50,
+        74
+      ],
+      "tech": "tech.light_sweep",
+      "template": "金の指標は両案とも時計回りに60°回ります。水色の帯が上に残るときと、盤と一緒に回るときの違いを見てください。",
+      "notes": "独立検収では製品紹介と操作説明にB954を推薦。帯が上に残るため、金の指標がどれだけ回ったかを追いやすいとの所見です。",
+      "rows": [
+        {
+          "id": "B954",
+          "label": "上に残る反射",
+          "txt": "F10で帯が上部に着き、その後は水平を保ちます。",
+          "params": {
+            "mode": "fixed",
+            "dial_mode": "fixed",
+            "follow_ratio": 0,
+            "center": [
+              160,
+              90
+            ],
+            "turn_start": 10,
+            "turn_end": 50,
+            "turn_deg": 60,
+            "band_size": [
+              68,
+              12
+            ],
+            "sweep_y": [
+              4,
+              3,
+              1,
+              -3,
+              -9,
+              -16,
+              -23,
+              -28,
+              -32,
+              -35,
+              -36
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "B954_320.mp4": "480ff690b0556231f5a0d0c3925a422e24e376176e282cfde97cac8ca78be1a3",
+            "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
+          },
+          "webp": "6afca44a70137aeb29058cd11e8c5dc5e1cafc4bf6f2ce0d878185dd41b41d9c"
+        },
+        {
+          "id": "I255",
+          "label": "盤と回る反射",
+          "txt": "帯が盤と同じ角度だけ回り、指標との位置関係を保ちます。",
+          "params": {
+            "mode": "coupled",
+            "dial_mode": "coupled",
+            "follow_ratio": 1,
+            "center": [
+              160,
+              90
+            ],
+            "turn_start": 10,
+            "turn_end": 50,
+            "turn_deg": 60,
+            "band_size": [
+              68,
+              12
+            ],
+            "sweep_y": [
+              4,
+              3,
+              1,
+              -3,
+              -9,
+              -16,
+              -23,
+              -28,
+              -32,
+              -35,
+              -36
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "I255_320.mp4": "09578bc37c064eaccf7b49073556dad759cae4a322c5c39abe87d9a33bf4efd5",
+            "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
+          },
+          "webp": "40d7316a7074b5082887f6abef926958a7fc5a85a4d11c4695c81efdfcbad2b6"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "whip",
+      "title": "WHIP　流れる画面に赤い軸を渡す",
+      "tags": "WHIP ウィップパン転換 視線誘導 横移動 場面転換 combo.p2s.02 K478 X665",
+      "cues": [
+        0,
+        10,
+        17,
+        22,
+        24,
+        25,
+        26,
+        27,
+        30,
+        38,
+        50,
+        74
+      ],
+      "tech": "tech.whip_pan",
+      "template": "上下の線が左へ流れる途中で背景が切り替わります。赤い軸を見たまま、次の場面で目を動かす必要があるか確かめてください。",
+      "notes": "独立検収では場面転換と視線誘導にK478を推薦。X665は切替の瞬間に注目先を変えたい場合の比較例です。",
+      "rows": [
+        {
+          "id": "K478",
+          "label": "中央を引き継ぐ",
+          "txt": "切替前後とも赤い軸を中央のx=160に置きます。",
+          "params": {
+            "mode": "axis0",
+            "whip_mode": "axis0",
+            "offset_x_px": 0,
+            "cut": 26,
+            "axis_before_x": 160,
+            "axis_y": 90,
+            "top_tangent_px_per_frame": -48,
+            "lower_speed_ratio": 0.625,
+            "travel_frames": [
+              10,
+              26,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "K478_320.mp4": "9967d1e5dec2be95f5c119dae118a23d67e75f435bd378640fc743e99773a2e0",
+            "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
+          },
+          "webp": "d0f28659e1436475208a2e3e917b1871ded41a5568dc26a3e007acbad31c1499"
+        },
+        {
+          "id": "X665",
+          "label": "右へ受け渡す",
+          "txt": "F26で赤い軸だけを右へ48px移し、x=208に置きます。",
+          "params": {
+            "mode": "axis48",
+            "whip_mode": "axis48",
+            "offset_x_px": 48,
+            "cut": 26,
+            "axis_before_x": 160,
+            "axis_y": 90,
+            "top_tangent_px_per_frame": -48,
+            "lower_speed_ratio": 0.625,
+            "travel_frames": [
+              10,
+              26,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "X665_320.mp4": "3d4135cdf23f846508a63ef320380de71dd9806493fc551c710d6f8314f1917c",
+            "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
+          },
+          "webp": "3e440d67521bb5f4e0f08bc1bcdcac4f89a6c280fda1c793d34ac35f29e24474"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "wedge",
+      "title": "WEDGE　斜めの帯で次の段を見せる",
+      "tags": "WEDGE 斜めウェッジワイプ 章扉 告知 追従 W723 I109",
+      "cues": [
+        0,
+        8,
+        12,
+        16,
+        19,
+        22,
+        25,
+        28,
+        33,
+        40,
+        50,
+        74
+      ],
+      "tech": "tech.wedge_wipe",
+      "template": "金の帯が上り階段を隠し、その後ろから下り階段が現れます。帯と次の図柄の間に残る暗い面に注目してください。",
+      "notes": "独立検収では章の切替と短い告知にW723を推薦。I109は次の内容を見せる前に間を取りたいときの比較例です。",
+      "rows": [
+        {
+          "id": "W723",
+          "label": "帯のすぐ後ろから",
+          "txt": "次の面の動きを金の帯から1コマ遅らせます。",
+          "params": {
+            "mode": "lag1",
+            "wedge_mode": "lag1",
+            "lag_frames": 1,
+            "lead_frames": [
+              8,
+              40
+            ],
+            "horizontal_band_px": 28,
+            "reveal_offset_px": -48,
+            "slope_dx_dy": -0.5,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "W723_320.mp4": "3dbe894a19500ceb2fd9e86e5e52e8a817e4fa5eadeb5c37e14c43945ee9691d",
+            "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
+          },
+          "webp": "9e5a836bdf4ec0d2168718860d448f45c1984c9de5357ab9c9cec28584844a09"
+        },
+        {
+          "id": "I109",
+          "label": "暗い面に間を置く",
+          "txt": "次の面の動きを金の帯から5コマ遅らせます。",
+          "params": {
+            "mode": "lag5",
+            "wedge_mode": "lag5",
+            "lag_frames": 5,
+            "lead_frames": [
+              8,
+              40
+            ],
+            "horizontal_band_px": 28,
+            "reveal_offset_px": -48,
+            "slope_dx_dy": -0.5,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "I109_320.mp4": "011f3d52139f55dd9bcbd0fc94d2c5e55bb3f42218508da445b68f42486ae99e",
+            "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
+          },
+          "webp": "94b1a767db40f95688440c3b68c8e094cbf69e262aebf76d6256460cdde631df"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "burst",
+      "title": "BURST　十字から斜めへ光を広げる",
+      "tags": "BURST 放射スプラッシュ 達成 注意喚起 二段階 N468 N305",
+      "cues": [
+        0,
+        11,
+        12,
+        15,
+        16,
+        19,
+        21,
+        24,
+        29,
+        37,
+        50,
+        74
+      ],
+      "tech": "tech.radial_burst",
+      "template": "金の十字に続いて、斜めの4本が伸びます。中心に目を置き、8本が一度に広がって見えるか、二段に分かれて見えるか比べてください。",
+      "notes": "独立検収では達成の合図にN468、短い注意喚起にN305を推薦。両案とも各組の4本は1コマずつずらしています。",
+      "rows": [
+        {
+          "id": "N468",
+          "label": "二段に広げる",
+          "txt": "主軸の最初の線から9コマ後、F21で斜めの線が始まります。",
+          "params": {
+            "mode": "gap9",
+            "burst_mode": "gap9",
+            "gap_frames": 9,
+            "center": [
+              160,
+              90
+            ],
+            "rays": 8,
+            "main_start": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "step_frames": 1,
+            "extend_frames": 26,
+            "stroke_px": 12,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "N468_320.mp4": "9764d3054ef90f5103ae2d535d537adef8bbfc438e8932658703ed0e35235cd7",
+            "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
+          },
+          "webp": "fcddc26bad9225a13f00802daf61c20cc38b219130f279eb8187ed5c40a1eef3"
+        },
+        {
+          "id": "N305",
+          "label": "一拍にまとめる",
+          "txt": "主軸の最初の線から4コマ後、F16で斜めの線が始まります。",
+          "params": {
+            "mode": "gap4",
+            "burst_mode": "gap4",
+            "gap_frames": 4,
+            "center": [
+              160,
+              90
+            ],
+            "rays": 8,
+            "main_start": [
+              12,
+              13,
+              14,
+              15
+            ],
+            "step_frames": 1,
+            "extend_frames": 26,
+            "stroke_px": 12,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "N305_320.mp4": "aa3a2b82bf06f0ea0280706f1f63c87d94a58143c92b740f1c9e500ea7125148",
+            "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
+          },
+          "webp": "7e180f98837cf1b98d1912e58ab574df35160372434fbcd6208271051231f122"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "vortex",
+      "title": "VORTEX　文字の輪から渦へつなぐ",
+      "tags": "VORTEX 渦巻きリング展開 ECHO 番組導入 コーナー転換 逆回転 combo.p3a.19 U783 X427",
+      "cues": [
+        0,
+        3,
+        12,
+        15,
+        16,
+        17,
+        21,
+        26,
+        32,
+        40,
+        50,
+        74
+      ],
+      "tech": "tech.vortex_ring",
+      "template": "E、C、H、Oの順に文字が時計回りに現れ、二重の渦へ移ります。赤い中心を見ながら、内輪と外輪の切れ目を追ってください。",
+      "notes": "独立検収では文字の向きを引き継ぐU783をコーナー転換に推薦。番組導入で緊張感を出す用途にはX427を挙げています。無音での比較です。",
+      "rows": [
+        {
+          "id": "U783",
+          "label": "同じ向きに回す",
+          "txt": "外輪も内輪も時計回りに180°回ります。",
+          "params": {
+            "mode": "co",
+            "vortex_mode": "co",
+            "inner_turn_deg": 180,
+            "center": [
+              160,
+              90
+            ],
+            "letters": "ECHO",
+            "letter_start": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "letter_hold": 15,
+            "outer_start": 18,
+            "inner_start": 19,
+            "outer_turn_deg": 180,
+            "stop": 50,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "U783_320.mp4": "d9fa50026f484777ea72415de152f22eb62d288ee8a861bab22dfad1255b2844",
+            "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
+          },
+          "webp": "8dd57d269e830d7d7fe6144ff8ce44cc1d120defea907f60e9b47d8f625354aa"
+        },
+        {
+          "id": "X427",
+          "label": "内輪だけ逆に回す",
+          "txt": "外輪は時計回り、内輪は反時計回りに180°回ります。",
+          "params": {
+            "mode": "counter",
+            "vortex_mode": "counter",
+            "inner_turn_deg": -180,
+            "center": [
+              160,
+              90
+            ],
+            "letters": "ECHO",
+            "letter_start": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "letter_hold": 15,
+            "outer_start": 18,
+            "inner_start": 19,
+            "outer_turn_deg": 180,
+            "stop": 50,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "X427_320.mp4": "c6da74c351a14b8106f3bfa7a04673563dbe118375ecf6580405547c5d3a05db",
+            "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
+          },
+          "webp": "76505fa8727544047f80dd39f62dd08d77feee575eddb0d64ad258f5ab29b920"
+        }
+      ],
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "loop": false
+    },
+    {
+      "id": "orbit",
+      "title": "ORBIT　正面で色を渡す",
+      "tags": "ORBIT オービット アーク 回転展示 製品紹介 combo.p3a.13 J911 P851",
+      "ordinal": 31,
+      "number": 27,
+      "tech": "tech.cam_orbit_arc",
+      "combo": "combo.p3a.13",
+      "status": "proposal",
+      "target": {
+        "refreshed": 39,
+        "total": 75,
+        "percent": 52.0,
+        "studies": 35,
+        "examples": 70
+      },
+      "fps": 30,
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "grid_rows": 5,
+      "loop": false,
+      "tile": [
+        320,
+        180
+      ],
+      "sheet": [
+        4800,
+        900
+      ],
+      "stop_frame": 74,
+      "legacy_max_frame": 59,
+      "primary": "J911",
+      "audio": false,
+      "cues": [
+        0,
+        6,
+        15,
+        22,
+        23,
+        24,
+        25,
+        29,
+        30,
+        31,
+        50,
+        74
+      ],
+      "template": "スピーカーを左から右へ回り込んで見ます。正面を通る瞬間と、前面の色が切り替わる瞬間を見比べてください。",
+      "notes": "独立検収では製品紹介と短い告知にJ911を推薦。正面を向く動きと色の変化を一つの出来事として追いやすいとの所見です。",
+      "guide": [
+        "F15で側面の位置と前面の色を見る。",
+        "F23〜25をコマ送りし、左右の側面が隠れる瞬間と色の関係を見る。",
+        "F29〜31で色が変わる間も輪郭がつながっているか確かめる。"
+      ],
+      "apply": [
+        "回転展示で同じ製品の色違いを切り替える場面"
+      ],
+      "exclude": [
+        "色の比較中に正確な色を一定時間見せる必要がある見本帳"
+      ],
+      "ae": {
+        "path": "AE_B02_01_orbit.md",
+        "sha256": "cfe60de6a4d96de9db1bcc8a5bf5b2749fdef089486c9372d784a4c6e38ea89d",
+        "fx_per_layer": 0,
+        "verified": false,
+        "assets": 9,
+        "layers": 9
+      },
+      "rows": [
+        {
+          "id": "J911",
+          "label": "正面で切り替える",
+          "txt": "F24で正面と中間色が重なり、F25で金色になります。",
+          "params": {
+            "mode": "front",
+            "orbit_mode": "front",
+            "color_mid_frame": 24,
+            "center": [
+              160,
+              77
+            ],
+            "distance": 720,
+            "zoom_px": 720,
+            "yaw_deg": [
+              -43,
+              0,
+              43
+            ],
+            "yaw_frames": [
+              6,
+              24,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "J911_320.mp4": "732e37392fae72f550ed946af547ab35e0d6823a4605ea220831fb94831d9d04",
+            "Maker_B02/01_orbit/precheck.json": "eb9d396da150eb198f3ca26f86e0b37f65e6814257bb20645b9dc8b1bfebbf3b"
+          },
+          "webp": "ca78e610ac5f3ae29484b4fdb51a4e13173be2477c364b8e8f36449ce398056c",
+          "src": "/passage/J911.webp"
+        },
+        {
+          "id": "P851",
+          "label": "正面から6コマ後",
+          "txt": "正面を過ぎてF30で中間色を挟み、F31で金色になります。",
+          "params": {
+            "mode": "later",
+            "orbit_mode": "later",
+            "color_mid_frame": 30,
+            "center": [
+              160,
+              77
+            ],
+            "distance": 720,
+            "zoom_px": 720,
+            "yaw_deg": [
+              -43,
+              0,
+              43
+            ],
+            "yaw_frames": [
+              6,
+              24,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "P851_320.mp4": "5e1be12996594ea95ac4766c836ada4b724369dee35c2ee806de6452606a4ab2",
+            "Maker_B02/01_orbit/precheck.json": "eb9d396da150eb198f3ca26f86e0b37f65e6814257bb20645b9dc8b1bfebbf3b"
+          },
+          "webp": "268bcfbaa1ae6ec9a5c57eafcc4294d79cf79db1402b6d0c2196c8aa1bf394f8",
+          "src": "/passage/P851.webp"
+        }
       ]
-     },
-     "sources": {
-      "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
-      "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
-      "B430_320.mp4": "53da7017fb21d13d9f53bd47ca7fa265efd7a922f6e4179a61cbc0addb385283"
-     },
-     "webp": "570446d2b662536194b694ee292535d244cdd1f9556cc6f77d10b3128364058c"
     },
     {
-     "id": "L873",
-     "label": "連続更新",
-     "txt": "軌道を追う24fps",
-     "params": {
-      "start": [
-       6
+      "id": "dollyzoom",
+      "title": "DOLLYZOOM　中心を残して奥行きを変える",
+      "tags": "DOLLYZOOM ドリーズーム めまい効果 背景枠 心理描写 J796 N323",
+      "ordinal": 32,
+      "number": 28,
+      "tech": "tech.cam_dolly_zoom",
+      "combo": null,
+      "status": "proposal",
+      "target": {
+        "refreshed": 39,
+        "total": 75,
+        "percent": 52.0,
+        "studies": 35,
+        "examples": 70
+      },
+      "fps": 30,
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "grid_rows": 5,
+      "loop": false,
+      "tile": [
+        320,
+        180
       ],
-      "end": 34,
-      "holdFrames": 1,
-      "wing": [
-       -35,
-       10
+      "sheet": [
+        4800,
+        900
+      ],
+      "stop_frame": 74,
+      "legacy_max_frame": 59,
+      "primary": "J796",
+      "audio": false,
+      "cues": [
+        0,
+        6,
+        10,
+        14,
+        18,
+        22,
+        26,
+        32,
+        39,
+        47,
+        50,
+        74
+      ],
+      "template": "中央の菱形を見たまま、奥の二つの枠がどれだけ早く迫るかを比べます。どちらも菱形の大きさと最後の構図は同じです。",
+      "notes": "独立検収では心理描写と展示映像にJ796を推薦。序盤の変化が大きく、停止前に動きが落ち着く点が評価されました。",
+      "guide": [
+        "F0とF50で菱形の大きさを確かめる。",
+        "F10〜18で外枠と画面端の間隔を追う。",
+        "F39〜50で枠の動きが静止に移る様子を比べる。"
+      ],
+      "apply": [
+        "主役を読み取れる大きさに保ち、背景で心理的な緊張を作る場面"
+      ],
+      "exclude": [
+        "実寸や被写体間の距離を正確に伝える図解"
+      ],
+      "ae": {
+        "path": "AE_B02_02_dollyzoom.md",
+        "sha256": "be09e596ce6c9a1f5658518ed0787116f6dba0e999034160ac57fe2f9d061330",
+        "fx_per_layer": 0,
+        "verified": false,
+        "assets": 7,
+        "layers": 7
+      },
+      "rows": [
+        {
+          "id": "J796",
+          "label": "序盤に大きく広げる",
+          "txt": "開始直後に背景が大きく動き、終盤はゆっくり止まります。",
+          "params": {
+            "mode": "rush",
+            "dollyzoom_mode": "rush",
+            "ease_weight": 1,
+            "center": [
+              160,
+              90
+            ],
+            "distance_px": [
+              280,
+              680
+            ],
+            "zoom_link": "distance_px",
+            "depths": [
+              0,
+              210,
+              410
+            ],
+            "move_frames": [
+              6,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "J796_320.mp4": "a66f2142dc8b9a8d75aa1127e9093666213f89eeadbd3a8ac8f907731c256d54",
+            "Maker_B02/02_dollyzoom/precheck.json": "e58ecc593b7d57c86f7420bf9d30b6bd55c150a965d457c883872c18540e4d18"
+          },
+          "webp": "42e42baedaac99b510d27fcb1968ab751d21379a21f37c1d1a46e3934f5b95a1",
+          "src": "/passage/J796.webp"
+        },
+        {
+          "id": "N323",
+          "label": "時間をかけて広げる",
+          "txt": "序盤の変化を抑え、停止間際まで背景の動きを残します。",
+          "params": {
+            "mode": "steady",
+            "dollyzoom_mode": "steady",
+            "ease_weight": 0.25,
+            "center": [
+              160,
+              90
+            ],
+            "distance_px": [
+              280,
+              680
+            ],
+            "zoom_link": "distance_px",
+            "depths": [
+              0,
+              210,
+              410
+            ],
+            "move_frames": [
+              6,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "N323_320.mp4": "ad0da460b5db2fff35868a7abe31e085ef51da3ea9423eb295d41e46f7bac07b",
+            "Maker_B02/02_dollyzoom/precheck.json": "e58ecc593b7d57c86f7420bf9d30b6bd55c150a965d457c883872c18540e4d18"
+          },
+          "webp": "e348156aae14716bb13d9d09a095bb1180853dcd47854bd5ae92a4a93ad20b94",
+          "src": "/passage/N323.webp"
+        }
       ]
-     },
-     "sources": {
-      "film.py": "871718352edc8e0cd950eae304d341a34dd63e9903c242acf0d8aa5c82d1d4bf",
-      "dart.json": "6b341b71b28024cb566fd2571e3d0c0e4cdc0afe009bb0d9f13823330d079dd5",
-      "L873_320.mp4": "27f9024582487b05ca49f4eacf0c51f6dc42cc4694369f0701afffd9b3e043ef"
-     },
-     "webp": "4e3fbd4269aeed6e149e90dbd764426e601943e759a613f76cd29d3cae6ad09f"
-    }
-   ],
-   "template": "旧版は30fps・60コマで2球を30/6fpsで比較。DARTは24fps・48コマで同じ鳥の更新間隔だけを変更。",
-   "notes": "F24→25→26を順に押し、嘴の先を追います。B430はF25もF24を保ち、F26で一気に進む2コマ打ち。L873は毎コマ進みます。姿勢のキレを強調するならB430、位置を追わせるならL873。跳躍で対象を見失う場面や滑らかな操作説明には間引きを避けます。F34から両案とも水面直前で静止。"
-  },
-  {
-   "id": "converge",
-   "title": "CONVERGE　3面からひとつの結論へ",
-   "tags": "カードの連鎖展開 時間差収束 3面 三面 同時切替 Canva ONE FOR ALL B934 D541 combo.p3a.07",
-   "cues": [
-    0,
-    23,
-    25,
-    28,
-    40,
-    74
-   ],
-   "tech": "tech.card_cascade",
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "loop": false,
-   "cols": 15,
-   "rows": [
+    },
     {
-     "id": "B934",
-     "label": "時間差収束",
-     "txt": "中点 F23 / F25 / F28",
-     "params": {
-      "start": [
-       20,
-       22,
-       25
+      "id": "crane",
+      "title": "CRANE　高い視点から水平に着地する",
+      "tags": "CRANE クレーン ペデスタル 俯瞰 チルト 空間紹介 Z484 R789",
+      "ordinal": 33,
+      "number": 29,
+      "tech": "tech.cam_crane_pedestal",
+      "combo": null,
+      "status": "proposal",
+      "target": {
+        "refreshed": 39,
+        "total": 75,
+        "percent": 52.0,
+        "studies": 35,
+        "examples": 70
+      },
+      "fps": 30,
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "grid_rows": 5,
+      "loop": false,
+      "tile": [
+        320,
+        180
       ],
-      "midpoints": [
-       23,
-       25,
-       28
+      "sheet": [
+        4800,
+        900
       ],
-      "end": 31
-     },
-     "sources": {
-      "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
-      "B934_320.mp4": "b15a4e167660a27e641aecfe9050961739a4807c17bc677fceeb24cf54a1d87d"
-     },
-     "webp": "60d3367d045d52ec72bce929e1357e8f07af0a833b6a213a8e37066baaf97f59"
-    },
-    {
-     "id": "D541",
-     "label": "同時切替",
-     "txt": "中点 F25 / F25 / F25",
-     "params": {
-      "start": [
-       22,
-       22,
-       22
+      "stop_frame": 74,
+      "legacy_max_frame": 59,
+      "primary": "Z484",
+      "audio": false,
+      "cues": [
+        0,
+        6,
+        12,
+        18,
+        24,
+        30,
+        36,
+        42,
+        46,
+        49,
+        50,
+        74
       ],
-      "midpoints": [
-       25,
-       25,
-       25
+      "template": "上から見下ろした三段の台を、正面の高さまで降りながら見ます。停止する直前、上面がどんな速さで隠れるかに注目してください。",
+      "notes": "独立検収では空間紹介と旅の導入にZ484を推薦。中盤に視点が下がり、終端でゆっくり水平に向く点が評価されました。",
+      "guide": [
+        "F6で見えている三つの上面を区別する。",
+        "F30とF36で上段の上面と中央の穴を比べる。",
+        "F46とF50を往復し、残っている動きの量を見る。"
       ],
-      "end": 28
-     },
-     "sources": {
-      "panels.json": "45c41c0e024563883790fcea855cfa3c433a0ca46b6b2394e8750f9085ba184c",
-      "D541_320.mp4": "7d0b56d1426b7a0241f92a4bb56379e45260b5ec8cd1a87d7fd6eebccd43562a"
-     },
-     "webp": "f626768eac726b6b0bf8aea53fb988b53a32f7e574f3a88b4e2123affc3be3da"
-    }
-   ],
-   "template": "旧版は30fps・60コマのカード展開。今回は30fps・75コマ。3面を各6帯に分け、6fで切り替えます。F40からコピーを固定。",
-   "notes": "F23・25・28で左右の変化と中央の見え方を追い、F40で結論を確認。複数機能を一つの提案に束ねるWeb CMにはB934。拍に全員を揃える設計にはD541。独立した数値を読み比べ続ける場面では収束を避けます。"
-  },
-  {
-   "id": "echo",
-   "title": "ECHO　背景だけが遠ざかる固定見出し",
-   "tags": "ECHO ドリー 後退 固定見出し 空間追従 視差 歩廊 Brand New combo.p2s.15",
-   "cues": [
-    0,
-    8,
-    22,
-    35,
-    50,
-    74
-   ],
-   "tech": "tech.cam_dolly_push",
-   "template": "旧版は30fps・60コマの3Dカメラ演出。今回は30fps・75コマ（2.500秒）。F8から4m後退、F50〜74静止。変わるのは文字の遠近追従率λ（0固定 vs 1追従）のみ。",
-   "notes": "F8後退開始・F22最高速・F35倍率比較・F50静止。語を前面に残してブランド名や曲名を強く記憶させるMV/CMにはZ514。空間内の立体看板として景色ごと引かせる用途にはC117。設計既知の匿名検収による推薦で、人間の記憶率・視線・没入感は未実測。",
-   "rows": [
-    {
-     "id": "Z514",
-     "label": "固定見出し",
-     "txt": "背景が引いても文字サイズを前面に保つ（λ=0・終端168×48px）。",
-     "params": {
-      "lambda": 0,
-      "end_px": [
-       168,
-       48
+      "apply": [
+        "高低差のある展示物を見せてから正面の構図に落ち着かせる場面"
       ],
-      "dolly_m": 4
-     },
-     "sources": {
-      "precheck.json": "59beec8f59faee9668846ca4477db7876b9af03870456a6f1c3351f467adb05b"
-     },
-     "webp": "1f945c2f1d397b86221c9f94df3ba63246d273f2e22c4c181d8f15ac1e638a65"
-    },
-    {
-     "id": "C117",
-     "label": "空間追従",
-     "txt": "門型フレームと同じ遠近率で縮小する（λ=1・終端126×36px）。",
-     "params": {
-      "lambda": 1,
-      "end_px": [
-       126,
-       36
+      "exclude": [
+        "全体を真上から一定縮尺で見せる平面図"
       ],
-      "dolly_m": 4
-     },
-     "sources": {
-      "precheck.json": "59beec8f59faee9668846ca4477db7876b9af03870456a6f1c3351f467adb05b"
-     },
-     "webp": "a890c6cdaeced8d311af80e7f4a8e51180a023a371e530f6139e767b33415b8f"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "transit",
-   "title": "TRANSIT　文字の行を交通の層に変える",
-   "tags": "TRANSIT LINE LINK LOOP 時刻表 交通 帯ワイプ JR東日本 マッチカット combo.p2s.04",
-   "cues": [
-    0,
-    22,
-    29,
-    30,
-    31,
-    50,
-    74
-   ],
-   "tech": "tech.stripe_wipe",
-   "template": "旧版は30fps・60コマの帯ワイプ。今回は30fps・75コマ（2.500秒）。F23から3語が右へ加速し、F30で交通3層へX速度連続で直切り、F50〜74静止。変わるのは切替後のY座標オフセット（0px vs +22px）のみ。",
-   "notes": "F29→F30で3行の高さと横速度を引き継ぐF794は文字がそのまま各駅・急行・光跡へ変身する快感を生む。半行下げるA109はF30で軌道がガクッと落ちて別カットに見えやすい。設計既知の匿名検収による推薦で、人間の接続感・構図選好は未実測。",
-   "rows": [
-    {
-     "id": "F794",
-     "label": "位置一致",
-     "txt": "文字3行の高さと横速度を引き継ぎ、各駅・急行・光跡へシームレスに繋ぐ（ΔY=0px）。",
-     "params": {
-      "dy_320": 0,
-      "centers_y": [
-       35.5,
-       79.5,
-       123.5
-      ],
-      "cut_frame": 30
-     },
-     "sources": {
-      "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
-     },
-     "webp": "bf3acb3cb3c0e845097760d6e95de9277761ace775587eb8b244fdbb4b96efca"
-    },
-    {
-     "id": "A109",
-     "label": "半行下げ",
-     "txt": "横速度は同一のまま切替後だけ3層を半行（22px）下げる対照作例。",
-     "params": {
-      "dy_320": 22,
-      "centers_y": [
-       57.5,
-       101.5,
-       145.5
-      ],
-      "cut_frame": 30
-     },
-     "sources": {
-      "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
-     },
-     "webp": "8c54fcba6e432da282a602e202b15bb6631a5bc1f8c229811eb2c6180d0f73a0"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "done",
-   "title": "DONE　100% から完了へ",
-   "tags": "DONE 進捗バー 完了カード 連続展開 独立切替 UI 数値カウントアップ combo.p3a.18 M676 N689",
-   "cues": [
-    0,
-    20,
-    35,
-    39,
-    40,
-    44,
-    45,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.number_count_up",
-   "template": "旧版は30fps・60コマの数値カウントアップ。今回は30fps・75コマ（2.500秒）。両案ともF35で100%到達し、F45に同位置で✓ DONEを表示。変わるのはF40〜49の進捗面展開係数q（連続展開 vs 独立切替）のみ。",
-   "notes": "F35〜39で100%を読み、F40〜44でバー上辺、F45で完了文字を追う。進行と完了のつながりを一体で見せる場合は連続展開（M676）、数値保持やアニメーション抑制を優先する場合は独立切替（N689）。人間の読了感・選好は未実測。",
-   "rows": [
-    {
-     "id": "M676",
-     "label": "連続展開",
-     "txt": "満ちた進捗バー自体が滑らかに広がり、完了カード✓ DONEへ一体変形して定着する。",
-     "params": {
-      "done_mode": "connected",
-      "full": 35,
-      "done": 45,
-      "q": "u²(6−8u+3u²)"
-     },
-     "sources": {
-      "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
-     },
-     "webp": "0623539ca8423e3f2980fee7718e4223fccd46d56308cab3ecf1a4fa648107bf"
-    },
-    {
-     "id": "N689",
-     "label": "独立切替",
-     "txt": "100%をF44まで保持し、F45で完了カードへ1コマ直切りする対照作例。",
-     "params": {
-      "done_mode": "cut",
-      "full": 35,
-      "done": 45,
-      "q": "F<45?0:1"
-     },
-     "sources": {
-      "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
-     },
-     "webp": "91e13a311c6a8719e81dee45df8cc6afd95645d3c51556cde1a8fe2bd6b459e4"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "flipside",
-   "title": "FLIP SIDE　明暗を反転しても文字の位置を保つ",
-   "tags": "FLIP SIDE 補色クロスライト ティール オレンジ 視線 タイポグラフィ 明暗反転 combo.p2s.10 C575 J727",
-   "cues": [
-    0,
-    29,
-    30,
-    31,
-    35,
-    40,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.light_duotone_cross",
-   "template": "旧版は30fps・60コマの補色クロスライト。今回は30fps・75コマ（2.500秒）。F30で文字と地、左右の暖色・寒色斜面を同時交換。変わるのは2行共通のX変位振幅A（中央固定0 vs 右32/96px跳び復帰）のみ。F50〜74静止。",
-   "notes": "F29→F30で明暗と補色斜面が反転する瞬間、文字位置を完全固定するC575は読み直しゼロで反転のキレが際立つ。右へ跳ぶJ727は短いポップなバンパー向けのキック感が出る反面、視線が一度右へ引かれる。人間の読み直し・選好は未実測。",
-   "rows": [
-    {
-     "id": "C575",
-     "label": "中央固定",
-     "txt": "2行見出しの位置を1pxも動かさず保ったまま、背景と左右補色斜面を極性反転する（A=0px）。",
-     "params": {
-      "flip_mode": "fixed",
-      "A_320": 0,
-      "A_960": 0,
-      "swap": 30
-     },
-     "sources": {
-      "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
-     },
-     "webp": "786d326462c12b72c7ba4d6fdea7d7a6da1d6e2fbf0c651b357f7ce8b8b29886"
-    },
-    {
-     "id": "J727",
-     "label": "横跳び復帰",
-     "txt": "反転と同時に右へ32/96px跳び、F30〜49で中央へ滑らかに復帰する対照作例。",
-     "params": {
-      "flip_mode": "jump",
-      "A_320": 32,
-      "A_960": 96,
-      "swap": 30
-     },
-     "sources": {
-      "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
-     },
-     "webp": "8f362a0fdb94d9f829570d9496d28416d83776712afd4b0150406486c1b39a9d"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "thread",
-   "title": "THREAD　固定メニューを残して返信だけを積む",
-   "tags": "THREAD SaaS UIパネル展開 ナビゲーション 選択位置 返信 チャット combo.p3a.04 C517 M992",
-   "cues": [
-    0,
-    8,
-    9,
-    14,
-    16,
-    22,
-    30,
-    31,
-    36,
-    38,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.panel_expand",
-   "template": "旧版は30fps・60コマのUIパネル展開。今回は30fps・75コマ（2.500秒）。F8・F30で右の返信パネルが開き、F14・F36で文字が現れる。変わるのは左メニュー3項目の縦追従係数λ（固定0 vs 8/24px追従1）のみ。F50〜74静止。",
-   "notes": "左メニューA/B/Cを完全固定するC517は現在地Bの基準軸が揺らがず、右側の新着パネル展開（GO?→OK!→SENT）へ視線が自然に集中する。縦追従するM992は固定ナビゲーションの階層が崩れやすく対照教材として有用。人間の記憶率・視線は未実測。",
-   "rows": [
-    {
-     "id": "C517",
-     "label": "左メニュー固定",
-     "txt": "左の選択面Bは微動だにせず固定され、右側の返信パネルだけが展開する（λ=0）。",
-     "params": {
-      "thread_mode": "fixed",
-      "lambda_y": 0,
-      "dy_min_320": 0,
-      "dy_min_960": 0
-     },
-     "sources": {
-      "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
-     },
-     "webp": "5fee05f248f0e3b99c2ba2aeac480b0d85509716d471fdccdb706dcb067d0f2d"
-    },
-    {
-     "id": "M992",
-     "label": "左メニュー追従",
-     "txt": "右側と同時に左の3項目も8/24px上がって戻る対照作例（λ=1）。",
-     "params": {
-      "thread_mode": "follow",
-      "lambda_y": 1,
-      "dy_min_320": -8,
-      "dy_min_960": -24
-     },
-     "sources": {
-      "precheck.json": "bb95b09aa633b714f0ffb050eaae87f5b52a8c2e15cd4f707b54f2d3a809cc69"
-     },
-     "webp": "80fb1f730222829ca83c78e92f173117b0a0a69cc09d1208ae921c1adc5f9815"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "inout",
-   "title": "IN → OUT　原因と結果を円の大小で分ける",
-   "tags": "IN OUT 原因 結果 概念図 オーバーシュート ポップイン combo.p3a.10 T520 C462",
-   "cues": [
-    0,
-    26,
-    27,
-    32,
-    38,
-    40,
-    45,
-    50,
-    74
-   ],
-   "tech": "tech.overshoot_pop_in",
-   "template": "旧版は30fps・60コマのオーバーシュート・ポップイン。今回は30fps・75コマ（2.500秒）。INとOUTの文字を固定し、F38で目標を8ポイント越えて戻る右円の最終倍率G（145%強調 vs 100%等径）のみ変更。NOT TO SCALEを常時表示。",
-   "notes": "結果OUTの円を100→153→145%へ弾み着地させるT520は、小画面でも結果強調の階層が一目で伝わる。概念図限定＋NOT TO SCALE推奨。実測数値・売上・比率のグラフでは面積拡大が誤認を招くため等径（C462）または別表現を使う。人間の誤認率・選好は未実測。",
-   "rows": [
-    {
-     "id": "T520",
-     "label": "結果を強調",
-     "txt": "右円OUTが100%から153%へ大きく弾み、145%で定着する概念強調案（NOT TO SCALE常時表示）。",
-     "params": {
-      "inout_mode": "emphasis",
-      "G": 145,
-      "peak": 153,
-      "peak_frame": 38
-     },
-     "sources": {
-      "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
-     },
-     "webp": "8281495f3ef093b06f2cabbfdcca00761dbbf8d5ac5139ca98e46462b3ce9e7e"
-    },
-    {
-     "id": "C462",
-     "label": "等径に戻す",
-     "txt": "右円OUTが100%から108%へ微脈動したのち100%の等径へ戻る中立対照作例。",
-     "params": {
-      "inout_mode": "equal",
-      "G": 100,
-      "peak": 108,
-      "peak_frame": 38
-     },
-     "sources": {
-      "precheck.json": "6b43b2c100f6e4fae53c250513340a772870776d7644e1c72d4dc8f9b08a473d"
-     },
-     "webp": "a7baa11a3b8b10d814213c0c735c7defe802a1993231ec5bd7d07eb566e4393e"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "form",
-   "title": "FORM　罫の到着から見出しを開く",
-   "tags": "FORM 罫線 描き起こし 章扉 見出し 企業VP combo.b1.01 X729 G560",
-   "cues": [
-    0,
-    10,
-    11,
-    18,
-    26,
-    27,
-    34,
-    42,
-    50,
-    74
-   ],
-   "tech": "tech.line_draw",
-   "template": "旧版は30fps・60コマの線画の描き起こし。今回は30fps・75コマ（2.500秒）。F11〜26で同じ水平罫を引き、見出しFORMの開始時刻sだけを16コマずらす（到着後s=26 vs 同時s=10）。F50〜74は同画静止。",
-   "notes": "罫線が引き切って着地した直後に見出しを開くX729は、初動で動く要素が線1本に絞られるため視線が迷わずFの左端へ導かれ章扉の落ち着きが生まれる。同時開始のG560は最短読字時間が必要な短尺向け比較対照。人間の読字・選好は未実測。",
-   "rows": [
-    {
-     "id": "X729",
-     "label": "罫の到着後",
-     "txt": "金色の水平罫がF26で着地した直後のF27から見出しFORMが開き、F50で全文表示。",
-     "params": {
-      "form_mode": "arrival",
-      "s": 26,
-      "visible": 27,
-      "complete": 50
-     },
-     "sources": {
-      "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
-     },
-     "webp": "5e6047e419ffd4ca3591e4bc495c31e6c26adcd891ec2fe05783399cb557758e"
-    },
-    {
-     "id": "G560",
-     "label": "同時開始",
-     "txt": "罫線の描き始めと同時にF11から見出しFORMが開き、F34で全文表示する対照作例。",
-     "params": {
-      "form_mode": "together",
-      "s": 10,
-      "visible": 11,
-      "complete": 34
-     },
-     "sources": {
-      "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
-     },
-     "webp": "f89cf70fa818cef6a2d424f621ca5d8b11d5ec39208000aaa085f04eded8bd4e"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "queue",
-   "title": "QUEUE　親パネルの後からカードを配る",
-   "tags": "QUEUE 工程 UI スナップスライド 減速 手順 combo.b1.04 V945 T142",
-   "cues": [
-    0,
-    16,
-    18,
-    19,
-    24,
-    25,
-    30,
-    37,
-    38,
-    44,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.snap_slide",
-   "template": "旧版は30fps・60コマのスナップスライド。今回は30fps・75コマ（2.500秒）。親パネル（#E8E1CD）展開後に3工程カードを6コマ間隔（F18・24・30）で提示し、各72pxを20コマで移動。速度配分係数aだけを変更（速い初動a=-1 vs 緩い初動a=+1）。F50〜74は同画静止。",
-   "notes": "F24でCUTとMIXの左端差はV945が40px、T142が25px。V945は初速が高く先行カードが早く右へ抜けて減速するため、320pxの小画面でも3枚が詰まらず順番を一目で読める。T142は初動を抑えたい場合や速度配分の違いを学ぶ比較対照。人間の記憶率・選好は未実測。",
-   "rows": [
-    {
-     "id": "V945",
-     "label": "速い初動",
-     "txt": "最初の1コマで8px進み、長い減速で20コマ着地。先行カードが早く離れて読みやすい代表デモ。",
-     "params": {
-      "queue_mode": "snap",
-      "a": -1,
-      "step1": 8,
-      "gap_f24": 40
-     },
-     "sources": {
-      "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
-     },
-     "webp": "21db904a028f7d12a90138403e0e23fa2dda26e785a9308dc0e9766a4085c25c"
-    },
-    {
-     "id": "T142",
-     "label": "緩い初動",
-     "txt": "最初の1コマで4px進み、後半まで勢いを残して20コマ着地する比較対照。",
-     "params": {
-      "queue_mode": "glide",
-      "a": 1,
-      "step1": 4,
-      "gap_f24": 25
-     },
-     "sources": {
-      "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
-     },
-     "webp": "f919efbb55c57637b494e2924f9a2cbf9db64121ce3fa393bd98098241c84bcb"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "luma",
-   "title": "LUMA　光の束から一語へ",
-   "tags": "LUMA アイリス 円形マット ブランド終止 余韻 combo.p3a.11 A338 Y787",
-   "cues": [
-    0,
-    8,
-    9,
-    13,
-    18,
-    26,
-    31,
-    33,
-    34,
-    50,
-    74
-   ],
-   "tech": "tech.iris_wipe",
-   "template": "旧版は30fps・60コマの円形アイリス転換。今回は30fps・75コマ（2.500秒）。円形マットの収束完了時刻eだけを5コマずらし（早め収束e=26・8f保持 vs 遅め収束e=31・3f保持）、両案ともF34〜74で同じ一語LUMAを固定表示。",
-   "notes": "早めに収束して最小径を8コマ（約267ms）保つA338は、縮小モーションの残像が収まって視線が中央に落ち着いた状態で1文字目のLからすっと読め、ブランド終止としての品格と余韻が生まれる。3コマ保持のY787は待ち時間ゼロで短尺バンパーや強拍直結向けの比較対照。人間の視線・選好は未実測。",
-   "rows": [
-    {
-     "id": "A338",
-     "label": "早めに収束",
-     "txt": "F26で最小径へ到達し、8コマ（約267ms）の一呼吸を置いてからF34でLUMAを表示する代表デモ。",
-     "params": {
-      "luma_mode": "early",
-      "e": 26,
-      "hold_min": 8
-     },
-     "sources": {
-      "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
-     },
-     "webp": "3d46dc0b7dee3f70dc20bbd244d6799b95768bea45d79bce2c5be033eca27e65"
-    },
-    {
-     "id": "Y787",
-     "label": "遅めに収束",
-     "txt": "F31で最小径へ到達し、3コマ（100ms）の短い間ですぐF34のLUMAへ切り替える比較対照。",
-     "params": {
-      "luma_mode": "late",
-      "e": 31,
-      "hold_min": 3
-     },
-     "sources": {
-      "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
-     },
-     "webp": "45cbd75e79ed595ddb2462d7375d87da55bcffd67c694d2d621af7b6aee7d240"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "players",
-   "title": "PLAYERS　人数を先に見せて一行に収める",
-   "tags": "PLAYERS 人数 単位 数字 ズーム・マッチカット combo.p3a.05 E590 P706",
-   "cues": [
-    0,
-    6,
-    7,
-    20,
-    25,
-    26,
-    27,
-    32,
-    40,
-    42,
-    50,
-    74
-   ],
-   "tech": "tech.zoom_match_cut",
-   "template": "旧版は30fps・60コマのズーム・マッチカット。今回は30fps・75コマ（2.500秒）。単位PLAYERSの提示開始だけを7コマずらし（人数先出しF07 vs 同時F00）、F26の背景切替（#102337→#09383D）を跨いで数字の中心と縮小を連続させ、F50〜74で一行揃え静止。",
-   "notes": "冒頭7コマ（約233ms）だけ大きな金色24へ視線を集中させてからPLAYERSを添えるE590は、読順が明確でそのままF26の場面境界と最終一行へ自然に導ける。単位を一瞬でも省けない用途では同時提示のP706を選択。人間の記憶率・選好は未実測。",
-   "rows": [
-    {
-     "id": "E590",
-     "label": "人数を先に",
-     "txt": "F00〜06は24のみ表示し、F07で単位PLAYERSを添えて2拍で読ませる代表デモ。",
-     "params": {
-      "players_mode": "delay",
-      "unit_start": 7,
-      "cut": 26
-     },
-     "sources": {
-      "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
-     },
-     "webp": "1d0638913c508e996274d8a424051429e900b527a6f4d410fe499214d894a8d4"
-    },
-    {
-     "id": "P706",
-     "label": "最初から併記",
-     "txt": "F00から24とPLAYERSを同時提示し、一瞬も単位を省かない比較対照。",
-     "params": {
-      "players_mode": "together",
-      "unit_start": 0,
-      "cut": 26
-     },
-     "sources": {
-      "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
-     },
-     "webp": "a889e49cb5c7f5f2661c779fdecbfc3e882f6c15ba43960545de8149f2efd803"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "mimi",
-   "title": "MIMI　猫の輪郭だけを描き替える",
-   "tags": "MIMI 猫 手描き ラインボイル 輪郭 2コマ保持 combo.b1.02 R320 W833",
-   "cues": [
-    0,
-    2,
-    3,
-    4,
-    5,
-    6,
-    24,
-    25,
-    26,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.line_boil",
-   "template": "旧版は30fps・60コマの手描きラインボイル。今回は30fps・75コマ（2.500秒）。顔・目鼻・ひげを固定し、外周の金色輪郭だけを共通12種から2コマ保持（R320・25回切替）または毎コマ更新（W833・49回切替）で描き替え、F50〜74は基準輪郭で静止。",
-   "notes": "2コマ保持（15Hzリズム）のR320は、外周の輪郭線が手描きのように有機的に呼吸して見え、穏やかな猫の表情も安定して保てる。毎コマ更新（30Hz）のW833は勢いや震えを出す短尺導入・比較対照向け。人間のちらつき感・選好は未実測。",
-   "rows": [
-    {
-     "id": "R320",
-     "label": "2コマ保持",
-     "txt": "同じ輪郭を2コマずつ保持（25回切替）。手描きの温かみと顔の安定を両立する代表デモ。",
-     "params": {
-      "mimi_mode": "twos",
-      "step": 2,
-      "changes": 25
-     },
-     "sources": {
-      "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
-     },
-     "webp": "a91e7446a0c1ab6ab796479aff92bdc8d8767e41ce1a4a4e680f588c7f0cadae"
-    },
-    {
-     "id": "W833",
-     "label": "毎コマ更新",
-     "txt": "毎コマ輪郭を描き替える（49回切替）。速い振動感や勢いを比較する対照作例。",
-     "params": {
-      "mimi_mode": "ones",
-      "step": 1,
-      "changes": 49
-     },
-     "sources": {
-      "precheck.json": "7b0ef5478783bebf8988b74d0602e8e1d52d7bd193525e7bb777d6abed054a4f"
-     },
-     "webp": "c095e4ba52710b551082c04b74860724853f4ed5a3b8aa90bdc5778223cdfce9"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "relay",
-   "title": "RELAY　場面をまたぐ2コマの信号ずれ",
-   "tags": "RELAY グリッチヒット 局所変位 信号 配信 章扉 combo.b1.03 J345 Z881",
-   "cues": [
-    0,
-    19,
-    24,
-    25,
-    26,
-    27,
-    32,
-    40,
-    48,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.glitch_hit",
-   "template": "旧版は30fps・60コマのグリッチヒット。今回は30fps・75コマ（2.500秒）。5本縦棒が左移動しながらF26で金右下がり→ミント右上がりへ切り替わる瞬間、中央32px帯だけを2コマ（F25右6px・F26左6px・F27復帰）ずらす案と変位なし案を比較。F50〜74は静止。",
-   "notes": "カット境界を跨ぐ2コマだけ中央帯が鋭く振れて即復帰するJ345は、外側の括弧が不動のため意図的な配信章扉・信号切替演出として強いキレがあり、終端48コマの判読性も損なわない。静かな説明映像では変位なしのZ881を選択。複数人の知覚・選好は未実測。",
-   "rows": [
-    {
-     "id": "J345",
-     "label": "2コマの信号ずれ",
-     "txt": "中央32px帯だけをF25で右6px、F26で左6pxずらし、F27で即復帰する代表デモ。",
-     "params": {
-      "relay_mode": "hit",
-      "enableHit": true,
-      "cut": 26,
-      "frames_shifted": 2
-     },
-     "sources": {
-      "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
-     },
-     "webp": "0416a62899a1cb2b4c0336d577581a5ed088fecbbff260b01f44c4ca00c97c47"
-    },
-    {
-     "id": "Z881",
-     "label": "ずれなし",
-     "txt": "同じ横移動と色・傾き切替から2コマの局所変位だけを抜いたクリーン比較対照。",
-     "params": {
-      "relay_mode": "clean",
-      "enableHit": false,
-      "cut": 26,
-      "frames_shifted": 0
-     },
-     "sources": {
-      "precheck.json": "34308ce18f7f47dfbdb42d3b516c8a420e579c30fedf13837b8e7683bbea538b"
-     },
-     "webp": "5f8505e60ffa18af49924e04fa030dde0079e7c6fa6da4f502481e21b2ddaf2b"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "level",
-   "title": "LEVEL　帯の奥から一文字ずつ立ち上げる",
-   "tags": "LEVEL 一文字ずつの連鎖出現 文字の順次出現 時間差 字幕 章扉 告知 combo.b1.06 F223 H141",
-   "cues": [
-    0,
-    14,
-    23,
-    24,
-    25,
-    34,
-    38,
-    40,
-    42,
-    46,
-    50,
-    74
-   ],
-   "tech": "tech.char_stagger",
-   "template": "旧版は30fps・60コマの一文字ずつの連鎖出現。今回は30fps・75コマ（2.500秒）。横帯5枚の下で背景を紺へ交換し、中央のVをF40に揃えたまま、隣り合う文字の出現間隔だけを1コマ差（F38〜42始動・F46完成）と3コマ差（F34〜46始動・F50完成）で比較。F50〜74は静止。",
-   "notes": "独立検収では短い告知と章扉に1コマ差（F223）を推薦。帯抜け後に4fの呼吸を置いてから一気に波打ち、単語のまとまりとF46早期着地で優位。左からの順序リズムを強調したい静かな章扉の比較教材として3コマ差（H141）を併置。複数人の知覚・選好、AE実機一致は未実測。",
-   "rows": [
-    {
-     "id": "F223",
-     "label": "1コマ差",
-     "txt": "F38で最初のLが現れ、5文字が重なって波打ちF46で全文が揃う代表デモ。",
-     "params": {
-      "level_mode": "tight",
-      "gap": 1,
-      "starts": [
-       38,
-       39,
-       40,
-       41,
-       42
-      ],
-      "first_full": 46
-     },
-     "sources": {
-      "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
-     },
-     "webp": "6b7e3f374fef9476512d07878eb7d1c0cb9303a812aa3d901159359305fa049f"
-    },
-    {
-     "id": "H141",
-     "label": "3コマ差",
-     "txt": "F34で最初のLが現れ、1文字ずつ明確な時間差でF50に揃う比較対照。",
-     "params": {
-      "level_mode": "wide",
-      "gap": 3,
-      "starts": [
-       34,
-       37,
-       40,
-       43,
-       46
-      ],
-      "first_full": 50
-     },
-     "sources": {
-      "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
-     },
-     "webp": "8b275b37df81e6bce7d4a889d2f77850f32a1b30166f98e2667c9de92f309a89"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "count",
-   "title": "COUNT　「25」の最初の一拍だけ枠ごと寄る",
-   "tags": "COUNT ビート同期パルス 拡縮 起点 スコア 告知 番組導入 combo.b1.05 H545 E711",
-   "cues": [
-    0,
-    6,
-    7,
-    9,
-    10,
-    13,
-    14,
-    21,
-    33,
-    45,
-    50,
-    74
-   ],
-   "tech": "tech.beat_pulse",
-   "template": "旧版は30fps・60コマのビート同期パルス。今回は30fps・75コマ（2.500秒・150BPM相当視覚拍・無音）。下の4本を拍の目印に、後続3拍（F21・33・45）の数字パルスを統一したまま、初拍（F07〜13・頂点F09）だけ数字と角括弧を枠ごと106%拡大する案と原寸固定案を比較。F50〜74は静止。",
-   "notes": "独立検収では番組導入とスコア告知の双方で初拍枠ごと拡大（H545）を推薦。1拍目のダウンビート起点が一目で分かり、後続3拍の数字パルスとの音楽的階層が成立。上限106%で視認性劣化なし。複数人の知覚・選好、音響同期、AE実機一致は未実測。",
-   "rows": [
-    {
-     "id": "H545",
-     "label": "初拍は枠ごと",
-     "txt": "最初に数字と角括弧を一緒に106%まで拡大し、後続3拍は枠固定で数字のみ脈動する代表デモ。",
-     "params": {
-      "count_mode": "on",
-      "push": true,
-      "bpm": 150,
-      "first_peak": 106
-     },
-     "sources": {
-      "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
-     },
-     "webp": "10513683eaf40813677d582d11bbb2d74a996c95ce333dc60a71158a7deac664"
-    },
-    {
-     "id": "E711",
-     "label": "初拍は下の印だけ",
-     "txt": "数字と括弧は初拍原寸のまま下の拍印のみ切り替え、2〜4拍目から数字が脈動する比較対照。",
-     "params": {
-      "count_mode": "off",
-      "push": false,
-      "bpm": 150,
-      "first_peak": 100
-     },
-     "sources": {
-      "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
-     },
-     "webp": "7ad55701bd1b9fa649f9ee35974411f395b33f6b1ab3105c5769c802684cebcb"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "dial",
-   "title": "DIAL　反射帯を基準に回転を読む",
-   "tags": "DIAL ハイライト走査 製品紹介 ダイヤル 操作説明 combo.p2s.01 B954 I255",
-   "cues": [
-    0,
-    5,
-    10,
-    11,
-    16,
-    24,
-    30,
-    36,
-    42,
-    49,
-    50,
-    74
-   ],
-   "tech": "tech.light_sweep",
-   "template": "金の指標は両案とも時計回りに60°回ります。水色の帯が上に残るときと、盤と一緒に回るときの違いを見てください。",
-   "notes": "独立検収では製品紹介と操作説明にB954を推薦。帯が上に残るため、金の指標がどれだけ回ったかを追いやすいとの所見です。",
-   "rows": [
-    {
-     "id": "B954",
-     "label": "上に残る反射",
-     "txt": "F10で帯が上部に着き、その後は水平を保ちます。",
-     "params": {
-      "mode": "fixed",
-      "dial_mode": "fixed",
-      "follow_ratio": 0,
-      "center": [
-       160,
-       90
-      ],
-      "turn_start": 10,
-      "turn_end": 50,
-      "turn_deg": 60,
-      "band_size": [
-       68,
-       12
-      ],
-      "sweep_y": [
-       4,
-       3,
-       1,
-       -3,
-       -9,
-       -16,
-       -23,
-       -28,
-       -32,
-       -35,
-       -36
-      ],
-      "hold": [
-       50,
-       74
+      "ae": {
+        "path": "AE_B02_03_crane.md",
+        "sha256": "ad0ccb4cc4914c3c859107d5a1e50e079a9b66d9b51ecd4cc4134f09f90a9819",
+        "fx_per_layer": 0,
+        "verified": false,
+        "assets": 8,
+        "layers": 8
+      },
+      "rows": [
+        {
+          "id": "Z484",
+          "label": "水平の手前で減速",
+          "txt": "中盤に視点が大きく下がり、最後の数コマで静かに止まります。",
+          "params": {
+            "mode": "soft",
+            "crane_mode": "soft",
+            "ease_weight": 1,
+            "principal_point": [
+              160,
+              79
+            ],
+            "height": [
+              375,
+              0
+            ],
+            "distance_z": 500,
+            "zoom_px": 450,
+            "move_frames": [
+              6,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "Z484_320.mp4": "6d9653640b59742653ba55468e2b8d3c1b5e9b9fefc88e84d0672a6acdeb59af",
+            "Maker_B02/03_crane/precheck.json": "904ddfb22ae0d23b80743c952fcb0306652be23a678a5699835a7a07ae6f134b"
+          },
+          "webp": "35adcc3780667ac238898cffc39bfdcd68e95a133596f57ab1fa1630e9d2c488",
+          "src": "/passage/Z484.webp"
+        },
+        {
+          "id": "R789",
+          "label": "着地まで動きを残す",
+          "txt": "終盤にも下降速度を残し、水平になったところで止めます。",
+          "params": {
+            "mode": "firm",
+            "crane_mode": "firm",
+            "ease_weight": 0.28,
+            "principal_point": [
+              160,
+              79
+            ],
+            "height": [
+              375,
+              0
+            ],
+            "distance_z": 500,
+            "zoom_px": 450,
+            "move_frames": [
+              6,
+              50
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "R789_320.mp4": "c2c0f219a13a8a1fc9d8b75c30a4ffd502ca7c605ed3d26d4529f6e1a9ca0257",
+            "Maker_B02/03_crane/precheck.json": "904ddfb22ae0d23b80743c952fcb0306652be23a678a5699835a7a07ae6f134b"
+          },
+          "webp": "fcaf6b5c6aa0c17452d05cc9bda5ea482fb65b25d74bffea71bba2ac0b512818",
+          "src": "/passage/R789.webp"
+        }
       ]
-     },
-     "sources": {
-      "B954_320.mp4": "480ff690b0556231f5a0d0c3925a422e24e376176e282cfde97cac8ca78be1a3",
-      "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
-     },
-     "webp": "6afca44a70137aeb29058cd11e8c5dc5e1cafc4bf6f2ce0d878185dd41b41d9c"
     },
     {
-     "id": "I255",
-     "label": "盤と回る反射",
-     "txt": "帯が盤と同じ角度だけ回り、指標との位置関係を保ちます。",
-     "params": {
-      "mode": "coupled",
-      "dial_mode": "coupled",
-      "follow_ratio": 1,
-      "center": [
-       160,
-       90
+      "id": "zpass",
+      "title": "ZPASS　門の奥へ視線をつなぐ",
+      "tags": "ZPASS Z軸 高速スルー ウィップ 通過ゲート 場面転換 E337 I166",
+      "ordinal": 34,
+      "number": 30,
+      "tech": "tech.cam_whip_z_pass",
+      "combo": null,
+      "status": "proposal",
+      "target": {
+        "refreshed": 39,
+        "total": 75,
+        "percent": 52.0,
+        "studies": 35,
+        "examples": 70
+      },
+      "fps": 30,
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "grid_rows": 5,
+      "loop": false,
+      "tile": [
+        320,
+        180
       ],
-      "turn_start": 10,
-      "turn_end": 50,
-      "turn_deg": 60,
-      "band_size": [
-       68,
-       12
+      "sheet": [
+        4800,
+        900
       ],
-      "sweep_y": [
-       4,
-       3,
-       1,
-       -3,
-       -9,
-       -16,
-       -23,
-       -28,
-       -32,
-       -35,
-       -36
+      "stop_frame": 74,
+      "legacy_max_frame": 59,
+      "primary": "E337",
+      "audio": false,
+      "cues": [
+        0,
+        7,
+        18,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        32,
+        50,
+        74
       ],
-      "hold": [
-       50,
-       74
+      "template": "金の門を抜ける瞬間、中央に次の空間がいつ見えるかを比べます。手前の門とカメラの進み方は共通です。",
+      "notes": "独立検収では場面転換と短い告知にE337を推薦。門の縁が残るうちに次の形が見えるため、中心を追いやすいとの所見です。",
+      "guide": [
+        "F23で入口の円を見る。",
+        "F24とF25で中央と左右の門の縁を別々に確かめる。",
+        "F26以降を等速で見て、前進がつながるかを比べる。"
+      ],
+      "apply": [
+        "高速で次のカットの中心へ注目を渡す場面"
+      ],
+      "exclude": [
+        "切替の前に内容を見せてはいけないクイズや発表"
+      ],
+      "ae": {
+        "path": "AE_B02_04_zpass.md",
+        "sha256": "9207b85ab4317ebeb64c450de886ee1d1ef68ca1d804d9e4dfa34a2c2d9d5d81",
+        "fx_per_layer": 0,
+        "verified": false,
+        "assets": 23,
+        "layers": 23
+      },
+      "rows": [
+        {
+          "id": "E337",
+          "label": "門の奥に先に見せる",
+          "txt": "F24から門の奥に次の形を出し、通過の2コマを重ねます。",
+          "params": {
+            "mode": "early",
+            "zpass_mode": "early",
+            "entry_frame": 24,
+            "center": [
+              160,
+              90
+            ],
+            "zoom_px": 300,
+            "gate_z": [
+              235,
+              251
+            ],
+            "target_z": 730,
+            "camera_z": [
+              0,
+              200,
+              450
+            ],
+            "move_frames": [
+              7,
+              25,
+              50
+            ],
+            "matte_px": 16,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "E337_320.mp4": "abde7eb3e32cc595895edef3db2703468b425db92cc5f20a073f6dd88377e266",
+            "Maker_B02/04_zpass/precheck.json": "e32e9e602f85512a144ef93018e6b15ba7c05f67dc0ec21a438c57c34ae1447a"
+          },
+          "webp": "400fa3e584a9ef4b92cb31aae5ef35de34116385f92ae1b35864d7f7eb585cf8",
+          "src": "/passage/E337.webp"
+        },
+        {
+          "id": "I166",
+          "label": "通過してから見せる",
+          "txt": "F24とF25では中央を濃紺のまま保ち、F26から次の形を出します。",
+          "params": {
+            "mode": "covered",
+            "zpass_mode": "covered",
+            "entry_frame": 26,
+            "center": [
+              160,
+              90
+            ],
+            "zoom_px": 300,
+            "gate_z": [
+              235,
+              251
+            ],
+            "target_z": 730,
+            "camera_z": [
+              0,
+              200,
+              450
+            ],
+            "move_frames": [
+              7,
+              25,
+              50
+            ],
+            "matte_px": 16,
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "I166_320.mp4": "4a06dc66b1251fae6468701775d3ecd00bc0444e8b27f6261ed7586d2f71e9d1",
+            "Maker_B02/04_zpass/precheck.json": "e32e9e602f85512a144ef93018e6b15ba7c05f67dc0ec21a438c57c34ae1447a"
+          },
+          "webp": "6244bd0aceae878c9f43539814b38a72de6465179b7a839c8bce50303436d11b",
+          "src": "/passage/I166.webp"
+        }
       ]
-     },
-     "sources": {
-      "I255_320.mp4": "09578bc37c064eaccf7b49073556dad759cae4a322c5c39abe87d9a33bf4efd5",
-      "Maker_B01/01_dial/precheck.json": "2d89db2c2d422bd359c30ed8f9671299a30cb0a4064e5f40e0b1a6b8ebe0930a"
-     },
-     "webp": "40d7316a7074b5082887f6abef926958a7fc5a85a4d11c4695c81efdfcbad2b6"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "whip",
-   "title": "WHIP　流れる画面に赤い軸を渡す",
-   "tags": "WHIP ウィップパン転換 視線誘導 横移動 場面転換 combo.p2s.02 K478 X665",
-   "cues": [
-    0,
-    10,
-    17,
-    22,
-    24,
-    25,
-    26,
-    27,
-    30,
-    38,
-    50,
-    74
-   ],
-   "tech": "tech.whip_pan",
-   "template": "上下の線が左へ流れる途中で背景が切り替わります。赤い軸を見たまま、次の場面で目を動かす必要があるか確かめてください。",
-   "notes": "独立検収では場面転換と視線誘導にK478を推薦。X665は切替の瞬間に注目先を変えたい場合の比較例です。",
-   "rows": [
-    {
-     "id": "K478",
-     "label": "中央を引き継ぐ",
-     "txt": "切替前後とも赤い軸を中央のx=160に置きます。",
-     "params": {
-      "mode": "axis0",
-      "whip_mode": "axis0",
-      "offset_x_px": 0,
-      "cut": 26,
-      "axis_before_x": 160,
-      "axis_y": 90,
-      "top_tangent_px_per_frame": -48,
-      "lower_speed_ratio": 0.625,
-      "travel_frames": [
-       10,
-       26,
-       50
-      ],
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "K478_320.mp4": "9967d1e5dec2be95f5c119dae118a23d67e75f435bd378640fc743e99773a2e0",
-      "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
-     },
-     "webp": "d0f28659e1436475208a2e3e917b1871ded41a5568dc26a3e007acbad31c1499"
     },
     {
-     "id": "X665",
-     "label": "右へ受け渡す",
-     "txt": "F26で赤い軸だけを右へ48px移し、x=208に置きます。",
-     "params": {
-      "mode": "axis48",
-      "whip_mode": "axis48",
-      "offset_x_px": 48,
-      "cut": 26,
-      "axis_before_x": 160,
-      "axis_y": 90,
-      "top_tangent_px_per_frame": -48,
-      "lower_speed_ratio": 0.625,
-      "travel_frames": [
-       10,
-       26,
-       50
+      "id": "flip",
+      "title": "FLIP　真横を通るカードの形を替える",
+      "tags": "FLIP 3D カード フリップ 商品切替 答え合わせ combo.p2s.06 X497 P318",
+      "ordinal": 35,
+      "number": 31,
+      "tech": "tech.space_3d_card_flip",
+      "combo": "combo.p2s.06",
+      "status": "proposal",
+      "target": {
+        "refreshed": 39,
+        "total": 75,
+        "percent": 52.0,
+        "studies": 35,
+        "examples": 70
+      },
+      "fps": 30,
+      "fpsNum": 30,
+      "fpsDen": 1,
+      "frames": 75,
+      "cols": 15,
+      "grid_rows": 5,
+      "loop": false,
+      "tile": [
+        320,
+        180
       ],
-      "hold": [
-       50,
-       74
+      "sheet": [
+        4800,
+        900
+      ],
+      "stop_frame": 74,
+      "legacy_max_frame": 59,
+      "primary": "X497",
+      "audio": false,
+      "cues": [
+        0,
+        6,
+        16,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        32,
+        50,
+        74
+      ],
+      "template": "円を載せたカードが裏返り、四角が現れます。カードを真横から見た直後の1コマを比べてください。",
+      "notes": "独立検収では商品切替とクイズの答えにX497を推薦。裏面が初めて見えた時点で四角になっている点が評価されました。",
+      "guide": [
+        "F24で円の輪郭を見る。",
+        "F25では側面だけが見えることを確かめる。",
+        "F26からF27を往復し、裏面に最初に現れた形を見比べる。"
+      ],
+      "apply": [
+        "反転に合わせて別の商品や答えを提示する場面"
+      ],
+      "exclude": [
+        "回転途中も細かな説明文を読ませたい場面"
+      ],
+      "ae": {
+        "path": "AE_B02_05_flip.md",
+        "sha256": "5335ceeb126d530b8338d17ea130d6613944753adf3cd5111a1306eb3360ebdb",
+        "fx_per_layer": 0,
+        "verified": false,
+        "assets": 5,
+        "layers": 5
+      },
+      "rows": [
+        {
+          "id": "X497",
+          "label": "真横で交換",
+          "txt": "F25で円から四角へ替え、裏面が見えるF26で四角を見せます。",
+          "params": {
+            "mode": "edge",
+            "flip_mode": "edge",
+            "swap_frame": 25,
+            "center": [
+              160,
+              90
+            ],
+            "card": [
+              160,
+              112,
+              14
+            ],
+            "yaw_deg": [
+              0,
+              90,
+              180
+            ],
+            "yaw_frames": [
+              6,
+              25,
+              50
+            ],
+            "zoom_px": 600,
+            "visible_difference": [
+              26
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "X497_320.mp4": "e2f8697ce5fc565b91fd015bca1d47756d201c220c1f9bba0d24c6c0708c355b",
+            "Maker_B02/05_flip/precheck.json": "32ead3f0c8311fb33ce2280b0b72cfe2f65c3175b4b5a5f3aeb1bd46fe11f57c"
+          },
+          "webp": "c692e9e31cc385345190d8c6c7f156ca09a28f49570ee28f73c487398bd47cb7",
+          "src": "/passage/X497.webp"
+        },
+        {
+          "id": "P318",
+          "label": "真横から2コマ後に交換",
+          "txt": "裏面のF26に円を残し、F27で四角に替えます。",
+          "params": {
+            "mode": "after",
+            "flip_mode": "after",
+            "swap_frame": 27,
+            "center": [
+              160,
+              90
+            ],
+            "card": [
+              160,
+              112,
+              14
+            ],
+            "yaw_deg": [
+              0,
+              90,
+              180
+            ],
+            "yaw_frames": [
+              6,
+              25,
+              50
+            ],
+            "zoom_px": 600,
+            "visible_difference": [
+              26
+            ],
+            "hold": [
+              50,
+              74
+            ]
+          },
+          "sources": {
+            "P318_320.mp4": "8cac76bebcb659595dbd2d432fcbcab42647b1e0d7cb0a16b331cf997ed21a03",
+            "Maker_B02/05_flip/precheck.json": "32ead3f0c8311fb33ce2280b0b72cfe2f65c3175b4b5a5f3aeb1bd46fe11f57c"
+          },
+          "webp": "f2c56ed24178c3d2ec203ecebe217d8743cabd3a9fad4ae923af941179ea36c3",
+          "src": "/passage/P318.webp"
+        }
       ]
-     },
-     "sources": {
-      "X665_320.mp4": "3d4135cdf23f846508a63ef320380de71dd9806493fc551c710d6f8314f1917c",
-      "Maker_B01/02_whip/precheck.json": "5f5d213ee9c14294f98ce22fb3d806d7e95ecdc5d79d6777b74486d45da43e19"
-     },
-     "webp": "3e440d67521bb5f4e0f08bc1bcdcac4f89a6c280fda1c793d34ac35f29e24474"
     }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "wedge",
-   "title": "WEDGE　斜めの帯で次の段を見せる",
-   "tags": "WEDGE 斜めウェッジワイプ 章扉 告知 追従 W723 I109",
-   "cues": [
-    0,
-    8,
-    12,
-    16,
-    19,
-    22,
-    25,
-    28,
-    33,
-    40,
-    50,
-    74
-   ],
-   "tech": "tech.wedge_wipe",
-   "template": "金の帯が上り階段を隠し、その後ろから下り階段が現れます。帯と次の図柄の間に残る暗い面に注目してください。",
-   "notes": "独立検収では章の切替と短い告知にW723を推薦。I109は次の内容を見せる前に間を取りたいときの比較例です。",
-   "rows": [
-    {
-     "id": "W723",
-     "label": "帯のすぐ後ろから",
-     "txt": "次の面の動きを金の帯から1コマ遅らせます。",
-     "params": {
-      "mode": "lag1",
-      "wedge_mode": "lag1",
-      "lag_frames": 1,
-      "lead_frames": [
-       8,
-       40
-      ],
-      "horizontal_band_px": 28,
-      "reveal_offset_px": -48,
-      "slope_dx_dy": -0.5,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "W723_320.mp4": "3dbe894a19500ceb2fd9e86e5e52e8a817e4fa5eadeb5c37e14c43945ee9691d",
-      "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
-     },
-     "webp": "9e5a836bdf4ec0d2168718860d448f45c1984c9de5357ab9c9cec28584844a09"
-    },
-    {
-     "id": "I109",
-     "label": "暗い面に間を置く",
-     "txt": "次の面の動きを金の帯から5コマ遅らせます。",
-     "params": {
-      "mode": "lag5",
-      "wedge_mode": "lag5",
-      "lag_frames": 5,
-      "lead_frames": [
-       8,
-       40
-      ],
-      "horizontal_band_px": 28,
-      "reveal_offset_px": -48,
-      "slope_dx_dy": -0.5,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "I109_320.mp4": "011f3d52139f55dd9bcbd0fc94d2c5e55bb3f42218508da445b68f42486ae99e",
-      "Maker_B01/03_wedge/precheck.json": "eecf7553f7eaec2279b265d2511ccd7fce3dfda352b8fbca75af1491d4a52e14"
-     },
-     "webp": "94b1a767db40f95688440c3b68c8e094cbf69e262aebf76d6256460cdde631df"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "burst",
-   "title": "BURST　十字から斜めへ光を広げる",
-   "tags": "BURST 放射スプラッシュ 達成 注意喚起 二段階 N468 N305",
-   "cues": [
-    0,
-    11,
-    12,
-    15,
-    16,
-    19,
-    21,
-    24,
-    29,
-    37,
-    50,
-    74
-   ],
-   "tech": "tech.radial_burst",
-   "template": "金の十字に続いて、斜めの4本が伸びます。中心に目を置き、8本が一度に広がって見えるか、二段に分かれて見えるか比べてください。",
-   "notes": "独立検収では達成の合図にN468、短い注意喚起にN305を推薦。両案とも各組の4本は1コマずつずらしています。",
-   "rows": [
-    {
-     "id": "N468",
-     "label": "二段に広げる",
-     "txt": "主軸の最初の線から9コマ後、F21で斜めの線が始まります。",
-     "params": {
-      "mode": "gap9",
-      "burst_mode": "gap9",
-      "gap_frames": 9,
-      "center": [
-       160,
-       90
-      ],
-      "rays": 8,
-      "main_start": [
-       12,
-       13,
-       14,
-       15
-      ],
-      "step_frames": 1,
-      "extend_frames": 26,
-      "stroke_px": 12,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "N468_320.mp4": "9764d3054ef90f5103ae2d535d537adef8bbfc438e8932658703ed0e35235cd7",
-      "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
-     },
-     "webp": "fcddc26bad9225a13f00802daf61c20cc38b219130f279eb8187ed5c40a1eef3"
-    },
-    {
-     "id": "N305",
-     "label": "一拍にまとめる",
-     "txt": "主軸の最初の線から4コマ後、F16で斜めの線が始まります。",
-     "params": {
-      "mode": "gap4",
-      "burst_mode": "gap4",
-      "gap_frames": 4,
-      "center": [
-       160,
-       90
-      ],
-      "rays": 8,
-      "main_start": [
-       12,
-       13,
-       14,
-       15
-      ],
-      "step_frames": 1,
-      "extend_frames": 26,
-      "stroke_px": 12,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "N305_320.mp4": "aa3a2b82bf06f0ea0280706f1f63c87d94a58143c92b740f1c9e500ea7125148",
-      "Maker_B01/04_burst/precheck.json": "d3fb6d33bcd60db2d3fd4c676b0d305705fe9c4310cf79678818b87429711b47"
-     },
-     "webp": "7e180f98837cf1b98d1912e58ab574df35160372434fbcd6208271051231f122"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  },
-  {
-   "id": "vortex",
-   "title": "VORTEX　文字の輪から渦へつなぐ",
-   "tags": "VORTEX 渦巻きリング展開 ECHO 番組導入 コーナー転換 逆回転 combo.p3a.19 U783 X427",
-   "cues": [
-    0,
-    3,
-    12,
-    15,
-    16,
-    17,
-    21,
-    26,
-    32,
-    40,
-    50,
-    74
-   ],
-   "tech": "tech.vortex_ring",
-   "template": "E、C、H、Oの順に文字が時計回りに現れ、二重の渦へ移ります。赤い中心を見ながら、内輪と外輪の切れ目を追ってください。",
-   "notes": "独立検収では文字の向きを引き継ぐU783をコーナー転換に推薦。番組導入で緊張感を出す用途にはX427を挙げています。無音での比較です。",
-   "rows": [
-    {
-     "id": "U783",
-     "label": "同じ向きに回す",
-     "txt": "外輪も内輪も時計回りに180°回ります。",
-     "params": {
-      "mode": "co",
-      "vortex_mode": "co",
-      "inner_turn_deg": 180,
-      "center": [
-       160,
-       90
-      ],
-      "letters": "ECHO",
-      "letter_start": [
-       0,
-       1,
-       2,
-       3
-      ],
-      "letter_hold": 15,
-      "outer_start": 18,
-      "inner_start": 19,
-      "outer_turn_deg": 180,
-      "stop": 50,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "U783_320.mp4": "d9fa50026f484777ea72415de152f22eb62d288ee8a861bab22dfad1255b2844",
-      "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
-     },
-     "webp": "8dd57d269e830d7d7fe6144ff8ce44cc1d120defea907f60e9b47d8f625354aa"
-    },
-    {
-     "id": "X427",
-     "label": "内輪だけ逆に回す",
-     "txt": "外輪は時計回り、内輪は反時計回りに180°回ります。",
-     "params": {
-      "mode": "counter",
-      "vortex_mode": "counter",
-      "inner_turn_deg": -180,
-      "center": [
-       160,
-       90
-      ],
-      "letters": "ECHO",
-      "letter_start": [
-       0,
-       1,
-       2,
-       3
-      ],
-      "letter_hold": 15,
-      "outer_start": 18,
-      "inner_start": 19,
-      "outer_turn_deg": 180,
-      "stop": 50,
-      "hold": [
-       50,
-       74
-      ]
-     },
-     "sources": {
-      "X427_320.mp4": "c6da74c351a14b8106f3bfa7a04673563dbe118375ecf6580405547c5d3a05db",
-      "Maker_B01/05_vortex/precheck.json": "a04a0862ce8b3d8caa205970769b2036046ba0d79e143efadb38aee3aacfa8a2"
-     },
-     "webp": "76505fa8727544047f80dd39f62dd08d77feee575eddb0d64ad258f5ab29b920"
-    }
-   ],
-   "fpsNum": 30,
-   "fpsDen": 1,
-   "frames": 75,
-   "cols": 15,
-   "loop": false
-  }
- ]
+  ]
 }
