@@ -1,5 +1,5 @@
 {
- "version": 59,
+ "version": 61,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1640,6 +1640,65 @@
       "precheck.json": "d3d5317cee4c2216d465bfcbd2412a3143ea9ac68309114ff3ed78c5d68bdb37"
      },
      "webp": "8b275b37df81e6bce7d4a889d2f77850f32a1b30166f98e2667c9de92f309a89"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "count",
+   "title": "COUNT　「25」の最初の一拍だけ枠ごと寄る",
+   "tags": "COUNT ビート同期パルス 拡縮 起点 スコア 告知 番組導入 combo.b1.05 H545 E711",
+   "cues": [
+    0,
+    6,
+    7,
+    9,
+    10,
+    13,
+    14,
+    21,
+    33,
+    45,
+    50,
+    74
+   ],
+   "tech": "tech.beat_pulse",
+   "template": "旧版は30fps・60コマのビート同期パルス。今回は30fps・75コマ（2.500秒・150BPM相当視覚拍・無音）。下の4本を拍の目印に、後続3拍（F21・33・45）の数字パルスを統一したまま、初拍（F07〜13・頂点F09）だけ数字と角括弧を枠ごと106%拡大する案と原寸固定案を比較。F50〜74は静止。",
+   "notes": "独立検収では番組導入とスコア告知の双方で初拍枠ごと拡大（H545）を推薦。1拍目のダウンビート起点が一目で分かり、後続3拍の数字パルスとの音楽的階層が成立。上限106%で視認性劣化なし。複数人の知覚・選好、音響同期、AE実機一致は未実測。",
+   "rows": [
+    {
+     "id": "H545",
+     "label": "初拍は枠ごと",
+     "txt": "最初に数字と角括弧を一緒に106%まで拡大し、後続3拍は枠固定で数字のみ脈動する代表デモ。",
+     "params": {
+      "count_mode": "on",
+      "push": true,
+      "bpm": 150,
+      "first_peak": 106
+     },
+     "sources": {
+      "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
+     },
+     "webp": "10513683eaf40813677d582d11bbb2d74a996c95ce333dc60a71158a7deac664"
+    },
+    {
+     "id": "E711",
+     "label": "初拍は下の印だけ",
+     "txt": "数字と括弧は初拍原寸のまま下の拍印のみ切り替え、2〜4拍目から数字が脈動する比較対照。",
+     "params": {
+      "count_mode": "off",
+      "push": false,
+      "bpm": 150,
+      "first_peak": 100
+     },
+     "sources": {
+      "precheck.json": "80fce63acb0ce621801fe4f2bc798f33d7063f97177a69f3dfb2a98539d4d423"
+     },
+     "webp": "7ad55701bd1b9fa649f9ee35974411f395b33f6b1ab3105c5769c802684cebcb"
     }
    ],
    "fpsNum": 30,

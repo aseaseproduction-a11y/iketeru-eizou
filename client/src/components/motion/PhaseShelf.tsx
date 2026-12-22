@@ -44,9 +44,10 @@ const REFRESHED_IMPACT_IDS = new Set([
   "tech.line_boil",
   "tech.glitch_hit",
   "tech.char_stagger",
+  "tech.beat_pulse",
 ])
 
-const VERIFIED_COMBO_IDS = new Set(["combo.p3a.07", "combo.p2s.15", "combo.p2s.04", "combo.p3a.18", "combo.p2s.10", "combo.p3a.04", "combo.p3a.10", "combo.b1.01", "combo.b1.04", "combo.p3a.11", "combo.p3a.05", "combo.b1.02", "combo.b1.03", "combo.b1.06"])
+const VERIFIED_COMBO_IDS = new Set(["combo.p3a.07", "combo.p2s.15", "combo.p2s.04", "combo.p3a.18", "combo.p2s.10", "combo.p3a.04", "combo.p3a.10", "combo.b1.01", "combo.b1.04", "combo.p3a.11", "combo.p3a.05", "combo.b1.02", "combo.b1.03", "combo.b1.06", "combo.b1.05"])
 
 const terms:Record<string,string>={"combo.p2s.01": "反射帯 回転", "combo.p2s.02": "赤い軸", "combo.p2s.03": "暗転", "combo.p2s.04": "時刻表 交通", "combo.p2s.05": "波", "combo.p2s.06": "紙めくり", "combo.p2s.07": "明暗反転 打音", "combo.p2s.08": "前景紙", "combo.p2s.09": "折り紙 飛翔", "combo.p2s.10": "色面反転 筆記", "combo.p2s.11": "白い余白", "combo.p2s.12": "冷暖 帰還", "combo.p2s.13": "窓 水面反射", "combo.p2s.14": "逆光全景 浮遊", "combo.p2s.15": "固定見出し 背景後退", "combo.p2s.16": "暗い布 回り込み", "combo.p3a.01": "商品列 消失点", "combo.p3a.02": "スポーツ 手元", "combo.p3a.03": "採用動画 握手", "combo.p3a.04": "返信 固定メニュー", "combo.p3a.05": "人数 数値訴求", "combo.p3a.06": "端末 全画面化", "combo.p3a.07": "3面 広告比較", "combo.p3a.08": "インタビュー 立体文字", "combo.p3a.09": "現場 企業告知", "combo.p3a.10": "原因と結果 概念図", "combo.p3a.11": "ロゴアニメ ブランド終止", "combo.p3a.12": "キネティック 長尺タイポ", "combo.p3a.13": "回転展示 質感切替", "combo.p3a.14": "グリッド 織り目", "combo.p3a.15": "紙片 コラージュ", "combo.p3a.16": "色相反転 回想", "combo.p3a.17": "路面標示 経路案内", "combo.p3a.18": "進捗バー 完了画面", "combo.p3a.19": "ジングル 円周文字", "combo.p3a.20": "周年数字 決め止め"}
 const ps=[...settings.presets,...second.presets],cs=[...combinations.combos,...more.combos,...real.combos,...nextReal.combos,...work.combos,...work2.combos]
@@ -435,6 +436,7 @@ export function Shelf({
    {current.combo_id==="combo.b1.02"&&<div className="flex flex-wrap gap-3"><button className={chip} data-demo55="" onClick={()=>{choose("");open("tech.line_boil")}}>代表デモを見る</button><a data-study55="" className={chip} href="?example=R320#mimi">2案を同期比較</a></div>}
    {current.combo_id==="combo.b1.03"&&<div className="flex flex-wrap gap-3"><button className={chip} data-demo57="" onClick={()=>{choose("");open("tech.glitch_hit")}}>代表デモを見る</button><a data-study57="" className={chip} href="?example=J345#relay">2案を同期比較</a></div>}
    {current.combo_id==="combo.b1.06"&&<div className="flex flex-wrap gap-3"><button className={chip} data-demo59="" onClick={()=>{choose("");open("tech.char_stagger")}}>代表デモを見る</button><a data-study59="" className={chip} href="?example=F223#level">2案を同期比較</a></div>}
+   {current.combo_id==="combo.b1.05"&&<div className="flex flex-wrap gap-3"><button className={chip} data-demo61="" onClick={()=>{choose("");open("tech.beat_pulse")}}>代表デモを見る</button><a data-study61="" className={chip} href="?example=H545#count">2案を同期比較</a></div>}
    {"verification_note" in current && typeof current.verification_note==="string" && <p className="border-l-2 border-amber-300 pl-3 text-amber-100">{current.verification_note}</p>}
    <p>適用　{current.apply} ／ 除外　{current.exclude}</p><p>{ap(current.anti_pattern_ids)}</p>
    <p className="text-teal-200">比較する一点　{current.ab_test}</p>
