@@ -17,7 +17,7 @@ export default function MotionLibraryPage() {
 
   return (
     <div className="min-h-screen bg-[#090a0c] text-foreground">
-      <header className="sticky top-0 z-40 bg-[#0b0c0f]/95 backdrop-blur-xl border-b border-white/[0.06]"><div className="ikBar"><span className="ikMark">IK</span><nav className="ikNav" aria-label="サイト間の移動"><a href="/">イケてる映像</a><a href="/motion" aria-current="page">モーション図鑑</a><a href="/structure"><span className="sm:hidden">構成図鑑</span><span className="hidden sm:inline">構成・感情曲線図鑑</span></a><a href="/design/">イケてるデザイン</a><a href="/design/pro/">プロ技法</a></nav><a href="/studio/" className="ikRoom">制作室 ↗</a></div></header>
+      <header className="sticky top-0 z-40 bg-[#0b0c0f]/95 backdrop-blur-xl border-b border-white/[0.06]"><div className="ikBar"><a className="ikMark" href="/">IK</a><nav className="ikNav" aria-label="サイト間の移動"><a href="/">映像</a><a href="/video/pro/">映像プロ</a><a href="/motion" aria-current="page" className="on">モーション</a><a href="/structure">構成図鑑</a><a href="/design/">デザイン</a><a href="/design/pro/">プロ技法</a><a href="/illust/pro/">イラスト</a><a href="/music/pro/">音楽</a></nav><a href="/studio/" className="ikRoom">制作室</a></div></header>
 
       <MotionLibrary
         videosById={videosById}

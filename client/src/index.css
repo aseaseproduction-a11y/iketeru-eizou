@@ -228,3 +228,21 @@ div:has(> button:first-child > svg.lucide-film):has(> button > svg.lucide-zap)>b
 /* DT-BASE-010 & DT-BASE-013: High-contrast red text on dark + minimum 11px badge legibility */
 .text-cinematic-red { color: #ff6b6b !important; }
 .text-\[9px\], .text-\[10px\] { font-size: 11px !important; line-height: 1.35 !important; }
+
+/* ik-unified-bar:start */
+.ikBar.ikBar,.ikBar.ikBar *{box-sizing:border-box}
+.ikBar.ikBar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:100%;height:54px;min-height:54px;padding:0 14px;gap:16px;background:rgba(11,12,15,.92);border-bottom:1px solid rgba(255,255,255,.12);color:white;font:700 13.5px/1.35 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0}
+.ikBar.ikBar .ikMark{display:block;flex:none;width:28px;height:26px;border-radius:3px;font:800 12px/26px Consolas,monospace;text-align:center;background:#f3f4f6;color:#090a0c;text-decoration:none}
+.ikBar.ikBar .ikNav{display:flex;gap:15px;margin:0;padding:0;align-items:center;white-space:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}
+.ikBar.ikBar .ikNav::-webkit-scrollbar{display:none}
+.ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{display:block;flex:none;white-space:nowrap;color:#c4c6ca;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;text-decoration:none;font:inherit;letter-spacing:0;padding:13px 0 11px}
+.ikBar.ikBar a.ikRoom:before,.ikBar.ikBar a.ikRoom:after{display:none;content:none}
+.ikBar.ikBar a[aria-current="page"],.ikBar.ikBar a.on{color:white;border-bottom:2px solid #ff3b00}
+.ikBar.ikBar a:hover,.ikBar.ikBar a:focus-visible{color:white}
+@media(max-width:640px){
+.ikBar.ikBar{height:46px;min-height:46px;padding:0 10px;gap:10px;justify-content:flex-start;font-size:12px}
+.ikBar.ikBar .ikMark{display:none}
+.ikBar.ikBar .ikNav{gap:10px}
+.ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{padding:11px 0 9px;font-size:12px}
+}
+/* ik-unified-bar:end */
