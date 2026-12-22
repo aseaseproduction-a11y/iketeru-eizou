@@ -1,5 +1,5 @@
 {
- "version": 35,
+ "version": 37,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -934,6 +934,66 @@
       "precheck.json": "59beec8f59faee9668846ca4477db7876b9af03870456a6f1c3351f467adb05b"
      },
      "webp": "a890c6cdaeced8d311af80e7f4a8e51180a023a371e530f6139e767b33415b8f"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "transit",
+   "title": "TRANSIT　文字の行を交通の層に変える",
+   "tags": "TRANSIT LINE LINK LOOP 時刻表 交通 帯ワイプ JR東日本 マッチカット combo.p2s.04",
+   "cues": [
+    0,
+    22,
+    29,
+    30,
+    31,
+    50,
+    74
+   ],
+   "tech": "tech.stripe_wipe",
+   "template": "旧版は30fps・60コマの帯ワイプ。今回は30fps・75コマ（2.500秒）。F23から3語が右へ加速し、F30で交通3層へX速度連続で直切り、F50〜74静止。変わるのは切替後のY座標オフセット（0px vs +22px）のみ。",
+   "notes": "F29→F30で3行の高さと横速度を引き継ぐF794は文字がそのまま各駅・急行・光跡へ変身する快感を生む。半行下げるA109はF30で軌道がガクッと落ちて別カットに見えやすい。設計既知の匿名検収による推薦で、人間の接続感・構図選好は未実測。",
+   "rows": [
+    {
+     "id": "F794",
+     "label": "位置一致",
+     "txt": "文字3行の高さと横速度を引き継ぎ、各駅・急行・光跡へシームレスに繋ぐ（ΔY=0px）。",
+     "params": {
+      "dy_320": 0,
+      "centers_y": [
+       35.5,
+       79.5,
+       123.5
+      ],
+      "cut_frame": 30
+     },
+     "sources": {
+      "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
+     },
+     "webp": "bf3acb3cb3c0e845097760d6e95de9277761ace775587eb8b244fdbb4b96efca"
+    },
+    {
+     "id": "A109",
+     "label": "半行下げ",
+     "txt": "横速度は同一のまま切替後だけ3層を半行（22px）下げる対照作例。",
+     "params": {
+      "dy_320": 22,
+      "centers_y": [
+       57.5,
+       101.5,
+       145.5
+      ],
+      "cut_frame": 30
+     },
+     "sources": {
+      "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
+     },
+     "webp": "8c54fcba6e432da282a602e202b15bb6631a5bc1f8c229811eb2c6180d0f73a0"
     }
    ],
    "fpsNum": 30,
