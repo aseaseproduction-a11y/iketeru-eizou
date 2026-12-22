@@ -1,11 +1,11 @@
 {
-  "schema_version": "3.0",
-  "dataset": "ikede_pro_dissection_v3_multidomain",
+  "schema_version": "4.0",
+  "dataset": "ikede_pro_dissection_v4_multidomain",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
-  "status": "experimental_v3_multidomain_live",
-  "note": "Wave 1〜3（Web 12・UI 5・YouTubeサムネ 3・バナー 3・ポスター/ブランド 2＝計5領域25件）の実測・6軸視覚解剖から抽出したプロトップ水準レシピ集（DT-PRO-001〜017 / DAP-001〜018）。レシピ増強ごとに /design/pro/ および親3図鑑のUIへ都度適用。",
+  "status": "experimental_v4_multidomain_live",
+  "note": "Wave 1〜4（Web 12・UI 5・YouTube/JPサムネ 4・バナー 3・ポスター/ブランド 3・プレゼン 1＝計7領域28件）の実測・6軸視覚解剖から抽出した20のプロトップ水準クリティカル技法（DT-PRO-001〜020）と21のAI凡庸化アンチパターン（DAP-001〜021）。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -531,6 +531,88 @@
         "Album_Cover",
         "MV_Art_Direction"
       ]
+    },
+    {
+      "id": "DT-PRO-018",
+      "name": "超巨大圧縮タイポ(lh 0.80)×背景実作例薄投影×単一入力ハブ",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "70 -> 96（未実測）",
+      "paired_anti_pattern": "DAP-019",
+      "evidence_cases": [
+        "PRO-SLD-001"
+      ],
+      "core_principle": "プレゼン表紙やツールLPで180px級の極太見出しを行高0.80・字間-0.04emまで極限圧縮して中央を制圧し、背後に実際のスライド作例を低不透明度で散らしつつ、操作UIは中央の単一白プロンプト枠1個に絞り切る。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-SLD-001": {
+            "h1_css": "180px Mark Pro Bold / ls -7.2px (-0.04em) / lh 144px (0.80) / weight 700",
+            "luminance_png": "輝度幅 228.8（深紫 #200060系 × 純白180px見出し × ライム緑CTA）"
+          }
+        },
+        "recommended_proposal": {
+          "display_compression": "超大型見出し（100〜180px相当）は lh 0.80〜0.90・ls -0.04em で1塊のロゴのように締める",
+          "bg_proof": "背後に低コントラストの実作例を薄く敷き、中央の1アクション枠を純白で際立たせる"
+        }
+      },
+      "transferable_domains": [
+        "Slide_Title",
+        "AI_SaaS_LP",
+        "Tech_Product_FV"
+      ]
+    },
+    {
+      "id": "DT-PRO-019",
+      "name": "モノクロ写真×高彩度1色垂直スパイン帯 / 2色デュオトーン切り抜き",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "70 -> 97（未実測）",
+      "paired_anti_pattern": "DAP-020",
+      "evidence_cases": [
+        "PRO-PKG-001"
+      ],
+      "core_principle": "エディトリアル表紙やブランドKVでフルカラー写真をそのまま使わず、(A) モノクロ写真の左端に高彩度1色の垂直タイポ帯を貫通させるか、(B) 高コントラスト白黒切り抜き人物を純粋なウルトラマリン(#0000FF)等の単色面へ浮かべて強烈な造形記憶を作る。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-PKG-001": {
+            "visual_png": "Pentagram Work（H.E.R.E. Journal: モノクロ写真×左端朱赤垂直スパイン帯 / La Jolla Playhouse: #0000FF単色×白黒切り抜きコラージュ・輝度幅 236.6）"
+          }
+        },
+        "recommended_proposal": {
+          "two_tone_discipline": "写真をモノクロ高コントラスト化し、有彩色は1色（朱赤・ウルトラマリン等）のみに絞る",
+          "vertical_spine": "左端12〜18%に垂直ブランド帯を固定してシリーズ統一感を作る"
+        }
+      },
+      "transferable_domains": [
+        "Poster_KV",
+        "Brand_LP",
+        "Editorial_Banner",
+        "Album_Cover"
+      ]
+    },
+    {
+      "id": "DT-PRO-020",
+      "name": "日本語ビジネスサムネの『上段2行密着帯×右顔アップ×左下シリーズ印』",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "65 -> 95（未実測）",
+      "paired_anti_pattern": "DAP-021",
+      "evidence_cases": [
+        "PRO-JTHM-001"
+      ],
+      "core_principle": "日本語ビジネス映像サムネイルでは派手な袋文字を捨て、左上に『行幅密着の単色ベタ帯（紅・濃紫・濃紺）＋白極太ゴシック2行』、右側に人物の寄りポートレート、左下に固定シリーズ印を配し、右下はYouTube再生時間バッジ用に必ず空ける。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-JTHM-001": {
+            "visual_png": "PIVOT Media 7連サムネ実測（全件：左上2行ベタ帯コピー・右人物アップ・左下番組バッジ・右下再生時間回避）"
+          }
+        },
+        "recommended_proposal": {
+          "jp_thumb_grid": "左上=2行ベタ帯コピー（計12〜18文字以内）／右=人物寄り／左下=番組印／右下=安全余白"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Telop",
+        "Web_Banner"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -641,6 +723,24 @@
       "name": "ロゴのベタ置き拡大・世界観ゼロ病",
       "symptom": "無地背景にフラットなブランドロゴをただ拡大配置するだけで、触覚・奥行き・物語性が一切生まれない。",
       "fix_recipe": "DT-PRO-017"
+    },
+    {
+      "id": "DAP-019",
+      "name": "スライド表紙・ツールLPの中途半端サイズ＆説明ごちゃ詰め病",
+      "symptom": "36px程度の平凡な見出しの下に箇条書き5行と小さな図を詰め込み、プレゼン冒頭の求心力が出ない。",
+      "fix_recipe": "DT-PRO-018"
+    },
+    {
+      "id": "DAP-020",
+      "name": "ブランド/エディトリアルのフルカラー写真ベタ置き＆多色装飾病",
+      "symptom": "彩度の高い写真をそのまま全面に敷き、さらに複数色の文字や枠を重ねて素人誌面化する。",
+      "fix_recipe": "DT-PRO-019"
+    },
+    {
+      "id": "DAP-021",
+      "name": "日本語ビジネスサムネの虹色袋文字＆顔・再生時間バッジ衝突病",
+      "symptom": "黄×赤グラデ＋太黒縁の袋文字を画面いっぱいに広げ、人物の顔や右下の再生時間表示と文字が被る。",
+      "fix_recipe": "DT-PRO-020"
     }
   ],
   "dissected_cases": [
@@ -1935,6 +2035,135 @@
         "Poster_KV",
         "Brand_LP",
         "Album_Cover"
+      ]
+    },
+    {
+      "case_id": "PRO-SLD-001",
+      "title": "Pitch",
+      "source_gallery": "Global Presentation Benchmark",
+      "url": "https://pitch.com/",
+      "category": "slide_deck",
+      "evidence_png_sha256_16": "2375d296e34a65e6",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 99.0,
+        "luminance_p95_p05_spread": 228.8,
+        "display_font": {
+          "family": "Mark Pro Bold",
+          "size_px": 180,
+          "weight": "700",
+          "letter_spacing": "-7.2px (-0.04em)",
+          "line_height": "144px (0.80)"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "Wave 4はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "180px・行高0.80の巨大白見出し『Create slides that win.』と、直下の純白プロンプト入力枠1個が0.3秒で価値を伝える。",
+        "typography_architecture": "180pxに対し字間-7.2px(-0.04em)・行高144px(0.80)と極限圧縮し、文字を巨大な看板造形にしている。",
+        "grid_and_tension": "中央1軸の巨大タイポ＋単一入力窓の背後に、多様なスライド作例を低コントラストで浮かべて奥行きを形成。",
+        "color_light_surface": "深いロイヤルバイオレット(#200060系)の暗面に純白タイポと入力枠、右上Sign upのみライム緑の補色1点。",
+        "micro_craft_details": "入力枠に二重の極薄白外枠(glowではなくhairline halo)を添え、視線を確実に誘導。",
+        "subtraction_courage": "機能紹介タブや比較表をFVから消し、プロンプト入力1アクションだけに振り切っている。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "48px見出し＋3行説明＋2ボタン＋右に小さなスライド一覧画像を置く定型SaaSになる（仮説）。",
+        "pro_critical_diff": "180px/lh0.80/-0.04emの超圧縮タイポ×背景スライド薄投影×単一白入力ハブ。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-018"
+      ],
+      "anti_pattern_ids": [
+        "DAP-019"
+      ],
+      "transferable_domains": [
+        "Slide_Title",
+        "AI_SaaS_LP",
+        "Tech_Product_FV"
+      ]
+    },
+    {
+      "case_id": "PRO-PKG-001",
+      "title": "Pentagram Work (H.E.R.E. / La Jolla)",
+      "source_gallery": "Global Design Studio",
+      "url": "https://www.pentagram.com/work",
+      "category": "packaging_brand",
+      "evidence_png_sha256_16": "8381c23b5f3c8339",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 167.6,
+        "luminance_p95_p05_spread": 236.6,
+        "accent_colors_q16": [
+          "#f0f0f0",
+          "#0000f0",
+          "#000000"
+        ],
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "作品ポートフォリオ一覧のため本文段落比なし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "左33%のモノクロ×朱赤垂直スパイン帯（H.E.R.E. Journal）と、右67%のウルトラマリン#0000FF×白黒切り抜きコラージュ（La Jolla Playhouse）の圧倒的強度。",
+        "typography_architecture": "文字を左端の縦帯へ縦積みに固定するH.E.R.E.と、中央白四角へ青タイポを切るLa Jollaの明快な構造差。",
+        "grid_and_tension": "ページ自体も左1/3・右2/3の非対称2列グリッドで大小リズムを作っている。",
+        "color_light_surface": "写真をモノクロへ落とすことで、朱赤やウルトラマリン1色の純度が最大まで引き上がっている。",
+        "micro_craft_details": "UIヘッダーは極小19pxのPlain書体のみで完全に引き、作品の色彩だけを主役にしている。",
+        "subtraction_courage": "ポートフォリオUIの装飾・影・枠線をゼロにし、作品の造形強度だけで画面を成立させている。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "フルカラー写真に多色文字やグラデを重ね、均等3列カードで並べてしまう（仮説）。",
+        "pro_critical_diff": "写真モノクロ化×高彩度1色垂直スパイン帯／単色背景デュオトーン切り抜きコラージュ。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-019"
+      ],
+      "anti_pattern_ids": [
+        "DAP-020"
+      ],
+      "transferable_domains": [
+        "Poster_KV",
+        "Brand_LP",
+        "Editorial_Banner"
+      ]
+    },
+    {
+      "case_id": "PRO-JTHM-001",
+      "title": "PIVOT Media 日本語ビジネスサムネ群",
+      "source_gallery": "JP Business Media",
+      "url": "https://pivotmedia.co.jp/",
+      "category": "youtube_thumbnail",
+      "evidence_png_sha256_16": "5d29c27c96f5bec1",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 126.0,
+        "luminance_p95_p05_spread": 207.1,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "サムネイル一覧の視覚解剖のためDOM本文比なし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "下段7連の日本語ビジネスサムネが全件『左上2行ベタ帯コピー×右顔アップ×左下シリーズ印』で統一され、小型一覧でも0.3秒で読める。",
+        "typography_architecture": "縁取り袋文字を使わず、紅・濃紫・濃紺の行幅密着ベタ帯に白極太ゴシックを載せて画数の多い日本語漢字を潰さず読ませる。",
+        "grid_and_tension": "左上＝コピー・右＝人物・左下＝番組印・右下＝再生時間バッジ用の完全4象限ルール。",
+        "color_light_surface": "番組シリーズごとに帯色（LIVE=紅、NEWS=紫、TALK=紺等）を固定し、タイムライン上で瞬時にPIVOTと認識させる。",
+        "micro_craft_details": "2行目の帯幅を文字数ぴったりに詰めて階段状のシルエットを作り、単調な長方形を回避。",
+        "subtraction_courage": "日本語サムネでありがちな矢印・爆発集中線・3色以上の文字装飾を完全に排している。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "黄×赤グラデの太黒縁袋文字を中央に広げ、人物の顔と右下再生時間バッジに被らせる（仮説）。",
+        "pro_critical_diff": "袋文字廃止・左上2行行幅密着ベタ帯×右人物寄り×左下番組印×右下安全余白の4象限設計。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-020"
+      ],
+      "anti_pattern_ids": [
+        "DAP-021"
+      ],
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Telop",
+        "Web_Banner"
       ]
     }
   ]

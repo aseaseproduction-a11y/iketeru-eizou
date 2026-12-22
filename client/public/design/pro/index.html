@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>プロトップ水準デザイン図鑑 v3.0（DT-PRO / DAP）｜イケてるデザイン</title>
-  <meta name="description" content="Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域25件の実測解剖から抽出した、AI60点とプロ95点を分ける17のクリティカル技法（DT-PRO-001〜017）と18のAI凡庸化アンチパターン（DAP-001〜018）。" />
+  <title>プロトップ水準デザイン図鑑 v4.0（20 DT-PRO / 21 DAP）｜イケてるデザイン</title>
+  <meta name="description" content="Web/LP・UI・YouTubeサムネ・バナー・ポスター・スライド・ブランドの7領域28件の実測解剖から抽出した20のクリティカル技法（DT-PRO-001〜020）と21のAI凡庸化アンチパターン（DAP-001〜021）。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -129,6 +129,17 @@
     .searchInput { border: 1px solid var(--rule); background: var(--paper-elev); padding: 6px 11px; font-size: 12.5px; color: var(--ink); font-family: var(--sans); width: 190px; }
     .searchInput:focus { outline: 2px solid var(--vermilion); outline-offset: -1px; }
 
+    /* Quick Goal Cheat Sheet Matrix (v4.0) */
+    .quickMatrix { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--rule-strong); background: #0d0f13; }
+    .qCard { appearance: none; border: none; border-right: 1px solid var(--rule); background: transparent; color: var(--ink); text-align: left; padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: background 0.14s; font-family: var(--sans); }
+    .qCard:last-child { border-right: none; }
+    .qCard:hover { background: rgba(255,59,0,0.08); }
+    .qCard .qTag { font-family: var(--mono); font-size: 10.5px; color: var(--vermilion); font-weight: 700; letter-spacing: 0.06em; }
+    .qCard .qTitle { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+    .qCard .qIds { font-family: var(--mono); font-size: 11px; color: var(--ink-52); }
+    @media (max-width: 900px) { .quickMatrix { grid-template-columns: repeat(2, 1fr); } .qCard { border-bottom: 1px solid var(--rule); } }
+    @media (max-width: 480px) { .quickMatrix { grid-template-columns: 1fr; } .qCard { border-right: none; } }
+
     .rowRight { padding: 28px 0 28px 32px; display: flex; flex-direction: column; gap: 16px; }
     .rowHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
     .rowHeader h3 { margin: 0; font-size: clamp(20px, 2vw, 25px); line-height: 1.28; letter-spacing: -0.02em; font-weight: 800; max-width: 38ch; }
@@ -219,15 +230,15 @@
         <div>
           <div class="mastKicker">
             <span class="dotPulse"></span>
-            <span class="liveTag">PRO ATLAS v3.0</span>
-            <span>5 DOMAINS / 25 MEASURED TOP CASES</span>
+            <span class="liveTag">PRO ATLAS v4.0</span>
+            <span>7 DOMAINS / 28 MEASURED TOP CASES</span>
           </div>
           <h1 class="mastTitle">
             AI 60点とプロ 95点を分ける<br>
             <span class="band">クリティカル技法</span>。
           </h1>
           <p class="mastSub">
-            基礎の減点回避（DT-001〜003）の先へ。Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域25件を実測＆6軸解剖。全17技法に「AI 60点 vs PRO 95点」切替設計図を備え、自制作・AI制作と本サイト群のUIを継続刷新。
+            基礎の減点回避（DT-001〜003）の先へ。Web・UI・YouTube/JPサムネ・バナー・ポスター・スライド・ブランドの7領域28件を実測＆6軸解剖。全20技法に「PRO 95点 ↔ AI 60点」切替設計図を搭載。
           </p>
         </div>
         <div class="mastActions">
@@ -243,57 +254,65 @@
         </div>
         <div class="obsGrid">
           <div class="obsCell">
-            <div class="obsNum">25<em>cases</em></div>
-            <div class="obsLbl">5領域の実測解剖実例<br>Web12 / UI5 / サムネ3 / バナー3 / ポスター2</div>
+            <div class="obsNum">28<em>cases</em></div>
+            <div class="obsLbl">7領域の実測解剖実例<br>Web12 / UI5 / サムネ4 / バナー3 / 他4</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">17<em>DT-PRO</em></div>
-            <div class="obsLbl">プロ差分クリティカル技法<br>AI60点↔PRO95点 設計図切替付</div>
+            <div class="obsNum">20<em>DT-PRO</em></div>
+            <div class="obsLbl">プロ差分クリティカル技法<br>全20件 PRO↔AI 設計図切替付</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">18<em>DAP</em></div>
+            <div class="obsNum">21<em>DAP</em></div>
             <div class="obsLbl">AI凡庸化アンチパターン<br>プロ技法と1対1対応</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">4<em>portals</em></div>
-            <div class="obsLbl">映像・モーション・構成・デザイン<br>共通UIへ都度フィードバック</div>
+            <div class="obsNum">6<em>portals</em></div>
+            <div class="obsLbl">全6ポータル統一ナビ＆UI<br>18条件実測 [accepted] 済</div>
           </div>
         </div>
         <p class="obsNote">
-          ※ レシピ増強のたびに `/design/pro/` と親3図鑑（映像・モーション・構成）のデザインシステムも最新知見（DT-PRO-001/008/009）で継続刷新中。
+          ※ レシピ増強のたびに `/design/pro/` と全ポータルUIを最新知見で継続刷新中。下の「目的別チートシート」から1クリックで該当領域へ絞り込めます。
         </p>
       </aside>
     </section>
 
+    <section class="quickMatrix" id="quickMatrix" aria-label="目的別チートシート">
+      <button class="qCard" data-qfilter="web_lp" type="button"><span class="qTag">GOAL 01 / LP・WEB</span><span class="qTitle">LPの「量産AI臭」を消す</span><span class="qIds">DT-PRO-001〜007</span></button>
+      <button class="qCard" data-qfilter="ui_product" type="button"><span class="qTag">GOAL 02 / UI・SLIDE</span><span class="qTitle">UI・スライドを精密化する</span><span class="qIds">DT-PRO-008, 009, 015, 018</span></button>
+      <button class="qCard" data-qfilter="youtube_thumbnail" type="button"><span class="qTag">GOAL 03 / THUMBNAIL</span><span class="qTitle">サムネの0.3秒視認とCTR</span><span class="qIds">DT-PRO-010, 011, 020</span></button>
+      <button class="qCard" data-qfilter="poster_graphic" type="button"><span class="qTag">GOAL 04 / BRAND・KV</span><span class="qTitle">ポスター・ブランドの格を上げる</span><span class="qIds">DT-PRO-014, 017, 019</span></button>
+    </section>
+
     <div class="filterBar">
       <div class="filterTabs" id="filterTabs" role="group" aria-label="デザイン領域フィルタ">
-        <button class="fTab" data-filter="all" aria-pressed="true" type="button">すべて <span class="cnt">17</span></button>
+        <button class="fTab" data-filter="all" aria-pressed="true" type="button">すべて <span class="cnt">20</span></button>
         <button class="fTab" data-filter="web_lp" aria-pressed="false" type="button">Web・LP <span class="cnt">7</span></button>
         <button class="fTab" data-filter="ui_product" aria-pressed="false" type="button">UI・プロダクト <span class="cnt">4</span></button>
-        <button class="fTab" data-filter="youtube_thumbnail" aria-pressed="false" type="button">YouTubeサムネ <span class="cnt">2</span></button>
+        <button class="fTab" data-filter="youtube_thumbnail" aria-pressed="false" type="button">サムネ <span class="cnt">3</span></button>
         <button class="fTab" data-filter="banner" aria-pressed="false" type="button">バナー <span class="cnt">2</span></button>
-        <button class="fTab" data-filter="poster_graphic" aria-pressed="false" type="button">ポスター・KV <span class="cnt">2</span></button>
+        <button class="fTab" data-filter="poster_graphic" aria-pressed="false" type="button">ポスター・ブランド <span class="cnt">3</span></button>
+        <button class="fTab" data-filter="slide_deck" aria-pressed="false" type="button">スライド <span class="cnt">1</span></button>
       </div>
       <div class="filterRight">
-        <input class="searchInput" id="searchInput" type="search" placeholder="技法・語句を検索..." aria-label="技法を検索" />
+        <input class="searchInput" id="searchInput" type="search" placeholder="技法・事例名を検索..." aria-label="技法を検索" />
         <a class="jsonLink" href="/design/pro/pro_recipes_v1.json" target="_blank" rel="noopener">JSON ↗</a>
       </div>
     </div>
 
     <div class="secHead">
-      <h2>プロ差分レシピ（DT-PRO-001 〜 017）</h2>
-      <span class="secMeta" id="recipeCount">17件表示中</span>
+      <h2>プロ差分レシピ（DT-PRO-001 〜 020）</h2>
+      <span class="secMeta" id="recipeCount">20件表示中</span>
     </div>
     <section class="recipeList" id="recipeList" aria-label="プロ差分レシピ一覧"></section>
 
     <div class="secHead">
-      <h2>AI凡庸化アンチパターン台帳（DAP-001 〜 018）</h2>
+      <h2>AI凡庸化アンチパターン台帳（DAP-001 〜 021）</h2>
       <span class="secMeta">AIに普通に作らせた60点臭を構造で断つ</span>
     </div>
     <section class="apLedger" id="apLedger" aria-label="AIアンチパターン台帳"></section>
 
     <div class="secHead">
-      <h2>実測解剖アーカイブ（全25件・6軸フル記録）</h2>
+      <h2>実測解剖アーカイブ（全28件・6軸フル記録）</h2>
       <span class="secMeta">各作例をクリックして6軸解剖とAI60点vsプロ95点差分を展開</span>
     </div>
     <section class="corpusGrid" id="corpusGrid" aria-label="実測解剖アーカイブ"></section>
@@ -346,7 +365,10 @@
         'DT-PRO-014': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#D5B8A5"/><polygon points="100,0 220,0 155,200 35,200" fill="#D90452"/><polygon points="220,0 285,0 220,200 155,200" fill="#FFFFFF"/><polygon points="285,0 320,0 320,200 220,200" fill="#111111"/><text x="165" y="106" font-family="monospace" font-weight="800" font-size="12" fill="#111">65° FAULT SLICE</text></svg>`,
         'DT-PRO-015': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#FAFAFA"/><text x="16" y="88" font-family="sans-serif" font-weight="400" font-size="22" letter-spacing="-1.4" fill="#111">Agentic</text><text x="16" y="110" font-family="sans-serif" font-weight="400" font-size="22" letter-spacing="-1.4" fill="#111">Infra.</text><rect x="16" y="122" width="48" height="14" rx="7" fill="#111"/><polygon points="160,64 192,124 128,124" fill="#000"/><g fill="#444" font-family="sans-serif" font-size="7.5"><text x="228" y="86">For coding agents</text><text x="228" y="99">To ship apps</text><text x="228" y="112">Automated</text></g><g fill="#888" font-family="monospace" font-size="8"><text x="20" y="184">META</text><text x="108" y="184">OPENAI</text><text x="202" y="184">SPACEX</text></g></svg>`,
         'DT-PRO-016': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F5F9DF"/><circle cx="160" cy="64" r="30" fill="#00A870"/><path d="M130,64 L190,64 M160,34 L160,94" stroke="#F5F9DF" stroke-width="5"/><text x="160" y="122" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#111">あの人を彩るギフトを贈る、</text><text x="160" y="140" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#111">最後のチャンスです。</text><rect x="122" y="156" width="76" height="22" rx="11" fill="#0071E3"/><text x="160" y="170" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9.5" fill="#FFF">ギフトを見る</text></svg>`,
-        'DT-PRO-017': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#C98D70"/><g fill="#E3B198" stroke="#8C5942" stroke-width="1"><rect x="24" y="18" width="272" height="44"/><rect x="24" y="74" width="272" height="54"/></g><rect x="142" y="24" width="36" height="34" rx="4" fill="#C4CCD4" stroke="#555"/><text x="160" y="70" text-anchor="middle" font-family="serif" font-size="8" letter-spacing="2" fill="#FFF">MAISON FONDÉE</text><path d="M124,200 L124,158 A36,36 0 0,1 196,158 L196,200 Z" fill="#4A2F21"/><text x="160" y="176" text-anchor="middle" font-family="serif" font-weight="800" font-size="22" fill="#F2D2A9">LV</text></svg>`
+        'DT-PRO-017': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#C98D70"/><g fill="#E3B198" stroke="#8C5942" stroke-width="1"><rect x="24" y="18" width="272" height="44"/><rect x="24" y="74" width="272" height="54"/></g><rect x="142" y="24" width="36" height="34" rx="4" fill="#C4CCD4" stroke="#555"/><text x="160" y="70" text-anchor="middle" font-family="serif" font-size="8" letter-spacing="2" fill="#FFF">MAISON FONDÉE</text><path d="M124,200 L124,158 A36,36 0 0,1 196,158 L196,200 Z" fill="#4A2F21"/><text x="160" y="176" text-anchor="middle" font-family="serif" font-weight="800" font-size="22" fill="#F2D2A9">LV</text></svg>`,
+        'DT-PRO-018': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#2A1166"/><rect x="14" y="18" width="70" height="42" rx="4" fill="#FFF" fill-opacity=".08"/><rect x="236" y="128" width="72" height="46" rx="4" fill="#FFF" fill-opacity=".08"/><text x="160" y="72" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" letter-spacing="-2" fill="#FFF">Create slides</text><text x="160" y="102" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="38" letter-spacing="-2" fill="#FFF">that win.</text><rect x="64" y="122" width="192" height="48" rx="8" fill="#FFF" stroke="rgba(255,255,255,0.4)" stroke-width="3"/><text x="76" y="142" font-family="sans-serif" font-size="9" fill="#666">Generate a presentation...</text><rect x="206" y="148" width="42" height="14" rx="4" fill="#B7F06B"/></svg>`,
+        'DT-PRO-019': `<svg viewBox="0 0 320 200"><rect width="128" height="200" fill="#C5C7C9"/><rect x="18" y="24" width="22" height="152" fill="#FF3B00"/><text x="29" y="54" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#111">H</text><text x="29" y="88" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#111">E</text><text x="29" y="122" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#111">R</text><text x="29" y="156" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="16" fill="#111">E</text><rect x="40" y="24" width="70" height="152" fill="#666"/><rect x="128" y="0" width="192" height="200" fill="#0014FF"/><rect x="174" y="56" width="100" height="88" fill="#FFF"/><text x="224" y="96" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0014FF">2-TONE</text><text x="224" y="116" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="16" fill="#0014FF">COLLAGE</text></svg>`,
+        'DT-PRO-020': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#1B2230"/><circle cx="242" cy="96" r="46" fill="#D4A589"/><rect x="196" y="140" width="92" height="60" rx="22" fill="#334155"/><rect x="16" y="22" width="176" height="28" fill="#D91E36"/><rect x="16" y="54" width="144" height="28" fill="#D91E36"/><text x="24" y="42" font-family="sans-serif" font-weight="900" font-size="16" fill="#FFF">日本語2行ベタ帯</text><text x="24" y="74" font-family="sans-serif" font-weight="900" font-size="16" fill="#FFF">袋文字ゼロ設計</text><rect x="16" y="164" width="76" height="18" fill="#5B2B82"/><text x="54" y="176" text-anchor="middle" font-family="monospace" font-weight="700" font-size="9" fill="#FFF">SERIES BADGE</text><rect x="266" y="172" width="40" height="16" rx="3" fill="#000" fill-opacity=".8"/><text x="286" y="183" text-anchor="middle" font-family="monospace" font-size="8" fill="#FFF">45:50</text></svg>`
       };
 
       function badAiSpecimen(apId, apName) {
@@ -364,7 +386,9 @@
         ui_product: 'UI / PRODUCT SYSTEM',
         youtube_thumbnail: 'YOUTUBE THUMBNAIL',
         banner: 'COMMERCIAL BANNER',
-        poster_graphic: 'POSTER / GRAPHIC'
+        poster_graphic: 'POSTER / GRAPHIC',
+        slide_deck: 'PRESENTATION / SLIDE',
+        packaging_brand: 'BRAND / PACKAGING'
       };
 
       function buildPromptForRecipe(r) {
@@ -383,7 +407,8 @@
 
       function matchesFilter(r, filter) {
         if (filter === 'all') return true;
-        if (filter === 'web_lp') return !['ui_product', 'youtube_thumbnail', 'banner', 'poster_graphic'].includes(r.category);
+        if (filter === 'web_lp') return !['ui_product', 'youtube_thumbnail', 'banner', 'poster_graphic', 'slide_deck', 'packaging_brand'].includes(r.category);
+        if (filter === 'poster_graphic') return r.category === 'poster_graphic' || r.category === 'packaging_brand';
         return r.category === filter;
       }
 
@@ -534,6 +559,16 @@
         document.querySelectorAll('#filterTabs .fTab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
         currentFilter = btn.dataset.filter;
         renderRecipes();
+      });
+
+      document.getElementById('quickMatrix').addEventListener('click', e => {
+        const card = e.target.closest('.qCard');
+        if (!card) return;
+        const targetFilter = card.dataset.qfilter;
+        currentFilter = targetFilter;
+        document.querySelectorAll('#filterTabs .fTab').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === targetFilter)));
+        renderRecipes();
+        document.getElementById('recipeList').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       document.getElementById('searchInput').addEventListener('input', e => {
