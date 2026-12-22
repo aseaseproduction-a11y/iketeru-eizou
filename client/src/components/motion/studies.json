@@ -1,5 +1,5 @@
 {
- "version": 47,
+ "version": 49,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1280,6 +1280,66 @@
       "precheck.json": "94fd9318855a94e69595299fc832dbd25ea5dd5cc190ecd487f2c6613a88768b"
      },
      "webp": "f89cf70fa818cef6a2d424f621ca5d8b11d5ec39208000aaa085f04eded8bd4e"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "queue",
+   "title": "QUEUE　親パネルの後からカードを配る",
+   "tags": "QUEUE 工程 UI スナップスライド 減速 手順 combo.b1.04 V945 T142",
+   "cues": [
+    0,
+    16,
+    18,
+    19,
+    24,
+    25,
+    30,
+    37,
+    38,
+    44,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.snap_slide",
+   "template": "旧版は30fps・60コマのスナップスライド。今回は30fps・75コマ（2.500秒）。親パネル（#E8E1CD）展開後に3工程カードを6コマ間隔（F18・24・30）で提示し、各72pxを20コマで移動。速度配分係数aだけを変更（速い初動a=-1 vs 緩い初動a=+1）。F50〜74は同画静止。",
+   "notes": "F24でCUTとMIXの左端差はV945が40px、T142が25px。V945は初速が高く先行カードが早く右へ抜けて減速するため、320pxの小画面でも3枚が詰まらず順番を一目で読める。T142は初動を抑えたい場合や速度配分の違いを学ぶ比較対照。人間の記憶率・選好は未実測。",
+   "rows": [
+    {
+     "id": "V945",
+     "label": "速い初動",
+     "txt": "最初の1コマで8px進み、長い減速で20コマ着地。先行カードが早く離れて読みやすい代表デモ。",
+     "params": {
+      "queue_mode": "snap",
+      "a": -1,
+      "step1": 8,
+      "gap_f24": 40
+     },
+     "sources": {
+      "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
+     },
+     "webp": "21db904a028f7d12a90138403e0e23fa2dda26e785a9308dc0e9766a4085c25c"
+    },
+    {
+     "id": "T142",
+     "label": "緩い初動",
+     "txt": "最初の1コマで4px進み、後半まで勢いを残して20コマ着地する比較対照。",
+     "params": {
+      "queue_mode": "glide",
+      "a": 1,
+      "step1": 4,
+      "gap_f24": 25
+     },
+     "sources": {
+      "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
+     },
+     "webp": "f919efbb55c57637b494e2924f9a2cbf9db64121ce3fa393bd98098241c84bcb"
     }
    ],
    "fpsNum": 30,
