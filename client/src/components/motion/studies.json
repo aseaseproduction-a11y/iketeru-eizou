@@ -1,5 +1,5 @@
 {
- "version": 39,
+ "version": 41,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1051,6 +1051,62 @@
       "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
      },
      "webp": "91e13a311c6a8719e81dee45df8cc6afd95645d3c51556cde1a8fe2bd6b459e4"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "flipside",
+   "title": "FLIP SIDE　明暗を反転しても文字の位置を保つ",
+   "tags": "FLIP SIDE 補色クロスライト ティール オレンジ 視線 タイポグラフィ 明暗反転 combo.p2s.10 C575 J727",
+   "cues": [
+    0,
+    29,
+    30,
+    31,
+    35,
+    40,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.light_duotone_cross",
+   "template": "旧版は30fps・60コマの補色クロスライト。今回は30fps・75コマ（2.500秒）。F30で文字と地、左右の暖色・寒色斜面を同時交換。変わるのは2行共通のX変位振幅A（中央固定0 vs 右32/96px跳び復帰）のみ。F50〜74静止。",
+   "notes": "F29→F30で明暗と補色斜面が反転する瞬間、文字位置を完全固定するC575は読み直しゼロで反転のキレが際立つ。右へ跳ぶJ727は短いポップなバンパー向けのキック感が出る反面、視線が一度右へ引かれる。人間の読み直し・選好は未実測。",
+   "rows": [
+    {
+     "id": "C575",
+     "label": "中央固定",
+     "txt": "2行見出しの位置を1pxも動かさず保ったまま、背景と左右補色斜面を極性反転する（A=0px）。",
+     "params": {
+      "flip_mode": "fixed",
+      "A_320": 0,
+      "A_960": 0,
+      "swap": 30
+     },
+     "sources": {
+      "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
+     },
+     "webp": "786d326462c12b72c7ba4d6fdea7d7a6da1d6e2fbf0c651b357f7ce8b8b29886"
+    },
+    {
+     "id": "J727",
+     "label": "横跳び復帰",
+     "txt": "反転と同時に右へ32/96px跳び、F30〜49で中央へ滑らかに復帰する対照作例。",
+     "params": {
+      "flip_mode": "jump",
+      "A_320": 32,
+      "A_960": 96,
+      "swap": 30
+     },
+     "sources": {
+      "precheck.json": "8ff5c53f39429ec61c31e6430f0f7005b9945fc8879c8d355e45a14242ff5fd7"
+     },
+     "webp": "8f362a0fdb94d9f829570d9496d28416d83776712afd4b0150406486c1b39a9d"
     }
    ],
    "fpsNum": 30,
