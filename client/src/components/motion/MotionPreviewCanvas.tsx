@@ -1,3 +1,4 @@
+import {lumaStudy, lumaDeck} from "./LumaPanel";
 import {queueStudy, queueDeck} from "./QueuePanel";
 import {formStudy, formDeck} from "./FormPanel";
 import {inoutStudy, inoutDeck} from "./InOutPanel";
@@ -14,7 +15,7 @@ import {silk, silkDeck} from "./SilkPanel";
 import {orchard, orchardDeck} from "./OrchardPanel";
 import {deck,vault} from "./VaultPanel";
 import { expose } from "./letterEngine.js";
-type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430" | "B934" | "Z514" | "F794" | "M676" | "C575" | "C517" | "T520" | "X729" | "V945";
+type Letter = "forma" | "rush" | "punch" | "shake" | "harbor" | "T204" | "S423" | "Y278" | "A757" | "D766" | "B430" | "B934" | "Z514" | "F794" | "M676" | "C575" | "C517" | "T520" | "X729" | "V945" | "A338";
 const sheets: Partial<Record<Letter, HTMLImageElement>> = {};
 function sheet(id: Letter) {
   if (!sheets[id]) {
@@ -1121,7 +1122,7 @@ export default function MotionPreviewCanvas({
           return;
         }
         if (atlas.naturalWidth) {
-          ctx.drawImage(atlas, n % (letter==="V945"?queueDeck.cols:letter==="X729"?formDeck.cols:letter==="T520"?inoutDeck.cols:letter==="C517"?threadDeck.cols:letter==="C575"?flipDeck.cols:letter==="M676"?doneDeck.cols:letter==="F794"?transitDeck.cols:letter==="Z514"?echoDeck.cols:letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10) * 320, Math.floor(n / (letter==="V945"?queueDeck.cols:letter==="X729"?formDeck.cols:letter==="T520"?inoutDeck.cols:letter==="C517"?threadDeck.cols:letter==="C575"?flipDeck.cols:letter==="M676"?doneDeck.cols:letter==="F794"?transitDeck.cols:letter==="Z514"?echoDeck.cols:letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10)) * 180, 320, 180, 0, 0, 320, 180);
+          ctx.drawImage(atlas, n % (letter==="A338"?lumaDeck.cols:letter==="V945"?queueDeck.cols:letter==="X729"?formDeck.cols:letter==="T520"?inoutDeck.cols:letter==="C517"?threadDeck.cols:letter==="C575"?flipDeck.cols:letter==="M676"?doneDeck.cols:letter==="F794"?transitDeck.cols:letter==="Z514"?echoDeck.cols:letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10) * 320, Math.floor(n / (letter==="A338"?lumaDeck.cols:letter==="V945"?queueDeck.cols:letter==="X729"?formDeck.cols:letter==="T520"?inoutDeck.cols:letter==="C517"?threadDeck.cols:letter==="C575"?flipDeck.cols:letter==="M676"?doneDeck.cols:letter==="F794"?transitDeck.cols:letter==="Z514"?echoDeck.cols:letter==="B934"?convergeDeck.cols:letter==="B430"?dartDeck.cols:letter==="D766"?pressDeck.cols:letter==="A757"?driftDeck.cols:letter==="Y278"?silkDeck.cols:letter==="S423"?orchardDeck.cols:letter==="T204"?deck.cols:10)) * 180, 320, 180, 0, 0, 320, 180);
         } else ctx.clearRect(0,0,320,180);
         return;
       }
@@ -1145,7 +1146,7 @@ export default function MotionPreviewCanvas({
     if (atlas && !atlas.complete) atlas.addEventListener("load", repaint);
     const detach = () => atlas?.removeEventListener("load", repaint);
     if (manualFrame !== null) {
-      const clamped = letter==="V945"?Math.min(queueDeck.count-1,Math.max(0,manualFrame)):letter==="X729"?Math.min(formDeck.count-1,Math.max(0,manualFrame)):letter==="T520"?Math.min(inoutDeck.count-1,Math.max(0,manualFrame)):letter==="C517"?Math.min(threadDeck.count-1,Math.max(0,manualFrame)):letter==="C575"?Math.min(flipDeck.count-1,Math.max(0,manualFrame)):letter==="M676"?Math.min(doneDeck.count-1,Math.max(0,manualFrame)):letter==="F794"?Math.min(transitDeck.count-1,Math.max(0,manualFrame)):letter==="Z514"?Math.min(echoDeck.count-1,Math.max(0,manualFrame)):letter==="B934"?Math.min(convergeDeck.count-1,Math.max(0,manualFrame)):((manualFrame % PREVIEW_TOTAL_FRAMES) + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES;
+      const clamped = letter==="A338"?Math.min(lumaDeck.count-1,Math.max(0,manualFrame)):letter==="V945"?Math.min(queueDeck.count-1,Math.max(0,manualFrame)):letter==="X729"?Math.min(formDeck.count-1,Math.max(0,manualFrame)):letter==="T520"?Math.min(inoutDeck.count-1,Math.max(0,manualFrame)):letter==="C517"?Math.min(threadDeck.count-1,Math.max(0,manualFrame)):letter==="C575"?Math.min(flipDeck.count-1,Math.max(0,manualFrame)):letter==="M676"?Math.min(doneDeck.count-1,Math.max(0,manualFrame)):letter==="F794"?Math.min(transitDeck.count-1,Math.max(0,manualFrame)):letter==="Z514"?Math.min(echoDeck.count-1,Math.max(0,manualFrame)):letter==="B934"?Math.min(convergeDeck.count-1,Math.max(0,manualFrame)):((manualFrame % PREVIEW_TOTAL_FRAMES) + PREVIEW_TOTAL_FRAMES) % PREVIEW_TOTAL_FRAMES;
       frameRef.current = clamped;
       draw(clamped);
       return detach;
@@ -1182,37 +1183,37 @@ export default function MotionPreviewCanvas({
   );
 }
 
-export function useImpactReady(active: boolean, harbor=false, isVault=false, isOrchard=false, isSilk=false, isDrift=false, isPress=false, isDart=false, isConverge=false, isEcho=false, isTransit=false, isDone=false, isFlip=false, isThread=false, isInOut=false, isForm=false, isQueue=false) {
+export function useImpactReady(active: boolean, harbor=false, isVault=false, isOrchard=false, isSilk=false, isDrift=false, isPress=false, isDart=false, isConverge=false, isEcho=false, isTransit=false, isDone=false, isFlip=false, isThread=false, isInOut=false, isForm=false, isQueue=false, isLuma=false) {
   const [state,setState]=React.useState("loading");
   useEffect(()=>{
     if (!active) return;
     let alive=true;
-    Promise.all(isQueue ? [sheet("V945").decode()] : isForm ? [sheet("X729").decode()] : isInOut ? [sheet("T520").decode()] : isThread ? [sheet("C517").decode()] : isFlip ? [sheet("C575").decode()] : isDone ? [sheet("M676").decode()] : isTransit ? [sheet("F794").decode()] : isEcho ? [sheet("Z514").decode()] : isConverge ? [sheet("B934").decode()] : isDart ? [sheet("B430").decode()] : isPress ? [sheet("D766").decode()] : isDrift ? [sheet("A757").decode()] : isSilk ? [sheet("Y278").decode()] : isOrchard ? [sheet("S423").decode()] : isVault ? [sheet("T204").decode()] : harbor ? [sheet("harbor").decode()] : [sheet("punch").decode(),sheet("shake").decode()])
+    Promise.all(isLuma ? [sheet("A338").decode()] : isQueue ? [sheet("V945").decode()] : isForm ? [sheet("X729").decode()] : isInOut ? [sheet("T520").decode()] : isThread ? [sheet("C517").decode()] : isFlip ? [sheet("C575").decode()] : isDone ? [sheet("M676").decode()] : isTransit ? [sheet("F794").decode()] : isEcho ? [sheet("Z514").decode()] : isConverge ? [sheet("B934").decode()] : isDart ? [sheet("B430").decode()] : isPress ? [sheet("D766").decode()] : isDrift ? [sheet("A757").decode()] : isSilk ? [sheet("Y278").decode()] : isOrchard ? [sheet("S423").decode()] : isVault ? [sheet("T204").decode()] : harbor ? [sheet("harbor").decode()] : [sheet("punch").decode(),sheet("shake").decode()])
       .then(()=>{if(alive)setState("ready")})
       .catch(()=>{if(alive)setState("failed")});
     return ()=>{alive=false;};
-  },[active,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue]);
+  },[active,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue,isLuma]);
   return state;
 }
 
 export function ImpactPreview({id,playing}:{id:string;playing:boolean}) {
-  const harbor=id==="tech.cam_rack_focus_dof"; const isVault=id===vault.tech;const isQueue=id===queueStudy.tech;const isForm=id===formStudy.tech;const isInOut=id===inoutStudy.tech;const isThread=id===threadStudy.tech;const isFlip=id===flipStudy.tech;const isDone=id===doneStudy.tech;const isTransit=id===transit.tech;const isEcho=id===echo.tech;const isConverge=id===converge.tech;const isDart=id===dart.tech; const isPress=id===press.tech; const isDrift=id===drift.tech; const isSilk=id===silk.tech; const isOrchard=id===orchard.tech;const ready=useImpactReady(true,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue); const last=isQueue?queueDeck.count-1:isForm?formDeck.count-1:isInOut?inoutDeck.count-1:isThread?threadDeck.count-1:isFlip?flipDeck.count-1:isDone?doneDeck.count-1:isTransit?transitDeck.count-1:isEcho?echoDeck.count-1:isConverge?convergeDeck.count-1:isDart?dartDeck.count-1:isPress?pressDeck.count-1:isDrift?driftDeck.count-1:isSilk?silkDeck.count-1:isOrchard?orchardDeck.count-1:isVault?deck.count-1:59;
+  const harbor=id==="tech.cam_rack_focus_dof"; const isVault=id===vault.tech;const isLuma=id===lumaStudy.tech;const isQueue=id===queueStudy.tech;const isForm=id===formStudy.tech;const isInOut=id===inoutStudy.tech;const isThread=id===threadStudy.tech;const isFlip=id===flipStudy.tech;const isDone=id===doneStudy.tech;const isTransit=id===transit.tech;const isEcho=id===echo.tech;const isConverge=id===converge.tech;const isDart=id===dart.tech; const isPress=id===press.tech; const isDrift=id===drift.tech; const isSilk=id===silk.tech; const isOrchard=id===orchard.tech;const ready=useImpactReady(true,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue,isLuma); const last=isLuma?lumaDeck.count-1:isQueue?queueDeck.count-1:isForm?formDeck.count-1:isInOut?inoutDeck.count-1:isThread?threadDeck.count-1:isFlip?flipDeck.count-1:isDone?doneDeck.count-1:isTransit?transitDeck.count-1:isEcho?echoDeck.count-1:isConverge?convergeDeck.count-1:isDart?dartDeck.count-1:isPress?pressDeck.count-1:isDrift?driftDeck.count-1:isSilk?silkDeck.count-1:isOrchard?orchardDeck.count-1:isVault?deck.count-1:59;
   const [frame,seek]=React.useState(17);
   useEffect(()=>{
     if (ready!=="ready") return;
-    if (!playing) {seek(isQueue?30:isForm?50:isInOut?38:isThread?36:isFlip?30:isDone?45:isTransit?30:isEcho?35:isConverge?25:isDart?25:isPress?12:isDrift?21:isSilk?35:isOrchard?26:isVault?22:harbor?36:17);return;}
+    if (!playing) {seek(isLuma?18:isQueue?30:isForm?50:isInOut?38:isThread?36:isFlip?30:isDone?45:isTransit?30:isEcho?35:isConverge?25:isDart?25:isPress?12:isDrift?21:isSilk?35:isOrchard?26:isVault?22:harbor?36:17);return;}
     const start=performance.now();
     let token=0;
     const draw=(now:number)=>{
-      const f=Math.max(0,Math.min(last,Math.floor((now-start)*(isQueue?queueDeck.fps:isForm?formDeck.fps:isInOut?inoutDeck.fps:isThread?threadDeck.fps:isFlip?flipDeck.fps:isDone?doneDeck.fps:isTransit?transitDeck.fps:isEcho?echoDeck.fps:isConverge?convergeDeck.fps:isDart?dartDeck.fps:isPress?pressDeck.fps:isDrift?driftDeck.fps:isSilk?silkDeck.fps:isOrchard?orchardDeck.fps:isVault?deck.fps:30)/1000)));
+      const f=Math.max(0,Math.min(last,Math.floor((now-start)*(isLuma?lumaDeck.fps:isQueue?queueDeck.fps:isForm?formDeck.fps:isInOut?inoutDeck.fps:isThread?threadDeck.fps:isFlip?flipDeck.fps:isDone?doneDeck.fps:isTransit?transitDeck.fps:isEcho?echoDeck.fps:isConverge?convergeDeck.fps:isDart?dartDeck.fps:isPress?pressDeck.fps:isDrift?driftDeck.fps:isSilk?silkDeck.fps:isOrchard?orchardDeck.fps:isVault?deck.fps:30)/1000)));
       seek(f);
       if(f<last)token=requestAnimationFrame(draw);
     };
     token=requestAnimationFrame(draw);
     return ()=>cancelAnimationFrame(token);
-  },[ready,playing,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue,last]);
+  },[ready,playing,harbor,isVault,isOrchard,isSilk,isDrift,isPress,isDart,isConverge,isEcho,isTransit,isDone,isFlip,isThread,isInOut,isForm,isQueue,isLuma,last]);
   return <div className="relative">
-    <MotionPreviewCanvas key={ready} letter={isQueue?"V945":isForm?"X729":isInOut?"T520":isThread?"C517":isFlip?"C575":isDone?"M676":isTransit?"F794":isEcho?"Z514":isConverge?"B934":isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":harbor?"harbor":id==="tech.impact_punch"?"punch":"shake"} techniqueId={id} playing={false} manualFrame={frame}/>
+    <MotionPreviewCanvas key={ready} letter={isLuma?"A338":isQueue?"V945":isForm?"X729":isInOut?"T520":isThread?"C517":isFlip?"C575":isDone?"M676":isTransit?"F794":isEcho?"Z514":isConverge?"B934":isDart?"B430":isPress?"D766":isDrift?"A757":isSilk?"Y278":isOrchard?"S423":isVault?"T204":harbor?"harbor":id==="tech.impact_punch"?"punch":"shake"} techniqueId={id} playing={false} manualFrame={frame}/>
     {frame===last && <span className="absolute bottom-1 right-1 rounded bg-black/75 text-[10px] px-2 py-1 text-white">単発終了</span>}
   </div>;
 }

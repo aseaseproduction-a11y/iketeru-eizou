@@ -1,5 +1,5 @@
 {
- "version": 49,
+ "version": 51,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1340,6 +1340,62 @@
       "precheck.json": "c3135729b705118f4ea8410bb821570c7583ee4e9822184cff449903cf8570fb"
      },
      "webp": "f919efbb55c57637b494e2924f9a2cbf9db64121ce3fa393bd98098241c84bcb"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "luma",
+   "title": "LUMA　光の束から一語へ",
+   "tags": "LUMA アイリス 円形マット ブランド終止 余韻 combo.p3a.11 A338 Y787",
+   "cues": [
+    0,
+    8,
+    9,
+    13,
+    18,
+    26,
+    31,
+    33,
+    34,
+    50,
+    74
+   ],
+   "tech": "tech.iris_wipe",
+   "template": "旧版は30fps・60コマの円形アイリス転換。今回は30fps・75コマ（2.500秒）。円形マットの収束完了時刻eだけを5コマずらし（早め収束e=26・8f保持 vs 遅め収束e=31・3f保持）、両案ともF34〜74で同じ一語LUMAを固定表示。",
+   "notes": "早めに収束して最小径を8コマ（約267ms）保つA338は、縮小モーションの残像が収まって視線が中央に落ち着いた状態で1文字目のLからすっと読め、ブランド終止としての品格と余韻が生まれる。3コマ保持のY787は待ち時間ゼロで短尺バンパーや強拍直結向けの比較対照。人間の視線・選好は未実測。",
+   "rows": [
+    {
+     "id": "A338",
+     "label": "早めに収束",
+     "txt": "F26で最小径へ到達し、8コマ（約267ms）の一呼吸を置いてからF34でLUMAを表示する代表デモ。",
+     "params": {
+      "luma_mode": "early",
+      "e": 26,
+      "hold_min": 8
+     },
+     "sources": {
+      "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
+     },
+     "webp": "3d46dc0b7dee3f70dc20bbd244d6799b95768bea45d79bce2c5be033eca27e65"
+    },
+    {
+     "id": "Y787",
+     "label": "遅めに収束",
+     "txt": "F31で最小径へ到達し、3コマ（100ms）の短い間ですぐF34のLUMAへ切り替える比較対照。",
+     "params": {
+      "luma_mode": "late",
+      "e": 31,
+      "hold_min": 3
+     },
+     "sources": {
+      "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
+     },
+     "webp": "45cbd75e79ed595ddb2462d7375d87da55bcffd67c694d2d621af7b6aee7d240"
     }
    ],
    "fpsNum": 30,
