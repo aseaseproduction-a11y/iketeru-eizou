@@ -1,11 +1,11 @@
 {
-  "schema_version": "5.0",
+  "schema_version": "6.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22T20:40:45+09:00",
+  "updated_at": "2026-12-22T20:49:40+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v5.0: Wave 5（工業UI/出版3D/データ記事/ライブUI/日本語80px純白SaaS/スライドパレード：目視確認済み無遮蔽6事例）を6軸解剖・統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準29技法（DT-PRO-001〜029）＋AIアンチパターン30件（DAP-001〜030）＋実測34事例。",
+  "note": "v6.0: Wave 6（タイプファウンドリ/3Dモーション彫刻/日本トップデザインファーム/高級家電/日本B2B SaaS/幾何学パッケージ/手触りUI：目視確認済み無遮蔽7事例）を6軸解剖・統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準36技法（DT-PRO-001〜036）＋AIアンチパターン37件（DAP-001〜037）＋実測41事例。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -866,6 +866,190 @@
         "Web_LP",
         "Web_Banner"
       ]
+    },
+    {
+      "id": "DT-PRO-030",
+      "name": "タイポ標本カード×設計製図背景（分度器・定規目盛り）×中央1語主役",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（タイプファウンドリ実測）",
+      "paired_anti_pattern": "DAP-031",
+      "evidence_cases": [
+        "PRO-TYP-001"
+      ],
+      "core_principle": "純白背景に大判角丸標本カードを縦積みし、各カード背面に分度器・定規目盛り・幾何学補助線などの『設計製図グラフィック』を低コントラストで敷く。中央に1語だけの巨大ディスプレイロゴ＋極小ピルCTAを置き、造形の根拠と美しさを1画面で伝える。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-TYP-001": {
+            "visual_png": "lum=140.3, dom=#727577(37.4%), sha16=8ceef0f3fcb2e1d6"
+          }
+        },
+        "recommended_proposal": {
+          "card_bg": "低彩度単色＋透過15%の製図補助線・目盛り",
+          "center_focus": "1語特大ロゴ＋極小ピルCTA 2点"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_Banner",
+        "Presentation_Slide"
+      ]
+    },
+    {
+      "id": "DT-PRO-031",
+      "name": "純黒フルブリード×85%巨大3D彫刻モノグラム×無説明ショーケース",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "65 -> 97（モーションアイデンティティ実測）",
+      "paired_anti_pattern": "DAP-032",
+      "evidence_cases": [
+        "PRO-TYP-002"
+      ],
+      "core_principle": "説明コピー・H1・CTAボタンをFVから全廃し、純黒フルブリード空間の85%を単一の巨大3Dメタリック彫刻モノグラムで占有する。右上隅に極小4項目ナビだけを置く極限の引き算で、トップスタジオ級の圧倒的造形力を示す。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-TYP-002": {
+            "visual_png": "lum=119.8, dom=#E2E9EC(38.0%), sha16=ced2603a1699569d"
+          }
+        },
+        "recommended_proposal": {
+          "hero_ratio": "主役3D彫刻80〜85% / テキスト要素0% / 右上極小ナビ4項目のみ"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Video_Telop",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-032",
+      "name": "日本デザインファーム黄金比：上45%純白64px静寂宣言×下55%非対称3列原色コラージュ",
+      "category": "web_lp",
+      "score_lift_hypothesis": "64 -> 96（日本デザインファーム実測）",
+      "paired_anti_pattern": "DAP-033",
+      "evidence_cases": [
+        "PRO-JPB-001"
+      ],
+      "core_principle": "上段45%を純白(#FFFFFF)＋64px細身レギュラー(w:400 / lh 1.0)の1行左揃えステートメントだけで静謐に保ち、下段55%を『50%：25%：25%』の非対称3列・無枠・角丸ゼロの高彩度実績コラージュで引き締める日本最高峰ファームの黄金分割。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-JPB-001": {
+            "dom_css": "h1=64px, lh=1.0, w=400",
+            "visual_png": "lum=167.3, dom=#FFFFFF(45.1%), sha16=975a7dc999756dc0"
+          }
+        },
+        "recommended_proposal": {
+          "vertical_split": "上45%純白テキスト / 下55%非対称50:25:25実績コラージュ（枠線・影・角丸ゼロ）"
+        }
+      },
+      "transferable_domains": [
+        "Web_LP",
+        "Presentation_Slide",
+        "UI_Product"
+      ]
+    },
+    {
+      "id": "DT-PRO-033",
+      "name": "濃色アース背景×非対称オーバーラップ写真コラージュ×中央3行セリフ縦積み",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "63 -> 95（日本高級家電ブランド実測）",
+      "paired_anti_pattern": "DAP-034",
+      "evidence_cases": [
+        "PRO-JPB-002"
+      ],
+      "core_principle": "深い暖色アース背景(#572516)上に、色温度を統一した大小4枚のライフスタイル写真を均等グリッドに収めず非対称にオーバーラップ配置し、中央にクラシックセリフ体の3行縦積み見出し＋控えめ和文サブ＋淡色ピルCTAを置く情緒的エディトリアル構成。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-JPB-002": {
+            "visual_png": "lum=92.7, dom=#572516(24.1%), sha16=6c03538f23fb1c27"
+          }
+        },
+        "recommended_proposal": {
+          "photo_layering": "色温度統一した大小3〜4枚の非対称重ね配置＋中央3行セリフ見出し"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Web_LP",
+        "Poster_Graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-034",
+      "name": "日本B2B SaaS王道FV：ブランド色帯×マイクロコピー付2連ピルCTA×右人物3名切り抜き",
+      "category": "web_lp",
+      "score_lift_hypothesis": "65 -> 95（日本トップSaaS実測）",
+      "paired_anti_pattern": "DAP-035",
+      "evidence_cases": [
+        "PRO-JPB-003"
+      ],
+      "core_principle": "高彩度ブランド色帯の左55%に『小リード＋極太白2行コピー＋心理ハードルを下げるマイクロコピー付き2連ピルCTA』を配し、右45%に実在人物3名の切り抜きを文字干渉ゼロで配置。直下の純白ストリップにNo.1実績バッジとUI画面を接続するB2B成約王道構造。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-JPB-003": {
+            "visual_png": "lum=170.7, dom=#F7FAFB(31.7%), sha16=d27e2038e6101a3e"
+          }
+        },
+        "recommended_proposal": {
+          "b2b_hero_split": "左55%コピー＋マイクロコピー付2連CTA / 右45%人物切り抜き / 直下白帯にNo.1根拠＋UI"
+        }
+      },
+      "transferable_domains": [
+        "Web_LP",
+        "Web_Banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-035",
+      "name": "文字ゼロ・暗色マット静物1点撮り×極細1行ヘッダー（高級食品・パッケージ王道）",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "62 -> 96（日本幾何学パッケージ実測）",
+      "paired_anti_pattern": "DAP-036",
+      "evidence_cases": [
+        "PRO-PKG-002"
+      ],
+      "core_principle": "高級食品・工芸パッケージのFVでは写真上にキャッチコピーもCTAボタンも一切置かず、暗色マットスレート(#65656E)上で強い指向性ライティングの静物1点撮りを中央下に据え、上端に極細枠の1行ヘッダーだけを配して質感とシズル感だけで魅了する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-PKG-002": {
+            "visual_png": "lum=65.9, dom=#65656E(21.5%), sha16=9179c463d8bb2b81"
+          }
+        },
+        "recommended_proposal": {
+          "still_life_spec": "FV文字0・暗色マット背景(lum 55〜75)・上左右ネガティブスペース広め・極細1行ナビのみ"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Web_LP",
+        "Poster_Graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-036",
+      "name": "暗色手書きテクスチャ×76pxクラシックセリフ×波型紙断ち切り境界による明暗転換",
+      "category": "ui_product",
+      "score_lift_hypothesis": "64 -> 95（コンシューマーアプリUI実測）",
+      "paired_anti_pattern": "DAP-037",
+      "evidence_cases": [
+        "PRO-MOB-002"
+      ],
+      "core_principle": "テック・アプリ系ページにあえてクラシックセリフ体(76px / lh 1.14 / jump 2.71)と極薄手書きテクスチャ入りのマットチャコール(#0B0B0B 51%)を組み合わせ、下段の純白セクションとの境界を水平直線ではなく波型/紙断ち切りディバイダーで有機的に転換させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-MOB-002": {
+            "dom_css": "h1=76px, lh=1.14, w=600, body=28px, jump=2.71",
+            "visual_png": "lum=105.2, dom=#0B0B0B(51.4%), sha16=c4097e440ed458df"
+          }
+        },
+        "recommended_proposal": {
+          "editorial_tech_mix": "暗色マット＋透過5%手書きテクスチャ＋72〜76pxセリフ体＋波型紙境界で白本文へ転換"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP",
+        "Presentation_Slide"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -1048,6 +1232,48 @@
       "name": "『機能アイコン一覧だけで実作例を見せない』空疎ツール紹介病",
       "symptom": "クリエイティブツールや制作サービスのFVで『高速・簡単・高品質』のアイコン3列を並べ、肝心の完成アウトプット品質を見せない。",
       "fix_recipe": "DT-PRO-029"
+    },
+    {
+      "id": "DAP-031",
+      "name": "『白背景の事務的テキスト見本リスト』無味乾燥ショーケース病",
+      "symptom": "フォントや作品の個性を伝える場面で背景設計を放棄し、単調なテキストリストや均等サムネ表で並べて魅力を殺す。",
+      "fix_recipe": "DT-PRO-030"
+    },
+    {
+      "id": "DAP-032",
+      "name": "『作品の上に長文キャッチと青ボタンを被せる』過保護ポートフォリオ病",
+      "symptom": "圧倒的なビジュアルや3D造形があるのに、自信のなさから説明コピーとCTAを重ねて主役を台無しにする。",
+      "fix_recipe": "DT-PRO-031"
+    },
+    {
+      "id": "DAP-033",
+      "name": "『均等33%×3の角丸枠付き実績カード』量産制作会社サイト病",
+      "symptom": "コーポレート・制作会社の実績一覧を全部同じ比率・角丸・影付きカードで並べ、ブランド独自の美意識が伝わらない。",
+      "fix_recipe": "DT-PRO-032"
+    },
+    {
+      "id": "DAP-034",
+      "name": "『白背景切り抜き家電＋均等スペック並べ』量販店チラシ病",
+      "symptom": "高級プロダクトを色温度のバラついた切り抜き写真で均等配置し、世界観や所有体験の情緒を完全に失う。",
+      "fix_recipe": "DT-PRO-033"
+    },
+    {
+      "id": "DAP-035",
+      "name": "『文字と人物が接触・マイクロコピー不在・根拠なし』空回りB2B LP病",
+      "symptom": "法人向けFVで人物写真とコピーが被り、CTAの心理ハードルを下げる補助文言も直下のNo.1根拠も欠落している。",
+      "fix_recipe": "DT-PRO-034"
+    },
+    {
+      "id": "DAP-036",
+      "name": "『高級食品写真の上に赤帯＋特大割引文字をベタ置き』安売りスーパー病",
+      "symptom": "シズル感と造形美が命のパッケージ・食品写真の上に派手な文字やボタンを直接載せ、高級感を一瞬で破壊する。",
+      "fix_recipe": "DT-PRO-035"
+    },
+    {
+      "id": "DAP-037",
+      "name": "『サンセリフ＋水平直線区切り一辺倒』無感情テックページ病",
+      "symptom": "アプリやブランドの物語を語る場面でも画一的なサンセリフと水平線区切りしか使わず、記憶に残る手触りが生まれない。",
+      "fix_recipe": "DT-PRO-036"
     }
   ],
   "dissected_cases": [
@@ -2783,6 +3009,356 @@
         "grid_and_whitespace_mechanics": "上段は中央1軸の超シンプル構成、下段は4列の横帯ショーケースという上下2層分業レイアウト。",
         "signature_pro_move": "単色深海キャンバス×白ピル1点CTA×下端4枚実作例スライド横帯パレード（DT-PRO-029）。",
         "why_ai_fails_to_reproduce": "AIは制作ツールLPで抽象アイコン3列を並べてしまい、実際の出力クオリティを4テイスト並べて一撃証明する構成を作らない。"
+      }
+    },
+    {
+      "case_id": "PRO-TYP-001",
+      "title": "Pangram Pangram Foundry",
+      "url": "https://pangrampangram.com/",
+      "source_gallery": "Wave 6: Type Foundry / Poster",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "8ceef0f3fcb2e1d6",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Pangram Pangram — Free to try, High-Quality Fonts for Designers – Pangram Pangram Foundry",
+          "h1_text": "Pangram Pangram Foundry",
+          "h1_size_px": 14,
+          "h1_line_height_ratio": 1.3,
+          "h1_letter_spacing": "normal",
+          "h1_weight": "600",
+          "body_size_px": 21.7541,
+          "jump_ratio": 0.64,
+          "nav_links_in_vp": 6
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 140.3,
+          "dominant_colors": [
+            {
+              "hex": "#727577",
+              "pct": 37.4
+            },
+            {
+              "hex": "#5F466E",
+              "pct": 28.8
+            },
+            {
+              "hex": "#FBFBFB",
+              "pct": 22.9
+            },
+            {
+              "hex": "#7D7E7C",
+              "pct": 4.6
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白背景に縦積みされた大判角丸標本カードと、分度器・定規目盛り・幾何学補助線を背景に中央へ鎮座する1語のディスプレイ書体。",
+        "type_and_scale_engineering": "極小UIナビ(14px)に対し、カード中央の1語ディスプレイロゴを極端に大きく配置し、書体造形の曲線美を主役化。",
+        "color_and_surface_architecture": "カードごとに固有の渋い低彩度トーン（深紫・スレートグレー、平均輝度140.3）＋極細製図ラインで工芸的な精密さを演出。",
+        "grid_and_whitespace_mechanics": "左右均等余白の1カラム大判カード縦積み。下に次カードの上端を覗かせてスクロールを自然に誘発。",
+        "signature_pro_move": "設計製図テクスチャ（分度器・定規目盛り）×中央1語ディスプレイ標本カード（DT-PRO-030）。",
+        "why_ai_fails_to_reproduce": "AIは書体・作品紹介を平凡な白背景テキスト見本リストにしてしまい、造形の根拠となる幾何学製図背景と統合できない。"
+      }
+    },
+    {
+      "case_id": "PRO-TYP-002",
+      "title": "Studio Dumbar / DEPT",
+      "url": "https://studiodumbar.com/",
+      "source_gallery": "Wave 6: Motion Identity / Typography",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "ced2603a1699569d",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Studio Dumbar - Home",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 119.8,
+          "dominant_colors": [
+            {
+              "hex": "#E2E9EC",
+              "pct": 38.0
+            },
+            {
+              "hex": "#000000",
+              "pct": 31.5
+            },
+            {
+              "hex": "#434648",
+              "pct": 17.2
+            },
+            {
+              "hex": "#B4BABF",
+              "pct": 11.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒フルブリード空間の85%を占有する超巨大3Dメタリック彫刻モノグラム（説明文ゼロ）。",
+        "type_and_scale_engineering": "本文・見出し説明を一切排除し、右上の極小4項目ナビ(Services/About/Jobs/Contact)だけを配する極限の引き算。",
+        "color_and_surface_architecture": "純黒背景と硬質なメタリック白銀(#E2E9EC 38.0%、平均輝度119.8)の2色構成で立体反射を最大化。",
+        "grid_and_whitespace_mechanics": "中央1点フルブリード彫刻。枠線・カード・ボタンを全て捨て、作品そのものをインターフェース化。",
+        "signature_pro_move": "純黒フルブリード×85%巨大3D彫刻モノグラム×無説明ショーケース（DT-PRO-031）。",
+        "why_ai_fails_to_reproduce": "AIはポートフォリオFVに必ず『私たちは〇〇なデザイン会社です』というH1とCTAボタンを載せてしまい、作品1点勝負の胆力が出せない。"
+      }
+    },
+    {
+      "case_id": "PRO-JPB-001",
+      "title": "Takram",
+      "url": "https://www.takram.com/",
+      "source_gallery": "Wave 6: JP Design Innovation Firm",
+      "domain_category": "web_lp",
+      "png_sha256_16": "975a7dc999756dc0",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Takram",
+          "h1_text": "We’re a design innovation firm.",
+          "h1_size_px": 64,
+          "h1_line_height_ratio": 1,
+          "h1_letter_spacing": "-2.56px",
+          "h1_weight": "400",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 167.3,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 45.1
+            },
+            {
+              "hex": "#A65B77",
+              "pct": 33.0
+            },
+            {
+              "hex": "#682323",
+              "pct": 14.8
+            },
+            {
+              "hex": "#EDEAEB",
+              "pct": 6.1
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "上45%の純白(#FFFFFF 45.1%)静寂宣言と、下55%の『朱赤50%＋宇宙写真25%＋コバルト巨大文字25%』非対称3列コラージュの鮮烈な対比。",
+        "type_and_scale_engineering": "H1 64px / lh 1.0 / w:400（細身レギュラー）の1行左揃えステートメント＋極小グレーリード文で知的抑制を表現。",
+        "color_and_surface_architecture": "上段は完全無彩色（白＋黒文字）、下段の3事例だけに高彩度原色（朱赤・コバルト）を集約（平均輝度167.3）。",
+        "grid_and_whitespace_mechanics": "上45%：下55%の黄金分割。下段は50:25:25の非対称3列で、カード枠線も角丸もドロップシャドウもゼロ。",
+        "signature_pro_move": "上45%純白64px静寂宣言×下55%非対称3列原色コラージュ（DT-PRO-032）。",
+        "why_ai_fails_to_reproduce": "AIは実績3列を均等33%×3の角丸カード＋タイトル枠付きにしてしまい、50:25:25非対称＋無枠の洗練されたリズムが作れない。"
+      }
+    },
+    {
+      "case_id": "PRO-JPB-002",
+      "title": "BALMUDA",
+      "url": "https://www.balmuda.com/jp/",
+      "source_gallery": "Wave 6: JP Industrial Appliance Brand",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "6c03538f23fb1c27",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "BALMUDA（バルミューダ）公式サイト",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "body_size_px": 11,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 92.7,
+          "dominant_colors": [
+            {
+              "hex": "#572516",
+              "pct": 24.1
+            },
+            {
+              "hex": "#665748",
+              "pct": 23.8
+            },
+            {
+              "hex": "#24221E",
+              "pct": 22.1
+            },
+            {
+              "hex": "#E5DFD6",
+              "pct": 15.3
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "深いエスプレッソ茶(#572516 24.1%)の背景上に非対称に重ねられた4枚の温光プロダクト写真と、中央3行のクラシックセリフ見出し。",
+        "type_and_scale_engineering": "欧文セリフ3行縦積み（Bring / Bright / Things）＋控えめな和文サブ＋淡いグレー丸ピルCTA(詳しく)の静謐な階層。",
+        "color_and_surface_architecture": "暖色暗トーン(#572516、平均輝度92.7)と温かみのある間接照明写真の色温度を完全統一（DT-BASE-017実例）。",
+        "grid_and_whitespace_mechanics": "写真を均等グリッドに収めず、大小4枚をズラしてオーバーラップさせ中央の文字ブロックへ視線を導くエディトリアル配置。",
+        "signature_pro_move": "濃色アース背景×非対称オーバーラップ写真コラージュ×中央3行セリフ縦積み（DT-PRO-033）。",
+        "why_ai_fails_to_reproduce": "AIは家電・ブランドLPで白背景に商品切り抜きを均等配置してしまい、光の色温度統一と写真重ねの情緒演出ができない。"
+      }
+    },
+    {
+      "case_id": "PRO-JPB-003",
+      "title": "SmartHR",
+      "url": "https://smarthr.jp/",
+      "source_gallery": "Wave 6: JP Top SaaS / Corporate",
+      "domain_category": "web_lp",
+      "png_sha256_16": "d27e2038e6101a3e",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "SmartHR（スマートHR）｜労務管理クラウド7年連続シェアNo.1",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 10
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 170.7,
+          "dominant_colors": [
+            {
+              "hex": "#F7FAFB",
+              "pct": 31.7
+            },
+            {
+              "hex": "#17A7AC",
+              "pct": 31.5
+            },
+            {
+              "hex": "#2B535F",
+              "pct": 18.1
+            },
+            {
+              "hex": "#93D8D5",
+              "pct": 7.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "鮮烈なブランドティール帯の左側に『極太白2行コピー＋マイクロコピー付2連ピルCTA』、右側に実在人物3名の切り抜きを干渉ゼロで配置。",
+        "type_and_scale_engineering": "小リード＋極太白2行見出し＋黄/緑マイクロ吹き出し付き2連CTA＋直下の白帯『No.1バッジ＆UI覗き込み』の完璧なDRM視線導線。",
+        "color_and_surface_architecture": "ブランドティール＋純白(#F7FAFB 31.7%、平均輝度170.7)＋人物の濃紺スーツで、高コントラストかつ誠実な法人トーンを維持。",
+        "grid_and_whitespace_mechanics": "左55%コピー＆CTA／右45%人物切り抜き（DT-BASE-009クリアランス確保）、下段に白の信頼証明ストリップを接続。",
+        "signature_pro_move": "日本B2B SaaS王道FV：ブランド色帯×マイクロコピー付2連ピルCTA×右人物3名切り抜き（DT-PRO-034）。",
+        "why_ai_fails_to_reproduce": "AIは日本向けB2B LPで文字と人物が被ったり、CTAの心理ハードルを下げるマイクロコピー＋直下No.1根拠帯を設計し忘れる。"
+      }
+    },
+    {
+      "case_id": "PRO-PKG-002",
+      "title": "PRESS BUTTER SAND",
+      "url": "https://buttersand.com/",
+      "source_gallery": "Wave 6: JP Geometric Packaging Brand",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "9179c463d8bb2b81",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "バターサンド専門店 PRESS BUTTER SAND（プレスバターサンド）",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_letter_spacing": null,
+          "h1_weight": null,
+          "body_size_px": 17.9712,
+          "jump_ratio": null,
+          "nav_links_in_vp": 8
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 65.9,
+          "dominant_colors": [
+            {
+              "hex": "#65656E",
+              "pct": 21.5
+            },
+            {
+              "hex": "#161418",
+              "pct": 19.6
+            },
+            {
+              "hex": "#524F55",
+              "pct": 18.7
+            },
+            {
+              "hex": "#26272C",
+              "pct": 17.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "キャッチコピーを一切置かず、暗色マットスレート(#65656E 21.5%)上で鉄製プレス型と幾何学菓子を陰影ライティング1点撮りした静物写真。",
+        "type_and_scale_engineering": "FV文字ゼロ＋上端の極細枠付き4ボタンナビ(CONTACT / STORE LIST / ONLINE SHOP / MOBILE ORDER)のみ。",
+        "color_and_surface_architecture": "無彩色ダークスレート(平均輝度65.9)が焼き菓子の黄金色とクリームの白を極限まで際立たせる明度差設計。",
+        "grid_and_whitespace_mechanics": "画面中央下に重心を置き、上・左右に広大な暗色ネガティブスペースを取る建築的静物フレーミング。",
+        "signature_pro_move": "文字ゼロ・暗色マット静物1点撮り×極細1行ヘッダー（DT-PRO-035）。",
+        "why_ai_fails_to_reproduce": "AIは食品・パッケージLPに必ず『こだわりの食感！今すぐ購入』の大きな文字と赤ボタンを写真の上に重ねて世界観を壊す。"
+      }
+    },
+    {
+      "case_id": "PRO-MOB-002",
+      "title": "Arc Browser",
+      "url": "https://arc.net/",
+      "source_gallery": "Wave 6: Consumer App / Tactile UI",
+      "domain_category": "ui_product",
+      "png_sha256_16": "c4097e440ed458df",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "A farewell to Arc",
+          "h1_text": "A farewell to Arc",
+          "h1_size_px": 76,
+          "h1_line_height_ratio": 1.14,
+          "h1_letter_spacing": "-4.332px",
+          "h1_weight": "600",
+          "body_size_px": 28,
+          "jump_ratio": 2.71,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 105.2,
+          "dominant_colors": [
+            {
+              "hex": "#0B0B0B",
+              "pct": 51.4
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 29.6
+            },
+            {
+              "hex": "#1D1D1D",
+              "pct": 7.1
+            },
+            {
+              "hex": "#FAFAFA",
+              "pct": 7.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "マットチャコール(#0B0B0B 51.4%)に極薄手書きサイン群を敷き、中央76pxクラシックセリフ見出しと下端の波型断ち切り境界で純白タイムラインへ繋ぐ。",
+        "type_and_scale_engineering": "H1 76px / lh 1.14 / w:600 vs 本文28px（ジャンプ率2.71）。テック製品にあえてクラシック・セリフ体を用いて人間味と物語性を付与。",
+        "color_and_surface_architecture": "純黒寄りの暗幕(#0B0B0B 51.4%、平均輝度105.2)と下段の純白紙面の高コントラスト二層転換。",
+        "grid_and_whitespace_mechanics": "直線境界ではなく紙の波型・断ち切りディバイダーで上段（情緒・暗）と下段（年表・明）を物理的に切り替える。",
+        "signature_pro_move": "暗色手書きテクスチャ×76pxクラシックセリフ×波型紙断ち切り境界（DT-PRO-036）。",
+        "why_ai_fails_to_reproduce": "AIはテック系ページを必ずサンセリフ＋水平直線区切りにしてしまい、セリフ体×手書き極薄テクスチャ×有機的境界の情緒が作れない。"
       }
     }
   ],
