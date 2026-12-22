@@ -1,11 +1,11 @@
 {
-  "schema_version": "8.0",
+  "schema_version": "9.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22T21:02:36+09:00",
+  "updated_at": "2026-12-22T21:08:27+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v8.0: Wave 8（建築/ホテル/ファッション/美術館/音楽/商業バナー/映像/スライド/UI：無遮蔽23事例）＋独立『AI生成臭(10)＆素人NG(15)』アンチパターン大全25件を一括統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準78技法（DT-PRO-001〜078）＋アンチパターン大全104件（DAP-001〜104）＋実測83事例。",
+  "note": "v9.0【100技法達成】: Wave 9（商業バナー/映像タイトル・縦動画/DTPポスター・印刷/プレゼン・データ可視化：無遮蔽22事例）を統合。3段階AI読込プロトコル搭載。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準100技法（DT-PRO-001〜100）＋アンチパターン大全126件（DAP-001〜126）＋実測105事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -170,7 +170,13 @@
             "DT-PRO-053",
             "DT-PRO-073",
             "DT-PRO-074",
-            "DT-PRO-075"
+            "DT-PRO-075",
+            "DT-PRO-083",
+            "DT-PRO-084",
+            "DT-PRO-085",
+            "DT-PRO-086",
+            "DT-PRO-087",
+            "DT-PRO-088"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -180,7 +186,13 @@
             "DAP-054",
             "DAP-074",
             "DAP-075",
-            "DAP-076"
+            "DAP-076",
+            "DAP-109",
+            "DAP-110",
+            "DAP-111",
+            "DAP-112",
+            "DAP-113",
+            "DAP-114"
           ]
         },
         "banner": {
@@ -189,13 +201,21 @@
             "DT-PRO-012",
             "DT-PRO-013",
             "DT-PRO-071",
-            "DT-PRO-072"
+            "DT-PRO-072",
+            "DT-PRO-079",
+            "DT-PRO-080",
+            "DT-PRO-081",
+            "DT-PRO-082"
           ],
           "anti_pattern_ids": [
             "DAP-013",
             "DAP-014",
             "DAP-072",
-            "DAP-073"
+            "DAP-073",
+            "DAP-105",
+            "DAP-106",
+            "DAP-107",
+            "DAP-108"
           ]
         },
         "poster_graphic": {
@@ -216,7 +236,13 @@
             "DT-PRO-066",
             "DT-PRO-067",
             "DT-PRO-068",
-            "DT-PRO-069"
+            "DT-PRO-069",
+            "DT-PRO-089",
+            "DT-PRO-091",
+            "DT-PRO-092",
+            "DT-PRO-093",
+            "DT-PRO-094",
+            "DT-PRO-095"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -234,7 +260,13 @@
             "DAP-067",
             "DAP-068",
             "DAP-069",
-            "DAP-070"
+            "DAP-070",
+            "DAP-115",
+            "DAP-117",
+            "DAP-118",
+            "DAP-119",
+            "DAP-120",
+            "DAP-121"
           ]
         },
         "packaging_brand": {
@@ -248,7 +280,8 @@
             "DT-PRO-061",
             "DT-PRO-062",
             "DT-PRO-064",
-            "DT-PRO-065"
+            "DT-PRO-065",
+            "DT-PRO-090"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -259,7 +292,8 @@
             "DAP-062",
             "DAP-063",
             "DAP-065",
-            "DAP-066"
+            "DAP-066",
+            "DAP-116"
           ]
         },
         "slide_deck": {
@@ -269,21 +303,31 @@
             "DT-PRO-023",
             "DT-PRO-026",
             "DT-PRO-029",
-            "DT-PRO-076"
+            "DT-PRO-076",
+            "DT-PRO-096",
+            "DT-PRO-097",
+            "DT-PRO-098",
+            "DT-PRO-099",
+            "DT-PRO-100"
           ],
           "anti_pattern_ids": [
             "DAP-019",
             "DAP-024",
             "DAP-027",
             "DAP-030",
-            "DAP-077"
+            "DAP-077",
+            "DAP-122",
+            "DAP-123",
+            "DAP-124",
+            "DAP-125",
+            "DAP-126"
           ]
         }
       }
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 83
+      "total_cases": 105
     }
   },
   "pro_recipes": [
@@ -2491,6 +2535,615 @@
         "UI_Product",
         "Web_LP"
       ]
+    },
+    {
+      "id": "DT-PRO-079",
+      "name": "ファッション・ギフトバナー黄金則：雑誌表紙型センター英字＋季節トーン統一＋枠内写真コラージュ",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-105",
+      "evidence_cases": [
+        "PRO-W9-01"
+      ],
+      "core_principle": "アパレル・ギフト系バナーでは商品羅列を避け、季節トーンで統一した背景の上に雑誌表紙のようなセンター英字タイポと枠内コラージュを配して世界観でクリックさせる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-01": {
+            "dom_css": "h1=19px, lh=1.3, jump=1.58",
+            "visual_png": "lum=217.3, dom=#FAFAFA(40.8%), sha16=9542aec6fb4d2f75"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "ファッション・ギフトバナー黄金則：雑誌表紙型センター英字＋季節トーン統一＋枠内写真コラージュ",
+          "avoid_trap": "DAP-105（『アパレルバナーなのに赤文字＋黄色背景の安売りチラシ』ブランド毀損病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "Poster_Graphic",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-080",
+      "name": "旅行・セールバナー黄金則：漆黒×鮮黄ブラックフライデー対比＆価格・期間スタンプ二層整理",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-106",
+      "evidence_cases": [
+        "PRO-W9-04"
+      ],
+      "core_principle": "大型セール・旅行バナーでは漆黒(#111)と鮮黄・朱赤の極端な明度対比を使い、『企画名（大）』と『期間・割引率（丸/矩形スタンプ）』の2層だけに絞って瞬時に行動喚起する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-04": {
+            "dom_css": "h1=19px, lh=1.3, jump=1.58",
+            "visual_png": "lum=214.8, dom=#FAFAFA(40.5%), sha16=d937f0dbfe51d6f8"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "旅行・セールバナー黄金則：漆黒×鮮黄ブラックフライデー対比＆価格・期間スタンプ二層整理",
+          "avoid_trap": "DAP-106（『セールバナーに条件・注意事項を8ptで6行詰め込む』読解放棄バナー病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "YouTube_Thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-081",
+      "name": "日本商用バナー4大構図（黒帯×大文字／商品アップ×丸バッジ／縦青帯／イラスト×高彩度）",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-107",
+      "evidence_cases": [
+        "PRO-W9-07"
+      ],
+      "core_principle": "日本の実戦商用バナーは目的別に『①黒ベタ帯×白極太文字（家電・機能）②商品寄り×高彩度丸バッジ（食品・EC）③縦長青/紺帯（教育・法人）④シンプルイラスト×高彩度単色（サービス）』の4型から選ぶ。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-07": {
+            "dom_css": "h1=11px, lh=1.33, jump=0.85",
+            "visual_png": "lum=207.6, dom=#F8EFEB(39.9%), sha16=ab99bbd7a509dc29"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "日本商用バナー4大構図（黒帯×大文字／商品アップ×丸バッジ／縦青帯／イラスト×高彩度）",
+          "avoid_trap": "DAP-107（『商材ジャンルを無視して全部同じ淡色おしゃれ風バナー』CTR壊滅病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-082",
+      "name": "広告アワード検索ハブ：暗色全面広告スチール×中央単一検索バー×アイコン6種タブ",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-108",
+      "evidence_cases": [
+        "PRO-W9-09"
+      ],
+      "core_principle": "クリエイティブ検索ハブでは暗色全面スチール(#262828, lum 73.1)の中央に単一検索バーと6種アイコンタブだけを浮かせ、一撃で目的ジャンルへ到達させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-09": {
+            "dom_css": "h1=34px, lh=1.25, jump=1.7",
+            "visual_png": "lum=73.1, dom=#262828(23.8%), sha16=129263f3769f725c"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "広告アワード検索ハブ：暗色全面広告スチール×中央単一検索バー×アイコン6種タブ",
+          "avoid_trap": "DAP-108（『ギャラリーサイトなのに左サイドバーにチェックボックス30個並べる』検索迷子病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-083",
+      "name": "映像タイトルシーケンス3×3コンタクトシート型：暗色スレート上段に9コマ連続スチール",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-109",
+      "evidence_cases": [
+        "PRO-W9-11"
+      ],
+      "core_principle": "映像作品・MV・映画タイトルの紹介では静止画1枚に頼らず、暗色スレート(#303338, lum 74.3)上に3×3の9コマ連続コンタクトシートを並べて時間軸と色彩設計を一瞬で見せる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-11": {
+            "dom_css": "h1=42px, lh=1, jump=2.47",
+            "visual_png": "lum=74.3, dom=#303338(41.4%), sha16=69762f1162780afa"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "映像タイトルシーケンス3×3コンタクトシート型：暗色スレート上段に9コマ連続スチール",
+          "avoid_trap": "DAP-109（『映像作品紹介なのに暗い1フレームだけ置いて良さが伝わらない』静止画ミス病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Telop",
+        "Poster_Graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-084",
+      "name": "映像制作プロUI王道：深紫暗黒(#151023)×左80px(jump 4.44)極太白見出し×右実サムネグリッドUI",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-110",
+      "evidence_cases": [
+        "PRO-W9-12"
+      ],
+      "core_principle": "映像レビュー・制作ツールのFVでは、深紫暗黒(#151023, lum 38.5)の左に80px極太白見出し(jump 4.44)＋白ピルCTA、右に実際の映像サムネ管理UIを並べてプロ現場の即戦力感を演出する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-12": {
+            "dom_css": "h1=80px, lh=1.04, jump=4.44",
+            "visual_png": "lum=38.5, dom=#151023(23.7%), sha16=01bf14dfc94ee2f2"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "映像制作プロUI王道：深紫暗黒(#151023)×左80px(jump 4.44)極太白見出し×右実サムネグリッドUI",
+          "avoid_trap": "DAP-110（『映像ツールなのに白背景＋ポップイラスト』プロ現場不信病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-085",
+      "name": "純白88%余白×80px中央極太2行モーション宣言×紫ピル1点CTA×下部モノクロ企業ロゴ帯",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-111",
+      "evidence_cases": [
+        "PRO-W9-13"
+      ],
+      "core_principle": "モーションデザインツールでは画面の87.8%を純白(#FFFFFF, lum 245.0)で解放し、中央に80px極太2行見出し＋紫ピルCTA1点＋下部モノクロロゴ帯だけを置く超明快ミニマル構成。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-13": {
+            "dom_css": "h1=80px, lh=0.9, jump=None",
+            "visual_png": "lum=245.0, dom=#FFFFFF(87.8%), sha16=a50c997162955884"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白88%余白×80px中央極太2行モーション宣言×紫ピル1点CTA×下部モノクロ企業ロゴ帯",
+          "avoid_trap": "DAP-111（『モーションツールなのに最初から全画面で重いアニメーションを暴走させる』酔いLP病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-086",
+      "name": "漆黒空間×斜め浮遊絵コンテ/映像ボード×中央52px白見出し＋純白1点ピルCTA",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-112",
+      "evidence_cases": [
+        "PRO-W9-15"
+      ],
+      "core_principle": "生成AI映像・企画ツールでは漆黒(#111111, lum 59.8)の背景に斜めパースの絵コンテ/映像ボードを薄く浮遊させ、中央に52px白見出しと純白1点ピルCTAだけを据えて創作意欲を刺激する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-15": {
+            "dom_css": "h1=52px, lh=1.2, jump=2.36",
+            "visual_png": "lum=59.8, dom=#111111(41.5%), sha16=50a1c71f56e4ddb6"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "漆黒空間×斜め浮遊絵コンテ/映像ボード×中央52px白見出し＋純白1点ピルCTA",
+          "avoid_trap": "DAP-112（『AI映像ツールなのにプロンプト文字例だけ並べて映像ボードを見せない』退屈AI病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "UI_Product",
+        "Video_Telop"
+      ]
+    },
+    {
+      "id": "DT-PRO-087",
+      "name": "淡ラベンダー白空間×中央72px(jump 4.5)日本語2色グラデ見出し×シアン1点CTA",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-113",
+      "evidence_cases": [
+        "PRO-W9-17"
+      ],
+      "core_principle": "一般クリエイター向け動画編集ツールでは淡ラベンダー白(#F2ECFC, lum 232.6)の中央に72px日本語見出し(jump 4.5)を置き、キーワード1語だけシアン青で色分け＋シアン1点CTAで親しみと明快さを両立する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-17": {
+            "dom_css": "h1=72px, lh=1.1, jump=4.5",
+            "visual_png": "lum=232.6, dom=#F2ECFC(31.4%), sha16=865a62b57f45a7a2"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "淡ラベンダー白空間×中央72px(jump 4.5)日本語2色グラデ見出し×シアン1点CTA",
+          "avoid_trap": "DAP-113（『日本語見出しの単語ごとに5色バラバラに色変えする』信号機見出し病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Web_LP",
+        "Video_Telop"
+      ]
+    },
+    {
+      "id": "DT-PRO-088",
+      "name": "AI動画ツール王道：純白上段60px中央見出し＋下端3列9:16縦動画ポートレート実作例並置",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-114",
+      "evidence_cases": [
+        "PRO-W9-18"
+      ],
+      "core_principle": "縦動画・SNS動画ツールのFVでは、純白上段に60px中央見出し＋青ピルCTAを置き、下端に9:16縦動画の人物ポートレート実作例（字幕・SFXタグ付き）を3列並べてスマホ時代の用途を一撃証明する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-18": {
+            "dom_css": "h1=60px, lh=1, jump=None",
+            "visual_png": "lum=207.2, dom=#FBFBFB(39.8%), sha16=c73f6fad20c54dde"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "AI動画ツール王道：純白上段60px中央見出し＋下端3列9:16縦動画ポートレート実作例並置",
+          "avoid_trap": "DAP-114（『縦動画ツールなのに横長16:9枠しか見せない』媒体ズレFV病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Web_LP",
+        "Video_Telop"
+      ]
+    },
+    {
+      "id": "DT-PRO-089",
+      "name": "ポスターの壁モザイク型：極限密度の多色タイポポスタータイル群×中央1点高彩度ブルーピルCTA",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-115",
+      "evidence_cases": [
+        "PRO-W9-19"
+      ],
+      "core_principle": "ポスター・グラフィックアーカイブでは画面全面を多色タイポポスターの超高密度モザイクで埋め尽くし、中央に1点だけ高彩度ブルーピルCTAを浮かせて圧倒的な物量と審美眼を示す。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-19": {
+            "dom_css": "h1=22px, lh=1.11, jump=1.29",
+            "visual_png": "lum=173.7, dom=#5E4958(19.6%), sha16=1f9e717d41c2dd01"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "ポスターの壁モザイク型：極限密度の多色タイポポスタータイル群×中央1点高彩度ブルーピルCTA",
+          "avoid_trap": "DAP-115（『ポスターギャラリーなのに余白だらけで2枚しか見えない』物量不足病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-090",
+      "name": "ブランド評価メディア2分割型：左50%大判特集ケース×右50%の2×2ブランド記号タイルグリッド",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-116",
+      "evidence_cases": [
+        "PRO-W9-20"
+      ],
+      "core_principle": "ブランディング・VI紹介では左50%に1件の大判主役ロゴ＋詳細解説、右50%に2×2の異色ブランド記号タイルを配置し、『深掘り』と『一覧性』を1画面で同時達成する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-20": {
+            "dom_css": "h1=43.1386px, lh=1.2, jump=2.21",
+            "visual_png": "lum=159.1, dom=#FFFFFF(31.3%), sha16=a09db33daf2a03e6"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "ブランド評価メディア2分割型：左50%大判特集ケース×右50%の2×2ブランド記号タイルグリッド",
+          "avoid_trap": "DAP-116（『VI実績を全部同じ小サイズサムネで均一に並べる』強弱ゼロポートフォリオ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-091",
+      "name": "全面紙面マクロ接写×中央68px白文字1点（編集デザイン＆印刷物ポートフォリオ王道）",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-117",
+      "evidence_cases": [
+        "PRO-W9-21"
+      ],
+      "core_principle": "印刷物・装丁・DTP案件のWeb展示では平面PDFを貼らず、紙の質感と組版が伝わる斜めマクロ接写を全面に敷き、中央に68px白文字1点だけを乗せてモノとしての実在感を伝える。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-21": {
+            "dom_css": "h1=67.968px, lh=1, jump=None",
+            "visual_png": "lum=86.4, dom=#0A0808(25.5%), sha16=4048b87c833a31e8"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "全面紙面マクロ接写×中央68px白文字1点（編集デザイン＆印刷物ポートフォリオ王道）",
+          "avoid_trap": "DAP-117（『DTP・印刷実績を味気ない平面JPGで白背景に貼るだけ』紙質感ゼロ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Packaging_Brand",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-092",
+      "name": "書体実例アーカイバ型：極小上部ヘッダー×4列均等正方形タイポ実作例＋直下に使用書体名明記",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-118",
+      "evidence_cases": [
+        "PRO-W9-23"
+      ],
+      "core_principle": "タイポグラフィ資料・事例集では上端ヘッダーを極小に抑え、4列均等正方形のタイポ実作例の下に使用書体名（Roboto Mono / Die Grotesk等）を即座に並列明記する実用アーカイブ設計。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-23": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=194.1, dom=#FFFFFF(48.0%), sha16=fecf3e6d4402aaf5"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "書体実例アーカイバ型：極小上部ヘッダー×4列均等正方形タイポ実作例＋直下に使用書体名明記",
+          "avoid_trap": "DAP-118（『作例だけ並べて使用フォントもサイズも書いていない』学びゼロギャラリー病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "UI_Product"
+      ]
+    },
+    {
+      "id": "DT-PRO-093",
+      "name": "温灰ベージュ(#E6DDDE 57%)×中央クラシックセリフ題字×2列大型タイポ作例カード",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-119",
+      "evidence_cases": [
+        "PRO-W9-24"
+      ],
+      "core_principle": "書体・エディトリアルキュレーションでは純白を避けて温灰ベージュ(#E6DDDE 56.9%)を紙面色に選び、中央に上品な白セリフ題字＋2列大型作例カード（下部に使用フォント名）を配する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-24": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=201.3, dom=#E6DDDE(56.9%), sha16=8123103544ec3d0a"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "温灰ベージュ(#E6DDDE 57%)×中央クラシックセリフ題字×2列大型タイポ作例カード",
+          "avoid_trap": "DAP-119（『タイポ専門サイトなのに冷たい純白＋青リンクだらけ』書体愛ゼロ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-094",
+      "name": "デザイン年鑑アワード型：漆黒(#171717)×見開き実書籍モックアップ左配置×右側簡潔解説",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-120",
+      "evidence_cases": [
+        "PRO-W9-27"
+      ],
+      "core_principle": "権威あるデザイン賞・年鑑ページでは漆黒(#171717 45.1%, lum 67.2)の中に開いた実書籍モックアップを左配置し、右側に簡潔な解説と極細枠ボタンだけを置く重厚な構成にする。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-27": {
+            "dom_css": "h1=34px, lh=1.17, jump=1.55",
+            "visual_png": "lum=67.2, dom=#171717(45.1%), sha16=b3e8d49afb4659d3"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "デザイン年鑑アワード型：漆黒(#171717)×見開き実書籍モックアップ左配置×右側簡潔解説",
+          "avoid_trap": "DAP-120（『アワード告知なのに派手な金ぴかグラデ＋星エフェクト』成金バナー病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-095",
+      "name": "前衛出版エディトリアル：斜め見開き書籍写真×朱赤ニュース帯×下部大判セリフ・ステートメント",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-121",
+      "evidence_cases": [
+        "PRO-W9-28"
+      ],
+      "core_principle": "インディペンデント出版・アートブックでは、上部を斜め俯瞰の書籍写真と朱赤ニュース帯で切り裂き、下部を純白背景＋大きめクラシックセリフの宣言文で締める力強い二層構成にする。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-28": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=146.4, dom=#6A6E7D(23.4%), sha16=d0564f983de4e41a"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "前衛出版エディトリアル：斜め見開き書籍写真×朱赤ニュース帯×下部大判セリフ・ステートメント",
+          "avoid_trap": "DAP-121（『アート系出版なのにECテンプレートそのままの商品グリッド』個性喪失病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Packaging_Brand",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-096",
+      "name": "次世代プレゼンツール王道：淡グレー(#F3F3F3)×左54px(jump 3.38)見出し×右ラジアル展開スライドUI",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-122",
+      "evidence_cases": [
+        "PRO-W9-29"
+      ],
+      "core_principle": "モダンなプレゼンツールFVでは、清潔な淡グレー(#F3F3F3 46.5%)の左に54px(jump 3.38)の簡潔な見出し＋黒ピルCTA、右にスライド部品が放射状に広がるビジュアルUIを配して『構造化スピード』を伝える。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-29": {
+            "dom_css": "h1=54px, lh=1.05, jump=3.38",
+            "visual_png": "lum=237.0, dom=#F3F3F3(46.5%), sha16=6c86395ca8a368e7"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "次世代プレゼンツール王道：淡グレー(#F3F3F3)×左54px(jump 3.38)見出し×右ラジアル展開スライドUI",
+          "avoid_trap": "DAP-122（『スライドツールなのに古いパワポ風の箇条書き画面をそのまま貼る』時代遅れ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-097",
+      "name": "ピッチデック制作LP王道：純白76%×左48px見出し＋3行実績数値＋青CTA×右人物＆スライド重ね",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-123",
+      "evidence_cases": [
+        "PRO-W9-30"
+      ],
+      "core_principle": "資金調達・営業ピッチ資料サービスでは、純白(#FFFFFF 75.7%)の左に48px見出し＋チェック付き3行の圧倒的実績数値($400M+等)＋青ピルCTA、右に実在人物と完成スライドを重ねて信頼と成果を直結させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-30": {
+            "dom_css": "h1=48px, lh=1, jump=3",
+            "visual_png": "lum=238.0, dom=#FFFFFF(75.7%), sha16=0af70c44edb3305f"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "ピッチデック制作LP王道：純白76%×左48px見出し＋3行実績数値＋青CTA×右人物＆スライド重ね",
+          "avoid_trap": "DAP-123（『B2B資料サービスなのに実績数字も担当者顔も見せない』信頼欠如LP病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-098",
+      "name": "データ可視化ダーク王道：深紺(#101828)×左大文字見出し×下端3列実チャートカード",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-124",
+      "evidence_cases": [
+        "PRO-W9-33"
+      ],
+      "core_principle": "データ分析・BI・インフォグラフィック系では深紺(#101828, lum 89.7)に明快な白見出しを置き、下端から純白カードの高度な実チャート（サンバースト・時系列グラフ）を3列覗かせて分析力を証明する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-33": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=89.7, dom=#101828(31.9%), sha16=a9031f9b24896c8e"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "データ可視化ダーク王道：深紺(#101828)×左大文字見出し×下端3列実チャートカード",
+          "avoid_trap": "DAP-124（『データツールなのに意味のないダミー円グラフ1個だけ』説得力ゼロ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-099",
+      "name": "インフォグラフィック王道：白地＋中央ピンク〜橙グラデ告知帯×下端3列高密度データアートサムネ",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-125",
+      "evidence_cases": [
+        "PRO-W9-34"
+      ],
+      "core_principle": "データストーリーテリング系では上段を純白ステートメント、中段を鮮やかなピンク〜橙グラデ告知帯で区切り、下端に黒背景の高密度データアート3列を並べて『美しさと知性』を一瞬で伝える。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-34": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=174.4, dom=#F9F9F9(36.2%), sha16=788d13270c791c36"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "インフォグラフィック王道：白地＋中央ピンク〜橙グラデ告知帯×下端3列高密度データアートサムネ",
+          "avoid_trap": "DAP-125（『インフォグラフィック紹介なのに表計算のスクリーンショットだけ』退屈データ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-100",
+      "name": "スライド共有プラットフォーム王道：左60%実スライド16:9大判プレビュー×右40%の42px和文宣言＋青CTA",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 9 特化領域実測）",
+      "paired_anti_pattern": "DAP-126",
+      "evidence_cases": [
+        "PRO-W9-35"
+      ],
+      "core_principle": "登壇スライド・資料公開のFVでは、左60%に美しい16:9実スライドの大判プレビューを堂々と据え、右40%に42px和文宣言＋青ピルCTAを置く左右60:40分割で『完成物の美しさ』を主役にする。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W9-35": {
+            "dom_css": "h1=42px, lh=1.05, jump=2.63",
+            "visual_png": "lum=209.9, dom=#FFFFFF(41.7%), sha16=e5aa21b9b5e30e18"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "スライド共有プラットフォーム王道：左60%実スライド16:9大判プレビュー×右40%の42px和文宣言＋青CTA",
+          "avoid_trap": "DAP-126（『スライド共有サイトなのに文字説明ばかりでスライドが極小サムネ』主客転倒病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Web_LP",
+        "UI_Product"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -3165,6 +3818,160 @@
       "name": "【素人NG】検品ゼロの自己申告納品（誤字・曜日矛盾・リンク切れ・320px横はみ出し放置）",
       "symptom": "PC代表幅の見た目だけ確認して納品し、スマホ横スクロールやダミーテキスト残存・日付曜日矛盾を本番で露呈する（DT-BASE-016/020/021違反）。",
       "fix_recipe": "DT-PRO-021"
+    },
+    {
+      "id": "DAP-105",
+      "anti_pattern_type": "paired_pro",
+      "name": "『アパレルバナーなのに赤文字＋黄色背景の安売りチラシ』ブランド毀損病",
+      "symptom": "ファッション訴求なのに家電量販店のような原色ポップ文字を使い、憧れを壊す。",
+      "fix_recipe": "DT-PRO-079"
+    },
+    {
+      "id": "DAP-106",
+      "anti_pattern_type": "paired_pro",
+      "name": "『セールバナーに条件・注意事項を8ptで6行詰め込む』読解放棄バナー病",
+      "symptom": "特売情報を全部1枚に詰め込みすぎて肝心の割引率と期間が埋もれる。",
+      "fix_recipe": "DT-PRO-080"
+    },
+    {
+      "id": "DAP-107",
+      "anti_pattern_type": "paired_pro",
+      "name": "『商材ジャンルを無視して全部同じ淡色おしゃれ風バナー』CTR壊滅病",
+      "symptom": "商材特性（機能/シズル/信頼/親しみ）に合わない画一的なトンマナでクリック率を落とす。",
+      "fix_recipe": "DT-PRO-081"
+    },
+    {
+      "id": "DAP-108",
+      "anti_pattern_type": "paired_pro",
+      "name": "『ギャラリーサイトなのに左サイドバーにチェックボックス30個並べる』検索迷子病",
+      "symptom": "初見のFVを複雑な絞り込みフォームで埋め尽くし、ビジュアルの魅力を潰す。",
+      "fix_recipe": "DT-PRO-082"
+    },
+    {
+      "id": "DAP-109",
+      "anti_pattern_type": "paired_pro",
+      "name": "『映像作品紹介なのに暗い1フレームだけ置いて良さが伝わらない』静止画ミス病",
+      "symptom": "動きとカット構成が命の映像を1枚絵だけで紹介し、演出の幅が伝わらない。",
+      "fix_recipe": "DT-PRO-083"
+    },
+    {
+      "id": "DAP-110",
+      "anti_pattern_type": "paired_pro",
+      "name": "『映像ツールなのに白背景＋ポップイラスト』プロ現場不信病",
+      "symptom": "映像編集者向けツールを明るい汎用ビジネス風にしてしまい、現場の暗室感覚と乖離する。",
+      "fix_recipe": "DT-PRO-084"
+    },
+    {
+      "id": "DAP-111",
+      "anti_pattern_type": "paired_pro",
+      "name": "『モーションツールなのに最初から全画面で重いアニメーションを暴走させる』酔いLP病",
+      "symptom": "動きを見せたいあまりFV全体を派手に動かしすぎて文字が読めず、ページも重くなる。",
+      "fix_recipe": "DT-PRO-085"
+    },
+    {
+      "id": "DAP-112",
+      "anti_pattern_type": "paired_pro",
+      "name": "『AI映像ツールなのにプロンプト文字例だけ並べて映像ボードを見せない』退屈AI病",
+      "symptom": "テキスト入力欄だけを大きく見せてしまい、映像生成のビジュアルワクワク感が消える。",
+      "fix_recipe": "DT-PRO-086"
+    },
+    {
+      "id": "DAP-113",
+      "anti_pattern_type": "paired_pro",
+      "name": "『日本語見出しの単語ごとに5色バラバラに色変えする』信号機見出し病",
+      "symptom": "強調したい言葉を増やしすぎて1文に3色以上混ぜ、主役キーワードがぼやける。",
+      "fix_recipe": "DT-PRO-087"
+    },
+    {
+      "id": "DAP-114",
+      "anti_pattern_type": "paired_pro",
+      "name": "『縦動画ツールなのに横長16:9枠しか見せない』媒体ズレFV病",
+      "symptom": "Shorts/TikTok/Reels用途なのに横動画モックアップしか出さず、ターゲットに刺さらない。",
+      "fix_recipe": "DT-PRO-088"
+    },
+    {
+      "id": "DAP-115",
+      "anti_pattern_type": "paired_pro",
+      "name": "『ポスターギャラリーなのに余白だらけで2枚しか見えない』物量不足病",
+      "symptom": "視覚的な豊かさが魅力のアーカイブで1画面の表示点数を絞りすぎて退屈になる。",
+      "fix_recipe": "DT-PRO-089"
+    },
+    {
+      "id": "DAP-116",
+      "anti_pattern_type": "paired_pro",
+      "name": "『VI実績を全部同じ小サイズサムネで均一に並べる』強弱ゼロポートフォリオ病",
+      "symptom": "代表作とその他を同じサイズで並べてしまい、最初に見てほしい看板案件が埋もれる。",
+      "fix_recipe": "DT-PRO-090"
+    },
+    {
+      "id": "DAP-117",
+      "anti_pattern_type": "paired_pro",
+      "name": "『DTP・印刷実績を味気ない平面JPGで白背景に貼るだけ』紙質感ゼロ病",
+      "symptom": "印刷物ならではの紙の手触り・厚み・インキの乗りを平面データ貼付で完全に殺す。",
+      "fix_recipe": "DT-PRO-091"
+    },
+    {
+      "id": "DAP-118",
+      "anti_pattern_type": "paired_pro",
+      "name": "『作例だけ並べて使用フォントもサイズも書いていない』学びゼロギャラリー病",
+      "symptom": "綺麗な画像を並べるだけで再現に必要な書体・パラメータ情報を添えない。",
+      "fix_recipe": "DT-PRO-092"
+    },
+    {
+      "id": "DAP-119",
+      "anti_pattern_type": "paired_pro",
+      "name": "『タイポ専門サイトなのに冷たい純白＋青リンクだらけ』書体愛ゼロ病",
+      "symptom": "文字の美しさを語る場で無個性なデフォルトWebスタイルを使ってしまう。",
+      "fix_recipe": "DT-PRO-093"
+    },
+    {
+      "id": "DAP-120",
+      "anti_pattern_type": "paired_pro",
+      "name": "『アワード告知なのに派手な金ぴかグラデ＋星エフェクト』成金バナー病",
+      "symptom": "権威を出そうとして安っぽいゴールドグラデや光彩エフェクトを盛って逆効果になる。",
+      "fix_recipe": "DT-PRO-094"
+    },
+    {
+      "id": "DAP-121",
+      "anti_pattern_type": "paired_pro",
+      "name": "『アート系出版なのにECテンプレートそのままの商品グリッド』個性喪失病",
+      "symptom": "独自の編集思想があるのに標準ショッピングカート型レイアウトに押し込めてしまう。",
+      "fix_recipe": "DT-PRO-095"
+    },
+    {
+      "id": "DAP-122",
+      "anti_pattern_type": "paired_pro",
+      "name": "『スライドツールなのに古いパワポ風の箇条書き画面をそのまま貼る』時代遅れ病",
+      "symptom": "洗練された出力イメージを見せず、野暮ったい旧式スライド編集画面を出してしまう。",
+      "fix_recipe": "DT-PRO-096"
+    },
+    {
+      "id": "DAP-123",
+      "anti_pattern_type": "paired_pro",
+      "name": "『B2B資料サービスなのに実績数字も担当者顔も見せない』信頼欠如LP病",
+      "symptom": "高額・重要案件を任せる資料サービスで具体的な成果数値と人の顔を出さない。",
+      "fix_recipe": "DT-PRO-097"
+    },
+    {
+      "id": "DAP-124",
+      "anti_pattern_type": "paired_pro",
+      "name": "『データツールなのに意味のないダミー円グラフ1個だけ』説得力ゼロ病",
+      "symptom": "分析の深さを示すべき場面で初歩的な3色円グラフイラストしか置かない。",
+      "fix_recipe": "DT-PRO-098"
+    },
+    {
+      "id": "DAP-125",
+      "anti_pattern_type": "paired_pro",
+      "name": "『インフォグラフィック紹介なのに表計算のスクリーンショットだけ』退屈データ病",
+      "symptom": "視覚化の醍醐味である美しいデータアートをFVに出さず、地味な表だけを見せる。",
+      "fix_recipe": "DT-PRO-099"
+    },
+    {
+      "id": "DAP-126",
+      "anti_pattern_type": "paired_pro",
+      "name": "『スライド共有サイトなのに文字説明ばかりでスライドが極小サムネ』主客転倒病",
+      "symptom": "肝心のスライドプレビューを小さく隅に追いやり、説明文ばかりを大きく並べる。",
+      "fix_recipe": "DT-PRO-100"
     }
   ],
   "dissected_cases": [
@@ -7327,6 +8134,1084 @@
         "grid_and_whitespace_mechanics": "ナビ=8件。漆黒(#121212 38.6%)のメディアアプリUIで、曲・アルバムは『角丸正方形』、人物・アーティストは『完全な正円』と形状だけで情報種別を",
         "signature_pro_move": "漆黒メディアUI：左固定ライブラリ＋右メイン空間の『正方形ジャケット×円形アーティスト』形状意味分離（DT-PRO-078）。",
         "why_ai_fails_to_reproduce": "異なるエンティティに同じ形と比率を使い、ユーザーが一覧を直感的にスキャンできない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-01",
+      "title": "BANNER LIBRARY Fashion",
+      "url": "https://design-library.jp/category/fashion",
+      "source_gallery": "Wave 9: Targeted Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "9542aec6fb4d2f75",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "【総数2796件】ファッション・アパレルのバナーデザインまとめ！ | BANNER LIBRARY",
+          "h1_text": "ファッション・アパレルのバナーデザインまとめ",
+          "h1_size_px": 19,
+          "h1_line_height_ratio": 1.3,
+          "h1_weight": "900",
+          "body_size_px": 12,
+          "jump_ratio": 1.58,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 217.3,
+          "dominant_colors": [
+            {
+              "hex": "#FAFAFA",
+              "pct": 40.8
+            },
+            {
+              "hex": "#F6F7F9",
+              "pct": 21.8
+            },
+            {
+              "hex": "#9B8177",
+              "pct": 19.4
+            },
+            {
+              "hex": "#EBEBED",
+              "pct": 15.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BANNER LIBRARY Fashion実測: 主要色#FAFAFA(40.8%)・輝度217.3を軸にした『ファッション・ギフトバナー黄金則：雑誌表紙型センター英字＋季節トーン統一＋枠内写真コラージュ』。",
+        "type_and_scale_engineering": "H1=19px / lh=1.3 / w=900 / body=12px / jump=1.58。",
+        "color_and_surface_architecture": "#FAFAFA(40.8%) / #F6F7F9(21.8%) / #9B8177(19.4%)（平均輝度 217.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。アパレル・ギフト系バナーでは商品羅列を避け、季節トーンで統一した背景の上に雑誌表紙のようなセンター英字タイポと枠内コラージュを配して世界観でクリ",
+        "signature_pro_move": "ファッション・ギフトバナー黄金則：雑誌表紙型センター英字＋季節トーン統一＋枠内写真コラージュ（DT-PRO-079）。",
+        "why_ai_fails_to_reproduce": "ファッション訴求なのに家電量販店のような原色ポップ文字を使い、憧れを壊す。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-04",
+      "title": "BANNER LIBRARY Travel",
+      "url": "https://design-library.jp/category/travel",
+      "source_gallery": "Wave 9: Targeted Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "d937f0dbfe51d6f8",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "【総数482件】旅行・観光のバナーデザインまとめ！ | BANNER LIBRARY",
+          "h1_text": "旅行・観光のバナーデザインまとめ",
+          "h1_size_px": 19,
+          "h1_line_height_ratio": 1.3,
+          "h1_weight": "900",
+          "body_size_px": 12,
+          "jump_ratio": 1.58,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 214.8,
+          "dominant_colors": [
+            {
+              "hex": "#FAFAFA",
+              "pct": 40.5
+            },
+            {
+              "hex": "#F6F7F9",
+              "pct": 24.3
+            },
+            {
+              "hex": "#84766B",
+              "pct": 19.5
+            },
+            {
+              "hex": "#ECEEF3",
+              "pct": 11.9
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BANNER LIBRARY Travel実測: 主要色#FAFAFA(40.5%)・輝度214.8を軸にした『旅行・セールバナー黄金則：漆黒×鮮黄ブラックフライデー対比＆価格・期間スタンプ二層整理』。",
+        "type_and_scale_engineering": "H1=19px / lh=1.3 / w=900 / body=12px / jump=1.58。",
+        "color_and_surface_architecture": "#FAFAFA(40.5%) / #F6F7F9(24.3%) / #84766B(19.5%)（平均輝度 214.8）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。大型セール・旅行バナーでは漆黒(#111)と鮮黄・朱赤の極端な明度対比を使い、『企画名（大）』と『期間・割引率（丸/矩形スタンプ）』の2層だけに",
+        "signature_pro_move": "旅行・セールバナー黄金則：漆黒×鮮黄ブラックフライデー対比＆価格・期間スタンプ二層整理（DT-PRO-080）。",
+        "why_ai_fails_to_reproduce": "特売情報を全部1枚に詰め込みすぎて肝心の割引率と期間が埋もれる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-07",
+      "title": "Bannnner.com Gallery",
+      "url": "https://bannnner.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "ab99bbd7a509dc29",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "バナーデザインの参考に！選りすぐりのバナー画像だけを集めたバナーデザインギャラリー｜Bannnner.com",
+          "h1_text": "バナーデザインの参考になるバナーを一覧でまとめ",
+          "h1_size_px": 11,
+          "h1_line_height_ratio": 1.33,
+          "h1_weight": "400",
+          "body_size_px": 13,
+          "jump_ratio": 0.85,
+          "nav_links_in_vp": 3
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 207.6,
+          "dominant_colors": [
+            {
+              "hex": "#F8EFEB",
+              "pct": 39.9
+            },
+            {
+              "hex": "#65656B",
+              "pct": 21.2
+            },
+            {
+              "hex": "#FEFCFB",
+              "pct": 17.5
+            },
+            {
+              "hex": "#B6D3D2",
+              "pct": 10.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Bannnner.com Gallery実測: 主要色#F8EFEB(39.9%)・輝度207.6を軸にした『日本商用バナー4大構図（黒帯×大文字／商品アップ×丸バッジ／縦青帯／イラスト×高彩度）』。",
+        "type_and_scale_engineering": "H1=11px / lh=1.33 / w=400 / body=13px / jump=0.85。",
+        "color_and_surface_architecture": "#F8EFEB(39.9%) / #65656B(21.2%) / #FEFCFB(17.5%)（平均輝度 207.6）。",
+        "grid_and_whitespace_mechanics": "ナビ=3件。日本の実戦商用バナーは目的別に『①黒ベタ帯×白極太文字（家電・機能）②商品寄り×高彩度丸バッジ（食品・EC）③縦長青/紺帯（教育・法人）④シンプ",
+        "signature_pro_move": "日本商用バナー4大構図（黒帯×大文字／商品アップ×丸バッジ／縦青帯／イラスト×高彩度）（DT-PRO-081）。",
+        "why_ai_fails_to_reproduce": "商材特性（機能/シズル/信頼/親しみ）に合わない画一的なトンマナでクリック率を落とす。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-09",
+      "title": "AdForum Showcase",
+      "url": "https://www.adforum.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "129263f3769f725c",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "AdForum is the best in-depth global resource for insight on advertising campaigns, strategy and creativity",
+          "h1_text": "Where brands meet creativity",
+          "h1_size_px": 34,
+          "h1_line_height_ratio": 1.25,
+          "h1_weight": "700",
+          "body_size_px": 20,
+          "jump_ratio": 1.7,
+          "nav_links_in_vp": 3
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 73.1,
+          "dominant_colors": [
+            {
+              "hex": "#262828",
+              "pct": 23.8
+            },
+            {
+              "hex": "#434B53",
+              "pct": 19.1
+            },
+            {
+              "hex": "#6C6D6F",
+              "pct": 17.4
+            },
+            {
+              "hex": "#2F2F2E",
+              "pct": 16.2
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "AdForum Showcase実測: 主要色#262828(23.8%)・輝度73.1を軸にした『広告アワード検索ハブ：暗色全面広告スチール×中央単一検索バー×アイコン6種タブ』。",
+        "type_and_scale_engineering": "H1=34px / lh=1.25 / w=700 / body=20px / jump=1.7。",
+        "color_and_surface_architecture": "#262828(23.8%) / #434B53(19.1%) / #6C6D6F(17.4%)（平均輝度 73.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=3件。クリエイティブ検索ハブでは暗色全面スチール(#262828, lum 73.1)の中央に単一検索バーと6種アイコンタブだけを浮かせ、一撃で目的ジ",
+        "signature_pro_move": "広告アワード検索ハブ：暗色全面広告スチール×中央単一検索バー×アイコン6種タブ（DT-PRO-082）。",
+        "why_ai_fails_to_reproduce": "初見のFVを複雑な絞り込みフォームで埋め尽くし、ビジュアルの魅力を潰す。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-11",
+      "title": "Art of the Title",
+      "url": "https://www.artofthetitle.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "69762f1162780afa",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Art of the Title",
+          "h1_text": "Babystar (2025)",
+          "h1_size_px": 42,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "400",
+          "body_size_px": 17,
+          "jump_ratio": 2.47,
+          "nav_links_in_vp": 2
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 74.3,
+          "dominant_colors": [
+            {
+              "hex": "#303338",
+              "pct": 41.4
+            },
+            {
+              "hex": "#020508",
+              "pct": 17.3
+            },
+            {
+              "hex": "#4E4B48",
+              "pct": 15.8
+            },
+            {
+              "hex": "#C9CAC6",
+              "pct": 15.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Art of the Title実測: 主要色#303338(41.4%)・輝度74.3を軸にした『映像タイトルシーケンス3×3コンタクトシート型：暗色スレート上段に9コマ連続スチール』。",
+        "type_and_scale_engineering": "H1=42px / lh=1 / w=400 / body=17px / jump=2.47。",
+        "color_and_surface_architecture": "#303338(41.4%) / #020508(17.3%) / #4E4B48(15.8%)（平均輝度 74.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=2件。映像作品・MV・映画タイトルの紹介では静止画1枚に頼らず、暗色スレート(#303338, lum 74.3)上に3×3の9コマ連続コンタクトシー",
+        "signature_pro_move": "映像タイトルシーケンス3×3コンタクトシート型：暗色スレート上段に9コマ連続スチール（DT-PRO-083）。",
+        "why_ai_fails_to_reproduce": "動きとカット構成が命の映像を1枚絵だけで紹介し、演出の幅が伝わらない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-12",
+      "title": "Frame.io",
+      "url": "https://frame.io/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "01bf14dfc94ee2f2",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Frame.io | Home",
+          "h1_text": "One platform for all your creative work.",
+          "h1_size_px": 80,
+          "h1_line_height_ratio": 1.04,
+          "h1_weight": "600",
+          "body_size_px": 18,
+          "jump_ratio": 4.44,
+          "nav_links_in_vp": 26
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 38.5,
+          "dominant_colors": [
+            {
+              "hex": "#151023",
+              "pct": 23.7
+            },
+            {
+              "hex": "#0B0715",
+              "pct": 20.3
+            },
+            {
+              "hex": "#211B33",
+              "pct": 18.7
+            },
+            {
+              "hex": "#18162D",
+              "pct": 14.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Frame.io実測: 主要色#151023(23.7%)・輝度38.5を軸にした『映像制作プロUI王道：深紫暗黒(#151023)×左80px(jump 4.44)極太白見出し×右実サムネグリッドUI』。",
+        "type_and_scale_engineering": "H1=80px / lh=1.04 / w=600 / body=18px / jump=4.44。",
+        "color_and_surface_architecture": "#151023(23.7%) / #0B0715(20.3%) / #211B33(18.7%)（平均輝度 38.5）。",
+        "grid_and_whitespace_mechanics": "ナビ=26件。映像レビュー・制作ツールのFVでは、深紫暗黒(#151023, lum 38.5)の左に80px極太白見出し(jump 4.44)＋白ピルCTA",
+        "signature_pro_move": "映像制作プロUI王道：深紫暗黒(#151023)×左80px(jump 4.44)極太白見出し×右実サムネグリッドUI（DT-PRO-084）。",
+        "why_ai_fails_to_reproduce": "映像編集者向けツールを明るい汎用ビジネス風にしてしまい、現場の暗室感覚と乖離する。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-13",
+      "title": "Jitter Motion",
+      "url": "https://jitter.video/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "a50c997162955884",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Jitter · A fast and simple motion design tool on the web",
+          "h1_text": "Design in motion.Now with AI.",
+          "h1_size_px": 80,
+          "h1_line_height_ratio": 0.9,
+          "h1_weight": "800",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 12
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 245.0,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 87.8
+            },
+            {
+              "hex": "#A59BBB",
+              "pct": 3.3
+            },
+            {
+              "hex": "#FBFBFB",
+              "pct": 2.9
+            },
+            {
+              "hex": "#39373D",
+              "pct": 2.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Jitter Motion実測: 主要色#FFFFFF(87.8%)・輝度245.0を軸にした『純白88%余白×80px中央極太2行モーション宣言×紫ピル1点CTA×下部モノクロ企業ロゴ帯』。",
+        "type_and_scale_engineering": "H1=80px / lh=0.9 / w=800 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(87.8%) / #A59BBB(3.3%) / #FBFBFB(2.9%)（平均輝度 245.0）。",
+        "grid_and_whitespace_mechanics": "ナビ=12件。モーションデザインツールでは画面の87.8%を純白(#FFFFFF, lum 245.0)で解放し、中央に80px極太2行見出し＋紫ピルCTA1",
+        "signature_pro_move": "純白88%余白×80px中央極太2行モーション宣言×紫ピル1点CTA×下部モノクロ企業ロゴ帯（DT-PRO-085）。",
+        "why_ai_fails_to_reproduce": "動きを見せたいあまりFV全体を派手に動かしすぎて文字が読めず、ページも重くなる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-15",
+      "title": "Luma Labs",
+      "url": "https://lumalabs.ai/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "50a1c71f56e4ddb6",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Luma | AI Agents for Creative Work",
+          "h1_text": "Luma is your creative partner",
+          "h1_size_px": 52,
+          "h1_line_height_ratio": 1.2,
+          "h1_weight": "500",
+          "body_size_px": 22,
+          "jump_ratio": 2.36,
+          "nav_links_in_vp": 16
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 59.8,
+          "dominant_colors": [
+            {
+              "hex": "#111111",
+              "pct": 41.5
+            },
+            {
+              "hex": "#3F3F3F",
+              "pct": 34.5
+            },
+            {
+              "hex": "#8A8A8A",
+              "pct": 12.2
+            },
+            {
+              "hex": "#0E0F0F",
+              "pct": 6.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Luma Labs実測: 主要色#111111(41.5%)・輝度59.8を軸にした『漆黒空間×斜め浮遊絵コンテ/映像ボード×中央52px白見出し＋純白1点ピルCTA』。",
+        "type_and_scale_engineering": "H1=52px / lh=1.2 / w=500 / body=22px / jump=2.36。",
+        "color_and_surface_architecture": "#111111(41.5%) / #3F3F3F(34.5%) / #8A8A8A(12.2%)（平均輝度 59.8）。",
+        "grid_and_whitespace_mechanics": "ナビ=16件。生成AI映像・企画ツールでは漆黒(#111111, lum 59.8)の背景に斜めパースの絵コンテ/映像ボードを薄く浮遊させ、中央に52px白見",
+        "signature_pro_move": "漆黒空間×斜め浮遊絵コンテ/映像ボード×中央52px白見出し＋純白1点ピルCTA（DT-PRO-086）。",
+        "why_ai_fails_to_reproduce": "テキスト入力欄だけを大きく見せてしまい、映像生成のビジュアルワクワク感が消える。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-17",
+      "title": "CapCut Creative",
+      "url": "https://www.capcut.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "865a62b57f45a7a2",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "CapCut AI動画エディター：高度なAIツールでのスマートなオンライン動画編集",
+          "h1_text": "誰でも使えるAIを活用した 写真\n＆動画\nエディター",
+          "h1_size_px": 72,
+          "h1_line_height_ratio": 1.1,
+          "h1_weight": "600",
+          "body_size_px": 16,
+          "jump_ratio": 4.5,
+          "nav_links_in_vp": 4
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 232.6,
+          "dominant_colors": [
+            {
+              "hex": "#F2ECFC",
+              "pct": 31.4
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 23.4
+            },
+            {
+              "hex": "#FFFAFE",
+              "pct": 14.2
+            },
+            {
+              "hex": "#F3F9FC",
+              "pct": 12.7
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "CapCut Creative実測: 主要色#F2ECFC(31.4%)・輝度232.6を軸にした『淡ラベンダー白空間×中央72px(jump 4.5)日本語2色グラデ見出し×シアン1点CTA』。",
+        "type_and_scale_engineering": "H1=72px / lh=1.1 / w=600 / body=16px / jump=4.5。",
+        "color_and_surface_architecture": "#F2ECFC(31.4%) / #FFFFFF(23.4%) / #FFFAFE(14.2%)（平均輝度 232.6）。",
+        "grid_and_whitespace_mechanics": "ナビ=4件。一般クリエイター向け動画編集ツールでは淡ラベンダー白(#F2ECFC, lum 232.6)の中央に72px日本語見出し(jump 4.5)を置",
+        "signature_pro_move": "淡ラベンダー白空間×中央72px(jump 4.5)日本語2色グラデ見出し×シアン1点CTA（DT-PRO-087）。",
+        "why_ai_fails_to_reproduce": "強調したい言葉を増やしすぎて1文に3色以上混ぜ、主役キーワードがぼやける。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-18",
+      "title": "Kling / HeyGen Video",
+      "url": "https://www.heygen.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "c73f6fad20c54dde",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "HeyGen：自分だけのアバターでAI動画を作成",
+          "h1_text": "あなたが主役のAI動画を、わずか数分で",
+          "h1_size_px": 60,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "400",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 207.2,
+          "dominant_colors": [
+            {
+              "hex": "#FBFBFB",
+              "pct": 39.8
+            },
+            {
+              "hex": "#A6CCCD",
+              "pct": 23.8
+            },
+            {
+              "hex": "#94847F",
+              "pct": 20.8
+            },
+            {
+              "hex": "#E9F5EF",
+              "pct": 9.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Kling / HeyGen Video実測: 主要色#FBFBFB(39.8%)・輝度207.2を軸にした『AI動画ツール王道：純白上段60px中央見出し＋下端3列9:16縦動画ポートレート実作例並置』。",
+        "type_and_scale_engineering": "H1=60px / lh=1 / w=400 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FBFBFB(39.8%) / #A6CCCD(23.8%) / #94847F(20.8%)（平均輝度 207.2）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。縦動画・SNS動画ツールのFVでは、純白上段に60px中央見出し＋青ピルCTAを置き、下端に9:16縦動画の人物ポートレート実作例（字幕・SFX",
+        "signature_pro_move": "AI動画ツール王道：純白上段60px中央見出し＋下端3列9:16縦動画ポートレート実作例並置（DT-PRO-088）。",
+        "why_ai_fails_to_reproduce": "Shorts/TikTok/Reels用途なのに横動画モックアップしか出さず、ターゲットに刺さらない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-19",
+      "title": "Typographic Posters",
+      "url": "https://www.typographicposters.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "1f9e717d41c2dd01",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "typo/graphic posters",
+          "h1_text": "visit > typo/graphic store",
+          "h1_size_px": 22,
+          "h1_line_height_ratio": 1.11,
+          "h1_weight": "400",
+          "body_size_px": 17,
+          "jump_ratio": 1.29,
+          "nav_links_in_vp": 1
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 173.7,
+          "dominant_colors": [
+            {
+              "hex": "#5E4958",
+              "pct": 19.6
+            },
+            {
+              "hex": "#C7A792",
+              "pct": 19.2
+            },
+            {
+              "hex": "#CCCBBA",
+              "pct": 19.0
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 17.6
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Typographic Posters実測: 主要色#5E4958(19.6%)・輝度173.7を軸にした『ポスターの壁モザイク型：極限密度の多色タイポポスタータイル群×中央1点高彩度ブルーピルCTA』。",
+        "type_and_scale_engineering": "H1=22px / lh=1.11 / w=400 / body=17px / jump=1.29。",
+        "color_and_surface_architecture": "#5E4958(19.6%) / #C7A792(19.2%) / #CCCBBA(19.0%)（平均輝度 173.7）。",
+        "grid_and_whitespace_mechanics": "ナビ=1件。ポスター・グラフィックアーカイブでは画面全面を多色タイポポスターの超高密度モザイクで埋め尽くし、中央に1点だけ高彩度ブルーピルCTAを浮かせて圧",
+        "signature_pro_move": "ポスターの壁モザイク型：極限密度の多色タイポポスタータイル群×中央1点高彩度ブルーピルCTA（DT-PRO-089）。",
+        "why_ai_fails_to_reproduce": "視覚的な豊かさが魅力のアーカイブで1画面の表示点数を絞りすぎて退屈になる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-20",
+      "title": "BP&O Brand Identity",
+      "url": "https://bpando.org/",
+      "source_gallery": "Wave 9: Targeted Benchmark (packaging_brand)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "a09db33daf2a03e6",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "BP&O - Branding, Packaging and Opinion",
+          "h1_text": "Latest",
+          "h1_size_px": 43.1386,
+          "h1_line_height_ratio": 1.2,
+          "h1_weight": "500",
+          "body_size_px": 19.5,
+          "jump_ratio": 2.21,
+          "nav_links_in_vp": 3
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 159.1,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 31.3
+            },
+            {
+              "hex": "#3A2629",
+              "pct": 20.0
+            },
+            {
+              "hex": "#EDECEC",
+              "pct": 16.9
+            },
+            {
+              "hex": "#8C81A1",
+              "pct": 15.2
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BP&O Brand Identity実測: 主要色#FFFFFF(31.3%)・輝度159.1を軸にした『ブランド評価メディア2分割型：左50%大判特集ケース×右50%の2×2ブランド記号タイルグリッド』。",
+        "type_and_scale_engineering": "H1=43.1386px / lh=1.2 / w=500 / body=19.5px / jump=2.21。",
+        "color_and_surface_architecture": "#FFFFFF(31.3%) / #3A2629(20.0%) / #EDECEC(16.9%)（平均輝度 159.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=3件。ブランディング・VI紹介では左50%に1件の大判主役ロゴ＋詳細解説、右50%に2×2の異色ブランド記号タイルを配置し、『深掘り』と『一覧性』を1",
+        "signature_pro_move": "ブランド評価メディア2分割型：左50%大判特集ケース×右50%の2×2ブランド記号タイルグリッド（DT-PRO-090）。",
+        "why_ai_fails_to_reproduce": "代表作とその他を同じサイズで並べてしまい、最初に見てほしい看板案件が埋もれる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-21",
+      "title": "The Brand Identity",
+      "url": "https://the-brandidentity.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "4048b87c833a31e8",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "The Brand Identity – Home of the Greatest in Graphic & Brand Design",
+          "h1_text": "Spellbook, AREA 17",
+          "h1_size_px": 67.968,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "400",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 86.4,
+          "dominant_colors": [
+            {
+              "hex": "#0A0808",
+              "pct": 25.5
+            },
+            {
+              "hex": "#6C7A69",
+              "pct": 22.0
+            },
+            {
+              "hex": "#9DA699",
+              "pct": 14.1
+            },
+            {
+              "hex": "#495948",
+              "pct": 13.7
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "The Brand Identity実測: 主要色#0A0808(25.5%)・輝度86.4を軸にした『全面紙面マクロ接写×中央68px白文字1点（編集デザイン＆印刷物ポートフォリオ王道）』。",
+        "type_and_scale_engineering": "H1=67.968px / lh=1 / w=400 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#0A0808(25.5%) / #6C7A69(22.0%) / #9DA699(14.1%)（平均輝度 86.4）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。印刷物・装丁・DTP案件のWeb展示では平面PDFを貼らず、紙の質感と組版が伝わる斜めマクロ接写を全面に敷き、中央に68px白文字1点だけを乗せ",
+        "signature_pro_move": "全面紙面マクロ接写×中央68px白文字1点（編集デザイン＆印刷物ポートフォリオ王道）（DT-PRO-091）。",
+        "why_ai_fails_to_reproduce": "印刷物ならではの紙の手触り・厚み・インキの乗りを平面データ貼付で完全に殺す。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-23",
+      "title": "Fonts In Use",
+      "url": "https://fontsinuse.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "fecf3e6d4402aaf5",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Fonts In Use - Fonts In Use",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": 10,
+          "jump_ratio": null,
+          "nav_links_in_vp": 180
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 194.1,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 48.0
+            },
+            {
+              "hex": "#3F3641",
+              "pct": 25.0
+            },
+            {
+              "hex": "#D2D1CF",
+              "pct": 14.5
+            },
+            {
+              "hex": "#FDFDFD",
+              "pct": 11.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Fonts In Use実測: 主要色#FFFFFF(48.0%)・輝度194.1を軸にした『書体実例アーカイバ型：極小上部ヘッダー×4列均等正方形タイポ実作例＋直下に使用書体名明記』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=10px / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(48.0%) / #3F3641(25.0%) / #D2D1CF(14.5%)（平均輝度 194.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=180件。タイポグラフィ資料・事例集では上端ヘッダーを極小に抑え、4列均等正方形のタイポ実作例の下に使用書体名（Roboto Mono / Die Gro",
+        "signature_pro_move": "書体実例アーカイバ型：極小上部ヘッダー×4列均等正方形タイポ実作例＋直下に使用書体名明記（DT-PRO-092）。",
+        "why_ai_fails_to_reproduce": "綺麗な画像を並べるだけで再現に必要な書体・パラメータ情報を添えない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-24",
+      "title": "Typewolf",
+      "url": "https://www.typewolf.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "8123103544ec3d0a",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "What’s Trending in Type · Typewolf",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 6
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 201.3,
+          "dominant_colors": [
+            {
+              "hex": "#E6DDDE",
+              "pct": 56.9
+            },
+            {
+              "hex": "#A99B7D",
+              "pct": 16.4
+            },
+            {
+              "hex": "#E6DDDD",
+              "pct": 9.1
+            },
+            {
+              "hex": "#F6DDC3",
+              "pct": 8.3
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Typewolf実測: 主要色#E6DDDE(56.9%)・輝度201.3を軸にした『温灰ベージュ(#E6DDDE 57%)×中央クラシックセリフ題字×2列大型タイポ作例カード』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#E6DDDE(56.9%) / #A99B7D(16.4%) / #E6DDDD(9.1%)（平均輝度 201.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=6件。書体・エディトリアルキュレーションでは純白を避けて温灰ベージュ(#E6DDDE 56.9%)を紙面色に選び、中央に上品な白セリフ題字＋2列大型作",
+        "signature_pro_move": "温灰ベージュ(#E6DDDE 57%)×中央クラシックセリフ題字×2列大型タイポ作例カード（DT-PRO-093）。",
+        "why_ai_fails_to_reproduce": "文字の美しさを語る場で無個性なデフォルトWebスタイルを使ってしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-27",
+      "title": "Graphis Posters",
+      "url": "https://graphis.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "b3e8d49afb4659d3",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Graphis International Awards & Publications",
+          "h1_text": "The 2027 Advertising Awards Winners Are Here!",
+          "h1_size_px": 34,
+          "h1_line_height_ratio": 1.17,
+          "h1_weight": "700",
+          "body_size_px": 22,
+          "jump_ratio": 1.55,
+          "nav_links_in_vp": 9
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 67.2,
+          "dominant_colors": [
+            {
+              "hex": "#171717",
+              "pct": 45.1
+            },
+            {
+              "hex": "#AEBCC4",
+              "pct": 18.4
+            },
+            {
+              "hex": "#3B3447",
+              "pct": 17.8
+            },
+            {
+              "hex": "#1A1818",
+              "pct": 9.9
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Graphis Posters実測: 主要色#171717(45.1%)・輝度67.2を軸にした『デザイン年鑑アワード型：漆黒(#171717)×見開き実書籍モックアップ左配置×右側簡潔解説』。",
+        "type_and_scale_engineering": "H1=34px / lh=1.17 / w=700 / body=22px / jump=1.55。",
+        "color_and_surface_architecture": "#171717(45.1%) / #AEBCC4(18.4%) / #3B3447(17.8%)（平均輝度 67.2）。",
+        "grid_and_whitespace_mechanics": "ナビ=9件。権威あるデザイン賞・年鑑ページでは漆黒(#171717 45.1%, lum 67.2)の中に開いた実書籍モックアップを左配置し、右側に簡潔な解",
+        "signature_pro_move": "デザイン年鑑アワード型：漆黒(#171717)×見開き実書籍モックアップ左配置×右側簡潔解説（DT-PRO-094）。",
+        "why_ai_fails_to_reproduce": "権威を出そうとして安っぽいゴールドグラデや光彩エフェクトを盛って逆効果になる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-28",
+      "title": "Slanted Publishers",
+      "url": "https://www.slanted.de/",
+      "source_gallery": "Wave 9: Targeted Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "d0564f983de4e41a",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Slanted – Typography, Graphic Design & Visual Culture",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": 14,
+          "jump_ratio": null,
+          "nav_links_in_vp": 4
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 146.4,
+          "dominant_colors": [
+            {
+              "hex": "#6A6E7D",
+              "pct": 23.4
+            },
+            {
+              "hex": "#212326",
+              "pct": 21.3
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 19.5
+            },
+            {
+              "hex": "#F4F4F4",
+              "pct": 14.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Slanted Publishers実測: 主要色#6A6E7D(23.4%)・輝度146.4を軸にした『前衛出版エディトリアル：斜め見開き書籍写真×朱赤ニュース帯×下部大判セリフ・ステートメント』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=14px / jump=None。",
+        "color_and_surface_architecture": "#6A6E7D(23.4%) / #212326(21.3%) / #FFFFFF(19.5%)（平均輝度 146.4）。",
+        "grid_and_whitespace_mechanics": "ナビ=4件。インディペンデント出版・アートブックでは、上部を斜め俯瞰の書籍写真と朱赤ニュース帯で切り裂き、下部を純白背景＋大きめクラシックセリフの宣言文で締",
+        "signature_pro_move": "前衛出版エディトリアル：斜め見開き書籍写真×朱赤ニュース帯×下部大判セリフ・ステートメント（DT-PRO-095）。",
+        "why_ai_fails_to_reproduce": "独自の編集思想があるのに標準ショッピングカート型レイアウトに押し込めてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-29",
+      "title": "Chronicle HQ",
+      "url": "https://chroniclehq.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "6c86395ca8a368e7",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Chronicle: AI Presentation Maker for Professional Slides & AI PPT",
+          "h1_text": "Credible decks \nat the speed of AI",
+          "h1_size_px": 54,
+          "h1_line_height_ratio": 1.05,
+          "h1_weight": "400",
+          "body_size_px": 16,
+          "jump_ratio": 3.38,
+          "nav_links_in_vp": 9
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 237.0,
+          "dominant_colors": [
+            {
+              "hex": "#F3F3F3",
+              "pct": 46.5
+            },
+            {
+              "hex": "#FBFBFB",
+              "pct": 17.8
+            },
+            {
+              "hex": "#DAD9D9",
+              "pct": 15.5
+            },
+            {
+              "hex": "#F3F3F2",
+              "pct": 15.3
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Chronicle HQ実測: 主要色#F3F3F3(46.5%)・輝度237.0を軸にした『次世代プレゼンツール王道：淡グレー(#F3F3F3)×左54px(jump 3.38)見出し×右ラジアル展開スライドUI』。",
+        "type_and_scale_engineering": "H1=54px / lh=1.05 / w=400 / body=16px / jump=3.38。",
+        "color_and_surface_architecture": "#F3F3F3(46.5%) / #FBFBFB(17.8%) / #DAD9D9(15.5%)（平均輝度 237.0）。",
+        "grid_and_whitespace_mechanics": "ナビ=9件。モダンなプレゼンツールFVでは、清潔な淡グレー(#F3F3F3 46.5%)の左に54px(jump 3.38)の簡潔な見出し＋黒ピルCTA、右",
+        "signature_pro_move": "次世代プレゼンツール王道：淡グレー(#F3F3F3)×左54px(jump 3.38)見出し×右ラジアル展開スライドUI（DT-PRO-096）。",
+        "why_ai_fails_to_reproduce": "洗練された出力イメージを見せず、野暮ったい旧式スライド編集画面を出してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-30",
+      "title": "Slidebean",
+      "url": "https://slidebean.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "0af70c44edb3305f",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Slidebean: AI Pitch Deck Creator + Pitch Deck Design Agency",
+          "h1_text": "Helping founders master\npitch decks & financials",
+          "h1_size_px": 48,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "600",
+          "body_size_px": 16,
+          "jump_ratio": 3,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 238.0,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 75.7
+            },
+            {
+              "hex": "#DBDFE6",
+              "pct": 8.7
+            },
+            {
+              "hex": "#83859B",
+              "pct": 8.6
+            },
+            {
+              "hex": "#FCF7FD",
+              "pct": 5.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Slidebean実測: 主要色#FFFFFF(75.7%)・輝度238.0を軸にした『ピッチデック制作LP王道：純白76%×左48px見出し＋3行実績数値＋青CTA×右人物＆スライド重ね』。",
+        "type_and_scale_engineering": "H1=48px / lh=1 / w=600 / body=16px / jump=3。",
+        "color_and_surface_architecture": "#FFFFFF(75.7%) / #DBDFE6(8.7%) / #83859B(8.6%)（平均輝度 238.0）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。資金調達・営業ピッチ資料サービスでは、純白(#FFFFFF 75.7%)の左に48px見出し＋チェック付き3行の圧倒的実績数値($400M+等)",
+        "signature_pro_move": "ピッチデック制作LP王道：純白76%×左48px見出し＋3行実績数値＋青CTA×右人物＆スライド重ね（DT-PRO-097）。",
+        "why_ai_fails_to_reproduce": "高額・重要案件を任せる資料サービスで具体的な成果数値と人の顔を出さない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-33",
+      "title": "Observable",
+      "url": "https://observablehq.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "a9031f9b24896c8e",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Observable",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": 17,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 89.7,
+          "dominant_colors": [
+            {
+              "hex": "#101828",
+              "pct": 31.9
+            },
+            {
+              "hex": "#111828",
+              "pct": 31.0
+            },
+            {
+              "hex": "#FDFEFE",
+              "pct": 26.2
+            },
+            {
+              "hex": "#848891",
+              "pct": 6.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Observable実測: 主要色#101828(31.9%)・輝度89.7を軸にした『データ可視化ダーク王道：深紺(#101828)×左大文字見出し×下端3列実チャートカード』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=17px / jump=None。",
+        "color_and_surface_architecture": "#101828(31.9%) / #111828(31.0%) / #FDFEFE(26.2%)（平均輝度 89.7）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。データ分析・BI・インフォグラフィック系では深紺(#101828, lum 89.7)に明快な白見出しを置き、下端から純白カードの高度な実チャー",
+        "signature_pro_move": "データ可視化ダーク王道：深紺(#101828)×左大文字見出し×下端3列実チャートカード（DT-PRO-098）。",
+        "why_ai_fails_to_reproduce": "分析の深さを示すべき場面で初歩的な3色円グラフイラストしか置かない。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-34",
+      "title": "Information is Beautiful",
+      "url": "https://informationisbeautiful.net/",
+      "source_gallery": "Wave 9: Targeted Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "788d13270c791c36",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Information is Beautiful",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 8
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 174.4,
+          "dominant_colors": [
+            {
+              "hex": "#F9F9F9",
+              "pct": 36.2
+            },
+            {
+              "hex": "#D39A6B",
+              "pct": 30.7
+            },
+            {
+              "hex": "#4C2835",
+              "pct": 18.8
+            },
+            {
+              "hex": "#EBE7DE",
+              "pct": 8.3
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Information is Beautiful実測: 主要色#F9F9F9(36.2%)・輝度174.4を軸にした『インフォグラフィック王道：白地＋中央ピンク〜橙グラデ告知帯×下端3列高密度データアートサムネ』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#F9F9F9(36.2%) / #D39A6B(30.7%) / #4C2835(18.8%)（平均輝度 174.4）。",
+        "grid_and_whitespace_mechanics": "ナビ=8件。データストーリーテリング系では上段を純白ステートメント、中段を鮮やかなピンク〜橙グラデ告知帯で区切り、下端に黒背景の高密度データアート3列を並べ",
+        "signature_pro_move": "インフォグラフィック王道：白地＋中央ピンク〜橙グラデ告知帯×下端3列高密度データアートサムネ（DT-PRO-099）。",
+        "why_ai_fails_to_reproduce": "視覚化の醍醐味である美しいデータアートをFVに出さず、地味な表だけを見せる。"
+      }
+    },
+    {
+      "case_id": "PRO-W9-35",
+      "title": "Speaker Deck",
+      "url": "https://speakerdeck.com/",
+      "source_gallery": "Wave 9: Targeted Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "e5aa21b9b5e30e18",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Speaker Deck | プレゼンテーションをオンラインで簡単に共有",
+          "h1_text": "プレゼンテーションを\n美しく、どこにでも共有",
+          "h1_size_px": 42,
+          "h1_line_height_ratio": 1.05,
+          "h1_weight": "700",
+          "body_size_px": 16,
+          "jump_ratio": 2.63,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 209.9,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 41.7
+            },
+            {
+              "hex": "#F9FAFB",
+              "pct": 27.2
+            },
+            {
+              "hex": "#2B5680",
+              "pct": 23.5
+            },
+            {
+              "hex": "#A6BACA",
+              "pct": 4.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Speaker Deck実測: 主要色#FFFFFF(41.7%)・輝度209.9を軸にした『スライド共有プラットフォーム王道：左60%実スライド16:9大判プレビュー×右40%の42px和文宣言＋青CTA』。",
+        "type_and_scale_engineering": "H1=42px / lh=1.05 / w=700 / body=16px / jump=2.63。",
+        "color_and_surface_architecture": "#FFFFFF(41.7%) / #F9FAFB(27.2%) / #2B5680(23.5%)（平均輝度 209.9）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。登壇スライド・資料公開のFVでは、左60%に美しい16:9実スライドの大判プレビューを堂々と据え、右40%に42px和文宣言＋青ピルCTAを置く",
+        "signature_pro_move": "スライド共有プラットフォーム王道：左60%実スライド16:9大判プレビュー×右40%の42px和文宣言＋青CTA（DT-PRO-100）。",
+        "why_ai_fails_to_reproduce": "肝心のスライドプレビューを小さく隅に追いやり、説明文ばかりを大きく並べる。"
       }
     }
   ],
