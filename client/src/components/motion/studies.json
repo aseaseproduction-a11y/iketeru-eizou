@@ -1,5 +1,5 @@
 {
- "version": 51,
+ "version": 53,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -1396,6 +1396,63 @@
       "precheck.json": "56f426df32672d4d5c3c31381c2ea011f727ab665e2f27f3c130f9e151c72a72"
      },
      "webp": "45cbd75e79ed595ddb2462d7375d87da55bcffd67c694d2d621af7b6aee7d240"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "players",
+   "title": "PLAYERS　人数を先に見せて一行に収める",
+   "tags": "PLAYERS 人数 単位 数字 ズーム・マッチカット combo.p3a.05 E590 P706",
+   "cues": [
+    0,
+    6,
+    7,
+    20,
+    25,
+    26,
+    27,
+    32,
+    40,
+    42,
+    50,
+    74
+   ],
+   "tech": "tech.zoom_match_cut",
+   "template": "旧版は30fps・60コマのズーム・マッチカット。今回は30fps・75コマ（2.500秒）。単位PLAYERSの提示開始だけを7コマずらし（人数先出しF07 vs 同時F00）、F26の背景切替（#102337→#09383D）を跨いで数字の中心と縮小を連続させ、F50〜74で一行揃え静止。",
+   "notes": "冒頭7コマ（約233ms）だけ大きな金色24へ視線を集中させてからPLAYERSを添えるE590は、読順が明確でそのままF26の場面境界と最終一行へ自然に導ける。単位を一瞬でも省けない用途では同時提示のP706を選択。人間の記憶率・選好は未実測。",
+   "rows": [
+    {
+     "id": "E590",
+     "label": "人数を先に",
+     "txt": "F00〜06は24のみ表示し、F07で単位PLAYERSを添えて2拍で読ませる代表デモ。",
+     "params": {
+      "players_mode": "delay",
+      "unit_start": 7,
+      "cut": 26
+     },
+     "sources": {
+      "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
+     },
+     "webp": "1d0638913c508e996274d8a424051429e900b527a6f4d410fe499214d894a8d4"
+    },
+    {
+     "id": "P706",
+     "label": "最初から併記",
+     "txt": "F00から24とPLAYERSを同時提示し、一瞬も単位を省かない比較対照。",
+     "params": {
+      "players_mode": "together",
+      "unit_start": 0,
+      "cut": 26
+     },
+     "sources": {
+      "precheck.json": "bd6678a32a1ad30d642191d1ca5b3c47fc8a80ecfea2d7e7270212d80ca263d2"
+     },
+     "webp": "a889e49cb5c7f5f2661c779fdecbfc3e882f6c15ba43960545de8149f2efd803"
     }
    ],
    "fpsNum": 30,
