@@ -1,11 +1,11 @@
 {
-  "schema_version": "4.1",
+  "schema_version": "4.2",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-22T17:31:28+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "Wave 1〜4（Web 12・UI 5・YouTube/JPサムネ 4・バナー 3・ポスター/ブランド 3・プレゼン 1＝計7領域28件）の実測・6軸視覚解剖から抽出した20のプロトップ水準クリティカル技法（DT-PRO-001〜020）と21のAI凡庸化アンチパターン（DAP-001〜021）。",
+  "note": "v4.2: 実務デザイナーマニュアル・公開前機械監査要件・LP/Web品質チェック知見を完全匿名化・一般化して統合。Layer 0 基礎憲法22項目（DT-BASE-001〜022）＋プロトップ水準21技法（DT-PRO-001〜021）＋AIアンチパターン22件（DAP-001〜022）＋実測28事例。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -613,6 +613,38 @@
         "Video_Telop",
         "Web_Banner"
       ]
+    },
+    {
+      "id": "DT-PRO-021",
+      "name": "3段階品質ゲート（機械ゼロ化→AI差分照合→人間最終審美）＆先祖返り防止",
+      "category": "web_lp",
+      "score_lift_hypothesis": "68 -> 95（実務品質運用モデル）",
+      "paired_anti_pattern": "DAP-022",
+      "evidence_cases": [
+        "PRO-WEB-001",
+        "PRO-UI-001"
+      ],
+      "core_principle": "プロ制作現場の高品質はセンス任せではなく、(1)Phase 1 機械ゲート：URL観測のみで客観エラー（リンク切れ・OGP・duplicate id・画像容量/lazy・5幅overflow・tel/mailto不一致・ダミー文字列・Consoleエラー）を『🔴要修正／🟡要確認／🔵改善推奨』の3段トリアージで0件へ消す（解決項目は画面から消えるゼロ化設計）、(2)Phase 2 AI意味照合：原稿・ワイヤー・最新修正指示・修正前後差分を照合し『先祖返り』を検知、画像上の座標ピン＋重要度＋修正案（不採用時は理由付き）で人間へ引き継ぐ、(3)Phase 3 人間最終審美：実機確認・ブランド意図・情緒判断に100%集中する3層分業で担保する。",
+      "parameters": {
+        "measured_evidence": {
+          "QUALITY_WORKFLOW_MODEL": {
+            "triage_levels": "🔴要修正（客観的誤り） / 🟡要確認（文脈依存） / 🔵改善推奨（非ブロッキング）",
+            "check_pillars": "文字可読性・レイアウト余白・情報設計・色画像・校正/日付曜日・目的整合・媒体仕様・フロント/中間幅・リンク意味照合・修正前後差分（先祖返り検知）"
+          }
+        },
+        "recommended_proposal": {
+          "phase1_machine_zero": "5幅overflow=0 / Console Error=0 / 画像<=1MB / FV lazy禁止 / OGP・meta完備 / ダミー文字列0件",
+          "phase2_ai_diff": "原稿・修正指示との差分照合＋先祖返り検知＋ピン留め指摘（対応する／しない＋理由）",
+          "phase3_human_craft": "実機（iOS/Android/iPad/Win/Mac）＋デザイン意図・感情設計の最終承認"
+        }
+      },
+      "transferable_domains": [
+        "Web_LP",
+        "UI_Product",
+        "Web_Banner",
+        "Presentation_Slide",
+        "DTP_Print"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -741,6 +773,12 @@
       "name": "日本語ビジネスサムネの虹色袋文字＆顔・再生時間バッジ衝突病",
       "symptom": "黄×赤グラデ＋太黒縁の袋文字を画面いっぱいに広げ、人物の顔や右下の再生時間表示と文字が被る。",
       "fix_recipe": "DT-PRO-020"
+    },
+    {
+      "id": "DAP-022",
+      "name": "『見た目だけ整えて実装・校正・中間幅・画像軽量化を落とす』片手落ち仕上げ",
+      "symptom": "PC代表幅の見た目だけ綺麗に作って完成扱いとし、カンプ外の中間幅（1024/768/320px）崩れ、フォーム/エラー表示のはみ出し、3MB超画像やFV lazy誤設定、日付曜日矛盾、tel/mailto不一致、OGP/favicon漏れ、修正時の先祖返りを見落とす。",
+      "fix_recipe": "DT-PRO-021"
     }
   ],
   "dissected_cases": [
@@ -2311,6 +2349,60 @@
       "rule": "AIが生成した動画フレーム・静止画・HTMLは、納品前に必ず機械監査（行内ギャップ異常・左端ズレ・下端12%侵入・コントラスト<4.5:1・主役接触<32px・横はみ出し）と目視確認を通してから提出する。",
       "bad_example": "コードがエラーなく通っただけで『完成しました』と破綻フレームを提出する。",
       "machine_check": "実測監査スクリプトの終了コード0＋コンタクトシート目視確認を必須添付。"
+    },
+    {
+      "id": "DT-BASE-017",
+      "pillar": "画像・メディア",
+      "name": "写真の色調統一・トリミング一貫性・画像軽量化＆LCP遅延制御",
+      "source_basis": "実務デザイン品質チェック・公開前機械監査基準",
+      "rule": "同一ページ・同一シリーズ内の写真は色温度・露出・彩度とトリミング重心（人物の目線・頭上余白）を統一する。Web画像は1MB以下（推奨200KB以下・用途別にPNG/WebP/JPGを選択）に最適化し、ファーストビュー内画像はloading='lazy'を禁止（LCP劣化防止）、ファーストビュー外画像はloading='lazy'を必須化。全<img>に適切なaltを設定しリンク切れゼロを保証する。",
+      "bad_example": "同一一覧で写真ごとに色味や顔切り抜き位置がバラバラ／3MB超の生画像直置き／ファーストビュー主画像にloading='lazy'を付けて初期表示が遅延。",
+      "machine_check": "img.complete && img.naturalWidth > 0、fileSize <= 1MB、FV内loading!=='lazy'・FV外loading==='lazy'、alt属性有無を全件検証。"
+    },
+    {
+      "id": "DT-BASE-018",
+      "pillar": "UI・フォーム",
+      "name": "フォーム・テーブル・カテゴリバッジのトーン統一＆枠密着/エラーはみ出し防止",
+      "source_basis": "実務LPセルフチェック・デザインあるある監査基準",
+      "rule": "フォーム（入力欄・ラベル・ボタン・確認/完了画面）はページ本体の配色・書体・角丸と完全統一し、バリデーションエラー帯がモバイル幅（320/375px）で横はみ出ししない構造にする。テーブルの<td>は原則左揃え（数値列のみ右揃え可）。カテゴリバッジ・タグ・ピルは最低padding 4px 8px以上を確保し、枠線や背景端への文字密着を根絶する。",
+      "bad_example": "LP本体は洗練されているのにフォームだけブラウザ標準UI／SP幅でエラー赤帯が横はみ出し／カテゴリアイコンにpaddingがなく文字が枠ギリギリに密着。",
+      "machine_check": "バッジ/カード内padding>=4px（推奨8〜18px）、フォーム・エラー表示状態でのscrollWidth<=clientWidth、td text-align検証。"
+    },
+    {
+      "id": "DT-BASE-019",
+      "pillar": "レスポンシブ",
+      "name": "PC/SP表記統一＆デザインカンプ外の中間幅・極端文字数での破綻ゼロ",
+      "source_basis": "実務Webサイトチームチェック・クロスデバイス品質基準",
+      "rule": "PCとSPで見出し文言（h2等）・日付フォーマット（YYYY.MM.DD等）・カテゴリ出し分け・配色を完全統一する。デザインカンプがある代表幅（1440px/375px）だけでなく、カンプが存在しない中間幅（1024px/768px/320px）や極端データ（長文・短文・0件・大量件数）でもレイアウト崩れ・不自然な改行・意図しない横スクロールを発生させない。",
+      "bad_example": "PCとSPで見出しや日付表記（2026.01.05 vs 2026/1/5）が不一致／1440pxと375pxだけ合わせて1024px・768px・320pxでテーブルやカードが横はみ出し。",
+      "machine_check": "5幅（1440/1024/768/375/320px）でdocumentElement.scrollWidth <= innerWidthを検証し、はみ出し原因要素を自動特定。"
+    },
+    {
+      "id": "DT-BASE-020",
+      "pillar": "校正・データ整合",
+      "name": "ダミー残存ゼロ・日付曜日整合・tel/mailto表示↔リンク完全一致",
+      "source_basis": "実務公開前チェック・LPダブルチェック品質基準",
+      "rule": "公開・書き出し前にダミー文字列（Lorem ipsum / ダミーテキスト / テキストテキスト / example.com / TODO / FIXME / localhost / 127.0.0.1 / file://）・文字化け（U+FFFD）・半角カナ・不自然な連続スペースを機械全滅させる。さらに締切日・開催日・フォーム選択肢の「日付と曜日の整合性」と、tel:/mailto:の表示テキストとhref属性の完全一致、サンクスページやフッターの古い日付・他案件情報残存ゼロを検証する。",
+      "bad_example": "フッターやサンクス画面に仮テキストや古い日付が残存／表示電話番号とtel:リンクの番号が1桁違い／「12月22日(月)」など日付と曜日が矛盾。",
+      "machine_check": "ダミーワード正規表現スキャン、tel:/mailto:テキスト↔href厳密照合、日付+曜日カレンダー整合パース。"
+    },
+    {
+      "id": "DT-BASE-021",
+      "pillar": "実装・公開ゲート",
+      "name": "公開前テクニカル品質ゲート（HTML構造・OGP/メタ・リンク・Console 0件）",
+      "source_basis": "実務Web公開前自動監査要件・コーディング品質基準",
+      "rule": "Web公開前に客観的エラー（要修正）をゼロにする機械ゲートを通す：(1) charset UTF-8 / viewport / lang='ja'、(2) title・description・OGP（og:title/type/url/imageがMV画像と一致）・favicon完備、(3) h1存在・見出しレベル飛び防止・duplicate id禁止、(4) リンク切れ・空href・存在しない#anchor・Mixed Content・CSS/JS二重読み込みゼロ、(5) ブラウザConsole Error/Warningゼロ、(6) noindex/Basic認証の公開意図確認。",
+      "bad_example": "OGP画像がリンク切れや仮画像／duplicate idや存在しないアンカー／同一CSS/JSの二重読み込み／テスト用noindexやBasic認証の解除忘れ。",
+      "machine_check": "ブラウザ自動巡回によるHTTP status・Console Error 0件・OGP/meta/h1/duplicate-id/anchor・二重読込の自動検査。"
+    },
+    {
+      "id": "DT-BASE-022",
+      "pillar": "媒体仕様・法令",
+      "name": "媒体別入稿仕様（Web/DTP/資料）＆広告法令・著作権・第三者ロゴ配慮",
+      "source_basis": "実務デザイン制作ガイドライン（DTP/バナー/資料/法令遵守）",
+      "rule": "媒体別の基本仕様（Web＝RGB・PNG/WebP/JPG用途分離、DTP/印刷＝CMYK・塗り足し3mm・解像度350dpi・フォントアウトライン/埋め込み・QR読取確認、プレゼン資料＝フォント埋め込み）を厳守する。商業広告・バナー・LPでは景品表示法（優良誤認・有利誤認）・薬機法（効能断定）・著作権/肖像権・SNS公式ロゴガイドライン・写真内の不要な第三者ロゴ処理を必ず点検し、告知バナーでは固定必須情報（特典・予約制等）と視覚的な曜日色分け（土＝青・日＝赤等）を欠落させない。",
+      "bad_example": "RGBのまま印刷入稿・塗り足し欠落／SNS公式ロゴの勝手な色変え・縦横比変更／根拠のない「No.1」「治る」表現／写真に写り込んだ無関係な衣服ロゴ放置。",
+      "machine_check": "媒体仕様チェック（カラーモード・解像度・塗り足し・フォント埋込）＋誇大表現NGワード・必須告知要素の事前点検。"
     }
   ]
 }
