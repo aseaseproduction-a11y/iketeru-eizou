@@ -5,6 +5,7 @@ const VERIFIED_WEBP_MAP: Record<string, string> = {
   "combo.p3a.07": "tech.card_cascade",
   "combo.p2s.15": "tech.cam_dolly_push",
   "combo.p2s.04": "tech.stripe_wipe",
+  "combo.p3a.18": "tech.number_count_up",
 };
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, v));

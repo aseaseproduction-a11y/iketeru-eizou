@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 39,
  "fps": 30,
  "frames": 60,
  "width": 320,
@@ -994,6 +994,63 @@
       "precheck.json": "0aa41fe460c5afa3d472d6dd9042a943df40175572338ba4ee1b65f479b1c884"
      },
      "webp": "8c54fcba6e432da282a602e202b15bb6631a5bc1f8c229811eb2c6180d0f73a0"
+    }
+   ],
+   "fpsNum": 30,
+   "fpsDen": 1,
+   "frames": 75,
+   "cols": 15,
+   "loop": false
+  },
+  {
+   "id": "done",
+   "title": "DONE　100% から完了へ",
+   "tags": "DONE 進捗バー 完了カード 連続展開 独立切替 UI 数値カウントアップ combo.p3a.18 M676 N689",
+   "cues": [
+    0,
+    20,
+    35,
+    39,
+    40,
+    44,
+    45,
+    49,
+    50,
+    74
+   ],
+   "tech": "tech.number_count_up",
+   "template": "旧版は30fps・60コマの数値カウントアップ。今回は30fps・75コマ（2.500秒）。両案ともF35で100%到達し、F45に同位置で✓ DONEを表示。変わるのはF40〜49の進捗面展開係数q（連続展開 vs 独立切替）のみ。",
+   "notes": "F35〜39で100%を読み、F40〜44でバー上辺、F45で完了文字を追う。進行と完了のつながりを一体で見せる場合は連続展開（M676）、数値保持やアニメーション抑制を優先する場合は独立切替（N689）。人間の読了感・選好は未実測。",
+   "rows": [
+    {
+     "id": "M676",
+     "label": "連続展開",
+     "txt": "満ちた進捗バー自体が滑らかに広がり、完了カード✓ DONEへ一体変形して定着する。",
+     "params": {
+      "done_mode": "connected",
+      "full": 35,
+      "done": 45,
+      "q": "u²(6−8u+3u²)"
+     },
+     "sources": {
+      "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
+     },
+     "webp": "0623539ca8423e3f2980fee7718e4223fccd46d56308cab3ecf1a4fa648107bf"
+    },
+    {
+     "id": "N689",
+     "label": "独立切替",
+     "txt": "100%をF44まで保持し、F45で完了カードへ1コマ直切りする対照作例。",
+     "params": {
+      "done_mode": "cut",
+      "full": 35,
+      "done": 45,
+      "q": "F<45?0:1"
+     },
+     "sources": {
+      "precheck.json": "a3d5a085171ac6525b4f874b914dc37e8051235174ae5b4c6fe79e208186e96b"
+     },
+     "webp": "91e13a311c6a8719e81dee45df8cc6afd95645d3c51556cde1a8fe2bd6b459e4"
     }
    ],
    "fpsNum": 30,

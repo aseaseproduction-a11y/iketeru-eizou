@@ -261,7 +261,7 @@ export default function MotionLibrary({
         ]
           .join(" ")
           .toLowerCase();
-        if (q.startsWith("tech.") && MOTION_CARDS_BY_ID.has(q) && card.id!==q) return false; if (!normalizeTerm(hay).includes(q) && !related(q,card.id) && !(["tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.stripe_wipe"].includes(card.id) && findStudies(q).some(g=>g.tech===card.id))) return false;
+        if (q.startsWith("tech.") && MOTION_CARDS_BY_ID.has(q) && card.id!==q) return false; if (!normalizeTerm(hay).includes(q) && !related(q,card.id) && !(["tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.number_count_up"].includes(card.id) && findStudies(q).some(g=>g.tech===card.id))) return false;
       }
       return true;
     });
@@ -410,8 +410,8 @@ export default function MotionLibrary({
           <button type="button" data-phase-jump="" className="w-fit rounded-lg border border-teal-300/40 px-3 py-2 text-xs text-teal-200" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定案 30件 ＋ プロ複合演出 48組　↓</button>
           <div className="flex flex-wrap items-center gap-2 text-xs" data-series="passage">
   <span className="text-white/70">新しい抽象デモ</span>
-  {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン","ストライプ帯ワイプ"].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
-    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.stripe_wipe"][i];
+  {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン","ストライプ帯ワイプ","数値カウントアップ"].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
+    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.number_count_up"][i];
     const c=MOTION_CARDS_BY_ID.get(id); if(c)setActiveCard(c)
   }}>{txt} ↗</button>)}
 </div>
@@ -630,7 +630,7 @@ export default function MotionLibrary({
                     </button>
                   </div>
                 </div>
-                {(cc.id==="tech.cam_rack_focus_dof" || cc.id==="tech.live_smash_cut_contrast" || cc.id==="tech.layer_parallax" || cc.id==="tech.light_noir_hard_shadow" || cc.id==="tech.light_neon_cyber_bloom" || cc.id==="tech.text_mask_slide" || cc.id==="tech.stepped_motion" || cc.id==="tech.card_cascade" || cc.id==="tech.cam_dolly_push" || cc.id==="tech.stripe_wipe") ? <ImpactPreview id={cc.id} playing={true} /> : cc.domain !== "2d_motion" && cc.domain !== "micro_fx" ? (
+                {(cc.id==="tech.cam_rack_focus_dof" || cc.id==="tech.live_smash_cut_contrast" || cc.id==="tech.layer_parallax" || cc.id==="tech.light_noir_hard_shadow" || cc.id==="tech.light_neon_cyber_bloom" || cc.id==="tech.text_mask_slide" || cc.id==="tech.stepped_motion" || cc.id==="tech.card_cascade" || cc.id==="tech.cam_dolly_push" || cc.id==="tech.stripe_wipe" || cc.id==="tech.number_count_up") ? <ImpactPreview id={cc.id} playing={true} /> : cc.domain !== "2d_motion" && cc.domain !== "micro_fx" ? (
                   <ExtendedDomainCanvas
                     techniqueId={cc.id}
                     domain={cc.domain}
@@ -738,7 +738,7 @@ export default function MotionLibrary({
       {/* Unified 75-Card Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredCards.map((card) => {
-          const playing = activeCard?.id !== "tech.live_smash_cut_contrast" && activeCard?.id !== "tech.layer_parallax" && activeCard?.id !== "tech.light_noir_hard_shadow" && activeCard?.id !== "tech.light_neon_cyber_bloom" && activeCard?.id !== "tech.text_mask_slide" && activeCard?.id !== "tech.stepped_motion" && activeCard?.id !== "tech.card_cascade" && activeCard?.id !== "tech.cam_dolly_push" && activeCard?.id !== "tech.stripe_wipe" && (playbackMode === "auto" || hoveredCardId === card.id);
+          const playing = activeCard?.id !== "tech.live_smash_cut_contrast" && activeCard?.id !== "tech.layer_parallax" && activeCard?.id !== "tech.light_noir_hard_shadow" && activeCard?.id !== "tech.light_neon_cyber_bloom" && activeCard?.id !== "tech.text_mask_slide" && activeCard?.id !== "tech.stepped_motion" && activeCard?.id !== "tech.card_cascade" && activeCard?.id !== "tech.cam_dolly_push" && activeCard?.id !== "tech.stripe_wipe" && activeCard?.id !== "tech.number_count_up" && (playbackMode === "auto" || hoveredCardId === card.id);
           const added = isInTray(card.id);
           const inCompare = compareIds.includes(card.id);
           const verifiedSample =
@@ -769,7 +769,7 @@ export default function MotionLibrary({
                       matchedVideo={realVideoId ? videosById?.get(realVideoId) : undefined}
                       forceActive={hoveredCardId === card.id}
                     />
-                  ) : (card.id==="tech.cam_rack_focus_dof" || card.id==="tech.live_smash_cut_contrast" || card.id==="tech.layer_parallax" || card.id==="tech.light_noir_hard_shadow" || card.id==="tech.light_neon_cyber_bloom" || card.id==="tech.text_mask_slide" || card.id==="tech.stepped_motion" || card.id==="tech.card_cascade" || card.id==="tech.cam_dolly_push" || card.id==="tech.stripe_wipe") ? <ImpactPreview id={card.id} playing={playing} /> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
+                  ) : (card.id==="tech.cam_rack_focus_dof" || card.id==="tech.live_smash_cut_contrast" || card.id==="tech.layer_parallax" || card.id==="tech.light_noir_hard_shadow" || card.id==="tech.light_neon_cyber_bloom" || card.id==="tech.text_mask_slide" || card.id==="tech.stepped_motion" || card.id==="tech.card_cascade" || card.id==="tech.cam_dolly_push" || card.id==="tech.stripe_wipe" || card.id==="tech.number_count_up") ? <ImpactPreview id={card.id} playing={playing} /> : card.domain !== "2d_motion" && card.domain !== "micro_fx" ? (
                     <ExtendedDomainCanvas
                       techniqueId={card.id}
                       domain={card.domain}
@@ -957,7 +957,7 @@ export default function MotionLibrary({
           }
           setActiveCard(item);
         }}
-        key={activeCard && ["tech.impact_punch","tech.shake_hit"].includes(activeCard.id) ? "impact" : activeCard && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.stripe_wipe"].includes(activeCard.id) ? activeCard.id : "default"}
+        key={activeCard && ["tech.impact_punch","tech.shake_hit"].includes(activeCard.id) ? "impact" : activeCard && ["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.number_count_up"].includes(activeCard.id) ? activeCard.id : "default"}
         card={activeCard}
         onClose={() => setActiveCard(null)}
         onAddToTray={(card, role) => handleAddToTray(card, role)}
