@@ -1,11 +1,291 @@
 {
-  "schema_version": "7.0",
+  "schema_version": "8.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22T20:54:14+09:00",
+  "updated_at": "2026-12-22T21:02:36+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v7.0: Wave 7 大規模並列解剖（32件撮影→目視選別した無遮蔽19事例: Sansan/LayerX/Mercari/Cybozu/中川政七商店/ほぼ日/Supabase/Resend/Ramp/Mercury/Retool/Readymag/A24/Monocle/Oatly/Runway/Descript/Rive/Spline）を一括統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準55技法（DT-PRO-001〜055）＋AIアンチパターン56件（DAP-001〜056）＋実測60事例。",
+  "note": "v8.0: Wave 8（建築/ホテル/ファッション/美術館/音楽/商業バナー/映像/スライド/UI：無遮蔽23事例）＋独立『AI生成臭(10)＆素人NG(15)』アンチパターン大全25件を一括統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準78技法（DT-PRO-001〜078）＋アンチパターン大全104件（DAP-001〜104）＋実測83事例。",
+  "ai_reading_protocol": {
+    "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
+    "stage_1_mandatory_foundation": {
+      "description": "あらゆる制作（動画・LP・UI・バナー・スライド・DTP）で最初に必ず適用・遵守する根本ルール。ここを満たさずに応用技法へ進んではならない。",
+      "foundation_rule_ids": [
+        "DT-BASE-001",
+        "DT-BASE-002",
+        "DT-BASE-003",
+        "DT-BASE-004",
+        "DT-BASE-005",
+        "DT-BASE-006",
+        "DT-BASE-007",
+        "DT-BASE-008",
+        "DT-BASE-009",
+        "DT-BASE-010",
+        "DT-BASE-011",
+        "DT-BASE-012",
+        "DT-BASE-013",
+        "DT-BASE-014",
+        "DT-BASE-015",
+        "DT-BASE-016",
+        "DT-BASE-017",
+        "DT-BASE-018",
+        "DT-BASE-019",
+        "DT-BASE-020",
+        "DT-BASE-021",
+        "DT-BASE-022",
+        "DT-BASE-023",
+        "DT-BASE-024",
+        "DT-BASE-025",
+        "DT-BASE-026"
+      ],
+      "core_confirmed_ids": [
+        "DT-001",
+        "DT-002",
+        "DT-003"
+      ],
+      "universal_ban_anti_pattern_ids": [
+        "DAP-080",
+        "DAP-081",
+        "DAP-082",
+        "DAP-083",
+        "DAP-084",
+        "DAP-085",
+        "DAP-086",
+        "DAP-087",
+        "DAP-088",
+        "DAP-089",
+        "DAP-090",
+        "DAP-091",
+        "DAP-092",
+        "DAP-093",
+        "DAP-094",
+        "DAP-095",
+        "DAP-096",
+        "DAP-097",
+        "DAP-098",
+        "DAP-099",
+        "DAP-100",
+        "DAP-101",
+        "DAP-102",
+        "DAP-103",
+        "DAP-104"
+      ]
+    },
+    "stage_2_purpose_routing": {
+      "description": "案件の目的・媒体に一致するカテゴリだけを1つ（複合案件は2つまで）選び、該当IDの中から2〜5技法と対応アンチパターンだけを選択適用する。",
+      "routes": {
+        "web_lp": {
+          "label": "Webサイト・LP・採用・コーポレート",
+          "recipe_ids": [
+            "DT-PRO-001",
+            "DT-PRO-002",
+            "DT-PRO-003",
+            "DT-PRO-004",
+            "DT-PRO-005",
+            "DT-PRO-006",
+            "DT-PRO-007",
+            "DT-PRO-021",
+            "DT-PRO-022",
+            "DT-PRO-028",
+            "DT-PRO-032",
+            "DT-PRO-034",
+            "DT-PRO-037",
+            "DT-PRO-038",
+            "DT-PRO-039",
+            "DT-PRO-040",
+            "DT-PRO-060",
+            "DT-PRO-063"
+          ],
+          "anti_pattern_ids": [
+            "DAP-001",
+            "DAP-002",
+            "DAP-003",
+            "DAP-004",
+            "DAP-005",
+            "DAP-006",
+            "DAP-007",
+            "DAP-022",
+            "DAP-023",
+            "DAP-029",
+            "DAP-033",
+            "DAP-035",
+            "DAP-038",
+            "DAP-039",
+            "DAP-040",
+            "DAP-041",
+            "DAP-061",
+            "DAP-064"
+          ]
+        },
+        "ui_product": {
+          "label": "UI・アプリ・SaaS・開発者ツール",
+          "recipe_ids": [
+            "DT-PRO-008",
+            "DT-PRO-009",
+            "DT-PRO-015",
+            "DT-PRO-016",
+            "DT-PRO-024",
+            "DT-PRO-027",
+            "DT-PRO-036",
+            "DT-PRO-043",
+            "DT-PRO-044",
+            "DT-PRO-045",
+            "DT-PRO-046",
+            "DT-PRO-047",
+            "DT-PRO-048",
+            "DT-PRO-054",
+            "DT-PRO-055",
+            "DT-PRO-070",
+            "DT-PRO-077",
+            "DT-PRO-078"
+          ],
+          "anti_pattern_ids": [
+            "DAP-009",
+            "DAP-010",
+            "DAP-016",
+            "DAP-017",
+            "DAP-025",
+            "DAP-028",
+            "DAP-037",
+            "DAP-044",
+            "DAP-045",
+            "DAP-046",
+            "DAP-047",
+            "DAP-048",
+            "DAP-049",
+            "DAP-055",
+            "DAP-056",
+            "DAP-071",
+            "DAP-078",
+            "DAP-079"
+          ]
+        },
+        "youtube_thumbnail": {
+          "label": "YouTubeサムネ・縦動画・映像テロップ",
+          "recipe_ids": [
+            "DT-PRO-010",
+            "DT-PRO-011",
+            "DT-PRO-020",
+            "DT-PRO-052",
+            "DT-PRO-053",
+            "DT-PRO-073",
+            "DT-PRO-074",
+            "DT-PRO-075"
+          ],
+          "anti_pattern_ids": [
+            "DAP-011",
+            "DAP-012",
+            "DAP-021",
+            "DAP-053",
+            "DAP-054",
+            "DAP-074",
+            "DAP-075",
+            "DAP-076"
+          ]
+        },
+        "banner": {
+          "label": "商業バナー・SNS広告バナー",
+          "recipe_ids": [
+            "DT-PRO-012",
+            "DT-PRO-013",
+            "DT-PRO-071",
+            "DT-PRO-072"
+          ],
+          "anti_pattern_ids": [
+            "DAP-013",
+            "DAP-014",
+            "DAP-072",
+            "DAP-073"
+          ]
+        },
+        "poster_graphic": {
+          "label": "ポスター・タイポグラフィ・建築・美術館・出版",
+          "recipe_ids": [
+            "DT-PRO-014",
+            "DT-PRO-017",
+            "DT-PRO-025",
+            "DT-PRO-030",
+            "DT-PRO-031",
+            "DT-PRO-042",
+            "DT-PRO-049",
+            "DT-PRO-050",
+            "DT-PRO-056",
+            "DT-PRO-057",
+            "DT-PRO-058",
+            "DT-PRO-059",
+            "DT-PRO-066",
+            "DT-PRO-067",
+            "DT-PRO-068",
+            "DT-PRO-069"
+          ],
+          "anti_pattern_ids": [
+            "DAP-015",
+            "DAP-018",
+            "DAP-026",
+            "DAP-031",
+            "DAP-032",
+            "DAP-043",
+            "DAP-050",
+            "DAP-051",
+            "DAP-057",
+            "DAP-058",
+            "DAP-059",
+            "DAP-060",
+            "DAP-067",
+            "DAP-068",
+            "DAP-069",
+            "DAP-070"
+          ]
+        },
+        "packaging_brand": {
+          "label": "パッケージ・食品・アパレル・ホテル・ブランド",
+          "recipe_ids": [
+            "DT-PRO-019",
+            "DT-PRO-033",
+            "DT-PRO-035",
+            "DT-PRO-041",
+            "DT-PRO-051",
+            "DT-PRO-061",
+            "DT-PRO-062",
+            "DT-PRO-064",
+            "DT-PRO-065"
+          ],
+          "anti_pattern_ids": [
+            "DAP-020",
+            "DAP-034",
+            "DAP-036",
+            "DAP-042",
+            "DAP-052",
+            "DAP-062",
+            "DAP-063",
+            "DAP-065",
+            "DAP-066"
+          ]
+        },
+        "slide_deck": {
+          "label": "プレゼン資料・登壇スライド・ビジュアルエッセイ",
+          "recipe_ids": [
+            "DT-PRO-018",
+            "DT-PRO-023",
+            "DT-PRO-026",
+            "DT-PRO-029",
+            "DT-PRO-076"
+          ],
+          "anti_pattern_ids": [
+            "DAP-019",
+            "DAP-024",
+            "DAP-027",
+            "DAP-030",
+            "DAP-077"
+          ]
+        }
+      }
+    },
+    "stage_3_optional_evidence": {
+      "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
+      "total_cases": 83
+    }
+  },
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -1578,6 +1858,639 @@
         "Web_LP",
         "Video_Telop"
       ]
+    },
+    {
+      "id": "DT-PRO-056",
+      "name": "純白60%余白×左揃え60px(jump 3.33)建築宣言×横並び無枠パノラマ実績ストリップ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-057",
+      "evidence_cases": [
+        "PRO-W8-01"
+      ],
+      "core_principle": "純白(#FFFFFF 60.3%)上段に左揃え60px(jump 3.33)の静謐な建築宣言を置き、直下に枠線・角丸ゼロの横長パノラマ建築写真ストリップを断ち切り配置する北欧建築スタジオの黄金比率。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-01": {
+            "dom_css": "h1=60px, lh=1.03, jump=3.33",
+            "visual_png": "lum=214.0, dom=#FFFFFF(60.3%), sha16=cacbdb5ebcf5760f"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白60%余白×左揃え60px(jump 3.33)建築宣言×横並び無枠パノラマ実績ストリップ",
+          "avoid_trap": "DAP-057（『建築実績を枠付き正方形サムネ＋文字被せで並べる』不動産ポータル病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP",
+        "Presentation_Slide"
+      ]
+    },
+    {
+      "id": "DT-PRO-057",
+      "name": "中央1列縦積み（左右各35%純白余白）×左外出し極小キャプション建築目録",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-058",
+      "evidence_cases": [
+        "PRO-W8-02"
+      ],
+      "core_principle": "画面幅の左右各35%を完全な純白(#FFFFFF 70.1%)で解放し、中央30%の1列に建築ビジュアルを縦積み、左外側へ極小キャプションを吊るす圧倒的な美術館目録レイアウト。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-02": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=221.6, dom=#FFFFFF(70.1%), sha16=0102396cf1420102"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "中央1列縦積み（左右各35%純白余白）×左外出し極小キャプション建築目録",
+          "avoid_trap": "DAP-058（『画面幅1440pxいっぱいに4列ギッシリ敷き詰める』カタログ過密病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-058",
+      "name": "文字ゼロ・全画面建築1枚絵×上端極小5項目ナビ（日本建築の極限静寂）",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-059",
+      "evidence_cases": [
+        "PRO-W8-03"
+      ],
+      "core_principle": "キャッチコピーもロゴ強調も一切排し、青空と石材のコントラストが際立つ全画面建築写真(#041C41, lum 78.5)1枚と右上極小5項目ナビだけで空間思想を体現する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-03": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=78.5, dom=#041C41(24.9%), sha16=da58774bd5d0de60"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "文字ゼロ・全画面建築1枚絵×上端極小5項目ナビ（日本建築の極限静寂）",
+          "avoid_trap": "DAP-059（『名建築写真の上に巨大な白箱キャッチを被せる』空間破壊オーバーレイ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-059",
+      "name": "超巨大アウトライン背景タイポ＋全面空間写真×白矩形ラベル帯の多重衝突",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-060",
+      "evidence_cases": [
+        "PRO-W8-06"
+      ],
+      "core_principle": "全面空間写真の上端に超巨大アウトライン背景タイポを掛け、中央にコントラスト抜群の純白矩形ラベル帯（赤テキスト＋黒太見出し）をズラして重ねる前衛建築エディトリアル。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-06": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=80.3, dom=#191221(24.8%), sha16=b2646343370a15db"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "超巨大アウトライン背景タイポ＋全面空間写真×白矩形ラベル帯の多重衝突",
+          "avoid_trap": "DAP-060（『派手な写真に細い半透明文字をそのまま乗せる』判読不能アート気取り病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_Banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-060",
+      "name": "和モダン生成り帯(#EFE9DA)×上部検索ハブ×下部4列縦長リゾート写真ストリップ",
+      "category": "web_lp",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-061",
+      "evidence_cases": [
+        "PRO-W8-07"
+      ],
+      "core_principle": "純白ではなく温かみのある生成り色(#EFE9DA 35.1%)を中段に敷き、上端にミニマルな予約検索バー、下端に縦長4列のリゾート体験写真を並べて情緒と予約導線を両立する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-07": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=214.5, dom=#EFE9DA(35.1%), sha16=f2ae9257cf0b64c8"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "和モダン生成り帯(#EFE9DA)×上部検索ハブ×下部4列縦長リゾート写真ストリップ",
+          "avoid_trap": "DAP-061（『宿泊サイトだから赤札・割引バッジ・星だらけ』の格安旅行ポータル病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_LP",
+        "UI_Product"
+      ]
+    },
+    {
+      "id": "DT-PRO-061",
+      "name": "純白98%余白×中央1点縦長モノグラムロゴのみ（極限ミニマル・ホテル入口）",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-062",
+      "evidence_cases": [
+        "PRO-W8-08"
+      ],
+      "core_principle": "画面の98.2%を純白(#FFFFFF, lum 252.0)にし、中央に高コントラストな縦長黒モノグラム1点と下端の極小Scroll指示だけを置く、ブティックホテル・ラグジュアリーの極限引き算。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-08": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=252.0, dom=#FFFFFF(98.2%), sha16=ded1d5e3f04ac202"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白98%余白×中央1点縦長モノグラムロゴのみ（極限ミニマル・ホテル入口）",
+          "avoid_trap": "DAP-062（『トップ画面に全施設案内と予約フォームを詰め込む』情報過多フロント病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-062",
+      "name": "絶景パノラマ全面×中央極細ワイドトラッキング・ワードマーク×右上1点黒CTA",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-063",
+      "evidence_cases": [
+        "PRO-W8-10"
+      ],
+      "core_principle": "霧がかった絶景パノラマ全面(lum 132.5)の中央に極細・超ワイド字間のワードマーク(Ā M A N)だけを静かに浮かべ、右上隅に黒1点のReserveボタンだけを置く世界最高峰リゾートの品格。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-10": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=132.5, dom=#93A2A9(26.6%), sha16=640aab9940ad7679"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "絶景パノラマ全面×中央極細ワイドトラッキング・ワードマーク×右上1点黒CTA",
+          "avoid_trap": "DAP-063（『絶景写真に黄色の今すぐ予約バナーを貼る』世界観クラッシャー病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Web_LP",
+        "Video_Telop"
+      ]
+    },
+    {
+      "id": "DT-PRO-063",
+      "name": "純白高密度トラベルハブ：中央ピル型複合検索バー×丸角均一マイクログリッド",
+      "category": "web_lp",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-064",
+      "evidence_cases": [
+        "PRO-W8-11"
+      ],
+      "core_principle": "純白(#FFFFFF 43.8%)上部に影付きピル型複合検索バーを主役配置し、下部に統一比率の角丸サムネ＋極短ラベル＋星評価のマイクログリッドを並べる高機能マーケットプレイス王道。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-11": {
+            "dom_css": "h1=28px, lh=1.43, jump=None",
+            "visual_png": "lum=212.8, dom=#FFFFFF(43.8%), sha16=f7ad2859e26f7a57"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白高密度トラベルハブ：中央ピル型複合検索バー×丸角均一マイクログリッド",
+          "avoid_trap": "DAP-064（『検索条件フォームを縦に10行並べる』離脱確定レガシー検索UI病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-064",
+      "name": "俯瞰グリーン自然写真全面×極細白タイポ×下端5分割ユーティリティ帯(朱赤1点)",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-065",
+      "evidence_cases": [
+        "PRO-W8-14"
+      ],
+      "core_principle": "深い森とテントの俯瞰写真(#142F2C, lum 85.4)を全面に広げ、左中段に控えめな白見出し、下端に5等分ナビ帯（左端オンラインストアだけ朱赤1点強調）を据えるアウトドア王道。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-14": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=85.4, dom=#142F2C(23.0%), sha16=1694e65c4257da9b"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "俯瞰グリーン自然写真全面×極細白タイポ×下端5分割ユーティリティ帯(朱赤1点)",
+          "avoid_trap": "DAP-065（『自然写真の上にゴツい迷彩柄や太縁文字を載せる』野暮ったいアウトドア病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-065",
+      "name": "カルチャーファッションEC：上端高視認キャンペーン帯×3列分割カルーセル×白枠2ボタン",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-066",
+      "evidence_cases": [
+        "PRO-W8-17"
+      ],
+      "core_principle": "上端1行に高コントラストの告知帯を収め、直下に3列分割のファッションスナップカルーセル、下部に線枠のみの清潔な2ボタン（新着／予約）を並べるセレクトショップEC王道。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-17": {
+            "dom_css": "h1=48px, lh=1, jump=None",
+            "visual_png": "lum=147.8, dom=#966053(26.7%), sha16=4bd6e89aeb9ddd83"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "カルチャーファッションEC：上端高視認キャンペーン帯×3列分割カルーセル×白枠2ボタン",
+          "avoid_trap": "DAP-066（『セール帯を画面の30%まで肥大化させる』チラシ化ECトップ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Packaging_Brand",
+        "Web_LP",
+        "Web_Banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-066",
+      "name": "暗幕建築ギャラリー：漆黒空間中央に1点だけスポットライト模型を浮遊させる美術館UI",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-067",
+      "evidence_cases": [
+        "PRO-W8-19"
+      ],
+      "core_principle": "深い暗幕(#2B1D14, lum 68.3)の中央にスポットライトを浴びた展示空間モデル1点だけを浮遊させ、上端に極細白ヘッダー（言語丸ピル1点）だけを置く美術館サイトの静謐設計。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-19": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=68.3, dom=#2B1D14(26.7%), sha16=489656ef547c69d0"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "暗幕建築ギャラリー：漆黒空間中央に1点だけスポットライト模型を浮遊させる美術館UI",
+          "avoid_trap": "DAP-067（『美術館サイトなのに開館カレンダーと注意書きをFV最上部に置く』事務掲示板病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-067",
+      "name": "美術館王道：上部フル幅展覧会アート×下部純白ストリップに60px(jump 4.29)歓迎見出し＋黒1点CTA",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-068",
+      "evidence_cases": [
+        "PRO-W8-20"
+      ],
+      "core_principle": "上部70%を展覧会アートフル幅で魅せ、下部30%の純白ストリップに60px極太サンセリフ(jump 4.29)＋開館時間＋純黒1点CTA(Plan your visit)を横1列で整える機能美。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-20": {
+            "dom_css": "h1=60px, lh=1, jump=4.29",
+            "visual_png": "lum=145.2, dom=#231C1E(27.6%), sha16=76be5417191f5475"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "美術館王道：上部フル幅展覧会アート×下部純白ストリップに60px(jump 4.29)歓迎見出し＋黒1点CTA",
+          "avoid_trap": "DAP-068（『アートの上に半透明ボックスで開館時間・料金・アクセスを全部載せる』過密オーバーレイ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_LP",
+        "Presentation_Slide"
+      ]
+    },
+    {
+      "id": "DT-PRO-068",
+      "name": "純白81%余白×中央1冊雑誌表紙×極細大文字セリフ号数（静謐エディトリアル）",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-069",
+      "evidence_cases": [
+        "PRO-W8-21"
+      ],
+      "core_principle": "画面の80.7%を純白(#FFFFFF, lum 232.1)で保ち、中央に50px(jump 3.33)の繊細な大文字セリフ号数＋雑誌表紙1冊＋下端の極小テキストリンク(Buy | Read)だけを置くミニマル出版の極致。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-21": {
+            "dom_css": "h1=50px, lh=1.04, jump=3.33",
+            "visual_png": "lum=232.1, dom=#FFFFFF(80.7%), sha16=25c8fb9f3d99812e"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白81%余白×中央1冊雑誌表紙×極細大文字セリフ号数（静謐エディトリアル）",
+          "avoid_trap": "DAP-069（『雑誌サイトなのに記事サムネを20個並べて表紙が埋もれる』ポータル雑踏病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Packaging_Brand",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-069",
+      "name": "音楽レーベル・マキシマリズム：全面カオス写真×高彩度パープル/ブルー矩形タイポ帯の非対称散布",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-070",
+      "evidence_cases": [
+        "PRO-W8-22"
+      ],
+      "core_principle": "音楽・アート領域では禁欲ミニマルを逆張りし、全面写真コラージュの上に高彩度パープル/ブルーの矩形タイポ帯を非対称に重ねてライブフライヤーのような熱量と速度感を作る。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-22": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=108.7, dom=#271E23(32.2%), sha16=771969fcbc7e21af"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "音楽レーベル・マキシマリズム：全面カオス写真×高彩度パープル/ブルー矩形タイポ帯の非対称散布",
+          "avoid_trap": "DAP-070（『音楽・フェスサイトなのに企業IRサイトみたいな白×グレー均等3列』熱量欠乏病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Poster_Graphic",
+        "Web_Banner",
+        "YouTube_Thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-070",
+      "name": "純白86%×極小19pxテキスト中心の超禁欲インテレクチュアルUI（画像ゼロFV）",
+      "category": "ui_product",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-071",
+      "evidence_cases": [
+        "PRO-W8-25"
+      ],
+      "core_principle": "画像もイラストも一切置かず、純白(#FFFFFF 86.3%)の左中央に19px前後の簡潔な箇条書き定義と純黒1点ボタン(Sign up)だけを置く、知的ツール・研究プラットフォームの極限信頼設計。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-25": {
+            "dom_css": "h1=19.2px, lh=1.45, jump=1.54",
+            "visual_png": "lum=251.4, dom=#FFFFFF(86.3%), sha16=157d2a7856e46dc7"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白86%×極小19pxテキスト中心の超禁欲インテレクチュアルUI（画像ゼロFV）",
+          "avoid_trap": "DAP-071（『思考ツールなのに派手な3Dキャラと虹色グラデを盛る』世界観ミスマッチ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-071",
+      "name": "食品・飲料バナー黄金則：シズル感アップ写真×深紅/黄の高彩度食欲カラー×帯＋丸スタンプ",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-072",
+      "evidence_cases": [
+        "PRO-W8-28"
+      ],
+      "core_principle": "商業食品バナー群の実測王道：画面の60%以上を料理・商品の寄りシズル写真で占有し、深紅・濃茶・鮮黄の食欲カラー＋下端ベタ帯コピー＋丸型スタンプ（期間限定・価格）で視線と購買欲を直撃する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-28": {
+            "dom_css": "h1=19px, lh=1.3, jump=1.58",
+            "visual_png": "lum=202.1, dom=#FAFAFA(39.5%), sha16=c4f6f54f3f7b59fb"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "食品・飲料バナー黄金則：シズル感アップ写真×深紅/黄の高彩度食欲カラー×帯＋丸スタンプ",
+          "avoid_trap": "DAP-072（『食品バナーに青・寒色背景や引きの暗い写真を使う』食欲減退バナー病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "Poster_Graphic",
+        "YouTube_Thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-072",
+      "name": "美容・コスメバナー黄金則：高明度パステル/ミント背景×商品中央配置×明朝＋細ゴシック階層",
+      "category": "banner",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-073",
+      "evidence_cases": [
+        "PRO-W8-29"
+      ],
+      "core_principle": "商業美容バナー群の実測王道：高明度の清潔なパステル/ミント/アイボリー背景に商品を美しく中央配置し、明朝体の情緒コピー＋細ゴシックの機能ベネフィット＋極小角丸バッジで上品に訴求する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-29": {
+            "dom_css": "h1=19px, lh=1.3, jump=1.58",
+            "visual_png": "lum=217.1, dom=#FAFAFA(38.1%), sha16=96af6b6eca925ff1"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "美容・コスメバナー黄金則：高明度パステル/ミント背景×商品中央配置×明朝＋細ゴシック階層",
+          "avoid_trap": "DAP-073（『美容バナーなのに黒フチ極太袋文字＋真っ赤な背景』ドンキ安売りチラシ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "Packaging_Brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-073",
+      "name": "漆黒(lum 18.3)×水平スキャンライン極大タイポ×極小ドットマトリクス座標メタ",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-074",
+      "evidence_cases": [
+        "PRO-W8-31"
+      ],
+      "core_principle": "平均輝度18.3の漆黒(#0A0A0A 58.9%)空間に、水平スキャンラインで削り出した特大ディスプレイ文字(MOTION)を中央へ据え、周囲に極小等幅の座標メタと右下1点黄ボタンだけを配する映像アワード設計。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-31": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=18.3, dom=#0A0A0A(58.9%), sha16=c5e03bf15aae2f7e"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "漆黒(lum 18.3)×水平スキャンライン極大タイポ×極小ドットマトリクス座標メタ",
+          "avoid_trap": "DAP-074（『映像アワードなのに白背景＋普通のゴシックタイトル』映画館ゼロ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Telop",
+        "Poster_Graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-074",
+      "name": "映像キュレーション型：ワイド暗幕シネマ枠(左下セリフ＋Watchピル)×下部6列16:9最新フィルム帯",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-075",
+      "evidence_cases": [
+        "PRO-W8-32"
+      ],
+      "core_principle": "上部に16:9超ワイドの映画スチール枠（左下に白セリフ見出し＋Watchボタン）を配置し、直下に6列均等の16:9最新フィルムサムネ帯を並べて『今すぐ再生したくなる』映像美術館を作る。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-32": {
+            "dom_css": "h1=Nonepx, lh=None, jump=None",
+            "visual_png": "lum=151.6, dom=#FFFFFF(38.4%), sha16=2f48d8de871f689c"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "映像キュレーション型：ワイド暗幕シネマ枠(左下セリフ＋Watchピル)×下部6列16:9最新フィルム帯",
+          "avoid_trap": "DAP-075（『動画一覧なのに4:3や縦長画像が混在しタイトルが3行折り返し』サムネ不揃い病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Web_LP",
+        "UI_Product"
+      ]
+    },
+    {
+      "id": "DT-PRO-075",
+      "name": "映画サブスク王道：フルブリード名画スチール×上部60px白大文字＋下部インライン登録＋青1点CTA",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-076",
+      "evidence_cases": [
+        "PRO-W8-33"
+      ],
+      "core_principle": "名画スチール全面(#0C0D0F, lum 67.1)の視線逃げ場（上部左）に60px白大文字(CINEMA LIKE NOWHERE ELSE)、下部左にインラインメール入力＋鮮烈ブルー1点CTAだけを置く完璧な余白連動。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-33": {
+            "dom_css": "h1=60px, lh=1.4, jump=None",
+            "visual_png": "lum=67.1, dom=#0C0D0F(23.8%), sha16=f653d77da8c88adf"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "映画サブスク王道：フルブリード名画スチール×上部60px白大文字＋下部インライン登録＋青1点CTA",
+          "avoid_trap": "DAP-076（『映画スチールの中央・登場人物の顔の上に登録フォームを被せる』被写体潰し病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-076",
+      "name": "プレゼンギャラリー型：中央純白スポットを囲む全周カラフル実スライド散開コラージュ",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-077",
+      "evidence_cases": [
+        "PRO-W8-34"
+      ],
+      "core_principle": "中央に純白スポット（タイトル＋ピルCTA群）を空け、その上下左右の全周をテイストの異なるカラフルな実スライド表紙群で取り囲むことで『圧巻のバリエーション』を0.5秒で可視化する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-34": {
+            "dom_css": "h1=22px, lh=1.2, jump=1",
+            "visual_png": "lum=190.9, dom=#FFFFFF(45.1%), sha16=f466aab2beae3c00"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "プレゼンギャラリー型：中央純白スポットを囲む全周カラフル実スライド散開コラージュ",
+          "avoid_trap": "DAP-077（『スライド集なのに同じ白背景テンプレを3枚だけ並べる』バリエーション貧弱病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "Presentation_Slide",
+        "Web_LP",
+        "Poster_Graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-077",
+      "name": "純白85%×左キャラクター群像×右短見出し＋高彩度グリーン立体ボタン（押しやすさ極振り）",
+      "category": "ui_product",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-078",
+      "evidence_cases": [
+        "PRO-W8-35"
+      ],
+      "core_principle": "純白(#FFFFFF 85.2%)空間に、左＝親しみやすいベクターキャラ群像、右＝2行の超短見出し＋下影付き立体グリーンCTA（物理的に押したくなる触覚設計）だけを置くコンシューマーアプリ王道。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-35": {
+            "dom_css": "h1=32px, lh=None, jump=None",
+            "visual_png": "lum=248.3, dom=#FFFFFF(85.2%), sha16=19790a9f0be48b6c"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "純白85%×左キャラクター群像×右短見出し＋高彩度グリーン立体ボタン（押しやすさ極振り）",
+          "avoid_trap": "DAP-078（『学習・一般向けアプリなのに細い枠線だけの地味ボタン』行動喚起ゼロ病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-078",
+      "name": "漆黒メディアUI：左固定ライブラリ＋右メイン空間の『正方形ジャケット×円形アーティスト』形状意味分離",
+      "category": "ui_product",
+      "score_lift_hypothesis": "64 -> 96（Wave 8 実測ベンチマーク）",
+      "paired_anti_pattern": "DAP-079",
+      "evidence_cases": [
+        "PRO-W8-36"
+      ],
+      "core_principle": "漆黒(#121212 38.6%)のメディアアプリUIで、曲・アルバムは『角丸正方形』、人物・アーティストは『完全な正円』と形状だけで情報種別を瞬時に識別させる究極のUI意味分離設計。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-W8-36": {
+            "dom_css": "h1=16px, lh=None, jump=1",
+            "visual_png": "lum=64.5, dom=#121212(38.6%), sha16=8f811733d50ea4d1"
+          }
+        },
+        "recommended_proposal": {
+          "signature_move": "漆黒メディアUI：左固定ライブラリ＋右メイン空間の『正方形ジャケット×円形アーティスト』形状意味分離",
+          "avoid_trap": "DAP-079（『曲もアーティストもプレイリストも全部同じ四角サムネ』情報種別混濁UI病）を徹底回避"
+        }
+      },
+      "transferable_domains": [
+        "UI_Product",
+        "Web_LP"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -1916,6 +2829,342 @@
       "name": "『3Dツールなのに背景がうるさく文字が埋もれる』視認性崩壊3Dデモ病",
       "symptom": "3D背景の輝度を抑えず全面に敷いた結果、日本語見出しとCTAのコントラストが破綻して読めなくなる。",
       "fix_recipe": "DT-PRO-055"
+    },
+    {
+      "id": "DAP-057",
+      "anti_pattern_type": "paired_pro",
+      "name": "『建築実績を枠付き正方形サムネ＋文字被せで並べる』不動産ポータル病",
+      "symptom": "空間の広がりが命の建築写真を枠付き小カードに押し込め、スケール感を失う。",
+      "fix_recipe": "DT-PRO-056"
+    },
+    {
+      "id": "DAP-058",
+      "anti_pattern_type": "paired_pro",
+      "name": "『画面幅1440pxいっぱいに4列ギッシリ敷き詰める』カタログ過密病",
+      "symptom": "左右余白を恐れて画面端まで画像を詰め込み、1作品ごとの格と静けさを破壊する。",
+      "fix_recipe": "DT-PRO-057"
+    },
+    {
+      "id": "DAP-059",
+      "anti_pattern_type": "paired_pro",
+      "name": "『名建築写真の上に巨大な白箱キャッチを被せる』空間破壊オーバーレイ病",
+      "symptom": "建築のシルエットを覆い隠す大きなテキストボックスやボタンを中央に載せてしまう。",
+      "fix_recipe": "DT-PRO-058"
+    },
+    {
+      "id": "DAP-060",
+      "anti_pattern_type": "paired_pro",
+      "name": "『派手な写真に細い半透明文字をそのまま乗せる』判読不能アート気取り病",
+      "symptom": "複雑な背景写真の上に白ラベル等の明確な視認性確保をせず文字を溶かしてしまう。",
+      "fix_recipe": "DT-PRO-059"
+    },
+    {
+      "id": "DAP-061",
+      "anti_pattern_type": "paired_pro",
+      "name": "『宿泊サイトだから赤札・割引バッジ・星だらけ』の格安旅行ポータル病",
+      "symptom": "高付加価値ホテルなのにOTA風の割引ラベルや原色ボタンを乱発してブランド価値を下げる。",
+      "fix_recipe": "DT-PRO-060"
+    },
+    {
+      "id": "DAP-062",
+      "anti_pattern_type": "paired_pro",
+      "name": "『トップ画面に全施設案内と予約フォームを詰め込む』情報過多フロント病",
+      "symptom": "初見0.5秒で世界観を作る前にメニューとバナーを全部並べてしまい、特別感が消える。",
+      "fix_recipe": "DT-PRO-061"
+    },
+    {
+      "id": "DAP-063",
+      "anti_pattern_type": "paired_pro",
+      "name": "『絶景写真に黄色の今すぐ予約バナーを貼る』世界観クラッシャー病",
+      "symptom": "高級リゾート写真の上に原色CTAやキャンペーン帯を貼り、非日常の没入感を破壊する。",
+      "fix_recipe": "DT-PRO-062"
+    },
+    {
+      "id": "DAP-064",
+      "anti_pattern_type": "paired_pro",
+      "name": "『検索条件フォームを縦に10行並べる』離脱確定レガシー検索UI病",
+      "symptom": "複合検索を1本のピル型バーに統合せず、古臭い入力欄群でFVを埋め尽くしてしまう。",
+      "fix_recipe": "DT-PRO-063"
+    },
+    {
+      "id": "DAP-065",
+      "anti_pattern_type": "paired_pro",
+      "name": "『自然写真の上にゴツい迷彩柄や太縁文字を載せる』野暮ったいアウトドア病",
+      "symptom": "自然写真の美しさを信じて引かず、無骨な装飾パーツを足して安っぽくしてしまう。",
+      "fix_recipe": "DT-PRO-064"
+    },
+    {
+      "id": "DAP-066",
+      "anti_pattern_type": "paired_pro",
+      "name": "『セール帯を画面の30%まで肥大化させる』チラシ化ECトップ病",
+      "symptom": "告知バナーが主役のファッションビジュアルを圧迫し、ブランドではなく安売り屋に見える。",
+      "fix_recipe": "DT-PRO-065"
+    },
+    {
+      "id": "DAP-067",
+      "anti_pattern_type": "paired_pro",
+      "name": "『美術館サイトなのに開館カレンダーと注意書きをFV最上部に置く』事務掲示板病",
+      "symptom": "展示の魅力を見せる前に文字情報と案内表を並べ、来館意欲を削いでしまう。",
+      "fix_recipe": "DT-PRO-066"
+    },
+    {
+      "id": "DAP-068",
+      "anti_pattern_type": "paired_pro",
+      "name": "『アートの上に半透明ボックスで開館時間・料金・アクセスを全部載せる』過密オーバーレイ病",
+      "symptom": "ビジュアル鑑賞領域と実用情報領域を上下分離せず、写真の上に実用情報を詰め込む。",
+      "fix_recipe": "DT-PRO-067"
+    },
+    {
+      "id": "DAP-069",
+      "anti_pattern_type": "paired_pro",
+      "name": "『雑誌サイトなのに記事サムネを20個並べて表紙が埋もれる』ポータル雑踏病",
+      "symptom": "最新号の象徴的な表紙を中央1点で際立たせず、細切れのニュース一覧で埋めてしまう。",
+      "fix_recipe": "DT-PRO-068"
+    },
+    {
+      "id": "DAP-070",
+      "anti_pattern_type": "paired_pro",
+      "name": "『音楽・フェスサイトなのに企業IRサイトみたいな白×グレー均等3列』熱量欠乏病",
+      "symptom": "カルチャー・音楽の現場感が必要な案件で、優等生すぎる無難なSaaSレイアウトを使う。",
+      "fix_recipe": "DT-PRO-069"
+    },
+    {
+      "id": "DAP-071",
+      "anti_pattern_type": "paired_pro",
+      "name": "『思考ツールなのに派手な3Dキャラと虹色グラデを盛る』世界観ミスマッチ病",
+      "symptom": "静かに思考・整理するツールなのに騒がしい装飾を足してコアユーザーを遠ざける。",
+      "fix_recipe": "DT-PRO-070"
+    },
+    {
+      "id": "DAP-072",
+      "anti_pattern_type": "paired_pro",
+      "name": "『食品バナーに青・寒色背景や引きの暗い写真を使う』食欲減退バナー病",
+      "symptom": "食品訴求なのに寒色や低コントラストの眠い写真を使い、美味しさが1ミリも伝わらない。",
+      "fix_recipe": "DT-PRO-071"
+    },
+    {
+      "id": "DAP-073",
+      "anti_pattern_type": "paired_pro",
+      "name": "『美容バナーなのに黒フチ極太袋文字＋真っ赤な背景』ドンキ安売りチラシ病",
+      "symptom": "上品さ・清潔感が命のコスメ訴求で過度な袋文字や原色ベタ塗りを使いブランドを毀損する。",
+      "fix_recipe": "DT-PRO-072"
+    },
+    {
+      "id": "DAP-074",
+      "anti_pattern_type": "paired_pro",
+      "name": "『映像アワードなのに白背景＋普通のゴシックタイトル』映画館ゼロ病",
+      "symptom": "映像・モーションの祭典なのに暗室の没入感も質感加工もなく、普通の告知ページになる。",
+      "fix_recipe": "DT-PRO-073"
+    },
+    {
+      "id": "DAP-075",
+      "anti_pattern_type": "paired_pro",
+      "name": "『動画一覧なのに4:3や縦長画像が混在しタイトルが3行折り返し』サムネ不揃い病",
+      "symptom": "動画サムネのアスペクト比とタイトル行数を統一せず、ギャラリー全体がガタガタに見える。",
+      "fix_recipe": "DT-PRO-074"
+    },
+    {
+      "id": "DAP-076",
+      "anti_pattern_type": "paired_pro",
+      "name": "『映画スチールの中央・登場人物の顔の上に登録フォームを被せる』被写体潰し病",
+      "symptom": "写真の構図（顔・視線）を読まず、機械的に画面中央へ白い入力フォームを被せてしまう。",
+      "fix_recipe": "DT-PRO-075"
+    },
+    {
+      "id": "DAP-077",
+      "anti_pattern_type": "paired_pro",
+      "name": "『スライド集なのに同じ白背景テンプレを3枚だけ並べる』バリエーション貧弱病",
+      "symptom": "多様な表現力を示すべき場面で均質な白スライドばかり並べ、期待感を生めない。",
+      "fix_recipe": "DT-PRO-076"
+    },
+    {
+      "id": "DAP-078",
+      "anti_pattern_type": "paired_pro",
+      "name": "『学習・一般向けアプリなのに細い枠線だけの地味ボタン』行動喚起ゼロ病",
+      "symptom": "一般ユーザー向けサービスでCTAの押下アフォーダンスが弱く、最初の一歩を踏み出させられない。",
+      "fix_recipe": "DT-PRO-077"
+    },
+    {
+      "id": "DAP-079",
+      "anti_pattern_type": "paired_pro",
+      "name": "『曲もアーティストもプレイリストも全部同じ四角サムネ』情報種別混濁UI病",
+      "symptom": "異なるエンティティに同じ形と比率を使い、ユーザーが一覧を直感的にスキャンできない。",
+      "fix_recipe": "DT-PRO-078"
+    },
+    {
+      "id": "DAP-080",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】紫〜青ネオングラデ背景＋謎の浮遊ガラス球体テンプレ病",
+      "symptom": "プロンプト任せで生成すると高確率で出る『紺背景＋紫/シアンぼかし球体＋薄い発光枠』。見た瞬間に『AIが適当に作ったサイト』とバレて信頼を失う。",
+      "fix_recipe": "DT-PRO-008"
+    },
+    {
+      "id": "DAP-081",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】絵文字（🚀✨💡🔥）を全見出し・全カードに乱打するChatGPT病",
+      "symptom": "見出しや箇条書きの頭に毎回絵文字を並べる。プロのデザインシステムでは安っぽさとAI生成臭の最大シグナルになる。",
+      "fix_recipe": "DT-PRO-007"
+    },
+    {
+      "id": "DAP-082",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】均等3列グラスモーフィズムカード＋薄いシアン発光ボーダー病",
+      "symptom": "すべての機能説明を同じ幅の半透明ガラスカード3列＋アイコン＋2行説明で量産し、視覚的メリハリも独自性もゼロになる。",
+      "fix_recipe": "DT-PRO-003"
+    },
+    {
+      "id": "DAP-083",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】抽象ポエム見出し（『次世代の〇〇を、すべての人へ。』）＋空虚な英語サブ",
+      "symptom": "誰の何を解決するか一切分からない抽象コピーと、誰も読まない飾り英語を並べて『それっぽさ』だけで誤魔化す。",
+      "fix_recipe": "DT-PRO-022"
+    },
+    {
+      "id": "DAP-084",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】無根拠な波形SVGディバイダーとパステル丸ブロブの機械的散布",
+      "symptom": "意味もコンセプトもない波線やパステル円を背景に散らし、情報が散漫になる（DT-BASE-014違反）。",
+      "fix_recipe": "DT-PRO-009"
+    },
+    {
+      "id": "DAP-085",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】全ボタン同じ角丸ピル＋虹色グラデ背景で主従ゼロ病",
+      "symptom": "プライマリCTAもセカンダリも全部派手なグラデボタンにしてしまい、ユーザーがどこを押すべきか迷う。",
+      "fix_recipe": "DT-PRO-022"
+    },
+    {
+      "id": "DAP-086",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】長文を5行以上すべて中央揃えにするAI組版病",
+      "symptom": "日本語の説明文を3行以上中央揃えにすると左端の視線起点が毎行ズレて極端に読みにくくなる。本文は原則左揃え。",
+      "fix_recipe": "DT-PRO-002"
+    },
+    {
+      "id": "DAP-087",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】和文に欧文デフォルト・中華フォント字形が混ざる文字化け風組版",
+      "symptom": "lang='ja'欠落やフォント指定不備で『直』『骨』等が中華字形になったり、英数字だけ貧弱な和文付属字形になる（DT-BASE-023違反）。",
+      "fix_recipe": "DT-PRO-001"
+    },
+    {
+      "id": "DAP-088",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】指・歯・背景文字が破綻した生成AI写真を無検品でFV採用",
+      "symptom": "一見綺麗だが拡大すると指6本・謎の文字列・不自然なプラスチック肌が残ったAI画像をそのまま載せ、企業信頼を致命的に毀損する。",
+      "fix_recipe": "DT-PRO-021"
+    },
+    {
+      "id": "DAP-089",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】ダーク背景に高彩度ネオン原色を直置きするハレーション眼精疲労病",
+      "symptom": "黒背景に純赤#FF0000や蛍光シアンを無調整で並べ、目がチカチカして長時間の閲覧に耐えない。",
+      "fix_recipe": "DT-PRO-008"
+    },
+    {
+      "id": "DAP-090",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】枠線・カード端ギリギリ（余白0〜4px）に文字を密着させる窮屈病",
+      "symptom": "カードやボタンやバッジの内側paddingがゼロまたは極狭で、文字が枠線に張り付いて素人感丸出しになる（DT-BASE-018違反）。",
+      "fix_recipe": "DT-PRO-008"
+    },
+    {
+      "id": "DAP-091",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】余白恐怖症（空いた隙間を星・波線・イラスト・飾り文字で全部埋める）",
+      "symptom": "余白を『寂しい・手抜き』と誤解して無関係な装飾を詰め込み、主役が完全に埋もれる（DT-BASE-014違反）。",
+      "fix_recipe": "DT-PRO-015"
+    },
+    {
+      "id": "DAP-092",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】虹色グラデーション＋太黒フチ＋強いドロップシャドウの3重盛り袋文字",
+      "symptom": "文字を目立たせようとして装飾を重ねすぎ、かえって輪郭が汚くなり可読性と品格が暴落する（DT-BASE-023違反）。",
+      "fix_recipe": "DT-PRO-020"
+    },
+    {
+      "id": "DAP-093",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】枠に無理やり収めるための長体・平体（文字の縦横比歪め）",
+      "symptom": "文字数を削らずに横幅だけ70%に潰す等の強制変形を行い、書体デザイナーが設計した美しい骨格を破壊する（DT-BASE-003違反）。",
+      "fix_recipe": "DT-PRO-001"
+    },
+    {
+      "id": "DAP-094",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】全要素を強調（全部赤・全部太字・全部大文字）して結果どこも目立たない病",
+      "symptom": "優先順位を決められず全部を目立たせた結果、ジャンプ率が消滅し『うるさいだけで何も入らない画面』になる（DT-BASE-004違反）。",
+      "fix_recipe": "DT-PRO-010"
+    },
+    {
+      "id": "DAP-095",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
+      "symptom": "パーツごとに思いつきで書体を変え、統一感とブランド人格が崩壊する（DT-BASE-003違反）。",
+      "fix_recipe": "DT-PRO-003"
+    },
+    {
+      "id": "DAP-096",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】視線誘導の逆流・迷子（左上より右下が先に目立つ無秩序配置）",
+      "symptom": "人の視線（Z型/F型/N型）を無視して要素を散らし、見る順番が分からず0.5秒で離脱される。",
+      "fix_recipe": "DT-PRO-013"
+    },
+    {
+      "id": "DAP-097",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】揃え軸のガタつき（数pxずつズレた不揃いグリッド・無根拠インデント）",
+      "symptom": "左端Xやカード上端、要素間隔が微妙にズレており、見た人が無意識に『雑・素人っぽい』と感じる（DT-BASE-006/007違反）。",
+      "fix_recipe": "DT-PRO-009"
+    },
+    {
+      "id": "DAP-098",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】写真の縦横比崩れ（引き伸ばし・圧縮）＆低解像度ジャギー放置",
+      "symptom": "人物の顔が縦長/横長に歪んだり、72dpiの荒い画像を拡大して印刷・大画面に出してしまう（DT-BASE-017/025違反）。",
+      "fix_recipe": "DT-PRO-021"
+    },
+    {
+      "id": "DAP-099",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
+      "symptom": "人物の頭頂部が切れていたり、横並び社員写真で顔の大きさがバラバラで意図しない上下関係が生まれる（DT-BASE-025違反）。",
+      "fix_recipe": "DT-PRO-034"
+    },
+    {
+      "id": "DAP-100",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】複雑な写真・明るい背景の上に下地/スクリムなしで細文字を直置き",
+      "symptom": "背景のディテールや白飛び部分に文字が溶けて読めなくなる（DT-BASE-010/012違反）。",
+      "fix_recipe": "DT-003（既存確定技法：局所スクリム）"
+    },
+    {
+      "id": "DAP-101",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】読めない極小文字（Web 10px未満・登壇スライド14pt以下・スマホ潰れ文字）",
+      "symptom": "PCの大画面だけで確認し、スマホや会場後方から全く読めない極小テキストを放置する（DT-BASE-013/024違反）。",
+      "fix_recipe": "DT-PRO-023"
+    },
+    {
+      "id": "DAP-102",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】押せるか分からないCTA（本文同色・タップ高さ30px未満・周囲埋没）",
+      "symptom": "ボタンにコントラスト差もタップ領域(44px+)もなく、ユーザーが次の行動を見失う（DT-BASE-024違反）。",
+      "fix_recipe": "DT-PRO-022"
+    },
+    {
+      "id": "DAP-103",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】媒体セーフエリア無視（動画シークバー直撃・Shorts右UI被り・DTP塗り足しゼロ）",
+      "symptom": "YouTube下12%やShorts右18%/下22%に重要テロップを置いたり、印刷の塗り足し3mmを忘れて白フチが出る（DT-BASE-008/024違反）。",
+      "fix_recipe": "DT-PRO-020"
+    },
+    {
+      "id": "DAP-104",
+      "anti_pattern_type": "amateur_ng",
+      "name": "【素人NG】検品ゼロの自己申告納品（誤字・曜日矛盾・リンク切れ・320px横はみ出し放置）",
+      "symptom": "PC代表幅の見た目だけ確認して納品し、スマホ横スクロールやダミーテキスト残存・日付曜日矛盾を本番で露呈する（DT-BASE-016/020/021違反）。",
+      "fix_recipe": "DT-PRO-021"
     }
   ],
   "dissected_cases": [
@@ -4951,6 +6200,1133 @@
         "grid_and_whitespace_mechanics": "ナビ=6件。平均輝度7.8の純黒3D空間に、72px・lh 1.11・jump 4.5の日本語2行中央見出し＋白ピルCTA1点だけを浮かべ、下端から実3Dエ",
         "signature_pro_move": "純黒3D空間(#000000 69%, lum 7.8)×日本語72px極大中央見出し(jump 4.5)×下端3Dエディタ（DT-PRO-055）。",
         "why_ai_fails_to_reproduce": "3D背景の輝度を抑えず全面に敷いた結果、日本語見出しとCTAのコントラストが破綻して読めなくなる。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-01",
+      "title": "Snohetta Architecture",
+      "url": "https://www.snohetta.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "cacbdb5ebcf5760f",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Snøhetta",
+          "h1_text": "Snøhetta is a global transdisciplinary practice, working on projects o",
+          "h1_size_px": 60,
+          "h1_line_height_ratio": 1.03,
+          "h1_weight": "300",
+          "body_size_px": 18,
+          "jump_ratio": 3.33,
+          "nav_links_in_vp": 2
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 214.0,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 60.3
+            },
+            {
+              "hex": "#675F55",
+              "pct": 16.3
+            },
+            {
+              "hex": "#B3B7BE",
+              "pct": 13.7
+            },
+            {
+              "hex": "#E4E7E9",
+              "pct": 6.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Snohetta Architecture実測: 主要色#FFFFFF(60.3%)・輝度214.0を軸にした『純白60%余白×左揃え60px(jump 3.33)建築宣言×横並び無枠パノラマ実績ストリップ』。",
+        "type_and_scale_engineering": "H1=60px / lh=1.03 / w=300 / body=18px / jump=3.33。",
+        "color_and_surface_architecture": "#FFFFFF(60.3%) / #675F55(16.3%) / #B3B7BE(13.7%)（平均輝度 214.0）。",
+        "grid_and_whitespace_mechanics": "ナビ=2件。純白(#FFFFFF 60.3%)上段に左揃え60px(jump 3.33)の静謐な建築宣言を置き、直下に枠線・角丸ゼロの横長パノラマ建築写真ス",
+        "signature_pro_move": "純白60%余白×左揃え60px(jump 3.33)建築宣言×横並び無枠パノラマ実績ストリップ（DT-PRO-056）。",
+        "why_ai_fails_to_reproduce": "空間の広がりが命の建築写真を枠付き小カードに押し込め、スケール感を失う。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-02",
+      "title": "BIG Architects",
+      "url": "https://big.dk/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "0102396cf1420102",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "BIG | Bjarke Ingels Group",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 221.6,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 70.1
+            },
+            {
+              "hex": "#544D44",
+              "pct": 13.7
+            },
+            {
+              "hex": "#B0B4C3",
+              "pct": 8.5
+            },
+            {
+              "hex": "#E6EAEF",
+              "pct": 5.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BIG Architects実測: 主要色#FFFFFF(70.1%)・輝度221.6を軸にした『中央1列縦積み（左右各35%純白余白）×左外出し極小キャプション建築目録』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(70.1%) / #544D44(13.7%) / #B0B4C3(8.5%)（平均輝度 221.6）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。画面幅の左右各35%を完全な純白(#FFFFFF 70.1%)で解放し、中央30%の1列に建築ビジュアルを縦積み、左外側へ極小キャプションを吊る",
+        "signature_pro_move": "中央1列縦積み（左右各35%純白余白）×左外出し極小キャプション建築目録（DT-PRO-057）。",
+        "why_ai_fails_to_reproduce": "左右余白を恐れて画面端まで画像を詰め込み、1作品ごとの格と静けさを破壊する。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-03",
+      "title": "Kengo Kuma (KKAA)",
+      "url": "https://kkaa.co.jp/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "da58774bd5d0de60",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "隈研吾建築都市設計事務所 – 東京、パリ、上海 & 北京",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 6
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 78.5,
+          "dominant_colors": [
+            {
+              "hex": "#041C41",
+              "pct": 24.9
+            },
+            {
+              "hex": "#1A375B",
+              "pct": 23.2
+            },
+            {
+              "hex": "#6A6C6B",
+              "pct": 21.6
+            },
+            {
+              "hex": "#989896",
+              "pct": 15.1
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Kengo Kuma (KKAA)実測: 主要色#041C41(24.9%)・輝度78.5を軸にした『文字ゼロ・全画面建築1枚絵×上端極小5項目ナビ（日本建築の極限静寂）』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#041C41(24.9%) / #1A375B(23.2%) / #6A6C6B(21.6%)（平均輝度 78.5）。",
+        "grid_and_whitespace_mechanics": "ナビ=6件。キャッチコピーもロゴ強調も一切排し、青空と石材のコントラストが際立つ全画面建築写真(#041C41, lum 78.5)1枚と右上極小5項目ナビ",
+        "signature_pro_move": "文字ゼロ・全画面建築1枚絵×上端極小5項目ナビ（日本建築の極限静寂）（DT-PRO-058）。",
+        "why_ai_fails_to_reproduce": "建築のシルエットを覆い隠す大きなテキストボックスやボタンを中央に載せてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-06",
+      "title": "OMA Architecture",
+      "url": "https://www.oma.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "b2646343370a15db",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "OMA",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 80.3,
+          "dominant_colors": [
+            {
+              "hex": "#191221",
+              "pct": 24.8
+            },
+            {
+              "hex": "#4F1D20",
+              "pct": 22.2
+            },
+            {
+              "hex": "#35427D",
+              "pct": 18.6
+            },
+            {
+              "hex": "#854332",
+              "pct": 14.2
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "OMA Architecture実測: 主要色#191221(24.8%)・輝度80.3を軸にした『超巨大アウトライン背景タイポ＋全面空間写真×白矩形ラベル帯の多重衝突』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#191221(24.8%) / #4F1D20(22.2%) / #35427D(18.6%)（平均輝度 80.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。全面空間写真の上端に超巨大アウトライン背景タイポを掛け、中央にコントラスト抜群の純白矩形ラベル帯（赤テキスト＋黒太見出し）をズラして重ねる前衛建",
+        "signature_pro_move": "超巨大アウトライン背景タイポ＋全面空間写真×白矩形ラベル帯の多重衝突（DT-PRO-059）。",
+        "why_ai_fails_to_reproduce": "複雑な背景写真の上に白ラベル等の明確な視認性確保をせず文字を溶かしてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-07",
+      "title": "Hoshino Resorts",
+      "url": "https://www.hoshinoresorts.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (web_lp)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "f2ae9257cf0b64c8",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "星野リゾート公式サイト",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 214.5,
+          "dominant_colors": [
+            {
+              "hex": "#EFE9DA",
+              "pct": 35.1
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 33.0
+            },
+            {
+              "hex": "#897B73",
+              "pct": 18.5
+            },
+            {
+              "hex": "#F4F1EB",
+              "pct": 6.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Hoshino Resorts実測: 主要色#EFE9DA(35.1%)・輝度214.5を軸にした『和モダン生成り帯(#EFE9DA)×上部検索ハブ×下部4列縦長リゾート写真ストリップ』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#EFE9DA(35.1%) / #FFFFFF(33.0%) / #897B73(18.5%)（平均輝度 214.5）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。純白ではなく温かみのある生成り色(#EFE9DA 35.1%)を中段に敷き、上端にミニマルな予約検索バー、下端に縦長4列のリゾート体験写真を並べ",
+        "signature_pro_move": "和モダン生成り帯(#EFE9DA)×上部検索ハブ×下部4列縦長リゾート写真ストリップ（DT-PRO-060）。",
+        "why_ai_fails_to_reproduce": "高付加価値ホテルなのにOTA風の割引ラベルや原色ボタンを乱発してブランド価値を下げる。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-08",
+      "title": "TRUNK(HOTEL)",
+      "url": "https://trunk-hotel.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (packaging_brand)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "ded1d5e3f04ac202",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "TRUNK(HOTEL) CAT STREET",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 42
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 252.0,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 98.2
+            },
+            {
+              "hex": "#E5E5E5",
+              "pct": 0.5
+            },
+            {
+              "hex": "#0C0C0C",
+              "pct": 0.4
+            },
+            {
+              "hex": "#262626",
+              "pct": 0.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "TRUNK(HOTEL)実測: 主要色#FFFFFF(98.2%)・輝度252.0を軸にした『純白98%余白×中央1点縦長モノグラムロゴのみ（極限ミニマル・ホテル入口）』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(98.2%) / #E5E5E5(0.5%) / #0C0C0C(0.4%)（平均輝度 252.0）。",
+        "grid_and_whitespace_mechanics": "ナビ=42件。画面の98.2%を純白(#FFFFFF, lum 252.0)にし、中央に高コントラストな縦長黒モノグラム1点と下端の極小Scroll指示だけを",
+        "signature_pro_move": "純白98%余白×中央1点縦長モノグラムロゴのみ（極限ミニマル・ホテル入口）（DT-PRO-061）。",
+        "why_ai_fails_to_reproduce": "初見0.5秒で世界観を作る前にメニューとバナーを全部並べてしまい、特別感が消える。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-10",
+      "title": "Aman Resorts",
+      "url": "https://www.aman.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (packaging_brand)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "640aab9940ad7679",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Aman Resorts, Hotels & Residences - Explore Luxury Destinations",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 1
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 132.5,
+          "dominant_colors": [
+            {
+              "hex": "#93A2A9",
+              "pct": 26.6
+            },
+            {
+              "hex": "#1C2C3E",
+              "pct": 21.8
+            },
+            {
+              "hex": "#F3EEE7",
+              "pct": 19.2
+            },
+            {
+              "hex": "#2F526A",
+              "pct": 16.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Aman Resorts実測: 主要色#93A2A9(26.6%)・輝度132.5を軸にした『絶景パノラマ全面×中央極細ワイドトラッキング・ワードマーク×右上1点黒CTA』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#93A2A9(26.6%) / #1C2C3E(21.8%) / #F3EEE7(19.2%)（平均輝度 132.5）。",
+        "grid_and_whitespace_mechanics": "ナビ=1件。霧がかった絶景パノラマ全面(lum 132.5)の中央に極細・超ワイド字間のワードマーク(Ā M A N)だけを静かに浮かべ、右上隅に黒1点のR",
+        "signature_pro_move": "絶景パノラマ全面×中央極細ワイドトラッキング・ワードマーク×右上1点黒CTA（DT-PRO-062）。",
+        "why_ai_fails_to_reproduce": "高級リゾート写真の上に原色CTAやキャンペーン帯を貼り、非日常の没入感を破壊する。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-11",
+      "title": "Airbnb",
+      "url": "https://www.airbnb.jp/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (web_lp)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "f7ad2859e26f7a57",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Airbnb | バケーションレンタル、ログハウス、ビーチハウスなど",
+          "h1_text": "Airbnbホームページ",
+          "h1_size_px": 28,
+          "h1_line_height_ratio": 1.43,
+          "h1_weight": "700",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 4
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 212.8,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 43.8
+            },
+            {
+              "hex": "#7F6E5F",
+              "pct": 21.0
+            },
+            {
+              "hex": "#E1E1E1",
+              "pct": 19.0
+            },
+            {
+              "hex": "#FDFDFD",
+              "pct": 15.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Airbnb実測: 主要色#FFFFFF(43.8%)・輝度212.8を軸にした『純白高密度トラベルハブ：中央ピル型複合検索バー×丸角均一マイクログリッド』。",
+        "type_and_scale_engineering": "H1=28px / lh=1.43 / w=700 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(43.8%) / #7F6E5F(21.0%) / #E1E1E1(19.0%)（平均輝度 212.8）。",
+        "grid_and_whitespace_mechanics": "ナビ=4件。純白(#FFFFFF 43.8%)上部に影付きピル型複合検索バーを主役配置し、下部に統一比率の角丸サムネ＋極短ラベル＋星評価のマイクログリッドを",
+        "signature_pro_move": "純白高密度トラベルハブ：中央ピル型複合検索バー×丸角均一マイクログリッド（DT-PRO-063）。",
+        "why_ai_fails_to_reproduce": "複合検索を1本のピル型バーに統合せず、古臭い入力欄群でFVを埋め尽くしてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-14",
+      "title": "Snow Peak",
+      "url": "https://www.snowpeak.co.jp/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (packaging_brand)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "1694e65c4257da9b",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "スノーピーク ＊ Snow Peak",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 2
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 85.4,
+          "dominant_colors": [
+            {
+              "hex": "#142F2C",
+              "pct": 23.0
+            },
+            {
+              "hex": "#234E3B",
+              "pct": 23.0
+            },
+            {
+              "hex": "#4B7B49",
+              "pct": 19.4
+            },
+            {
+              "hex": "#2F643F",
+              "pct": 14.8
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Snow Peak実測: 主要色#142F2C(23.0%)・輝度85.4を軸にした『俯瞰グリーン自然写真全面×極細白タイポ×下端5分割ユーティリティ帯(朱赤1点)』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#142F2C(23.0%) / #234E3B(23.0%) / #4B7B49(19.4%)（平均輝度 85.4）。",
+        "grid_and_whitespace_mechanics": "ナビ=2件。深い森とテントの俯瞰写真(#142F2C, lum 85.4)を全面に広げ、左中段に控えめな白見出し、下端に5等分ナビ帯（左端オンラインストアだ",
+        "signature_pro_move": "俯瞰グリーン自然写真全面×極細白タイポ×下端5分割ユーティリティ帯(朱赤1点)（DT-PRO-064）。",
+        "why_ai_fails_to_reproduce": "自然写真の美しさを信じて引かず、無骨な装飾パーツを足して安っぽくしてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-17",
+      "title": "BEAMS",
+      "url": "https://www.beams.co.jp/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (packaging_brand)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "4bd6e89aeb9ddd83",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "BEAMS（ビームス）公式サイト",
+          "h1_text": "BEAMS（ビームス）",
+          "h1_size_px": 48,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "400",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 11
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 147.8,
+          "dominant_colors": [
+            {
+              "hex": "#966053",
+              "pct": 26.7
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 26.6
+            },
+            {
+              "hex": "#2D1E2D",
+              "pct": 25.9
+            },
+            {
+              "hex": "#C1BDC1",
+              "pct": 13.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BEAMS実測: 主要色#966053(26.7%)・輝度147.8を軸にした『カルチャーファッションEC：上端高視認キャンペーン帯×3列分割カルーセル×白枠2ボタン』。",
+        "type_and_scale_engineering": "H1=48px / lh=1 / w=400 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#966053(26.7%) / #FFFFFF(26.6%) / #2D1E2D(25.9%)（平均輝度 147.8）。",
+        "grid_and_whitespace_mechanics": "ナビ=11件。上端1行に高コントラストの告知帯を収め、直下に3列分割のファッションスナップカルーセル、下部に線枠のみの清潔な2ボタン（新着／予約）を並べるセレ",
+        "signature_pro_move": "カルチャーファッションEC：上端高視認キャンペーン帯×3列分割カルーセル×白枠2ボタン（DT-PRO-065）。",
+        "why_ai_fails_to_reproduce": "告知バナーが主役のファッションビジュアルを圧迫し、ブランドではなく安売り屋に見える。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-19",
+      "title": "21_21 DESIGN SIGHT",
+      "url": "https://www.2121designsight.jp/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "489656ef547c69d0",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "21_21 DESIGN SIGHT",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 7
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 68.3,
+          "dominant_colors": [
+            {
+              "hex": "#2B1D14",
+              "pct": 26.7
+            },
+            {
+              "hex": "#160E08",
+              "pct": 18.9
+            },
+            {
+              "hex": "#0C0705",
+              "pct": 16.9
+            },
+            {
+              "hex": "#FBFCFD",
+              "pct": 13.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "21_21 DESIGN SIGHT実測: 主要色#2B1D14(26.7%)・輝度68.3を軸にした『暗幕建築ギャラリー：漆黒空間中央に1点だけスポットライト模型を浮遊させる美術館UI』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#2B1D14(26.7%) / #160E08(18.9%) / #0C0705(16.9%)（平均輝度 68.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=7件。深い暗幕(#2B1D14, lum 68.3)の中央にスポットライトを浴びた展示空間モデル1点だけを浮遊させ、上端に極細白ヘッダー（言語丸ピル1",
+        "signature_pro_move": "暗幕建築ギャラリー：漆黒空間中央に1点だけスポットライト模型を浮遊させる美術館UI（DT-PRO-066）。",
+        "why_ai_fails_to_reproduce": "展示の魅力を見せる前に文字情報と案内表を並べ、来館意欲を削いでしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-20",
+      "title": "MoMA",
+      "url": "https://www.moma.org/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "76be5417191f5475",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "The Museum of Modern Art, New York City | MoMA",
+          "h1_text": "Welcome to MoMA",
+          "h1_size_px": 60,
+          "h1_line_height_ratio": 1,
+          "h1_weight": "900",
+          "body_size_px": 14,
+          "jump_ratio": 4.29,
+          "nav_links_in_vp": 3
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 145.2,
+          "dominant_colors": [
+            {
+              "hex": "#231C1E",
+              "pct": 27.6
+            },
+            {
+              "hex": "#FFFFFF",
+              "pct": 27.1
+            },
+            {
+              "hex": "#5C5F5D",
+              "pct": 26.1
+            },
+            {
+              "hex": "#C3C4C3",
+              "pct": 11.6
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "MoMA実測: 主要色#231C1E(27.6%)・輝度145.2を軸にした『美術館王道：上部フル幅展覧会アート×下部純白ストリップに60px(jump 4.29)歓迎見出し＋黒1点CTA』。",
+        "type_and_scale_engineering": "H1=60px / lh=1 / w=900 / body=14px / jump=4.29。",
+        "color_and_surface_architecture": "#231C1E(27.6%) / #FFFFFF(27.1%) / #5C5F5D(26.1%)（平均輝度 145.2）。",
+        "grid_and_whitespace_mechanics": "ナビ=3件。上部70%を展覧会アートフル幅で魅せ、下部30%の純白ストリップに60px極太サンセリフ(jump 4.29)＋開館時間＋純黒1点CTA(Pla",
+        "signature_pro_move": "美術館王道：上部フル幅展覧会アート×下部純白ストリップに60px(jump 4.29)歓迎見出し＋黒1点CTA（DT-PRO-067）。",
+        "why_ai_fails_to_reproduce": "ビジュアル鑑賞領域と実用情報領域を上下分離せず、写真の上に実用情報を詰め込む。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-21",
+      "title": "Kinfolk Magazine",
+      "url": "https://www.kinfolk.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "25c8fb9f3d99812e",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Home - Kinfolk",
+          "h1_text": "ISSUE 62",
+          "h1_size_px": 50,
+          "h1_line_height_ratio": 1.04,
+          "h1_weight": "400",
+          "body_size_px": 15,
+          "jump_ratio": 3.33,
+          "nav_links_in_vp": 22
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 232.1,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 80.7
+            },
+            {
+              "hex": "#A5A299",
+              "pct": 5.9
+            },
+            {
+              "hex": "#3A261B",
+              "pct": 4.6
+            },
+            {
+              "hex": "#837E73",
+              "pct": 4.5
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Kinfolk Magazine実測: 主要色#FFFFFF(80.7%)・輝度232.1を軸にした『純白81%余白×中央1冊雑誌表紙×極細大文字セリフ号数（静謐エディトリアル）』。",
+        "type_and_scale_engineering": "H1=50px / lh=1.04 / w=400 / body=15px / jump=3.33。",
+        "color_and_surface_architecture": "#FFFFFF(80.7%) / #A5A299(5.9%) / #3A261B(4.6%)（平均輝度 232.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=22件。画面の80.7%を純白(#FFFFFF, lum 232.1)で保ち、中央に50px(jump 3.33)の繊細な大文字セリフ号数＋雑誌表紙1冊",
+        "signature_pro_move": "純白81%余白×中央1冊雑誌表紙×極細大文字セリフ号数（静謐エディトリアル）（DT-PRO-068）。",
+        "why_ai_fails_to_reproduce": "最新号の象徴的な表紙を中央1点で際立たせず、細切れのニュース一覧で埋めてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-22",
+      "title": "Warp Records",
+      "url": "https://warp.net/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (poster_graphic)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "771969fcbc7e21af",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "WARP",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": 64,
+          "jump_ratio": null,
+          "nav_links_in_vp": 6
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 108.7,
+          "dominant_colors": [
+            {
+              "hex": "#271E23",
+              "pct": 32.2
+            },
+            {
+              "hex": "#E0EDE9",
+              "pct": 18.3
+            },
+            {
+              "hex": "#6E2F92",
+              "pct": 17.8
+            },
+            {
+              "hex": "#7B426A",
+              "pct": 14.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Warp Records実測: 主要色#271E23(32.2%)・輝度108.7を軸にした『音楽レーベル・マキシマリズム：全面カオス写真×高彩度パープル/ブルー矩形タイポ帯の非対称散布』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=64px / jump=None。",
+        "color_and_surface_architecture": "#271E23(32.2%) / #E0EDE9(18.3%) / #6E2F92(17.8%)（平均輝度 108.7）。",
+        "grid_and_whitespace_mechanics": "ナビ=6件。音楽・アート領域では禁欲ミニマルを逆張りし、全面写真コラージュの上に高彩度パープル/ブルーの矩形タイポ帯を非対称に重ねてライブフライヤーのような",
+        "signature_pro_move": "音楽レーベル・マキシマリズム：全面カオス写真×高彩度パープル/ブルー矩形タイポ帯の非対称散布（DT-PRO-069）。",
+        "why_ai_fails_to_reproduce": "カルチャー・音楽の現場感が必要な案件で、優等生すぎる無難なSaaSレイアウトを使う。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-25",
+      "title": "Are.na",
+      "url": "https://www.are.na/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (ui_product)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "157d2a7856e46dc7",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Are.na",
+          "h1_text": "Are.na is",
+          "h1_size_px": 19.2,
+          "h1_line_height_ratio": 1.45,
+          "h1_weight": "400",
+          "body_size_px": 12.5,
+          "jump_ratio": 1.54,
+          "nav_links_in_vp": 1
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 251.4,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 86.3
+            },
+            {
+              "hex": "#FAFAFA",
+              "pct": 5.1
+            },
+            {
+              "hex": "#CCCDCF",
+              "pct": 4.9
+            },
+            {
+              "hex": "#FEFEFE",
+              "pct": 3.7
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Are.na実測: 主要色#FFFFFF(86.3%)・輝度251.4を軸にした『純白86%×極小19pxテキスト中心の超禁欲インテレクチュアルUI（画像ゼロFV）』。",
+        "type_and_scale_engineering": "H1=19.2px / lh=1.45 / w=400 / body=12.5px / jump=1.54。",
+        "color_and_surface_architecture": "#FFFFFF(86.3%) / #FAFAFA(5.1%) / #CCCDCF(4.9%)（平均輝度 251.4）。",
+        "grid_and_whitespace_mechanics": "ナビ=1件。画像もイラストも一切置かず、純白(#FFFFFF 86.3%)の左中央に19px前後の簡潔な箇条書き定義と純黒1点ボタン(Sign up)だけを",
+        "signature_pro_move": "純白86%×極小19pxテキスト中心の超禁欲インテレクチュアルUI（画像ゼロFV）（DT-PRO-070）。",
+        "why_ai_fails_to_reproduce": "静かに思考・整理するツールなのに騒がしい装飾を足してコアユーザーを遠ざける。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-28",
+      "title": "BANNER LIBRARY Food",
+      "url": "https://design-library.jp/category/food",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "c4f6f54f3f7b59fb",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "【総数2778件】飲料・食品のバナーデザインまとめ！ | BANNER LIBRARY",
+          "h1_text": "飲料・食品のバナーデザインまとめ",
+          "h1_size_px": 19,
+          "h1_line_height_ratio": 1.3,
+          "h1_weight": "900",
+          "body_size_px": 12,
+          "jump_ratio": 1.58,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 202.1,
+          "dominant_colors": [
+            {
+              "hex": "#FAFAFA",
+              "pct": 39.5
+            },
+            {
+              "hex": "#923839",
+              "pct": 22.0
+            },
+            {
+              "hex": "#F3F4F7",
+              "pct": 21.1
+            },
+            {
+              "hex": "#CFC3B2",
+              "pct": 12.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BANNER LIBRARY Food実測: 主要色#FAFAFA(39.5%)・輝度202.1を軸にした『食品・飲料バナー黄金則：シズル感アップ写真×深紅/黄の高彩度食欲カラー×帯＋丸スタンプ』。",
+        "type_and_scale_engineering": "H1=19px / lh=1.3 / w=900 / body=12px / jump=1.58。",
+        "color_and_surface_architecture": "#FAFAFA(39.5%) / #923839(22.0%) / #F3F4F7(21.1%)（平均輝度 202.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。商業食品バナー群の実測王道：画面の60%以上を料理・商品の寄りシズル写真で占有し、深紅・濃茶・鮮黄の食欲カラー＋下端ベタ帯コピー＋丸型スタンプ（",
+        "signature_pro_move": "食品・飲料バナー黄金則：シズル感アップ写真×深紅/黄の高彩度食欲カラー×帯＋丸スタンプ（DT-PRO-071）。",
+        "why_ai_fails_to_reproduce": "食品訴求なのに寒色や低コントラストの眠い写真を使い、美味しさが1ミリも伝わらない。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-29",
+      "title": "BANNER LIBRARY Beauty",
+      "url": "https://design-library.jp/category/beauty",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (banner)",
+      "domain_category": "banner",
+      "png_sha256_16": "96af6b6eca925ff1",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "【総数598件】美容・コスメのバナーデザインまとめ！ | BANNER LIBRARY",
+          "h1_text": "美容・コスメのバナーデザインまとめ",
+          "h1_size_px": 19,
+          "h1_line_height_ratio": 1.3,
+          "h1_weight": "900",
+          "body_size_px": 12,
+          "jump_ratio": 1.58,
+          "nav_links_in_vp": 5
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 217.1,
+          "dominant_colors": [
+            {
+              "hex": "#FAFAFA",
+              "pct": 38.1
+            },
+            {
+              "hex": "#F1F5F8",
+              "pct": 26.7
+            },
+            {
+              "hex": "#ABA79A",
+              "pct": 26.3
+            },
+            {
+              "hex": "#FCFCFC",
+              "pct": 5.6
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "BANNER LIBRARY Beauty実測: 主要色#FAFAFA(38.1%)・輝度217.1を軸にした『美容・コスメバナー黄金則：高明度パステル/ミント背景×商品中央配置×明朝＋細ゴシック階層』。",
+        "type_and_scale_engineering": "H1=19px / lh=1.3 / w=900 / body=12px / jump=1.58。",
+        "color_and_surface_architecture": "#FAFAFA(38.1%) / #F1F5F8(26.7%) / #ABA79A(26.3%)（平均輝度 217.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=5件。商業美容バナー群の実測王道：高明度の清潔なパステル/ミント/アイボリー背景に商品を美しく中央配置し、明朝体の情緒コピー＋細ゴシックの機能ベネフィ",
+        "signature_pro_move": "美容・コスメバナー黄金則：高明度パステル/ミント背景×商品中央配置×明朝＋細ゴシック階層（DT-PRO-072）。",
+        "why_ai_fails_to_reproduce": "上品さ・清潔感が命のコスメ訴求で過度な袋文字や原色ベタ塗りを使いブランドを毀損する。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-31",
+      "title": "Motionographer",
+      "url": "https://motionographer.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "c5e03bf15aae2f7e",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Motionographer® Unexpected Inspiration™",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 18.3,
+          "dominant_colors": [
+            {
+              "hex": "#0A0A0A",
+              "pct": 58.9
+            },
+            {
+              "hex": "#0B0A0A",
+              "pct": 22.6
+            },
+            {
+              "hex": "#242016",
+              "pct": 15.1
+            },
+            {
+              "hex": "#090A0A",
+              "pct": 2.0
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Motionographer実測: 主要色#0A0A0A(58.9%)・輝度18.3を軸にした『漆黒(lum 18.3)×水平スキャンライン極大タイポ×極小ドットマトリクス座標メタ』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#0A0A0A(58.9%) / #0B0A0A(22.6%) / #242016(15.1%)（平均輝度 18.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。平均輝度18.3の漆黒(#0A0A0A 58.9%)空間に、水平スキャンラインで削り出した特大ディスプレイ文字(MOTION)を中央へ据え、周囲",
+        "signature_pro_move": "漆黒(lum 18.3)×水平スキャンライン極大タイポ×極小ドットマトリクス座標メタ（DT-PRO-073）。",
+        "why_ai_fails_to_reproduce": "映像・モーションの祭典なのに暗室の没入感も質感加工もなく、普通の告知ページになる。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-32",
+      "title": "Nowness",
+      "url": "https://www.nowness.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "2f48d8de871f689c",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "NOWNESS",
+          "h1_text": null,
+          "h1_size_px": null,
+          "h1_line_height_ratio": null,
+          "h1_weight": null,
+          "body_size_px": 43,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 151.6,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 38.4
+            },
+            {
+              "hex": "#2B2824",
+              "pct": 26.2
+            },
+            {
+              "hex": "#4F4D44",
+              "pct": 23.7
+            },
+            {
+              "hex": "#D1D0CD",
+              "pct": 7.7
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Nowness実測: 主要色#FFFFFF(38.4%)・輝度151.6を軸にした『映像キュレーション型：ワイド暗幕シネマ枠(左下セリフ＋Watchピル)×下部6列16:9最新フィルム帯』。",
+        "type_and_scale_engineering": "H1=Nonepx / lh=None / w=None / body=43px / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(38.4%) / #2B2824(26.2%) / #4F4D44(23.7%)（平均輝度 151.6）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。上部に16:9超ワイドの映画スチール枠（左下に白セリフ見出し＋Watchボタン）を配置し、直下に6列均等の16:9最新フィルムサムネ帯を並べて『",
+        "signature_pro_move": "映像キュレーション型：ワイド暗幕シネマ枠(左下セリフ＋Watchピル)×下部6列16:9最新フィルム帯（DT-PRO-074）。",
+        "why_ai_fails_to_reproduce": "動画サムネのアスペクト比とタイトル行数を統一せず、ギャラリー全体がガタガタに見える。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-33",
+      "title": "MUBI",
+      "url": "https://mubi.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (youtube_thumbnail)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "f653d77da8c88adf",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "MUBI: Watch and Discover Movies",
+          "h1_text": "WATCH GREAT CINEMA\n LIKE NOWHERE ELSE",
+          "h1_size_px": 60,
+          "h1_line_height_ratio": 1.4,
+          "h1_weight": "500",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 0
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 67.1,
+          "dominant_colors": [
+            {
+              "hex": "#0C0D0F",
+              "pct": 23.8
+            },
+            {
+              "hex": "#2E555A",
+              "pct": 20.4
+            },
+            {
+              "hex": "#3E6D74",
+              "pct": 20.2
+            },
+            {
+              "hex": "#273D3D",
+              "pct": 15.6
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "MUBI実測: 主要色#0C0D0F(23.8%)・輝度67.1を軸にした『映画サブスク王道：フルブリード名画スチール×上部60px白大文字＋下部インライン登録＋青1点CTA』。",
+        "type_and_scale_engineering": "H1=60px / lh=1.4 / w=500 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#0C0D0F(23.8%) / #2E555A(20.4%) / #3E6D74(20.2%)（平均輝度 67.1）。",
+        "grid_and_whitespace_mechanics": "ナビ=0件。名画スチール全面(#0C0D0F, lum 67.1)の視線逃げ場（上部左）に60px白大文字(CINEMA LIKE NOWHERE ELSE",
+        "signature_pro_move": "映画サブスク王道：フルブリード名画スチール×上部60px白大文字＋下部インライン登録＋青1点CTA（DT-PRO-075）。",
+        "why_ai_fails_to_reproduce": "写真の構図（顔・視線）を読まず、機械的に画面中央へ白い入力フォームを被せてしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-34",
+      "title": "Deck.Gallery",
+      "url": "https://www.deck.gallery/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (slide_deck)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "f466aab2beae3c00",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Deck.Gallery - Beautifully designed decks, curated",
+          "h1_text": "Curated presentation decks — Deck.Gallery",
+          "h1_size_px": 22,
+          "h1_line_height_ratio": 1.2,
+          "h1_weight": "510",
+          "body_size_px": 22,
+          "jump_ratio": 1,
+          "nav_links_in_vp": 3
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 190.9,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 45.1
+            },
+            {
+              "hex": "#6C262B",
+              "pct": 23.9
+            },
+            {
+              "hex": "#C2BEB4",
+              "pct": 15.5
+            },
+            {
+              "hex": "#FDFFFF",
+              "pct": 8.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Deck.Gallery実測: 主要色#FFFFFF(45.1%)・輝度190.9を軸にした『プレゼンギャラリー型：中央純白スポットを囲む全周カラフル実スライド散開コラージュ』。",
+        "type_and_scale_engineering": "H1=22px / lh=1.2 / w=510 / body=22px / jump=1。",
+        "color_and_surface_architecture": "#FFFFFF(45.1%) / #6C262B(23.9%) / #C2BEB4(15.5%)（平均輝度 190.9）。",
+        "grid_and_whitespace_mechanics": "ナビ=3件。中央に純白スポット（タイトル＋ピルCTA群）を空け、その上下左右の全周をテイストの異なるカラフルな実スライド表紙群で取り囲むことで『圧巻のバリエ",
+        "signature_pro_move": "プレゼンギャラリー型：中央純白スポットを囲む全周カラフル実スライド散開コラージュ（DT-PRO-076）。",
+        "why_ai_fails_to_reproduce": "多様な表現力を示すべき場面で均質な白スライドばかり並べ、期待感を生めない。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-35",
+      "title": "Duolingo",
+      "url": "https://www.duolingo.com/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (ui_product)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "19790a9f0be48b6c",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Duolingo - 世界で最も人⁠気⁠のオ⁠ン⁠ラ⁠イ⁠ン学⁠習プ⁠ラ⁠ッ⁠ト⁠フ⁠ォ⁠ー⁠ム",
+          "h1_text": "言語・チェスなどが気軽に楽⁠し⁠く学⁠べ⁠る⁠よ⁠！",
+          "h1_size_px": 32,
+          "h1_line_height_ratio": null,
+          "h1_weight": "700",
+          "body_size_px": null,
+          "jump_ratio": null,
+          "nav_links_in_vp": 10
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 248.3,
+          "dominant_colors": [
+            {
+              "hex": "#FFFFFF",
+              "pct": 85.2
+            },
+            {
+              "hex": "#9FB876",
+              "pct": 5.3
+            },
+            {
+              "hex": "#E0F1DB",
+              "pct": 3.7
+            },
+            {
+              "hex": "#FCFBF8",
+              "pct": 3.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Duolingo実測: 主要色#FFFFFF(85.2%)・輝度248.3を軸にした『純白85%×左キャラクター群像×右短見出し＋高彩度グリーン立体ボタン（押しやすさ極振り）』。",
+        "type_and_scale_engineering": "H1=32px / lh=None / w=700 / body=Nonepx / jump=None。",
+        "color_and_surface_architecture": "#FFFFFF(85.2%) / #9FB876(5.3%) / #E0F1DB(3.7%)（平均輝度 248.3）。",
+        "grid_and_whitespace_mechanics": "ナビ=10件。純白(#FFFFFF 85.2%)空間に、左＝親しみやすいベクターキャラ群像、右＝2行の超短見出し＋下影付き立体グリーンCTA（物理的に押したく",
+        "signature_pro_move": "純白85%×左キャラクター群像×右短見出し＋高彩度グリーン立体ボタン（押しやすさ極振り）（DT-PRO-077）。",
+        "why_ai_fails_to_reproduce": "一般ユーザー向けサービスでCTAの押下アフォーダンスが弱く、最初の一歩を踏み出させられない。"
+      }
+    },
+    {
+      "case_id": "PRO-W8-36",
+      "title": "Spotify Design",
+      "url": "https://spotify.design/",
+      "source_gallery": "Wave 8: Multi-Domain Benchmark (ui_product)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "8f811733d50ea4d1",
+      "measured_telemetry": {
+        "dom_css": {
+          "title_doc": "Spotify - Web Player：音楽、ポッドキャスト、オーディオブックをオンラインで聴こう",
+          "h1_text": "マイライブラリ",
+          "h1_size_px": 16,
+          "h1_line_height_ratio": null,
+          "h1_weight": "700",
+          "body_size_px": 16,
+          "jump_ratio": 1,
+          "nav_links_in_vp": 8
+        },
+        "visual_png": {
+          "mean_luminance_0_255": 64.5,
+          "dominant_colors": [
+            {
+              "hex": "#121212",
+              "pct": 38.6
+            },
+            {
+              "hex": "#2C2827",
+              "pct": 22.4
+            },
+            {
+              "hex": "#B7B8AC",
+              "pct": 21.6
+            },
+            {
+              "hex": "#0A0A0A",
+              "pct": 8.4
+            }
+          ]
+        }
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "Spotify Design実測: 主要色#121212(38.6%)・輝度64.5を軸にした『漆黒メディアUI：左固定ライブラリ＋右メイン空間の『正方形ジャケット×円形アーティスト』形状意味分離』。",
+        "type_and_scale_engineering": "H1=16px / lh=None / w=700 / body=16px / jump=1。",
+        "color_and_surface_architecture": "#121212(38.6%) / #2C2827(22.4%) / #B7B8AC(21.6%)（平均輝度 64.5）。",
+        "grid_and_whitespace_mechanics": "ナビ=8件。漆黒(#121212 38.6%)のメディアアプリUIで、曲・アルバムは『角丸正方形』、人物・アーティストは『完全な正円』と形状だけで情報種別を",
+        "signature_pro_move": "漆黒メディアUI：左固定ライブラリ＋右メイン空間の『正方形ジャケット×円形アーティスト』形状意味分離（DT-PRO-078）。",
+        "why_ai_fails_to_reproduce": "異なるエンティティに同じ形と比率を使い、ユーザーが一覧を直感的にスキャンできない。"
       }
     }
   ],
