@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>プロトップ水準レシピ（DT-PRO / DAP）｜イケてるデザイン</title>
+  <meta name="description" content="世界・国内トップ掲載デザイン12件のライブDOM/CSS実測と6軸視覚解剖から抽出した、AI60点とプロ95点を分けるクリティカル技法（DT-PRO-001〜007）とAI凡庸化アンチパターン（DAP-001〜008）。" />
+  <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --bg: #F5F5F4;
+      --surface: #FFFFFF;
+      --ink: #181D16;
+      --ink-muted: rgba(24, 29, 22, 0.72);
+      --ink-soft: rgba(24, 29, 22, 0.56);
+      --line: rgba(24, 29, 22, 0.12);
+      --accent: #FF4500;
+      --accent-ink: #FFFFFF;
+      --badge-bg: #ECEBE7;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+
+    /* Shared Iketeru Header */
+    .ikHeader { background: #15171a; color: #f4f4f5; font-size: 13px; }
+    .ikBar { max-width: 1320px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .ikMark { font-family: var(--mono); font-weight: 700; font-size: 12px; background: #fff; color: #15171a; padding: 3px 6px; border-radius: 3px; letter-spacing: 0.04em; }
+    .ikNav { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .ikNav a { text-decoration: none; color: rgba(255,255,255,0.74); padding: 4px 2px; border-bottom: 2px solid transparent; }
+    .ikNav a:hover, .ikNav a[aria-current="page"] { color: #fff; border-bottom-color: var(--accent); }
+    .ikRoom { margin-left: auto; text-decoration: none; color: #fff; background: rgba(255,255,255,0.12); padding: 5px 11px; border-radius: 999px; font-weight: 600; font-size: 12px; }
+    .ikRoom:hover { background: rgba(255,255,255,0.22); }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 36px 24px 72px; }
+
+    /* Hero: Asymmetric 60:40 inspired by DT-PRO-001 & DT-PRO-003 */
+    .hero { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; margin-bottom: 36px; }
+    .heroMain { background: var(--surface); border-radius: 16px; padding: 36px 36px 32px; border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; min-height: 290px; }
+    .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kicker .tag { background: #181D16; color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 11px; }
+    .heroMain h1 { margin: 16px 0 12px; font-size: clamp(24px, 4.2vw, 54px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; }
+    .heroMain h1 .hl { background: var(--accent); color: #fff; padding: 0 8px; display: inline-block; }
+    .heroSub { margin: 0; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.65; color: var(--ink-muted); max-width: 60ch; }
+    .heroActions { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .heroMeta { background: #181D16; color: #F5F5F4; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .heroMeta h2 { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: rgba(245,245,244,0.65); text-transform: uppercase; }
+    .statGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .stat { border-top: 1px solid rgba(255,255,255,0.16); padding-top: 10px; }
+    .statVal { font-family: var(--mono); font-size: 28px; font-weight: 700; line-height: 1.1; }
+    .statLbl { font-size: 12px; color: rgba(245,245,244,0.72); margin-top: 4px; }
+    .metaNote { font-size: 12.5px; line-height: 1.6; color: rgba(245,245,244,0.78); border-top: 1px solid rgba(255,255,255,0.14); padding-top: 14px; margin: 0; }
+
+    .btn { appearance: none; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn:hover { opacity: 0.88; }
+    .btnGhost { background: transparent; color: var(--ink); border-color: rgba(24,29,22,0.28); }
+    .btnGhost:hover { background: rgba(24,29,22,0.06); opacity: 1; }
+    .btnSm { padding: 6px 12px; font-size: 12px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+    /* Controls */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 28px 0 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab { border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .secTitle { margin: 44px 0 14px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+    .secTitle h2 { margin: 0; font-size: clamp(20px, 2.2vw, 26px); letter-spacing: -0.02em; }
+    .secTitle span { font-family: var(--mono); font-size: 12px; color: var(--ink-muted); }
+
+    /* Recipe Cards */
+    .recipeGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .cardTop { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .idBadge { font-family: var(--mono); font-size: 12px; font-weight: 700; background: var(--ink); color: #fff; padding: 3px 8px; border-radius: 4px; }
+    .apBadge { font-family: var(--mono); font-size: 11px; color: var(--accent); background: rgba(255,69,0,0.09); padding: 3px 8px; border-radius: 4px; font-weight: 700; }
+    .card h3 { margin: 0; font-size: 19px; line-height: 1.35; letter-spacing: -0.01em; }
+    .principle { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-muted); }
+    .kvBox { background: var(--bg); border-radius: 10px; padding: 12px 14px; font-size: 12.5px; line-height: 1.6; }
+    .kvBox strong { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-soft); display: block; margin-bottom: 4px; }
+    .kvBox ul { margin: 0; padding-left: 16px; }
+    .kvBox li { margin-bottom: 3px; }
+    .domainRow { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill { font-family: var(--mono); font-size: 11px; background: var(--badge-bg); color: var(--ink); padding: 3px 8px; border-radius: 999px; }
+    .cardFoot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Anti-Pattern Grid */
+    .apGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .apCard { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 16px; }
+    .apCard h3 { margin: 6px 0; font-size: 15px; line-height: 1.4; }
+    .apCard p { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+    .apFix { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink); }
+
+    /* Dissected Cases Accordion */
+    .caseGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+    details.caseCard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    details.caseCard summary { cursor: pointer; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    details.caseCard summary::-webkit-details-marker { display: none; }
+    .caseHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .caseTitle { font-size: 16px; font-weight: 700; }
+    .caseMeta { font-family: var(--mono); font-size: 11.5px; color: var(--ink-muted); display: flex; gap: 8px; flex-wrap: wrap; }
+    .caseBody { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.65; display: flex; flex-direction: column; gap: 8px; }
+    .caseBody dl { margin: 0; display: grid; gap: 6px; }
+    .caseBody dt { font-family: var(--mono); font-size: 11px; color: var(--accent); font-weight: 700; margin-top: 4px; }
+    .caseBody dd { margin: 0; color: var(--ink-muted); }
+
+    /* Footer: Japanese legibility rule from Tracelet AB (min 13px, contrast >= 4.5:1) */
+    footer { max-width: 1320px; margin: 0 auto; padding: 20px 24px 48px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 13.5px; color: rgba(24,29,22,0.84); }
+    footer nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    footer nav a { text-decoration: none; font-weight: 600; }
+    footer nav a:hover { text-decoration: underline; }
+
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #181D16; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 99; }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .heroMain { padding: 24px; min-height: auto; }
+      .wrap { padding: 20px 16px 56px; }
+      .recipeGrid, .caseGrid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 380px) {
+      .ikBar { padding: 10px 12px; gap: 8px; }
+      .wrap { padding: 16px 12px 48px; }
+      .heroMain { padding: 18px; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="ikHeader">
+    <div class="ikBar">
+      <span class="ikMark">IK</span>
+      <nav class="ikNav" aria-label="サイト間の移動">
+        <a href="/">イケてる映像</a>
+        <a href="/motion">モーション図鑑</a>
+        <a href="/design/" aria-current="page">イケてるデザイン</a>
+      </nav>
+      <a href="/studio/" class="ikRoom">制作室 ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-label="プロトップ水準レシピ概要">
+      <div class="heroMain">
+        <div>
+          <div class="kicker">
+            <span>PRO DISSECTION v1.1</span>
+            <span class="tag">検証中・実験知見</span>
+            <span>CODEX QC [ACCEPTED]</span>
+          </div>
+          <h1>AI 60点とプロ 95点を分ける<br><span class="hl">クリティカル技法</span>。</h1>
+          <p class="heroSub">
+            基礎の減点回避（DT-001〜003）を前提とした上で、世界・国内トップ掲載サイト12件のライブDOM/CSS実測と6軸視覚解剖から抽出した上位レシピ（DT-PRO-001〜007）とAI凡庸化アンチパターン（DAP-001〜008）。
+          </p>
+        </div>
+        <div class="heroActions">
+          <button class="btn" id="copyAllBtn" type="button">全プロ技法＋回避ルールをAI指示用にコピー <span class="dot"></span></button>
+          <a class="btn btnGhost" href="/design/">← 基礎図鑑（DT-001〜003 / 26作例）へ戻る</a>
+        </div>
+      </div>
+      <aside class="heroMeta" aria-label="実測データ概要">
+        <h2>Measured Corpus Summary</h2>
+        <div class="statGrid">
+          <div class="stat"><div class="statVal">12</div><div class="statLbl">実測解剖トップ実例<br>(I/O 3000・Siteinspire・SANKOU!)</div></div>
+          <div class="stat"><div class="statVal">7 / 8</div><div class="statLbl">プロ差分技法 (DT-PRO)<br>AI悪癖回避 (DAP)</div></div>
+          <div class="stat"><div class="statVal">72/72</div><div class="statLbl">6軸解剖・SHA-256照合<br>独立検収 [accepted]</div></div>
+          <div class="stat"><div class="statVal">01</div><div class="statLbl">日本語LP比較検証<br>(Tracelet 5幅実測済)</div></div>
+        </div>
+        <p class="metaNote">
+          ※ 本ページは未昇格の実験知見です。確定技法（DT-001〜003）とは分離し、原画・CSS実測値と制作推奨レンジを明示しています。
+        </p>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <div class="tabs" id="filterTabs" role="group" aria-label="領域フィルタ">
+        <button class="tab" data-filter="all" aria-pressed="true" type="button">すべて (7)</button>
+        <button class="tab" data-filter="LP_FV" aria-pressed="false" type="button">LP / FV</button>
+        <button class="tab" data-filter="Poster_KV" aria-pressed="false" type="button">ポスター / KV</button>
+        <button class="tab" data-filter="B2B_SaaS_LP" aria-pressed="false" type="button">SaaS / B2B</button>
+        <button class="tab" data-filter="Video_Telop" aria-pressed="false" type="button">動画テロップ / サムネ</button>
+      </div>
+      <a class="btn btnGhost btnSm" href="/design/pro/pro_recipes_v1.json" target="_blank" rel="noopener">正本 JSON を見る ↗</a>
+    </div>
+
+    <div class="secTitle">
+      <h2>プロ差分レシピ（DT-PRO-001 〜 007）</h2>
+      <span id="recipeCount">7件表示中</span>
+    </div>
+    <section class="recipeGrid" id="recipeGrid" aria-label="プロ差分レシピ一覧"></section>
+
+    <div class="secTitle">
+      <h2>AI凡庸化アンチパターン（DAP-001 〜 008）</h2>
+      <span>プロ技法と1対1で回避する典型60点臭</span>
+    </div>
+    <section class="apGrid" id="apGrid" aria-label="AIアンチパターン一覧"></section>
+
+    <div class="secTitle">
+      <h2>実測解剖コーパス（全12件・6軸フル記録）</h2>
+      <span>クリックで6軸解剖とAI60点vsプロ95点差分を展開</span>
+    </div>
+    <section class="caseGrid" id="caseGrid" aria-label="実測解剖コーパス一覧"></section>
+  </main>
+
+  <footer>
+    <span>イケてるデザイン｜プロトップ水準解剖 v1.1（独立検収済み実験知見）</span>
+    <nav aria-label="フッターナビ">
+      <a href="/design/">基礎デザイン図鑑</a>
+      <a href="/motion">モーション図鑑</a>
+      <a href="/studio/">制作室</a>
+      <a href="/">イケてる映像トップ</a>
+    </nav>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (async function () {
+      const toastEl = document.getElementById('toast');
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      const res = await fetch('/design/pro/pro_recipes_v1.json');
+      const data = await res.json();
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function buildPromptForRecipe(r) {
+        const ap = data.ai_anti_patterns.find(a => a.id === r.paired_anti_pattern);
+        const prop = r.parameters.recommended_proposal || {};
+        const propLines = Object.entries(prop).map(([k, v]) => `- ${k}: ${v}`).join('\n');
+        return [
+          `【適用プロ技法】${r.id}：${r.name}`,
+          `【原則】${r.core_principle}`,
+          `【制作推奨パラメータ】`,
+          propLines,
+          ap ? `【絶対回避アンチパターン】${ap.id}（${ap.name}）：${ap.symptom}` : '',
+          `【前提】基礎衛生（DT-001〜003：余白・コントラスト・局所スクリム）と1440px/375px/320pxでの判読性を満たすこと。`
+        ].filter(Boolean).join('\n');
+      }
+
+      function renderRecipes(filter) {
+        const grid = document.getElementById('recipeGrid');
+        const list = filter === 'all'
+          ? data.pro_recipes
+          : data.pro_recipes.filter(r =>
+              (r.transferable_domains || []).some(d =>
+                d === filter ||
+                (filter === 'B2B_SaaS_LP' && /SaaS|B2B|Tech_Product|Corporate/i.test(d)) ||
+                (filter === 'Video_Telop' && /Video|Thumbnail|Banner/i.test(d)) ||
+                (filter === 'LP_FV' && /LP|FV|Product/i.test(d))
+              )
+            );
+        document.getElementById('recipeCount').textContent = `${list.length}件表示中`;
+        grid.innerHTML = list.map(r => {
+          const meas = r.parameters.measured_evidence || {};
+          const measItems = Object.entries(meas).map(([cid, obj]) => {
+            const detail = Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join(' / ');
+            return `<li><b>${esc(cid)}</b> — ${esc(detail)}</li>`;
+          }).join('');
+          const prop = r.parameters.recommended_proposal || {};
+          const propItems = Object.entries(prop).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('');
+          return `
+            <article class="card">
+              <div class="cardTop">
+                <span class="idBadge">${esc(r.id)}</span>
+                <span class="apBadge">回避: ${esc(r.paired_anti_pattern)}</span>
+              </div>
+              <h3>${esc(r.name)}</h3>
+              <p class="principle">${esc(r.core_principle)}</p>
+              <div class="kvBox"><strong>原画・CSS実測根拠</strong><ul>${measItems}</ul></div>
+              <div class="kvBox"><strong>制作推奨レンジ（提案）</strong><ul>${propItems}</ul></div>
+              <div class="domainRow">${(r.transferable_domains || []).map(d => `<span class="pill">${esc(d)}</span>`).join('')}</div>
+              <div class="cardFoot">
+                <span style="font-family:var(--mono);font-size:11.5px;color:var(--ink-soft)">根拠: ${esc((r.evidence_cases || []).join(', '))}</span>
+                <button class="btn btnSm" data-copy-id="${esc(r.id)}" type="button">AI指示をコピー</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-copy-id]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const r = data.pro_recipes.find(x => x.id === btn.dataset.copyId);
+            if (!r) return;
+            await navigator.clipboard.writeText(buildPromptForRecipe(r));
+            showToast(`${r.id} のAI制作指示をコピーしました`);
+          });
+        });
+      }
+
+      document.getElementById('apGrid').innerHTML = data.ai_anti_patterns.map(a => `
+        <article class="apCard">
+          <span class="apBadge">${esc(a.id)}</span>
+          <h3>${esc(a.name)}</h3>
+          <p>${esc(a.symptom)}</p>
+          <div class="apFix">→ 対策: ${esc(a.fix_recipe)}</div>
+        </article>
+      `).join('');
+
+      document.getElementById('caseGrid').innerHTML = data.dissected_cases.map(c => {
+        const pd = c.pro_dissection || {};
+        const diff = c.ai_60pt_vs_pro_95pt || {};
+        const jr = c.telemetry.jump_ratio_vs_visible_body != null
+          ? `本文比 ${c.telemetry.jump_ratio_vs_visible_body}x`
+          : (c.telemetry.jump_ratio_vs_secondary_visible != null ? `副要素比 ${c.telemetry.jump_ratio_vs_secondary_visible}x` : '画像/Canvas主体');
+        return `
+          <details class="caseCard">
+            <summary>
+              <div class="caseHead">
+                <span class="idBadge">${esc(c.case_id)}</span>
+                <span class="pill">${esc(c.source_gallery)}</span>
+              </div>
+              <div class="caseTitle">${esc(c.title)}</div>
+              <div class="caseMeta">
+                <span>${esc(jr)}</span>
+                <span>SHA16: ${esc(c.evidence_png_sha256_16)}</span>
+                ${(c.extracted_recipe_ids || []).length ? `<span>技法: ${esc(c.extracted_recipe_ids.join(','))}</span>` : ''}
+              </div>
+            </summary>
+            <div class="caseBody">
+              <a href="${esc(c.url)}" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:12px;color:var(--accent);word-break:break-all;">${esc(c.url)} ↗</a>
+              <dl>
+                <dt>0.5s HOOK</dt><dd>${esc(pd.first_0_5s_hook)}</dd>
+                <dt>TYPOGRAPHY</dt><dd>${esc(pd.typography_architecture)}</dd>
+                <dt>GRID &amp; TENSION</dt><dd>${esc(pd.grid_and_tension)}</dd>
+                <dt>COLOR / SURFACE</dt><dd>${esc(pd.color_light_surface)}</dd>
+                <dt>MICRO CRAFT</dt><dd>${esc(pd.micro_craft_details)}</dd>
+                <dt>SUBTRACTION</dt><dd>${esc(pd.subtraction_courage)}</dd>
+                <dt>AI 60pt FAILURE (仮説)</dt><dd>${esc(diff.ai_default_failure)}</dd>
+                <dt>PRO 95pt DIFF</dt><dd>${esc(diff.pro_critical_diff)}</dd>
+              </dl>
+            </div>
+          </details>
+        `;
+      }).join('');
+
+      document.getElementById('filterTabs').addEventListener('click', e => {
+        const btn = e.target.closest('.tab');
+        if (!btn) return;
+        document.querySelectorAll('#filterTabs .tab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderRecipes(btn.dataset.filter);
+      });
+
+      document.getElementById('copyAllBtn').addEventListener('click', async () => {
+        const allText = [
+          '# イケてるデザイン プロトップ水準レシピ集（DT-PRO-001〜007 / DAP-001〜008）',
+          ...data.pro_recipes.map(buildPromptForRecipe)
+        ].join('\n\n---\n\n');
+        await navigator.clipboard.writeText(allText);
+        showToast('全7技法＋回避ルールのAI指示パックをコピーしました');
+      });
+
+      renderRecipes('all');
+    })();
+  </script>
+</body>
+</html>
