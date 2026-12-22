@@ -53,38 +53,39 @@
 
 :root {
   --radius: 0.5rem;
-  --background: oklch(0.10 0.005 285);
-  --foreground: oklch(0.92 0.005 65);
-  --card: oklch(0.14 0.005 285);
-  --card-foreground: oklch(0.90 0.005 65);
-  --popover: oklch(0.16 0.005 285);
-  --popover-foreground: oklch(0.90 0.005 65);
-  --primary: oklch(0.63 0.25 25);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.18 0.005 285);
-  --secondary-foreground: oklch(0.80 0.005 65);
-  --muted: oklch(0.20 0.005 285);
-  --muted-foreground: oklch(0.60 0.010 285);
-  --accent: oklch(0.18 0.005 285);
-  --accent-foreground: oklch(0.92 0.005 65);
+  /* DT-PRO-008: Linear-grade 3-step neutral obsidian surfaces + 1px low-opacity hairlines */
+  --background: #090a0c;
+  --foreground: #f3f4f6;
+  --card: #111317;
+  --card-foreground: #f1f2f4;
+  --popover: #16181e;
+  --popover-foreground: #f1f2f4;
+  --primary: #ff3b00;
+  --primary-foreground: #ffffff;
+  --secondary: #181b21;
+  --secondary-foreground: rgba(243, 244, 246, 0.84);
+  --muted: #181b21;
+  --muted-foreground: rgba(243, 244, 246, 0.62);
+  --accent: #1d2027;
+  --accent-foreground: #f3f4f6;
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.25 0.005 285);
-  --input: oklch(0.22 0.005 285);
-  --ring: oklch(0.63 0.25 25);
-  --chart-1: oklch(0.63 0.25 25);
-  --chart-2: oklch(0.55 0.20 250);
-  --chart-3: oklch(0.65 0.15 150);
-  --chart-4: oklch(0.70 0.15 60);
-  --chart-5: oklch(0.50 0.20 300);
-  --sidebar: oklch(0.12 0.005 285);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-primary: oklch(0.63 0.25 25);
-  --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.18 0.005 285);
-  --sidebar-accent-foreground: oklch(0.92 0.005 65);
-  --sidebar-border: oklch(0.22 0.005 285);
-  --sidebar-ring: oklch(0.63 0.25 25);
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.11);
+  --ring: #ff3b00;
+  --chart-1: #ff3b00;
+  --chart-2: oklch(0.62 0.19 250);
+  --chart-3: oklch(0.68 0.15 155);
+  --chart-4: oklch(0.74 0.15 65);
+  --chart-5: oklch(0.60 0.18 300);
+  --sidebar: #0c0e11;
+  --sidebar-foreground: rgba(243, 244, 246, 0.86);
+  --sidebar-primary: #ff3b00;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #171a20;
+  --sidebar-accent-foreground: #f3f4f6;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: #ff3b00;
 }
 
 @layer base {
@@ -94,8 +95,16 @@
   body {
     @apply bg-background text-foreground;
     font-family: 'Noto Sans JP', 'Space Grotesk', system-ui, sans-serif;
+    /* DT-PRO-009: Subtle architectural vertical hairline guide on dark portals */
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+    background-size: 25% 100%;
+    background-position: center top;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  /* DT-PRO-001: Tight sculpted display typography across all portals */
+  h1, h2 {
+    letter-spacing: -0.025em;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -156,21 +165,22 @@
   background: oklch(0.40 0.005 285);
 }
 
-/* Cinematic glow effect */
+/* DT-PRO-008: Replace neon blur glow (DAP-009) with crisp 1px vermilion hairline ring */
 .glow-red {
-  box-shadow: 0 0 20px oklch(0.63 0.25 25 / 0.3);
+  box-shadow: 0 0 0 1px rgba(255, 59, 0, 0.45);
 }
 
 /* Tag animation */
 .tag-hover {
-  transition: all 0.2s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 .tag-hover:hover {
-  background: oklch(0.63 0.25 25 / 0.15);
-  border-color: oklch(0.63 0.25 25 / 0.5);
+  background: rgba(255, 59, 0, 0.12);
+  border-color: rgba(255, 59, 0, 0.45);
 }
 
-.ikBar,.ikBar *{box-sizing:border-box}.ikBar{display:flex;align-items:center;justify-content:center;gap:24px;background:#15171a;color:#fff;width:100%;min-height:56px;padding:0 16px;font:700 14px/1.4 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0}.ikBar .ikMark{background:#e44128;color:white;border-radius:9px;font:bold 15px/32px Arial,sans-serif;width:32px;text-align:center}.ikBar .ikNav{display:flex;flex-wrap:nowrap;gap:22px;margin:0;align-items:center;font:inherit;white-space:nowrap}.ikBar .ikNav a,.ikBar a.ikRoom{color:#fff;text-decoration:none;display:block;text-align:center;font:inherit;white-space:nowrap;border-bottom:3px solid transparent;padding:18px 2px 15px}.ikBar .ikNav [aria-current=page]{color:#ffb696;border-color:#f16a41}.ikBar a.ikRoom{background:#303337;color:#ffcaab;padding:7px 13px;border-radius:6px;border:none;font-size:13px}.ikBar a:hover,.ikBar a:focus-visible{color:#ffc099;background:#353637}.ikBar a:focus-visible{outline:2px solid #ffbf88}
+/* Shared Iketeru Portal Bar — DT-PRO-008 obsidian glass + 1px hairline + vermilion active bar */
+.ikBar,.ikBar *{box-sizing:border-box}.ikBar{display:flex;align-items:center;justify-content:center;gap:24px;background:rgba(11,12,15,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08);color:#f3f4f6;width:100%;min-height:54px;padding:0 20px;font:600 13.5px/1.4 'Noto Sans JP','Space Grotesk',sans-serif;letter-spacing:-0.01em}.ikBar .ikMark{background:#f3f4f6;color:#090a0c;border-radius:3px;font:800 12px/26px ui-monospace,Consolas,monospace;width:28px;height:26px;text-align:center;letter-spacing:0.04em}.ikBar .ikNav{display:flex;flex-wrap:nowrap;gap:22px;margin:0;align-items:center;font:inherit;white-space:nowrap}.ikBar .ikNav a,.ikBar a.ikRoom{color:rgba(243,244,246,0.72);text-decoration:none;display:block;text-align:center;font:inherit;white-space:nowrap;border-bottom:2px solid transparent;padding:17px 2px 15px;transition:color .15s,border-color .15s}.ikBar .ikNav [aria-current=page]{color:#ffffff;border-color:#ff3b00}.ikBar a.ikRoom{background:rgba(255,255,255,0.06);color:#f3f4f6;padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,0.16);font-size:12.5px;font-weight:700}.ikBar a:hover,.ikBar a:focus-visible{color:#ffffff}.ikBar a.ikRoom:hover{background:rgba(255,255,255,0.13);border-color:rgba(255,255,255,0.32)}.ikBar a:focus-visible{outline:2px solid #ff3b00;outline-offset:2px}
 @media(max-width:660px){.ikBar{padding:0 5px;gap:10px;min-height:46px;font-size:clamp(11px,3.45vw,14px)}.ikBar .ikNav{gap:clamp(6px,2.1vw,14px)}.ikBar .ikNav a{padding:15px 0 12px}.ikBar .ikMark{display:none}.ikBar a.ikRoom{padding:6px;font-size:11px}}
 @media(max-width:440px){.ikBar a.ikRoom{font-size:0;padding:4px}.ikBar a.ikRoom:before{content:"制作室";font-size:11px}.ikBar{gap:6px}}@media(max-width:319px){.ikBar{flex-wrap:wrap;gap:1px}}
 

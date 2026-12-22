@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>プロトップ水準デザイン図鑑 v2.0（DT-PRO / DAP）｜イケてるデザイン</title>
-  <meta name="description" content="Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域22件の実測解剖から抽出した、AI60点とプロ95点を分ける14のクリティカル技法（DT-PRO-001〜014）と15のAI凡庸化アンチパターン（DAP-001〜015）。" />
+  <title>プロトップ水準デザイン図鑑 v3.0（DT-PRO / DAP）｜イケてるデザイン</title>
+  <meta name="description" content="Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域25件の実測解剖から抽出した、AI60点とプロ95点を分ける17のクリティカル技法（DT-PRO-001〜017）と18のAI凡庸化アンチパターン（DAP-001〜018）。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -100,9 +100,16 @@
     .idTag { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--vermilion); }
     .catTag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-52); }
 
-    /* Visual Blueprint Specimen Box */
+    /* Visual Blueprint Specimen Box + Before/After AI-60 vs PRO-95 Toggle */
+    .specimenWrap { display: flex; flex-direction: column; gap: 6px; }
+    .specToggle { display: flex; border: 1px solid var(--rule); background: var(--paper); }
+    .specToggle button { flex: 1; appearance: none; border: none; background: transparent; padding: 5px 8px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--ink-72); cursor: pointer; }
+    .specToggle button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+    .specToggle button.bad[aria-pressed="true"] { background: var(--vermilion); color: #fff; }
     .specimen { width: 100%; aspect-ratio: 16 / 10; background: #141714; border: 1px solid var(--rule); overflow: hidden; display: block; }
     .specimen svg { width: 100%; height: 100%; display: block; }
+    .searchInput { border: 1px solid var(--rule); background: var(--paper-elev); padding: 6px 11px; font-size: 12.5px; color: var(--ink); font-family: var(--sans); width: 190px; }
+    .searchInput:focus { outline: 2px solid var(--vermilion); outline-offset: -1px; }
 
     .rowRight { padding: 28px 0 28px 32px; display: flex; flex-direction: column; gap: 16px; }
     .rowHeader { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
@@ -180,6 +187,7 @@
       <nav class="ikNav" aria-label="サイト間の移動">
         <a href="/">イケてる映像</a>
         <a href="/motion">モーション図鑑</a>
+        <a href="/structure">構成・感情曲線図鑑</a>
         <a href="/design/" aria-current="page">イケてるデザイン</a>
       </nav>
       <a href="/studio/" class="ikRoom">制作室 ↗</a>
@@ -192,19 +200,19 @@
         <div>
           <div class="mastKicker">
             <span class="dotPulse"></span>
-            <span class="liveTag">PRO ATLAS v2.0</span>
-            <span>5 DOMAINS / 22 MEASURED TOP CASES</span>
+            <span class="liveTag">PRO ATLAS v3.0</span>
+            <span>5 DOMAINS / 25 MEASURED TOP CASES</span>
           </div>
           <h1 class="mastTitle">
             AI 60点とプロ 95点を分ける<br>
             <span class="band">クリティカル技法</span>。
           </h1>
           <p class="mastSub">
-            基礎の減点回避（DT-001〜003）の先へ。Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域22件を実測＆6軸解剖し、自制作・AI制作を一気にプロ水準へ引き上げる構造ルールと回避すべきAI悪癖を体系化。
+            基礎の減点回避（DT-001〜003）の先へ。Web/LP・UI・YouTubeサムネ・バナー・ポスターの5領域25件を実測＆6軸解剖。全17技法に「AI 60点 vs PRO 95点」切替設計図を備え、自制作・AI制作と本サイト群のUIを継続刷新。
           </p>
         </div>
         <div class="mastActions">
-          <button class="btn" id="copyAllBtn" type="button">全14プロ技法＋15回避ルールをAI用にコピー <span class="btnDot"></span></button>
+          <button class="btn" id="copyAllBtn" type="button">表示中のプロ技法パックをAI用にコピー <span class="btnDot"></span></button>
           <a class="btn btnOutline" href="/design/">← 基礎図鑑（DT-001〜003 / 26作例）</a>
         </div>
       </div>
@@ -216,56 +224,57 @@
         </div>
         <div class="obsGrid">
           <div class="obsCell">
-            <div class="obsNum">22<em>cases</em></div>
-            <div class="obsLbl">5領域の実測解剖実例<br>Web12 / UI3 / サムネ3 / バナー3 / ポスター1</div>
+            <div class="obsNum">25<em>cases</em></div>
+            <div class="obsLbl">5領域の実測解剖実例<br>Web12 / UI5 / サムネ3 / バナー3 / ポスター2</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">14<em>DT-PRO</em></div>
-            <div class="obsLbl">プロ差分クリティカル技法<br>全件ビジュアル設計図付き</div>
+            <div class="obsNum">17<em>DT-PRO</em></div>
+            <div class="obsLbl">プロ差分クリティカル技法<br>AI60点↔PRO95点 設計図切替付</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">15<em>DAP</em></div>
+            <div class="obsNum">18<em>DAP</em></div>
             <div class="obsLbl">AI凡庸化アンチパターン<br>プロ技法と1対1対応</div>
           </div>
           <div class="obsCell">
-            <div class="obsNum">01<em>A/B</em></div>
-            <div class="obsLbl">日本語LP比較（Tracelet）<br>漢字下限13px・alpha0.70反映済</div>
+            <div class="obsNum">4<em>portals</em></div>
+            <div class="obsLbl">映像・モーション・構成・デザイン<br>共通UIへ都度フィードバック</div>
           </div>
         </div>
         <p class="obsNote">
-          ※ このサイト自体もレシピ増強のたびに自らの知見（DT-PRO-001/003/004/008/009）で継続刷新中。確定技法（DT-001〜003）とは明確に分離した実験知見です。
+          ※ レシピ増強のたびに `/design/pro/` と親3図鑑（映像・モーション・構成）のデザインシステムも最新知見（DT-PRO-001/008/009）で継続刷新中。
         </p>
       </aside>
     </section>
 
     <div class="filterBar">
       <div class="filterTabs" id="filterTabs" role="group" aria-label="デザイン領域フィルタ">
-        <button class="fTab" data-filter="all" aria-pressed="true" type="button">すべて <span class="cnt">14</span></button>
+        <button class="fTab" data-filter="all" aria-pressed="true" type="button">すべて <span class="cnt">17</span></button>
         <button class="fTab" data-filter="web_lp" aria-pressed="false" type="button">Web・LP <span class="cnt">7</span></button>
-        <button class="fTab" data-filter="ui_product" aria-pressed="false" type="button">UI・プロダクト <span class="cnt">2</span></button>
+        <button class="fTab" data-filter="ui_product" aria-pressed="false" type="button">UI・プロダクト <span class="cnt">4</span></button>
         <button class="fTab" data-filter="youtube_thumbnail" aria-pressed="false" type="button">YouTubeサムネ <span class="cnt">2</span></button>
         <button class="fTab" data-filter="banner" aria-pressed="false" type="button">バナー <span class="cnt">2</span></button>
-        <button class="fTab" data-filter="poster_graphic" aria-pressed="false" type="button">ポスター・KV <span class="cnt">1</span></button>
+        <button class="fTab" data-filter="poster_graphic" aria-pressed="false" type="button">ポスター・KV <span class="cnt">2</span></button>
       </div>
       <div class="filterRight">
-        <a class="jsonLink" href="/design/pro/pro_recipes_v1.json" target="_blank" rel="noopener">pro_recipes_v1.json ↗</a>
+        <input class="searchInput" id="searchInput" type="search" placeholder="技法・語句を検索..." aria-label="技法を検索" />
+        <a class="jsonLink" href="/design/pro/pro_recipes_v1.json" target="_blank" rel="noopener">JSON ↗</a>
       </div>
     </div>
 
     <div class="secHead">
-      <h2>プロ差分レシピ（DT-PRO-001 〜 014）</h2>
-      <span class="secMeta" id="recipeCount">14件表示中</span>
+      <h2>プロ差分レシピ（DT-PRO-001 〜 017）</h2>
+      <span class="secMeta" id="recipeCount">17件表示中</span>
     </div>
     <section class="recipeList" id="recipeList" aria-label="プロ差分レシピ一覧"></section>
 
     <div class="secHead">
-      <h2>AI凡庸化アンチパターン台帳（DAP-001 〜 015）</h2>
+      <h2>AI凡庸化アンチパターン台帳（DAP-001 〜 018）</h2>
       <span class="secMeta">AIに普通に作らせた60点臭を構造で断つ</span>
     </div>
     <section class="apLedger" id="apLedger" aria-label="AIアンチパターン台帳"></section>
 
     <div class="secHead">
-      <h2>実測解剖アーカイブ（全22件・6軸フル記録）</h2>
+      <h2>実測解剖アーカイブ（全25件・6軸フル記録）</h2>
       <span class="secMeta">各作例をクリックして6軸解剖とAI60点vsプロ95点差分を展開</span>
     </div>
     <section class="corpusGrid" id="corpusGrid" aria-label="実測解剖アーカイブ"></section>
@@ -315,8 +324,15 @@
         'DT-PRO-011': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#141618"/><rect x="108" y="0" width="104" height="200" fill="#9BB0C1"/><rect x="136" y="72" width="48" height="86" rx="6" fill="#464E54"/><rect x="156" y="34" width="6" height="38" fill="#2A3036"/><text x="160" y="186" text-anchor="middle" font-family="monospace" font-size="9" fill="#111">TEXT ZERO / REAL PHOTO</text></svg>`,
         'DT-PRO-012': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F2D21E"/><rect x="0" y="0" width="90" height="200" fill="#E3C112" fill-opacity=".45"/><rect x="230" y="0" width="90" height="200" fill="#DFBA0D" fill-opacity=".45"/><rect x="82" y="54" width="32" height="62" rx="6" fill="#4E2A14"/><rect x="122" y="44" width="36" height="72" rx="6" fill="#4E2A14"/><rect x="166" y="44" width="36" height="72" rx="6" fill="#4E2A14"/><rect x="210" y="54" width="32" height="62" rx="6" fill="#4E2A14"/><text x="160" y="156" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="24" fill="#0018FF">COMPLEMENTARY</text><text x="160" y="178" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="11" fill="#111">商品同色ステージ×補色1撃</text></svg>`,
         'DT-PRO-013': `<svg viewBox="0 0 320 200"><rect width="320" height="48" fill="#FFFFFF"/><text x="160" y="31" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="18" fill="#111">LOGO ZONE (25%)</text><rect y="48" width="320" height="152" fill="#002040"/><text x="160" y="96" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#F5E625">高密度2ゾーン / 3層アンカー</text><text x="160" y="124" text-anchor="middle" font-family="monospace" font-size="13" fill="#FFF">2026.09.04</text><rect x="74" y="148" width="172" height="32" rx="16" fill="#E2E5E9"/><text x="160" y="168" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="12" fill="#002040">来場登録｜無料 →</text></svg>`,
-        'DT-PRO-014': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#D5B8A5"/><polygon points="100,0 220,0 155,200 35,200" fill="#D90452"/><polygon points="220,0 285,0 220,200 155,200" fill="#FFFFFF"/><polygon points="285,0 320,0 320,200 220,200" fill="#111111"/><text x="165" y="106" font-family="monospace" font-weight="800" font-size="12" fill="#111">65° FAULT SLICE</text></svg>`
+        'DT-PRO-014': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#D5B8A5"/><polygon points="100,0 220,0 155,200 35,200" fill="#D90452"/><polygon points="220,0 285,0 220,200 155,200" fill="#FFFFFF"/><polygon points="285,0 320,0 320,200 220,200" fill="#111111"/><text x="165" y="106" font-family="monospace" font-weight="800" font-size="12" fill="#111">65° FAULT SLICE</text></svg>`,
+        'DT-PRO-015': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#FAFAFA"/><text x="16" y="88" font-family="sans-serif" font-weight="400" font-size="22" letter-spacing="-1.4" fill="#111">Agentic</text><text x="16" y="110" font-family="sans-serif" font-weight="400" font-size="22" letter-spacing="-1.4" fill="#111">Infra.</text><rect x="16" y="122" width="48" height="14" rx="7" fill="#111"/><polygon points="160,64 192,124 128,124" fill="#000"/><g fill="#444" font-family="sans-serif" font-size="7.5"><text x="228" y="86">For coding agents</text><text x="228" y="99">To ship apps</text><text x="228" y="112">Automated</text></g><g fill="#888" font-family="monospace" font-size="8"><text x="20" y="184">META</text><text x="108" y="184">OPENAI</text><text x="202" y="184">SPACEX</text></g></svg>`,
+        'DT-PRO-016': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#F5F9DF"/><circle cx="160" cy="64" r="30" fill="#00A870"/><path d="M130,64 L190,64 M160,34 L160,94" stroke="#F5F9DF" stroke-width="5"/><text x="160" y="122" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#111">あの人を彩るギフトを贈る、</text><text x="160" y="140" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="14" fill="#111">最後のチャンスです。</text><rect x="122" y="156" width="76" height="22" rx="11" fill="#0071E3"/><text x="160" y="170" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="9.5" fill="#FFF">ギフトを見る</text></svg>`,
+        'DT-PRO-017': `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#C98D70"/><g fill="#E3B198" stroke="#8C5942" stroke-width="1"><rect x="24" y="18" width="272" height="44"/><rect x="24" y="74" width="272" height="54"/></g><rect x="142" y="24" width="36" height="34" rx="4" fill="#C4CCD4" stroke="#555"/><text x="160" y="70" text-anchor="middle" font-family="serif" font-size="8" letter-spacing="2" fill="#FFF">MAISON FONDÉE</text><path d="M124,200 L124,158 A36,36 0 0,1 196,158 L196,200 Z" fill="#4A2F21"/><text x="160" y="176" text-anchor="middle" font-family="serif" font-weight="800" font-size="22" fill="#F2D2A9">LV</text></svg>`
       };
+
+      function badAiSpecimen(apId, apName) {
+        return `<svg viewBox="0 0 320 200"><rect width="320" height="200" fill="#0F172A"/><defs><radialGradient id="badG"><stop offset="0%" stop-color="#7C3AED" stop-opacity=".55"/><stop offset="100%" stop-color="#0F172A" stop-opacity="0"/></radialGradient></defs><circle cx="240" cy="40" r="110" fill="url(#badG)"/><rect x="0" y="0" width="320" height="26" fill="#1E293B"/><text x="14" y="17" font-family="sans-serif" font-size="9" fill="#94A3B8">Logo   Home  About  Features  Pricing  [Sign Up]</text><text x="160" y="64" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="14" fill="#E2E8F0">平凡な中央揃えH1＋デフォルト字間</text><text x="160" y="80" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="#94A3B8">典型的な60点AI生成レイアウト（${esc(apId)}）</text><rect x="18" y="102" width="88" height="78" rx="8" fill="#1E293B" stroke="#475569"/><rect x="116" y="102" width="88" height="78" rx="8" fill="#1E293B" stroke="#475569"/><rect x="214" y="102" width="88" height="78" rx="8" fill="#1E293B" stroke="#475569"/><text x="160" y="192" text-anchor="middle" font-family="monospace" font-size="8" fill="#FF6B4A">AVOID: ${esc(apId)} ${esc((apName || '').slice(0, 18))}</text></svg>`;
+      }
 
       const CAT_LABELS = {
         typography_sculpture: 'WEB / TYPOGRAPHY',
@@ -352,12 +368,30 @@
         return r.category === filter;
       }
 
-      function renderRecipes(filter) {
+      let currentFilter = 'all';
+      let currentQuery = '';
+
+      function getFilteredRecipes() {
+        const q = currentQuery.trim().toLowerCase();
+        return data.pro_recipes.filter(r => {
+          if (!matchesFilter(r, currentFilter)) return false;
+          if (!q) return true;
+          const evTitles = (r.evidence_cases || []).map(cid => {
+            const c = data.dissected_cases.find(x => x.case_id === cid);
+            return c ? `${c.case_id} ${c.title} ${c.source_gallery}` : cid;
+          });
+          const hay = [r.id, r.name, r.core_principle, r.paired_anti_pattern, ...(r.transferable_domains || []), ...evTitles].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      function renderRecipes() {
         const listEl = document.getElementById('recipeList');
-        const items = data.pro_recipes.filter(r => matchesFilter(r, filter));
+        const items = getFilteredRecipes();
         document.getElementById('recipeCount').textContent = `${items.length}件表示中`;
         listEl.innerHTML = items.map(r => {
           const num = r.id.split('-').pop().slice(-2);
+          const ap = data.ai_anti_patterns.find(a => a.id === r.paired_anti_pattern) || {};
           const meas = r.parameters.measured_evidence || {};
           const measHtml = Object.entries(meas).map(([cid, obj]) => {
             const detail = Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join(' / ');
@@ -373,7 +407,13 @@
                   <span class="idTag">${esc(r.id)}</span>
                 </div>
                 <div class="catTag">${esc(CAT_LABELS[r.category] || r.category)}</div>
-                <div class="specimen" aria-hidden="true">${SPECIMENS[r.id] || ''}</div>
+                <div class="specimenWrap">
+                  <div class="specToggle" role="group" aria-label="設計図切替">
+                    <button type="button" data-mode="pro" data-rid="${esc(r.id)}" aria-pressed="true">PRO 95点</button>
+                    <button type="button" class="bad" data-mode="bad" data-rid="${esc(r.id)}" aria-pressed="false">AI 60点 (${esc(r.paired_anti_pattern)})</button>
+                  </div>
+                  <div class="specimen" id="spec-${esc(r.id)}" aria-hidden="true">${SPECIMENS[r.id] || ''}</div>
+                </div>
               </div>
               <div class="rowRight">
                 <div class="rowHeader">
@@ -401,6 +441,19 @@
             </article>
           `;
         }).join('');
+
+        listEl.querySelectorAll('.specToggle button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const rid = btn.dataset.rid;
+            const mode = btn.dataset.mode;
+            const wrap = btn.closest('.specToggle');
+            wrap.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+            const box = document.getElementById('spec-' + rid);
+            const r = data.pro_recipes.find(x => x.id === rid);
+            const ap = data.ai_anti_patterns.find(a => a.id === (r && r.paired_anti_pattern)) || {};
+            box.innerHTML = mode === 'pro' ? (SPECIMENS[rid] || '') : badAiSpecimen(ap.id || 'DAP', ap.name || '');
+          });
+        });
 
         listEl.querySelectorAll('[data-copy-id]').forEach(btn => {
           btn.addEventListener('click', async () => {
@@ -460,19 +513,26 @@
         const btn = e.target.closest('.fTab');
         if (!btn) return;
         document.querySelectorAll('#filterTabs .fTab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        renderRecipes(btn.dataset.filter);
+        currentFilter = btn.dataset.filter;
+        renderRecipes();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        currentQuery = e.target.value;
+        renderRecipes();
       });
 
       document.getElementById('copyAllBtn').addEventListener('click', async () => {
+        const items = getFilteredRecipes();
         const allText = [
-          '# イケてるデザイン プロトップ水準レシピ集 v2.0（DT-PRO-001〜014 / DAP-001〜015）',
-          ...data.pro_recipes.map(buildPromptForRecipe)
+          `# イケてるデザイン プロトップ水準レシピ集 v3.0（表示中 ${items.length}技法）`,
+          ...items.map(buildPromptForRecipe)
         ].join('\n\n---\n\n');
         await navigator.clipboard.writeText(allText);
-        showToast('全14プロ技法＋15回避ルールのAIパックをコピーしました');
+        showToast(`表示中の ${items.length} 技法パックをコピーしました`);
       });
 
-      renderRecipes('all');
+      renderRecipes();
     })();
   </script>
 </body>

@@ -1,11 +1,11 @@
 {
-  "schema_version": "2.0",
-  "dataset": "ikede_pro_dissection_v2_multidomain",
+  "schema_version": "3.0",
+  "dataset": "ikede_pro_dissection_v3_multidomain",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
-  "status": "experimental_v2_multidomain_live",
-  "note": "Wave 1（Web/LP 12件）＋ Wave 2（UI 3件・YouTubeサムネ 3件・バナー 3件・ポスター 1件＝計22件）の実測・6軸視覚解剖から抽出した多領域プロトップ水準レシピ集（DT-PRO-001〜014 / DAP-001〜015）。確定技法（DT-001〜003）とは分離維持しつつ本番 /design/pro/ へ継続反映。",
+  "status": "experimental_v3_multidomain_live",
+  "note": "Wave 1〜3（Web 12・UI 5・YouTubeサムネ 3・バナー 3・ポスター/ブランド 2＝計5領域25件）の実測・6軸視覚解剖から抽出したプロトップ水準レシピ集（DT-PRO-001〜017 / DAP-001〜018）。レシピ増強ごとに /design/pro/ および親3図鑑のUIへ都度適用。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -448,6 +448,89 @@
         "MV_Art_Direction",
         "Album_Cover"
       ]
+    },
+    {
+      "id": "DT-PRO-015",
+      "name": "極限余白×単一幾何シンボル×3列非対称（モノクローム建築FV）",
+      "category": "ui_product",
+      "score_lift_hypothesis": "75 -> 97（未実測）",
+      "paired_anti_pattern": "DAP-016",
+      "evidence_cases": [
+        "PRO-UI-005"
+      ],
+      "core_principle": "高明度なオフホワイト(#FAFAFA)空間の中央に単一の黒幾何シンボルだけを浮かべ、左にレギュラー細字＋極端なマイナス字間(-0.06em)の大見出し、右に3行の極短ステートメント、下端にモノクロ導入社ロゴ帯を均等配置する極限の引き算。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-005": {
+            "h1_css": "64px GeistSans / weight 400 (Regular) / ls -3.84px (-0.06em) / lh 64px (1.00)",
+            "canvas_png": "body #FAFAFA / 平均輝度 242.7・輝度幅 42.0（白×黒の純粋無彩色）"
+          }
+        },
+        "recommended_proposal": {
+          "type_sculpture": "weight 400(Regular) の大見出しに ls -0.04〜-0.06em / lh 1.00 を掛けて知的緊張感を作る",
+          "three_column_air": "左コピー・中央1シンボル・右3行短文の3点配置＋下端モノクロロゴ帯"
+        }
+      },
+      "transferable_domains": [
+        "Tech_Product_FV",
+        "UI_Dashboard",
+        "Brand_LP",
+        "Slide_Title"
+      ]
+    },
+    {
+      "id": "DT-PRO-016",
+      "name": "淡色ティント全面×1象徴グラフィック×和文極太2行（日本向けキャンペーン王道）",
+      "category": "ui_product",
+      "score_lift_hypothesis": "65 -> 94（未実測）",
+      "paired_anti_pattern": "DAP-017",
+      "evidence_cases": [
+        "PRO-UI-004"
+      ],
+      "core_principle": "キャンペーン訴求で複数要素を詰め込まず、優しい極淡ティント全面(#F5F9DF系)の中央に象徴グラフィック1点＋和文極太2行見出し＋1行補足＋鮮やかな単一ピルCTA1個だけを垂直中央揃えで完結させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-004": {
+            "h1_css": "SF Pro JP / weight 600 / 平均輝度 242.3（淡クリーム全面×中央1アイコン×青ピルCTA1個）"
+          }
+        },
+        "recommended_proposal": {
+          "jp_campaign_stack": "象徴グラフィック1点 → 和文極太2行（意味の切れ目改行） → 1行補足 → 単一高彩度ピルCTA"
+        }
+      },
+      "transferable_domains": [
+        "Promo_LP",
+        "Web_Banner",
+        "Event_Flyer",
+        "Slide_Title"
+      ]
+    },
+    {
+      "id": "DT-PRO-017",
+      "name": "建築ファサード対称＆ブランド記号の物理彫刻化",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "70 -> 97（未実測）",
+      "paired_anti_pattern": "DAP-018",
+      "evidence_cases": [
+        "PRO-PST-004"
+      ],
+      "core_principle": "ブランドロゴやモノグラムを画面隅に小さく貼るのをやめ、石材・金属・ガラス・夕光などの物理建築ファサードへ彫刻的に組み込み、完全シンメトリーの空間世界として記憶に焼き付ける。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-PST-004": {
+            "size_png": "1920x1920 (1:1) / 主要色 #D09070系テラコッタ暖色・平均輝度 144.9 / 完全左右対称建築×立体ブランド記号"
+          }
+        },
+        "recommended_proposal": {
+          "world_building": "ロゴを2D貼付せず、建築・素材・光影の一部として3D/物理統合する"
+        }
+      },
+      "transferable_domains": [
+        "Poster_KV",
+        "Brand_LP",
+        "Album_Cover",
+        "MV_Art_Direction"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -540,6 +623,24 @@
       "name": "ポスターの水平垂直お行儀分割・単一質感のっぺり病",
       "symptom": "上写真・下文字の均等2分割＋デジタルベタ塗りだけで終わり、アートディレクションの記憶フックが残らない。",
       "fix_recipe": "DT-PRO-014"
+    },
+    {
+      "id": "DAP-016",
+      "name": "太字頼み・中央詰め込み・説明過多ヒーロー病",
+      "symptom": "テックLPで毎回Bold見出し＋3行説明＋複雑な図解を中央に詰め込み、余白の格と知性が消える。",
+      "fix_recipe": "DT-PRO-015"
+    },
+    {
+      "id": "DAP-017",
+      "name": "日本語キャンペーンの要素渋滞・複数CTA競合病",
+      "symptom": "季節キャンペーンで『限定』『特典』『詳しく見る』『購入する』など複数バッジとボタンが競合して視線が散る。",
+      "fix_recipe": "DT-PRO-016"
+    },
+    {
+      "id": "DAP-018",
+      "name": "ロゴのベタ置き拡大・世界観ゼロ病",
+      "symptom": "無地背景にフラットなブランドロゴをただ拡大配置するだけで、触覚・奥行き・物語性が一切生まれない。",
+      "fix_recipe": "DT-PRO-017"
     }
   ],
   "dissected_cases": [
@@ -1703,6 +1804,137 @@
         "Poster_KV",
         "Exhibition_Poster",
         "MV_Art_Direction"
+      ]
+    },
+    {
+      "case_id": "PRO-UI-004",
+      "title": "Apple Japan",
+      "source_gallery": "Global/JP UI Benchmark",
+      "url": "https://www.apple.com/jp/",
+      "category": "ui_product",
+      "evidence_png_sha256_16": "fbb68470875e709d",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 242.3,
+        "luminance_p95_p05_spread": 82.1,
+        "display_font": {
+          "family": "SF Pro JP, SF Pro Text",
+          "size_px": 34,
+          "weight": "600",
+          "line_height": "46px"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "Wave 3 UI計測はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "淡いパステルクリーム全面の中央に、リボン柄の象徴リンゴグラフィック1点と和文極太2行・青ピルCTA1個だけが浮かぶ圧倒的な明快さ。",
+        "typography_architecture": "『あの人を彩るギフトを贈る、／最後のチャンスです。』を意味の切れ目で均等に2行組みし、直下に1行補足を添える端正な日本語組版。",
+        "grid_and_tension": "完全中央1軸＋下端に次セクション『iPhone』の上端をわずかにチラ見せしてスクロールを誘発。",
+        "color_light_surface": "平均輝度242.3の極淡ティント背景に対し、グラフィックの緑系とCTAの純青1色だけが鮮やかに立つ。",
+        "micro_craft_details": "上部告知バーは極小文字＋1リンク『今すぐ購入 >』のみで本編の主役を邪魔しない。",
+        "subtraction_courage": "商品写真羅列・価格一覧・複数ボタンをFVから完全に引き算している。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "赤緑の派手なギフト帯に複数商品写真と3つのボタンを並べる量販店チラシ調になる（仮説）。",
+        "pro_critical_diff": "極淡ティント全面×象徴グラフィック1点×和文極太2行×単一ピルCTAの究極の引き算。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-016"
+      ],
+      "anti_pattern_ids": [
+        "DAP-017"
+      ],
+      "transferable_domains": [
+        "Promo_LP",
+        "Web_Banner",
+        "Event_Flyer"
+      ]
+    },
+    {
+      "case_id": "PRO-UI-005",
+      "title": "Vercel",
+      "source_gallery": "Global/JP UI Benchmark",
+      "url": "https://vercel.com/",
+      "category": "ui_product",
+      "evidence_png_sha256_16": "faabcd56f425e821",
+      "telemetry": {
+        "viewport": "1440x900",
+        "bg_color_css": "rgb(250, 250, 250)",
+        "avg_luminance_0_255": 242.7,
+        "display_font": {
+          "family": "GeistSans",
+          "size_px": 64,
+          "weight": "400",
+          "letter_spacing": "-3.84px (-0.06em)",
+          "line_height": "64px (1.00)"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "Wave 3 UI計測はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "ほぼ無地の#FAFAFA空間に、左の64pxレギュラー細字(-0.06em)・中央の漆黒三角形1点・右の3行短文が並ぶ美術館級の静謐バランス。",
+        "typography_architecture": "あえてweight 400(Regular)の64pxに対し字間-0.06em・行高1.00と極限まで詰めることで、太字に頼らず圧倒的な知性と存在感を出す。",
+        "grid_and_tension": "左(見出し+2CTA)・中央(黒三角)・右(3行用途)の3列水平均衡と、下端のモノクロ6社ロゴ帯の極端な余白取り。",
+        "color_light_surface": "有彩色をほぼ0%に抑えた白(#FAFAFA)×黒(#000000)の純粋無彩色＋三角形背後のごく微細な接地シャドウのみ。",
+        "micro_craft_details": "最上部の『New The State of Production AI in 2026 | Read the report >』だけを極小ピルで1行浮遊。",
+        "subtraction_courage": "背景イラスト・グラデーション・機能カード・コード画面をすべて削ぎ落とした究極の引き算。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "中央揃えBold見出し＋紫青グラデ背景＋下に3列機能カードを並べる凡庸なクラウドLPになる（仮説）。",
+        "pro_critical_diff": "weight 400×ls -0.06em×単一漆黒シンボル×3列極限余白の無彩色建築設計。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-015"
+      ],
+      "anti_pattern_ids": [
+        "DAP-016"
+      ],
+      "transferable_domains": [
+        "Tech_Product_FV",
+        "UI_Dashboard",
+        "Brand_LP"
+      ]
+    },
+    {
+      "case_id": "PRO-PST-004",
+      "title": "Louis Vuitton Architectural Façade",
+      "source_gallery": "Brand New",
+      "url": "https://www.underconsideration.com/brandnew/archives/new_logo_for_blue_islands.php",
+      "category": "poster_graphic",
+      "evidence_png_sha256_16": "53daf7ac614995e5",
+      "telemetry": {
+        "viewport": "1920x1920",
+        "aspect": 1.0,
+        "avg_luminance_0_255": 144.9,
+        "luminance_p95_p05_spread": 123.8,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_null_reason": "画像ビジュアルのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "ブランドのモノグラム・トランク留め具・南京錠を、夕陽に照らされたテラコッタ石造建築ファサード全体へ完全シンメトリーで物理彫刻化した圧倒的世界観。",
+        "typography_architecture": "『MAISON FONDÉE EN 1854』を建築フリーズの浮き彫り文字として中央水平帯に組み込み、下部アーチに立体LVマークを配置。",
+        "grid_and_tension": "7連アーチ窓と左右対称の厳格な古典建築グリッドが、装飾過多にならず格式とリズムを統一。",
+        "color_light_surface": "暖色テラコッタ(#D09070系)と夕陽の金光・冷たい銀金属パーツの温冷マテリアル対比。",
+        "micro_craft_details": "窓格子の鉄細工や柱頭の小さなLV彫刻まで破綻なく統一された密度設計。",
+        "subtraction_courage": "後から重ねる2Dキャッチコピーや枠線を一切使わず、建築ビジュアル1枚でブランド格を完結。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "茶色ベタ背景にフラットなロゴと設立年を並べるだけの単調なブランド画像になる（仮説）。",
+        "pro_critical_diff": "ブランド記号を2D貼付せず、対称建築・石材・金属・光影の物理世界へ彫刻統合する発想。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-017"
+      ],
+      "anti_pattern_ids": [
+        "DAP-018"
+      ],
+      "transferable_domains": [
+        "Poster_KV",
+        "Brand_LP",
+        "Album_Cover"
       ]
     }
   ]
