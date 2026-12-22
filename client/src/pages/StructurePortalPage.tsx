@@ -803,7 +803,7 @@ export default function StructurePortalPage() {
 
                       {/* Evidence Videos */}
                       <div className="text-xs font-bold text-slate-300 mb-2">
-                        実測根拠リファレンス作品（calibrated_verified ·
+                        実測根拠リファレンス作品（
                         タイムスタンプ再生対応）
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -863,7 +863,12 @@ export default function StructurePortalPage() {
                                 {ev.calibration_status ===
                                   "calibrated_unverified_genre" && (
                                   <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
-                                    非検証枠較正
+                                    ジャンル未検証・較正済み
+                                  </span>
+                                )}
+                                {ev.calibration_status === "calibrated_verified" && (
+                                  <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300">
+                                    検証済み・較正済み
                                   </span>
                                 )}
                                 {ev.calibration_status ===
