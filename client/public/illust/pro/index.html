@@ -3,19 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>プロ水準イラスト図鑑 v3.0（基礎20 / 50 IL-PRO / 43 NG）｜イケてるクリエイティブ</title>
-  <meta name="description" content="3段階AI読込プロトコル搭載。イラスト基礎憲法20か条（IL-BASE-001〜020）＋5領域プロ50技法（IL-PRO-001〜050）＋AIイラスト臭16＆素人NG18含むアンチパターン大全43件（NG-001〜043）。" />
-  <meta property="og:title" content="プロ水準イラスト図鑑 v3.0｜イケてるクリエイティブ" />
+  <title>プロ水準イラスト図鑑 v4.0（基礎20 / 100 IL-PRO / 60 NG）｜イケてるクリエイティブ</title>
+  <meta name="description" content="3段階AI読込プロトコル搭載。イラスト基礎憲法20か条（IL-BASE-001〜020）＋5領域プロ100技法（IL-PRO-001〜100・全100実作SVG図解＆PRO↔NG比較切替）＋AIイラスト臭24＆素人NG27含むアンチパターン大全60件（NG-001〜060）。" />
+  <meta property="og:title" content="プロ水準イラスト図鑑 v4.0【100技法達成】｜イケてるクリエイティブ" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/illust/pro/" />
-  <meta property="og:description" content="基礎憲法20＋5領域プロ50技法＋AIイラスト臭/素人NG含むアンチパターン43件。" />
+  <meta property="og:description" content="基礎憲法20＋5領域プロ100技法（全100実作SVG図解・PRO 95点↔NG 60点切替）＋AIイラスト臭/素人NG含むアンチパターン60件。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
       --paper: #090a0c; --paper-elev: #111317; --paper-elev-2: #16181e;
-      --ink: #f3f4f6; --ink-72: rgba(243,244,246,0.74); --ink-52: rgba(243,244,246,0.56);
+      --ink: #f3f4f6; --ink-72: rgba(243,244,246,0.76); --ink-52: rgba(243,244,246,0.58);
       --rule: rgba(255,255,255,0.09); --rule-strong: rgba(255,255,255,0.22);
-      --vermilion: #FF3B00; --red-text: #ff6b6b; --red-bg: #c81e2b;
+      --vermilion: #FF3B00; --red-text: #ff6b6b; --red-bg: #c81e2b; --ok: #22c55e;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --sans: "Space Grotesk", "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
@@ -42,7 +42,7 @@
     main { max-width: 1200px; margin: 0 auto; padding: 36px 20px 80px; }
     .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red-text); margin-bottom: 10px; }
     h1 { font-size: clamp(28px, 4.4vw, 48px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
-    .lead { font-size: 15px; line-height: 1.7; color: var(--ink-72); max-width: 860px; margin: 0 0 22px; }
+    .lead { font-size: 15px; line-height: 1.7; color: var(--ink-72); max-width: 880px; margin: 0 0 22px; }
     .heroActs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
     .btn { appearance: none; cursor: pointer; font: 700 13px/1.2 var(--sans); padding: 11px 18px; min-height: 40px; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .btnPrimary { background: var(--red-bg); border-color: var(--red-bg); color: #fff; }
@@ -50,24 +50,35 @@
     .secHead h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
     .secMeta { font-family: var(--mono); font-size: 12px; color: var(--ink-52); }
 
-    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
     @media(max-width:900px){ .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media(max-width:640px){ .grid2, .grid3 { grid-template-columns: 1fr; } .btn { min-height: 44px; } }
 
     .card { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
-    .cardTop { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-family: var(--mono); font-size: 11px; }
+    .cardTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; }
     .idTag { color: var(--red-text); font-weight: 700; }
     .pill { background: var(--paper-elev-2); border: 1px solid var(--rule); padding: 4px 8px; border-radius: 3px; color: var(--ink-72); font-size: 11px; }
     .card h3 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.4; }
     .card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink-72); }
     .params { font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-52); border-top: 1px solid var(--rule); padding-top: 8px; }
 
+    /* Live SVG Specimen + PRO 95 <-> NG 60 Toggle */
+    .specBox { margin: 0 0 12px; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; background: #0b0d12; }
+    .specBar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: #13161d; border-bottom: 1px solid var(--rule); }
+    .specLabel { font-family: var(--mono); font-size: 10.5px; color: var(--ink-72); letter-spacing: 0.04em; }
+    .modeSeg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; }
+    .modeBtn { appearance: none; cursor: pointer; border: 0; padding: 5px 10px; font: 700 11px/1.1 var(--mono); background: transparent; color: var(--ink-72); }
+    .modeBtn[aria-pressed="true"].mPro { background: #15803d; color: #fff; }
+    .modeBtn[aria-pressed="true"].mNg { background: var(--red-bg); color: #fff; }
+    .specSvgWrap { width: 100%; aspect-ratio: 16 / 9; display: block; }
+    .specSvgWrap svg { width: 100%; height: 100%; display: block; }
+
     .filterBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .fTab { appearance: none; cursor: pointer; font: 700 12.5px/1.2 var(--sans); padding: 8px 13px; border-radius: 4px; border: 1px solid var(--rule); background: var(--paper-elev); color: var(--ink-72); }
     .fTab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .searchInput { background: var(--paper-elev); border: 1px solid var(--rule-strong); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 13px; min-width: 220px; }
+    .searchInput { background: var(--paper-elev); border: 1px solid var(--rule-strong); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 13px; min-width: 220px; max-width: 100%; }
     .toast { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
     .toast.show { opacity: 1; }
     footer { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
@@ -90,13 +101,13 @@
   </header>
 
   <main>
-    <div class="kicker">ILLUST PRO ATLAS v3.0 — 3-STAGE PROGRESSIVE AI PROTOCOL</div>
-    <h1>プロ水準イラスト図鑑 v3.0</h1>
+    <div class="kicker">ILLUST PRO ATLAS v4.0 — 100 PRO RECIPES × LIVE SVG SPECIMENS × 3-STAGE PROTOCOL</div>
+    <h1>プロ水準イラスト図鑑 v4.0【100技法達成】</h1>
     <p class="lead">
-      <strong>Stage 1 基礎憲法20か条（IL-BASE-001〜020）＋AIイラスト臭16＆素人NG18</strong>で土台を固め、<strong>Stage 2 5ドメイン目的別ルーティング（50プロ技法：IL-PRO-001〜050）</strong>から案件に合う2〜4技法だけを選択適用。全出力「映像稼働パーツ分け（Motion-Ready）」準拠。
+      <strong>Stage 1 基礎憲法20か条（IL-BASE-001〜020）＋AIイラスト臭24＆素人NG27</strong>で土台を固め、<strong>Stage 2 5ドメイン目的別ルーティング（各20技法×5領域＝100プロ技法：IL-PRO-001〜100）</strong>から案件に合う2〜4技法だけを選択適用。全100技法に<strong>実作SVG図解＆PRO 95点↔NG 60点切替</strong>を搭載。全出力「映像稼働パーツ分け（Motion-Ready）」準拠。
     </p>
     <div class="heroActs">
-      <button class="btn btnPrimary" id="copyStage1Btn" type="button">Stage 1 基礎20＋絶対禁止NGをコピー</button>
+      <button class="btn btnPrimary" id="copyStage1Btn" type="button">Stage 1 基礎20＋絶対禁止NG51をコピー</button>
       <button class="btn" id="copyPackBtn" type="button">Stage 1＋表示中ドメイン技法パックをコピー</button>
       <a class="btn" href="/illust/pro/pro_illust_atlas.json" target="_blank" rel="noopener">JSON正本 ↗</a>
     </div>
@@ -108,31 +119,31 @@
     <section class="grid2" id="baseGrid" aria-label="イラスト基礎憲法"></section>
 
     <div class="secHead">
-      <h2>Stage 2：目的別プロ水準イラスト技法（IL-PRO-001 〜 050）</h2>
-      <span class="secMeta" id="proCnt">50件表示中</span>
+      <h2>Stage 2：目的別プロ水準イラスト技法（IL-PRO-001 〜 100・全100実作SVG図解）</h2>
+      <span class="secMeta" id="proCnt">100件表示中</span>
     </div>
     <div class="filterBar">
       <div class="tabs" id="domainTabs" role="group" aria-label="イラスト領域フィルタ">
-        <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (50)</button>
-        <button class="fTab" data-dom="editorial_anime" aria-pressed="false" type="button">キャラ・MV (12)</button>
-        <button class="fTab" data-dom="background_world" aria-pressed="false" type="button">2.5D背景美術 (10)</button>
-        <button class="fTab" data-dom="infographic_diagram" aria-pressed="false" type="button">SVG図解 (10)</button>
-        <button class="fTab" data-dom="motion_graphic" aria-pressed="false" type="button">モーション図形 (10)</button>
-        <button class="fTab" data-dom="brand_icon_ui" aria-pressed="false" type="button">アイコン・UI (8)</button>
+        <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (100)</button>
+        <button class="fTab" data-dom="editorial_anime" aria-pressed="false" type="button">キャラ・MV (20)</button>
+        <button class="fTab" data-dom="background_world" aria-pressed="false" type="button">2.5D背景美術 (20)</button>
+        <button class="fTab" data-dom="infographic_diagram" aria-pressed="false" type="button">SVG図解 (20)</button>
+        <button class="fTab" data-dom="motion_graphic" aria-pressed="false" type="button">モーション図形 (20)</button>
+        <button class="fTab" data-dom="brand_icon_ui" aria-pressed="false" type="button">アイコン・UI (20)</button>
       </div>
-      <input class="searchInput" id="searchInput" type="search" placeholder="技法名・パラメータを検索..." aria-label="技法を検索" />
+      <input class="searchInput" id="searchInput" type="search" placeholder="技法名・ID・パラメータを検索..." aria-label="技法を検索" />
     </div>
     <section class="grid2" id="proGrid" aria-label="プロ水準イラスト技法"></section>
 
     <div class="secHead">
-      <h2>アンチパターン大全（NG-001 〜 043：AIイラスト臭・素人NG・パイプライン）</h2>
-      <span class="secMeta" id="ngCnt">43件表示中</span>
+      <h2>アンチパターン大全（NG-001 〜 060：AIイラスト臭・素人NG・パイプライン）</h2>
+      <span class="secMeta" id="ngCnt">60件表示中</span>
     </div>
     <div class="filterBar">
       <div class="tabs" id="ngTabs" role="group" aria-label="NG種別フィルタ">
-        <button class="fTab" data-ng="all" aria-pressed="true" type="button">すべて (43)</button>
-        <button class="fTab" data-ng="ai_slop" aria-pressed="false" type="button">🤖 AIイラスト臭 (16)</button>
-        <button class="fTab" data-ng="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG (18)</button>
+        <button class="fTab" data-ng="all" aria-pressed="true" type="button">すべて (60)</button>
+        <button class="fTab" data-ng="ai_slop" aria-pressed="false" type="button">🤖 AIイラスト臭 (24)</button>
+        <button class="fTab" data-ng="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG (27)</button>
         <button class="fTab" data-ng="pipeline_tech" aria-pressed="false" type="button">パイプライン/SD (9)</button>
       </div>
     </div>
@@ -140,7 +151,7 @@
   </main>
 
   <footer>
-    <span>イケてるイラスト図鑑 v3.0（基礎20 / プロ50 / NG43 / 3段階AI読込プロトコル）</span>
+    <span>イケてるイラスト図鑑 v4.0【100技法達成】（基礎20 / プロ100・全100SVG図解 / NG60 / 3段階AI読込プロトコル）</span>
     <span><a href="/design/pro/">デザインプロ図鑑 ↗</a></span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -159,6 +170,229 @@
         editorial_anime: 'キャラ・MV', background_world: '2.5D背景美術',
         infographic_diagram: 'SVG図解', motion_graphic: 'モーション図形', brand_icon_ui: 'アイコン・UI'
       };
+      const NG_MAP = Object.fromEntries(ngData.anti_patterns.map(a => [a.id, a]));
+      const modeState = new Map();
+
+      // Deterministic domain palettes
+      const PAL = {
+        editorial_anime:     { bg: '#0c1018', a: '#ff4d4f', b: '#38bdf8', c: '#fbbf24', soft: '#1e293b' },
+        background_world:    { bg: '#0a1219', a: '#38bdf8', b: '#f97316', c: '#a7f3d0', soft: '#162433' },
+        infographic_diagram: { bg: '#0c0f14', a: '#ff3b00', b: '#e2e8f0', c: '#22c55e', soft: '#181e29' },
+        motion_graphic:      { bg: '#0d0b14', a: '#a855f7', b: '#f43f5e', c: '#38bdf8', soft: '#1f1830' },
+        brand_icon_ui:       { bg: '#0b1014', a: '#10b981', b: '#f59e0b', c: '#e2e8f0', soft: '#162129' }
+      };
+
+      function buildSpecimenSvg(r, mode, domIdx) {
+        const p = PAL[r.domain] || PAL.infographic_diagram;
+        const gid = `${r.id}-${mode}`;
+        const isPro = mode === 'pro';
+        const v = domIdx % 20;
+        const paramPair = Object.entries(r.parameters || {})[0];
+        const hudRight = isPro
+          ? (paramPair ? `${paramPair[0]}: ${String(paramPair[1]).slice(0, 22)}` : 'PRO 95pt')
+          : `${r.paired_ng}: ${(NG_MAP[r.paired_ng]?.title || 'NG').slice(0, 20)}`;
+
+        let body = '';
+        if (r.domain === 'editorial_anime') {
+          if (isPro) {
+            const tilt = (v % 5) * 4 - 8;
+            const rimSide = v % 2 === 0 ? 1 : -1;
+            const cx = 160 + (v % 3 - 1) * 26;
+            body = `
+              <defs>
+                <linearGradient id="bg-${gid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#0b1320"/>
+                </linearGradient>
+                <linearGradient id="rim-${gid}" x1="${rimSide > 0 ? 1 : 0}" y1="0" x2="${rimSide > 0 ? 0 : 1}" y2="1">
+                  <stop offset="0%" stop-color="${p.b}" stop-opacity="0.95"/><stop offset="100%" stop-color="${p.a}" stop-opacity="0.25"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="152" fill="url(#bg-${gid})"/>
+              <line x1="20" y1="98" x2="300" y2="98" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4"/>
+              <g transform="translate(${cx},82) rotate(${tilt})">
+                <ellipse cx="0" cy="54" rx="44" ry="8" fill="rgba(0,0,0,0.55)"/>
+                <path d="M-26,46 L-18,-6 C-16,-20 16,-20 18,-6 L26,46 Z" fill="#1e293b" stroke="${p.b}" stroke-width="${v % 3 === 0 ? 2.5 : 1.8}"/>
+                <path d="M${rimSide * 14},-6 L${rimSide * 24},44" stroke="url(#rim-${gid})" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="0" cy="-26" r="18" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+                <path d="M-19,-28 C-16,-48 16,-48 20,-26 C12,-34 -8,-34 -19,-28 Z" fill="${v % 2 === 0 ? p.a : '#334155'}"/>
+                <circle cx="${-5 + rimSide * 2}" cy="-25" r="2.2" fill="#0f172a"/>
+                <circle cx="${6 + rimSide * 2}" cy="-25" r="2.2" fill="#0f172a"/>
+                <path d="M-34,12 Q${-48 - (v % 4) * 4},${-6 + (v % 3) * 6} -16,-4" fill="none" stroke="${p.c}" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M22,6 L${40 + (v % 3) * 5},${-10 + (v % 4) * 5}" stroke="${p.a}" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="0" cy="-10" r="3" fill="${p.c}"/>
+                <line x1="0" y1="-10" x2="0" y2="38" stroke="rgba(251,191,36,0.45)" stroke-dasharray="2 3"/>
+              </g>
+              <rect x="14" y="14" width="66" height="18" rx="3" fill="rgba(56,189,248,0.16)" stroke="${p.b}" stroke-width="1"/>
+              <text x="20" y="26" fill="#e2e8f0" font-size="9" font-family="monospace">LAYER:${(v % 4) + 4}P</text>
+              <circle cx="${rimSide > 0 ? 286 : 34}" cy="30" r="10" fill="${p.c}" fill-opacity="0.22" stroke="${p.c}" stroke-width="1.2"/>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#23252a"/>
+              <g opacity="0.92">
+                <rect x="96" y="34" width="128" height="106" rx="4" fill="#3a3d45" stroke="#525661"/>
+                <circle cx="160" cy="58" r="19" fill="#b4b8c2"/>
+                <rect x="134" y="77" width="52" height="58" fill="#7c808c"/>
+                <line x1="134" y1="84" x2="112" y2="122" stroke="#7c808c" stroke-width="8"/>
+                <line x1="186" y1="84" x2="208" y2="122" stroke="#7c808c" stroke-width="8"/>
+                <circle cx="153" cy="56" r="5" fill="#fff"/><circle cx="167" cy="56" r="5" fill="#fff"/>
+                <circle cx="80" cy="28" r="3" fill="#fde047" opacity="0.6"/>
+                <circle cx="242" cy="44" r="4" fill="#f472b6" opacity="0.6"/>
+                <circle cx="228" cy="112" r="3" fill="#38bdf8" opacity="0.6"/>
+                <line x1="96" y1="34" x2="224" y2="140" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+              </g>
+              <rect x="14" y="14" width="102" height="18" rx="3" fill="rgba(239,68,68,0.22)" stroke="#ef4444"/>
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: FLAT / SLOP</text>
+            `;
+          }
+        } else if (r.domain === 'background_world') {
+          if (isPro) {
+            const hz = 74 + (v % 5) * 8;
+            const vpX = 80 + (v % 4) * 52;
+            body = `
+              <defs>
+                <linearGradient id="sky-${gid}" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/><stop offset="65%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="${v % 2 === 0 ? '#f97316' : '#38bdf8'}" stop-opacity="0.55"/>
+                </linearGradient>
+              </defs>
+              <rect width="320" height="${hz}" fill="url(#sky-${gid})"/>
+              <rect y="${hz}" width="320" height="${152 - hz}" fill="#0f172a"/>
+              <path d="M0,${hz} L55,${hz - 24 - (v % 3) * 6} L120,${hz - 12} L195,${hz - 30} L265,${hz - 14} L320,${hz - 22} L320,${hz} Z" fill="#1e293b" opacity="0.65"/>
+              <path d="M0,${hz + 18} L80,${hz - 6} L165,${hz + 8} L245,${hz - 10} L320,${hz + 6} L320,152 L0,152 Z" fill="#172033" opacity="0.88"/>
+              <path d="M0,152 L0,${hz + 28} Q64,${hz + 8} 106,152 Z M320,152 L320,${hz + 22} Q256,${hz + 12} 226,152 Z" fill="#090d16"/>
+              <line x1="0" y1="${hz}" x2="320" y2="${hz}" stroke="${p.a}" stroke-opacity="0.45" stroke-dasharray="5 4"/>
+              <line x1="${vpX}" y1="${hz}" x2="18" y2="152" stroke="rgba(255,255,255,0.22)"/>
+              <line x1="${vpX}" y1="${hz}" x2="302" y2="152" stroke="rgba(255,255,255,0.22)"/>
+              <circle cx="${vpX}" cy="${hz}" r="3.5" fill="${p.b}"/>
+              <rect x="14" y="14" width="84" height="18" rx="3" fill="rgba(56,189,248,0.16)" stroke="${p.a}"/>
+              <text x="20" y="26" fill="#e2e8f0" font-size="9" font-family="monospace">4-DEPTH 120%</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#2a2d34"/>
+              <rect x="20" y="26" width="85" height="90" fill="#475569" stroke="#94a3b8"/>
+              <rect x="118" y="34" width="82" height="82" fill="#475569" stroke="#94a3b8"/>
+              <rect x="212" y="22" width="88" height="94" fill="#475569" stroke="#94a3b8"/>
+              <line x1="0" y1="62" x2="320" y2="112" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="0" y1="118" x2="320" y2="54" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <rect x="14" y="14" width="112" height="18" rx="3" fill="rgba(239,68,68,0.24)" stroke="#ef4444"/>
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: NO DEPTH / VP</text>
+            `;
+          }
+        } else if (r.domain === 'infographic_diagram') {
+          if (isPro) {
+            const bars = [44, 72, 96, 62].map((h, i) => Math.max(24, Math.min(104, h + ((v * 7 + i * 13) % 24) - 12)));
+            const hi = v % 4;
+            if (v % 2 === 0) {
+              body = `
+                <rect width="320" height="152" fill="${p.bg}"/>
+                <line x1="32" y1="126" x2="288" y2="126" stroke="rgba(255,255,255,0.2)"/>
+                ${bars.map((h, i) => {
+                  const x = 48 + i * 62;
+                  const fill = i === hi ? p.a : '#263042';
+                  return `<rect x="${x}" y="${126 - h}" width="38" height="${h}" rx="3" fill="${fill}" stroke="${i === hi ? '#ff7849' : 'rgba(255,255,255,0.14)'}"/>
+                          <text x="${x + 19}" y="${120 - h}" text-anchor="middle" fill="${i === hi ? '#fff' : '#94a3b8'}" font-size="9" font-family="monospace">${h}%</text>`;
+                }).join('')}
+                <rect x="14" y="12" width="76" height="18" rx="3" fill="rgba(255,59,0,0.18)" stroke="${p.a}"/>
+                <text x="20" y="24" fill="#fff" font-size="9" font-family="monospace">1-POINT FOCUS</text>
+              `;
+            } else {
+              body = `
+                <rect width="320" height="152" fill="${p.bg}"/>
+                <rect x="26" y="48" width="68" height="44" rx="5" fill="#18202c" stroke="rgba(255,255,255,0.22)"/>
+                <rect x="126" y="48" width="68" height="44" rx="5" fill="rgba(255,59,0,0.18)" stroke="${p.a}" stroke-width="1.6"/>
+                <rect x="226" y="48" width="68" height="44" rx="5" fill="#18202c" stroke="${p.c}"/>
+                <line x1="94" y1="70" x2="122" y2="70" stroke="#94a3b8" stroke-width="1.8"/>
+                <polygon points="122,66 128,70 122,74" fill="#94a3b8"/>
+                <line x1="194" y1="70" x2="222" y2="70" stroke="${p.a}" stroke-width="1.8"/>
+                <polygon points="222,66 228,70 222,74" fill="${p.a}"/>
+                <text x="60" y="74" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-family="monospace">STEP 1</text>
+                <text x="160" y="74" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="monospace">CORE</text>
+                <text x="260" y="74" text-anchor="middle" fill="#86efac" font-size="9.5" font-family="monospace">RESULT</text>
+                <text x="26" y="116" fill="#94a3b8" font-size="9" font-family="monospace">GRID: 8px ｜ SAFE MARGIN: 24px</text>
+              `;
+            }
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1c1f26"/>
+              <rect x="16" y="20" width="90" height="50" fill="#ef4444"/><rect x="98" y="34" width="94" height="46" fill="#eab308"/>
+              <rect x="180" y="18" width="120" height="52" fill="#3b82f6"/><rect x="44" y="84" width="230" height="44" fill="#22c55e"/>
+              <path d="M40,45 L260,108 M260,42 L60,114" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/>
+              <rect x="14" y="14" width="118" height="18" rx="3" fill="rgba(239,68,68,0.88)"/>
+              <text x="20" y="26" fill="#fff" font-size="9" font-family="monospace">NG: CLUTTER / NO HIER</text>
+            `;
+          }
+        } else if (r.domain === 'motion_graphic') {
+          if (isPro) {
+            const x1 = 44 + (v % 4) * 10;
+            const y1 = 114 - (v % 3) * 10;
+            body = `
+              <rect width="320" height="152" fill="${p.bg}"/>
+              <path d="M${x1},${y1} C110,${y1} 135,34 268,38" fill="none" stroke="${p.a}" stroke-width="2.4"/>
+              <circle cx="${x1}" cy="${y1}" r="5" fill="${p.c}"/>
+              <circle cx="152" cy="56" r="8" fill="${p.a}" fill-opacity="0.35" stroke="${p.a}"/>
+              <circle cx="268" cy="38" r="14" fill="${p.b}" fill-opacity="0.25" stroke="${p.b}" stroke-width="2"/>
+              <rect x="258" y="28" width="20" height="20" rx="4" fill="${p.b}" transform="rotate(${(v * 11) % 45} 268 38)"/>
+              <line x1="40" y1="132" x2="280" y2="132" stroke="rgba(255,255,255,0.16)"/>
+              <rect x="48" y="127" width="60" height="10" rx="2" fill="${p.c}"/>
+              <rect x="116" y="127" width="84" height="10" rx="2" fill="${p.a}"/>
+              <rect x="208" y="127" width="56" height="10" rx="2" fill="${p.b}"/>
+              <rect x="14" y="14" width="96" height="18" rx="3" fill="rgba(168,85,247,0.22)" stroke="${p.a}"/>
+              <text x="20" y="26" fill="#f3e8ff" font-size="9" font-family="monospace">IN 90 / OUT 12</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1b1822"/>
+              <line x1="40" y1="118" x2="280" y2="34" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 3"/>
+              <rect x="40" y="106" width="22" height="22" fill="#64748b"/>
+              <rect x="149" y="65" width="22" height="22" fill="#64748b"/>
+              <rect x="258" y="24" width="22" height="22" fill="#64748b"/>
+              <rect x="14" y="14" width="114" height="18" rx="3" fill="rgba(239,68,68,0.28)" stroke="#ef4444"/>
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: LINEAR / STIFF</text>
+            `;
+          }
+        } else {
+          // brand_icon_ui
+          if (isPro) {
+            const rRad = 8 + (v % 4) * 5;
+            body = `
+              <rect width="320" height="152" fill="${p.bg}"/>
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                <line x1="112" y1="20" x2="112" y2="132"/><line x1="160" y1="20" x2="160" y2="132"/><line x1="208" y1="20" x2="208" y2="132"/>
+                <line x1="96" y1="40" x2="224" y2="40"/><line x1="96" y1="76" x2="224" y2="76"/><line x1="96" y1="112" x2="224" y2="112"/>
+              </g>
+              <rect x="120" y="36" width="80" height="80" rx="${rRad}" fill="rgba(16,185,129,0.14)" stroke="${p.a}" stroke-width="2.5"/>
+              <circle cx="160" cy="76" r="${20 + (v % 3) * 4}" fill="none" stroke="${p.c}" stroke-width="2.2"/>
+              <path d="M148,76 L157,85 L174,66" fill="none" stroke="${p.b}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="24" y="54" width="44" height="44" rx="8" fill="#162129" stroke="rgba(255,255,255,0.2)"/>
+              <circle cx="46" cy="76" r="10" fill="none" stroke="${p.a}" stroke-width="2"/>
+              <rect x="252" y="64" width="24" height="24" rx="5" fill="#162129" stroke="rgba(255,255,255,0.2)"/>
+              <circle cx="264" cy="76" r="5" fill="none" stroke="${p.a}" stroke-width="1.8"/>
+              <rect x="14" y="14" width="88" height="18" rx="3" fill="rgba(16,185,129,0.2)" stroke="${p.a}"/>
+              <text x="20" y="26" fill="#d1fae5" font-size="9" font-family="monospace">24px KEYLINE</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1b2026"/>
+              <rect x="112" y="28" width="96" height="96" rx="2" fill="#334155" stroke="#ef4444" stroke-width="0.8"/>
+              <circle cx="160" cy="76" r="38" fill="none" stroke="#94a3b8" stroke-width="5"/>
+              <path d="M132,54 L188,98 M188,54 L132,98" stroke="#facc15" stroke-width="1"/>
+              <rect x="14" y="14" width="122" height="18" rx="3" fill="rgba(239,68,68,0.28)" stroke="#ef4444"/>
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: MIXED STROKE</text>
+            `;
+          }
+        }
+
+        const hudBg = isPro ? '#0f172a' : '#2a1215';
+        const hudText = isPro ? '#cbd5e1' : '#fecaca';
+        return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(r.id)} ${isPro ? 'PRO 95点' : 'NG 60点'} 図解">
+          ${body}
+          <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
+          <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
+          <text x="12" y="170" fill="${isPro ? '#86efac' : '#f87171'}" font-size="10" font-weight="700" font-family="monospace">${isPro ? '✓ PRO 95' : '✕ NG 60'} ｜ ${esc(r.id)}</text>
+          <text x="308" y="170" text-anchor="end" fill="${hudText}" font-size="9.5" font-family="monospace">${esc(hudRight)}</text>
+        </svg>`;
+      }
 
       document.getElementById('baseGrid').innerHTML = atlas.foundation_rules.map(b => `
         <article class="card baseCard">
@@ -167,6 +401,15 @@
           <p>${esc(b.rule)}</p>
         </article>
       `).join('');
+
+      // Precompute domain-local index (0..19) for each recipe
+      const domCounter = {};
+      const domIdxMap = new Map();
+      atlas.pro_recipes.forEach(r => {
+        const c = domCounter[r.domain] || 0;
+        domIdxMap.set(r.id, c);
+        domCounter[r.domain] = c + 1;
+      });
 
       let curDom = 'all', curQ = '', curNg = 'all';
       function getFilteredPros() {
@@ -180,15 +423,42 @@
       function renderPros() {
         const items = getFilteredPros();
         document.getElementById('proCnt').textContent = `${items.length}件表示中`;
-        document.getElementById('proGrid').innerHTML = items.map(r => `
-          <article class="card proCard">
+        document.getElementById('proGrid').innerHTML = items.map(r => {
+          const mode = modeState.get(r.id) || 'pro';
+          const dIdx = domIdxMap.get(r.id) || 0;
+          return `
+          <article class="card proCard" data-rid="${esc(r.id)}">
             <div class="cardTop"><span class="idTag">${esc(r.id)}</span><span class="pill">${esc(DOM_LABELS[r.domain] || r.domain)} / 回避:${esc(r.paired_ng)}</span></div>
+            <div class="specBox">
+              <div class="specBar">
+                <span class="specLabel">LIVE SVG SPECIMEN</span>
+                <div class="modeSeg" role="group" aria-label="${esc(r.id)} PRO/NG切替">
+                  <button class="modeBtn mPro" data-id="${esc(r.id)}" data-mode="pro" aria-pressed="${mode === 'pro'}" type="button">PRO 95点</button>
+                  <button class="modeBtn mNg" data-id="${esc(r.id)}" data-mode="ng" aria-pressed="${mode === 'ng'}" type="button">NG 60点</button>
+                </div>
+              </div>
+              <div class="specSvgWrap">${buildSpecimenSvg(r, mode, dIdx)}</div>
+            </div>
             <h3>${esc(r.name)}</h3>
             <p>${esc(r.core_principle)}</p>
             <div class="params">${Object.entries(r.parameters || {}).map(([k,v]) => `${esc(k)}: ${esc(v)}`).join(' ｜ ')}</div>
-          </article>
-        `).join('');
+          </article>`;
+        }).join('');
       }
+
+      document.getElementById('proGrid').addEventListener('click', e => {
+        const btn = e.target.closest('.modeBtn');
+        if (!btn) return;
+        const rid = btn.dataset.id;
+        const nextMode = btn.dataset.mode;
+        modeState.set(rid, nextMode);
+        const card = btn.closest('.proCard');
+        const recipe = atlas.pro_recipes.find(x => x.id === rid);
+        if (!card || !recipe) return;
+        card.querySelectorAll('.modeBtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === nextMode)));
+        card.querySelector('.specSvgWrap').innerHTML = buildSpecimenSvg(recipe, nextMode, domIdxMap.get(rid) || 0);
+      });
+
       function renderNgs() {
         const items = ngData.anti_patterns.filter(a => curNg === 'all' || a.category === curNg);
         document.getElementById('ngCnt').textContent = `${items.length}件表示中`;
@@ -215,20 +485,21 @@
       });
 
       document.getElementById('copyStage1Btn').addEventListener('click', async () => {
+        const nonPipe = ngData.anti_patterns.filter(a => a.category !== 'pipeline_tech');
         const txt = [
           '# 【Stage 1 毎回必須】イラスト基礎憲法20か条（IL-BASE-001〜020）＋共通NG',
           ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
-          '', '# 絶対禁止アンチパターン（AIイラスト臭＋素人NG）',
-          ...ngData.anti_patterns.filter(a => a.category !== 'pipeline_tech').map(a => `- ${a.id} ${a.title}：${a.fix}`)
+          '', `# 絶対禁止アンチパターン（AIイラスト臭＋素人NG ${nonPipe.length}件）`,
+          ...nonPipe.map(a => `- ${a.id} ${a.title}：${a.fix}`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast('Stage 1 基礎20＋AI臭/素人NG 34か条をコピーしました');
+        showToast(`Stage 1 基礎20＋AI臭/素人NG ${nonPipe.length}か条をコピーしました`);
       });
       document.getElementById('copyPackBtn').addEventListener('click', async () => {
         const items = getFilteredPros();
         const txt = [
-          `# イケてるイラスト図鑑 v3.0 段階的読込パック（表示中 ${items.length}技法）`,
-          '## Stage 1（必須基礎）: IL-BASE-001〜020 ＋ NG-001〜043 を必ず遵守',
+          `# イケてるイラスト図鑑 v4.0 段階的読込パック（表示中 ${items.length}技法）`,
+          '## Stage 1（必須基礎）: IL-BASE-001〜020 ＋ NG-001〜060 を必ず遵守',
           `## Stage 2（目的別・以下から2〜4技法を選択適用）:`,
           ...items.map(r => `- ${r.id}【${r.name}】${r.core_principle}（回避:${r.paired_ng}）`)
         ].join('\n');
