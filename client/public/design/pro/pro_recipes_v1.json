@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.1",
-  "dataset": "ikede_pro_dissection_v1",
+  "schema_version": "2.0",
+  "dataset": "ikede_pro_dissection_v2_multidomain",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
-  "status": "experimental_v1_1_ready_for_blind_ab",
-  "note": "Codex独立検収（P1-01〜03）の全件修正反映版。ジャンプ率の分母種別分離・原画PNG/CSS実測値と制作推奨範囲の明確分離・全12件の必須6軸解剖＋仮説明示を完備。確定技法（DT-001〜003）とは分離維持。",
+  "status": "experimental_v2_multidomain_live",
+  "note": "Wave 1（Web/LP 12件）＋ Wave 2（UI 3件・YouTubeサムネ 3件・バナー 3件・ポスター 1件＝計22件）の実測・6軸視覚解剖から抽出した多領域プロトップ水準レシピ集（DT-PRO-001〜014 / DAP-001〜015）。確定技法（DT-001〜003）とは分離維持しつつ本番 /design/pro/ へ継続反映。",
   "pro_recipes": [
     {
       "id": "DT-PRO-001",
@@ -13,7 +13,10 @@
       "category": "typography_sculpture",
       "score_lift_hypothesis": "65 -> 95（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-001",
-      "evidence_cases": ["PRO-WEB-007", "PRO-WEB-011"],
+      "evidence_cases": [
+        "PRO-WEB-007",
+        "PRO-WEB-011"
+      ],
       "core_principle": "見出し文字を『読む情報』ではなく『画面を支配する建築的造形』として扱う。字間を詰め（-0.025em〜-0.04em）、行間を0.90〜1.10まで圧縮して塊感を出し、周囲に大きな沈黙余白と対角の極小アンカーを組み合わせて非対称均衡を作る。",
       "parameters": {
         "measured_evidence": {
@@ -36,7 +39,13 @@
           "accent_restraint": "有彩色は1色のみ＋対角の極小アンカー（単一ドット等）で非対称均衡を取る"
         }
       },
-      "transferable_domains": ["LP_FV", "Poster_KV", "Portfolio", "Slide_Title", "Video_Title_Card"]
+      "transferable_domains": [
+        "LP_FV",
+        "Poster_KV",
+        "Portfolio",
+        "Slide_Title",
+        "Video_Title_Card"
+      ]
     },
     {
       "id": "DT-PRO-002",
@@ -44,7 +53,10 @@
       "category": "art_direction_subversion",
       "score_lift_hypothesis": "65 -> 95（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-002",
-      "evidence_cases": ["PRO-WEB-006", "PRO-WEB-010"],
+      "evidence_cases": [
+        "PRO-WEB-006",
+        "PRO-WEB-010"
+      ],
       "core_principle": "業種のステレオタイプ装飾（例：園＝パステル虹・丸文字・波線）を意図的に捨て、非対称エディトリアル分割＋写真と調和する落ち着いた単色見出し＋縦書き細罫線や紙質感など『1点だけの物理的シグネチャ』で品格と独自性を両立する。",
       "parameters": {
         "measured_evidence": {
@@ -64,7 +76,13 @@
           "nav_restraint": "枠・影・アイコンを廃したタイポのみの補助導線"
         }
       },
-      "transferable_domains": ["Brand_LP", "Poster_KV", "Recruit_Site", "Brochure", "Editorial_Banner"]
+      "transferable_domains": [
+        "Brand_LP",
+        "Poster_KV",
+        "Recruit_Site",
+        "Brochure",
+        "Editorial_Banner"
+      ]
     },
     {
       "id": "DT-PRO-003",
@@ -72,7 +90,9 @@
       "category": "layout_and_hierarchy",
       "score_lift_hypothesis": "70 -> 96（未実測・最優先ブラインド比較対象）",
       "paired_anti_pattern": "DAP-003",
-      "evidence_cases": ["PRO-WEB-002"],
+      "evidence_cases": [
+        "PRO-WEB-002"
+      ],
       "core_principle": "上部ナビバーを撤去して下部1pxヘアライン＋等幅マイクロフッターへ移し、画面全体を非対称2枚ベントーに集約。主文と副文を『同一フォントサイズ・同一ウェイト』のまま文字色の透明度（1.0 vs 0.62）だけで階層化することで静謐な洗練を生む。",
       "parameters": {
         "measured_evidence": {
@@ -89,7 +109,12 @@
           "japanese_footer_min": "日本語の極小フッターリンクは最小 13〜14px・コントラスト比 4.5:1以上（alpha 0.78+）を下限とする（Tracelet比較01で補助リンクOCR 19/25→9/25低下を観測）"
         }
       },
-      "transferable_domains": ["Tech_Product_FV", "Pitch_Slide", "SaaS_Launch", "UI_Dashboard"]
+      "transferable_domains": [
+        "Tech_Product_FV",
+        "Pitch_Slide",
+        "SaaS_Launch",
+        "UI_Dashboard"
+      ]
     },
     {
       "id": "DT-PRO-004",
@@ -97,7 +122,9 @@
       "category": "surface_and_contrast",
       "score_lift_hypothesis": "70 -> 96（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-004",
-      "evidence_cases": ["PRO-WEB-012"],
+      "evidence_cases": [
+        "PRO-WEB-012"
+      ],
       "core_principle": "テック/AI系でありがちな暗黒＋紫青グラデを捨て、白枠インセットの内側に『思想を視覚化した固有テクスチャ（ディザー/ドット山脈）』を敷く。見出しは背景全体を暗くせず、行幅に密着した高彩度ハイライト帯で包むことで100%の視認性と記憶定着を両立する。",
       "parameters": {
         "measured_evidence": {
@@ -113,7 +140,13 @@
           "headline_band": "行幅密着の高彩度1色帯＋白文字（背景全体の暗幕化を避ける）"
         }
       },
-      "transferable_domains": ["AI_SaaS_LP", "YouTube_Thumbnail", "Web_Banner", "Video_Telop", "Keynote_Slide"]
+      "transferable_domains": [
+        "AI_SaaS_LP",
+        "YouTube_Thumbnail",
+        "Web_Banner",
+        "Video_Telop",
+        "Keynote_Slide"
+      ]
     },
     {
       "id": "DT-PRO-005",
@@ -121,7 +154,9 @@
       "category": "product_showcase",
       "score_lift_hypothesis": "65 -> 92（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-005",
-      "evidence_cases": ["PRO-WEB-001"],
+      "evidence_cases": [
+        "PRO-WEB-001"
+      ],
       "core_principle": "製品UIを単体モックアップ枠に閉じ込めず、複数画面（スマホ＋管理画面）を縦方向にずらして画面上下端へ意図的に断ち切る。背景は純白ではなく極淡ティント＋見出し背後の柔らかい暖色光で温度感を調整する。",
       "parameters": {
         "measured_evidence": {
@@ -138,7 +173,12 @@
           "ui_stagger_bleed": "複数UIをY軸オフセットして画面端へ断ち切り、CTAは矢印の代わりに極小ドット（●）を活用"
         }
       },
-      "transferable_domains": ["B2B_SaaS_LP", "App_Promo_Banner", "Product_Deck", "Service_PV"]
+      "transferable_domains": [
+        "B2B_SaaS_LP",
+        "App_Promo_Banner",
+        "Product_Deck",
+        "Service_PV"
+      ]
     },
     {
       "id": "DT-PRO-006",
@@ -146,7 +186,10 @@
       "category": "high_density_architecture",
       "score_lift_hypothesis": "60 -> 90（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-006",
-      "evidence_cases": ["PRO-WEB-004", "PRO-WEB-008"],
+      "evidence_cases": [
+        "PRO-WEB-004",
+        "PRO-WEB-008"
+      ],
       "core_principle": "必須リンクが多い大学・B2B案件では、全リンクを枠付きカードに散らさず、(A) 副次リンク9件を1つの濃いブランド色面ブロック＋白細罫線へ封じ込めするか、(B) FV下端に半透明検索ドック1塊として統合し、上段の余白を守り抜く。",
       "parameters": {
         "measured_evidence": {
@@ -163,7 +206,12 @@
           "secondary_containment": "副次リンク群は単一ブランド濃色面＋1px白罫線に封じ込め、主要導線は無枠無影の極淡グレー面で差別化"
         }
       },
-      "transferable_domains": ["Corporate_Top", "University_Institutional", "Complex_B2B_LP", "Portal_UI"]
+      "transferable_domains": [
+        "Corporate_Top",
+        "University_Institutional",
+        "Complex_B2B_LP",
+        "Portal_UI"
+      ]
     },
     {
       "id": "DT-PRO-007",
@@ -171,7 +219,9 @@
       "category": "micro_craft_precision",
       "score_lift_hypothesis": "70 -> 94（未実測・ブラインド比較で検証対象）",
       "paired_anti_pattern": "DAP-007",
-      "evidence_cases": ["PRO-WEB-009"],
+      "evidence_cases": [
+        "PRO-WEB-009"
+      ],
       "core_principle": "複数写真を16:9に強制統一せず元比率のまま自由配置し、各素材の左上（寸法）・左下（通し番号）・右下（VIEW）へ等幅フォントの極小メタデータを定位置固定することで、雑多さを『美術館アーカイブの精密さ』へ反転させる。",
       "parameters": {
         "measured_evidence": {
@@ -187,7 +237,217 @@
           "aspect_preservation": "縦長・横長・正方形を混在させてリズムを残す"
         }
       },
-      "transferable_domains": ["Archive_Gallery", "Exhibition_Poster", "Lookbook", "MV_Art_Direction"]
+      "transferable_domains": [
+        "Archive_Gallery",
+        "Exhibition_Poster",
+        "Lookbook",
+        "MV_Art_Direction"
+      ]
+    },
+    {
+      "id": "DT-PRO-008",
+      "name": "1px低透過ボーダー階層と無彩色ダークサーフェス設計",
+      "category": "ui_product",
+      "score_lift_hypothesis": "70 -> 96（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-009",
+      "evidence_cases": [
+        "PRO-UI-001"
+      ],
+      "core_principle": "ダークUIで派手なネオン光彩や濃い影を使わず、黒〜濃灰の2〜3段の微小明度差（#08090A→#111214→#1A1B1E）と1px極薄白線（alpha 0.08〜0.12）だけで精密な奥行きを彫り出す。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-001": {
+            "h1_css": "44px Inter Variable / weight 590 / ls -0.44px (-0.01em) / lh 44px (1.00)",
+            "luminance_png": "平均輝度 37.7/255・p95-p05輝度幅 246.1（極暗面×純白文字の鋭いコントラスト）"
+          }
+        },
+        "recommended_proposal": {
+          "surface_steps": "#08090A（基底）→ #111214（面1）→ #1A1B1E（面2）の3段＋1px rgba(255,255,255,0.10)線",
+          "display_type": "weight 550〜600 / ls -0.01〜-0.02em / lh 1.00〜1.08"
+        }
+      },
+      "transferable_domains": [
+        "UI_Dashboard",
+        "Tech_Product_FV",
+        "SaaS_Launch"
+      ]
+    },
+    {
+      "id": "DT-PRO-009",
+      "name": "極薄建築グリッド×質感斜線リボン＋ライトウェイト大見出し",
+      "category": "ui_product",
+      "score_lift_hypothesis": "70 -> 96（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-010",
+      "evidence_cases": [
+        "PRO-UI-002",
+        "PRO-UI-003"
+      ],
+      "core_principle": "画面全高を貫く極薄の縦ガイド線（alpha 0.05前後）で建築的な精密感を敷きつつ、ライトウェイト大見出し（weight 300）または粒状ノイズを帯びた斜線ライトビームを1撃だけ走らせて『静×動』の緊張感を作る。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-UI-003": {
+            "h1_css": "44px sohne-var / weight 300 / ls -0.88px (-0.02em) / lh 50.6px (1.15)（日本語・前段黒×後段淡色で階層分離）",
+            "luminance_png": "平均輝度 226.9/255（高明度白空間＋右斜め鮮色リボン）"
+          },
+          "PRO-UI-002": {
+            "h1_css": "64px Inter / weight 600 / ls -1.28px (-0.02em) / lh 64px (1.00)",
+            "bg_and_beam_png": "基底 rgb(7,8,10) 上に粒状ディザーを帯びた斜めクリムゾン光線（#D02040系）"
+          }
+        },
+        "recommended_proposal": {
+          "guide_grid": "背景に 1px rgba(0,0,0,0.05) の縦ガイド線を4〜5本通す",
+          "diagonal_accent": "ぼかし円ではなく『粒状ノイズ入り斜線』または『シルク調リボン』を1方向だけ通す"
+        }
+      },
+      "transferable_domains": [
+        "UI_Dashboard",
+        "LP_FV",
+        "Tech_Product_FV",
+        "Slide_Title"
+      ]
+    },
+    {
+      "id": "DT-PRO-010",
+      "name": "極限3要素・超大文字1行＋極端スケール対比（サムネ黄金比）",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "60 -> 95（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-011",
+      "evidence_cases": [
+        "PRO-THM-001",
+        "PRO-THM-003"
+      ],
+      "core_principle": "1280×720サムネイルの要素数を『最大3点（超短文1〜2語＋巨大主役＋極小対比物 or 1アイコン）』に強制制限する。20:1の極端なサイズ対比と高輝度差（幅235超）でスマホ160px一覧でも0.2秒で物語を伝える。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-THM-001": {
+            "size_png": "1280x720 / 平均輝度 38.2・輝度幅 235.6（極暗背景×全幅白文字『JEMEDZA VIRUS』＋巨大怪物×極小棒人間）"
+          },
+          "PRO-THM-003": {
+            "size_png": "1280x720 / 平均輝度 51.0（暗灰地に2語『ANTHROPIC / RATTLE』＋右1イラスト＋左下シリーズ印）"
+          }
+        },
+        "recommended_proposal": {
+          "element_cap": "要素は最大3点・文字は2〜6文字（英語1〜2語）に厳格制限",
+          "scale_contrast": "主役と対比物の面積比を10:1〜20:1まで極端に振り切る"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Title_Card",
+        "Web_Banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-011",
+      "name": "文字ゼロ・中央1点シネマティック孤立構図（タイトル分業サムネ）",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "65 -> 92（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-012",
+      "evidence_cases": [
+        "PRO-THM-002"
+      ],
+      "core_principle": "サムネイルに文字を1文字も置かず、強烈な実写被写体を中央縦枠へ孤立させて左右を暗く落とす。好奇心のフックを『YouTubeタイトル側』へ完全分業することで、派手な文字サムネ群の中で逆に異質なドキュメンタリー感で視線を奪う。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-THM-002": {
+            "size_png": "1280x720 / 文字要素 0 / 中央縦写真＋左右暗化ブラー帯 / 平均輝度 62.8・輝度幅 165.6"
+          }
+        },
+        "recommended_proposal": {
+          "text_zero_rule": "タイトルに強い疑問文がある解説・ドキュメンタリー系ではサムネ文字0を選択肢にする",
+          "center_isolation": "左右30%ずつを暗く落とし、中央40%の実写被写体へ視線を強制収束"
+        }
+      },
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Editorial_Banner",
+        "Video_KV"
+      ]
+    },
+    {
+      "id": "DT-PRO-012",
+      "name": "小型バナーの『商品同色建築背景×補色1撃タイポ』",
+      "category": "banner",
+      "score_lift_hypothesis": "60 -> 92（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-013",
+      "evidence_cases": [
+        "PRO-BNR-001"
+      ],
+      "core_principle": "300×250の極小バナーで白背景に商品を切り抜き貼りするのをやめ、商品の象徴色（例：黄 #F0D020）で背景全体を建築的な陰影付きで統一し、主見出し1行だけを補色（コバルトブルー）で打ち抜くことで視認性とブランド記憶を最大化する。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-BNR-001": {
+            "size_png": "300x250 / 主要色 #F0D020系（背景〜ボトル蓋まで統一）・輝度幅 189.2 / 補色青タイトル＋黒2行コピーのみ"
+          }
+        },
+        "recommended_proposal": {
+          "monochrome_stage": "商品象徴色で背景を染めつつ、2〜3段の柔らかい建築影で奥行きを作る",
+          "complementary_punch": "主タイトル1行のみ明確な補色、補足コピーは黒で短く2行以内"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "EC_Thumbnail",
+        "Poster_KV"
+      ]
+    },
+    {
+      "id": "DT-PRO-013",
+      "name": "高密度商用バナーの『2ゾーン分割 / 3層Z型アンカー』設計",
+      "category": "banner",
+      "score_lift_hypothesis": "60 -> 90（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-014",
+      "evidence_cases": [
+        "PRO-BNR-002",
+        "PRO-BNR-003"
+      ],
+      "core_principle": "会期・会場・ロゴ・特典・CTAのすべてが必須な商用バナーでは、(A) 上部25%白ロゴ帯×下部75%濃色情報面の完全2ゾーン分割、または(B) 上端斜め期限リボン＋中央商品＋下端全幅原色CTA帯の3層アンカーで視線迷子をゼロにする。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-BNR-002": {
+            "size_png": "600x500 / 平均輝度 96.3・輝度幅 219.8 / 上端斜め2色リボン＋右端縦ロゴ＋下端全幅赤CTA帯(#D00020系)"
+          },
+          "PRO-BNR-003": {
+            "size_png": "300x250 / 上25%純白ロゴ帯×下75%濃紺(#002040系) / 輝度幅 237.2 / 黄見出し＋アイコン揃い日時＋銀ピルCTA"
+          }
+        },
+        "recommended_proposal": {
+          "zone_split": "ロゴ・日時・CTAの3役割が混ざる案件は、上帯（ロゴ）と下帯（CTA）を明確な面で固定する"
+        }
+      },
+      "transferable_domains": [
+        "Web_Banner",
+        "Event_Flyer",
+        "Promo_LP"
+      ]
+    },
+    {
+      "id": "DT-PRO-014",
+      "name": "斜め断層スライス＆異素材テクスチャ衝突（アートディレクション）",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "70 -> 96（未実測・ブラインド比較対象）",
+      "paired_anti_pattern": "DAP-015",
+      "evidence_cases": [
+        "PRO-PST-002"
+      ],
+      "core_principle": "ポスターやKVを水平・垂直の四角だけで割るのをやめ、約60〜65°の平行な斜め断層で画面を横断スライスし、立体的な毛足・布質感とフラットなスイス・タイポグリッドを1画面内で衝突させる。",
+      "parameters": {
+        "measured_evidence": {
+          "PRO-PST-002": {
+            "size_png": "424x606 (aspect 0.70) / 平行斜め断層スライスによる立体マテリアル×タイポグリッド×モノクロ歪み文字の3層衝突"
+          }
+        },
+        "recommended_proposal": {
+          "diagonal_slice": "60〜65°の平行斜めラインで背景と主ビジュアルを貫通分割",
+          "material_collision": "物理的触覚素材（布・紙・3D）×フラットな幾何タイポを隣接させる"
+        }
+      },
+      "transferable_domains": [
+        "Poster_KV",
+        "Exhibition_Poster",
+        "MV_Art_Direction",
+        "Album_Cover"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -238,6 +498,48 @@
       "name": "実写スペキュラハイライト上の白本文直置き（トップ実例からの反面教師）",
       "symptom": "PRO-WEB-005（Palé Hall）の実写でも発生した通り、暗い写真であってもテーブル反射などの局所的な白飛びスポットに白本文が跨ると文字が欠損する（欠損文字数は未実測）。",
       "fix_recipe": "DT-003（既存確定技法：局所スクリム）または文字領域の配置回避"
+    },
+    {
+      "id": "DAP-009",
+      "name": "ダークUIの過度なネオングロー＆太枠カード病",
+      "symptom": "黒背景にシアン/紫の派手な発光シャドウと2px以上の枠線を多用し、ゲーム画面や素人風ダッシュボードになる。",
+      "fix_recipe": "DT-PRO-008"
+    },
+    {
+      "id": "DAP-010",
+      "name": "のっぺり単調ウェイト＆安易なぼかし円背景病",
+      "symptom": "全見出しをBold一択・背景を安易なradial-gradientぼかし円にしてしまい、建築的な緊張感や質感が出ない。",
+      "fix_recipe": "DT-PRO-009"
+    },
+    {
+      "id": "DAP-011",
+      "name": "YouTubeサムネの情報過積載・袋文字15文字以上病",
+      "symptom": "1280×720に説明文・複数顔写真・バッジ・矢印を詰め込み、スマホ縮小(160px)で何が主役か一瞬で読めない。",
+      "fix_recipe": "DT-PRO-010"
+    },
+    {
+      "id": "DAP-012",
+      "name": "動画タイトルと同じ文言のサムネ重複焼き込み病",
+      "symptom": "YouTubeタイトルと一言一句同じ長文をサムネにも載せてしまい、視覚的フックと好奇心の余白を殺す。",
+      "fix_recipe": "DT-PRO-011"
+    },
+    {
+      "id": "DAP-013",
+      "name": "小型バナーの白背景切り抜き貼り＋多色散乱病",
+      "symptom": "300×250の白地に商品をただ並べ、赤・青・黄・緑の装飾を散らして安っぽいチラシ化する。",
+      "fix_recipe": "DT-PRO-012"
+    },
+    {
+      "id": "DAP-014",
+      "name": "高密度商用バナーのCTA埋没・ロゴ領域混線病",
+      "symptom": "情報が多いバナーでロゴ・見出し・日時・ボタンが同じ視覚強度で競合し、クリック先が埋もれる。",
+      "fix_recipe": "DT-PRO-013"
+    },
+    {
+      "id": "DAP-015",
+      "name": "ポスターの水平垂直お行儀分割・単一質感のっぺり病",
+      "symptom": "上写真・下文字の均等2分割＋デジタルベタ塗りだけで終わり、アートディレクションの記憶フックが残らない。",
+      "fix_recipe": "DT-PRO-014"
     }
   ],
   "dissected_cases": [
@@ -252,10 +554,41 @@
         "viewport": "1440x900",
         "bg_color_css": "#F0F5FB",
         "primary_text_color_css": "#000000",
-        "accent_colors_q16": ["#f0f0f0", "#f0f0c0", "#f0e090", "#e0f0f0"],
-        "display_font": {"family": "TsukuARdGothicStd-B", "size_px": 64, "weight": "400", "letter_spacing": "normal", "line_height": "76.8px (1.20)", "pos": [108, 168]},
-        "secondary_visible": {"role": "subhead", "family": "TsukuARdGothicStd-B", "size_px": 24, "pos": [108, 346]},
-        "nav_visible": {"role": "nav", "family": "TazuganeInfoStdN-Regular", "size_px": 16, "pos": [685, 30]},
+        "accent_colors_q16": [
+          "#f0f0f0",
+          "#f0f0c0",
+          "#f0e090",
+          "#e0f0f0"
+        ],
+        "display_font": {
+          "family": "TsukuARdGothicStd-B",
+          "size_px": 64,
+          "weight": "400",
+          "letter_spacing": "normal",
+          "line_height": "76.8px (1.20)",
+          "pos": [
+            108,
+            168
+          ]
+        },
+        "secondary_visible": {
+          "role": "subhead",
+          "family": "TsukuARdGothicStd-B",
+          "size_px": 24,
+          "pos": [
+            108,
+            346
+          ]
+        },
+        "nav_visible": {
+          "role": "nav",
+          "family": "TazuganeInfoStdN-Regular",
+          "size_px": 16,
+          "pos": [
+            685,
+            30
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "FV内に本文段落がなく、可視最小テキストはナビ(16px)とサブコピー(24px)",
         "jump_ratio_vs_secondary_visible": 2.67,
@@ -274,9 +607,18 @@
         "ai_default_failure": "純白背景の左に40pxゴシック、右に角丸影付き1枚だけのPCモックアップを中央収まりで配置し、下に3列アイコンカードを並べる（仮説）。",
         "pro_critical_diff": "極淡ティント背景＋複数UIの縦ずらし上下断ち切り＋丸ゴ見出しと情報ゴシックの異書体ペアリング。"
       },
-      "extracted_recipe_ids": ["DT-PRO-005"],
-      "anti_pattern_ids": ["DAP-005"],
-      "transferable_domains": ["B2B_SaaS_LP", "App_Promo_Banner", "Product_Deck", "Service_PV"]
+      "extracted_recipe_ids": [
+        "DT-PRO-005"
+      ],
+      "anti_pattern_ids": [
+        "DAP-005"
+      ],
+      "transferable_domains": [
+        "B2B_SaaS_LP",
+        "App_Promo_Banner",
+        "Product_Deck",
+        "Service_PV"
+      ]
     },
     {
       "case_id": "PRO-WEB-002",
@@ -289,9 +631,33 @@
         "viewport": "1440x900",
         "bg_color_css": "#F5F5F4",
         "primary_text_color_css": "#181D16",
-        "accent_colors_q16": ["#f0f0f0", "#a0a0f0", "#90a0f0", "#b0a0e0"],
-        "display_font": {"family": "Suisse Intl", "size_px": 29.7, "weight": "500", "letter_spacing": "-0.593px (-0.02em)", "line_height": "34.1px (1.15)", "pos": [96, 372]},
-        "secondary_visible": {"role": "subhead_same_size_opacity", "family": "Suisse Intl", "size_px": 29.7, "alpha": 0.62, "pos": [96, 404]},
+        "accent_colors_q16": [
+          "#f0f0f0",
+          "#a0a0f0",
+          "#90a0f0",
+          "#b0a0e0"
+        ],
+        "display_font": {
+          "family": "Suisse Intl",
+          "size_px": 29.7,
+          "weight": "500",
+          "letter_spacing": "-0.593px (-0.02em)",
+          "line_height": "34.1px (1.15)",
+          "pos": [
+            96,
+            372
+          ]
+        },
+        "secondary_visible": {
+          "role": "subhead_same_size_opacity",
+          "family": "Suisse Intl",
+          "size_px": 29.7,
+          "alpha": 0.62,
+          "pos": [
+            96,
+            404
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "FV内に本文段落なし。主文と副文は同級数29.7pxで透明度差(1.0 vs 0.62)による階層化",
         "jump_ratio_vs_secondary_visible": 1.0,
@@ -310,9 +676,18 @@
         "ai_default_failure": "上部にロゴ＋6リンク＋Sign upボタンのヘッダーを置き、中央に大見出し＋小さなグレー説明文＋2ボタンを縦積みする（仮説）。",
         "pro_critical_diff": "上部ナビ全廃の60:40ベントー化＋サイズ差ではなく透明度差(1.0 vs 0.62)で切る静謐なタイポ階層。"
       },
-      "extracted_recipe_ids": ["DT-PRO-003"],
-      "anti_pattern_ids": ["DAP-003"],
-      "transferable_domains": ["Tech_Product_FV", "Pitch_Slide", "SaaS_Launch", "UI_Dashboard"]
+      "extracted_recipe_ids": [
+        "DT-PRO-003"
+      ],
+      "anti_pattern_ids": [
+        "DAP-003"
+      ],
+      "transferable_domains": [
+        "Tech_Product_FV",
+        "Pitch_Slide",
+        "SaaS_Launch",
+        "UI_Dashboard"
+      ]
     },
     {
       "case_id": "PRO-WEB-003",
@@ -325,7 +700,12 @@
         "viewport": "1440x900",
         "bg_color_css": "transparent (canvas/image)",
         "primary_text_color_css": "#000000",
-        "accent_colors_q16": ["#e0d0a0", "#f0e0b0", "#e0d0b0", "#d0c090"],
+        "accent_colors_q16": [
+          "#e0d0a0",
+          "#f0e0b0",
+          "#e0d0b0",
+          "#d0c090"
+        ],
         "display_font": null,
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "FVの見出し・ロゴは全て画像/Canvas描画でDOMテキスト候補なし"
@@ -345,7 +725,11 @@
       },
       "extracted_recipe_ids": [],
       "anti_pattern_ids": [],
-      "transferable_domains": ["Poster_KV", "Entertainment_LP", "MV_Art_Direction"]
+      "transferable_domains": [
+        "Poster_KV",
+        "Entertainment_LP",
+        "MV_Art_Direction"
+      ]
     },
     {
       "case_id": "PRO-WEB-004",
@@ -358,9 +742,27 @@
         "viewport": "1440x900",
         "bg_color_css": "transparent (visual white)",
         "primary_text_color_css": "#201F25",
-        "accent_colors_png": {"secondary_block": "#453288", "primary_cards": "#F2F0EE"},
-        "display_font": {"family": "Outfit, Zen Kaku Gothic New", "size_px": 18, "weight": "400", "letter_spacing": "0.9px", "line_height": "27px", "note": "主見出し『前へ』は画像/SVGのためDOM最大文字は主要カード見出し18px"},
-        "secondary_visible": {"role": "lead_body", "family": "Outfit, Zen Kaku Gothic New", "size_px": 16, "pos": [115, 312]},
+        "accent_colors_png": {
+          "secondary_block": "#453288",
+          "primary_cards": "#F2F0EE"
+        },
+        "display_font": {
+          "family": "Outfit, Zen Kaku Gothic New",
+          "size_px": 18,
+          "weight": "400",
+          "letter_spacing": "0.9px",
+          "line_height": "27px",
+          "note": "主見出し『前へ』は画像/SVGのためDOM最大文字は主要カード見出し18px"
+        },
+        "secondary_visible": {
+          "role": "lead_body",
+          "family": "Outfit, Zen Kaku Gothic New",
+          "size_px": 16,
+          "pos": [
+            115,
+            312
+          ]
+        },
         "jump_ratio_vs_visible_body": 1.12,
         "jump_ratio_visible_body_null_reason": null,
         "jump_ratio_note": "DOM上のカード見出し18px対リード文16pxの比。視覚上の主見出し『前へ』は画像のため除外"
@@ -378,9 +780,18 @@
         "ai_default_failure": "13個以上の必須リンクをすべて枠線＋影＋アイコン付きの均等カードにして画面を格子ノイズで埋める（仮説）。",
         "pro_critical_diff": "副次9リンクを単一ブランド色面(#453288)へ完全封じ込めし、主要4導線は無枠無影(#F2F0EE)＋↗のみで差別化する2層設計。"
       },
-      "extracted_recipe_ids": ["DT-PRO-006"],
-      "anti_pattern_ids": ["DAP-006"],
-      "transferable_domains": ["Corporate_Top", "University_Institutional", "Complex_B2B_LP", "Portal_UI"]
+      "extracted_recipe_ids": [
+        "DT-PRO-006"
+      ],
+      "anti_pattern_ids": [
+        "DAP-006"
+      ],
+      "transferable_domains": [
+        "Corporate_Top",
+        "University_Institutional",
+        "Complex_B2B_LP",
+        "Portal_UI"
+      ]
     },
     {
       "case_id": "PRO-WEB-005",
@@ -393,9 +804,30 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#000000",
-        "accent_colors_q16": ["#000000", "#100000", "#f0f0f0", "#101000"],
-        "display_font": {"family": "Dia, sans-serif", "size_px": 24, "weight": "700", "pos": [600, 113]},
-        "nav_visible": {"role": "nav", "family": "Saol Text, serif", "size_px": 16, "pos": [0, 0]},
+        "accent_colors_q16": [
+          "#000000",
+          "#100000",
+          "#f0f0f0",
+          "#101000"
+        ],
+        "display_font": {
+          "family": "Dia, sans-serif",
+          "size_px": 24,
+          "weight": "700",
+          "pos": [
+            600,
+            113
+          ]
+        },
+        "nav_visible": {
+          "role": "nav",
+          "family": "Saol Text, serif",
+          "size_px": 16,
+          "pos": [
+            0,
+            0
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "下部白セリフ本文はv1ダンプで親要素扱いとなり単独取得未了（ナビ比は1.50x）",
         "jump_ratio_vs_nav_visible": 1.5
@@ -414,8 +846,14 @@
         "pro_critical_diff": "段落先頭インライン『EXPLORE』とローキー写真全面主義。一方でテーブル反射の白飛び上に白文字が跨る欠陥(DAP-008)は反面教師としてDT-003局所スクリムが必要。"
       },
       "extracted_recipe_ids": [],
-      "anti_pattern_ids": ["DAP-008"],
-      "transferable_domains": ["Luxury_LP", "Hospitality_KV", "Editorial_Banner"]
+      "anti_pattern_ids": [
+        "DAP-008"
+      ],
+      "transferable_domains": [
+        "Luxury_LP",
+        "Hospitality_KV",
+        "Editorial_Banner"
+      ]
     },
     {
       "case_id": "PRO-WEB-006",
@@ -428,7 +866,18 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#424242",
-        "display_font": {"family": "YuMincho +36p Kana", "size_px": 39, "weight": "600", "letter_spacing": "normal", "line_height": "59px (1.51)", "color": "#0C5900", "pos": [51, 252]},
+        "display_font": {
+          "family": "YuMincho +36p Kana",
+          "size_px": 39,
+          "weight": "600",
+          "letter_spacing": "normal",
+          "line_height": "59px (1.51)",
+          "color": "#0C5900",
+          "pos": [
+            51,
+            252
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "v1撮影ではx=1527の画面外ナビ(16px)を誤取得したため再計測までnull固定（見出し39pxのみ確定）"
       },
@@ -445,9 +894,18 @@
         "ai_default_failure": "クリーム色背景に丸ゴシック、虹色アイコン、波型SVG区切り、角丸写真枠を並べるステレオタイプ園サイトになる（仮説）。",
         "pro_critical_diff": "業界クリシェを完全反転させた35:65エディトリアル分割＋明朝体＋無枠左下2列タイポナビ。"
       },
-      "extracted_recipe_ids": ["DT-PRO-002"],
-      "anti_pattern_ids": ["DAP-002"],
-      "transferable_domains": ["Brand_LP", "Poster_KV", "Recruit_Site", "Brochure"]
+      "extracted_recipe_ids": [
+        "DT-PRO-002"
+      ],
+      "anti_pattern_ids": [
+        "DAP-002"
+      ],
+      "transferable_domains": [
+        "Brand_LP",
+        "Poster_KV",
+        "Recruit_Site",
+        "Brochure"
+      ]
     },
     {
       "case_id": "PRO-WEB-007",
@@ -460,8 +918,28 @@
         "viewport": "1440x900",
         "bg_color_css": "#F3F3F3",
         "primary_text_color_css": "#000000",
-        "display_font": {"family": "Mabry_Custom", "size_px": 100.8, "weight": "400", "letter_spacing": "-4.032px (-0.04em)", "line_height": "90.72px (0.90)", "color": "#FF3300", "pos": [14, 14]},
-        "secondary_visible": {"role": "category_nav", "family": "Mabry_Custom", "size_px": 36, "letter_spacing": "-0.72px", "pos": [14, 613]},
+        "display_font": {
+          "family": "Mabry_Custom",
+          "size_px": 100.8,
+          "weight": "400",
+          "letter_spacing": "-4.032px (-0.04em)",
+          "line_height": "90.72px (0.90)",
+          "color": "#FF3300",
+          "pos": [
+            14,
+            14
+          ]
+        },
+        "secondary_visible": {
+          "role": "category_nav",
+          "family": "Mabry_Custom",
+          "size_px": 36,
+          "letter_spacing": "-0.72px",
+          "pos": [
+            14,
+            613
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "FV内に本文段落なし（body CSS 16pxとの比6.30xは代用値のため可視本文比から除外）",
         "jump_ratio_vs_secondary_visible": 2.8,
@@ -481,9 +959,19 @@
         "ai_default_failure": "中央に48px黒文字の名前＋下に2行の自己紹介＋『View Work』ボタンを均等余白で配置する（仮説）。",
         "pro_critical_diff": "100.8px/-0.04em/lh0.90のタイポ造形化＋48%の意図的沈黙帯＋単色朱赤と右上ドット均衡。"
       },
-      "extracted_recipe_ids": ["DT-PRO-001"],
-      "anti_pattern_ids": ["DAP-001"],
-      "transferable_domains": ["LP_FV", "Poster_KV", "Portfolio", "Slide_Title", "Video_Title_Card"]
+      "extracted_recipe_ids": [
+        "DT-PRO-001"
+      ],
+      "anti_pattern_ids": [
+        "DAP-001"
+      ],
+      "transferable_domains": [
+        "LP_FV",
+        "Poster_KV",
+        "Portfolio",
+        "Slide_Title",
+        "Video_Title_Card"
+      ]
     },
     {
       "case_id": "PRO-WEB-008",
@@ -496,7 +984,16 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#00214B",
-        "display_font": {"family": "Noto Sans JP", "size_px": 28, "weight": "700", "pos": [509, 610], "note": "上段の主キャッチはCanvas/画像描画のためDOM最大は下段検索見出し28px"},
+        "display_font": {
+          "family": "Noto Sans JP",
+          "size_px": 28,
+          "weight": "700",
+          "pos": [
+            509,
+            610
+          ],
+          "note": "上段の主キャッチはCanvas/画像描画のためDOM最大は下段検索見出し28px"
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "v1撮影の20pxはヘッダー電話番号(0120-226-041)であり本文段落ではないためnull固定"
       },
@@ -513,9 +1010,17 @@
         "ai_default_failure": "商材数だけサービス紹介カードをFV直下に2段×4列で並べ、文字過多で見る気が失せる（仮説）。",
         "pro_critical_diff": "多商材導線をFV下端の単一フロスト検索＆課題タグドックへ集約し、上段の企業メッセージ余白を死守する情報設計。"
       },
-      "extracted_recipe_ids": ["DT-PRO-006"],
-      "anti_pattern_ids": ["DAP-006"],
-      "transferable_domains": ["Complex_B2B_LP", "Corporate_Top", "Portal_UI"]
+      "extracted_recipe_ids": [
+        "DT-PRO-006"
+      ],
+      "anti_pattern_ids": [
+        "DAP-006"
+      ],
+      "transferable_domains": [
+        "Complex_B2B_LP",
+        "Corporate_Top",
+        "Portal_UI"
+      ]
     },
     {
       "case_id": "PRO-WEB-009",
@@ -528,9 +1033,34 @@
         "viewport": "1440x900",
         "bg_color_css": "#FAFAFA",
         "primary_text_color_css": "#000000",
-        "display_font": {"family": "Gaegu", "size_px": 72, "weight": "600", "line_height": "72px (1.00)", "pos": [471, 414]},
-        "secondary_visible": {"role": "nav", "family": "Gaegu", "size_px": 24, "pos": [2, 434]},
-        "micro_ui_visible": {"role": "micro_ui", "family": "IBM Plex Mono", "size_px": 16, "pos": [8, 9]},
+        "display_font": {
+          "family": "Gaegu",
+          "size_px": 72,
+          "weight": "600",
+          "line_height": "72px (1.00)",
+          "pos": [
+            471,
+            414
+          ]
+        },
+        "secondary_visible": {
+          "role": "nav",
+          "family": "Gaegu",
+          "size_px": 24,
+          "pos": [
+            2,
+            434
+          ]
+        },
+        "micro_ui_visible": {
+          "role": "micro_ui",
+          "family": "IBM Plex Mono",
+          "size_px": 16,
+          "pos": [
+            8,
+            9
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "アーカイブギャラリーのため本文段落なし（可視ナビ24px比3.00x、等幅マイクロUI16px比4.50x）",
         "jump_ratio_vs_secondary_visible": 3.0,
@@ -549,9 +1079,18 @@
         "ai_default_failure": "全写真を16:9角丸カードへ強制クロップし、下にタイトルと2行説明文を付けた均等3列ギャラリーにする（仮説）。",
         "pro_critical_diff": "異比率写真の自由配置×全素材四隅の等幅メタデータ定位置固定＋手書き大見出しの中央貫通。"
       },
-      "extracted_recipe_ids": ["DT-PRO-007"],
-      "anti_pattern_ids": ["DAP-007"],
-      "transferable_domains": ["Archive_Gallery", "Exhibition_Poster", "Lookbook", "MV_Art_Direction"]
+      "extracted_recipe_ids": [
+        "DT-PRO-007"
+      ],
+      "anti_pattern_ids": [
+        "DAP-007"
+      ],
+      "transferable_domains": [
+        "Archive_Gallery",
+        "Exhibition_Poster",
+        "Lookbook",
+        "MV_Art_Direction"
+      ]
     },
     {
       "case_id": "PRO-WEB-010",
@@ -564,8 +1103,28 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#111111",
-        "display_font": {"family": "Zen Maru Gothic", "size_px": 32, "weight": "500", "letter_spacing": "3.84px (+0.12em)", "line_height": "48px", "writing_mode": "vertical-rl", "pos": [1284, 100]},
-        "nav_visible": {"role": "nav", "family": "Zen Maru Gothic", "size_px": 17, "letter_spacing": "1.36px", "pos": [0, 0]},
+        "display_font": {
+          "family": "Zen Maru Gothic",
+          "size_px": 32,
+          "weight": "500",
+          "letter_spacing": "3.84px (+0.12em)",
+          "line_height": "48px",
+          "writing_mode": "vertical-rl",
+          "pos": [
+            1284,
+            100
+          ]
+        },
+        "nav_visible": {
+          "role": "nav",
+          "family": "Zen Maru Gothic",
+          "size_px": 17,
+          "letter_spacing": "1.36px",
+          "pos": [
+            0,
+            0
+          ]
+        },
         "jump_ratio_vs_visible_body": null,
         "jump_ratio_visible_body_null_reason": "FV内に本文段落なし（可視ナビ17pxとの比は1.88x）",
         "jump_ratio_vs_nav_visible": 1.88
@@ -583,9 +1142,17 @@
         "ai_default_failure": "横書き中央コピー＋長方形の笑顔写真＋下に3列メリットアイコンを並べる定型NPOサイトになる（仮説）。",
         "pro_critical_diff": "縦書き細罫線タイポ＋手ちぎり紙質感の傾斜コラージュ＋実績数値とCTAの単一円形バッジ統合。"
       },
-      "extracted_recipe_ids": ["DT-PRO-002"],
-      "anti_pattern_ids": ["DAP-002"],
-      "transferable_domains": ["Brand_LP", "Poster_KV", "Editorial_Banner"]
+      "extracted_recipe_ids": [
+        "DT-PRO-002"
+      ],
+      "anti_pattern_ids": [
+        "DAP-002"
+      ],
+      "transferable_domains": [
+        "Brand_LP",
+        "Poster_KV",
+        "Editorial_Banner"
+      ]
     },
     {
       "case_id": "PRO-WEB-011",
@@ -598,8 +1165,24 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#000000",
-        "display_font": {"family": "FT Aktual", "size_px": 25, "weight": "700", "letter_spacing": "-0.625px (-0.025em)", "line_height": "40px", "note": "上端MCPモノグラムはSVG 1425x321px。DOM最大はナビ25px"},
-        "secondary_visible": {"role": "lead_strip", "family": "FT Aktual", "size_px": 16, "letter_spacing": "-0.4px", "pos": [0, 345]},
+        "display_font": {
+          "family": "FT Aktual",
+          "size_px": 25,
+          "weight": "700",
+          "letter_spacing": "-0.625px (-0.025em)",
+          "line_height": "40px",
+          "note": "上端MCPモノグラムはSVG 1425x321px。DOM最大はナビ25px"
+        },
+        "secondary_visible": {
+          "role": "lead_strip",
+          "family": "FT Aktual",
+          "size_px": 16,
+          "letter_spacing": "-0.4px",
+          "pos": [
+            0,
+            345
+          ]
+        },
         "jump_ratio_vs_visible_body": 1.56,
         "jump_ratio_visible_body_null_reason": null,
         "jump_ratio_note": "DOMナビ25px対リード帯16pxの比（視覚的主役は上端321px高のMCP SVGモノグラム）"
@@ -617,9 +1200,18 @@
         "ai_default_failure": "左上に小さなロゴを置き、下にフルスクリーン写真＋白文字見出し＋ボタンを重ねる量産ギャラリーサイトになる（仮説）。",
         "pro_critical_diff": "全幅321px巨大モノグラムの建築的占有＋無彩色スイス1px罫線ナビによる硬軟コントラスト。"
       },
-      "extracted_recipe_ids": ["DT-PRO-001"],
-      "anti_pattern_ids": ["DAP-001"],
-      "transferable_domains": ["Poster_KV", "LP_FV", "Editorial_Banner", "Slide_Title"]
+      "extracted_recipe_ids": [
+        "DT-PRO-001"
+      ],
+      "anti_pattern_ids": [
+        "DAP-001"
+      ],
+      "transferable_domains": [
+        "Poster_KV",
+        "LP_FV",
+        "Editorial_Banner",
+        "Slide_Title"
+      ]
     },
     {
       "case_id": "PRO-WEB-012",
@@ -632,9 +1224,32 @@
         "viewport": "1440x900",
         "bg_color_css": "#FFFFFF",
         "primary_text_color_css": "#000000",
-        "accent_colors_png": {"headline_band": "#FF4500"},
-        "display_font": {"family": "gtPlanar", "size_px": 45, "weight": "500", "letter_spacing": "-0.9px (-0.02em)", "line_height": "51.75px (1.15)", "pos": [443, 132]},
-        "secondary_visible": {"role": "subhead_body", "family": "plain", "size_px": 20, "weight": "500", "letter_spacing": "0.4px", "line_height": "24px", "pos": [495, 276]},
+        "accent_colors_png": {
+          "headline_band": "#FF4500"
+        },
+        "display_font": {
+          "family": "gtPlanar",
+          "size_px": 45,
+          "weight": "500",
+          "letter_spacing": "-0.9px (-0.02em)",
+          "line_height": "51.75px (1.15)",
+          "pos": [
+            443,
+            132
+          ]
+        },
+        "secondary_visible": {
+          "role": "subhead_body",
+          "family": "plain",
+          "size_px": 20,
+          "weight": "500",
+          "letter_spacing": "0.4px",
+          "line_height": "24px",
+          "pos": [
+            495,
+            276
+          ]
+        },
         "jump_ratio_vs_visible_body": 2.25,
         "jump_ratio_visible_body_null_reason": null
       },
@@ -651,9 +1266,444 @@
         "ai_default_failure": "黒背景(#0B0F19)に紫〜シアンぼかし光＋ガラス風ターミナル窓を中央に置く典型AI開発ツールLPになる（仮説）。",
         "pro_critical_diff": "白枠64pxインセット×思想固有のディザーグラフィック×背景全体を暗くしない行密着朱赤帯(#FF4500)タイポ。"
       },
-      "extracted_recipe_ids": ["DT-PRO-004"],
-      "anti_pattern_ids": ["DAP-004"],
-      "transferable_domains": ["AI_SaaS_LP", "YouTube_Thumbnail", "Web_Banner", "Video_Telop", "Keynote_Slide"]
+      "extracted_recipe_ids": [
+        "DT-PRO-004"
+      ],
+      "anti_pattern_ids": [
+        "DAP-004"
+      ],
+      "transferable_domains": [
+        "AI_SaaS_LP",
+        "YouTube_Thumbnail",
+        "Web_Banner",
+        "Video_Telop",
+        "Keynote_Slide"
+      ]
+    },
+    {
+      "case_id": "PRO-UI-001",
+      "title": "Linear",
+      "source_gallery": "Global UI Benchmark",
+      "url": "https://linear.app/",
+      "category": "ui_product",
+      "evidence_png_sha256_16": "085abff5e65b05a0",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 37.7,
+        "luminance_p95_p05_spread": 246.1,
+        "display_font": {
+          "family": "Inter Variable, SF Pro Display",
+          "size_px": 44,
+          "weight": "590",
+          "letter_spacing": "-0.44px (-0.01em)",
+          "line_height": "44px (1.00)"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "Wave 2 UI計測はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "漆黒の無彩色空間に44px/lh1.00の引き締まった白見出しと、1px極薄白線で彫られた実プロダクトUIの重なりが即座に『精密ツール』を伝える。",
+        "typography_architecture": "Inter Variableのセミボールド(590)・行高1.00・字間-0.01emで一切の緩みがない。",
+        "grid_and_tension": "上部25%を漆黒の余白に充て、下部50%に本物UIを全幅配置＋右下へ子ウィンドウを重ねて奥行きを作る。",
+        "color_light_surface": "ネオン発光を排し、黒〜濃灰の微小明度差と1px低透過ボーダーだけで階層化。",
+        "micro_craft_details": "右端の『New Workbench →』カプセルや、UI内の微小ステータスアイコンの線が1pxで完全統一。",
+        "subtraction_courage": "機能箇条書きや派手なグラデーション背景を一切置かず、実UIの精密さだけで説得している。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "紫〜青のネオン発光シャドウ付きカードと3列アイコン説明を並べる量産ダークSaaSになる（仮説）。",
+        "pro_critical_diff": "発光ゼロ・1px極薄ボーダー×微小明度差3段×lh1.00の硬質なタイポ設計。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-008"
+      ],
+      "anti_pattern_ids": [
+        "DAP-009"
+      ],
+      "transferable_domains": [
+        "UI_Dashboard",
+        "Tech_Product_FV",
+        "SaaS_Launch"
+      ]
+    },
+    {
+      "case_id": "PRO-UI-002",
+      "title": "Raycast",
+      "source_gallery": "Global UI Benchmark",
+      "url": "https://www.raycast.com/",
+      "category": "ui_product",
+      "evidence_png_sha256_16": "4a1dd41c22176d9f",
+      "telemetry": {
+        "viewport": "1440x900",
+        "bg_color_css": "rgb(7, 8, 10)",
+        "avg_luminance_0_255": 24.6,
+        "display_font": {
+          "family": "Inter",
+          "size_px": 64,
+          "weight": "600",
+          "letter_spacing": "-1.28px (-0.02em)",
+          "line_height": "64px (1.00)"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "Wave 2 UI計測はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "深い黒(#07080A)を斜めに切り裂く粒状ディザー付きクリムゾン光線と、中央64px/lh1.00の純白見出しの強烈なコントラスト。",
+        "typography_architecture": "64px Inter weight 600 / ls -0.02em / lh 1.00の塊感ある中央2行＋下に16px前後の簡潔な副文。",
+        "grid_and_tension": "中央1軸のシンメトリーに対し、背景の赤い斜線群が45°の鋭い運動方向を与えて静的退屈さを打破。",
+        "color_light_surface": "滑らかなぼかしではなく『粗い粒状ノイズ（グレイン/ディザー）』を光線エッジに混ぜることで高級印刷物のような質感を実現。",
+        "micro_craft_details": "メインCTA下の『Install via WinGet』を極小等幅赤文字で添え、開発者の心を掴む。",
+        "subtraction_courage": "FVにランチャーUIのスクショすら置かず、速度と鋭さを象徴する赤い斜光と1ボタンだけに集中。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "黒地にのっぺりした赤ぼかし円＋枠付きボタンを置く凡庸なダークLPになる（仮説）。",
+        "pro_critical_diff": "粒状ノイズ入り斜線ビーム＋64px/lh1.00/-0.02emの極限圧縮見出し。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-009"
+      ],
+      "anti_pattern_ids": [
+        "DAP-010"
+      ],
+      "transferable_domains": [
+        "UI_Dashboard",
+        "LP_FV",
+        "Tech_Product_FV"
+      ]
+    },
+    {
+      "case_id": "PRO-UI-003",
+      "title": "Stripe",
+      "source_gallery": "Global UI Benchmark",
+      "url": "https://stripe.com/",
+      "category": "ui_product",
+      "evidence_png_sha256_16": "a909d8ec495e76cf",
+      "telemetry": {
+        "viewport": "1440x900",
+        "avg_luminance_0_255": 226.9,
+        "display_font": {
+          "family": "sohne-var, SF Pro Display",
+          "size_px": 44,
+          "weight": "300",
+          "letter_spacing": "-0.88px (-0.02em)",
+          "line_height": "50.6px (1.15)"
+        },
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "Wave 2 UI計測はH1＋原画輝度統計のみ取得"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "高明度な白空間を縦貫する極薄建築グリッド線と、右上から斜めに流れる鮮やかなシルク調グラデリボンの鮮やかな対比。",
+        "typography_architecture": "44px weight 300（細字！）の洗練された大見出しで、第1文を黒・第2文を淡いスレート色へ落として同一級数のまま緩急を付けている。",
+        "grid_and_tension": "画面全体を縦に割る極薄1pxグリッドに、ロゴ5列×3行・CTA・見出しの左端を精密に吸着させる設計。",
+        "color_light_surface": "UIの90%を白と極薄線に抑えるからこそ、右上の橙〜ピンク〜紫の鮮色リボンが破綻せず高級感を生む。",
+        "micro_craft_details": "見出し直上に『Stripe上の決済額が全世界のGDPに占める割合: 1.77051487%』のリアルタイム等幅数値を1行だけ配置。",
+        "subtraction_courage": "複雑な決済フロー図をFVに入れず、リアルタイムGDP数値＋細字大見出し＋導入15社ロゴだけでインフラの格を証明。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "太字ゴシック見出し＋紫カード3列＋安易な青紫全面グラデ背景にする（仮説）。",
+        "pro_critical_diff": "極薄縦建築グリッド＋weight 300細字大見出しの色調2段分け＋右斜め1本リボン。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-009"
+      ],
+      "anti_pattern_ids": [
+        "DAP-010"
+      ],
+      "transferable_domains": [
+        "UI_Dashboard",
+        "LP_FV",
+        "Slide_Title"
+      ]
+    },
+    {
+      "case_id": "PRO-THM-001",
+      "title": "Kurzgesagt: The Most Terrifying Virus on Earth",
+      "source_gallery": "YouTube (Kurzgesagt)",
+      "url": "https://www.youtube.com/watch?v=h_eoe--f5Jk",
+      "category": "youtube_thumbnail",
+      "evidence_png_sha256_16": "8a9c40855c8b7840",
+      "telemetry": {
+        "viewport": "1280x720",
+        "avg_luminance_0_255": 38.2,
+        "luminance_p95_p05_spread": 235.6,
+        "display_font": null,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像焼き込みサムネイルのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "上端全幅を貫く極太白2語『JEMEDZA VIRUS』＋左70%を覆う赤黒の巨大怪物＋右下に吊るされた極小の白棒人間の3要素で0.2秒理解。",
+        "typography_architecture": "縁取り・影・グラデを一切使わない純白ジオメトリックサンセリフ1行を画面左右端ギリギリまで拡大。",
+        "grid_and_tension": "巨大怪物（左〜中央）と極小人間（右下）の20:1スケール対比が強烈な恐怖と物語性を生む。",
+        "color_light_surface": "黒〜深紅の暗部（平均輝度38.2）に純白の文字・目・棒人間の3点だけが光る輝度幅235.6の極限設計。",
+        "micro_craft_details": "右下の再生時間バッジ領域と棒人間の距離が干渉しない絶妙な余白取り。",
+        "subtraction_courage": "説明文・サブコピー・矢印・驚き顔写真を全廃し、3要素だけで完結。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "黄×黒の二重袋文字で『地球上で最も恐ろしいウイルスとは!?』と長文を入れ、背景を明るく塗りつぶす（仮説）。",
+        "pro_critical_diff": "要素3点上限・純白ベタ超短文1行・20:1の極端スケール対比。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-010"
+      ],
+      "anti_pattern_ids": [
+        "DAP-011"
+      ],
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Title_Card"
+      ]
+    },
+    {
+      "case_id": "PRO-THM-002",
+      "title": "Veritasium: Why does everything important run on Linux?",
+      "source_gallery": "YouTube (Veritasium)",
+      "url": "https://www.youtube.com/watch?v=QazQbr7aFWo",
+      "category": "youtube_thumbnail",
+      "evidence_png_sha256_16": "2d0c0614bd589194",
+      "telemetry": {
+        "viewport": "1280x720",
+        "avg_luminance_0_255": 62.8,
+        "luminance_p95_p05_spread": 165.6,
+        "display_font": null,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "文字ゼロ実写サムネイル"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "文字ゼロ。左右を暗く落とした中央の縦枠に、逆光で光る実物潜水艦のセイル1点だけを据えてスクロールを止める。",
+        "typography_architecture": "サムネイル内テキストを意図的に0文字とし、YouTubeタイトル『Why does everything important run on Linux?』とのギャップでクリックを誘発。",
+        "grid_and_tension": "16:9の中央約32%に鋭いピントの実写を孤立させ、左右68%を暗化ブラーで包む強固な中央集中構図。",
+        "color_light_surface": "加工過多な彩度ブーストをせず、金属の鈍い反射と海のリアルな色味をそのまま残すドキュメンタリー質感。",
+        "micro_craft_details": "中央縦枠の左右エッジが自然な暗幕境界となり、小型表示でも中央シルエットが際立つ。",
+        "subtraction_courage": "『LINUX』『衝撃』等の文字やペンギンアイコンを一切載せない勇気。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "Linuxペンギン＋コード画面＋『なぜ重要インフラはLinuxなのか』の重複文字を載せる（仮説）。",
+        "pro_critical_diff": "文字ゼロ＋タイトルとの意味ギャップ＋中央実写孤立のピラーボックス構図。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-011"
+      ],
+      "anti_pattern_ids": [
+        "DAP-012"
+      ],
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Editorial_Banner"
+      ]
+    },
+    {
+      "case_id": "PRO-THM-003",
+      "title": "Fireship: Did Anthropic just kill Rust?",
+      "source_gallery": "YouTube (Fireship)",
+      "url": "https://www.youtube.com/watch?v=04MpTEsSTHE",
+      "category": "youtube_thumbnail",
+      "evidence_png_sha256_16": "5983f45d7568f3d0",
+      "telemetry": {
+        "viewport": "1280x720",
+        "avg_luminance_0_255": 51.0,
+        "luminance_p95_p05_spread": 126.4,
+        "display_font": null,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像焼き込みサムネイルのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "マット暗灰(#201020系)の無地空間に、白『ANTHROPIC』×極太赤『RATTLE』の2語と、右のミーム風イラスト1点で開発者界隈の話題を即伝達。",
+        "typography_architecture": "上段はクリーンな白サンセリフ、下段は極太赤＋黒縁で2段の圧倒的な強弱コントラストを作る。",
+        "grid_and_tension": "左60%をタイポ＋左下『THE CODE REPORT』固定スタンプ、右40%をイラストの明快な2分割。",
+        "color_light_surface": "背景を完全に無地の暗いマット面へ落とすことで、赤文字とオレンジのRust歯車ロゴが一瞬で浮く。",
+        "micro_craft_details": "左下の四角枠『THE CODE REPORT』が毎回のチャンネル統一ブランド印として機能。",
+        "subtraction_courage": "背景写真・コード画面・説明文を全廃し、暗灰背景＋2語＋1イラストに絞り切っている。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "暗いコード背景に『AnthropicがRustを終わらせた？』と長文を入れ、ロゴを小さく並べる（仮説）。",
+        "pro_critical_diff": "無地マット暗背景＋2語強弱タイポ＋固定コーナーブランド印。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-010"
+      ],
+      "anti_pattern_ids": [
+        "DAP-011"
+      ],
+      "transferable_domains": [
+        "YouTube_Thumbnail",
+        "Video_Title_Card"
+      ]
+    },
+    {
+      "case_id": "PRO-BNR-001",
+      "title": "NatureMade Suppli Finder",
+      "source_gallery": "Retrobanner",
+      "url": "https://retrobanner.net/archives/15111",
+      "category": "banner",
+      "evidence_png_sha256_16": "c490f0128db6af38",
+      "telemetry": {
+        "viewport": "300x250",
+        "avg_luminance_0_255": 179.2,
+        "luminance_p95_p05_spread": 189.2,
+        "accent_colors_q16": [
+          "#f0d020",
+          "#f0d030",
+          "#d0b010"
+        ],
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像バナーのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "300×250全面をボトルと同色の鮮烈なイエロー(#F0D020)建築空間で統一し、補色のコバルトブルー『Suppli Finder』1行が網膜に刺さる。",
+        "typography_architecture": "英語サービス名を補色ブルーの極太サンセリフ、直下の日本語1文を黒の中太ゴシック2行に抑え、情報階層が2段で完結。",
+        "grid_and_tension": "左上ロゴ→中央4ボトル横並び→下部2段コピーの極めて安定したピラミッド配置。",
+        "color_light_surface": "ただの黄色ベタではなく、背後に柔らかい建築柱の陰影を入れて立体ステージ化している。",
+        "micro_craft_details": "4本のボトルの高低差（小・大・大・中）と接地影が自然で、商品実在感が高い。",
+        "subtraction_courage": "『今すぐ診断！』ボタンや特典バッジを削り、ブランド色×商品×1メッセージの純度を最大化。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "白背景にボトルを貼り、赤丸バッジ『無料診断』＋青ボタン＋説明文を詰め込む（仮説）。",
+        "pro_critical_diff": "商品象徴色の建築陰影ステージ全面化＋補色1撃タイトルによる圧倒的視認性。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-012"
+      ],
+      "anti_pattern_ids": [
+        "DAP-013"
+      ],
+      "transferable_domains": [
+        "Web_Banner",
+        "EC_Thumbnail",
+        "Poster_KV"
+      ]
+    },
+    {
+      "case_id": "PRO-BNR-002",
+      "title": "Lenovo 買い替え応援サマーセール",
+      "source_gallery": "Retrobanner",
+      "url": "https://retrobanner.net/archives/15109",
+      "category": "banner",
+      "evidence_png_sha256_16": "2200c6c46c88c530",
+      "telemetry": {
+        "viewport": "600x500",
+        "avg_luminance_0_255": 96.3,
+        "luminance_p95_p05_spread": 219.8,
+        "accent_colors_q16": [
+          "#d00020",
+          "#f0f0f0",
+          "#101010"
+        ],
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像バナーのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "花火の暗色夜空に対し、上端の斜め2色期限リボン・中央の巨大斜体白文字『サマーセール』・下端全幅の赤CTA帯が3層で視線をロック。",
+        "typography_architecture": "メイン見出しに微妙な右上がり斜体＋左端に縦書き『今だけ! 3大特典』を配して躍動感と情報整理を両立。",
+        "grid_and_tension": "上帯（期限）→中央（見出し＋PC実機）→下帯（全幅赤CTA）の3層固定アンカー＋右端縦Lenovoタブ。",
+        "color_light_surface": "花火背景を暗めに抑えることで、白文字と黒筐体PC・赤CTA(#D00020)が潰れずに分離。",
+        "micro_craft_details": "PCの左右に引出線付きで機種名（ThinkPad X1 / IdeaCentre）を整理し、左下Intelバッジと高さを揃えている。",
+        "subtraction_courage": "複雑な割引率一覧を省き、『8/28まで』『サマーセール』『3大特典』『公式サイトへ』の4情報に整理。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "花火写真の上に文字をそのまま置いて読めなくなり、CTAボタンが小さく隅に追いやられる（仮説）。",
+        "pro_critical_diff": "上端斜め2色リボン＋下端全幅原色CTA帯＋右端縦ブランドタブの3層アンカー設計。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-013"
+      ],
+      "anti_pattern_ids": [
+        "DAP-014"
+      ],
+      "transferable_domains": [
+        "Web_Banner",
+        "Event_Flyer",
+        "Promo_LP"
+      ]
+    },
+    {
+      "case_id": "PRO-BNR-003",
+      "title": "CYBER TECH TOKYO 2025",
+      "source_gallery": "Retrobanner",
+      "url": "https://retrobanner.net/archives/15107",
+      "category": "banner",
+      "evidence_png_sha256_16": "b70b89a7031699ed",
+      "telemetry": {
+        "viewport": "300x250",
+        "avg_luminance_0_255": 105.5,
+        "luminance_p95_p05_spread": 237.2,
+        "accent_colors_q16": [
+          "#002040",
+          "#f0f0f0",
+          "#002030"
+        ],
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像バナーのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "300×250を上25%の純白ロゴ帯と下75%の濃紺(#002040)情報面へ真っ二つに分け、イベント名・日時・無料登録を1秒で判読させる。",
+        "typography_architecture": "『9月4日』の数字だけを大きく跳ね上げ、カレンダー/ピンアイコンとベースラインを揃えて日時・会場を瞬時に読ませる。",
+        "grid_and_tension": "上部純白帯でブランドを独立保護し、下部濃紺面の中央1軸に『黄見出し→白日時→銀ピルCTA』を縦積み。",
+        "color_light_surface": "輝度幅237.2の高コントラスト設計。濃紺地に黄文字・白文字・銀ピルボタンが一切喧嘩しない。",
+        "micro_craft_details": "CTAピル『来場登録｜無料』の右矢印をドット構成にしてサイバーテック感を細部で演出。",
+        "subtraction_courage": "登壇者写真や細かいプログラムを省き、イベント名・概要1行・日時・会場・無料CTAの必須5点のみに徹している。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "全面濃紺にロゴも小さく混在させ、日時とボタンの優先順位が曖昧になる（仮説）。",
+        "pro_critical_diff": "上25%純白ロゴ専用帯×下75%濃紺情報面の完全2ゾーン分離＋日付数字のジャンプ率。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-013"
+      ],
+      "anti_pattern_ids": [
+        "DAP-014"
+      ],
+      "transferable_domains": [
+        "Web_Banner",
+        "Event_Flyer"
+      ]
+    },
+    {
+      "case_id": "PRO-PST-002",
+      "title": "Typographic Posters Editorial Slice",
+      "source_gallery": "Typographic Posters",
+      "url": "https://www.instagram.com/typographic.store/",
+      "category": "poster_graphic",
+      "evidence_png_sha256_16": "32f466395fd905db",
+      "telemetry": {
+        "viewport": "424x606",
+        "aspect": 0.7,
+        "avg_luminance_0_255": 165.5,
+        "luminance_p95_p05_spread": 168.4,
+        "jump_ratio_vs_visible_body": null,
+        "jump_ratio_visible_body_None_reason": "画像ポスターのためDOMなし"
+      },
+      "pro_dissection": {
+        "first_0_5s_hook": "約65°の平行な斜め断層で建築空間とポスター内部を同時にスライスし、毛足のある濃ピンク立体造形とフラットなスイス・タイポを衝突させている。",
+        "typography_architecture": "水平のタイポグリッド(INTERNATIONAL ARCHITECTURE BIENNALE)と右下の歪んだ白黒タイポを斜め境界で切り替える複層構成。",
+        "grid_and_tension": "中央の黒細額縁（水平垂直）に対し、斜め65°の複数レイヤーが貫通する強い幾何緊張感。",
+        "color_light_surface": "落ち着いたベージュ空間に対し、額内の濃マゼンタ・シアン・オレンジの異素材コラージュが鮮烈に際立つ。",
+        "micro_craft_details": "ポスター外側の室内写真までも同じ斜め角度でスライスし、現実とグラフィックの境界を溶かしている。",
+        "subtraction_courage": "余計な説明帯やキャッチコピーを置かず、造形とタイポの断層衝突だけで視覚体験を完結。"
+      },
+      "ai_60pt_vs_pro_95pt": {
+        "is_hypothesis": true,
+        "ai_default_failure": "上半分に単一写真、下半分にゴシック文字を水平に並べる凡庸な展覧会ポスターになる（仮説）。",
+        "pro_critical_diff": "65°平行斜め断層スライス×立体触覚素材とフラットタイポグリッドの異素材衝突。"
+      },
+      "extracted_recipe_ids": [
+        "DT-PRO-014"
+      ],
+      "anti_pattern_ids": [
+        "DAP-015"
+      ],
+      "transferable_domains": [
+        "Poster_KV",
+        "Exhibition_Poster",
+        "MV_Art_Direction"
+      ]
     }
   ]
 }
