@@ -1,26 +1,30 @@
 {
   "catalog": {
     "schema_version": "structure_recipe_v1",
-    "generated_at": "2026-12-22T16:16:17+09:00",
+    "generated_at": "2026-12-22T16:26:34+09:00",
     "pilot_scope": {
-      "name": "CM・ブランド／プロダクト（30本）＋ MV・アニメOPED（30本）計60本実測コーパス",
+      "name": "CM・ブランド/プロモ（30本）＋ MV・アニメOPED（30本）＋ 採用・事例インタビュー/企業ドキュメンタリー（20本）計80本実測コーパス",
       "domains": [
         "cm_promo",
-        "mv_oped"
+        "mv_oped",
+        "doc_corp_interview"
       ],
       "target_buckets": [
         "CM",
         "モーション",
         "MV",
-        "unverified:opening"
+        "unverified:opening",
+        "企業映像",
+        "unverified:documentary",
+        "legacy_watched"
       ],
-      "pilot_video_count": 60,
-      "covered_in_recipes_count": 60,
+      "pilot_video_count": 80,
+      "covered_in_recipes_count": 80,
       "duration_range_sec": [
-        15.0,
-        351.1
+        13.5,
+        1528.0
       ],
-      "min_calibrated_score": 85.0
+      "min_calibrated_score": 82.0
     },
     "recipes": [
       {
@@ -282,6 +286,7 @@
             "title": "Honda - The Cog",
             "url": "https://www.youtube.com/watch?v=_ve4M4UsJQo",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S+",
             "calibrated_score": 97.5,
             "duration_sec": 120.05,
@@ -343,6 +348,7 @@
             "title": "BAO BAO ORIGIN｜BAO BAO ISSEY MIYAKE",
             "url": "https://vimeo.com/433532815",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 89.5,
             "duration_sec": 68.76,
@@ -398,6 +404,7 @@
             "title": "Light Assembly",
             "url": "https://www.youtube.com/watch?v=tvs9OLtw8Ao",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 120.14,
@@ -453,6 +460,7 @@
             "title": "Food Forest - Ketelbroek",
             "url": "https://vimeo.com/1200030245",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 88.5,
             "duration_sec": 33.17,
@@ -755,6 +763,7 @@
             "title": "Apple - Buck Artist Film",
             "url": "https://vimeo.com/260493809",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 95.5,
             "duration_sec": 48.53,
@@ -810,6 +819,7 @@
             "title": "T.LEAGUE Smash it!",
             "url": "https://vimeo.com/392913695",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 86.5,
             "duration_sec": 30.04,
@@ -871,6 +881,7 @@
             "title": "映画『GROTESQQQUE-グロテスク-』本予告｜11月6日(金)公開",
             "url": "https://youtu.be/s4dAQP5MlCs",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 85.5,
             "duration_sec": 100.03,
@@ -926,6 +937,7 @@
             "title": "IBM Leadership Agenda",
             "url": "https://vimeo.com/186428025",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 63.42,
@@ -1237,6 +1249,7 @@
             "title": "ポカリスエット 2021年 新CM「でも君が見えた」篇",
             "url": "https://www.youtube.com/watch?v=gn5lk6isyGc",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 60.07,
@@ -1298,6 +1311,7 @@
             "title": "サントリー生ビール『あゆみさんと祭り』篇 60秒 河合優実",
             "url": "https://www.youtube.com/watch?v=-Nsrg3eVBBw",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 60.12,
@@ -1359,6 +1373,7 @@
             "title": "「Fate/Grand Order」10th Anniversary Movie",
             "url": "https://youtu.be/11vAh33_2eI",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 120.14,
@@ -1420,6 +1435,7 @@
             "title": "Wear Your Best Life",
             "url": "https://www.youtube.com/watch?v=szmzlH_AaFU",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 61.3,
@@ -1721,6 +1737,7 @@
             "title": "HONDA 'Dream Makers'",
             "url": "https://vimeo.com/228399930",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 90.01,
@@ -1782,6 +1799,7 @@
             "title": "Arts Council Tokyo Promotional Animation",
             "url": "https://www.youtube.com/watch?v=O1DQObWYYLQ",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 87.5,
             "duration_sec": 80.02,
@@ -1843,6 +1861,7 @@
             "title": "Asana — Forward.",
             "url": "https://vimeo.com/809887526",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 86.0,
             "duration_sec": 48.0,
@@ -1904,6 +1923,7 @@
             "title": "WRC 2018",
             "url": "https://vimeo.com/319379249",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 85.5,
             "duration_sec": 30.04,
@@ -2200,6 +2220,7 @@
             "title": "Microsoft SharePoint | Product Film",
             "url": "https://vimeo.com/339632543",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 90.5,
             "duration_sec": 60.01,
@@ -2261,6 +2282,7 @@
             "title": "Nike ~ Air Max Day '16 ~ Mark Parker",
             "url": "https://vimeo.com/161443020",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 90.5,
             "duration_sec": 43.58,
@@ -2316,6 +2338,7 @@
             "title": "Nike ~ Air Max Day '16 ~ Hiroshi Fujiwara",
             "url": "https://vimeo.com/161443461",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 89.5,
             "duration_sec": 41.39,
@@ -2371,6 +2394,7 @@
             "title": "WASO - instagram CG movie reel",
             "url": "https://vimeo.com/388669348",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 87.5,
             "duration_sec": 72.7,
@@ -2665,6 +2689,7 @@
             "title": "Nike ~ Air Max Day ‘17 ~ Remix",
             "url": "https://vimeo.com/212214574",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 30.25,
@@ -2720,6 +2745,7 @@
             "title": "『呪術廻戦』8・9巻同時発売記念スペシャルPV",
             "url": "https://www.youtube.com/watch?v=_EiCs7L17n8",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 85.5,
             "duration_sec": 34.97,
@@ -2775,6 +2801,7 @@
             "title": "UNIQLO KOREA OOH",
             "url": "https://vimeo.com/1023890656",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A",
             "calibrated_score": 85.0,
             "duration_sec": 30.04,
@@ -2830,6 +2857,7 @@
             "title": "Clash Dance (SPACE SHOWER TV STATION ID 2014)",
             "url": "https://vimeo.com/100398412",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 15.06,
@@ -3106,6 +3134,7 @@
             "title": "Studio-Kleiner-STORYTEL-OpenYourEars",
             "url": "https://vimeo.com/410925928",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A",
             "calibrated_score": 85.0,
             "duration_sec": 15.02,
@@ -3161,6 +3190,7 @@
             "title": "Nike Air Max 2017 ~ Vapor",
             "url": "https://vimeo.com/216502310",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 89.5,
             "duration_sec": 29.8,
@@ -3216,6 +3246,7 @@
             "title": "FENDI SS20 Strap You  -  Dir.Cut",
             "url": "https://vimeo.com/435965238",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 85.5,
             "duration_sec": 18.05,
@@ -3510,6 +3541,7 @@
             "title": "MailChimp // Introducing Facebook Ads",
             "url": "https://vimeo.com/203363273",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 88.0,
             "duration_sec": 66.05,
@@ -3571,6 +3603,7 @@
             "title": "ITV2 ~ Twosomes",
             "url": "https://vimeo.com/136094891",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 85.12,
@@ -3626,6 +3659,7 @@
             "title": "MUSIC SAVES TOMORROW (SPACE SHOWER TV STATION ID 2011)",
             "url": "https://vimeo.com/26473392",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 87.0,
             "duration_sec": 60.23,
@@ -3918,6 +3952,7 @@
             "title": "The Chemical Brothers - Star Guitar",
             "url": "https://www.youtube.com/watch?v=0S43IwBF0uM",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S+",
             "calibrated_score": 97.0,
             "duration_sec": 238.56,
@@ -3973,6 +4008,7 @@
             "title": "Jamiroquai - Virtual Insanity (Official Video)",
             "url": "https://www.youtube.com/watch?v=4JkIs37a2JE",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S+",
             "calibrated_score": 97.0,
             "duration_sec": 234.68,
@@ -4028,6 +4064,7 @@
             "title": "OK Go – The One Moment – Official Video",
             "url": "https://www.youtube.com/watch?v=QvW61K2s0tA",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 95.5,
             "duration_sec": 252.35,
@@ -4083,6 +4120,7 @@
             "title": "OK Go - I Won't Let You Down - Official Video",
             "url": "https://www.youtube.com/watch?v=u1ZB_rGFyeU",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 95.5,
             "duration_sec": 320.92,
@@ -4144,6 +4182,7 @@
             "title": "MV  モーショングラフィックス   OK Go - A Stone Only Rolls Downhill (Official Video)",
             "url": "https://www.youtube.com/watch?v=MOEULOSVNK4",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 236.52,
@@ -4443,6 +4482,7 @@
             "title": "YOASOBI「アイドル」 Official Music Video",
             "url": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 225.77,
@@ -4504,6 +4544,7 @@
             "title": "ビビデバ / 星街すいせい",
             "url": "https://www.youtube.com/watch?v=8ZP5eqm4JqM",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 171.27,
@@ -4565,6 +4606,7 @@
             "title": "「Fate/Grand Order」Memorial Movie 2023",
             "url": "https://youtu.be/L02aPFAhTCk",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 235.94,
@@ -4626,6 +4668,7 @@
             "title": "初音ミク　が　オリジナル曲を歌ってくれたよ「1996」",
             "url": "https://www.youtube.com/watch?v=It-5v1kgaak",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 253.14,
@@ -4687,6 +4730,7 @@
             "title": "KizunaAI『かもね』Official Music Video",
             "url": "https://www.youtube.com/watch?v=03iKTXFKFFU",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 90.0,
             "duration_sec": 237.56,
@@ -4987,6 +5031,7 @@
             "title": "TVアニメ「ダンダダン」オープニング映像｜Creepy Nuts「オトノケ」",
             "url": "https://www.youtube.com/watch?v=Nw_XzGZ35As",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 95.0,
             "duration_sec": 90.02,
@@ -5048,6 +5093,7 @@
             "title": "TVアニメ『呪術廻戦』第3期「死滅回游 前編」ノンクレジットOPムービー／OPテーマ：King Gnu「AIZO」｜毎週木曜深夜0時26分（24時26分）～MBS/TBS系28局にて放送中!!",
             "url": "https://www.youtube.com/watch?v=Xr032EhUDPw",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.5,
             "duration_sec": 90.14,
@@ -5109,6 +5155,7 @@
             "title": "TVアニメ「ジョジョの奇妙な冒険」 OP映像",
             "url": "https://youtu.be/BW4H15rK6iI",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 92.02,
@@ -5170,6 +5217,7 @@
             "title": "2020 Vision Get Wild Award | 放視大賞",
             "url": "https://vimeo.com/403681934",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 73.54,
@@ -5225,6 +5273,7 @@
             "title": "Stranger Things 3 Main Title",
             "url": "https://vimeo.com/347144857",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 53.38,
@@ -5517,6 +5566,7 @@
             "title": "Aphex Twin - T69 Collapse",
             "url": "https://www.youtube.com/watch?v=SqayDnQ2wmw",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 95.0,
             "duration_sec": 318.76,
@@ -5578,6 +5628,7 @@
             "title": "Squarepusher – Terminal Slam",
             "url": "https://www.youtube.com/watch?v=GlhV-OKHecI",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 332.97,
@@ -5639,6 +5690,7 @@
             "title": "Nhelv",
             "url": "https://vimeo.com/261640164",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 90.0,
             "duration_sec": 166.4,
@@ -5700,6 +5752,7 @@
             "title": "King Gnu - SPECIALZ",
             "url": "https://www.youtube.com/watch?v=fhzKLBZJC3w",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.5,
             "duration_sec": 241.09,
@@ -5761,6 +5814,7 @@
             "title": "Yvnnis - EMOTICONE",
             "url": "https://www.youtube.com/watch?v=LPKOtyKepcg",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 155.06,
@@ -6053,6 +6107,7 @@
             "title": "米津玄師 Kenshi Yonezu - KICKBACK",
             "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 227.25,
@@ -6114,6 +6169,7 @@
             "title": "Bonobo - No Reason (feat. Nick Murphy) (Official Video)",
             "url": "https://www.youtube.com/watch?v=ebzEEEdjHj0",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 93.0,
             "duration_sec": 243.6,
@@ -6175,6 +6231,7 @@
             "title": "Harry Styles - Aperture (Official Video)",
             "url": "https://www.youtube.com/watch?v=7sxVHYZ_PnA",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 89.5,
             "duration_sec": 351.11,
@@ -6236,6 +6293,7 @@
             "title": "サカナクション / 新宝島　-Music Video-",
             "url": "https://www.youtube.com/watch?v=LIlZCmETvsY",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 92.5,
             "duration_sec": 312.89,
@@ -6297,6 +6355,7 @@
             "title": "”KATABUI” TOWA TEI",
             "url": "https://www.youtube.com/watch?v=U-RDB7Vd0_s",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 86.5,
             "duration_sec": 206.75,
@@ -6593,6 +6652,7 @@
             "title": "Justice- D.A.N.C.E.",
             "url": "https://vimeo.com/201778",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.5,
             "duration_sec": 187.43,
@@ -6654,6 +6714,7 @@
             "title": "FITC Toronto 2016 Titles",
             "url": "https://vimeo.com/162535509",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S",
             "calibrated_score": 94.0,
             "duration_sec": 175.08,
@@ -6715,6 +6776,7 @@
             "title": "Node Fest 2024",
             "url": "https://vimeo.com/1032202784",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 109.97,
@@ -6776,6 +6838,7 @@
             "title": "Playgrounds In Motion - 2023 Opening Titles",
             "url": "https://vimeo.com/861153826",
             "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
             "calibrated_rank": "S-",
             "calibrated_score": 92.0,
             "duration_sec": 98.0,
@@ -6831,6 +6894,7 @@
             "title": "MTV.OS - 16:9 - Horizontal Reel.",
             "url": "https://vimeo.com/183009510",
             "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
             "calibrated_rank": "A+",
             "calibrated_score": 89.0,
             "duration_sec": 153.58,
@@ -6878,6 +6942,2152 @@
                 "mmss": "02:10",
                 "role": "締め",
                 "note": "ログオフ＆ターミナルクレジット着地"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-015",
+        "domain": "doc_corp_interview",
+        "name": "問いかけ沈潜→理念覚醒→仲間・未来への呼びかけ型",
+        "english_name": "Recruiting & Purpose Manifesto Arc",
+        "status": "verified_pilot",
+        "archetype": "recruiting_purpose_manifesto",
+        "summary": "採用ムービー・企業パーパス映像で『自画自賛の会社紹介』を回避するための王道構成。最初に『答えのない問い・働く現場のリアルな葛藤』へ一度沈み込み、中盤の無言余白・タイトル看板で第2ロケットスタートを切り、後半は『仕事が社会や誰かと繋がる実感・面白がれる仲間』へ拡張して視聴者自身へ問いを返して着地する。",
+        "best_for": {
+          "purposes": [
+            "採用・リクルーティング",
+            "ブランディングムービー",
+            "事業・サービス紹介"
+          ],
+          "genres": [
+            "corporate",
+            "branded-movie",
+            "documentary"
+          ],
+          "viewer_effects": [
+            "信頼感",
+            "高揚感",
+            "温もり",
+            "期待感"
+          ]
+        },
+        "avoid_when": [
+          "現場の葛藤や問いを省いて『福利厚生・成長環境・売上推移』だけを並べる会社説明会スライド動画",
+          "視聴者に委ねる問いかけを置かず、一方的な企業自慢スローガンで終わる案件"
+        ],
+        "duration_fit": [
+          "15s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "常識への問いかけ・リアルな現在地提示",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 18,
+            "ratio_pct": 18,
+            "arousal": 46,
+            "valence": 10,
+            "curiosity_tension": 84,
+            "info_density": 2,
+            "cut_pace": "medium",
+            "audio_directive": "控えめな環境音・ピアノ単音・落ち着いた語りまたは結び目の接触音で、煽らず真摯な距離感を作る",
+            "visual_directive": "夜明けの都市・静かなアトリエ・オフィス白ホリ・絡み合う結び目など『これから解くべき問い』を象徴する画を置く",
+            "copy_directive": "社名連呼をせず、観客が自分事化する1つの問い（例：『昨日までの常識を。』『はたらくってなんだろう？』）を立てる"
+          },
+          {
+            "beat_index": 2,
+            "label": "思考の苦悶・労働の摩耗への一時沈潜（谷）",
+            "narrative_role": "感情強調",
+            "start_pct": 18,
+            "end_pct": 42,
+            "ratio_pct": 24,
+            "arousal": 52,
+            "valence": -35,
+            "curiosity_tension": 86,
+            "info_density": 3,
+            "cut_pace": "medium",
+            "audio_directive": "語りのトーンを少し落とし、深夜オフィス・タイピング・ため息など手触りのある生活音を織り交ぜてリアリティを担保",
+            "visual_directive": "綺麗な笑顔だけでなく、黙考・修正・謝罪・残業・悩み抜く表情（Bロール）を恐れずに見せて『嘘のなさ』を証明する",
+            "copy_directive": "綺麗事を排した現場の本音フレーズ（例：『簡単なことじゃない。』『答えになんて熱狂しないから』）"
+          },
+          {
+            "beat_index": 3,
+            "label": "無言の余白・中盤マニフェスト宣言（転換の抜き）",
+            "narrative_role": "緩急の抜き",
+            "start_pct": 42,
+            "end_pct": 56,
+            "ratio_pct": 14,
+            "arousal": 36,
+            "valence": 20,
+            "curiosity_tension": 92,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "語りとBGMを一瞬1〜2秒だけ引く（黒タイポカードの無言余白／夜空の静寂）ことで、理念の言葉を胸に落とす",
+            "visual_directive": "黒地タイポカード、中盤の堂々たるタイトル看板、瞳マクロなど余白の大きい転換カットで『第2幕の起動』を明示",
+            "copy_directive": "核心のパーパス／行動指針を極短1フレーズで焼き付ける"
+          },
+          {
+            "beat_index": 4,
+            "label": "現場の協働・社会接続へのスケール拡張",
+            "narrative_role": "盛り上げ",
+            "start_pct": 56,
+            "end_pct": 86,
+            "ratio_pct": 30,
+            "arousal": 86,
+            "valence": 82,
+            "curiosity_tension": 35,
+            "info_density": 4,
+            "cut_pace": "fast",
+            "audio_directive": "ストリングス・リズム隊を厚く広げ、会議の熱量・多様な社員の語り・笑い声を重ねて高揚感を引き上げる",
+            "visual_directive": "1人のデスクから仲間との議論・実在プロジェクト・街や社会・宇宙の繋がりへとカメラ視野を一気に外へ開く",
+            "copy_directive": "『自分の仕事が誰の笑顔に繋がっているか』を示す具体事例・社員のリアルな言葉"
+          },
+          {
+            "beat_index": 5,
+            "label": "未来への呼びかけ・ロゴ＆余韻着地",
+            "narrative_role": "締め",
+            "start_pct": 86,
+            "end_pct": 100,
+            "ratio_pct": 14,
+            "arousal": 48,
+            "valence": 88,
+            "curiosity_tension": 25,
+            "info_density": 2,
+            "cut_pace": "static_hold",
+            "audio_directive": "音楽を清々しく解決させ、最後に語り手の静かな確信または歯切れよいアタックで締める",
+            "visual_directive": "仲間の自然な笑顔・逆光シルエット・朝の歩行など『あなたを待つ未来』を感じさせる開けた構図からロゴ着地",
+            "copy_directive": "視聴者への呼びかけ（例：『さあ、準備はいいか。』『解けるヒト、飛べるヒト。』）＋企業ロゴ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            46.0,
+            46.0,
+            52.0,
+            52.0,
+            36.0,
+            36.0,
+            86.0,
+            86.0,
+            86.0,
+            48.0
+          ],
+          "valence": [
+            10.0,
+            10.0,
+            -35.0,
+            -35.0,
+            20.0,
+            20.0,
+            82.0,
+            82.0,
+            82.0,
+            88.0
+          ],
+          "curiosity_tension": [
+            84.0,
+            84.0,
+            86.0,
+            86.0,
+            92.0,
+            92.0,
+            35.0,
+            35.0,
+            35.0,
+            25.0
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 139.1,
+          "avg_cuts_per_10s": 5.29,
+          "cut_density_10bin": [
+            4.07,
+            3.73,
+            8.58,
+            7.36,
+            3.99,
+            4.6,
+            4.75,
+            6.04,
+            4.08,
+            5.7
+          ],
+          "audio_energy_10bin": [
+            11.2,
+            41.7,
+            60.3,
+            55.1,
+            48.6,
+            59.2,
+            60.1,
+            63.0,
+            44.2,
+            10.4
+          ],
+          "breather_dip_pct": 10.6
+        },
+        "turning_points": [
+          {
+            "at_pct": 25,
+            "type": "escalation",
+            "mechanism": "綺麗な企業紹介ではなく、現場の苦悩・自己懐疑へあえて沈み込む",
+            "viewer_shift": "『この会社は本音で語っている』という心理的信頼が一気に開く"
+          },
+          {
+            "at_pct": 48,
+            "type": "breather_drop",
+            "mechanism": "1〜2秒の無言余白／中盤タイトル看板による第2ロケットスタート",
+            "viewer_shift": "個人の悩みから『仲間と社会を動かす使命』へ視点が反転上昇"
+          },
+          {
+            "at_pct": 88,
+            "type": "brand_payoff",
+            "mechanism": "冒頭の問いを『つながり・挑戦への招待状』として視聴者へ返す",
+            "viewer_shift": "応募・共感・ファン化への主体的な行動意欲が生まれる"
+          }
+        ],
+        "planning_principles": [
+          "原則5：経歴や実績の平坦な読み上げにせず、問い→葛藤→覚醒→接続のうねりを作る（一致ルール4）",
+          "原則11：話す顔だけにせず、本人の語りに現場のディテール（Bロール）と無言の余白を重ねる（matamitai-048）"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "タイポグラフィ余白カード（1〜2秒ホールド）",
+            "背中・瞳のマッチカット",
+            "実写×グラフィック重ね"
+          ],
+          "music_recipes": [
+            "RC-ARR-001",
+            "RC-MEL-001",
+            "RC-MST-001"
+          ],
+          "design_recipes": [
+            "DT-001",
+            "DT-002",
+            "DT-003"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "Dso87EK2Cx0",
+            "title": "博報堂 新卒採用ムービー2026",
+            "url": "https://www.youtube.com/watch?v=Dso87EK2Cx0",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 130.1,
+            "measured_cuts_per_10s": 11.84,
+            "measured_dynamic_range_db": 2.91,
+            "measured_breather_pct": 3.1,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "91.1s–104.1s",
+                "value": 49.6
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "52.0s–65.0s",
+                "value": 34.6
+              },
+              "peak_cut_bin": {
+                "bin_index": 9,
+                "pct_range": "90–100%",
+                "sec_range": "117.1s–130.1s",
+                "value": 19.98
+              },
+              "edit_detection_mode": "rapid_cut_montage",
+              "edit_detection_note": "scdet(閾値12)平均 11.84/10s の高速カット・モンタージュ主体。"
+            },
+            "why_it_fits": "問題提起→思考の苦悶→課題発見→1分20秒の中盤タイトル『汗かいて、心を動かす。』で第2ロケットスタート→仲間への呼びかけの5幕採用マニフェスト。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "夜明け都市スカイラインとスクラップブック写真壁の導入"
+              },
+              {
+                "sec": 48,
+                "mmss": "00:48",
+                "role": "感情強調",
+                "note": "『かんがえて、ひねりだす』深夜俯瞰と思考の苦悶"
+              },
+              {
+                "sec": 80,
+                "mmss": "01:20",
+                "role": "転換",
+                "note": "中盤宣言『汗かいて、心を動かす。』による第2幕起動"
+              },
+              {
+                "sec": 113,
+                "mmss": "01:53",
+                "role": "締め",
+                "note": "チームの笑顔コラージュ壁と白抜きロゴ着地"
+              }
+            ]
+          },
+          {
+            "video_id": "w8QgUN09cqk",
+            "title": "パーパスムービー2023「ONE PERSON ONE PURPOSE」",
+            "url": "https://www.youtube.com/watch?v=w8QgUN09cqk",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 215.6,
+            "measured_cuts_per_10s": 4.64,
+            "measured_dynamic_range_db": 9.18,
+            "measured_breather_pct": 9.3,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "150.9s–172.5s",
+                "value": 71.7
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "107.8s–129.4s",
+                "value": 56.6
+              },
+              "peak_cut_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "43.1s–64.7s",
+                "value": 8.81
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 4.64/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "多様な社員の落ち着いた語りと瞳マクロの間に、黒地タイポカードの1〜2秒の『無言の余白』を挟んで言葉の重みを最大化。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "オフィス内白ホリ舞台の全貌公開と瞳マクロ導入"
+              },
+              {
+                "sec": 46,
+                "mmss": "00:46",
+                "role": "緩急の抜き",
+                "note": "黒地極小パーパスカードによる無言の余白と微笑み"
+              },
+              {
+                "sec": 166,
+                "mmss": "02:46",
+                "role": "盛り上げ",
+                "note": "執務の真剣な横顔から『ONE PERSON ONE PURPOSE』瞳アップ"
+              },
+              {
+                "sec": 195,
+                "mmss": "03:15",
+                "role": "締め",
+                "note": "全館消灯の逆光シルエットと企業ロゴ昇華"
+              }
+            ]
+          },
+          {
+            "video_id": "wK-p7wj1KZ4",
+            "title": "Purpose Movie「Culture」",
+            "url": "https://www.youtube.com/watch?v=wK-p7wj1KZ4",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "S",
+            "calibrated_score": 96.0,
+            "duration_sec": 160.22,
+            "measured_cuts_per_10s": 5.43,
+            "measured_dynamic_range_db": 10.21,
+            "measured_breather_pct": 9.4,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "80.1s–96.1s",
+                "value": 55.9
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "64.1s–80.1s",
+                "value": 41.7
+              },
+              "peak_cut_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "48.1s–64.1s",
+                "value": 16.23
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 5.43/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "問い（黒と活字）→覚醒（CMY誕生）→歴史→7領域の現場実装→青空シルク解放→笑顔とロゴへ至る6楽章パーパスムービー。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "暗いアトリエでの振り返りと『昨日までの常識を。』"
+              },
+              {
+                "sec": 40,
+                "mmss": "00:40",
+                "role": "世界観提示",
+                "note": "『Culture』初登場と100年歴史アーカイブ展開"
+              },
+              {
+                "sec": 120,
+                "mmss": "02:00",
+                "role": "盛り上げ",
+                "note": "空に舞う巨大CMYシルク布とパーパス宣言高揚"
+              },
+              {
+                "sec": 140,
+                "mmss": "02:20",
+                "role": "締め",
+                "note": "少年と老婦人の笑顔からTOPPANロゴへ静かに着地"
+              }
+            ]
+          },
+          {
+            "video_id": "JGTLNXhkkkU",
+            "title": "パーソルグループ ブランドムービー 「将来の夢」篇",
+            "url": "https://www.youtube.com/watch?v=JGTLNXhkkkU",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 176.03,
+            "measured_cuts_per_10s": 3.81,
+            "measured_dynamic_range_db": 11.17,
+            "measured_breather_pct": 12.5,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "35.2s–52.8s",
+                "value": 73.9
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "70.4s–88.0s",
+                "value": 15.9
+              },
+              "peak_cut_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "35.2s–52.8s",
+                "value": 7.95
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 3.81/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "夢と現実の乖離→労働の摩耗への沈潜→企画・小売・家庭・宇宙へ広がる仕事連鎖→幼少期の自分との和解帰還の4幕構成。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "小学校作文『将来の夢』の黄金色回想導入"
+              },
+              {
+                "sec": 44,
+                "mmss": "00:44",
+                "role": "感情強調",
+                "note": "修正・謝罪の菓子折りという労働の摩耗と自己懐疑"
+              },
+              {
+                "sec": 66,
+                "mmss": "01:06",
+                "role": "緩急の抜き",
+                "note": "残業オフィスのピンク色鉛筆と夜空の流れ星の内省転調"
+              },
+              {
+                "sec": 132,
+                "mmss": "02:12",
+                "role": "ブランド回収",
+                "note": "宇宙船ISSの父親へ繋がる仕事の実感と和解帰還"
+              }
+            ]
+          },
+          {
+            "video_id": "924892954",
+            "title": "ADK Recruit movie",
+            "url": "https://vimeo.com/924892954",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 13.53,
+            "measured_cuts_per_10s": 0.74,
+            "measured_dynamic_range_db": 15.65,
+            "measured_breather_pct": 18.5,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "9.5s–10.8s",
+                "value": 86.3
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "4.1s–5.4s",
+                "value": 64.1
+              },
+              "peak_cut_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "2.7s–4.1s",
+                "value": 7.39
+              },
+              "edit_detection_mode": "continuous_or_matchcut_dominant",
+              "edit_detection_note": "scdet(閾値12)の機械カット検出は 0.74/10s と極低値。長回し・連続変態・マッチカット主体の作品であり、人間が知覚する画面変化リズムとは分離して解釈する。"
+            },
+            "why_it_fits": "13.5秒の超短尺採用マニフェスト。絡み合う結び目（制約）→解放→軌道加速→『解けるヒト、飛べるヒト。』へ軽快に収束。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "絡み合う多色チューブ結び目の提示と急接近"
+              },
+              {
+                "sec": 5,
+                "mmss": "00:05",
+                "role": "盛り上げ",
+                "note": "結び目からの脱出と軽快な単線ストローク加速"
+              },
+              {
+                "sec": 10,
+                "mmss": "00:10",
+                "role": "締め",
+                "note": "垂直落下から真っ赤な『!』と『飛べるヒト。』着地"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-016",
+        "domain": "doc_corp_interview",
+        "name": "現在地→葛藤告白の沈黙→現場対峙→魂の継承ドキュメンタリー型",
+        "english_name": "Human Testimony & Silence-Driven Documentary",
+        "status": "verified_pilot",
+        "archetype": "human_testimony_documentary",
+        "summary": "インタビュー・密着・事例ドキュメンタリーの最高峰構造。冒頭で主人公の現在地と『なぜこの人を追うのか』という謎を立て、過去・喪失・舞台袖の震えといった人間的葛藤を『息継ぎや沈黙を切り詰めない間合い（実測抜き比率35%超・DR 20dB超）』で丁寧に掘り下げ、現場での対峙・爆発を経て次世代への継承へ結実させる。",
+        "best_for": {
+          "purposes": [
+            "インタビュー",
+            "ブランディングムービー",
+            "採用・リクルーティング"
+          ],
+          "genres": [
+            "documentary",
+            "film",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "温もり",
+            "切なさ",
+            "カタルシス",
+            "信頼感"
+          ]
+        },
+        "avoid_when": [
+          "息継ぎや沈黙をすべてジェットカットで詰め込み、語りの重みを消してしまうテンポ優先編集",
+          "被写体の本音・弱さ・現場のリアルを掘らず、用意した想定質問の優等生回答だけ並べる構成"
+        ],
+        "duration_fit": [
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "主人公の現在地と『問い』の静かな立ち上げ",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 16,
+            "ratio_pct": 16,
+            "arousal": 34,
+            "valence": 15,
+            "curiosity_tension": 82,
+            "info_density": 2,
+            "cut_pace": "slow",
+            "audio_directive": "現場の生の環境音（部屋の空気・川音・革紐を結ぶ音・吐息）をそのまま立て、BGMは極小または無音で親密さを作る",
+            "visual_directive": "逆光のシルエット・病床の瞳・手元の作業・舞台袖の表情など『この人は何者か／何を背負っているか』を映像で提示",
+            "copy_directive": "肩書きの長文説明を避け、本人の象徴的な一言または簡潔な導入テロップのみ"
+          },
+          {
+            "beat_index": 2,
+            "label": "日常・アーカイブ・現場のディテール蓄積（助走）",
+            "narrative_role": "世界観提示",
+            "start_pct": 16,
+            "end_pct": 40,
+            "ratio_pct": 24,
+            "arousal": 50,
+            "valence": 30,
+            "curiosity_tension": 76,
+            "info_density": 3,
+            "cut_pace": "slow",
+            "audio_directive": "インタビュー音声をLカット/Jカットで先に流し、現場の作業音・アーカイブ音声と有機的に重ねる",
+            "visual_directive": "話す顔（Aロール）は全体の3〜4割に抑え、写真・資料・仕事道具・四季の暮らし（Bロール）で言葉の裏付けを見せる",
+            "copy_directive": "重要な年代・地名・背景事実だけを控えめな明朝/ゴシックで補足（話し言葉の過剰装飾禁止）"
+          },
+          {
+            "beat_index": 3,
+            "label": "痛切な告白・敗北・『語らない沈黙』の間合い（谷）",
+            "narrative_role": "緩急の抜き",
+            "start_pct": 40,
+            "end_pct": 62,
+            "ratio_pct": 22,
+            "arousal": 32,
+            "valence": -50,
+            "curiosity_tension": 94,
+            "info_density": 2,
+            "cut_pace": "slow",
+            "audio_directive": "言葉に詰まる数秒・窓外を見る沈黙・黒画面の呼吸を切らずに残し、BGMを完全に引くことで視聴者に考える時間を与える",
+            "visual_directive": "過去の喪失、舞台袖の涙、落選の現実、自宅での告白など、カメラが動かず被写体を見つめ続ける誠実なクローズアップ",
+            "copy_directive": "沈黙の最中はテロップを出さず、感情の余白を守る"
+          },
+          {
+            "beat_index": 4,
+            "label": "現場対峙・突破・生音フォルテッシモの感情発露",
+            "narrative_role": "感情強調",
+            "start_pct": 62,
+            "end_pct": 88,
+            "ratio_pct": 26,
+            "arousal": 88,
+            "valence": 80,
+            "curiosity_tension": 30,
+            "info_density": 4,
+            "cut_pace": "medium",
+            "audio_directive": "静寂の谷から一転、現地の生の太鼓・歓声・ロック/ストリングスの解放・感極まる証言へ広いダイナミックレンジ(20dB+)で開く",
+            "visual_directive": "現地への到達、4語の誕生と世界波及、合否を越えた舞台への一歩、大祭りの熱狂など『積み上げた時間が報われる瞬間』を捉える",
+            "copy_directive": "象徴的な言葉（例：『Because I'm Worth It.』『人生、変えてくれ。』）を映像の頂点に重ねる"
+          },
+          {
+            "beat_index": 5,
+            "label": "次世代への継承・静謐な肖像と余韻エンド",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 30,
+            "valence": 85,
+            "curiosity_tension": 15,
+            "info_density": 1,
+            "cut_pace": "static_hold",
+            "audio_directive": "環境音と穏やかな残響だけを残し、観終わった後に誰かと語りたくなる余韻を保つ",
+            "visual_directive": "最期の微笑み・夕闇に放たれる鷹・再会の室内・俯瞰の群衆など、普遍的な人間賛歌の1カットで静かに閉じる",
+            "copy_directive": "簡潔な献辞・協力団体・ブランドロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            34.0,
+            34.0,
+            50.0,
+            50.0,
+            32.0,
+            32.0,
+            88.0,
+            88.0,
+            88.0,
+            30.0
+          ],
+          "valence": [
+            15.0,
+            15.0,
+            30.0,
+            30.0,
+            -50.0,
+            -50.0,
+            80.0,
+            80.0,
+            80.0,
+            85.0
+          ],
+          "curiosity_tension": [
+            82.0,
+            82.0,
+            76.0,
+            76.0,
+            94.0,
+            94.0,
+            30.0,
+            30.0,
+            30.0,
+            15.0
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 955.66,
+          "avg_cuts_per_10s": 2.92,
+          "cut_density_10bin": [
+            3.65,
+            4.49,
+            3.02,
+            2.17,
+            3.22,
+            2.81,
+            2.86,
+            2.96,
+            2.99,
+            1.04
+          ],
+          "audio_energy_10bin": [
+            35.4,
+            49.1,
+            58.2,
+            58.2,
+            65.9,
+            60.3,
+            52.8,
+            53.3,
+            61.0,
+            46.3
+          ],
+          "breather_dip_pct": 37.3
+        },
+        "turning_points": [
+          {
+            "at_pct": 45,
+            "type": "breather_drop",
+            "mechanism": "息継ぎ・沈黙・黒間を切らずに残した痛切な本音告白",
+            "viewer_shift": "他人事のインタビューから、胸を打つ当事者体験へ完全に引き込まれる"
+          },
+          {
+            "at_pct": 68,
+            "type": "climax_peak",
+            "mechanism": "静寂と助走の果てに訪れる現場対峙・生音の爆発・言葉の誕生",
+            "viewer_shift": "20dB超の音響落差と相まって涙・深い尊敬が湧き上がる"
+          },
+          {
+            "at_pct": 90,
+            "type": "brand_payoff",
+            "mechanism": "個人の物語が社会・地域・次世代への普遍的継承へ開かれて着地",
+            "viewer_shift": "ブランドや地域への揺るぎない長期的信頼と好意が形成される"
+          }
+        ],
+        "planning_principles": [
+          "原則11：用意した質問を消化せず返答を深掘りし、話す画面だけにせず現場のBロールを重ねる（matamitai-047/048）",
+          "原則8：テンポ優先で『語らない沈黙』を削らず、視聴者が感情を咀嚼する間合いを残す（一致ルール9）"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "静謐な固定/手持ち密着カメラ",
+            "アーカイブ写真・35mmフレーム統合",
+            "Lカット/Jカット音声先行編集"
+          ],
+          "music_recipes": [
+            "RC-MST-001",
+            "RC-MEL-001"
+          ],
+          "design_recipes": [
+            "DT-002",
+            "DT-003"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "_m8jRiOpcTA",
+            "title": "ドキュメンタリー  映画 / ドラマ / ショートフィルム   The True Story of the Iconic Tagline “Because I’m Worth It.” | The Final Copy of Ilon Specht",
+            "url": "https://www.youtube.com/watch?v=_m8jRiOpcTA",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.5,
+            "duration_sec": 1059.29,
+            "measured_cuts_per_10s": 2.17,
+            "measured_dynamic_range_db": 26.88,
+            "measured_breather_pct": 44.4,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "529.6s–635.6s",
+                "value": 70.9
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "317.8s–423.7s",
+                "value": 43.8
+              },
+              "peak_cut_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "423.7s–529.6s",
+                "value": 4.15
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 2.17/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "病床の現在地→1970年代反逆アーカイブ→歴史的コピー4語誕生→世界波及→家族の涙と最期の微笑みの4幕人物ドキュメンタリー。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "薄暗いNYアパートの静寂と病床のイロンの瞳"
+              },
+              {
+                "sec": 555,
+                "mmss": "09:15",
+                "role": "転換",
+                "note": "タイプライター打刻と歴史的4語『Because I'm Worth It.』誕生"
+              },
+              {
+                "sec": 840,
+                "mmss": "14:00",
+                "role": "感情強調",
+                "note": "花火の記憶と感極まる親族の涙・最期の微笑み"
+              }
+            ]
+          },
+          {
+            "video_id": "external-1vuy67w",
+            "title": "M-1グランプリ2022×ウルフルズ「暴れだす V」 - ニコニコ動画",
+            "url": "https://www.nicovideo.jp/watch/sm44476836",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "duration_sec": 239.99,
+            "measured_cuts_per_10s": 7.38,
+            "measured_dynamic_range_db": 7.74,
+            "measured_breather_pct": 5.2,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "120.0s–144.0s",
+                "value": 74.6
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "144.0s–168.0s",
+                "value": 52.0
+              },
+              "peak_cut_bin": {
+                "bin_index": 1,
+                "pct_range": "10–20%",
+                "sec_range": "24.0s–48.0s",
+                "value": 14.58
+              },
+              "edit_detection_mode": "rapid_cut_montage",
+              "edit_detection_note": "scdet(閾値12)平均 7.38/10s の高速カット・モンタージュ主体。"
+            },
+            "why_it_fits": "大会宣伝を捨て『舞台袖で震える挑戦者』に焦点。02:30の『俺は、』黒間ブレイクを経て敗北の現実と黄金光背の爆発エールへ。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "モノクロの歓喜と後悔『漫才が好きだから』導入"
+              },
+              {
+                "sec": 60,
+                "mmss": "01:00",
+                "role": "世界観提示",
+                "note": "控室と舞台袖のリアルな涙・極限の緊張"
+              },
+              {
+                "sec": 150,
+                "mmss": "02:30",
+                "role": "緩急の抜き",
+                "note": "『俺は、』の黒間ブレイクと準決勝合格発表の祈り"
+              },
+              {
+                "sec": 210,
+                "mmss": "03:30",
+                "role": "感情強調",
+                "note": "黄金光背シルエットと『人生、変えてくれ。』着地"
+              }
+            ]
+          },
+          {
+            "video_id": "J7uBf1gD6JY",
+            "title": "ドキュメンタリー  実写   Colette: The French resistance fighter confronting fascism",
+            "url": "https://www.youtube.com/watch?v=J7uBf1gD6JY",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 1490.33,
+            "measured_cuts_per_10s": 1.48,
+            "measured_dynamic_range_db": 29.16,
+            "measured_breather_pct": 44.8,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "447.1s–596.1s",
+                "value": 74.5
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "745.2s–894.2s",
+                "value": 38.7
+              },
+              "peak_cut_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "447.1s–596.1s",
+                "value": 2.62
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 1.48/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "出発前の助走→列車内の世代間対話→『語らない沈黙』を残した収容所対峙→再会の肖像。広いDRと抜き比率で格を決定づける。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "逆光窓辺シルエットと74年ぶりの旅支度導入"
+              },
+              {
+                "sec": 555,
+                "mmss": "09:15",
+                "role": "世界観提示",
+                "note": "列車内の親密な対話と窓ガラスに滲む追憶"
+              },
+              {
+                "sec": 1170,
+                "mmss": "19:30",
+                "role": "緩急の抜き",
+                "note": "漆黒の収容所内部と煉瓦壁前の沈黙・痛切な感情発露"
+              },
+              {
+                "sec": 1365,
+                "mmss": "22:45",
+                "role": "締め",
+                "note": "緑の森の俯瞰と白い格子窓での兄との再会結末"
+              }
+            ]
+          },
+          {
+            "video_id": "nfDcT3d61ds",
+            "title": "飛騨市PR動画「暮らし息づくこのまちに」",
+            "url": "https://www.youtube.com/watch?v=nfDcT3d61ds",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 460.64,
+            "measured_cuts_per_10s": 2.11,
+            "measured_dynamic_range_db": 24.11,
+            "measured_breather_pct": 53.9,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 8,
+                "pct_range": "80–90%",
+                "sec_range": "368.5s–414.6s",
+                "value": 76.1
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "322.4s–368.5s",
+                "value": 26.7
+              },
+              "peak_cut_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "230.3s–276.4s",
+                "value": 3.26
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 2.11/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "実測抜き53.9%・DR 24.1dB。四季の生活音と静かな二重奏の蓄積から、終盤の古川祭・起こし太鼓の生音フォルテッシモへ解放。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "朝霧の里山と初夏の暮らし・生の環境音導入"
+              },
+              {
+                "sec": 255,
+                "mmss": "04:15",
+                "role": "緩急の抜き",
+                "note": "一面の銀世界と暗い室内で祭りの笛を練習する子どもたち"
+              },
+              {
+                "sec": 360,
+                "mmss": "06:00",
+                "role": "盛り上げ",
+                "note": "満開の桜と祭屋台・起こし太鼓の圧倒的生音熱狂"
+              }
+            ]
+          },
+          {
+            "video_id": "AYVf9xT7m5c",
+            "title": "ドキュメンタリー  ファッション / アパレル   鷹匠 ｜ Game Hawker",
+            "url": "https://www.youtube.com/watch?v=AYVf9xT7m5c",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 1528.04,
+            "measured_cuts_per_10s": 1.47,
+            "measured_dynamic_range_db": 20.76,
+            "measured_breather_pct": 38.1,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "611.2s–764.0s",
+                "value": 70.8
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "916.8s–1069.6s",
+                "value": 51.2
+              },
+              "peak_cut_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "1069.6s–1222.4s",
+                "value": 2.55
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 1.47/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "未知の技の現場導入→自宅での痛切な人生告白（谷）→歴史・自然保護の使命へ視野拡張→夕闇の荒野へ放つ笑顔の4部構成。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "革グローブ紐結びと荒野のタイトル導入"
+              },
+              {
+                "sec": 383,
+                "mmss": "06:23",
+                "role": "緩急の抜き",
+                "note": "自宅での弟の死・偏見・喪失を語る痛切な人生告白"
+              },
+              {
+                "sec": 981,
+                "mmss": "16:21",
+                "role": "盛り上げ",
+                "note": "16mmアーカイブと保護の奇跡へ視野を拡張"
+              },
+              {
+                "sec": 1148,
+                "mmss": "19:08",
+                "role": "締め",
+                "note": "夕闇の荒野へ放たれるハヤブサと幸福な笑顔"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-017",
+        "domain": "doc_corp_interview",
+        "name": "工程＝信頼証明・メイキング＆エディトリアル事例解説型",
+        "english_name": "Craft-Process Proof & Editorial Case Study",
+        "status": "verified_pilot",
+        "archetype": "craft_process_proof",
+        "summary": "事例紹介・製品開発秘話・B2B導入証明に効く論理×クラフト構成。『すごいです』と主観形容する代わりに、『設計図（CAD）→数値テスト（1,500時間）→試行錯誤の現場手作業→完成結晶』というモノづくり工程そのものを章立てと視覚パンチラインで可視化し、反論不能の客観的信頼を勝ち取る。",
+        "best_for": {
+          "purposes": [
+            "事業・サービス紹介",
+            "プロモーション",
+            "ブランディングムービー",
+            "企画系"
+          ],
+          "genres": [
+            "corporate",
+            "making",
+            "documentary",
+            "web-cm"
+          ],
+          "viewer_effects": [
+            "知性",
+            "信頼感",
+            "洗練",
+            "記憶定着"
+          ]
+        },
+        "avoid_when": [
+          "具体的な検証数値・設計図・現場の手仕事映像がなく、抽象的なイメージカットだけで信頼を語ろうとする場合",
+          "ナレーションと画面の情報がズレて、視覚的なパンチラインや章番号の整理がない場合"
+        ],
+        "duration_fit": [
+          "30s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "設計起点・実験前提のシャープな宣言",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 15,
+            "ratio_pct": 15,
+            "arousal": 54,
+            "valence": 45,
+            "curiosity_tension": 84,
+            "info_density": 2,
+            "cut_pace": "medium",
+            "audio_directive": "ナレーション明瞭度を最優先した-17〜-19dB帯域設計＋CAD起動音・紙めくり・工具のクリック音で知的好奇心を点火",
+            "visual_directive": "CAD設計図・白ホリ工房のリグ・水槽セットアップ・本からの登場など『これから裏側を解剖する』前提を1カットで共有",
+            "copy_directive": "明快なテーマ宣言（例：『Behind the Design』『made by sound』）"
+          },
+          {
+            "beat_index": 2,
+            "label": "第1〜2検証章：数値根拠と手作業ディテール",
+            "narrative_role": "情報提示",
+            "start_pct": 15,
+            "end_pct": 48,
+            "ratio_pct": 33,
+            "arousal": 70,
+            "valence": 62,
+            "curiosity_tension": 72,
+            "info_density": 4,
+            "cut_pace": "medium",
+            "audio_directive": "語りのパンチライン・タイムラプス・実験機材操作に紙擦れ・時計パルス・音響解析SEをリズミカルに同期",
+            "visual_directive": "章番号（01 Fit / 02 Sound）＋数値データ＋本編PiPや実物手作業マクロを2〜4秒周期でテンポよく見せ切る",
+            "copy_directive": "客観指標（1,500時間テスト・20%軽量化・工程名）を視認性の高い細身タイポで整理提示"
+          },
+          {
+            "beat_index": 3,
+            "label": "中盤の実験変調・最難関ブレイクスルー（抜きと集中）",
+            "narrative_role": "緩急の抜き",
+            "start_pct": 48,
+            "end_pct": 64,
+            "ratio_pct": 16,
+            "arousal": 48,
+            "valence": 35,
+            "curiosity_tension": 86,
+            "info_density": 2,
+            "cut_pace": "slow",
+            "audio_directive": "テンポを一瞬緩め、センサー潜入・暗転照明転換・静かな波形解析など『核心技術の深掘り』に聴覚を集中させる",
+            "visual_directive": "超マクロ潜入（光学センサー・極細筆・暗転照明変換）で『ここまでの細部にこだわっているのか』という驚嘆のタメを作る",
+            "copy_directive": "ブレイクスルーの核心1点だけに絞り、周辺情報を削ぎ落とす"
+          },
+          {
+            "beat_index": 4,
+            "label": "過酷テスト・全工程統合のクライマックス",
+            "narrative_role": "盛り上げ",
+            "start_pct": 64,
+            "end_pct": 88,
+            "ratio_pct": 24,
+            "arousal": 86,
+            "valence": 82,
+            "curiosity_tension": 30,
+            "info_density": 5,
+            "cut_pace": "fast",
+            "audio_directive": "ビートとフォーリーの密度を最大化し、全工程・全IP・全モニター群が一気に噛み合う爽快なピークを作る",
+            "visual_directive": "48分割モニター・耐水テスト・全ゲーム集合・大型トラスリグ俯瞰など、積み上げた検証の総量が完成品へ結実する瞬間",
+            "copy_directive": "検証から導かれた結論メッセージ"
+          },
+          {
+            "beat_index": 5,
+            "label": "ノイズ削ぎ落とし・シンプル完成品/アイコン着地",
+            "narrative_role": "ブランド回収",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 42,
+            "valence": 86,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "static_hold",
+            "audio_directive": "複雑な実験音・作業音からスッと引き算し、静謐な着地音で『完成の純度』を印象づける",
+            "visual_directive": "膨大な工程の果てに生まれた究極にシンプルな製品4色整列・白背景アイコン・本への帰還で美しく収束する",
+            "copy_directive": "製品名・ブランドコピー・ロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            54.0,
+            54.0,
+            70.0,
+            70.0,
+            70.0,
+            48.0,
+            86.0,
+            86.0,
+            86.0,
+            42.0
+          ],
+          "valence": [
+            45.0,
+            45.0,
+            62.0,
+            62.0,
+            62.0,
+            35.0,
+            82.0,
+            82.0,
+            82.0,
+            86.0
+          ],
+          "curiosity_tension": [
+            84.0,
+            84.0,
+            72.0,
+            72.0,
+            72.0,
+            86.0,
+            30.0,
+            30.0,
+            30.0,
+            10.0
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 89.42,
+          "avg_cuts_per_10s": 4.61,
+          "cut_density_10bin": [
+            5.05,
+            5.27,
+            4.13,
+            5.47,
+            4.16,
+            4.87,
+            2.76,
+            6.68,
+            6.72,
+            0.94
+          ],
+          "audio_energy_10bin": [
+            48.8,
+            60.4,
+            71.4,
+            74.5,
+            70.3,
+            67.6,
+            77.5,
+            72.5,
+            62.2,
+            12.9
+          ],
+          "breather_dip_pct": 17.1
+        },
+        "turning_points": [
+          {
+            "at_pct": 18,
+            "type": "escalation",
+            "mechanism": "主観的キャッチコピーではなく『章番号＋検証数値＋実物実験』で語り始める",
+            "viewer_shift": "広告への警戒心が解け、知的な信頼モードへ切り替わる"
+          },
+          {
+            "at_pct": 52,
+            "type": "breather_drop",
+            "mechanism": "超マクロ潜入・暗転転換で細部クラフトへの執念を一点集中で見せる",
+            "viewer_shift": "『ここまで作り込んでいるなら間違いない』という確信が生まれる"
+          },
+          {
+            "at_pct": 88,
+            "type": "brand_payoff",
+            "mechanism": "膨大な試行錯誤が極限シンプルなアイコン／製品1点へ結晶化",
+            "viewer_shift": "シンプルな見た目の中に圧倒的な技術的裏付けが見えるようになる"
+          }
+        ],
+        "planning_principles": [
+          "原則6：優れた点を形容詞で説明せず、テスト工程・手作業・設計図という証拠映像で語る（一致ルール7）",
+          "原則7：複雑な実験展開の最後にノイズを削ぎ落とし、1つの明快な結論へ収束させる（一致ルール6）"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "章番号グリッド＆数値インフォグラフィック",
+            "タイムラプス×本編PiP同期",
+            "紙・工具・光学マクロ遷移"
+          ],
+          "music_recipes": [
+            "RC-RHY-001",
+            "RC-MIX-001"
+          ],
+          "design_recipes": [
+            "DT-001",
+            "DT-002",
+            "DT-003"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "poYWNrf1dLU",
+            "title": "企業 / 商品VP / コンテスト作品  Web CM   Behind the Design of Powerbeats Pro 2 I Beats",
+            "url": "https://www.youtube.com/watch?v=poYWNrf1dLU",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 164.35,
+            "measured_cuts_per_10s": 3.59,
+            "measured_dynamic_range_db": 5.7,
+            "measured_breather_pct": 0.6,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "98.6s–115.0s",
+                "value": 59.8
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "65.7s–82.2s",
+                "value": 30.7
+              },
+              "peak_cut_bin": {
+                "bin_index": 0,
+                "pct_range": "0–10%",
+                "sec_range": "0.0s–16.4s",
+                "value": 9.74
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 3.59/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "CAD設計→01 Fit(1,500h)→02 Sound→03 Heart Rate→04 Endurance→4色完成と『どう作ったか』をそのまま信頼証明にした模範。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "CAD設計図からの『Behind the Design』起動"
+              },
+              {
+                "sec": 19,
+                "mmss": "00:19",
+                "role": "情報提示",
+                "note": "『01 Unbeatable Fit_』1,500時間テストと風洞実験"
+              },
+              {
+                "sec": 102,
+                "mmss": "01:42",
+                "role": "緩急の抜き",
+                "note": "『03 Heart Rate Monitoring_』緑色LED光学センサー超マクロ潜入"
+              },
+              {
+                "sec": 144,
+                "mmss": "02:24",
+                "role": "ブランド回収",
+                "note": "IPX4耐水マクロから4カラー整列『Built』結着"
+              }
+            ]
+          },
+          {
+            "video_id": "1XxNXkOHKZw",
+            "title": "Apple Music. Made by Sound: Behind the new brand identity",
+            "url": "https://www.youtube.com/watch?v=1XxNXkOHKZw",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 78.34,
+            "measured_cuts_per_10s": 3.45,
+            "measured_dynamic_range_db": 15.01,
+            "measured_breather_pct": 18.5,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "23.5s–31.3s",
+                "value": 87.2
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "39.2s–47.0s",
+                "value": 68.9
+              },
+              "peak_cut_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "15.7s–23.5s",
+                "value": 5.11
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 3.45/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "水槽セットアップ→5色の光学・音響干渉実験→ノイズを削ぎ落とした白背景×黒音符アイコン誕生の3幕結晶化構成。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "シアン水槽への音符彫刻セットと『made by sound』宣言"
+              },
+              {
+                "sec": 41,
+                "mmss": "00:41",
+                "role": "緩急の抜き",
+                "note": "紫のサイマティクス同心円と水面屈折の集中実験"
+              },
+              {
+                "sec": 71,
+                "mmss": "01:11",
+                "role": "ブランド回収",
+                "note": "複雑な実験から純白の新アイコン誕生へ結晶化"
+              }
+            ]
+          },
+          {
+            "video_id": "c43tABiPIyQ",
+            "title": "Apple Games: Behind the Scenes of Stop-Motion Animation",
+            "url": "https://www.youtube.com/watch?v=c43tABiPIyQ",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 48.74,
+            "measured_cuts_per_10s": 11.28,
+            "measured_dynamic_range_db": 10.63,
+            "measured_breather_pct": 14.9,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "29.2s–34.1s",
+                "value": 97.7
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "34.1s–39.0s",
+                "value": 94.8
+              },
+              "peak_cut_bin": {
+                "bin_index": 8,
+                "pct_range": "80–90%",
+                "sec_range": "39.0s–43.9s",
+                "value": 22.57
+              },
+              "edit_detection_mode": "rapid_cut_montage",
+              "edit_detection_note": "scdet(閾値12)平均 11.28/10s の高速カット・モンタージュ主体。"
+            },
+            "why_it_fits": "48.7秒の高速メイキング。物理ロケット建造から複数ゲームIP制作秘話を一本化し、赤いアプリアイコンへ収束。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "白ホリスタジオの物理ロケット塗装・組み立て導入"
+              },
+              {
+                "sec": 33,
+                "mmss": "00:33",
+                "role": "緩急の抜き",
+                "note": "極細筆ペイントとミニチュア・3Dリグ制御の細部クラフト"
+              },
+              {
+                "sec": 45,
+                "mmss": "00:45",
+                "role": "ブランド回収",
+                "note": "全ゲーム集結から赤いアプリアイコン着地"
+              }
+            ]
+          },
+          {
+            "video_id": "345562386",
+            "title": "VOX - Story of Michael Lewis",
+            "url": "https://vimeo.com/345562386",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "duration_sec": 60.93,
+            "measured_cuts_per_10s": 4.6,
+            "measured_dynamic_range_db": 20.0,
+            "measured_breather_pct": 33.7,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "36.6s–42.7s",
+                "value": 78.6
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "12.2s–18.3s",
+                "value": 54.4
+              },
+              "peak_cut_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "30.5s–36.6s",
+                "value": 13.13
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 4.6/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "実測DR 20.0dB・抜き33.7%。知的ナレーション帯域(-17.4dB)と2〜3秒周期の視覚パンチライン＆フォーリーSEが噛み合う解説の王道。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "本からの登場と求人広告抹消の視覚フック"
+              },
+              {
+                "sec": 17,
+                "mmss": "00:17",
+                "role": "情報提示",
+                "note": "時計頭と権威者対峙・迷路オフィスのメタファー展開"
+              },
+              {
+                "sec": 50,
+                "mmss": "00:50",
+                "role": "締め",
+                "note": "椅子への跳躍から再び冒頭の本へ帰還着地"
+              }
+            ]
+          },
+          {
+            "video_id": "1067426859",
+            "title": "Behind the Scenes - 'See it Differently' - Britbox - Directed by Nicos Livesey",
+            "url": "https://vimeo.com/1067426859",
+            "calibration_status": "calibrated_unverified_genre",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 82.0,
+            "duration_sec": 94.72,
+            "measured_cuts_per_10s": 0.11,
+            "measured_dynamic_range_db": 14.33,
+            "measured_breather_pct": 18.0,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 8,
+                "pct_range": "80–90%",
+                "sec_range": "75.8s–85.2s",
+                "value": 83.6
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "18.9s–28.4s",
+                "value": 69.5
+              },
+              "peak_cut_bin": {
+                "bin_index": 0,
+                "pct_range": "0–10%",
+                "sec_range": "0.0s–9.5s",
+                "value": 1.06
+              },
+              "edit_detection_mode": "continuous_or_matchcut_dominant",
+              "edit_detection_note": "scdet(閾値12)の機械カット検出は 0.11/10s と極低値。長回し・連続変態・マッチカット主体の作品であり、人間が知覚する画面変化リズムとは分離して解釈する。"
+            },
+            "why_it_fits": "ナレーションゼロの94.7秒メイキング。現場タイムラプスと本編PiP同期、中盤ホラー暗転転換で圧倒的クラフトを無言証明。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "深緑タイトルとリビングセット構築タイムラプス開始"
+              },
+              {
+                "sec": 27,
+                "mmss": "00:27",
+                "role": "緩急の抜き",
+                "note": "暗転と髑髏ホラー照明転換のトーン切替"
+              },
+              {
+                "sec": 78,
+                "mmss": "01:18",
+                "role": "ブランド回収",
+                "note": "再組み上げ＆番組モニター群からブランドコピー結語"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-018",
+        "domain": "doc_corp_interview",
+        "name": "原点モチーフ→試練と暗転→全員の顔・祝祭合流コーポレート型",
+        "english_name": "Heritage-to-Future Collective Trust Movie",
+        "status": "verified_pilot",
+        "archetype": "heritage_collective_trust",
+        "summary": "周年ムービー・企業ブランド・地域PR・組織統合映像の決定版。退屈な『年表の棒読み』を完全排除し、1つの象徴的原点（1つの手・朝の車両基地・明治の風景・二律背反の問い）から始め、中盤に『暗転・試練・静寂の問い（使命の再確認）』を挟んだ後、終盤に『社員・住民・あなた全員の顔』へ合流する種明かしで深い誇りと組織信頼を生む。",
+        "best_for": {
+          "purposes": [
+            "ブランディングムービー",
+            "プロモーション",
+            "採用・リクルーティング"
+          ],
+          "genres": [
+            "corporate",
+            "branded-movie",
+            "tv-cm"
+          ],
+          "viewer_effects": [
+            "温もり",
+            "祝祭感",
+            "信頼感",
+            "カタルシス"
+          ]
+        },
+        "avoid_when": [
+          "創業年・売上・事業所数を時系列年表で読み上げるだけの社内資料スライド構成（ST-AP-013）",
+          "最後に『人（社員・顧客・地域住民）』の体温へ帰着させず、無機質な企業ロゴだけで終わる案件"
+        ],
+        "duration_fit": [
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "象徴的な『1つの原点』と静かな出発",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 18,
+            "ratio_pct": 18,
+            "arousal": 42,
+            "valence": 35,
+            "curiosity_tension": 80,
+            "info_density": 2,
+            "cut_pace": "slow",
+            "audio_directive": "静かな生活音・単音楽器・朝の空気感で、壮大な歴史を『たった1つの小さな起点』から始める",
+            "visual_directive": "1つの手、朝の車両基地の列車、明治のモノクロ通り、臙脂色の1本の線など、歴史全体を背負う単一モチーフを確立",
+            "copy_directive": "年号羅列ではなく、二律背反の問いや原点の一言を端正に置く"
+          },
+          {
+            "beat_index": 2,
+            "label": "時代・地域・仲間の段階的拡張と反復モチーフ",
+            "narrative_role": "世界観提示",
+            "start_pct": 18,
+            "end_pct": 46,
+            "ratio_pct": 28,
+            "arousal": 64,
+            "valence": 62,
+            "curiosity_tension": 70,
+            "info_density": 3,
+            "cut_pace": "medium",
+            "audio_directive": "楽器層とリズムを徐々に重ね、時間や距離が進むにつれて人々の熱量が増していくクレッシェンドを描く",
+            "visual_directive": "街頭・窓・鏡・沿線駅・ミニチュア建築など『貫通する空間装置』を反復させながら、1人→3人→地域全体へ拡張する",
+            "copy_directive": "地名や時代を切り替える簡潔なアンカー表記（『祝！川内』、アーカイブ写真等）"
+          },
+          {
+            "beat_index": 3,
+            "label": "暗転・試練・純白/臙脂の呼吸カット（使命の抜き）",
+            "narrative_role": "緩急の抜き",
+            "start_pct": 46,
+            "end_pct": 64,
+            "ratio_pct": 18,
+            "arousal": 34,
+            "valence": -15,
+            "curiosity_tension": 92,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "中盤で意図的に静寂・無音呼吸・夜の暗転を作り、『なぜ私たちはこれを続けているのか』という使命の重みを響かせる",
+            "visual_directive": "スタジオ暗転の夜景灯火、月夜の異変・修理、極端に要素を削いだ臙脂色の呼吸カット、純白コピー『それは、あなたです。』の溜め",
+            "copy_directive": "歴史の核心・存在意義を射抜く1文のみを画面中央に堂々と置く"
+          },
+          {
+            "beat_index": 4,
+            "label": "種明かし・全員の顔・祝祭合流クライマックス",
+            "narrative_role": "感情強調",
+            "start_pct": 64,
+            "end_pct": 90,
+            "ratio_pct": 26,
+            "arousal": 94,
+            "valence": 95,
+            "curiosity_tension": 25,
+            "info_density": 5,
+            "cut_pace": "fast",
+            "audio_directive": "切実なボーカル・歓声・ブラスバンド・全楽器の祝祭的解放で、思わず笑顔や涙がこぼれる最大の感情頂点へ",
+            "visual_directive": "カメラ回り込みで社員一斉登場、終着駅ホームの虹色タオルの大海原、全時代笑顔のアンコール、基板再起動など『全員の顔』へ合流",
+            "copy_directive": "未来への約束タグライン（例：『ひとりひとりが、未来を灯す。』）"
+          },
+          {
+            "beat_index": 5,
+            "label": "未来の象徴・誇りあるロゴ着地",
+            "narrative_role": "締め",
+            "start_pct": 90,
+            "end_pct": 100,
+            "ratio_pct": 10,
+            "arousal": 44,
+            "valence": 90,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "static_hold",
+            "audio_directive": "温かな和音と拍手/歓声の余韻を丁寧に減衰させて終幕する",
+            "visual_directive": "手で綴った社名ロゴ、未来を見つめる少女、満月クレジットなど歴史が未来へ続く予感を残して着地",
+            "copy_directive": "周年メッセージ＋企業ロゴ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            42.0,
+            42.0,
+            64.0,
+            64.0,
+            64.0,
+            34.0,
+            94.0,
+            94.0,
+            94.0,
+            44.0
+          ],
+          "valence": [
+            35.0,
+            35.0,
+            62.0,
+            62.0,
+            62.0,
+            -15.0,
+            95.0,
+            95.0,
+            95.0,
+            90.0
+          ],
+          "curiosity_tension": [
+            80.0,
+            80.0,
+            70.0,
+            70.0,
+            70.0,
+            92.0,
+            25.0,
+            25.0,
+            25.0,
+            10.0
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 142.25,
+          "avg_cuts_per_10s": 4.96,
+          "cut_density_10bin": [
+            3.63,
+            3.16,
+            3.23,
+            4.81,
+            10.07,
+            4.09,
+            5.72,
+            4.16,
+            4.31,
+            6.43
+          ],
+          "audio_energy_10bin": [
+            8.4,
+            46.0,
+            54.5,
+            60.7,
+            62.1,
+            65.6,
+            62.1,
+            59.0,
+            64.1,
+            27.7
+          ],
+          "breather_dip_pct": 18.6
+        },
+        "turning_points": [
+          {
+            "at_pct": 48,
+            "type": "breather_drop",
+            "mechanism": "拡張の流れを一度止める『暗転・試練・無音呼吸カット』による使命の再定義",
+            "viewer_shift": "単なるお祝い映像から『この組織の存在意義』への深い共感へ昇華"
+          },
+          {
+            "at_pct": 72,
+            "type": "climax_peak",
+            "mechanism": "ミニチュア・個人・歴史断片の裏側から『社員・住民・あなた全員の顔』が現れる種明かし合流",
+            "viewer_shift": "圧倒的な人間の体温と連帯感による鳥肌・涙のカタルシス"
+          },
+          {
+            "at_pct": 92,
+            "type": "brand_payoff",
+            "mechanism": "過去の栄光ではなく『これから先の未来』へ矢印を向けてロゴ着地",
+            "viewer_shift": "古びた老舗ではなく『未来を託せる信頼ブランド』として記憶定着"
+          }
+        ],
+        "planning_principles": [
+          "原則5：年表の羅列ではなく、原点→成長→暗転/試練→全員合流のドラマ構造で歴史を語る（一致ルール4）",
+          "原則1：企業の視点ではなく『あなた・社員・住民』の笑顔へ帰着させる（matamitai-002）"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "貫通モチーフ（手・窓・列車・線）の時代接続",
+            "カメラ回り込み種明かし",
+            "余白呼吸コピーカード"
+          ],
+          "music_recipes": [
+            "RC-ARR-001",
+            "RC-VOC-001",
+            "RC-MST-001"
+          ],
+          "design_recipes": [
+            "DT-001",
+            "DT-002",
+            "DT-003"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "rNPXKST8SOE",
+            "title": "「その化学は、すべてに愛をつなぐ」篇　ナミックス株式会社 | ブランドムービー",
+            "url": "https://www.youtube.com/watch?v=rNPXKST8SOE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.5,
+            "duration_sec": 164.65,
+            "measured_cuts_per_10s": 4.37,
+            "measured_dynamic_range_db": 28.0,
+            "measured_breather_pct": 48.2,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "115.3s–131.7s",
+                "value": 93.0
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "49.4s–65.9s",
+                "value": 67.4
+              },
+              "peak_cut_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "98.8s–115.3s",
+                "value": 13.97
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 4.37/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "実測DR 28.0dB・抜き48.2%。生活音と看病・修理の試練から、01:47のコネクタ接続＆黄金基板再起動で感情が決壊する企業ブランド傑作。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "巨木ツリーハウスへの帰路と緻密な生活音導入"
+              },
+              {
+                "sec": 85,
+                "mmss": "01:25",
+                "role": "緩急の抜き",
+                "note": "異変に対する必死の修理と屋根上風車増設の試練"
+              },
+              {
+                "sec": 107,
+                "mmss": "01:47",
+                "role": "感情強調",
+                "note": "コネクタ接続から黄金基板点火＆極彩色再起動の決壊"
+              },
+              {
+                "sec": 139,
+                "mmss": "02:19",
+                "role": "締め",
+                "note": "タグライン・NAMICSロゴと満月クレジット"
+              }
+            ]
+          },
+          {
+            "video_id": "_ZBz2CPRyJA",
+            "title": "資生堂150周年記念CM",
+            "url": "https://www.youtube.com/watch?v=_ZBz2CPRyJA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 120.47,
+            "measured_cuts_per_10s": 3.98,
+            "measured_dynamic_range_db": 7.49,
+            "measured_breather_pct": 6.7,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "36.1s–48.2s",
+                "value": 91.8
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 6,
+                "pct_range": "60–70%",
+                "sec_range": "72.3s–84.3s",
+                "value": 28.1
+              },
+              "peak_cut_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "24.1s–36.1s",
+                "value": 4.98
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 3.98/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "明治起源→全時代シャッフル→純白コピー『それは、あなたです。』の極点抜き→笑顔アンコール＆未来の少女で閉じる150周年交響曲。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "明治5年・銀座資生堂のモノクロ風景と起源提示"
+              },
+              {
+                "sec": 61,
+                "mmss": "01:01",
+                "role": "緩急の抜き",
+                "note": "全時代シャッフルから純白コピー『それは、あなたです。』への一点収束"
+              },
+              {
+                "sec": 91,
+                "mmss": "01:31",
+                "role": "感情強調",
+                "note": "光に満たされる全時代笑顔のアンコールと『150周年の資生堂です』"
+              }
+            ]
+          },
+          {
+            "video_id": "924893019",
+            "title": "Waseda afc 100th movie / Waseda University Association Football Club",
+            "url": "https://vimeo.com/924893019",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 97.11,
+            "measured_cuts_per_10s": 11.33,
+            "measured_dynamic_range_db": 8.16,
+            "measured_breather_pct": 9.0,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 5,
+                "pct_range": "50–60%",
+                "sec_range": "48.6s–58.3s",
+                "value": 89.7
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 3,
+                "pct_range": "30–40%",
+                "sec_range": "29.1s–38.8s",
+                "value": 51.5
+              },
+              "peak_cut_bin": {
+                "bin_index": 4,
+                "pct_range": "40–50%",
+                "sec_range": "38.8s–48.6s",
+                "value": 38.1
+              },
+              "edit_detection_mode": "rapid_cut_montage",
+              "edit_detection_note": "scdet(閾値12)平均 11.33/10s の高速カット・モンタージュ主体。"
+            },
+            "why_it_fits": "『勝つことがすべてだ／すべてじゃない』の二律背反から始まり、臙脂の呼吸カットと歴史アーカイブを交錯させ核心の問いへ導く100周年映像。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "臙脂色の地平と二律背反コピーの開幕"
+              },
+              {
+                "sec": 44,
+                "mmss": "00:44",
+                "role": "緩急の抜き",
+                "note": "歴史スタジアム多層コラージュと呼吸カットによる現実への問い"
+              },
+              {
+                "sec": 60,
+                "mmss": "01:00",
+                "role": "転換",
+                "note": "核心の問い『なぜ、大学でサッカーするのか？』"
+              },
+              {
+                "sec": 76,
+                "mmss": "01:16",
+                "role": "感情強調",
+                "note": "歓喜と雨中の背番号9から決意宣言・白い円の反転カタルシス"
+              }
+            ]
+          },
+          {
+            "video_id": "Ef3gtgIIsc0",
+            "title": "関電工 80周年記念ムービー「これからも、ずっと」篇",
+            "url": "https://www.youtube.com/watch?v=Ef3gtgIIsc0",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 148.91,
+            "measured_cuts_per_10s": 0.67,
+            "measured_dynamic_range_db": 19.07,
+            "measured_breather_pct": 28.4,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 8,
+                "pct_range": "80–90%",
+                "sec_range": "119.1s–134.0s",
+                "value": 97.7
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 2,
+                "pct_range": "20–30%",
+                "sec_range": "29.8s–44.7s",
+                "value": 23.3
+              },
+              "peak_cut_bin": {
+                "bin_index": 9,
+                "pct_range": "90–100%",
+                "sec_range": "134.0s–148.9s",
+                "value": 4.7
+              },
+              "edit_detection_mode": "continuous_or_matchcut_dominant",
+              "edit_detection_note": "scdet(閾値12)の機械カット検出は 0.67/10s と極低値。長回し・連続変態・マッチカット主体の作品であり、人間が知覚する画面変化リズムとは分離して解釈する。"
+            },
+            "why_it_fits": "実測DR 19.1dB・抜き28.4%。1つの手→都市成長→スタジオ暗転の夜景灯火（使命の抜き）→01:55カメラ回り込みで社員一斉登場の種明かし。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "青い指先の『1つの手』が電線を繋ぐ80年前の起点"
+              },
+              {
+                "sec": 50,
+                "mmss": "00:50",
+                "role": "緩急の抜き",
+                "note": "スタジオ暗転と夜景イルミネーションが浮かぶ使命の視覚化"
+              },
+              {
+                "sec": 115,
+                "mmss": "01:55",
+                "role": "感情強調",
+                "note": "テーブル脇カメラ回り込みからの社員一斉登場カタルシス"
+              },
+              {
+                "sec": 138,
+                "mmss": "02:18",
+                "role": "締め",
+                "note": "社員の歓喜と手で綴ったKANDENKOロゴの結び"
+              }
+            ]
+          },
+          {
+            "video_id": "tK2pu1i1OqQ",
+            "title": "九州新幹線全線開業「祝！九州」",
+            "url": "https://youtu.be/tK2pu1i1OqQ",
+            "calibration_status": "legacy_uncalibrated",
+            "score_source": "legacy_overall_100",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 180.09,
+            "measured_cuts_per_10s": 4.44,
+            "measured_dynamic_range_db": 3.02,
+            "measured_breather_pct": 0.7,
+            "measured_highlights": {
+              "peak_audio_bin": {
+                "bin_index": 1,
+                "pct_range": "10–20%",
+                "sec_range": "18.0s–36.0s",
+                "value": 46.1
+              },
+              "lowest_mid_audio_bin": {
+                "bin_index": 7,
+                "pct_range": "70–80%",
+                "sec_range": "126.1s–144.1s",
+                "value": 12.8
+              },
+              "peak_cut_bin": {
+                "bin_index": 0,
+                "pct_range": "0–10%",
+                "sec_range": "0.0s–18.0s",
+                "value": 7.22
+              },
+              "edit_detection_mode": "moderate_cut_rhythm",
+              "edit_detection_note": "scdet(閾値12)平均 4.44/10s の中庸〜緩急カット編集主体。"
+            },
+            "why_it_fits": "鹿児島の静かな朝→南から北への沿線ウェーブ段階増幅→終着駅ホームの暗がり突破→虹色タオルの大群衆合流フィナーレ。",
+            "key_timestamps": [
+              {
+                "sec": 0,
+                "mmss": "00:00",
+                "role": "掴み",
+                "note": "車両基地の朝と鹿児島からの出発幕開け"
+              },
+              {
+                "sec": 72,
+                "mmss": "01:12",
+                "role": "世界観提示",
+                "note": "ホーム歓声と新郎新婦・沿線住民の人間ドラマ増幅"
+              },
+              {
+                "sec": 144,
+                "mmss": "02:24",
+                "role": "感情強調",
+                "note": "運転席POVの終着駅進入から虹色タオルの大群衆フィナーレ"
               }
             ]
           }
@@ -7060,18 +9270,78 @@
           "ST-014"
         ],
         "detection_rule": "最終ビート比率が25%超でstatic_hold放置、または最終ビートのnarrative_roleが『締め』『ブランド回収』以外ならFAIL。"
+      },
+      {
+        "id": "ST-AP-013",
+        "domain": "doc_corp_interview",
+        "name": "経歴・年表の平坦読み上げ＆自画自賛スローガン羅列",
+        "severity": "P0",
+        "symptom": "創業年・事業概要・福利厚生・数字実績を時系列や箇条書きで平坦に読み上げ、問いかけも葛藤もストーリーのうねりもない。",
+        "why_it_fails": "視聴者（求職者・顧客）にとって『自分に関係のある物語』にならず、開始数秒で『退屈な会社説明資料』と判定されて離脱される。",
+        "physical_red_flag": "感情明暗(valence)に負の谷や緊張変調がなく、第1ビートから最終ビートまで説明一辺倒（iketeru-planning 原則5 / DB低評価実例：180268773, Z-nPJFF1PYY）。",
+        "fix_recipe_ids": [
+          "ST-015",
+          "ST-018",
+          "ST-017"
+        ],
+        "detection_rule": "doc_corp_interview構成で全ビートが『情報提示』偏重、またはarousal振れ幅<25かつ質問・葛藤の谷(valence<=10)がない場合FAIL。"
+      },
+      {
+        "id": "ST-AP-014",
+        "domain": "doc_corp_interview",
+        "name": "顔出し語りっぱなし（Bロール欠如）＆無音Bロール断絶",
+        "severity": "P0",
+        "symptom": "インタビュイーが会議室で話すバストアップ画ばかりが延々と続く、あるいはBロールを挟んでも現場音・生活音が完全に消えてBGMと断絶する。",
+        "why_it_fails": "言葉の裏付けとなる『現場のリアリティと体温』が視覚・聴覚の両面で欠落し、説得力と視聴維持率が急落する。",
+        "physical_red_flag": "visual_directiveに現場・作業・手元・Bロール・証拠映像の具体記述がなく、audio_directiveにも環境音/語り/音の繋ぎがない（iketeru-planning 原則11 / DB低評価実例：48731498）。",
+        "fix_recipe_ids": [
+          "ST-016",
+          "ST-017",
+          "ST-015"
+        ],
+        "detection_rule": "doc_corp_interview構成で展開ビートのvisual_directiveに現場/作業/Bロール/証拠描写が欠落、またはaudio_directive空欄の場合FAIL。"
+      },
+      {
+        "id": "ST-AP-015",
+        "domain": "doc_corp_interview",
+        "name": "『語らない沈黙（間合い）』の過剰カットによる感情の薄っぺら化",
+        "severity": "P1",
+        "symptom": "YouTube雑談風のジェットカットで息継ぎ・沈黙・余白カードをすべて詰め込み、60秒〜数分間ずっと早口で喋り続ける。",
+        "why_it_fails": "視聴者が言葉の重みを咀嚼したり共感する心理的スペースが消滅し、どれだけ良いことを語っても軽く安っぽい印象になる。",
+        "physical_red_flag": "60秒以上の構成で中盤(35〜75%)に『緩急の抜き』ビート(arousal<=50 または cut_pace=='slow')が存在しない（優良対比：J7uBf1gD6JY 抜き44.8%, w8QgUN09cqk 無言余白カード）。",
+        "fix_recipe_ids": [
+          "ST-016",
+          "ST-015",
+          "ST-018"
+        ],
+        "detection_rule": "doc_corp_interviewで60秒以上かつ35〜75%区間に『緩急の抜き』またはslow/arousal<=50の余白ビートがない場合FAIL。"
+      },
+      {
+        "id": "ST-AP-016",
+        "domain": "doc_corp_interview",
+        "name": "葛藤・課題・試行錯誤（谷）の欠如による信頼形成失敗",
+        "severity": "P1",
+        "symptom": "最初から最後まで『素晴らしい仲間・完璧な製品・輝かしい成功』だけを笑顔で語り、課題・悩み・テスト工程・失敗からの学びを一切見せない。",
+        "why_it_fails": "現代の求職者・B2B決裁者は『弱みを見せない宣伝』を即座に嘘くさいと見抜く。葛藤や試行錯誤の開示こそが信頼形成の決定打になる。",
+        "physical_red_flag": "前半〜中盤(15〜65%)の全ビートでvalence>35かつcuriosity_tension<75のまま推移し、課題/試練/検証の谷がゼロ。",
+        "fix_recipe_ids": [
+          "ST-015",
+          "ST-016",
+          "ST-017"
+        ],
+        "detection_rule": "doc_corp_interviewで15〜65%区間に『葛藤・試練・検証の谷（valence<=35 または curiosity_tension>=80）』が存在しない場合FAIL。"
       }
     ]
   },
   "audit": {
-    "audited_at": "2026-12-22T16:16:17+09:00",
+    "audited_at": "2026-12-22T16:26:34+09:00",
     "status": "PASS",
-    "recipes_checked": 14,
-    "anti_patterns_checked": 12,
-    "unique_evidence_videos_verified": 60,
-    "timestamps_checked": 213,
-    "recipes_sha256": "7a63ce38a91f82fdb7c72af3cedf9ffb6352a2bd60fb4a79b4b8bad73ac571dd",
-    "telemetry_sha256": "937ba313c0b8f35a1449008cd77511d09240f545effc5508ba56dc2d4b9eaec4",
+    "recipes_checked": 18,
+    "anti_patterns_checked": 16,
+    "unique_evidence_videos_verified": 80,
+    "timestamps_checked": 284,
+    "recipes_sha256": "76abc642f3b18d5faf3c543c1b4dfa49f0443660281db7a6a78c03686b073956",
+    "telemetry_sha256": "2499100ef6458276c1593cf55c5028fdd9d285be47ddf24dedc3552555bf1874",
     "error_count": 0,
     "warning_count": 0,
     "errors": [],

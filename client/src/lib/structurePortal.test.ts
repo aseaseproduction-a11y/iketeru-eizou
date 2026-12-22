@@ -21,12 +21,12 @@ const BUNDLE_PATH = path.resolve(
 describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
   const bundle: StructureBundle = JSON.parse(fs.readFileSync(BUNDLE_PATH, "utf-8"));
 
-  it("loads Fail-Closed PASS bundle with 14 ST-* recipes (8 CM/Promo + 6 MV/OPED), 12 ST-AP-* anti-patterns, and 60 unique verified videos", () => {
+  it("loads Fail-Closed PASS bundle with 18 ST-* recipes (8 CM/Promo + 6 MV/OPED + 4 Recruiting/Interview/Doc), 16 ST-AP-* anti-patterns, and 80 unique verified videos", () => {
     expect(bundle.audit.status).toBe("PASS");
     expect(bundle.audit.error_count).toBe(0);
-    expect(bundle.catalog.recipes).toHaveLength(14);
-    expect(bundle.catalog.anti_patterns).toHaveLength(12);
-    expect(bundle.audit.unique_evidence_videos_verified).toBe(60);
+    expect(bundle.catalog.recipes).toHaveLength(18);
+    expect(bundle.catalog.anti_patterns).toHaveLength(16);
+    expect(bundle.audit.unique_evidence_videos_verified).toBe(80);
 
     for (const r of bundle.catalog.recipes) {
       const sum = r.beats.reduce((acc, b) => acc + b.ratio_pct, 0);
@@ -37,6 +37,7 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
       for (const ev of r.evidence_videos) {
         expect(ev.measured_highlights.peak_audio_bin.sec_range).toBeTruthy();
         expect(ev.measured_highlights.edit_detection_note).toBeTruthy();
+        expect(ev.score_source).toBeTruthy();
       }
     }
   });
@@ -56,6 +57,10 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     const byMv = filterStructureRecipes(bundle.catalog.recipes, { domain: "mv_oped" });
     expect(byMv).toHaveLength(6);
     expect(byMv.map((r) => r.id)).toContain("ST-010");
+    const byDoc = filterStructureRecipes(bundle.catalog.recipes, { domain: "doc_corp_interview" });
+    expect(byDoc).toHaveLength(4);
+    expect(byDoc.map((r) => r.id)).toContain("ST-015");
+    expect(byDoc.map((r) => r.id)).toContain("ST-016");
     const byShort = filterStructureRecipes(bundle.catalog.recipes, { durationFit: "15s" });
     expect(byShort.length).toBeGreaterThanOrEqual(3);
   });

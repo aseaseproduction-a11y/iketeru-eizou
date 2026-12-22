@@ -47,11 +47,17 @@ export interface StructureMeasuredHighlights {
   edit_detection_note: string;
 }
 
+export type StructureDomain = "cm_promo" | "mv_oped" | "doc_corp_interview";
+
 export interface StructureEvidenceVideo {
   video_id: string;
   title: string;
   url: string;
-  calibration_status: "calibrated_verified" | "calibrated_unverified_genre";
+  calibration_status:
+    | "calibrated_verified"
+    | "calibrated_unverified_genre"
+    | "legacy_uncalibrated";
+  score_source: "calibrated" | "legacy_overall_100";
   calibrated_rank: string;
   calibrated_score: number;
   duration_sec: number;
@@ -65,7 +71,7 @@ export interface StructureEvidenceVideo {
 
 export interface StructureRecipe {
   id: string;
-  domain: "cm_promo" | "mv_oped";
+  domain: StructureDomain;
   name: string;
   english_name: string;
   status: string;
@@ -105,7 +111,7 @@ export interface StructureRecipe {
 
 export interface StructureAntiPattern {
   id: string;
-  domain: "all" | "cm_promo" | "mv_oped";
+  domain: "all" | StructureDomain;
   name: string;
   severity: "P0" | "P1" | "P2";
   symptom: string;

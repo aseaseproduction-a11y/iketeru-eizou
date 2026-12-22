@@ -177,7 +177,9 @@ export default function StructurePortalPage() {
   const [bundle, setBundle] = useState<StructureBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [tab, setTab] = useState<"recipes" | "antipatterns">("recipes");
-  const [domain, setDomain] = useState<"all" | "cm_promo" | "mv_oped">("all");
+  const [domain, setDomain] = useState<
+    "all" | "cm_promo" | "mv_oped" | "doc_corp_interview"
+  >("all");
   const [query, setQuery] = useState("");
   const [durationFit, setDurationFit] = useState("");
   const [purpose, setPurpose] = useState("");
@@ -338,7 +340,7 @@ export default function StructurePortalPage() {
                   収録ドメイン
                 </div>
                 <div className="text-sm sm:text-base font-bold mt-1">
-                  CM/プロモ ＋ MV/アニメOPED
+                  CM/プロモ ＋ MV/OPED ＋ 採用/事例・密着
                 </div>
               </div>
               <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
@@ -348,7 +350,7 @@ export default function StructurePortalPage() {
                 <div className="text-xl font-bold mt-0.5">
                   {bundle.catalog.recipes.length} 型{" "}
                   <span className="text-xs font-normal text-muted-foreground">
-                    (ST-001〜014)
+                    (ST-001〜018)
                   </span>
                 </div>
               </div>
@@ -387,6 +389,10 @@ export default function StructurePortalPage() {
                       [
                         "mv_oped",
                         `MV・アニメOPED (${bundle.catalog.recipes.filter((r) => r.domain === "mv_oped").length}型)`,
+                      ],
+                      [
+                        "doc_corp_interview",
+                        `採用・事例・ドキュメンタリー (${bundle.catalog.recipes.filter((r) => r.domain === "doc_corp_interview").length}型)`,
                       ],
                     ] as const
                   ).map(([val, lbl]) => (
@@ -447,6 +453,8 @@ export default function StructurePortalPage() {
                     <option value="採用・リクルーティング">
                       採用・リクルーティング
                     </option>
+                    <option value="インタビュー">インタビュー</option>
+                    <option value="企画系">企画系</option>
                   </select>
                 </div>
 
@@ -473,7 +481,11 @@ export default function StructurePortalPage() {
                             <span className="font-mono text-xs font-bold text-emerald-300">
                               {r.id}{" "}
                               <span className="text-[10px] font-normal px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-300 ml-1">
-                                {r.domain === "mv_oped" ? "MV/OPED" : "CM/プロモ"}
+                                {r.domain === "mv_oped"
+                                  ? "MV/OPED"
+                                  : r.domain === "doc_corp_interview"
+                                    ? "採用/事例・密着"
+                                    : "CM/プロモ"}
                               </span>
                             </span>
                             <span className="text-[11px] text-muted-foreground">
@@ -851,7 +863,13 @@ export default function StructurePortalPage() {
                                 {ev.calibration_status ===
                                   "calibrated_unverified_genre" && (
                                   <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
-                                    OPED枠較正
+                                    非検証枠較正
+                                  </span>
+                                )}
+                                {ev.calibration_status ===
+                                  "legacy_uncalibrated" && (
+                                  <span className="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300">
+                                    視聴済・旧基準採点
                                   </span>
                                 )}
                               </div>
