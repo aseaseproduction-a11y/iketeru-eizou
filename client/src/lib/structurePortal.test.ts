@@ -1,0 +1,72 @@
+import fs from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  buildStructureDirectorBrief,
+  filterStructureRecipes,
+  makeExternalTimestampUrl,
+  scaleBeatsToDuration,
+  type StructureBundle,
+} from "./structurePortal";
+
+const BUNDLE_PATH = path.resolve(
+  __dirname,
+  "..",
+  "..",
+  "public",
+  "structure-data",
+  "structure_bundle.json",
+);
+
+describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
+  const bundle: StructureBundle = JSON.parse(fs.readFileSync(BUNDLE_PATH, "utf-8"));
+
+  it("loads Fail-Closed PASS bundle with 8 ST-* recipes, 8 ST-AP-* anti-patterns, and 30 unique verified videos", () => {
+    expect(bundle.audit.status).toBe("PASS");
+    expect(bundle.audit.error_count).toBe(0);
+    expect(bundle.catalog.recipes).toHaveLength(8);
+    expect(bundle.catalog.anti_patterns).toHaveLength(8);
+    expect(bundle.audit.unique_evidence_videos_verified).toBe(30);
+
+    for (const r of bundle.catalog.recipes) {
+      const sum = r.beats.reduce((acc, b) => acc + b.ratio_pct, 0);
+      expect(sum).toBe(100);
+      expect(r.emotion_curve_10bin.arousal).toHaveLength(10);
+      expect(r.measured_physical_profile.cut_density_10bin).toHaveLength(10);
+      expect(r.measured_physical_profile.audio_energy_10bin).toHaveLength(10);
+    }
+  });
+
+  it("scales normalized 0-100% beats accurately to arbitrary durations", () => {
+    const st002 = bundle.catalog.recipes.find((r) => r.id === "ST-002")!;
+    const scaled = scaleBeatsToDuration(st002.beats, 30);
+    expect(scaled[0].start_sec).toBe(0);
+    expect(scaled[scaled.length - 1].end_sec).toBe(30);
+    const totalDur = scaled.reduce((acc, b) => acc + b.duration_sec, 0);
+    expect(totalDur).toBeCloseTo(30, 1);
+  });
+
+  it("filters recipes by query, duration_fit, and purpose", () => {
+    const byKeyword = filterStructureRecipes(bundle.catalog.recipes, { query: "遅延報酬" });
+    expect(byKeyword.map((r) => r.id)).toContain("ST-003");
+    const byShort = filterStructureRecipes(bundle.catalog.recipes, { durationFit: "15s" });
+    expect(byShort.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("builds timestamp deep links and AI Director brief with recipe & anti-pattern IDs", () => {
+    expect(makeExternalTimestampUrl("https://www.youtube.com/watch?v=_ve4M4UsJQo", 105)).toBe(
+      "https://www.youtube.com/watch?v=_ve4M4UsJQo&t=105s",
+    );
+    expect(makeExternalTimestampUrl("https://vimeo.com/260493809", 38)).toBe(
+      "https://vimeo.com/260493809#t=38s",
+    );
+    const brief = buildStructureDirectorBrief(
+      bundle.catalog.recipes[0],
+      bundle.catalog.anti_patterns,
+      60,
+    );
+    expect(brief).toContain("ST-001");
+    expect(brief).toContain("ST-AP-001");
+    expect(brief).toContain("60秒");
+  });
+});

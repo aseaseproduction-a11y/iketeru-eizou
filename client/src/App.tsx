@@ -8,12 +8,14 @@ import Home from "./pages/Home";
 import ManageVideos from "./pages/ManageVideos";
 import MotionLibraryPage from "./pages/MotionLibraryPage";
 import MusicPortalPage from "./pages/MusicPortalPage";
+import StructurePortalPage from "./pages/StructurePortalPage";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/motion"} component={MotionLibraryPage} />
+      <Route path={"/structure"} component={StructurePortalPage} />
       <Route path={"/manage"} component={ManageVideos} />
       <Route path={"/music"} component={MusicPortalPage} />
       <Route path={"/music/recipes"} component={MusicPortalPage} />

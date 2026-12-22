@@ -1,0 +1,206 @@
+export interface StructureBeat {
+  beat_index: number;
+  label: string;
+  narrative_role: string;
+  start_pct: number;
+  end_pct: number;
+  ratio_pct: number;
+  arousal: number;
+  valence: number;
+  curiosity_tension: number;
+  info_density: number;
+  cut_pace: string;
+  audio_directive: string;
+  visual_directive: string;
+  copy_directive: string;
+}
+
+export interface StructureTurningPoint {
+  at_pct: number;
+  type: string;
+  mechanism: string;
+  viewer_shift: string;
+}
+
+export interface StructureTimestamp {
+  sec: number;
+  mmss: string;
+  role: string;
+  note: string;
+}
+
+export interface StructureEvidenceVideo {
+  video_id: string;
+  title: string;
+  url: string;
+  calibrated_rank: string;
+  calibrated_score: number;
+  duration_sec: number;
+  measured_cuts_per_10s: number;
+  measured_dynamic_range_db: number;
+  measured_breather_pct: number;
+  why_it_fits: string;
+  key_timestamps: StructureTimestamp[];
+}
+
+export interface StructureRecipe {
+  id: string;
+  name: string;
+  english_name: string;
+  status: string;
+  archetype: string;
+  summary: string;
+  best_for: {
+    purposes: string[];
+    genres: string[];
+    viewer_effects: string[];
+  };
+  avoid_when: string[];
+  duration_fit: string[];
+  beats: StructureBeat[];
+  emotion_curve_10bin: {
+    bins_pct: number[];
+    arousal: number[];
+    valence: number[];
+    curiosity_tension: number[];
+  };
+  measured_physical_profile: {
+    sample_count: number;
+    avg_duration_sec: number;
+    avg_cuts_per_10s: number;
+    cut_density_10bin: number[];
+    audio_energy_10bin: number[];
+    breather_dip_pct: number;
+  };
+  turning_points: StructureTurningPoint[];
+  planning_principles: string[];
+  cross_domain_synergy: {
+    motion_roles: string[];
+    music_recipes: string[];
+    design_recipes: string[];
+  };
+  evidence_videos: StructureEvidenceVideo[];
+}
+
+export interface StructureAntiPattern {
+  id: string;
+  name: string;
+  severity: "P0" | "P1" | "P2";
+  symptom: string;
+  why_it_fails: string;
+  physical_red_flag: string;
+  fix_recipe_ids: string[];
+  detection_rule: string;
+}
+
+export interface StructureAuditReport {
+  audited_at: string;
+  status: "PASS" | "FAIL";
+  recipes_checked: number;
+  anti_patterns_checked: number;
+  unique_evidence_videos_verified: number;
+  timestamps_checked: number;
+  recipes_sha256: string;
+  telemetry_sha256: string;
+  error_count: number;
+  warning_count: number;
+}
+
+export interface StructureBundle {
+  catalog: {
+    schema_version: string;
+    generated_at: string;
+    pilot_scope: {
+      name: string;
+      target_buckets: string[];
+      pilot_video_count: number;
+      covered_in_recipes_count: number;
+      duration_range_sec: [number, number];
+      min_calibrated_score: number;
+    };
+    recipes: StructureRecipe[];
+    anti_patterns: StructureAntiPattern[];
+  };
+  audit: StructureAuditReport;
+}
+
+export interface ScaledStructureBeat extends StructureBeat {
+  start_sec: number;
+  end_sec: number;
+  duration_sec: number;
+}
+
+export function scaleBeatsToDuration(
+  beats: StructureBeat[],
+  durationSec: number,
+): ScaledStructureBeat[] {
+  const dur = Math.max(3, Number(durationSec) || 30);
+  return beats.map((b) => {
+    const startSec = Number(((b.start_pct / 100) * dur).toFixed(1));
+    const endSec = Number(((b.end_pct / 100) * dur).toFixed(1));
+    return {
+      ...b,
+      start_sec: startSec,
+      end_sec: endSec,
+      duration_sec: Number(Math.max(0.1, endSec - startSec).toFixed(1)),
+    };
+  });
+}
+
+export function filterStructureRecipes(
+  recipes: StructureRecipe[],
+  opts: { query?: string; durationFit?: string; purpose?: string },
+): StructureRecipe[] {
+  const q = (opts.query || "").trim().toLowerCase();
+  const dur = (opts.durationFit || "").trim();
+  const pur = (opts.purpose || "").trim();
+  return recipes.filter((r) => {
+    if (dur && !r.duration_fit.includes(dur)) return false;
+    if (pur && !r.best_for.purposes.includes(pur)) return false;
+    if (q) {
+      const hay = JSON.stringify(r).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+export function makeExternalTimestampUrl(url: string, sec: number): string {
+  const s = Math.max(0, Math.floor(sec || 0));
+  if (!url) return "#";
+  if (url.includes("youtube.com") || url.includes("youtu.be")) {
+    return `${url}${url.includes("?") ? "&" : "?"}t=${s}s`;
+  }
+  if (url.includes("vimeo.com")) {
+    return `${url}#t=${s}s`;
+  }
+  return url;
+}
+
+export function buildStructureDirectorBrief(
+  recipe: StructureRecipe,
+  antiPatterns: StructureAntiPattern[],
+  durationSec: number,
+): string {
+  const scaled = scaleBeatsToDuration(recipe.beats, durationSec);
+  const mp = recipe.measured_physical_profile;
+  const lines = [
+    `【適用マクロ構成レシピ】${recipe.id}：${recipe.name}（${recipe.english_name}）`,
+    `【想定尺】${durationSec}秒`,
+    `【回避アンチパターン】${antiPatterns.map((a) => a.id).join(", ")}`,
+    `【概要】${recipe.summary}`,
+    `【タイムライン＆感情曲線設計（実測平均カット密度 ${mp.avg_cuts_per_10s}/10s・抜き比率 ${mp.breather_dip_pct}%）】`,
+  ];
+  for (const b of scaled) {
+    lines.push(
+      `- Beat ${b.beat_index} [${b.start_sec.toFixed(1)}s〜${b.end_sec.toFixed(1)}s / ${b.ratio_pct}%] ${b.label}（役割:${b.narrative_role} / 高揚:${b.arousal} 明暗:${b.valence} 疑問張力:${b.curiosity_tension} 密度:${b.info_density}/5）` +
+        `\n  ・映像: ${b.visual_directive}` +
+        `\n  ・音響: ${b.audio_directive}` +
+        `\n  ・文字: ${b.copy_directive}`,
+    );
+  }
+  lines.push(
+    `【横断連携】モーション: ${recipe.cross_domain_synergy.motion_roles.join(" / ")} | 音楽: ${recipe.cross_domain_synergy.music_recipes.join(", ")} | デザイン: ${recipe.cross_domain_synergy.design_recipes.join(", ")}`,
+  );
+  return lines.join("\n");
+}
