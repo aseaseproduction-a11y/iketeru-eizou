@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>プロ水準音楽図鑑 v4.0（基礎20 / 100 MU-PRO / 60 AP）｜イケてるクリエイティブ</title>
+  <meta name="description" content="3段階AI読込プロトコル搭載。音楽基礎憲法20か条（MU-BASE-001〜020）＋5領域プロ100技法（MU-PRO-001〜100・全100実作SVG図解＆PRO↔NG比較切替＆Web Audio試聴）＋AI音楽臭22＆素人DTM NG25含むアンチパターン大全60件（AP-001〜060）。" />
+  <meta property="og:title" content="プロ水準音楽図鑑 v4.0【100技法達成】｜イケてるクリエイティブ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://iketeru-eizou.vercel.app/music/pro/" />
+  <meta property="og:description" content="基礎憲法20＋5領域プロ100技法（全100実作SVG図解・PRO 95点↔NG 60点切替・Web Audio試聴）＋アンチパターン60件。" />
+  <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --paper: #090a0c; --paper-elev: #111317; --paper-elev-2: #16181e;
+      --ink: #f3f4f6; --ink-72: rgba(243,244,246,0.76); --ink-52: rgba(243,244,246,0.58);
+      --rule: rgba(255,255,255,0.09); --rule-strong: rgba(255,255,255,0.22);
+      --vermilion: #FF3B00; --red-text: #ff6b6b; --red-bg: #c81e2b;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Space Grotesk", "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+    body { background-image: linear-gradient(to right, rgba(255,255,255,0.024) 1px, transparent 1px); background-size: 25% 100%; }
+    a { color: inherit; }
+
+    /* Shared pixel-identical .ikBar */
+    .ikHeader { position: sticky; top: 0; z-index: 40; }
+    .ikBar.ikBar,.ikBar.ikBar *{box-sizing:border-box}
+    .ikBar.ikBar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:100%;height:54px;min-height:54px;padding:0 16px;gap:22px;background:rgba(11,12,15,.92);border-bottom:1px solid rgba(255,255,255,.12);color:white;font:700 14px/1.35 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0}
+    .ikBar.ikBar .ikMark{display:block;width:28px;height:26px;border-radius:3px;font:800 12px/26px Consolas,monospace;text-align:center;background:#f3f4f6;color:#090a0c}
+    .ikBar.ikBar .ikNav{display:flex;gap:18px;margin:0;padding:0;align-items:center;white-space:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}
+    .ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{display:block;flex:none;white-space:nowrap;color:#c4c6ca;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;text-decoration:none;font:inherit;letter-spacing:0;padding:13px 0 11px}
+    .ikBar.ikBar .ikNav a.on{color:white;border-bottom-color:#ff3b00}
+    @media(max-width:640px){
+      .ikBar.ikBar{height:46px;min-height:46px;padding:0 10px;gap:10px;justify-content:flex-start;font-size:12px}
+      .ikBar.ikBar .ikMark{display:none}
+      .ikBar.ikBar .ikNav{gap:10px}
+      .ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{padding:11px 0 9px}
+    }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 36px 20px 80px; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red-text); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 4.4vw, 48px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
+    .lead { font-size: 15px; line-height: 1.7; color: var(--ink-72); max-width: 880px; margin: 0 0 22px; }
+    .heroActs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+    .btn { appearance: none; cursor: pointer; font: 700 13px/1.2 var(--sans); padding: 11px 18px; min-height: 40px; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btnPrimary { background: var(--red-bg); border-color: var(--red-bg); color: #fff; }
+    .secHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule-strong); padding-bottom: 10px; margin: 42px 0 18px; }
+    .secHead h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
+    .secMeta { font-family: var(--mono); font-size: 12px; color: var(--ink-52); }
+
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media(max-width:900px){ .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media(max-width:640px){ .grid2, .grid3 { grid-template-columns: 1fr; } .btn { min-height: 44px; } }
+
+    .card { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
+    .cardTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; }
+    .idTag { color: var(--red-text); font-weight: 700; }
+    .pill { background: var(--paper-elev-2); border: 1px solid var(--rule); padding: 4px 8px; border-radius: 3px; color: var(--ink-72); font-size: 11px; }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.4; }
+    .card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink-72); }
+    .params { font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-52); border-top: 1px solid var(--rule); padding-top: 8px; }
+
+    /* Live SVG DAW Blueprint + PRO 95 <-> NG 60 Toggle + Web Audio Preview */
+    .specBox { margin: 0 0 12px; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; background: #0b0d12; }
+    .specBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 10px; background: #13161d; border-bottom: 1px solid var(--rule); }
+    .specLeft { display: flex; align-items: center; gap: 8px; }
+    .playBtn { appearance: none; cursor: pointer; border: 1px solid var(--rule-strong); border-radius: 4px; background: #1d2432; color: #f8fafc; padding: 4px 9px; font: 700 11px/1.1 var(--mono); }
+    .playBtn:hover { background: #2b3548; }
+    .modeSeg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; }
+    .modeBtn { appearance: none; cursor: pointer; border: 0; padding: 5px 9px; font: 700 11px/1.1 var(--mono); background: transparent; color: var(--ink-72); }
+    .modeBtn[aria-pressed="true"].mPro { background: #15803d; color: #fff; }
+    .modeBtn[aria-pressed="true"].mNg { background: var(--red-bg); color: #fff; }
+    .specSvgWrap { width: 100%; aspect-ratio: 16 / 9; display: block; }
+    .specSvgWrap svg { width: 100%; height: 100%; display: block; }
+
+    .filterBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .fTab { appearance: none; cursor: pointer; font: 700 12.5px/1.2 var(--sans); padding: 8px 13px; border-radius: 4px; border: 1px solid var(--rule); background: var(--paper-elev); color: var(--ink-72); }
+    .fTab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .searchInput { background: var(--paper-elev); border: 1px solid var(--rule-strong); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 13px; min-width: 220px; max-width: 100%; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
+    .toast.show { opacity: 1; }
+    footer { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header class="ikHeader">
+    <div class="ikBar">
+      <a class="ikMark" href="/">IK</a>
+      <nav class="ikNav" aria-label="サイトナビ">
+        <a href="/">映像</a>
+        <a href="/motion">モーション</a>
+        <a href="/structure">構成図鑑</a>
+        <a href="/design/">デザイン</a>
+        <a href="/design/pro/">プロ技法</a>
+        <a href="/illust/pro/">イラスト</a>
+        <a href="/music/pro/" class="on">音楽</a>
+      </nav>
+      <a class="ikRoom" href="/studio/">制作室</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="kicker">MUSIC PRO ATLAS v4.0 — 100 PRO RECIPES × LIVE DAW SVG × WEB AUDIO PREVIEW</div>
+    <h1>プロ水準音楽図鑑 v4.0【100技法達成】</h1>
+    <p class="lead">
+      <strong>Stage 1 音楽基礎憲法20か条（MU-BASE-001〜020）＋AI/LLM音楽臭22＆素人DTM NG25</strong>で土台を固め、<strong>Stage 2 5ドメイン目的別ルーティング（各20技法×5領域＝100プロ技法：MU-PRO-001〜100）</strong>から制作フェーズに合う2〜5技法を選択適用。全100技法に<strong>実作DAW/波形/ピアノロールSVG図解＆PRO 95点↔NG 60点切替＆ローカルWeb Audio試聴</strong>を搭載。
+    </p>
+    <div class="heroActs">
+      <button class="btn btnPrimary" id="copyStage1Btn" type="button">Stage 1 基礎20＋絶対禁止AP47をコピー</button>
+      <button class="btn" id="copyPackBtn" type="button">Stage 1＋表示中ドメイン技法パックをコピー</button>
+      <a class="btn" href="/music/pro/pro_music_atlas.json" target="_blank" rel="noopener">JSON正本 ↗</a>
+    </div>
+
+    <div class="secHead">
+      <h2>Stage 1：音楽基礎憲法（MU-BASE-001 〜 020）</h2>
+      <span class="secMeta" id="baseCnt">20項目（毎回必須）</span>
+    </div>
+    <section class="grid2" id="baseGrid" aria-label="音楽基礎憲法"></section>
+
+    <div class="secHead">
+      <h2>Stage 2：目的別プロ水準音楽技法（MU-PRO-001 〜 100・全100SVG図解＆試聴）</h2>
+      <span class="secMeta" id="proCnt">100件表示中</span>
+    </div>
+    <div class="filterBar">
+      <div class="tabs" id="domainTabs" role="group" aria-label="音楽領域フィルタ">
+        <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (100)</button>
+        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (20)</button>
+        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (20)</button>
+        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (20)</button>
+        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (20)</button>
+        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (20)</button>
+      </div>
+      <input class="searchInput" id="searchInput" type="search" placeholder="技法名・ID・パラメータを検索..." aria-label="技法を検索" />
+    </div>
+    <section class="grid2" id="proGrid" aria-label="プロ水準音楽技法"></section>
+
+    <div class="secHead">
+      <h2>アンチパターン大全（AP-001 〜 060：AI/LLM音楽臭・素人DTM NG・検収）</h2>
+      <span class="secMeta" id="apCnt">60件表示中</span>
+    </div>
+    <div class="filterBar">
+      <div class="tabs" id="apTabs" role="group" aria-label="AP種別フィルタ">
+        <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (60)</button>
+        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI/LLM音楽臭 (22)</button>
+        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (25)</button>
+        <button class="fTab" data-ap="pipeline_daw" aria-pressed="false" type="button">パイプライン/検収 (13)</button>
+      </div>
+    </div>
+    <section class="grid3" id="apGrid" aria-label="アンチパターン大全"></section>
+  </main>
+
+  <footer>
+    <span>イケてる音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100・全100SVG図解＆Web Audio試聴 / AP60 / 3段階AI読込プロトコル）</span>
+    <span><a href="/design/pro/">デザイン図鑑 ↗</a> ｜ <a href="/illust/pro/">イラスト図鑑 ↗</a></span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (async () => {
+      const atlas = await fetch('./pro_music_atlas.json').then(r => r.json());
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      const toastEl = document.getElementById('toast');
+      const showToast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2200); };
+
+      const DOM_LABELS = {
+        arrangement_structure: '構成・展開', melody_harmony: '旋律・和声',
+        rhythm_groove_bass: 'リズム・ベース', sound_design_synth: '音色・シンセ', mix_master_space: 'ミックス・空間'
+      };
+      const AP_MAP = Object.fromEntries(atlas.anti_patterns.map(a => [a.id, a]));
+      const modeState = new Map();
+
+      let audioCtx = null;
+      function playDemo(domain, mode) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const isPro = mode === 'pro';
+          const master = audioCtx.createGain();
+          master.gain.setValueAtTime(0.16, now);
+          master.connect(audioCtx.destination);
+
+          // 100% local synthesized A/B micro-phrase (1.1s)
+          const notesPro = domain === 'rhythm_groove_bass'
+            ? [110, 110, 220, 146.83, 164.81, 220]
+            : [261.63, 329.63, 392.0, 493.88, 587.33, 523.25];
+          const notesNg = [261.63, 277.18, 261.63, 261.63, 261.63, 261.63];
+          const seq = isPro ? notesPro : notesNg;
+
+          seq.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const flt = audioCtx.createBiquadFilter();
+            const g = audioCtx.createGain();
+            osc.type = isPro ? (domain === 'sound_design_synth' ? 'sawtooth' : 'triangle') : 'sawtooth';
+            const swing = (isPro && i % 2 === 1) ? 0.025 : 0;
+            const t = now + i * 0.16 + swing;
+            osc.frequency.setValueAtTime(freq, t);
+            flt.type = 'lowpass';
+            flt.frequency.setValueAtTime(isPro ? 2800 : 9000, t);
+            if (isPro) flt.frequency.exponentialRampToValueAtTime(520, t + 0.14);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(isPro ? (i % 2 === 0 ? 0.9 : 0.55) : 0.95, t + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.001, t + (isPro ? (i === 5 ? 0.38 : 0.14) : 0.15));
+            osc.connect(flt); flt.connect(g); g.connect(master);
+            osc.start(t); osc.stop(t + 0.42);
+          });
+          showToast(isPro ? '▶ PRO 95点 試聴中（ローカルWeb Audio合成）' : '▶ NG 60点 試聴中（棒打ち・未整形比較）');
+        } catch (err) {
+          showToast('Web Audio試聴はブラウザ操作後に有効になります');
+        }
+      }
+
+      function buildSpecimenSvg(r, mode, domIdx) {
+        const isPro = mode === 'pro';
+        const v = domIdx % 20;
+        const paramPair = Object.entries(r.parameters || {})[0];
+        const hudRight = isPro
+          ? (paramPair ? `${paramPair[0]}: ${String(paramPair[1]).slice(0, 22)}` : 'PRO 95pt')
+          : `${r.paired_ap}: ${(AP_MAP[r.paired_ap]?.title || 'NG').slice(0, 19)}`;
+
+        let body = '';
+        if (r.domain === 'arrangement_structure') {
+          if (isPro) {
+            const bars = [
+              { x: 18, w: 62, h: 42 + (v % 3) * 6, c: '#38bdf8', l: 'A:DRY' },
+              { x: 86, w: 58, h: 66 + (v % 4) * 5, c: '#a855f7', l: 'B:RISE' },
+              { x: 150, w: 26, h: 18, c: '#fbbf24', l: 'BRK' },
+              { x: 182, w: 120, h: 102, c: '#ff3b00', l: 'CHORUS -9.5' }
+            ];
+            body = `
+              <rect width="320" height="152" fill="#0b0f17"/>
+              <line x1="16" y1="130" x2="304" y2="130" stroke="rgba(255,255,255,0.2)"/>
+              ${bars.map(b => `
+                <rect x="${b.x}" y="${130 - b.h}" width="${b.w}" height="${b.h}" rx="3" fill="${b.c}" fill-opacity="0.28" stroke="${b.c}" stroke-width="1.6"/>
+                <text x="${b.x + b.w/2}" y="${124 - b.h}" text-anchor="middle" fill="#e2e8f0" font-size="8.5" font-family="monospace">${b.l}</text>
+              `).join('')}
+              <path d="M18,90 L86,70 L144,44 L156,118 L182,28 L302,32" fill="none" stroke="#86efac" stroke-width="1.8" stroke-dasharray="3 2"/>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1d181a"/>
+              <rect x="18" y="42" width="284" height="86" rx="3" fill="rgba(239,68,68,0.24)" stroke="#ef4444" stroke-width="1.6"/>
+              <line x1="88" y1="42" x2="88" y2="128" stroke="#ef4444" stroke-dasharray="3 3"/>
+              <line x1="160" y1="42" x2="160" y2="128" stroke="#ef4444" stroke-dasharray="3 3"/>
+              <line x1="232" y1="42" x2="232" y2="128" stroke="#ef4444" stroke-dasharray="3 3"/>
+              <text x="160" y="90" text-anchor="middle" fill="#fecaca" font-size="11" font-family="monospace">FLAT 8-BAR COPY LOOP (NO DROP)</text>
+            `;
+          }
+        } else if (r.domain === 'melody_harmony') {
+          if (isPro) {
+            const notes = [
+              [28, 92, 26], [62, 74, 20], [92, 58, 38], [148, 42 - (v % 4) * 3, 24],
+              [184, 54, 18], [212, 66, 28], [250, 48, 44]
+            ];
+            body = `
+              <rect width="320" height="152" fill="#0c0f18"/>
+              <rect x="20" y="76" width="280" height="54" fill="rgba(56,189,248,0.08)" stroke="rgba(56,189,248,0.25)" stroke-dasharray="4 3"/>
+              <text x="26" y="124" fill="#7dd3fc" font-size="8.5" font-family="monospace">COMP REGISTER: MIDI 54-66 (F#3-F#4)</text>
+              ${notes.map(([x, y, w], i) => `<rect x="${x}" y="${y}" width="${w}" height="10" rx="2" fill="${i === 3 ? '#ff3b00' : '#38bdf8'}"/>`).join('')}
+              <path d="M28,97 Q92,60 156,42 T272,53" fill="none" stroke="rgba(251,191,36,0.65)" stroke-width="1.4"/>
+              <text x="20" y="22" fill="#fde68a" font-size="9" font-family="monospace">DUTY <= 40% ｜ SPICE + REST</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1d181a"/>
+              ${Array.from({length: 14}, (_, i) => `<rect x="${18 + i*20}" y="38" width="16" height="10" fill="#ef4444"/>`).join('')}
+              <rect x="18" y="34" width="284" height="24" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-dasharray="3 2"/>
+              <text x="160" y="96" text-anchor="middle" fill="#fecaca" font-size="10" font-family="monospace">NG: MORSE SPAM / COMP CLASH >= D5</text>
+            `;
+          }
+        } else if (r.domain === 'rhythm_groove_bass') {
+          if (isPro) {
+            const steps = [100, 35, 72, 42, 95, 30, 82, 55, 100, 40, 76, 38, 92, 45, 86, 60];
+            body = `
+              <rect width="320" height="152" fill="#0b1014"/>
+              ${steps.map((s, i) => {
+                const x = 18 + i * 18 + (i % 2 === 1 ? 2 : 0);
+                const h = Math.round(s * 0.78);
+                const col = i % 4 === 0 ? '#ff3b00' : (i % 4 === 2 ? '#fbbf24' : '#38bdf8');
+                return `<rect x="${x}" y="${128 - h}" width="11" height="${h}" rx="2" fill="${col}" fill-opacity="${i % 2 === 0 ? 0.92 : 0.55}"/>`;
+              }).join('')}
+              <line x1="16" y1="128" x2="304" y2="128" stroke="rgba(255,255,255,0.2)"/>
+              <text x="18" y="24" fill="#a7f3d0" font-size="9" font-family="monospace">SWING 55% ｜ GHOST -16dB ｜ SUB MONO</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1d181a"/>
+              ${Array.from({length: 16}, (_, i) => `<rect x="${18 + i*18}" y="52" width="12" height="76" fill="#ef4444" fill-opacity="0.72"/>`).join('')}
+              <text x="160" y="30" text-anchor="middle" fill="#fecaca" font-size="10" font-family="monospace">NG: ROBOT VEL 100 / MACHINE GUN</text>
+            `;
+          }
+        } else if (r.domain === 'sound_design_synth') {
+          if (isPro) {
+            const dec = 96 + (v % 5) * 14;
+            body = `
+              <rect width="320" height="152" fill="#0e0b16"/>
+              <path d="M24,124 L48,34 L${dec},92 L224,92 L292,124" fill="rgba(168,85,247,0.22)" stroke="#a855f7" stroke-width="2.4"/>
+              <circle cx="48" cy="34" r="4" fill="#38bdf8"/>
+              <circle cx="${dec}" cy="92" r="4" fill="#f43f5e"/>
+              <rect x="24" y="130" width="84" height="12" rx="2" fill="#38bdf8" fill-opacity="0.35"/>
+              <rect x="114" y="130" width="88" height="12" rx="2" fill="#a855f7" fill-opacity="0.35"/>
+              <rect x="208" y="130" width="84" height="12" rx="2" fill="#f43f5e" fill-opacity="0.35"/>
+              <text x="24" y="22" fill="#e9d5ff" font-size="9" font-family="monospace">3-LAYER: ATTACK + BODY + AMBIENCE</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1d181a"/>
+              <path d="M24,124 L26,34 L290,34 L292,124" fill="rgba(239,68,68,0.25)" stroke="#ef4444" stroke-width="2.4"/>
+              <text x="160" y="84" text-anchor="middle" fill="#fecaca" font-size="10.5" font-family="monospace">NG: INIT SAW WALL (SUS 100%)</text>
+            `;
+          }
+        } else {
+          // mix_master_space
+          if (isPro) {
+            body = `
+              <rect width="320" height="152" fill="#0a1014"/>
+              <path d="M20,130 C38,44 62,48 92,66 C138,72 184,64 236,58 C268,54 288,46 302,68" fill="none" stroke="#10b981" stroke-width="2.4"/>
+              <path d="M20,130 C38,44 62,48 92,66 C138,72 184,64 236,58 C268,54 288,46 302,68 L302,130 Z" fill="rgba(16,185,129,0.16)"/>
+              <line x1="42" y1="24" x2="42" y2="132" stroke="#fbbf24" stroke-dasharray="3 3"/>
+              <line x1="158" y1="24" x2="158" y2="132" stroke="#38bdf8" stroke-dasharray="3 3"/>
+              <text x="46" y="34" fill="#fde68a" font-size="8.5" font-family="monospace">32Hz HPF</text>
+              <text x="162" y="34" fill="#7dd3fc" font-size="8.5" font-family="monospace">MID DUCK -3dB</text>
+              <text x="20" y="144" fill="#a7f3d0" font-size="8.5" font-family="monospace">-9.5 LUFS ｜ CREST >= 8.5dB ｜ -1.0 dBTP</text>
+            `;
+          } else {
+            body = `
+              <rect width="320" height="152" fill="#1d181a"/>
+              <path d="M20,30 L76,26 L124,112 L212,26 L300,32" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+              <rect x="20" y="24" width="280" height="18" fill="rgba(239,68,68,0.3)"/>
+              <text x="160" y="88" text-anchor="middle" fill="#fecaca" font-size="10" font-family="monospace">NG: SUB BLOAT / HARSH 3kHz / CLIP</text>
+            `;
+          }
+        }
+
+        const hudBg = isPro ? '#0f172a' : '#2a1215';
+        const hudText = isPro ? '#cbd5e1' : '#fecaca';
+        return `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(r.id)} ${isPro ? 'PRO 95点' : 'NG 60点'} 図解">
+          ${body}
+          <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
+          <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
+          <text x="12" y="170" fill="${isPro ? '#86efac' : '#f87171'}" font-size="10" font-weight="700" font-family="monospace">${isPro ? '✓ PRO 95' : '✕ NG 60'} ｜ ${esc(r.id)}</text>
+          <text x="308" y="170" text-anchor="end" fill="${hudText}" font-size="9.5" font-family="monospace">${esc(hudRight)}</text>
+        </svg>`;
+      }
+
+      document.getElementById('baseGrid').innerHTML = atlas.foundation_rules.map(b => `
+        <article class="card baseCard">
+          <div class="cardTop"><span class="idTag">${esc(b.id)}</span><span class="pill">${esc(b.pillar)} / 回避:${esc(b.linked_ap)}</span></div>
+          <h3>${esc(b.name)}</h3>
+          <p>${esc(b.rule)}</p>
+        </article>
+      `).join('');
+
+      const domCounter = {};
+      const domIdxMap = new Map();
+      atlas.pro_recipes.forEach(r => {
+        const c = domCounter[r.domain] || 0;
+        domIdxMap.set(r.id, c);
+        domCounter[r.domain] = c + 1;
+      });
+
+      let curDom = 'all', curQ = '', curAp = 'all';
+      function getFilteredPros() {
+        const q = curQ.trim().toLowerCase();
+        return atlas.pro_recipes.filter(r => {
+          if (curDom !== 'all' && r.domain !== curDom) return false;
+          if (!q) return true;
+          return [r.id, r.name, r.core_principle, r.paired_ap, JSON.stringify(r.parameters)].join(' ').toLowerCase().includes(q);
+        });
+      }
+      function renderPros() {
+        const items = getFilteredPros();
+        document.getElementById('proCnt').textContent = `${items.length}件表示中`;
+        document.getElementById('proGrid').innerHTML = items.map(r => {
+          const mode = modeState.get(r.id) || 'pro';
+          const dIdx = domIdxMap.get(r.id) || 0;
+          return `
+          <article class="card proCard" data-rid="${esc(r.id)}">
+            <div class="cardTop"><span class="idTag">${esc(r.id)}</span><span class="pill">${esc(DOM_LABELS[r.domain] || r.domain)} / 回避:${esc(r.paired_ap)}</span></div>
+            <div class="specBox">
+              <div class="specBar">
+                <div class="specLeft">
+                  <button class="playBtn" data-play="${esc(r.id)}" type="button">▶ 試聴</button>
+                </div>
+                <div class="modeSeg" role="group" aria-label="${esc(r.id)} PRO/NG切替">
+                  <button class="modeBtn mPro" data-id="${esc(r.id)}" data-mode="pro" aria-pressed="${mode === 'pro'}" type="button">PRO 95点</button>
+                  <button class="modeBtn mNg" data-id="${esc(r.id)}" data-mode="ng" aria-pressed="${mode === 'ng'}" type="button">NG 60点</button>
+                </div>
+              </div>
+              <div class="specSvgWrap">${buildSpecimenSvg(r, mode, dIdx)}</div>
+            </div>
+            <h3>${esc(r.name)}</h3>
+            <p>${esc(r.core_principle)}</p>
+            <div class="params">${Object.entries(r.parameters || {}).map(([k,v]) => `${esc(k)}: ${esc(v)}`).join(' ｜ ')}</div>
+          </article>`;
+        }).join('');
+      }
+
+      document.getElementById('proGrid').addEventListener('click', e => {
+        const play = e.target.closest('.playBtn');
+        if (play) {
+          const rid = play.dataset.play;
+          const recipe = atlas.pro_recipes.find(x => x.id === rid);
+          if (recipe) playDemo(recipe.domain, modeState.get(rid) || 'pro');
+          return;
+        }
+        const btn = e.target.closest('.modeBtn');
+        if (!btn) return;
+        const rid = btn.dataset.id;
+        const nextMode = btn.dataset.mode;
+        modeState.set(rid, nextMode);
+        const card = btn.closest('.proCard');
+        const recipe = atlas.pro_recipes.find(x => x.id === rid);
+        if (!card || !recipe) return;
+        card.querySelectorAll('.modeBtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === nextMode)));
+        card.querySelector('.specSvgWrap').innerHTML = buildSpecimenSvg(recipe, nextMode, domIdxMap.get(rid) || 0);
+      });
+
+      function renderAps() {
+        const items = atlas.anti_patterns.filter(a => curAp === 'all' || a.category === curAp);
+        document.getElementById('apCnt').textContent = `${items.length}件表示中`;
+        document.getElementById('apGrid').innerHTML = items.map(a => `
+          <article class="card apCard">
+            <div class="cardTop"><span class="idTag">[${esc(a.id)}]</span><span class="pill">${esc(a.severity)} / ${esc(a.category)}</span></div>
+            <h3>${esc(a.title)}</h3>
+            <p>${esc(a.symptom)}</p>
+            <div class="params">対策: ${esc(a.fix)}</div>
+          </article>
+        `).join('');
+      }
+
+      document.getElementById('domainTabs').addEventListener('click', e => {
+        const b = e.target.closest('.fTab'); if (!b) return;
+        document.querySelectorAll('#domainTabs .fTab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        curDom = b.dataset.dom; renderPros();
+      });
+      document.getElementById('searchInput').addEventListener('input', e => { curQ = e.target.value; renderPros(); });
+      document.getElementById('apTabs').addEventListener('click', e => {
+        const b = e.target.closest('.fTab'); if (!b) return;
+        document.querySelectorAll('#apTabs .fTab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+        curAp = b.dataset.ap; renderAps();
+      });
+
+      document.getElementById('copyStage1Btn').addEventListener('click', async () => {
+        const nonPipe = atlas.anti_patterns.filter(a => a.category !== 'pipeline_daw');
+        const txt = [
+          '# 【Stage 1 毎回必須】音楽基礎憲法20か条（MU-BASE-001〜020）＋共通NG',
+          ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
+          '', `# 絶対禁止アンチパターン（AI/LLM音楽臭＋素人DTM NG ${nonPipe.length}件）`,
+          ...nonPipe.map(a => `- ${a.id} ${a.title}：${a.fix}`)
+        ].join('\n');
+        await navigator.clipboard.writeText(txt);
+        showToast(`Stage 1 基礎20＋AI臭/素人NG ${nonPipe.length}か条をコピーしました`);
+      });
+      document.getElementById('copyPackBtn').addEventListener('click', async () => {
+        const items = getFilteredPros();
+        const txt = [
+          `# イケてる音楽図鑑 v4.0 段階的読込パック（表示中 ${items.length}技法）`,
+          '## Stage 1（必須基礎）: MU-BASE-001〜020 ＋ AP-001〜060 を必ず遵守',
+          `## Stage 2（目的別・以下から2〜5技法を選択適用）:`,
+          ...items.map(r => `- ${r.id}【${r.name}】${r.core_principle}（回避:${r.paired_ap}）`)
+        ].join('\n');
+        await navigator.clipboard.writeText(txt);
+        showToast(`Stage 1＋表示中 ${items.length} 技法パックをコピーしました`);
+      });
+
+      renderPros(); renderAps();
+    })();
+  </script>
+</body>
+</html>
