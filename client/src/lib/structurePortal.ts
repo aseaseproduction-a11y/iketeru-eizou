@@ -112,6 +112,7 @@ export interface StructureRecipe {
 export interface StructureAntiPattern {
   id: string;
   domain: "all" | StructureDomain;
+  slop_type?: "structure" | "ai_slop" | "amateur_slop";
   name: string;
   severity: "P0" | "P1" | "P2";
   symptom: string;

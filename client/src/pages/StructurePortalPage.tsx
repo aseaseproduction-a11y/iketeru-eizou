@@ -186,6 +186,7 @@ export default function StructurePortalPage() {
   const [tab, setTab] = useState<"hooks" | "hook_ap" | "recipes" | "antipatterns">("recipes");
   const [hookQuery, setHookQuery] = useState("");
   const [hookAction, setHookAction] = useState<string>("all");
+  const [apFilter, setApFilter] = useState<"all" | "ai_slop" | "amateur_slop" | "structure">("all");
   const [selectedHookId, setSelectedHookId] = useState("HK-001");
   const [domain, setDomain] = useState<
     "all" | "cm_promo" | "mv_oped" | "doc_corp_interview"
@@ -1561,64 +1562,112 @@ export default function StructurePortalPage() {
             )}
 
             {tab === "antipatterns" && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {bundle.catalog.anti_patterns.map((ap) => (
-                  <div
-                    key={ap.id}
-                    className="rounded-xl bg-white/[0.025] border border-white/[0.08] p-4"
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className="font-mono text-xs font-bold text-emerald-300 flex items-center gap-1.5">
-                        <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
-                        {ap.id}
-                      </span>
-                      <span
-                        className={`text-[11px] font-bold px-2 py-0.5 rounded ${
-                          ap.severity === "P0"
-                            ? "bg-red-500/20 text-red-300"
-                            : ap.severity === "P1"
-                              ? "bg-amber-500/20 text-amber-300"
-                              : "bg-sky-500/20 text-sky-300"
-                        }`}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { id: "all", label: `すべて (${bundle.catalog.anti_patterns.length})` },
+                    {
+                      id: "ai_slop",
+                      label: `AIっぽさ根絶 (${bundle.catalog.anti_patterns.filter((a) => a.slop_type === "ai_slop").length})`,
+                    },
+                    {
+                      id: "amateur_slop",
+                      label: `素人っぽさ根絶 (${bundle.catalog.anti_patterns.filter((a) => a.slop_type === "amateur_slop").length})`,
+                    },
+                    {
+                      id: "structure",
+                      label: `構成・ジャンル別 (${bundle.catalog.anti_patterns.filter((a) => !a.slop_type || a.slop_type === "structure").length})`,
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setApFilter(opt.id as "all" | "ai_slop" | "amateur_slop" | "structure")}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                        apFilter === opt.id
+                          ? "bg-rose-400 text-black border-rose-400"
+                          : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-foreground"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {bundle.catalog.anti_patterns
+                    .filter((ap) => {
+                      if (apFilter === "all") return true;
+                      if (apFilter === "structure") return !ap.slop_type || ap.slop_type === "structure";
+                      return ap.slop_type === apFilter;
+                    })
+                    .map((ap) => (
+                      <div
+                        key={ap.id}
+                        className="rounded-xl bg-white/[0.025] border border-white/[0.08] p-4"
                       >
-                        {ap.severity}
-                      </span>
-                    </div>
-                    <h3 className="text-base font-bold mb-2">{ap.name}</h3>
-                    <p className="text-xs text-slate-200 mb-2">
-                      <strong>症状：</strong>
-                      {ap.symptom}
-                    </p>
-                    <p className="text-xs text-muted-foreground mb-2">
-                      <strong>失敗理由：</strong>
-                      {ap.why_it_fails}
-                    </p>
-                    <p className="text-xs text-rose-300 mb-2">
-                      <strong>実測赤信号：</strong>
-                      {ap.physical_red_flag}
-                    </p>
-                    <p className="text-xs text-sky-300 mb-3">
-                      <strong>機械検知ルール：</strong>
-                      {ap.detection_rule}
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {ap.fix_recipe_ids.map((fid) => (
-                        <button
-                          key={fid}
-                          type="button"
-                          onClick={() => {
-                            setSelectedId(fid);
-                            setSelectedBeatIdx(0);
-                            setTab("recipes");
-                          }}
-                          className="text-xs px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 hover:border-emerald-400/60 hover:text-emerald-300 transition-colors"
-                        >
-                          処方箋 → {fid}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <span className="font-mono text-xs font-bold text-emerald-300 flex items-center gap-1.5 flex-wrap">
+                            <ShieldAlert className="w-3.5 h-3.5 text-rose-400" />
+                            {ap.id}
+                            {ap.slop_type === "ai_slop" && (
+                              <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40">
+                                AIっぽさ根絶
+                              </span>
+                            )}
+                            {ap.slop_type === "amateur_slop" && (
+                              <span className="text-[10px] font-sans font-bold px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-200 border border-orange-400/40">
+                                素人っぽさ根絶
+                              </span>
+                            )}
+                          </span>
+                          <span
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded ${
+                              ap.severity === "P0"
+                                ? "bg-red-500/20 text-red-300"
+                                : ap.severity === "P1"
+                                  ? "bg-amber-500/20 text-amber-300"
+                                  : "bg-sky-500/20 text-sky-300"
+                            }`}
+                          >
+                            {ap.severity}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-bold mb-2">{ap.name}</h3>
+                        <p className="text-xs text-slate-200 mb-2">
+                          <strong>症状：</strong>
+                          {ap.symptom}
+                        </p>
+                        <p className="text-xs text-muted-foreground mb-2">
+                          <strong>失敗理由：</strong>
+                          {ap.why_it_fails}
+                        </p>
+                        <p className="text-xs text-rose-300 mb-2">
+                          <strong>実測赤信号：</strong>
+                          {ap.physical_red_flag}
+                        </p>
+                        <p className="text-xs text-sky-300 mb-3">
+                          <strong>機械検知ルール：</strong>
+                          {ap.detection_rule}
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {ap.fix_recipe_ids.map((fid) => (
+                            <button
+                              key={fid}
+                              type="button"
+                              onClick={() => {
+                                setSelectedId(fid);
+                                setSelectedBeatIdx(0);
+                                setTab("recipes");
+                              }}
+                              className="text-xs px-2.5 py-1 rounded-md bg-white/[0.06] border border-white/10 hover:border-emerald-400/60 hover:text-emerald-300 transition-colors"
+                            >
+                              処方箋 → {fid}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                </div>
               </div>
             )}
           </>

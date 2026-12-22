@@ -44,11 +44,13 @@ const HOOK_BUNDLE_PATH = path.resolve(
 describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
   const bundle: StructureBundle = JSON.parse(fs.readFileSync(BUNDLE_PATH, "utf-8"));
 
-  it("loads Fail-Closed PASS bundle with 18 ST-* recipes (8 CM/Promo + 6 MV/OPED + 4 Recruiting/Interview/Doc), 16 ST-AP-* anti-patterns, and 80 unique verified videos", () => {
+  it("loads Fail-Closed PASS bundle with 18 ST-* recipes (8 CM/Promo + 6 MV/OPED + 4 Recruiting/Interview/Doc), 24 ST-AP-* anti-patterns (incl. AI/Amateur slop), and 80 unique verified videos", () => {
     expect(bundle.audit.status).toBe("PASS");
     expect(bundle.audit.error_count).toBe(0);
     expect(bundle.catalog.recipes).toHaveLength(18);
-    expect(bundle.catalog.anti_patterns).toHaveLength(16);
+    expect(bundle.catalog.anti_patterns).toHaveLength(24);
+    expect(bundle.catalog.anti_patterns.filter((a) => a.slop_type === "ai_slop")).toHaveLength(4);
+    expect(bundle.catalog.anti_patterns.filter((a) => a.slop_type === "amateur_slop")).toHaveLength(4);
     expect(bundle.audit.unique_evidence_videos_verified).toBe(80);
 
     for (const r of bundle.catalog.recipes) {

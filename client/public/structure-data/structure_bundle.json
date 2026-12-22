@@ -1,7 +1,7 @@
 {
   "catalog": {
     "schema_version": "structure_recipe_v1",
-    "generated_at": "2026-12-22T16:26:34+09:00",
+    "generated_at": "2026-12-22T21:12:47+09:00",
     "pilot_scope": {
       "name": "CM・ブランド/プロモ（30本）＋ MV・アニメOPED（30本）＋ 採用・事例インタビュー/企業ドキュメンタリー（20本）計80本実測コーパス",
       "domains": [
@@ -9107,7 +9107,8 @@
           "ST-005"
         ],
         "detection_rule": "beats内に『緩急の抜き』または『転換』が0件、かつ全ビートのarousal最大値と最小値の差が25未満ならFAIL。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-002",
@@ -9121,7 +9122,8 @@
           "ST-001"
         ],
         "detection_rule": "30秒以上の構成で20%〜80%区間にarousal<=50の抜きビートまたは音響ディップ指定がない場合WARNING/FAIL。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-003",
@@ -9136,7 +9138,8 @@
           "ST-002"
         ],
         "detection_rule": "各ビートのaudio_directiveに環境音・フォーリー・トランジションSE・音量変化の具体指示がない場合FAIL。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-004",
@@ -9151,7 +9154,8 @@
           "ST-007"
         ],
         "detection_rule": "第1ビート（0〜15%）に『掴み』または高curiosity_tension(>=65)の設定がない場合WARNING。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-005",
@@ -9165,7 +9169,8 @@
           "ST-001"
         ],
         "detection_rule": "全体計画に貫通モチーフ・視線連続ルールが定義されていない場合FAIL。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-006",
@@ -9180,7 +9185,8 @@
           "ST-002"
         ],
         "detection_rule": "最終ビートのnarrative_roleが『締め』または『ブランド回収』でない場合FAIL。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-007",
@@ -9194,7 +9200,8 @@
           "ST-004"
         ],
         "detection_rule": "連続する3ビート以上でcut_paceとinfo_densityとvalence方向が完全に停滞している場合WARNING。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-008",
@@ -9209,7 +9216,8 @@
           "ST-004"
         ],
         "detection_rule": "商材固有の視覚メタファーまたは素材・音響シグネチャーが設計書に明記されていない場合WARNING。",
-        "domain": "all"
+        "domain": "all",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-009",
@@ -9224,7 +9232,8 @@
           "ST-009",
           "ST-013"
         ],
-        "detection_rule": "90秒以上の構成で前半(0-45%)と中盤(45-75%)にvalence符号反転またはarousal 20以上の変調・転換ビートがない場合FAIL。"
+        "detection_rule": "90秒以上の構成で前半(0-45%)と中盤(45-75%)にvalence符号反転またはarousal 20以上の変調・転換ビートがない場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-010",
@@ -9239,7 +9248,8 @@
           "ST-009",
           "ST-012"
         ],
-        "detection_rule": "全ビートのinfo_densityの振れ幅(max-min)が1以下、または90秒以上でpeak arousal(>=80)ビートが存在しない場合FAIL。"
+        "detection_rule": "全ビートのinfo_densityの振れ幅(max-min)が1以下、または90秒以上でpeak arousal(>=80)ビートが存在しない場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-011",
@@ -9254,7 +9264,8 @@
           "ST-012",
           "ST-011"
         ],
-        "detection_rule": "60秒以上のMV/OPED構成で40〜75%区間に抜きビート(narrative_role=='緩急の抜き' または arousal<=55)がない場合FAIL。"
+        "detection_rule": "60秒以上のMV/OPED構成で40〜75%区間に抜きビート(narrative_role=='緩急の抜き' または arousal<=55)がない場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-012",
@@ -9269,7 +9280,8 @@
           "ST-010",
           "ST-014"
         ],
-        "detection_rule": "最終ビート比率が25%超でstatic_hold放置、または最終ビートのnarrative_roleが『締め』『ブランド回収』以外ならFAIL。"
+        "detection_rule": "最終ビート比率が25%超でstatic_hold放置、または最終ビートのnarrative_roleが『締め』『ブランド回収』以外ならFAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-013",
@@ -9284,7 +9296,8 @@
           "ST-018",
           "ST-017"
         ],
-        "detection_rule": "doc_corp_interview構成で全ビートが『情報提示』偏重、またはarousal振れ幅<25かつ質問・葛藤の谷(valence<=10)がない場合FAIL。"
+        "detection_rule": "doc_corp_interview構成で全ビートが『情報提示』偏重、またはarousal振れ幅<25かつ質問・葛藤の谷(valence<=10)がない場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-014",
@@ -9299,7 +9312,8 @@
           "ST-017",
           "ST-015"
         ],
-        "detection_rule": "doc_corp_interview構成で展開ビートのvisual_directiveに現場/作業/Bロール/証拠描写が欠落、またはaudio_directive空欄の場合FAIL。"
+        "detection_rule": "doc_corp_interview構成で展開ビートのvisual_directiveに現場/作業/Bロール/証拠描写が欠落、またはaudio_directive空欄の場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-015",
@@ -9314,7 +9328,8 @@
           "ST-015",
           "ST-018"
         ],
-        "detection_rule": "doc_corp_interviewで60秒以上かつ35〜75%区間に『緩急の抜き』またはslow/arousal<=50の余白ビートがない場合FAIL。"
+        "detection_rule": "doc_corp_interviewで60秒以上かつ35〜75%区間に『緩急の抜き』またはslow/arousal<=50の余白ビートがない場合FAIL。",
+        "slop_type": "structure"
       },
       {
         "id": "ST-AP-016",
@@ -9329,18 +9344,147 @@
           "ST-016",
           "ST-017"
         ],
-        "detection_rule": "doc_corp_interviewで15〜65%区間に『葛藤・試練・検証の谷（valence<=35 または curiosity_tension>=80）』が存在しない場合FAIL。"
+        "detection_rule": "doc_corp_interviewで15〜65%区間に『葛藤・試練・検証の谷（valence<=35 または curiosity_tension>=80）』が存在しない場合FAIL。",
+        "slop_type": "structure"
+      },
+      {
+        "id": "ST-AP-017",
+        "domain": "all",
+        "slop_type": "ai_slop",
+        "name": "【AIっぽさ】均等尺クリップ羅列・生成プロンプト寄せ集め構成",
+        "severity": "P0",
+        "symptom": "生成AIの3〜5秒クリップを均等尺（例：全ビート10秒均一・5秒均一）でディゾルブ接続し続け、尺の伸縮やカット間の因果関係が存在しない。",
+        "why_it_fails": "プロの編集は情報量・感情強度に応じて尺を意図的に不均等（長回し↔瞬間カット）に設計する。均等割りの羅列は0.5秒で『生成AIの繋ぎ合わせ』と見抜かれる。",
+        "physical_red_flag": "4ビート以上で全ビートの比率差（max-min）が4%以下かつcut_pace変化が1種以下。",
+        "fix_recipe_ids": [
+          "ST-002",
+          "ST-006",
+          "ST-001"
+        ],
+        "detection_rule": "4ビート以上で全ビートのratio_pct(max-min)<=4 かつ cut_pace種別<=1 ならFAIL。"
+      },
+      {
+        "id": "ST-AP-018",
+        "domain": "all",
+        "slop_type": "ai_slop",
+        "name": "【AIっぽさ】全編スローモーション＆無目的ドローン浮遊カメラ",
+        "severity": "P0",
+        "symptom": "冒頭から末尾まで全カットが『ゆっくりプッシュイン／スローモーション／無重力ドローン浮遊』で進み、完全静止（フィックス）や急加速・ハードカットのキレがゼロ。",
+        "why_it_fails": "動画生成AIのデフォルト出力は滑らかなスロー移動へ偏る。意図的な静止・急停止・手持ちの揺れがないと、人間の演出意思が消えたAI特有の浮遊臭が出る。",
+        "physical_red_flag": "全ビートの80%以上がslow/緩やか/スロー/浮遊/ドローン偏重で、フィックス・急加速・ハードカットの緩急指定がゼロ。",
+        "fix_recipe_ids": [
+          "ST-002",
+          "ST-004",
+          "ST-006"
+        ],
+        "detection_rule": "全ビート中80%以上がスロー/緩やか/浮遊/ドローン偏重で、かつフィックス/静止/急ブレーキ/高速カット等の緩急対比が0件ならFAIL。"
+      },
+      {
+        "id": "ST-AP-019",
+        "domain": "all",
+        "slop_type": "ai_slop",
+        "name": "【AIっぽさ】無根拠サイバーネオン・発光粒子・過剰シネマティック盛り",
+        "severity": "P1",
+        "symptom": "企画や商材の必然性がないのに『暗闇×シアン＆マゼンタネオン×光の粒子×レンズフレア×エネルギー光柱』で複数ビートを埋め尽くす。",
+        "why_it_fails": "AIプロンプトで『未来的・壮大・シネマティック』と指定したときの典型収束パターン。日常光や余白の引き算を捨てて発光を盛るほど量産AI臭が強まる。",
+        "physical_red_flag": "2ビート以上のvisual_directiveにAI過剰発光語（ネオン・光粒子・フレア・サイバー・光柱・ボルテックス等）が反復し、自然光・余白・引き算設計が不在。",
+        "fix_recipe_ids": [
+          "ST-005",
+          "ST-007",
+          "ST-008"
+        ],
+        "detection_rule": "2ビート以上のvisual_directiveにAI過剰発光語（ネオン/光粒子/光柱/ボルテックス/フレア/サイバー等）が含まれ、余白・自然光・引き算記述がない場合FAIL。"
+      },
+      {
+        "id": "ST-AP-020",
+        "domain": "all",
+        "slop_type": "ai_slop",
+        "name": "【AIっぽさ】映像と無関係な抽象ポエム語り・AI定型コピー垂れ流し",
+        "severity": "P1",
+        "symptom": "『未来を切り拓く』『新たな時代へ』『革新の光が世界を変える』などの抽象AI定型コピーを全編に被せ、画面の具体物やアクションと噛み合っていない。",
+        "why_it_fails": "iketeru-planning原則6（映像で語る）に違反。LLMが量産する抽象美辞麗句は視聴者に『中身のないAI生成CM』と即判定され記憶に一切残らない。",
+        "physical_red_flag": "copy_directiveに抽象AI定型バズワードが複数ビート出現し、具体名詞や無文字の間合い設計が欠落。",
+        "fix_recipe_ids": [
+          "ST-001",
+          "ST-003",
+          "ST-017"
+        ],
+        "detection_rule": "2ビート以上のcopy_directiveにAI定型ポエム語（未来を切り拓く/新たな時代/革新の光/可能性は無限/世界を変える等）が含まれる場合FAIL。"
+      },
+      {
+        "id": "ST-AP-021",
+        "domain": "all",
+        "slop_type": "amateur_slop",
+        "name": "【素人っぽさ】PowerPoint紙芝居＆過剰プリセット・トランジション見本市",
+        "severity": "P0",
+        "symptom": "カットのたびに回転ワイプ・ページめくり・星型トランジション・バウンス文字・派手な3Dスライド回転など、編集ソフトのプリセットを脈絡なく乱発する。",
+        "why_it_fails": "プロのカット繋ぎの大半は意図あるハードカットか統一モチーフによるマッチカット。無統一なトランジション見本市は一瞬で初心者編集・紙芝居に見える。",
+        "physical_red_flag": "visual_directive/cut_paceに過剰プリセット切替（ページめくり・回転ワイプ・スライド切替・ズームスピン乱用・バウンス文字等）が複数ビート混在。",
+        "fix_recipe_ids": [
+          "ST-004",
+          "ST-008",
+          "ST-002"
+        ],
+        "detection_rule": "2ビート以上に無統一なプリセット演出語（ページめくり/回転ワイプ/星型/バウンス文字/紙芝居/スライド切替等）が出現した場合FAIL。"
+      },
+      {
+        "id": "ST-AP-022",
+        "domain": "all",
+        "slop_type": "amateur_slop",
+        "name": "【素人っぽさ】テロップ文字渋滞＆映像との二重説明（読む動画化）",
+        "severity": "P1",
+        "symptom": "画面の映像を見れば分かることまで全カット長文テロップで重複説明し、画面の情報量と読解負荷がパンクする。",
+        "why_it_fails": "iketeru-planning原則6＆iketeru-edit-qc基準違反。視聴者は『読む作業』に疲れて離脱し、映像の品格とテンポが完全に失われる。",
+        "physical_red_flag": "全ビートに常時長文テロップ・全編ナレーション書き起こし・映像のそのまま説明が並び、無文字カットや1語引き算がない。",
+        "fix_recipe_ids": [
+          "ST-001",
+          "ST-007",
+          "ST-005"
+        ],
+        "detection_rule": "全ビートに『長文テロップ/全文表示/画面そのまま説明/常時テロップ』等の過剰文字指定があり、無文字・短語句の引き算が0件ならFAIL。"
+      },
+      {
+        "id": "ST-AP-023",
+        "domain": "all",
+        "slop_type": "amateur_slop",
+        "name": "【素人っぽさ】音楽の区切り・拍・終端減衰を無視したブツ切り編集",
+        "severity": "P1",
+        "symptom": "BGMを裏に敷いただけて映像の転換が曲の拍・ブレイク・サビと無関係にズレており、ラストも曲の途中で突然フェードアウトまたはブツ切り終了する。",
+        "why_it_fails": "プロと素人の最大の差は『音とカットの同期』と『末尾テール減衰（着地）』。音楽無視の編集は一気に素材を並べただけの安っぽさが出る。",
+        "physical_red_flag": "最終ビートのaudio_directiveにブツ切り/途中終了/BGMそのまま放置があり、終端減衰・余韻着地が未設計。",
+        "fix_recipe_ids": [
+          "ST-002",
+          "ST-006",
+          "ST-010"
+        ],
+        "detection_rule": "最終ビートのaudio_directiveに『ブツ切り/途中で切/BGMそのまま終了/音楽無視』等が含まれるか、終端処理記述が空ならFAIL。"
+      },
+      {
+        "id": "ST-AP-024",
+        "domain": "all",
+        "slop_type": "amateur_slop",
+        "name": "【素人っぽさ】引き画固定・ショットサイズ単調＆主役迷子",
+        "severity": "P1",
+        "symptom": "全編が同じ中距離〜引き画（全景・全体ショット）のまま推移し、マクロ寄り（クローズアップ）↔ワイド引きのサイズ落差や視線誘導アンカーが存在しない。",
+        "why_it_fails": "素人撮影・素人コンテは『全部映そうとして引き画ばかり』になり感情移入が起きない。寄り・引きの極端なサイズ対比こそ映像演出の生命線。",
+        "physical_red_flag": "全ビートのvisual_directiveが引き/ワイド/全景/全体固定のみで、寄り/クローズアップ/マクロ/手元/表情アップが0件。",
+        "fix_recipe_ids": [
+          "ST-005",
+          "ST-003",
+          "ST-016"
+        ],
+        "detection_rule": "4ビート以上で構成全ビートに引き/ワイド/全景/全体のみが書かれ、寄り/クローズアップ/マクロ/アップ/手元が0件ならFAIL。"
       }
     ]
   },
   "audit": {
-    "audited_at": "2026-12-22T16:26:34+09:00",
+    "audited_at": "2026-12-22T21:14:47+09:00",
     "status": "PASS",
     "recipes_checked": 18,
-    "anti_patterns_checked": 16,
+    "anti_patterns_checked": 24,
     "unique_evidence_videos_verified": 80,
     "timestamps_checked": 284,
-    "recipes_sha256": "76abc642f3b18d5faf3c543c1b4dfa49f0443660281db7a6a78c03686b073956",
+    "recipes_sha256": "1dcdb919d13abbf4d086927436631e28475a427e0fd7ab923ef4c368ff6064ab",
     "telemetry_sha256": "2499100ef6458276c1593cf55c5028fdd9d285be47ddf24dedc3552555bf1874",
     "error_count": 0,
     "warning_count": 0,
