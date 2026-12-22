@@ -216,13 +216,25 @@
         }
       }
 
+      function fitHudText(str, maxUnits) {
+        let units = 0, out = '';
+        for (const ch of String(str ?? '')) {
+          const w = ch.charCodeAt(0) > 0x7f ? 2 : 1;
+          if (units + w > maxUnits) return out + '…';
+          out += ch;
+          units += w;
+        }
+        return out;
+      }
+
       function buildSpecimenSvg(r, mode, domIdx) {
         const isPro = mode === 'pro';
         const v = domIdx % 20;
         const paramPair = Object.entries(r.parameters || {})[0];
-        const hudRight = isPro
-          ? (paramPair ? `${paramPair[0]}: ${String(paramPair[1]).slice(0, 22)}` : 'PRO 95pt')
-          : `${r.paired_ap}: ${(AP_MAP[r.paired_ap]?.title || 'NG').slice(0, 19)}`;
+        const rawRight = isPro
+          ? (paramPair ? `${paramPair[0]}: ${String(paramPair[1])}` : 'PRO 95pt')
+          : `${r.paired_ap}: ${AP_MAP[r.paired_ap]?.title || 'NG'}`;
+        const hudRight = fitHudText(rawRight, 22);
 
         let body = '';
         if (r.domain === 'arrangement_structure') {
@@ -344,8 +356,8 @@
           ${body}
           <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
-          <text x="12" y="170" fill="${isPro ? '#86efac' : '#f87171'}" font-size="10" font-weight="700" font-family="monospace">${isPro ? '✓ PRO 95' : '✕ NG 60'} ｜ ${esc(r.id)}</text>
-          <text x="308" y="170" text-anchor="end" fill="${hudText}" font-size="9.5" font-family="monospace">${esc(hudRight)}</text>
+          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG60'} ${esc(r.id)}</text>
+          <text x="310" y="169" text-anchor="end" fill="${hudText}" font-size="8.5" font-family="monospace">${esc(hudRight)}</text>
         </svg>`;
       }
 
