@@ -177,6 +177,7 @@ export default function StructurePortalPage() {
   const [bundle, setBundle] = useState<StructureBundle | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [tab, setTab] = useState<"recipes" | "antipatterns">("recipes");
+  const [domain, setDomain] = useState<"all" | "cm_promo" | "mv_oped">("all");
   const [query, setQuery] = useState("");
   const [durationFit, setDurationFit] = useState("");
   const [purpose, setPurpose] = useState("");
@@ -226,10 +227,11 @@ export default function StructurePortalPage() {
     if (!bundle) return [];
     return filterStructureRecipes(bundle.catalog.recipes, {
       query,
+      domain,
       durationFit,
       purpose,
     });
-  }, [bundle, query, durationFit, purpose]);
+  }, [bundle, query, domain, durationFit, purpose]);
 
   const activeRecipe = useMemo(() => {
     if (!bundle) return null;
@@ -333,10 +335,10 @@ export default function StructurePortalPage() {
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
               <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
                 <div className="text-[11px] text-muted-foreground">
-                  パイロット対象
+                  収録ドメイン
                 </div>
                 <div className="text-sm sm:text-base font-bold mt-1">
-                  CM・ブランド/プロダクト映像
+                  CM/プロモ ＋ MV/アニメOPED
                 </div>
               </div>
               <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
@@ -346,7 +348,7 @@ export default function StructurePortalPage() {
                 <div className="text-xl font-bold mt-0.5">
                   {bundle.catalog.recipes.length} 型{" "}
                   <span className="text-xs font-normal text-muted-foreground">
-                    (ST-001〜008)
+                    (ST-001〜014)
                   </span>
                 </div>
               </div>
@@ -374,12 +376,44 @@ export default function StructurePortalPage() {
 
             {tab === "recipes" && (
               <>
+                <div className="flex flex-wrap items-center gap-2 mb-3">
+                  {(
+                    [
+                      ["all", `すべて (${bundle.catalog.recipes.length}型)`],
+                      [
+                        "cm_promo",
+                        `CM・ブランド/プロダクト (${bundle.catalog.recipes.filter((r) => r.domain === "cm_promo").length}型)`,
+                      ],
+                      [
+                        "mv_oped",
+                        `MV・アニメOPED (${bundle.catalog.recipes.filter((r) => r.domain === "mv_oped").length}型)`,
+                      ],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => {
+                        setDomain(val);
+                        setSelectedBeatIdx(0);
+                      }}
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
+                        domain === val
+                          ? "bg-emerald-400 text-black border-emerald-400"
+                          : "bg-white/[0.03] text-muted-foreground border-white/10 hover:text-foreground"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+
                 <div className="flex flex-wrap items-center gap-2.5 p-3 rounded-xl bg-white/[0.03] border border-white/[0.08] mb-5">
                   <input
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="キーワード検索（例：抜き・静寂・遅延報酬・触覚・ループ）"
+                    placeholder="キーワード検索（例：抜き・遅延報酬・二面性・90秒OP・円環・ループ）"
                     className="flex-1 min-w-[220px] bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-sm outline-none focus:border-emerald-400/60"
                   />
                   <select
@@ -408,6 +442,8 @@ export default function StructurePortalPage() {
                       事業・サービス紹介
                     </option>
                     <option value="ティザー">ティザー</option>
+                    <option value="MV">MV</option>
+                    <option value="OPED">OPED</option>
                     <option value="採用・リクルーティング">
                       採用・リクルーティング
                     </option>
@@ -435,7 +471,10 @@ export default function StructurePortalPage() {
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="font-mono text-xs font-bold text-emerald-300">
-                              {r.id}
+                              {r.id}{" "}
+                              <span className="text-[10px] font-normal px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-300 ml-1">
+                                {r.domain === "mv_oped" ? "MV/OPED" : "CM/プロモ"}
+                              </span>
                             </span>
                             <span className="text-[11px] text-muted-foreground">
                               実例{mp.sample_count}本 · {mp.avg_cuts_per_10s}
@@ -501,7 +540,7 @@ export default function StructurePortalPage() {
                               }
                               className="bg-black/50 border border-white/15 rounded-md px-2 py-1.5 text-xs text-foreground"
                             >
-                              {[15, 30, 45, 60, 90, 120].map((d) => (
+                              {[15, 30, 45, 60, 90, 120, 180, 240].map((d) => (
                                 <option key={d} value={d}>
                                   {d}秒
                                 </option>
@@ -809,7 +848,36 @@ export default function StructurePortalPage() {
                                 <span className="px-1.5 py-0.5 rounded bg-white/[0.05]">
                                   抜き {ev.measured_breather_pct}%
                                 </span>
+                                {ev.calibration_status ===
+                                  "calibrated_unverified_genre" && (
+                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300">
+                                    OPED枠較正
+                                  </span>
+                                )}
                               </div>
+
+                              {ev.measured_highlights && (
+                                <div className="rounded-md bg-white/[0.025] border border-white/[0.06] px-2.5 py-1.5 mb-2 text-[11px] text-slate-300 space-y-0.5">
+                                  <div>
+                                    実測ビン自動算出: 音響ピーク{" "}
+                                    <span className="font-mono text-violet-300">
+                                      {ev.measured_highlights.peak_audio_bin.sec_range} (
+                                      {ev.measured_highlights.peak_audio_bin.value})
+                                    </span>{" "}
+                                    ／ 中盤最低{" "}
+                                    <span className="font-mono text-sky-300">
+                                      {ev.measured_highlights.lowest_mid_audio_bin.sec_range} (
+                                      {ev.measured_highlights.lowest_mid_audio_bin.value})
+                                    </span>
+                                  </div>
+                                  {ev.measured_highlights.edit_detection_mode ===
+                                    "continuous_or_matchcut_dominant" && (
+                                    <div className="text-amber-300/90">
+                                      ※ {ev.measured_highlights.edit_detection_note}
+                                    </div>
+                                  )}
+                                </div>
+                              )}
 
                               <p className="text-xs text-slate-300 leading-relaxed mb-2.5">
                                 {ev.why_it_fits}

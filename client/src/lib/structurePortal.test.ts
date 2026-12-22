@@ -21,12 +21,12 @@ const BUNDLE_PATH = path.resolve(
 describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
   const bundle: StructureBundle = JSON.parse(fs.readFileSync(BUNDLE_PATH, "utf-8"));
 
-  it("loads Fail-Closed PASS bundle with 8 ST-* recipes, 8 ST-AP-* anti-patterns, and 30 unique verified videos", () => {
+  it("loads Fail-Closed PASS bundle with 14 ST-* recipes (8 CM/Promo + 6 MV/OPED), 12 ST-AP-* anti-patterns, and 60 unique verified videos", () => {
     expect(bundle.audit.status).toBe("PASS");
     expect(bundle.audit.error_count).toBe(0);
-    expect(bundle.catalog.recipes).toHaveLength(8);
-    expect(bundle.catalog.anti_patterns).toHaveLength(8);
-    expect(bundle.audit.unique_evidence_videos_verified).toBe(30);
+    expect(bundle.catalog.recipes).toHaveLength(14);
+    expect(bundle.catalog.anti_patterns).toHaveLength(12);
+    expect(bundle.audit.unique_evidence_videos_verified).toBe(60);
 
     for (const r of bundle.catalog.recipes) {
       const sum = r.beats.reduce((acc, b) => acc + b.ratio_pct, 0);
@@ -34,6 +34,10 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
       expect(r.emotion_curve_10bin.arousal).toHaveLength(10);
       expect(r.measured_physical_profile.cut_density_10bin).toHaveLength(10);
       expect(r.measured_physical_profile.audio_energy_10bin).toHaveLength(10);
+      for (const ev of r.evidence_videos) {
+        expect(ev.measured_highlights.peak_audio_bin.sec_range).toBeTruthy();
+        expect(ev.measured_highlights.edit_detection_note).toBeTruthy();
+      }
     }
   });
 
@@ -46,9 +50,12 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     expect(totalDur).toBeCloseTo(30, 1);
   });
 
-  it("filters recipes by query, duration_fit, and purpose", () => {
+  it("filters recipes by domain, query, duration_fit, and purpose", () => {
     const byKeyword = filterStructureRecipes(bundle.catalog.recipes, { query: "遅延報酬" });
     expect(byKeyword.map((r) => r.id)).toContain("ST-003");
+    const byMv = filterStructureRecipes(bundle.catalog.recipes, { domain: "mv_oped" });
+    expect(byMv).toHaveLength(6);
+    expect(byMv.map((r) => r.id)).toContain("ST-010");
     const byShort = filterStructureRecipes(bundle.catalog.recipes, { durationFit: "15s" });
     expect(byShort.length).toBeGreaterThanOrEqual(3);
   });

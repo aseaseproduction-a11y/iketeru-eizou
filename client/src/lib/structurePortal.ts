@@ -29,22 +29,43 @@ export interface StructureTimestamp {
   note: string;
 }
 
+export interface MeasuredBinHighlight {
+  bin_index: number;
+  pct_range: string;
+  sec_range: string;
+  value: number;
+}
+
+export interface StructureMeasuredHighlights {
+  peak_audio_bin: MeasuredBinHighlight;
+  lowest_mid_audio_bin: MeasuredBinHighlight;
+  peak_cut_bin: MeasuredBinHighlight;
+  edit_detection_mode:
+    | "continuous_or_matchcut_dominant"
+    | "moderate_cut_rhythm"
+    | "rapid_cut_montage";
+  edit_detection_note: string;
+}
+
 export interface StructureEvidenceVideo {
   video_id: string;
   title: string;
   url: string;
+  calibration_status: "calibrated_verified" | "calibrated_unverified_genre";
   calibrated_rank: string;
   calibrated_score: number;
   duration_sec: number;
   measured_cuts_per_10s: number;
   measured_dynamic_range_db: number;
   measured_breather_pct: number;
+  measured_highlights: StructureMeasuredHighlights;
   why_it_fits: string;
   key_timestamps: StructureTimestamp[];
 }
 
 export interface StructureRecipe {
   id: string;
+  domain: "cm_promo" | "mv_oped";
   name: string;
   english_name: string;
   status: string;
@@ -84,6 +105,7 @@ export interface StructureRecipe {
 
 export interface StructureAntiPattern {
   id: string;
+  domain: "all" | "cm_promo" | "mv_oped";
   name: string;
   severity: "P0" | "P1" | "P2";
   symptom: string;
@@ -149,12 +171,14 @@ export function scaleBeatsToDuration(
 
 export function filterStructureRecipes(
   recipes: StructureRecipe[],
-  opts: { query?: string; durationFit?: string; purpose?: string },
+  opts: { query?: string; domain?: string; durationFit?: string; purpose?: string },
 ): StructureRecipe[] {
   const q = (opts.query || "").trim().toLowerCase();
+  const dom = (opts.domain || "").trim();
   const dur = (opts.durationFit || "").trim();
   const pur = (opts.purpose || "").trim();
   return recipes.filter((r) => {
+    if (dom && dom !== "all" && r.domain !== dom) return false;
     if (dur && !r.duration_fit.includes(dur)) return false;
     if (pur && !r.best_for.purposes.includes(pur)) return false;
     if (q) {
