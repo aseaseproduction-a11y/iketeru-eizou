@@ -71,6 +71,14 @@
       "check": true
     },
     {
+      "src": "^/(?:music(?:/.*)?|lyrics/?|sections/?)$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "dest": "/index.html",
+      "check": true
+    },
+    {
       "src": "^(?:/((?!(?:design|studio)(?:/|$)).*))$",
       "dest": "/index.html",
       "check": true

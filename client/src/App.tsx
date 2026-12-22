@@ -7,6 +7,7 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import ManageVideos from "./pages/ManageVideos";
 import MotionLibraryPage from "./pages/MotionLibraryPage";
+import MusicPortalPage from "./pages/MusicPortalPage";
 function Router() {
   // make sure to consider if you need authentication for certain routes
   return (
@@ -14,6 +15,11 @@ function Router() {
       <Route path={"/"} component={Home} />
       <Route path={"/motion"} component={MotionLibraryPage} />
       <Route path={"/manage"} component={ManageVideos} />
+      <Route path={"/music"} component={MusicPortalPage} />
+      <Route path={"/music/recipes"} component={MusicPortalPage} />
+      <Route path={"/music/:trackId"} component={MusicPortalPage} />
+      <Route path={"/lyrics"} component={MusicPortalPage} />
+      <Route path={"/sections"} component={MusicPortalPage} />
       <Route path={"/404"} component={NotFound} />
       <Route component={NotFound} />
     </Switch>
