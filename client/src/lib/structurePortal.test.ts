@@ -137,15 +137,29 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     expect(hkBrief).toContain("ST-002");
   });
 
-  it("loads reverified daily_viral_promoted.json with A- (>=80) works only and links them to HK-* / ST-* recipes", () => {
+  it("loads reverified daily_viral_promoted.json with A- (>=80) works only, separates AI vs calibrated scores, and links them to HK-* / ST-* recipes", () => {
     const promo: DailyViralPromotedBundle = JSON.parse(fs.readFileSync(DAILY_PROMOTED_PATH, "utf-8"));
     expect(promo.reverified_against_live_tidb).toBe(true);
     expect(promo.items.length).toBeGreaterThanOrEqual(2);
     for (const item of promo.items) {
       expect(item.ai_score).toBeGreaterThanOrEqual(80);
       expect(item.verified_pdrive_mp4).toBe(true);
+      const isCalibrated =
+        item.calibration_status === "calibrated_verified" ||
+        item.calibration_status === "calibrated_unverified_genre";
+      if (!isCalibrated) {
+        expect(item.calibrated_score ?? null).toBeNull();
+        expect(item.calibrated_rank ?? null).toBeNull();
+        expect(item.measured_telemetry?.calibrated_score ?? null).toBeNull();
+        expect(item.measured_telemetry?.calibrated_rank ?? null).toBeNull();
+      }
     }
     expect(filterPromotedForRecipe(promo.items, { hookId: "HK-001" }).length).toBeGreaterThanOrEqual(1);
     expect(filterPromotedForRecipe(promo.items, { structureId: "ST-011" }).length).toBeGreaterThanOrEqual(1);
+    const pageSrc = fs.readFileSync(
+      path.resolve(__dirname, "..", "pages", "StructurePortalPage.tsx"),
+      "utf-8",
+    );
+    expect(pageSrc).not.toContain("本編フル視聴再検証済");
   });
 });

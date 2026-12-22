@@ -387,6 +387,9 @@ export interface DailyViralPromotedItem {
   url: string;
   ai_rating: string;
   ai_score: number;
+  calibration_status?: string;
+  calibrated_rank?: string | null;
+  calibrated_score?: number | null;
   matched_hook_id: string | null;
   matched_hook_name: string | null;
   primary_action: string | null;
@@ -395,6 +398,11 @@ export interface DailyViralPromotedItem {
   verified_observation_scope?: string;
   verified_pdrive_mp4?: boolean;
   measured_telemetry?: {
+    ai_rating?: string;
+    ai_score?: number;
+    calibration_status?: string;
+    calibrated_rank?: string | null;
+    calibrated_score?: number | null;
     measured_duration_sec?: number;
     measured_cuts_per_10s?: number;
     audio?: {
@@ -421,6 +429,7 @@ export interface DailyViralPromotedBundle {
   schema_version: string;
   updated_at: string;
   reverified_against_live_tidb?: boolean;
+  observation_verification_note?: string;
   total_promoted_a_minus_plus: number;
   rejected_at_promotion_count?: number;
   items: DailyViralPromotedItem[];

@@ -1062,7 +1062,7 @@ export default function StructurePortalPage() {
                         <div className="mt-5 pt-4 border-t border-white/[0.08]">
                           <h4 className="text-xs sm:text-sm font-bold text-cyan-300 mb-3 flex items-center gap-2">
                             <Sparkles className="w-4 h-4" />
-                            日次SNS話題作レーダー 自動昇格作（A-以上・本編フル視聴再検証済 · {promotedForActiveStructure.length}本）
+                            日次SNS話題作レーダー 自動昇格作（AI評点80点以上・AIの全尺視聴申告・入力ファイル・実測値を照合済 · {promotedForActiveStructure.length}本）
                           </h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {promotedForActiveStructure.map((item) => {
@@ -1078,7 +1078,9 @@ export default function StructurePortalPage() {
                                       日次昇格 {item.date} · {item.platform} · {item.region === "global" ? "海外" : "国内"}
                                     </span>
                                     <span className="font-mono text-xs font-bold text-emerald-300">
-                                      {item.ai_rating} ({item.ai_score})
+                                      {item.calibrated_rank && item.calibrated_score != null
+                                        ? `較正 ${item.calibrated_rank} (${item.calibrated_score})`
+                                        : `AI評点 ${item.ai_rating} (${item.ai_score})`}
                                     </span>
                                   </div>
                                   <div className="text-sm font-bold text-foreground mb-1">
@@ -1428,7 +1430,7 @@ export default function StructurePortalPage() {
                         <div className="mt-5 pt-4 border-t border-white/[0.08]">
                           <h4 className="text-xs sm:text-sm font-bold text-cyan-300 mb-3 flex items-center gap-2">
                             <Sparkles className="w-4 h-4" />
-                            日次SNS話題作レーダー 自動昇格作（A-以上・本編フル視聴再検証済 · {promotedForActiveHook.length}本）
+                            日次SNS話題作レーダー 自動昇格作（AI評点80点以上・AIの全尺視聴申告・入力ファイル・実測値を照合済 · {promotedForActiveHook.length}本）
                           </h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {promotedForActiveHook.map((item) => {
@@ -1444,7 +1446,9 @@ export default function StructurePortalPage() {
                                       日次昇格 {item.date} · {item.platform} · {item.region === "global" ? "海外" : "国内"}
                                     </span>
                                     <span className="font-mono text-xs font-bold text-emerald-300">
-                                      {item.ai_rating} ({item.ai_score})
+                                      {item.calibrated_rank && item.calibrated_score != null
+                                        ? `較正 ${item.calibrated_rank} (${item.calibrated_score})`
+                                        : `AI評点 ${item.ai_rating} (${item.ai_score})`}
                                     </span>
                                   </div>
                                   <div className="text-sm font-bold text-foreground mb-1">
