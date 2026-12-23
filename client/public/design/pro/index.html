@@ -229,9 +229,42 @@
       .obsNum { font-size: 26px; }
       .fTab { padding: 11px 12px; font-size: 12px; }
     }
+
+    /* Visual-First Museum Gallery Mode (default on /design/pro/) */
+    .masthead { grid-template-columns: 1fr; border-bottom: 1px solid var(--rule); }
+    .mastLeft { padding: 20px 0 18px; border-right: 0; gap: 14px; }
+    .mastTitle { font-size: clamp(24px, 3.4vw, 38px); margin: 8px 0 8px; }
+    .mastSub { font-size: 13.5px; line-height: 1.55; max-width: 72ch; }
+    .mastRight, .quickMatrix { display: none; }
+
+    .viewBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 18px 0 14px; }
+    .viewTabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vTab { appearance: none; cursor: pointer; font: 800 13px/1.2 var(--sans); padding: 9px 16px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink-72); display: inline-flex; align-items: center; gap: 6px; }
+    .vTab[aria-selected="true"] { background: #f3f4f6; color: #090a0c; border-color: #f3f4f6; }
+    .vTab .vc { font-family: var(--mono); font-size: 11px; opacity: 0.72; }
+    .modeToggle { appearance: none; cursor: pointer; font: 700 12px/1.2 var(--sans); padding: 8px 13px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: #93c5fd; }
+
+    body.visualMode .recipeList { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+    @media (max-width: 1060px) { body.visualMode .recipeList { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { body.visualMode .recipeList { grid-template-columns: 1fr; } }
+
+    body.visualMode .recipeRow { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: var(--paper-elev); transition: border-color .15s, transform .15s; }
+    body.visualMode .recipeRow:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    body.visualMode .rowLeft { padding: 10px 10px 0; border-right: 0; gap: 8px; }
+    body.visualMode .rowRight { padding: 10px 12px 12px; gap: 8px; }
+    body.visualMode .rowTitle { font-size: 14.5px; line-height: 1.35; margin: 0; }
+    body.visualMode .rowLead,
+    body.visualMode .specSplit,
+    body.visualMode .tagList { display: none; }
+    body.visualMode .recipeRow.is-open .rowLead,
+    body.visualMode .recipeRow.is-open .specSplit { display: block; }
+    body.visualMode .recipeRow.is-open { grid-column: 1 / -1; }
+    body.visualMode .rowFoot { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .expandHint { appearance: none; cursor: pointer; background: transparent; border: 0; color: #93c5fd; font: 700 11.5px/1.2 var(--mono); padding: 4px 0; }
+    .vSecHidden { display: none !important; }
   </style>
 </head>
-<body>
+<body class="visualMode">
   <header class="ikHeader">
     <div class="ikBar"><a class="ikMark" href="/">IK</a><nav class="ikNav" aria-label="サイト間の移動"><a href="/">映像</a><a href="/video/pro/">映像プロ</a><a href="/motion">モーション</a><a href="/structure">構成図鑑</a><a href="/design/">デザイン</a><a href="/design/pro/" aria-current="page" class="on">プロ技法</a></nav><a href="/studio/" class="ikRoom">制作室</a></div>
   </header>
@@ -242,8 +275,8 @@
         <div>
           <div class="mastKicker">
             <span class="dotPulse"></span>
-            <span class="liveTag">PRO ATLAS v4.0</span>
-            <span>7 DOMAINS / 28 MEASURED TOP CASES</span>
+            <span class="liveTag">PRO ATLAS v9.0</span>
+            <span>7 DOMAINS / 100 PRO RECIPES / 105 MEASURED CASES</span>
           </div>
           <h1 class="mastTitle">
             AI 60点とプロ 95点を分ける<br>
@@ -288,6 +321,16 @@
       </aside>
     </section>
 
+    <div class="viewBar" role="tablist" aria-label="表示セクション切替">
+      <div class="viewTabs">
+        <button class="vTab" role="tab" data-dview="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vc">100</span></button>
+        <button class="vTab" role="tab" data-dview="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vc">26</span></button>
+        <button class="vTab" role="tab" data-dview="ap" aria-selected="false" type="button">🚫 NG大全 <span class="vc">126</span></button>
+        <button class="vTab" role="tab" data-dview="cases" aria-selected="false" type="button">📊 実測事例 <span class="vc">105</span></button>
+      </div>
+      <button class="modeToggle" id="densityToggle" type="button">📋 詳細リスト表示へ切替</button>
+    </div>
+
     <section class="quickMatrix" id="quickMatrix" aria-label="目的別チートシート">
       <button class="qCard" data-qfilter="base" type="button"><span class="qTag">LAYER 0 / 絶対厳守</span><span class="qTitle">AI制作の基礎破綻をゼロにする</span><span class="qIds">DT-BASE-001〜016（技術書14冊＋実戦）</span></button>
       <button class="qCard" data-qfilter="web_lp" type="button"><span class="qTag">GOAL 01 / LP・WEB</span><span class="qTitle">LPの「量産AI臭」を消す</span><span class="qIds">DT-PRO-001〜007</span></button>
@@ -297,8 +340,8 @@
 
     <section class="baseSection" id="foundationSection" aria-label="Layer 0 デザイン基礎憲法">
       <div class="baseHeader">
-        <h2><span class="baseBadge">LAYER 0 / MANDATORY</span>絶対厳守のデザイン基礎憲法（DT-BASE-001 〜 016）</h2>
-        <button class="btn btnSm" id="copyBaseBtn" type="button">AI教育用：基礎憲法16か条をコピー <span class="btnDot"></span></button>
+        <h2><span class="baseBadge">LAYER 0 / MANDATORY</span>絶対厳守のデザイン基礎憲法（DT-BASE-001 〜 026）</h2>
+        <button class="btn btnSm" id="copyBaseBtn" type="button">AI教育用：基礎憲法26か条をコピー <span class="btnDot"></span></button>
       </div>
       <div class="baseGrid" id="baseGrid"></div>
     </section>
@@ -591,7 +634,7 @@
                   <div class="tagList">
                     ${(r.transferable_domains || []).map(d => `<span class="dPill">${esc(d)}</span>`).join('')}
                   </div>
-                  <button class="btn btnSm" data-copy-id="${esc(r.id)}" type="button">AI制作指示をコピー <span class="btnDot"></span></button>
+                  <button class="expandHint" data-expand-row="${esc(r.id)}" type="button">詳細を開く ▾</button><button class="btn btnSm" data-copy-id="${esc(r.id)}" type="button">AI指示コピー <span class="btnDot"></span></button>
                 </div>
               </div>
             </article>
@@ -772,6 +815,39 @@
       });
 
       renderRecipes();
+
+      // Visual-First 4-tab section switcher & density toggle
+      const secGroups = {
+        pro: [document.querySelector('.filterBar'), document.getElementById('recipeHead')?.parentElement, document.getElementById('recipeList')],
+        base: [document.getElementById('foundationSection')],
+        ap: [document.getElementById('apHead')?.parentElement, document.getElementById('apFilterTabs')?.closest('.filterBar'), document.getElementById('apLedger')],
+        cases: [document.getElementById('corpusGrid')?.previousElementSibling, document.getElementById('corpusGrid')]
+      };
+      function applyDView(v) {
+        document.querySelectorAll('.viewBar .vTab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.dview === v)));
+        Object.entries(secGroups).forEach(([k, els]) => {
+          els.forEach(el => { if (el) el.classList.toggle('vSecHidden', k !== v); });
+        });
+      }
+      document.querySelectorAll('.viewBar .vTab').forEach(b => b.addEventListener('click', () => applyDView(b.dataset.dview)));
+      applyDView('pro');
+
+      const dBtn = document.getElementById('densityToggle');
+      if (dBtn) {
+        dBtn.addEventListener('click', () => {
+          const isVis = document.body.classList.toggle('visualMode');
+          dBtn.textContent = isVis ? '📋 詳細リスト表示へ切替' : '🖼️ ビジュアル図解表示へ戻す';
+        });
+      }
+      document.getElementById('recipeList').addEventListener('click', e => {
+        const exp = e.target.closest('[data-expand-row]');
+        if (!exp) return;
+        const row = exp.closest('.recipeRow');
+        if (!row) return;
+        const opened = row.classList.toggle('is-open');
+        exp.textContent = opened ? '詳細を閉じる ▴' : '詳細を開く ▾';
+      });
+
     })();
   </script>
 </body>

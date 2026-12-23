@@ -3,84 +3,140 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>プロ水準映像・モーション図鑑 v4.0（基礎20 / 100 VM-PRO / 60 AP）｜イケてるクリエイティブ</title>
-  <meta name="description" content="3段階AI読込プロトコル搭載。映像基礎憲法20か条（VM-BASE-001〜020）＋5領域プロ100技法（VM-PRO-001〜100・全100実作SVG図解＆PRO↔NG比較切替）＋AI動画臭22＆素人映像NG25含むアンチパターン大全60件（VM-AP-001〜060）。" />
-  <meta property="og:title" content="プロ水準映像・モーション図鑑 v4.0【100技法達成】｜イケてるクリエイティブ" />
+  <title>映像・モーション図鑑 v4.0（ビジュアル100図解）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG60並置比較。映像基礎憲法20＋プロ100技法＋NG60件。" />
+  <meta property="og:title" content="プロ水準映像・モーション図鑑 v4.0｜ビジュアル100図解" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/video/pro/" />
-  <meta property="og:description" content="基礎憲法20＋5領域プロ100技法（全100実作SVG図解・PRO 95点↔NG 60点切替）＋AI動画臭/素人映像NG含むアンチパターン60件。" />
+  <meta property="og:description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG60並置比較。映像基礎憲法20＋プロ100技法＋NG60件。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --paper: #090a0c; --paper-elev: #111317; --paper-elev-2: #16181e;
-      --ink: #f3f4f6; --ink-72: rgba(243,244,246,0.76); --ink-52: rgba(243,244,246,0.58);
-      --rule: rgba(255,255,255,0.09); --rule-strong: rgba(255,255,255,0.22);
-      --vermilion: #FF3B00; --red-text: #ff6b6b; --red-bg: #c81e2b;
+      --paper: #090a0c; --paper-elev: #111317; --paper-elev-2: #171a21;
+      --ink: #f3f4f6; --ink-72: rgba(243,244,246,0.74); --ink-52: rgba(243,244,246,0.56);
+      --rule: rgba(255,255,255,0.09); --rule-strong: rgba(255,255,255,0.2);
+      --vermilion: #FF3B00; --red-text: #ff6b6b; --red-bg: #c81e2b; --ok: #16a34a;
       --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
       --sans: "Space Grotesk", "Inter", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
-    body { background-image: linear-gradient(to right, rgba(255,255,255,0.024) 1px, transparent 1px); background-size: 25% 100%; }
+    body { background-image: linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px); background-size: 25% 100%; }
     a { color: inherit; }
 
-    /* Shared pixel-identical .ikBar */
+    /* Unified .ikBar */
     .ikHeader { position: sticky; top: 0; z-index: 40; }
     .ikBar.ikBar,.ikBar.ikBar *{box-sizing:border-box}
-    .ikBar.ikBar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:100%;height:54px;min-height:54px;padding:0 16px;gap:18px;background:rgba(11,12,15,.92);border-bottom:1px solid rgba(255,255,255,.12);color:white;font:700 14px/1.35 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0}
-    .ikBar.ikBar .ikMark{display:block;flex:none;width:28px;height:26px;border-radius:3px;font:800 12px/26px Consolas,monospace;text-align:center;background:#f3f4f6;color:#090a0c}
-    .ikBar.ikBar .ikNav{display:flex;gap:16px;margin:0;padding:0;align-items:center;white-space:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}
+    .ikBar.ikBar{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;width:100%;max-width:100%;height:54px;min-height:54px;padding:0 14px;gap:16px;background:rgba(11,12,15,.92);border-bottom:1px solid rgba(255,255,255,.12);color:white;font:700 13.5px/1.35 "Yu Gothic UI",Meiryo,sans-serif;letter-spacing:0}
+    .ikBar.ikBar .ikMark{display:block;flex:none;width:28px;height:26px;border-radius:3px;font:800 12px/26px Consolas,monospace;text-align:center;background:#f3f4f6;color:#090a0c;text-decoration:none}
+    .ikBar.ikBar .ikNav{display:flex;gap:15px;margin:0;padding:0;align-items:center;white-space:nowrap;overflow-x:auto;min-width:0;scrollbar-width:none}
+    .ikBar.ikBar .ikNav::-webkit-scrollbar{display:none}
     .ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{display:block;flex:none;white-space:nowrap;color:#c4c6ca;background:none;border:0;border-radius:0;border-bottom:2px solid transparent;text-decoration:none;font:inherit;letter-spacing:0;padding:13px 0 11px}
-    .ikBar.ikBar .ikNav a.on{color:white;border-bottom-color:#ff3b00}
+    .ikBar.ikBar a.ikRoom:before,.ikBar.ikBar a.ikRoom:after{display:none;content:none}
+    .ikBar.ikBar a[aria-current="page"],.ikBar.ikBar a.on{color:white;border-bottom:2px solid #ff3b00}
     @media(max-width:640px){
       .ikBar.ikBar{height:46px;min-height:46px;padding:0 10px;gap:10px;justify-content:flex-start;font-size:12px}
       .ikBar.ikBar .ikMark{display:none}
       .ikBar.ikBar .ikNav{gap:10px}
-      .ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{padding:11px 0 9px}
+      .ikBar.ikBar .ikNav a,.ikBar.ikBar a.ikRoom{padding:11px 0 9px;font-size:12px}
     }
 
-    main { max-width: 1200px; margin: 0 auto; padding: 36px 20px 80px; }
-    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red-text); margin-bottom: 10px; }
-    h1 { font-size: clamp(28px, 4.4vw, 48px); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
-    .lead { font-size: 15px; line-height: 1.7; color: var(--ink-72); max-width: 880px; margin: 0 0 22px; }
-    .heroActs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
-    .btn { appearance: none; cursor: pointer; font: 700 13px/1.2 var(--sans); padding: 11px 18px; min-height: 40px; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    main { max-width: 1320px; margin: 0 auto; padding: 24px 20px 80px; }
+
+    /* Compact Visual Hero (zero paragraph wall) */
+    .heroRow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red-text); margin-bottom: 6px; }
+    h1 { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.03em; margin: 0; font-weight: 800; }
+    .flowStrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--ink-72); }
+    .stepChip { background: var(--paper-elev); border: 1px solid var(--rule); padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+    .stepChip b { color: #fff; font-family: var(--mono); font-size: 11px; background: var(--vermilion); padding: 1px 6px; border-radius: 999px; }
+    .stepArr { color: var(--ink-52); font-family: var(--mono); }
+    .heroActs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn { appearance: none; cursor: pointer; font: 700 12.5px/1.2 var(--sans); padding: 9px 14px; min-height: 38px; border-radius: 6px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn:hover { background: var(--paper-elev-2); }
     .btnPrimary { background: var(--red-bg); border-color: var(--red-bg); color: #fff; }
-    .secHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule-strong); padding-bottom: 10px; margin: 42px 0 18px; }
-    .secHead h2 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
-    .secMeta { font-family: var(--mono); font-size: 12px; color: var(--ink-52); }
+    .btnPrimary:hover { filter: brightness(1.08); }
 
-    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    @media(max-width:900px){ .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media(max-width:640px){ .grid2, .grid3 { grid-template-columns: 1fr; } .btn { min-height: 44px; } }
+    /* Top Section Switcher (3 Clean Visual Views) */
+    .viewSwitch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .vTab { appearance: none; cursor: pointer; font: 800 13.5px/1.2 var(--sans); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper-elev); color: var(--ink-72); display: inline-flex; align-items: center; gap: 8px; }
+    .vTab[aria-selected="true"] { background: #f3f4f6; color: #090a0c; border-color: #f3f4f6; }
+    .vTab .vBadge { font-family: var(--mono); font-size: 11px; opacity: 0.75; }
+    .viewPanel[hidden] { display: none; }
 
-    .card { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
-    .cardTop { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-family: var(--mono); font-size: 11px; }
-    .idTag { color: var(--red-text); font-weight: 700; }
-    .pill { background: var(--paper-elev-2); border: 1px solid var(--rule); padding: 4px 8px; border-radius: 3px; color: var(--ink-72); font-size: 11px; }
-    .card h3 { margin: 0 0 8px; font-size: 15.5px; line-height: 1.4; }
-    .card p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.65; color: var(--ink-72); }
-    .params { font-family: var(--mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-52); border-top: 1px solid var(--rule); padding-top: 8px; }
+    /* Filter Bar */
+    .filterBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fTab { appearance: none; cursor: pointer; font: 700 12px/1.2 var(--sans); padding: 7px 12px; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper-elev); color: var(--ink-72); }
+    .fTab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .searchInput { background: var(--paper-elev); border: 1px solid var(--rule-strong); color: var(--ink); padding: 8px 12px; border-radius: 6px; font-size: 13px; min-width: 210px; max-width: 100%; }
 
-    .specBox { margin: 0 0 12px; border: 1px solid var(--rule); border-radius: 5px; overflow: hidden; background: #0b0d12; }
-    .specBar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; background: #13161d; border-bottom: 1px solid var(--rule); }
-    .specLabel { font-family: var(--mono); font-size: 10.5px; color: var(--ink-72); letter-spacing: 0.04em; }
+    /* Visual-First 3-Column Gallery Grid */
+    .galleryGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .compactGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .ngGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media(max-width:1060px){ .galleryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .compactGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ngGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media(max-width:640px){ .galleryGrid, .compactGrid, .ngGrid { grid-template-columns: 1fr; } .btn { min-height: 44px; } }
+
+    /* Visual Pro Card: 80% SVG, 1-line title, 1 chip, click for Side-by-Side Modal */
+    .proCard { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; transition: border-color .15s, transform .15s; }
+    .proCard:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); }
+    .specBox { position: relative; background: #0b0d12; border-bottom: 1px solid var(--rule); }
+    .specBar { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 10px; background: #13161d; border-bottom: 1px solid var(--rule); }
+    .specId { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--red-text); }
+    .specActs { display: inline-flex; align-items: center; gap: 6px; }
+    .playBtn { appearance: none; cursor: pointer; border: 1px solid var(--rule-strong); border-radius: 4px; background: #1d2432; color: #f8fafc; padding: 4px 8px; font: 700 10.5px/1.1 var(--mono); }
     .modeSeg { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 4px; overflow: hidden; }
-    .modeBtn { appearance: none; cursor: pointer; border: 0; padding: 5px 9px; font: 700 11px/1.1 var(--mono); background: transparent; color: var(--ink-72); }
+    .modeBtn { appearance: none; cursor: pointer; border: 0; padding: 4px 8px; font: 700 10.5px/1.1 var(--mono); background: transparent; color: var(--ink-72); }
     .modeBtn[aria-pressed="true"].mPro { background: #15803d; color: #fff; }
     .modeBtn[aria-pressed="true"].mNg { background: var(--red-bg); color: #fff; }
-    .specSvgWrap { width: 100%; aspect-ratio: 16 / 9; display: block; }
+    .specSvgWrap { width: 100%; aspect-ratio: 16 / 9; display: block; cursor: pointer; }
     .specSvgWrap svg { width: 100%; height: 100%; display: block; }
+    .cardFoot { padding: 11px 13px 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; min-width: 0; }
+    .cardFoot h3 { margin: 0; font-size: 14px; line-height: 1.35; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cardMetaRow { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; color: var(--ink-52); }
+    .chip { background: var(--paper-elev-2); border: 1px solid var(--rule); padding: 2px 7px; border-radius: 4px; color: var(--ink-72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 68%; }
+    .detailLink { color: #93c5fd; font-weight: 700; flex: none; }
 
-    .filterBar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .fTab { appearance: none; cursor: pointer; font: 700 12.5px/1.2 var(--sans); padding: 8px 13px; border-radius: 4px; border: 1px solid var(--rule); background: var(--paper-elev); color: var(--ink-72); }
-    .fTab[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-    .searchInput { background: var(--paper-elev); border: 1px solid var(--rule-strong); color: var(--ink); padding: 8px 12px; border-radius: 4px; font-size: 13px; min-width: 220px; max-width: 100%; }
+    /* Compact Visual Foundation Cheat-Sheet Cards */
+    .baseCard { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+    .baseTop { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; font-family: var(--mono); font-size: 10.5px; }
+    .baseCard h3 { margin: 0; font-size: 13.5px; line-height: 1.4; }
+    .baseCard details { margin-top: 8px; }
+    .baseCard summary { cursor: pointer; font-size: 11.5px; color: #93c5fd; font-weight: 700; list-style: none; }
+    .baseCard p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-72); }
+
+    /* Compact Visual NG Cards (Red X -> Green Check) */
+    .ngCard, .apCard { background: var(--paper-elev); border: 1px solid var(--rule); border-left: 3px solid var(--red-bg); border-radius: 8px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+    .ngCard h3, .apCard h3 { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.4; }
+    .ngFix { font-size: 12px; line-height: 1.55; color: #86efac; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.28); padding: 6px 9px; border-radius: 5px; }
+    .ngCard details, .apCard details { margin-top: 6px; }
+    .ngCard summary, .apCard summary { cursor: pointer; font-size: 11px; color: var(--ink-52); }
+    .ngCard details p, .apCard details p { margin: 5px 0 0; font-size: 12px; line-height: 1.55; color: var(--ink-72); }
+
+    /* Side-by-Side PRO vs NG Comparison Modal */
+    .modalBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); z-index: 90; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modalBackdrop[hidden] { display: none; }
+    .modalBox { background: #101217; border: 1px solid var(--rule-strong); border-radius: 12px; max-width: 920px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px 22px; }
+    .modalHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .modalHead h2 { margin: 4px 0 0; font-size: 20px; line-height: 1.3; }
+    .closeBtn { appearance: none; cursor: pointer; background: var(--paper-elev-2); border: 1px solid var(--rule-strong); color: #fff; width: 34px; height: 34px; border-radius: 6px; font-size: 18px; line-height: 1; flex: none; }
+    .abGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+    @media(max-width:720px){ .abGrid { grid-template-columns: 1fr; } }
+    .abCol { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #0b0d12; }
+    .abCol.proCol { border-color: rgba(34,197,94,0.45); }
+    .abCol.ngCol { border-color: rgba(239,68,68,0.45); }
+    .abLbl { padding: 7px 12px; font-family: var(--mono); font-size: 11.5px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .proCol .abLbl { background: rgba(21,128,61,0.22); color: #86efac; }
+    .ngCol .abLbl { background: rgba(200,30,43,0.22); color: #fecaca; }
+    .abSvg svg { width: 100%; height: auto; display: block; }
+    .modalDesc { font-size: 14px; line-height: 1.7; color: var(--ink-72); margin: 0 0 12px; }
+    .modalParams { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pPill { font-family: var(--mono); font-size: 11.5px; background: var(--paper-elev-2); border: 1px solid var(--rule); padding: 4px 10px; border-radius: 999px; color: #e2e8f0; }
+
     .toast { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
     .toast.show { opacity: 1; }
-    footer { max-width: 1200px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    footer { max-width: 1320px; margin: 0 auto; padding: 20px 20px 44px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   </style>
 </head>
 <body>
@@ -89,73 +145,105 @@
   </header>
 
   <main>
-    <div class="kicker">VIDEO &amp; MOTION PRO ATLAS v4.0 — 100 PRO RECIPES × LIVE SVG BLUEPRINTS × 3-STAGE PROTOCOL</div>
-    <h1>プロ水準映像・モーション図鑑 v4.0【100技法達成】</h1>
-    <p class="lead">
-      <strong>Stage 1 映像基礎憲法20か条（VM-BASE-001〜020）＋AI動画臭22＆素人映像NG25</strong>で土台を固め、<strong>Stage 2 5工程目的別ルーティング（各20技法×5領域＝100プロ技法：VM-PRO-001〜100）</strong>から制作工程に合う2〜5技法を選択適用。全100技法に<strong>実作SVG図解＆PRO 95点↔NG 60点切替</strong>を搭載。
-    </p>
-    <div class="heroActs">
-      <button class="btn btnPrimary" id="copyStage1Btn" type="button">Stage 1 基礎20＋絶対禁止AP47をコピー</button>
-      <button class="btn" id="copyPackBtn" type="button">Stage 1＋表示中ドメイン技法パックをコピー</button>
-      <a class="btn" href="/video/pro/pro_video_atlas.json" target="_blank" rel="noopener">JSON正本 ↗</a>
-    </div>
-
-    <div class="secHead">
-      <h2>Stage 1：映像・モーション基礎憲法（VM-BASE-001 〜 020）</h2>
-      <span class="secMeta" id="baseCnt">20項目（毎回必須）</span>
-    </div>
-    <section class="grid2" id="baseGrid" aria-label="映像基礎憲法"></section>
-
-    <div class="secHead">
-      <h2>Stage 2：工程別プロ水準映像・モーション技法（VM-PRO-001 〜 100・全100SVG図解）</h2>
-      <span class="secMeta" id="proCnt">100件表示中</span>
-    </div>
-    <div class="filterBar">
-      <div class="tabs" id="domainTabs" role="group" aria-label="映像領域フィルタ">
-        <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (100)</button>
-        <button class="fTab" data-dom="planning_hook_structure" aria-pressed="false" type="button">企画・構成 (20)</button>
-        <button class="fTab" data-dom="motion_easing_typo" aria-pressed="false" type="button">モーション・文字 (20)</button>
-        <button class="fTab" data-dom="editing_pacing_sound" aria-pressed="false" type="button">編集・音ハメ (20)</button>
-        <button class="fTab" data-dom="cinematography_lighting" aria-pressed="false" type="button">撮影・光・構図 (20)</button>
-        <button class="fTab" data-dom="color_vfx_3d" aria-pressed="false" type="button">カラー・3D (20)</button>
+    <div class="heroRow">
+      <div>
+        <div class="kicker">VIDEO & MOTION VISUAL ATLAS v4.0</div>
+        <h1>映像・モーション図鑑</h1>
+        <div class="flowStrip" aria-label="3段階AI読込フロー">
+          <span class="stepChip"><b>1</b> 基礎20か条</span>
+          <span class="stepArr">→</span>
+          <span class="stepChip"><b>2</b> 図解100から2〜5技法</span>
+          <span class="stepArr">→</span>
+          <span class="stepChip"><b>3</b> NG60回避</span>
+        </div>
       </div>
-      <input class="searchInput" id="searchInput" type="search" placeholder="技法名・ID・パラメータを検索..." aria-label="技法を検索" />
+      <div class="heroActs">
+        <button class="btn btnPrimary" id="copyStage1Btn" type="button">基礎20＋NGをコピー</button>
+        <button class="btn" id="copyPackBtn" type="button">表示中パックをコピー</button>
+        <a class="btn" href="/video/pro/pro_video_atlas.json" target="_blank" rel="noopener">JSON ↗</a>
+      </div>
     </div>
-    <section class="grid2" id="proGrid" aria-label="プロ水準映像技法"></section>
 
-    <div class="secHead">
-      <h2>アンチパターン大全（VM-AP-001 〜 060：AI動画臭・素人映像NG・QC）</h2>
-      <span class="secMeta" id="apCnt">60件表示中</span>
+    <div class="viewSwitch" role="tablist" aria-label="表示切替">
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">100</span></button>
+      <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">60</span></button>
     </div>
-    <div class="filterBar">
-      <div class="tabs" id="apTabs" role="group" aria-label="AP種別フィルタ">
-        <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (60)</button>
+
+    <section class="viewPanel" id="view-pro" role="tabpanel">
+      <div class="filterBar">
+        <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (100)</button>
+        <button class="fTab" data-dom="planning_hook_structure" aria-pressed="false" type="button">企画・構成 (20)</button>
+        <button class="fTab" data-dom="motion_easing_typo" aria-pressed="false" type="button">モーション (20)</button>
+        <button class="fTab" data-dom="editing_pacing_sound" aria-pressed="false" type="button">編集・音ハメ (20)</button>
+        <button class="fTab" data-dom="cinematography_lighting" aria-pressed="false" type="button">撮影・光 (20)</button>
+        <button class="fTab" data-dom="color_vfx_3d" aria-pressed="false" type="button">カラー・3D (20)</button>
+        </div>
+        <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
+      </div>
+      <div class="galleryGrid" id="proGrid"></div>
+    </section>
+
+    <section class="viewPanel" id="view-base" role="tabpanel" hidden>
+      <div class="compactGrid" id="baseGrid"></div>
+    </section>
+
+    <section class="viewPanel" id="view-ng" role="tabpanel" hidden>
+      <div class="filterBar">
+        <div class="tabs" id="apTabs" role="group" aria-label="NG種別フィルタ">
+          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (60)</button>
         <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI動画臭 (22)</button>
         <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人映像NG (25)</button>
-        <button class="fTab" data-ap="pipeline_qc" aria-pressed="false" type="button">編集QC/パイプライン (13)</button>
+        <button class="fTab" data-ap="pipeline_qc" aria-pressed="false" type="button">編集QC (13)</button>
+        </div>
       </div>
-    </div>
-    <section class="grid3" id="apGrid" aria-label="アンチパターン大全"></section>
+      <div class="ngGrid" id="apGrid"></div>
+    </section>
   </main>
 
+  <div class="modalBackdrop" id="cmpModal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modalBox">
+      <div class="modalHead">
+        <div>
+          <span class="specId" id="mId"></span>
+          <h2 id="mTitle"></h2>
+        </div>
+        <button class="closeBtn" id="mClose" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="abGrid">
+        <div class="abCol proCol">
+          <div class="abLbl"><span>✓ PRO 95点</span></div>
+          <div class="abSvg" id="mProSvg"></div>
+        </div>
+        <div class="abCol ngCol">
+          <div class="abLbl"><span id="mNgLbl">✕ NG 60点</span></div>
+          <div class="abSvg" id="mNgSvg"></div>
+        </div>
+      </div>
+      <p class="modalDesc" id="mDesc"></p>
+      <div class="modalParams" id="mParams"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btnPrimary" id="mCopyOne" type="button">この技法をAIプロンプト用にコピー</button>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    <span>イケてる映像・モーション図鑑 v4.0【100技法達成】（基礎20 / プロ100・全100SVG図解 / AP60 / 3段階AI読込プロトコル）</span>
-    <span><a href="/motion">モーション75図鑑 ↗</a> ｜ <a href="/structure">構成図鑑 ↗</a></span>
+    <span>イケてる映像・モーション図鑑 v4.0（基礎20 / 図解100 / NG60）</span>
+    <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (async () => {
       const atlas = await fetch('./pro_video_atlas.json').then(r => r.json());
+      const antiList = atlas.anti_patterns;
       const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
       const toastEl = document.getElementById('toast');
       const showToast = msg => { toastEl.textContent = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2200); };
-
-      const DOM_LABELS = {
-        planning_hook_structure: '企画・構成', motion_easing_typo: 'モーション・文字',
-        editing_pacing_sound: '編集・音ハメ', cinematography_lighting: '撮影・光・構図', color_vfx_3d: 'カラー・3D'
-      };
-      const AP_MAP = Object.fromEntries(atlas.anti_patterns.map(a => [a.id, a]));
+      const DOM_LABELS = { planning_hook_structure: '企画・構成', motion_easing_typo: 'モーション・文字', editing_pacing_sound: '編集・音ハメ', cinematography_lighting: '撮影・光・構図', color_vfx_3d: 'カラー・3D' };
+      const AP_MAP = Object.fromEntries(antiList.map(a => [a.id, a]));
       const modeState = new Map();
 
       function fitHudText(str, maxUnits) {
@@ -181,17 +269,51 @@
         let body = '';
         if (r.domain === 'planning_hook_structure') {
           if (isPro) {
-            body = `
-              <rect width="320" height="152" fill="#0b0f17"/>
-              <path d="M18,118 C42,46 66,34 86,58 C128,96 172,74 224,32 C252,18 278,44 302,52" fill="none" stroke="#ff3b00" stroke-width="2.4"/>
-              <circle cx="48" cy="48" r="4.5" fill="#fbbf24"/>
-              <circle cx="224" cy="32" r="5" fill="#ff3b00"/>
-              <line x1="68" y1="22" x2="68" y2="132" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
-              <line x1="238" y1="22" x2="238" y2="132" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
-              <text x="20" y="140" fill="#fde68a" font-size="8.5" font-family="monospace">0-3s HOOK</text>
-              <text x="128" y="140" fill="#94a3b8" font-size="8.5" font-family="monospace">CONFLICT &amp; PROOF</text>
-              <text x="248" y="140" fill="#86efac" font-size="8.5" font-family="monospace">PEAK+CTA</text>
-            `;
+            if (v % 4 === 0) {
+              body = `
+                <rect width="320" height="152" fill="#0b0f17"/>
+                <path d="M18,118 C42,46 66,34 86,58 C128,96 172,74 224,32 C252,18 278,44 302,52" fill="none" stroke="#ff3b00" stroke-width="2.4"/>
+                <circle cx="48" cy="48" r="4.5" fill="#fbbf24"/><circle cx="224" cy="32" r="5" fill="#ff3b00"/>
+                <line x1="68" y1="22" x2="68" y2="132" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
+                <line x1="238" y1="22" x2="238" y2="132" stroke="rgba(255,255,255,0.16)" stroke-dasharray="3 3"/>
+                <text x="20" y="140" fill="#fde68a" font-size="8.5" font-family="monospace">0-3s HOOK</text>
+                <text x="128" y="140" fill="#94a3b8" font-size="8.5" font-family="monospace">CONFLICT &amp; PROOF</text>
+                <text x="248" y="140" fill="#86efac" font-size="8.5" font-family="monospace">PEAK+CTA</text>
+              `;
+            } else if (v % 4 === 1) {
+              body = `
+                <rect width="320" height="152" fill="#0b0f17"/>
+                <rect x="20" y="24" width="134" height="94" rx="4" fill="#181c24" stroke="rgba(255,255,255,0.2)"/>
+                <rect x="166" y="24" width="134" height="94" rx="4" fill="rgba(255,59,0,0.16)" stroke="#ff3b00" stroke-width="1.8"/>
+                <text x="87" y="74" text-anchor="middle" fill="#94a3b8" font-size="10" font-family="monospace">BEFORE / PAIN</text>
+                <text x="233" y="74" text-anchor="middle" fill="#fff" font-size="10" font-weight="700" font-family="monospace">AFTER / WIN</text>
+                <text x="160" y="140" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="monospace">0.5s INSTANT CONTRAST</text>
+              `;
+            } else if (v % 4 === 2) {
+              body = `
+                <rect width="320" height="152" fill="#0b0f17"/>
+                <rect x="18" y="42" width="54" height="72" rx="4" fill="rgba(251,191,36,0.2)" stroke="#fbbf24"/>
+                <rect x="78" y="54" width="74" height="60" rx="4" fill="rgba(56,189,248,0.18)" stroke="#38bdf8"/>
+                <rect x="158" y="34" width="84" height="80" rx="4" fill="rgba(255,59,0,0.22)" stroke="#ff3b00"/>
+                <rect x="248" y="64" width="54" height="50" rx="4" fill="rgba(34,197,94,0.2)" stroke="#22c55e"/>
+                <text x="45" y="82" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="monospace">HOOK</text>
+                <text x="115" y="88" text-anchor="middle" fill="#bae6fd" font-size="8.5" font-family="monospace">PROBLEM</text>
+                <text x="200" y="78" text-anchor="middle" fill="#fff" font-size="8.5" font-weight="700" font-family="monospace">PROOF</text>
+                <text x="275" y="92" text-anchor="middle" fill="#86efac" font-size="8.5" font-family="monospace">CTA</text>
+                <text x="160" y="138" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">4-BLOCK COMPRESSED ARC</text>
+              `;
+            } else {
+              body = `
+                <rect width="320" height="152" fill="#0b0f17"/>
+                <rect x="20" y="34" width="120" height="76" rx="4" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <rect x="148" y="52" width="24" height="58" rx="3" fill="#090a0c" stroke="#fbbf24" stroke-dasharray="3 2"/>
+                <rect x="180" y="24" width="120" height="86" rx="4" fill="rgba(255,59,0,0.2)" stroke="#ff3b00" stroke-width="1.8"/>
+                <text x="80" y="76" text-anchor="middle" fill="#bae6fd" font-size="9" font-family="monospace">RAPID CUTS</text>
+                <text x="160" y="84" text-anchor="middle" fill="#fbbf24" font-size="8" font-family="monospace">0.6s</text>
+                <text x="240" y="72" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700" font-family="monospace">CORE COPY</text>
+                <text x="160" y="138" text-anchor="middle" fill="#86efac" font-size="8.5" font-family="monospace">SILENCE BREAK -&gt; MEMORY PEAK</text>
+              `;
+            }
           } else {
             body = `
               <rect width="320" height="152" fill="#1d181a"/>
@@ -302,11 +424,21 @@
         </svg>`;
       }
 
+      // View switcher tabs
+      document.querySelectorAll('.vTab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.view;
+          document.querySelectorAll('.vTab').forEach(x => x.setAttribute('aria-selected', String(x === btn)));
+          document.querySelectorAll('.viewPanel').forEach(p => p.hidden = (p.id !== 'view-' + v));
+        });
+      });
+
+      // Render compact Foundation cheat-sheet
       document.getElementById('baseGrid').innerHTML = atlas.foundation_rules.map(b => `
-        <article class="card baseCard">
-          <div class="cardTop"><span class="idTag">${esc(b.id)}</span><span class="pill">${esc(b.pillar)} / 回避:${esc(b.linked_ap)}</span></div>
+        <article class="baseCard">
+          <div class="baseTop"><span class="specId">${esc(b.id)}</span><span class="chip">${esc(b.pillar)}</span></div>
           <h3>${esc(b.name)}</h3>
-          <p>${esc(b.rule)}</p>
+          <details><summary>ルール詳細を見る ▾</summary><p>${esc(b.rule)}（回避: ${esc(b.linked_ap)}）</p></details>
         </article>
       `).join('');
 
@@ -318,7 +450,7 @@
         domCounter[r.domain] = c + 1;
       });
 
-      let curDom = 'all', curQ = '', curAp = 'all';
+      let curDom = 'all', curQ = '', curNg = 'all';
       function getFilteredPros() {
         const q = curQ.trim().toLowerCase();
         return atlas.pro_recipes.filter(r => {
@@ -327,54 +459,94 @@
           return [r.id, r.name, r.core_principle, r.paired_ap, JSON.stringify(r.parameters)].join(' ').toLowerCase().includes(q);
         });
       }
+
       function renderPros() {
         const items = getFilteredPros();
-        document.getElementById('proCnt').textContent = `${items.length}件表示中`;
+        document.getElementById('proCnt').textContent = String(items.length);
         document.getElementById('proGrid').innerHTML = items.map(r => {
           const mode = modeState.get(r.id) || 'pro';
           const dIdx = domIdxMap.get(r.id) || 0;
+          const firstParam = Object.entries(r.parameters || {})[0];
+          const chipTxt = firstParam ? `${firstParam[0]}: ${firstParam[1]}` : (DOM_LABELS[r.domain] || r.domain);
           return `
-          <article class="card proCard" data-rid="${esc(r.id)}">
-            <div class="cardTop"><span class="idTag">${esc(r.id)}</span><span class="pill">${esc(DOM_LABELS[r.domain] || r.domain)} / 回避:${esc(r.paired_ap)}</span></div>
+          <article class="proCard" data-rid="${esc(r.id)}">
             <div class="specBox">
               <div class="specBar">
-                <span class="specLabel">LIVE SVG BLUEPRINT</span>
-                <div class="modeSeg" role="group" aria-label="${esc(r.id)} PRO/NG切替">
-                  <button class="modeBtn mPro" data-id="${esc(r.id)}" data-mode="pro" aria-pressed="${mode === 'pro'}" type="button">PRO 95点</button>
-                  <button class="modeBtn mNg" data-id="${esc(r.id)}" data-mode="ng" aria-pressed="${mode === 'ng'}" type="button">NG 60点</button>
+                <span class="specId">${esc(r.id)}</span>
+                <div class="specActs">
+                  
+                  <div class="modeSeg" role="group" aria-label="${esc(r.id)} PRO/NG切替">
+                    <button class="modeBtn mPro" data-id="${esc(r.id)}" data-mode="pro" aria-pressed="${mode === 'pro'}" type="button">PRO</button>
+                    <button class="modeBtn mNg" data-id="${esc(r.id)}" data-mode="ng" aria-pressed="${mode === 'ng'}" type="button">NG</button>
+                  </div>
                 </div>
               </div>
-              <div class="specSvgWrap">${buildSpecimenSvg(r, mode, dIdx)}</div>
+              <div class="specSvgWrap" data-open="${esc(r.id)}">${buildSpecimenSvg(r, mode, dIdx)}</div>
             </div>
-            <h3>${esc(r.name)}</h3>
-            <p>${esc(r.core_principle)}</p>
-            <div class="params">${Object.entries(r.parameters || {}).map(([k,v]) => `${esc(k)}: ${esc(v)}`).join(' ｜ ')}</div>
+            <div class="cardFoot" data-open="${esc(r.id)}">
+              <h3 title="${esc(r.name)}">${esc(r.name)}</h3>
+              <div class="cardMetaRow">
+                <span class="chip">${esc(chipTxt)}</span>
+                <span class="detailLink">比較・詳細 ↗</span>
+              </div>
+            </div>
           </article>`;
         }).join('');
       }
 
+      // Side-by-Side Comparison Modal
+      const modal = document.getElementById('cmpModal');
+      function openModal(rid) {
+        const r = atlas.pro_recipes.find(x => x.id === rid);
+        if (!r) return;
+        const dIdx = domIdxMap.get(rid) || 0;
+        const ap = AP_MAP[r.paired_ap];
+        document.getElementById('mId').textContent = `${r.id} ｜ ${DOM_LABELS[r.domain] || r.domain} ｜ 回避: ${r.paired_ap}`;
+        document.getElementById('mTitle').textContent = r.name;
+        document.getElementById('mProSvg').innerHTML = buildSpecimenSvg(r, 'pro', dIdx);
+        document.getElementById('mNgSvg').innerHTML = buildSpecimenSvg(r, 'ng', dIdx);
+        document.getElementById('mNgLbl').textContent = `✕ NG 60点（${r.paired_ap}）`;
+        document.getElementById('mDesc').textContent = r.core_principle + (ap ? ` ／ 回避対象：${ap.title}` : '');
+        document.getElementById('mParams').innerHTML = Object.entries(r.parameters || {}).map(([k,v]) => `<span class="pPill">${esc(k)}: ${esc(v)}</span>`).join('');
+        
+        document.getElementById('mCopyOne').onclick = async () => {
+          const txt = `[${r.id} 適用] ${r.name}：${r.core_principle}（パラメータ: ${JSON.stringify(r.parameters)} / 回避: ${r.paired_ap}）`;
+          await navigator.clipboard.writeText(txt);
+          showToast(`${r.id} をコピーしました`);
+        };
+        modal.hidden = false;
+      }
+      document.getElementById('mClose').onclick = () => { modal.hidden = true; };
+      modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.hidden = true; });
+
       document.getElementById('proGrid').addEventListener('click', e => {
+        
         const btn = e.target.closest('.modeBtn');
-        if (!btn) return;
-        const rid = btn.dataset.id;
-        const nextMode = btn.dataset.mode;
-        modeState.set(rid, nextMode);
-        const card = btn.closest('.proCard');
-        const recipe = atlas.pro_recipes.find(x => x.id === rid);
-        if (!card || !recipe) return;
-        card.querySelectorAll('.modeBtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === nextMode)));
-        card.querySelector('.specSvgWrap').innerHTML = buildSpecimenSvg(recipe, nextMode, domIdxMap.get(rid) || 0);
+        if (btn) {
+          e.stopPropagation();
+          const rid = btn.dataset.id, nextMode = btn.dataset.mode;
+          modeState.set(rid, nextMode);
+          const card = btn.closest('.proCard');
+          const recipe = atlas.pro_recipes.find(x => x.id === rid);
+          if (!card || !recipe) return;
+          card.querySelectorAll('.modeBtn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === nextMode)));
+          card.querySelector('.specSvgWrap').innerHTML = buildSpecimenSvg(recipe, nextMode, domIdxMap.get(rid) || 0);
+          return;
+        }
+        const opener = e.target.closest('[data-open]');
+        if (opener) openModal(opener.dataset.open);
       });
 
-      function renderAps() {
-        const items = atlas.anti_patterns.filter(a => curAp === 'all' || a.category === curAp);
-        document.getElementById('apCnt').textContent = `${items.length}件表示中`;
+      function renderNgs() {
+        const items = antiList.filter(a => curNg === 'all' || a.category === curNg);
+        document.getElementById('apCnt').textContent = String(items.length);
         document.getElementById('apGrid').innerHTML = items.map(a => `
-          <article class="card apCard">
-            <div class="cardTop"><span class="idTag">[${esc(a.id)}]</span><span class="pill">${esc(a.severity)} / ${esc(a.category)}</span></div>
-            <h3>${esc(a.title)}</h3>
-            <p>${esc(a.symptom)}</p>
-            <div class="params">対策: ${esc(a.fix)}</div>
+          <article class="apCard">
+            <div class="baseTop"><span class="specId">[${esc(a.id)}]</span><span class="chip">${esc(a.severity)} / ${esc(a.category)}</span></div>
+            <h3>✕ ${esc(a.title)}</h3>
+            <div class="ngFix">✓ ${esc(a.fix)}</div>
+            <details><summary>なぜNGか詳細 ▾</summary><p>${esc(a.symptom)}</p></details>
           </article>
         `).join('');
       }
@@ -388,33 +560,30 @@
       document.getElementById('apTabs').addEventListener('click', e => {
         const b = e.target.closest('.fTab'); if (!b) return;
         document.querySelectorAll('#apTabs .fTab').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-        curAp = b.dataset.ap; renderAps();
+        curNg = b.getAttribute('data-ap'); renderNgs();
       });
 
       document.getElementById('copyStage1Btn').addEventListener('click', async () => {
-        const nonPipe = atlas.anti_patterns.filter(a => a.category !== 'pipeline_qc');
         const txt = [
-          '# 【Stage 1 毎回必須】映像・モーション基礎憲法20か条（VM-BASE-001〜020）＋共通NG',
+          '# 【Stage 1 毎回必須】基礎憲法20か条＋全60アンチパターン',
           ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
-          '', `# 絶対禁止アンチパターン（AI動画臭＋素人映像NG ${nonPipe.length}件）`,
-          ...nonPipe.map(a => `- ${a.id} ${a.title}：${a.fix}`)
+          '', '# 絶対禁止アンチパターン（60件）',
+          ...antiList.map(a => `- ${a.id} ${a.title}：${a.fix}`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast(`Stage 1 基礎20＋AI臭/素人NG ${nonPipe.length}か条をコピーしました`);
+        showToast('Stage 1 基礎20＋全60 NGをコピーしました');
       });
       document.getElementById('copyPackBtn').addEventListener('click', async () => {
         const items = getFilteredPros();
         const txt = [
-          `# イケてる映像・モーション図鑑 v4.0 段階的読込パック（表示中 ${items.length}技法）`,
-          '## Stage 1（必須基礎）: VM-BASE-001〜020 ＋ VM-AP-001〜060 を必ず遵守',
-          `## Stage 2（工程別・以下から2〜5技法を選択適用）:`,
+          `# ${atlas.project} 段階的読込パック（表示中 ${items.length}技法）`,
           ...items.map(r => `- ${r.id}【${r.name}】${r.core_principle}（回避:${r.paired_ap}）`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast(`Stage 1＋表示中 ${items.length} 技法パックをコピーしました`);
+        showToast(`表示中 ${items.length} 技法パックをコピーしました`);
       });
 
-      renderPros(); renderAps();
+      renderPros(); renderNgs();
     })();
   </script>
 </body>
