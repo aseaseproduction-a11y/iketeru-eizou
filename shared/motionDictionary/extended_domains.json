@@ -2686,16 +2686,16 @@
         "prim.position",
         "prim.rotation"
       ],
-      "speed_curve": {
-        "in": 88,
-        "out": 12,
-        "label": "幾何パーツ収束→0.6s静止ポーズ→慣性離脱"
-      },
+      "speed_curve": [
+        0.16,
+        1.0,
+        0.3,
+        1.0
+      ],
       "lab_defaults": {
-        "appear_f": 14,
-        "static_f": 20,
-        "disappear_f": 12,
-        "colors_max": 2
+        "duration_f": 46,
+        "intensity": 90,
+        "fov_deg": 35
       },
       "look_for": "最小限の幾何パーツ（円・線・弧）が素早く組み上がって一瞬ピタッと象徴ポーズで静止し、同じ運動エネルギーで解体・消失する3段構成。",
       "caution": "静止時間（Static）をゼロにするとアイコンが読めず、単なる抽象幾何アニメに流れてしまう。",
@@ -2737,15 +2737,16 @@
         "prim.rotation",
         "prim.overshoot"
       ],
-      "speed_curve": {
-        "in": 95,
-        "out": 5,
-        "label": "高速衝突→剛体反発（中央ロゴは0px不動）"
-      },
+      "speed_curve": [
+        0.12,
+        0.96,
+        0.2,
+        1.0
+      ],
       "lab_defaults": {
-        "impact_f": 6,
-        "rebound_deg": 42,
-        "anchor_shift_px": 0
+        "duration_f": 24,
+        "intensity": 100,
+        "fov_deg": 35
       },
       "look_for": "外部から飛来する文字塊が中央のブランドロゴや核コピーへ激突して弾け飛ぶ一方、中央の主役だけが無傷・不動で残り堅牢性を物理証明する演出。",
       "caution": "中央ロゴまで揺らしてしまうと「無敵・堅牢」のメタファーが崩れる。衝突音（SE）の0〜1f同期が必須。",
@@ -2787,15 +2788,16 @@
         "prim.mask_reveal",
         "prim.scale"
       ],
-      "speed_curve": {
-        "in": 90,
-        "out": 10,
-        "label": "精密トルク回転＋同軸放射テキスト"
-      },
+      "speed_curve": [
+        0.18,
+        0.94,
+        0.25,
+        1.0
+      ],
       "lab_defaults": {
-        "blades": 12,
-        "rot_deg": 30,
-        "dur_f": 16
+        "duration_f": 32,
+        "intensity": 95,
+        "fov_deg": 35
       },
       "look_for": "10〜12枚の絞り羽根や金庫シャッターが精密な回転トルクで開閉し、その回転方向と同軸に短い単語が放射スライドしてセキュリティ・精密さを体現する演出。",
       "caution": "羽根の回転とテキストの出現タイミングが2f以上ズレると機械的精密感が一気にチープになる。",
@@ -2837,15 +2839,16 @@
         "prim.position",
         "prim.camera_z"
       ],
-      "speed_curve": {
-        "in": 92,
-        "out": 12,
-        "label": "1マス点灯→3×3分割→Z軸3D展開"
-      },
+      "speed_curve": [
+        0.15,
+        0.95,
+        0.25,
+        1.0
+      ],
       "lab_defaults": {
-        "grid": "1x1->3x3->6x6",
-        "z_spread_px": 1400,
-        "accent_palette": 4
+        "duration_f": 48,
+        "intensity": 100,
+        "fov_deg": 40
       },
       "look_for": "純黒空間の極小1マス正方形から始まり、3×3チェッカー格子→ひし形モザイク→Z軸奥行きを持つ3Dキューブ群へ段階的に世界が拡張していく構成モーション。",
       "caution": "最初から全画面をタイルで埋めるとスケール拡大のカタルシスが消える。必ず1マス起点から段階展開する。",
@@ -2887,15 +2890,16 @@
         "prim.position",
         "prim.rotation"
       ],
-      "speed_curve": {
-        "in": 88,
-        "out": 15,
-        "label": "斜め3Dカメラ滑空＋1色発光アンカー"
-      },
+      "speed_curve": [
+        0.2,
+        0.9,
+        0.25,
+        1.0
+      ],
       "lab_defaults": {
-        "tilt_deg": 18,
-        "depth_layers": 12,
-        "spot_color_count": 1
+        "duration_f": 42,
+        "intensity": 95,
+        "fov_deg": 45
       },
       "look_for": "モノクロ原作イラストや厚みを持たせた漫画ページを3D空間に斜め多層配置してカメラが疾走し、瞳や炎など1色だけを鮮烈に発光させるハイブリッド演出。",
       "caution": "全コマをフルカラーにすると情報過多で目が滑る。モノクロ90%＋1色発光10%の比率を厳守する。",
