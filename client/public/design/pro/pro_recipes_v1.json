@@ -1,11 +1,11 @@
 {
-  "schema_version": "9.0",
+  "schema_version": "10.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-22T21:08:27+09:00",
+  "updated_at": "2026-12-23T09:40:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v9.0【100技法達成】: Wave 9（商業バナー/映像タイトル・縦動画/DTPポスター・印刷/プレゼン・データ可視化：無遮蔽22事例）を統合。3段階AI読込プロトコル搭載。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準100技法（DT-PRO-001〜100）＋アンチパターン大全126件（DAP-001〜126）＋実測105事例。",
+  "note": "v10.0【Batch 1 映像30作品横断マイニング統合】: イケてる映像の検証済30作品から抽出した映像タイポ・タイトル設計・幾何モーション15実測事例（PRO-VID-B1-01〜15）＋10プロ技法（DT-PRO-101〜110）＋10回避AP（DAP-127〜136）を統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準110技法（DT-PRO-001〜110）＋アンチパターン大全136件（DAP-001〜136）＋実測120事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -137,7 +137,9 @@
             "DT-PRO-055",
             "DT-PRO-070",
             "DT-PRO-077",
-            "DT-PRO-078"
+            "DT-PRO-078",
+            "DT-PRO-103",
+            "DT-PRO-110"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -176,7 +178,9 @@
             "DT-PRO-085",
             "DT-PRO-086",
             "DT-PRO-087",
-            "DT-PRO-088"
+            "DT-PRO-088",
+            "DT-PRO-107",
+            "DT-PRO-108"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -205,7 +209,9 @@
             "DT-PRO-079",
             "DT-PRO-080",
             "DT-PRO-081",
-            "DT-PRO-082"
+            "DT-PRO-082",
+            "DT-PRO-104",
+            "DT-PRO-109"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -242,7 +248,11 @@
             "DT-PRO-092",
             "DT-PRO-093",
             "DT-PRO-094",
-            "DT-PRO-095"
+            "DT-PRO-095",
+            "DT-PRO-101",
+            "DT-PRO-102",
+            "DT-PRO-105",
+            "DT-PRO-106"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -327,7 +337,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 105
+      "total_cases": 120
     }
   },
   "pro_recipes": [
@@ -3144,6 +3154,221 @@
         "Web_LP",
         "UI_Product"
       ]
+    },
+    {
+      "id": "DT-PRO-101",
+      "name": "実機ゼロ・物理メタファー純粋タイポ構図",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-127",
+      "evidence_cases": [
+        "PRO-VID-B1-01"
+      ],
+      "core_principle": "製品写真や機能アイコンを全面削除し、無彩色余白の中央核ロゴと衝突・運動する文字塊のコントラストだけで価値を証明する。",
+      "parameters": {
+        "whitespace_pct": ">= 80%",
+        "colors_max": "2 (achromatic)",
+        "product_photo": "0 (pure typo metaphor)"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-102",
+      "name": "2色限定・幾何ピクトグラム極限モジュール設計",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-128",
+      "evidence_cases": [
+        "PRO-VID-B1-02"
+      ],
+      "core_principle": "純白×単一ブランド色の2色のみに縛り、円・直線・弧のモジュール比と十分な静止余白で言語を超えた視認強度を作る。",
+      "parameters": {
+        "colors_max": "2 (#FFFFFF + 1 brand)",
+        "stroke_module": "strict unified ratio",
+        "margin_pct": ">= 75%"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "ui_product",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-103",
+      "name": "精密機構UI（同心円アイリス）×中央4行ステートメント",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-129",
+      "evidence_cases": [
+        "PRO-VID-B1-03"
+      ],
+      "core_principle": "暗い金属調背景の中央に精密な同心円機構（絞り羽根等）で視線をロックし、直後に簡潔な中央4行サンセリフで信頼を定着させる。",
+      "parameters": {
+        "bg_luma": "< 25/255 dark metal",
+        "statement_lines": "3-4 lines centered",
+        "symmetry": "radial lock"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-104",
+      "name": "1マス起点・モジュラー格子段階拡張レイアウト",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-130",
+      "evidence_cases": [
+        "PRO-VID-B1-04"
+      ],
+      "core_principle": "雑多な写真コラージュを避け、純黒空間の1マス正方形から3×3格子・ひし形モザイクへ整数比モジュールで多様性を秩序化する。",
+      "parameters": {
+        "grid_module": "1x1 -> 3x3 -> diamond",
+        "palette": "black + 3-4 vivid tiles",
+        "copy_band": "grid-snapped"
+      },
+      "transferable_domains": [
+        "banner",
+        "web_lp",
+        "poster_graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-105",
+      "name": "純黒リムライト造形×バウハウス幾何×全幅極太タイポ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-131",
+      "evidence_cases": [
+        "PRO-VID-B1-05"
+      ],
+      "core_principle": "工業製品やツールを白背景カタログにせず、純黒暗室の金属リムライト輪郭とモノクロ幾何タイル・全幅極太欧文でハイファッション化する。",
+      "parameters": {
+        "bg": "#000000",
+        "palette": "100% achromatic",
+        "headline_width": "full-bleed bold sans"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-106",
+      "name": "モノクロ90%＋1色発光10%パートカラー＆環境同化ロゴ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-132",
+      "evidence_cases": [
+        "PRO-VID-B1-06",
+        "PRO-VID-B1-11"
+      ],
+      "core_principle": "大量のイラストや重厚な実写を無彩色・低彩度へ統一し、焦点となる1色発光または環境内銘板ロゴだけで圧倒的な品格と視線集中を作る。",
+      "parameters": {
+        "achromatic_area": "90%",
+        "spot_accent": "10% single hue",
+        "logo_style": "environmental / zero-box"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-107",
+      "name": "暗部ポケット直置きカリグラフィ／極太縦組みタイトル",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-133",
+      "evidence_cases": [
+        "PRO-VID-B1-07",
+        "PRO-VID-B1-14"
+      ],
+      "core_principle": "安易な白フチ・四角い座布団を排し、構図内に意図的に作った暗部ポケットへ繊細なカリグラフィまたは極太縦組みタイポを直置き統合する。",
+      "parameters": {
+        "box_bg": "none (dark pocket)",
+        "contrast": ">= 7:1",
+        "type_axis": "vertical or calligraphic"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-108",
+      "name": "暗背景明度アンカー×5%暖色アクセント焦点集約",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-134",
+      "evidence_cases": [
+        "PRO-VID-B1-08",
+        "PRO-VID-B1-13"
+      ],
+      "core_principle": "高密度な都市・記念ビジュアルでも背景を深い暗色（輝度<45）に沈め、暖色アクセント5%だけに高輝度を集中させて視認崩壊を防ぐ。",
+      "parameters": {
+        "bg_luma_max": "< 45/255",
+        "accent_area": "5% warm glow",
+        "density_control": "value-first"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "banner",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-109",
+      "name": "異業種・伝統モダン融合の潔い色ブロック＆和欧2段組",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-135",
+      "evidence_cases": [
+        "PRO-VID-B1-09",
+        "PRO-VID-B1-12"
+      ],
+      "core_principle": "コラボや伝統題材で和柄・要素詰め込みをせず、潔い単色ブロック切替と「力強い和文×大トラッキング繊細欧文」の2段階層で格調を統一する。",
+      "parameters": {
+        "decor_patterns": "0",
+        "jp_en_pair": "Bold JP + Wide-Tracked EN",
+        "color_blocks": "clean full-bleed"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-110",
+      "name": "ファインダー極細UI枠＆純白極簡チャプター統合設計",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（AI 60点量産テンプレから実測トップ映像水準95点へ）",
+      "paired_anti_pattern": "DAP-136",
+      "evidence_cases": [
+        "PRO-VID-B1-10",
+        "PRO-VID-B1-15"
+      ],
+      "core_principle": "テイストの異なる複数作品やデックを、極細ファインダー枠＋等幅メタ情報または漆黒×純白1行チャプターの統一フレームで一流ブランド化する。",
+      "parameters": {
+        "frame_line": "1px hairline",
+        "meta_font": "10-11px mono",
+        "chapter_lines": "1 line pure white"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "slide_deck",
+        "web_lp"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -3972,6 +4197,76 @@
       "name": "『スライド共有サイトなのに文字説明ばかりでスライドが極小サムネ』主客転倒病",
       "symptom": "肝心のスライドプレビューを小さく隅に追いやり、説明文ばかりを大きく並べる。",
       "fix_recipe": "DT-PRO-100"
+    },
+    {
+      "id": "DAP-127",
+      "name": "機能訴求で盾・ひび割れ・発光アイコンを盛るAIテンプレ臭",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "耐久性や安全性を説明しようとして安直な盾アイコンや発光エフェクトを盛り込み、ブランドの知性と独自性が消える。",
+      "fix_recipe": "DT-PRO-101"
+    },
+    {
+      "id": "DAP-128",
+      "name": "ピクトグラム・アイコンへの過剰グラデ＆ドロップシャドウ盛り",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "単色で機能すべき幾何アイコンに3色以上のグラデや影を付け、縮小時の識別性とモダンさが崩壊する。",
+      "fix_recipe": "DT-PRO-102"
+    },
+    {
+      "id": "DAP-129",
+      "name": "セキュリティUIの青い南京錠×発光回路網クリシェ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "保護・安全系UIで毎回同じ青い南京錠とサイバー回路を並べ、一目でAI量産素材とバレる。",
+      "fix_recipe": "DT-PRO-103"
+    },
+    {
+      "id": "DAP-130",
+      "name": "多様性表現の境界なき写真ごちゃ混ぜコラージュ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "多数の画像を格子ルールなしで重ね貼りし、余白も焦点も消えて視認不能になる。",
+      "fix_recipe": "DT-PRO-104"
+    },
+    {
+      "id": "DAP-131",
+      "name": "ハイエンド工業製品の白背景カタログ＋機能バッジ羅列",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "高級ツールやプロダクトを家電量販店風の白切り抜き＋丸バッジで囲み、ラグジュアリー感を台無しにする。",
+      "fix_recipe": "DT-PRO-105"
+    },
+    {
+      "id": "DAP-132",
+      "name": "全イラスト・全画面フル彩度による主役埋没＆強制帯ロゴ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景まで高彩度で塗りつぶし、さらに映画的カットの上に不自然な白帯ロゴをベタ貼りして品格を壊す。",
+      "fix_recipe": "DT-PRO-106"
+    },
+    {
+      "id": "DAP-133",
+      "name": "作品世界観を壊す太白フチ＋派手座布団テロップの機械適用",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "繊細なビジュアルや映画的サムネの上へ一律にYouTuber風の極太縁取り帯を載せて台無しにする。",
+      "fix_recipe": "DT-PRO-107"
+    },
+    {
+      "id": "DAP-134",
+      "name": "高密度ビジュアルでの背景高輝度放置（文字・主役同化）",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "情報量が多い画面で背景の明度を落とさず全要素を明るく描き、文字と主役が背景に飲み込まれる。",
+      "fix_recipe": "DT-PRO-108"
+    },
+    {
+      "id": "DAP-135",
+      "name": "伝統・コラボ案件での安易な和柄装飾＆両ロゴ詰め込み",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "金屏風・市松模様・複数キャラとロゴを1画面に無理やり詰め込み、観光パンフレット風の安っぽさになる。",
+      "fix_recipe": "DT-PRO-109"
+    },
+    {
+      "id": "DAP-136",
+      "name": "実績紹介・スライドの無統一角丸カード＆小文字箇条書き過密",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "異なる素材を枠統一なしで並べ、説明小文字を詰め込んでスタジオや企業の格を落とす。",
+      "fix_recipe": "DT-PRO-110"
     }
   ],
   "dissected_cases": [
@@ -9212,6 +9507,546 @@
         "grid_and_whitespace_mechanics": "ナビ=5件。登壇スライド・資料公開のFVでは、左60%に美しい16:9実スライドの大判プレビューを堂々と据え、右40%に42px和文宣言＋青ピルCTAを置く",
         "signature_pro_move": "スライド共有プラットフォーム王道：左60%実スライド16:9大判プレビュー×右40%の42px和文宣言＋青CTA（DT-PRO-100）。",
         "why_ai_fails_to_reproduce": "肝心のスライドプレビューを小さく隅に追いやり、説明文ばかりを大きく並べる。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-01",
+      "title": "TV CM  IT / 通信 / ネットサービス   iPhone | Ceramic Shield | Apple",
+      "url": "https://www.youtube.com/watch?v=Rh-s5CtbASw",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "de6c4cc482049141",
+      "extracted_recipe_ids": [
+        "DT-PRO-101"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Rh-s5CtbASw",
+        "calibrated_rank": "A",
+        "calibrated_score": 85.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 206.6,
+        "luma_contrast_stddev": 58.3,
+        "mean_saturation_pct": 2.9,
+        "dominant_hex_top3": [
+          "#E1E3E6",
+          "#DBDDE1",
+          "#EFF0F2"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ライトグレー#E1E3E6単色空間の中央薄グレーロゴへ純黒立体文字が衝突する極限ミニマル構図",
+        "typography_architecture": "中央ロゴは細めサンセリフで固定し、衝突する黒立体文字との明度差だけで役割を完全分離",
+        "grid_and_tension": "画面余白80%以上・中央一点固定の静寂軸と画面外から飛び込む対角線ベクトルの緊張",
+        "color_light_surface": "無彩色ライトグレー面×純黒文字の2色極限構成（彩度ほぼ0%）",
+        "micro_craft_details": "製品写真を1枚も出さず文字の物理衝突だけで堅牢性を伝えるデザイン発想",
+        "why_ai_fails_to_reproduce": "AIは『耐久性』と聞くと盾アイコン・ひび割れガラス・ネオン光を盛り込みチープ化する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-02",
+      "title": "The Tokyo 2020 Kinetic Sports Pictograms",
+      "url": "https://www.youtube.com/watch?v=0Wmwc8u98lI",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "1ec9179ec22eaf98",
+      "extracted_recipe_ids": [
+        "DT-PRO-102"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0Wmwc8u98lI",
+        "calibrated_rank": "S-",
+        "calibrated_score": 89.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 248.7,
+        "luma_contrast_stddev": 36.6,
+        "mean_saturation_pct": 2.5,
+        "dominant_hex_top3": [
+          "#FFFFFF",
+          "#23366D",
+          "#FEFFFF"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白#FFFFFF空間に藍#23366D一色の幾何ピクトグラムがピタッと着地する極限グリッド",
+        "typography_architecture": "円・直線・弧のモジュール比を全50種で完全統一したスイス・モダニズム型アイコン設計",
+        "grid_and_tension": "余白85%以上の純白キャンバス中央へ運動エネルギーを収束させる厳格なセンター軸",
+        "color_light_surface": "純白#FFFFFF＋藍#23366Dの2色限定（彩度・明度差だけで極上の視認性を確保）",
+        "micro_craft_details": "appear→static→disappearの『静止0.6秒』をデザイン要素として組み込む設計",
+        "why_ai_fails_to_reproduce": "AIはアイコンにグラデーション・ドロップシャドウ・3色以上の飾りを足して図形強度を壊す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-03",
+      "title": "Web CM  IT / 通信 / ネットサービス   iPhone | Stolen Device Protection | Apple",
+      "url": "https://www.youtube.com/watch?v=FcIFvzP8-mg",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "2521a2aa90068a76",
+      "extracted_recipe_ids": [
+        "DT-PRO-103"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "FcIFvzP8-mg",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 48.3,
+        "luma_contrast_stddev": 58.0,
+        "mean_saturation_pct": 21.1,
+        "dominant_hex_top3": [
+          "#15131A",
+          "#0C0B11",
+          "#27252C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗黒メタル#15131A背景の中央に精密な12枚絞り羽根アイリスと白ロゴを据えるUI造形",
+        "typography_architecture": "放射状ワード提示の直後に中央4行の清潔なサンセリフステートメントへ切り替える二段階層",
+        "grid_and_tension": "同心円アイリスの幾何対称軸で視線を0.2秒で中央ロックする精密UIレイアウト",
+        "color_light_surface": "ダークメタル#15131A〜#27252Cの微細グラデーションに純白テキストの高コントラスト",
+        "micro_craft_details": "ハードウェア機構（絞り羽根）をUI/タイポのモーション構造と1対1で同期させる手法",
+        "why_ai_fails_to_reproduce": "AIはセキュリティ表現で青い南京錠アイコンと発光回路網を並べて量産テンプレ化する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-04",
+      "title": "【公式PV】OPEN YOUR WORLD｜メタバースプラットフォーム cluster",
+      "url": "https://www.youtube.com/watch?v=b6p4iBDtm7w",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "70503ff25a1556d9",
+      "extracted_recipe_ids": [
+        "DT-PRO-104"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "b6p4iBDtm7w",
+        "calibrated_rank": "A",
+        "calibrated_score": 83.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 120.7,
+        "luma_contrast_stddev": 69.4,
+        "mean_saturation_pct": 68.6,
+        "dominant_hex_top3": [
+          "#E70D3A",
+          "#70877C",
+          "#5A3455"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒背景を走る赤い極細グリッド線と中央クリムゾン#E70D3A1マスから始まるモジュラー構成",
+        "typography_architecture": "白ボックス座布団・黒帯コピー・マーキー帯を格子モジュールの整数倍で完全整列",
+        "grid_and_tension": "1×1→3×3→ひし形モザイクへ幾何学的に分割比率を保つスイス格子レイアウト",
+        "color_light_surface": "純黒地×クリムゾン#E70D3A主軸＋明快な3色アクセントのポップ幾何配色",
+        "micro_craft_details": "膨大な世界観を写真コラージュで潰さず、色タイル格子で秩序立てて見せる情報設計",
+        "why_ai_fails_to_reproduce": "AIは多様性を表現しようとして雑多な写真を境界なく詰め込み視認性を崩壊させる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-05",
+      "title": "【KAI SALONSELECT PRO SCISSORS 03 シリーズ】",
+      "url": "https://www.youtube.com/watch?v=C1ykyCcz1HE",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "ca3701ce374bb5c7",
+      "extracted_recipe_ids": [
+        "DT-PRO-105"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "C1ykyCcz1HE",
+        "calibrated_rank": "A-",
+        "calibrated_score": 80.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 15.1,
+        "luma_contrast_stddev": 52.2,
+        "mean_saturation_pct": 2.6,
+        "dominant_hex_top3": [
+          "#000000",
+          "#939393",
+          "#151715"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒#000000背景に金属リムライト造形とバウハウス調白黒幾何タイルを対比させる構成",
+        "typography_architecture": "全幅極太サンセリフ『Proud of Blade』が斜め配置の鋏と幾何コラージュを堂々と跨ぐ",
+        "grid_and_tension": "5丁並列の反復リズムと対角線カットの緊張感を純黒余白で引き締めるエディトリアル構成",
+        "color_light_surface": "純黒#000000×シルバーグレー#939393×純白の完全無彩色ハイファッション設計",
+        "micro_craft_details": "工業製品を説明せずリムライト輪郭＋幾何パターン＋極太タイポでラグジュアリー化する手法",
+        "why_ai_fails_to_reproduce": "AIは製品カタログ風に白背景切り抜き＋機能バッジを並べて高級感を消し去る"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-06",
+      "title": "【NARUTO -ナルト- 】火の意志PV【アニメ20周年記念】/ NARUTO The Will of Fire",
+      "url": "https://youtu.be/_CepR88c3AM",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "8ad6a4c87988153f",
+      "extracted_recipe_ids": [
+        "DT-PRO-106"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_CepR88c3AM",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 177.6,
+        "luma_contrast_stddev": 64.0,
+        "mean_saturation_pct": 0.2,
+        "dominant_hex_top3": [
+          "#B0B0B0",
+          "#CFCFCF",
+          "#DEDEDE"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "モノクロ原画#B0B0B0〜#DEDEDEの斜め3Dコマ激流に1色だけ発光色を差すパートカラー設計",
+        "typography_architecture": "筆致のある和文タイトルを原画の余白ポケットへ縦組み配置し画面の勢いを邪魔しない",
+        "grid_and_tension": "斜め18度軸のダイナミックなコマ反復と中央瞳クローズアップの静止点コントラスト",
+        "color_light_surface": "モノクロ無彩色90%＋赤い火の粉・蒼い瞳の1色アクセント10%の極限色域分離",
+        "micro_craft_details": "大量のイラスト情報を白黒へ統一し『色＝感情の焦点』として1点集中させる色彩設計",
+        "why_ai_fails_to_reproduce": "AIは全イラストにフルカラー＋虹色エフェクトを乗せて主役と背景の区別を失わせる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-07",
+      "title": "【ONE PIECE】The 1st Global ONE PIECE Character Popularity Contest  -- Spe",
+      "url": "https://www.youtube.com/watch?v=0B03PVq9PGw",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "96a167755ee7fde2",
+      "extracted_recipe_ids": [
+        "DT-PRO-107"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0B03PVq9PGw",
+        "calibrated_rank": "A",
+        "calibrated_score": 85.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 120.1,
+        "luma_contrast_stddev": 85.2,
+        "mean_saturation_pct": 19.0,
+        "dominant_hex_top3": [
+          "#E3E1E2",
+          "#1A1819",
+          "#8F8082"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "モノクロ原画2.5D群像と縦書き『DEAD OR ALIVE』タイポを鮮烈対比させる告知設計",
+        "typography_architecture": "極太欧文縦組みと金白エンブレム『1000 LOGS』の大小ジャンプ率で0.3秒の視認を確立",
+        "grid_and_tension": "中央対峙キャラを挟む左右非対称の余白と縦書き文字柱による強力な視線フレーム",
+        "color_light_surface": "漆黒#1A1819×オフホワイト#E3E1E2のモノクロ基調に金・紅の象徴アクセント",
+        "micro_craft_details": "1,174体もの膨大な情報量をモノクロトーン統一で一枚のポスター的強度へまとめる技術",
+        "why_ai_fails_to_reproduce": "AIはキャラ全員を均一サイズで格子状に並べてしまい、主役と格の違いが消滅する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-08",
+      "title": "コロコロコミック５５５号記念PV　テーマソング「巻物語」",
+      "url": "https://youtu.be/_-nLBLtidZ4",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "efc77e8e7d30e63f",
+      "extracted_recipe_ids": [
+        "DT-PRO-108"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_-nLBLtidZ4",
+        "calibrated_rank": "S-",
+        "calibrated_score": 91.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 104.6,
+        "luma_contrast_stddev": 74.3,
+        "mean_saturation_pct": 68.8,
+        "dominant_hex_top3": [
+          "#0E181A",
+          "#907E58",
+          "#A73243"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漫画コラージュロゴから厚み付き3Dスライス原画とオレンジ発光時計UIを対比する構成",
+        "typography_architecture": "数値カウント『543』を右眼時計UIへ統合し、文字を画面に貼らず世界内UIとして見せる",
+        "grid_and_tension": "ネオン都市の暗背景#0E181Aに原稿パネルの斜め奥行きを効かせる多層パース設計",
+        "color_light_surface": "深い暗緑黒#0E181A×アンティーク金#907E58×深紅#A73243の重厚リッチパレット",
+        "micro_craft_details": "情報量MAXの記念PVでも暗背景の明度アンカーで視認崩壊を防ぐレイヤー階調管理",
+        "why_ai_fails_to_reproduce": "AIは派手な記念グラフィックで背景まで高彩度にしてしまい文字とキャラが全埋没する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-09",
+      "title": "【チェンソーマン】【予言のナユタ】【ファイアパンチ】TASAKI70周年コラボスペシャルPV",
+      "url": "https://youtu.be/_BDDreV_EOc",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "84b2b03eacb151d7",
+      "extracted_recipe_ids": [
+        "DT-PRO-109"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_BDDreV_EOc",
+        "calibrated_rank": "A",
+        "calibrated_score": 83.0,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 98.0,
+        "luma_contrast_stddev": 55.2,
+        "mean_saturation_pct": 63.4,
+        "dominant_hex_top3": [
+          "#D32210",
+          "#2A150F",
+          "#BD8F6A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "映画館の暗幕とフィルムカウントから赤#D32210・紫・青の3作品カラーブロックへ切替",
+        "typography_architecture": "コラボ両ロゴ（作品×ジュエラー）を同軸水平ライン上に極簡配置しブランド格を両立",
+        "grid_and_tension": "カラーブロック全面提示→映画館2人の静寂フレーム→巨大満月＋パール中央一点の三段構図",
+        "color_light_surface": "深紅#D32210×暗茶#2A150F×真珠ベージュ#BD8F6Aのラグジュアリー×サブカル融合配色",
+        "micro_craft_details": "異業種コラボで装飾を足さず、色ブロックの潔い切替と月光シルエットで格調を統一する設計",
+        "why_ai_fails_to_reproduce": "AIはコラボバナーで両者の要素を同じフレームにごちゃ混ぜに詰め込み安っぽくする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-10",
+      "title": "Motion Graphics REEL 2022",
+      "url": "https://www.youtube.com/watch?v=_Rvur-ySGyU",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "bb85dab196e6f6c1",
+      "extracted_recipe_ids": [
+        "DT-PRO-110"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_Rvur-ySGyU",
+        "calibrated_rank": "A",
+        "calibrated_score": 83.5,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 145.2,
+        "luma_contrast_stddev": 65.8,
+        "mean_saturation_pct": 51.1,
+        "dominant_hex_top3": [
+          "#F9549A",
+          "#633759",
+          "#FCF3E3"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ファインダーUI枠（期間・肩書）と黒菱形フレーム＋白極細罫線で統一するエディトリアルUI",
+        "typography_architecture": "上下細罫線に極小等幅欧文メタ情報を置き、中央ビジュアルの邪魔をせず制作の緻密さを演出",
+        "grid_and_tension": "黒菱形（ダイヤ）マスク＋多角形グリッドの幾何反復で異なるテイストの作品群を1本に統合",
+        "color_light_surface": "マゼンタ#F9549A×深紫#633759×クリーム#FCF3E3の現代的グラフィックパレット",
+        "micro_craft_details": "バラバラな実績素材を共通のファインダー枠・幾何マスクで束ねるポートフォリオ設計法",
+        "why_ai_fails_to_reproduce": "AIは実績紹介で各画像をそのまま角丸カードで並べるだけで世界観の一貫性がゼロになる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-11",
+      "title": "すまい工房 ブランデッドムービー",
+      "url": "https://www.youtube.com/watch?v=4FjHptOH4IA",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "d746dc21a83b0706",
+      "extracted_recipe_ids": [
+        "DT-PRO-106"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "4FjHptOH4IA",
+        "calibrated_rank": "B+",
+        "calibrated_score": 73.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 30.8,
+        "luma_contrast_stddev": 20.8,
+        "mean_saturation_pct": 74.6,
+        "dominant_hex_top3": [
+          "#000102",
+          "#03345C",
+          "#021F37"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "2.39:1シネマスコープ暗青#03345C×製材機通過で機械側面に『SUMAI』銘板が現れる構成",
+        "typography_architecture": "説明テロップを全面削除し、環境内に物理実在する銘板ロゴ1点のみで品格を極める",
+        "grid_and_tension": "シネマスコープ横長画面と乾燥木材の垂直峡谷ローアングルによる建築的スケール対比",
+        "color_light_surface": "漆黒#000102×深青#03345Cの落ち着いた自然暗調で木目の暖色を際立たせる色設計",
+        "micro_craft_details": "ロゴを画面最前面にオーバーレイせず、物理環境の一部として出現させるハイエンド演出",
+        "why_ai_fails_to_reproduce": "AIは企業映像の冒頭に必ず白抜きキャッチコピーと半透明帯を重ねて映画的品格を壊す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-12",
+      "title": "Kumano Brush |  Calligraphy, Painting, Makeup...A Brush Connecting Peopl",
+      "url": "https://www.youtube.com/watch?v=0eM8v5LY96g",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "2f9eaac68b00907f",
+      "extracted_recipe_ids": [
+        "DT-PRO-109"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0eM8v5LY96g",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 84.5,
+        "luma_contrast_stddev": 72.5,
+        "mean_saturation_pct": 25.7,
+        "dominant_hex_top3": [
+          "#B4C0C8",
+          "#1D2528",
+          "#4C5B66"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "逆光の穂先マクロと鳥瞰ドローン風景の上へ力強い毛筆体タイトルを配する伝統モダン設計",
+        "typography_architecture": "力強い和文毛筆体と繊細な欧文サンセリフ・大トラッキングを上下2段で品格対比",
+        "grid_and_tension": "超接写マクロ（極小）と鳥瞰ドローン（極大）のスケール落差で視線を引き込む構成",
+        "color_light_surface": "清涼グレーブルー#B4C0C8×墨色#1D2528の静謐な和モダン低彩度パレット",
+        "micro_craft_details": "伝統工芸を古臭い和柄装飾に頼らず、極小マクロと洗練された和欧混植で世界基準化する手法",
+        "why_ai_fails_to_reproduce": "AIは和風デザインで金屏風・市松模様・筆文字の過度な縁取りを盛り込み観光パンフ化する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-13",
+      "title": "TV CM  日用品 / 防犯 / 警備   「灯そう。みんなで。」30秒編",
+      "url": "https://www.youtube.com/watch?v=-K2c-HL9cIA",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "1db924ada2b38352",
+      "extracted_recipe_ids": [
+        "DT-PRO-108"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "-K2c-HL9cIA",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 50.9,
+        "luma_contrast_stddev": 51.5,
+        "mean_saturation_pct": 43.8,
+        "dominant_hex_top3": [
+          "#272E3A",
+          "#06090E",
+          "#1D1B22"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "深いティールブルー#272E3Aの夜景群像から1つの暖色灯火へ収束する明度・色相設計",
+        "typography_architecture": "企業ロゴを右上セーフエリアへ控えめに固定し、映像の情緒と視線導線を一切妨げない",
+        "grid_and_tension": "都市の複雑構造物（観覧車・交差点）→海辺の水平線1点→宇宙規模列島への3段構図転換",
+        "color_light_surface": "深紺ティール#272E3A×漆黒#06090Eに対し暖色オレンジ光だけを面積5%で効かせる70:25:5",
+        "micro_craft_details": "多数の夜景カットをティール＆アンバーの統一暗部で締め、最後の1点の光へ視線を集約",
+        "why_ai_fails_to_reproduce": "AIは夜景グラフィックで全ネオンを均等彩度にしてしまい、焦点の灯火が埋もれる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-14",
+      "title": "プリマドンナ Official Animation MV",
+      "url": "https://youtu.be/M1GYqy0tHV0",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "cdaff5bb5827a085",
+      "extracted_recipe_ids": [
+        "DT-PRO-107"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "M1GYqy0tHV0",
+        "calibrated_rank": "S-",
+        "calibrated_score": 90.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 72.1,
+        "luma_contrast_stddev": 51.5,
+        "mean_saturation_pct": 59.6,
+        "dominant_hex_top3": [
+          "#2447A3",
+          "#010C1D",
+          "#8376C7"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "閉じた瞳クローズアップにマゼンタ優美カリグラフィタイトルを重ねる映画的タイトル設計",
+        "typography_architecture": "優美な欧文カリグラフィを画面中央の暗部領域へ重ね、キャラの表情と文字を共存させる",
+        "grid_and_tension": "巨大三日月窓の円弧フレームで中央人物を自然に囲い込むシンメトリー構図",
+        "color_light_surface": "深紺#010C1D×ロイヤルブルー#2447A3×ライラック#8376C7の劇場級ナイトパレット",
+        "micro_craft_details": "タイトルロゴを四角い帯に入れず、背景の暗部ポケットへ繊細な書体で直置き統合する技法",
+        "why_ai_fails_to_reproduce": "AIはサムネやタイトルで必ず太い白フチ＋ドロップシャドウの派手な座布団を敷いて台無しにする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B1-15",
+      "title": "DNEG Cinematic VFX Showreel",
+      "url": "https://www.youtube.com/watch?v=ioQ6kSe-vAE",
+      "source_gallery": "iketeru-eizou DB (Batch 1 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "d4987de450dec0e8",
+      "extracted_recipe_ids": [
+        "DT-PRO-110"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "ioQ6kSe-vAE",
+        "calibrated_rank": "B",
+        "calibrated_score": 72.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 65.3,
+        "luma_contrast_stddev": 79.2,
+        "mean_saturation_pct": 36.1,
+        "dominant_hex_top3": [
+          "#4F3C36",
+          "#010103",
+          "#BAAEA5"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "放射光スリット導入と漆黒背景・純白極簡チャプター文字だけで魅せるスタジオ構成",
+        "typography_architecture": "装飾・説明文・UIバッジを一切排した大トラッキング純白サンセリフ中央固定チャプター",
+        "grid_and_tension": "暗黒中央から放射状に開く光の軸と、次カットの運動ベクトルを揃えるフレーム構成",
+        "color_light_surface": "漆黒#010103×ウォームグレー#4F3C36×オフホワイト#BAAEA5の抑制されたシネマ配色",
+        "micro_craft_details": "ポートフォリオやデックで説明を削り、純白1行チャプターと最強ビジュアルだけで格を語る設計",
+        "why_ai_fails_to_reproduce": "AIは実績スライドに『使用ツール・担当範囲・成果』の小文字箇条書きを詰め込んで格を落とす"
       }
     }
   ],

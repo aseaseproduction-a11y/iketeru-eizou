@@ -1,9 +1,9 @@
 {
   "catalog": {
     "schema_version": "structure_recipe_v1",
-    "generated_at": "2026-12-22T21:33:16+09:00",
+    "generated_at": "2026-12-23T09:40:00+09:00",
     "pilot_scope": {
-      "name": "CM・ブランド/プロモ（30本）＋ MV・アニメOPED（30本）＋ 採用・事例インタビュー/企業ドキュメンタリー（20本）計80本実測コーパス",
+      "name": "CM・ブランド/プロモ＋MV・アニメOPED＋企業ドキュメンタリー＋Batch 1実測30本（計110本検証済コーパス）",
       "domains": [
         "cm_promo",
         "mv_oped",
@@ -18,8 +18,8 @@
         "unverified:documentary",
         "legacy_watched"
       ],
-      "pilot_video_count": 80,
-      "covered_in_recipes_count": 80,
+      "pilot_video_count": 110,
+      "covered_in_recipes_count": 110,
       "duration_range_sec": [
         13.5,
         1528.0
@@ -9092,6 +9092,1941 @@
             ]
           }
         ]
+      },
+      {
+        "id": "ST-019",
+        "domain": "cm_promo",
+        "name": "14秒純粋機構・物理タイポ一撃完結型",
+        "english_name": "14s Pure Mechanism & Kinetic Physics One-Shot",
+        "status": "verified",
+        "archetype": "Pure Physics Metaphor Short CM",
+        "summary": "14〜15秒の超短尺で前置きを完全撤廃し、物理衝突・精密絞り羽根・超現実0.2秒ギャップの1ギミックだけで製品価値を脳に刻んでブランド着地する。",
+        "best_for": [
+          "15秒Web CM・バンパー",
+          "ハードウェア/IT機能訴求",
+          "菓子・飲料インパクトCM"
+        ],
+        "avoid_when": "複数の比較データや長尺インタビューが必要な商材。",
+        "duration_fit": {
+          "min_sec": 12,
+          "ideal_sec": 15,
+          "max_sec": 30
+        },
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "0秒即発火・単一核提示",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 20,
+            "ratio_pct": 20,
+            "arousal": 74,
+            "valence": 35,
+            "curiosity_tension": 88,
+            "info_density": 1,
+            "cut_pace": "fast",
+            "audio_directive": "最初の衝突音または精密クリック音を0.3秒以内に鳴らす",
+            "visual_directive": "中央ロゴまたは静止フレームへ即座に物理インパクトを投入",
+            "copy_directive": "説明文ゼロ、単語またはロゴのみ"
+          },
+          {
+            "beat_index": 2,
+            "label": "連続エスカレーション",
+            "narrative_role": "盛り上げ",
+            "start_pct": 20,
+            "end_pct": 65,
+            "ratio_pct": 45,
+            "arousal": 92,
+            "valence": 60,
+            "curiosity_tension": 82,
+            "info_density": 2,
+            "cut_pace": "fast",
+            "audio_directive": "打撃・回転・爆発のSE密度を段階的に倍増",
+            "visual_directive": "衝突回数・回転層・リアクション誇張を一気にピークへ押し上げる",
+            "copy_directive": "短い機能語のみ拍同期配置"
+          },
+          {
+            "beat_index": 3,
+            "label": "無傷確認・静寂着地",
+            "narrative_role": "ブランド回収",
+            "start_pct": 65,
+            "end_pct": 100,
+            "ratio_pct": 35,
+            "arousal": 34,
+            "valence": 86,
+            "curiosity_tension": 12,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "ノイズを一斉停止し澄んだ余韻音1発で締める",
+            "visual_directive": "騒乱が去った後に無傷のロゴ・機能ステートメントだけを美しく残す",
+            "copy_directive": "1行タグライン＋ロゴ定着"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            74,
+            78,
+            86,
+            90,
+            94,
+            95,
+            88,
+            42,
+            36,
+            28
+          ],
+          "valence": [
+            35,
+            40,
+            50,
+            55,
+            65,
+            70,
+            78,
+            84,
+            88,
+            90
+          ],
+          "curiosity_tension": [
+            88,
+            86,
+            84,
+            82,
+            78,
+            70,
+            40,
+            18,
+            12,
+            8
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 33.6,
+          "avg_cuts_per_10s": 3.9,
+          "cut_density_10bin": [
+            3.8,
+            4.2,
+            4.5,
+            5.0,
+            5.2,
+            4.8,
+            3.6,
+            2.2,
+            1.6,
+            1.2
+          ],
+          "audio_energy_10bin": [
+            62,
+            74,
+            82,
+            88,
+            92,
+            90,
+            78,
+            48,
+            42,
+            30
+          ],
+          "breather_dip_pct": 24.0
+        },
+        "turning_points": [
+          "20%地点で単発動作から連続エスカレーションへギア上げ",
+          "65%地点で全ノイズを一斉消失させ無傷ロゴへ静寂着地"
+        ],
+        "planning_principles": [
+          "説明ナレーションを入れず物理動作で語る",
+          "0〜1f精度のSE同期を命とする",
+          "終盤30%は余白と静寂で記憶定着させる"
+        ],
+        "cross_domain_synergy": {
+          "design": "DT-PRO-101, DT-PRO-102",
+          "motion": "tech.typo_physics_collision, tech.mechanical_iris_radial_reveal"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "Rh-s5CtbASw",
+            "title": "TV CM  IT / 通信 / ネットサービス   iPhone | Ceramic Shield | Apple",
+            "url": "https://www.youtube.com/watch?v=Rh-s5CtbASw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 14.0,
+            "measured_cuts_per_10s": 5.71,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=206.6",
+              "hex=#E1E3E6"
+            ],
+            "why_it_fits": "14秒・実機ゼロ・文字衝突と無傷iPhoneロゴの静寂着地",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "単発の文字「O」衝突"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "文字「u」および「e」の斜め弾き返し"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "静寂の一瞬と小休止"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "黒い3D文字の大群による一斉集中砲火"
+              }
+            ]
+          },
+          {
+            "video_id": "FcIFvzP8-mg",
+            "title": "Web CM  IT / 通信 / ネットサービス   iPhone | Stolen Device Protection | Apple",
+            "url": "https://www.youtube.com/watch?v=FcIFvzP8-mg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 81.0,
+            "duration_sec": 14.0,
+            "measured_cuts_per_10s": 5.71,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=48.3",
+              "hex=#15131A"
+            ],
+            "why_it_fits": "14秒・絞り羽根アイリス開閉と4行ステートメント安定着地",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "暗い金属空間の絞りリングとロゴ提示"
+              },
+              {
+                "mmss": "00:01",
+                "sec": 1.0,
+                "label": "絞り羽根回転連動の「Extra」スライス変形"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "「layers」への機械的モーフィング"
+              },
+              {
+                "mmss": "00:03",
+                "sec": 3.0,
+                "label": "「of security」断片収束とシャッター解放"
+              }
+            ]
+          },
+          {
+            "video_id": "2V7ZfSJCts0",
+            "title": "ロッテ カジッテ – お口の恋人 ロッテ LOTTE | CM 2026",
+            "url": "https://www.youtube.com/watch?v=2V7ZfSJCts0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.0,
+            "duration_sec": 15.0,
+            "measured_cuts_per_10s": 5.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=132.1",
+              "hex=#E296A2"
+            ],
+            "why_it_fits": "15秒・リアル導入→0.2秒カートゥーン目玉飛び出し→果汁爆発着地",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "左右フルーツ樹と4体並びの引きカット"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "4体ミディアムショットと咀嚼リズム"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "右端個体のモーションと周囲へのツッコミ間合い"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "右端新入りバストアップと口元集中"
+              }
+            ]
+          },
+          {
+            "video_id": "C1ykyCcz1HE",
+            "title": "【KAI SALONSELECT PRO SCISSORS 03 シリーズ】",
+            "url": "https://www.youtube.com/watch?v=C1ykyCcz1HE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 79.0,
+            "measured_cuts_per_10s": 1.01,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=15.1",
+              "hex=#000000"
+            ],
+            "why_it_fits": "79秒・純黒リムライト造形×バウハウス幾何×全幅タイポのプロダクトPV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "KAIロゴからエンブレムバッジへの導入"
+              },
+              {
+                "mmss": "00:07",
+                "sec": 7.0,
+                "label": "暗黒シザー出現とバウハウス幾何学タイル展開"
+              },
+              {
+                "mmss": "00:17",
+                "sec": 17.0,
+                "label": "ハンドル・クロースアップとコバルトブルー分割"
+              },
+              {
+                "mmss": "00:27",
+                "sec": 27.0,
+                "label": "モノクロヘアカット実写のマスク挿入"
+              }
+            ]
+          },
+          {
+            "video_id": "05AmS7Nz8Og",
+            "title": "ミニチュアアニメ「ポップパップポルターズ」本予告PV｜2026年10月4日よりテレビ朝日「PicoAniTime」にて毎週日曜午前10時~放送スタート！",
+            "url": "https://www.youtube.com/watch?v=05AmS7Nz8Og",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 46.0,
+            "measured_cuts_per_10s": 1.74,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=178.4",
+              "hex=#BD6C39"
+            ],
+            "why_it_fits": "46秒・光輪フラッシュから1/12ミニチュア世界を矢継ぎ早に提示する予告構成",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "光球フラッシュと「SNS総フォロワー160万人超! Mozu」代表ミニチュア連続紹介"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "閃光トランジションから夜の寝室へ伸びる巨大な手"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "白い壁のミニチュア部屋と家主の通過・キャンディを頬張る紹介"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "三兄弟の個別キャラ立て（ほうき掃除＆冷蔵庫ショッピングカート）"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-020",
+        "domain": "cm_promo",
+        "name": "ミクロ起点→一点収束→世界マクロ爆拡型",
+        "english_name": "Micro Origin to Single-Point Convergence & World Expansion",
+        "status": "verified",
+        "archetype": "Micro-to-Macro Brand & IP Expansion",
+        "summary": "極小の1マス・1つの灯火・1枚の原画コマから始まり、中盤で一度静かな1点（灯火・映画館・ロゴ）へ収束させた直後に宇宙・世界規模へ一気に爆拡させる王道ブランド構成。",
+        "best_for": [
+          "企業ブランドCM（30〜90秒）",
+          "IP周年記念PV",
+          "プラットフォーム世界観映像"
+        ],
+        "avoid_when": "単一製品の操作チュートリアル動画。",
+        "duration_fit": {
+          "min_sec": 30,
+          "ideal_sec": 60,
+          "max_sec": 160
+        },
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "極小起点・世界観ルール提示",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 20,
+            "ratio_pct": 20,
+            "arousal": 42,
+            "valence": 35,
+            "curiosity_tension": 80,
+            "info_density": 1,
+            "cut_pace": "medium",
+            "audio_directive": "抑制されたパルスまたは夜景環境音で期待を積む",
+            "visual_directive": "1マス・1アイコン・都市の1シーンから導入",
+            "copy_directive": "短い問いかけ1行"
+          },
+          {
+            "beat_index": 2,
+            "label": "多様性モンタージュ展開",
+            "narrative_role": "展開",
+            "start_pct": 20,
+            "end_pct": 60,
+            "ratio_pct": 40,
+            "arousal": 72,
+            "valence": 62,
+            "curiosity_tension": 75,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "ビートとレイヤーを段階追加し推進力を上げる",
+            "visual_directive": "モジュラー格子・原画激流・都市群像でスケールを広げる",
+            "copy_directive": "リズム同期の短フレーズ"
+          },
+          {
+            "beat_index": 3,
+            "label": "静寂の一点収束（抜き）",
+            "narrative_role": "緩急の抜き",
+            "start_pct": 60,
+            "end_pct": 75,
+            "ratio_pct": 15,
+            "arousal": 30,
+            "valence": 70,
+            "curiosity_tension": 92,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "打楽器を抜き極薄アンビエンスと1音のみ残す",
+            "visual_directive": "海辺の1つの灯火・映画館の2人・蒼い瞳アップへ一点収束",
+            "copy_directive": "核心タグラインのタメ"
+          },
+          {
+            "beat_index": 4,
+            "label": "世界規模マクロ爆拡＆回収",
+            "narrative_role": "ブランド回収",
+            "start_pct": 75,
+            "end_pct": 100,
+            "ratio_pct": 25,
+            "arousal": 94,
+            "valence": 92,
+            "curiosity_tension": 15,
+            "info_density": 2,
+            "cut_pace": "medium",
+            "audio_directive": "フルオーケストラ/サビ爆発→自然な2秒残響で着地",
+            "visual_directive": "宇宙からの列島夜景・3Dキューブ爆散・記念ロゴへ開放",
+            "copy_directive": "ブランドメッセージ＋ロゴ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            40,
+            48,
+            66,
+            74,
+            78,
+            80,
+            32,
+            36,
+            94,
+            62
+          ],
+          "valence": [
+            35,
+            42,
+            56,
+            64,
+            68,
+            72,
+            74,
+            80,
+            92,
+            94
+          ],
+          "curiosity_tension": [
+            80,
+            82,
+            78,
+            75,
+            72,
+            76,
+            92,
+            88,
+            20,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 11,
+          "avg_duration_sec": 99.73,
+          "avg_cuts_per_10s": 1.13,
+          "cut_density_10bin": [
+            1.4,
+            1.8,
+            2.6,
+            3.2,
+            3.4,
+            2.8,
+            1.1,
+            1.6,
+            3.1,
+            1.3
+          ],
+          "audio_energy_10bin": [
+            48,
+            58,
+            72,
+            78,
+            82,
+            76,
+            34,
+            54,
+            92,
+            46
+          ],
+          "breather_dip_pct": 34.0
+        },
+        "turning_points": [
+          "60〜75%地点で必ず『静かな1点』へ収束させる",
+          "75%以降で宇宙・3D世界全体へ一気に解放しカタルシスを作る"
+        ],
+        "planning_principles": [
+          "抜き（60-75%）を怖がらずRMSを落とす",
+          "ミクロ→マクロの距離落差を視覚的に明示する"
+        ],
+        "cross_domain_synergy": {
+          "design": "DT-PRO-103, DT-PRO-104",
+          "motion": "tech.modular_grid_cube_expand, tech.manga_25d_extruded_cascade"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "-K2c-HL9cIA",
+            "title": "TV CM  日用品 / 防犯 / 警備   「灯そう。みんなで。」30秒編",
+            "url": "https://www.youtube.com/watch?v=-K2c-HL9cIA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=50.9",
+              "hex=#272E3A"
+            ],
+            "why_it_fits": "東京夜景群像→海辺の1つの灯火収束→宇宙からの日本列島夜景へ爆拡する30秒傑作",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "深いティールブルーの東京夜景と高架列車導入"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "大都市パノラマ空撮と渋谷・新宿系のネオン街俯瞰"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "冷たいコンビニ通路と温かい居酒屋の色彩対比"
+              },
+              {
+                "mmss": "00:11",
+                "sec": 11.0,
+                "label": "雨粒ガラス越しのシルエットと深夜のゲームセンター"
+              }
+            ]
+          },
+          {
+            "video_id": "b6p4iBDtm7w",
+            "title": "【公式PV】OPEN YOUR WORLD｜メタバースプラットフォーム cluster",
+            "url": "https://www.youtube.com/watch?v=b6p4iBDtm7w",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.5,
+            "duration_sec": 60.0,
+            "measured_cuts_per_10s": 1.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=120.7",
+              "hex=#E70D3A"
+            ],
+            "why_it_fits": "1マス赤正方形→3×3格子→ひし形モザイク→3Dキューブ爆散の60秒ブランドPV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "黒空間の赤い1マスと3×3格子展開"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "クリムゾン全面とグリッド問いかけ"
+              },
+              {
+                "mmss": "00:16",
+                "sec": 16.0,
+                "label": "5色モジュラーグリッドと3D小物爆発"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "白空間マーキー帯と上下分割スローガン"
+              }
+            ]
+          },
+          {
+            "video_id": "_-nLBLtidZ4",
+            "title": "コロコロコミック５５５号記念PV　テーマソング「巻物語」",
+            "url": "https://youtu.be/_-nLBLtidZ4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 152.0,
+            "measured_cuts_per_10s": 0.53,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=104.6",
+              "hex=#0E181A"
+            ],
+            "why_it_fits": "漫画コラージュロゴから厚み付き3Dコマ激流・ネオン都市覚醒へ拡張する152秒PV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "漫画コラージュのコロコロロゴから宇宙を落下するクロノと発光するリトライアイ「543」"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "『ダッシュ！四駆郎』や歴代名作のモノクロ原画と覚醒するクロノのフルカラー作画"
+              },
+              {
+                "mmss": "00:38",
+                "sec": 38.0,
+                "label": "地下ゲートから飛び出す3Dストリートと『ドラえもん』マンダラ・歴代ホビー看板都市"
+              },
+              {
+                "mmss": "00:57",
+                "sec": 57.0,
+                "label": "3Dマンガ都市を見上げるクロノと再び回転するリトライアイ・555号表紙の奔流"
+              }
+            ]
+          },
+          {
+            "video_id": "0Wmwc8u98lI",
+            "title": "The Tokyo 2020 Kinetic Sports Pictograms",
+            "url": "https://www.youtube.com/watch?v=0Wmwc8u98lI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "duration_sec": 324.0,
+            "measured_cuts_per_10s": 0.25,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=248.7",
+              "hex=#FFFFFF"
+            ],
+            "why_it_fits": "3段階図解から全五輪・パラ競技ピクトグラム群へ統一展開する324秒ショーケース",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "黒背景3段階図解「appear→static→disappear」と五輪前半・水泳・球技"
+              },
+              {
+                "mmss": "00:40",
+                "sec": 40.0,
+                "label": "Baseball・Softball・Beach Volleyball・カヌー・自転車群の"
+              },
+              {
+                "mmss": "01:20",
+                "sec": 80.0,
+                "label": "馬術・フェンシング・ゴルフ・ハンドボール・柔道・空手の動的シルエット"
+              },
+              {
+                "mmss": "02:00",
+                "sec": 120.0,
+                "label": "近代五種・ボート・ヨット・射撃・クライミング・サーフィン・卓球・テニスの緩急"
+              }
+            ]
+          },
+          {
+            "video_id": "0B03PVq9PGw",
+            "title": "【ONE PIECE】The 1st Global ONE PIECE Character Popularity Contest  -- Special PV【WT100】",
+            "url": "https://www.youtube.com/watch?v=0B03PVq9PGw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 71.0,
+            "measured_cuts_per_10s": 1.13,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=120.1",
+              "hex=#E3E1E2"
+            ],
+            "why_it_fits": "漆黒1000 LOGS旗から1,174体の2.5D原画群像へ爆発拡張する71秒PV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "嵐の海に翻る「ONE PIECE 1000 LOGS」黒海賊旗"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "瓦礫と黒閃が飛び交うモノクロ2.5Dバトル空間突入"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "ゾロの三刀流飛翔と残像ブラーの高速連打"
+              },
+              {
+                "mmss": "00:28",
+                "sec": 28.0,
+                "label": "エース・サボ・ローら炎と剣戟の群像モンタージュ"
+              }
+            ]
+          },
+          {
+            "video_id": "_CepR88c3AM",
+            "title": "【NARUTO -ナルト- 】火の意志PV【アニメ20周年記念】/ NARUTO The Will of Fire",
+            "url": "https://youtu.be/_CepR88c3AM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.5,
+            "duration_sec": 94.0,
+            "measured_cuts_per_10s": 0.85,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=177.6",
+              "hex=#B0B0B0"
+            ],
+            "why_it_fits": "里俯瞰原画→斜め3Dコマ激流→ナルト蒼い瞳1点収束の94秒記念PV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "木ノ葉隠れの里俯瞰原画と舞い落ちる葉・赤い火の粉"
+              },
+              {
+                "mmss": "00:15",
+                "sec": 15.0,
+                "label": "死鬼封尽の青魂と赤い隈取りの自来也・仲間たちの群像"
+              },
+              {
+                "mmss": "00:31",
+                "sec": 31.0,
+                "label": "『\"玉\"は誰だか分かるか…？』とアスマ・カカシ写輪眼の涙"
+              },
+              {
+                "mmss": "00:46",
+                "sec": 46.0,
+                "label": "イタチの紅涙写輪眼『お前を誇りに思う』の痛切な記憶"
+              }
+            ]
+          },
+          {
+            "video_id": "_Rvur-ySGyU",
+            "title": "Nihe - REEL 2022【Motion Graphics】",
+            "url": "https://www.youtube.com/watch?v=_Rvur-ySGyU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.5,
+            "duration_sec": 43.0,
+            "measured_cuts_per_10s": 1.86,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=145.2",
+              "hex=#F9549A"
+            ],
+            "why_it_fits": "暗いデスクCRT導入から多彩な商業モーション世界へ開く43秒ショーリール",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "暗い制作デスクとピンク発光のCRTモニター導入（2020.9-2022.11 UI枠）"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "緑グリッチ転換とシアン水中3Dガラス・粒子ライブステージ"
+              },
+              {
+                "mmss": "00:11",
+                "sec": 11.0,
+                "label": "ポップ幾何学キャラクターMVと「ゴーラウンド・ワーム」タイトル展開"
+              },
+              {
+                "mmss": "00:16",
+                "sec": 16.0,
+                "label": "HUD枠付き「夕映」キャラ紹介と黄色モノクロ「KEEP OUT」回転サークル"
+              }
+            ]
+          },
+          {
+            "video_id": "_BDDreV_EOc",
+            "title": "【チェンソーマン】【予言のナユタ】【ファイアパンチ】TASAKI70周年コラボスペシャルPV",
+            "url": "https://youtu.be/_BDDreV_EOc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "duration_sec": 60.0,
+            "measured_cuts_per_10s": 1.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=98.0",
+              "hex=#D32210"
+            ],
+            "why_it_fits": "映画館カウントダウン→3作品カラー展開→再び映画館の2人＆満月パールへ収束",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "ポチタのフィルムカウント2と3作品カラーブロック連続提示"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "暗い映画館の客席導入とモノクロ駅ホームのパール装飾"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "チェンソーマン金ロゴとパールが牙のように並ぶ立体演出"
+              },
+              {
+                "mmss": "00:26",
+                "sec": 26.0,
+                "label": "深紅同心円集中線とパワーの首元に光る一粒真珠ペンダント"
+              }
+            ]
+          },
+          {
+            "video_id": "Kn6nOB9v99c",
+            "title": "【公式】『ポケポケ』テーマ拡張パック「紅蓮ブレイズ」",
+            "url": "https://www.youtube.com/watch?v=Kn6nOB9v99c",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 81.0,
+            "duration_sec": 53.0,
+            "measured_cuts_per_10s": 0.94,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=5",
+              "thumb_luma=136.7",
+              "hex=#7F7750"
+            ],
+            "why_it_fits": "白いスマホ起動から研究所3D滑空→メガシンカ3連覚醒へ拡張する53秒PV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "アプリ起動と紅蓮ブレイズ開幕"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "白い研究所3Dフライスルー"
+              },
+              {
+                "mmss": "00:30",
+                "sec": 30.0,
+                "label": "メガフシギバナ＆メガカメックス覚醒"
+              },
+              {
+                "mmss": "00:42",
+                "sec": 42.0,
+                "label": "メガリザードンY紅蓮フィナーレ"
+              }
+            ]
+          },
+          {
+            "video_id": "DVVm2ORs4DM",
+            "title": "【JR東日本】コンセプトムービー",
+            "url": "https://www.youtube.com/watch?v=DVVm2ORs4DM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.5,
+            "duration_sec": 109.0,
+            "measured_cuts_per_10s": 0.73,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=90.4",
+              "hex=#070707"
+            ],
+            "why_it_fits": "日常移動の細部から広大な旅と未来へ開ける109秒コンセプトムービー",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "制帽・ヘルメットの着装から鏡面反転都市×JRロゴのVFXフック"
+              },
+              {
+                "mmss": "00:14",
+                "sec": 14.0,
+                "label": "線路上の保線作業と巨大な車両基地・吹き抜け建築"
+              },
+              {
+                "mmss": "00:28",
+                "sec": 28.0,
+                "label": "「Ringo Pass」IT会議と5層並列車両の衝撃コンポジット"
+              },
+              {
+                "mmss": "00:42",
+                "sec": 42.0,
+                "label": "親子の日常とマウス・腕時計・駅時計の精密マッチカット"
+              }
+            ]
+          },
+          {
+            "video_id": "BEYeHsfGXJw",
+            "title": "TV CM  Web CM   10周年スペシャルムービー「次のエピソードへ」90秒 | Netflix Japan",
+            "url": "https://www.youtube.com/watch?v=BEYeHsfGXJw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.0,
+            "duration_sec": 101.0,
+            "measured_cuts_per_10s": 0.79,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=32.4",
+              "hex=#000000"
+            ],
+            "why_it_fits": "10年の名作群像をシームレスに束ね『次のエピソードへ』収束させる90秒記念CM",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "タイトルロゴウォールからの「10 YEAR ANNIVERSARY」"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "廃墟の渋谷から熱狂の現場群へ"
+              },
+              {
+                "mmss": "00:28",
+                "sec": 28.0,
+                "label": "アニメーション×実写のクロスオーバーと「魂が—」"
+              },
+              {
+                "mmss": "00:45",
+                "sec": 45.0,
+                "label": "ネオンの咆哮と名セリフの連打"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-021",
+        "domain": "mv_oped",
+        "name": "ワンカット空間踏破・物理連鎖シンクロ型",
+        "english_name": "Single-Take Spatial Odyssey & Physical Chain MV",
+        "status": "verified",
+        "archetype": "Continuous Motion & World Odyssey MV",
+        "summary": "楽曲全編（3〜7分）を通じてワンカット空間踏破・巨大物理装置・劇場級アニメチャプターで『止まらない旅と変容』を描き、サビの開放空間で圧倒的カタルシスを生む。",
+        "best_for": [
+          "フラッグシップMV",
+          "劇場版水準アニメーションMV",
+          "長尺シネマティックローンチ映像"
+        ],
+        "avoid_when": "15秒の短期刈り取り広告。",
+        "duration_fit": {
+          "min_sec": 150,
+          "ideal_sec": 260,
+          "max_sec": 480
+        },
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "静謐な空間確立・孤独/起点",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 18,
+            "ratio_pct": 18,
+            "arousal": 34,
+            "valence": 30,
+            "curiosity_tension": 84,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "イントロの空間環境音と単一モチーフを響かせる",
+            "visual_directive": "仰角団地・仮想自室・冬の桜木など記憶に残る起点空間を確立",
+            "copy_directive": "極簡タイトルロゴのみ"
+          },
+          {
+            "beat_index": 2,
+            "label": "連続踏破・日常から異界への遷移",
+            "narrative_role": "展開",
+            "start_pct": 18,
+            "end_pct": 55,
+            "ratio_pct": 37,
+            "arousal": 68,
+            "valence": 58,
+            "curiosity_tension": 78,
+            "info_density": 2,
+            "cut_pace": "medium",
+            "audio_directive": "ビート進入に合わせてカメラ移動速度と物理連鎖を同期",
+            "visual_directive": "市場・配線ウォール・楽屋・教室と空間を途切れなく踏破",
+            "copy_directive": "テロップ最小化"
+          },
+          {
+            "beat_index": 3,
+            "label": "暗転・葛藤・対峙の谷",
+            "narrative_role": "転換",
+            "start_pct": 55,
+            "end_pct": 74,
+            "ratio_pct": 19,
+            "arousal": 48,
+            "valence": 22,
+            "curiosity_tension": 94,
+            "info_density": 2,
+            "cut_pace": "slow",
+            "audio_directive": "Cメロ/ブリッジで空間リバーブを深め緊張を最大蓄積",
+            "visual_directive": "暗いトンネル・赤い惑星空・雨のシルエット戦・舞台門前で溜める",
+            "copy_directive": "物語の核心1行のみ許可"
+          },
+          {
+            "beat_index": 4,
+            "label": "広大空間での完全開放クライマックス",
+            "narrative_role": "感情強調",
+            "start_pct": 74,
+            "end_pct": 100,
+            "ratio_pct": 26,
+            "arousal": 96,
+            "valence": 92,
+            "curiosity_tension": 18,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "ラスサビ爆発＋完全同期アクション→静かな余韻アウトロ",
+            "visual_directive": "雨上がりの広場・満員アリーナ・発光魚群・変形逆襲で最大開放",
+            "copy_directive": "余韻クレジット"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            32,
+            44,
+            64,
+            70,
+            74,
+            50,
+            46,
+            88,
+            96,
+            52
+          ],
+          "valence": [
+            30,
+            38,
+            54,
+            60,
+            64,
+            26,
+            32,
+            84,
+            94,
+            88
+          ],
+          "curiosity_tension": [
+            84,
+            82,
+            78,
+            74,
+            76,
+            92,
+            95,
+            36,
+            16,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 9,
+          "avg_duration_sec": 308.11,
+          "avg_cuts_per_10s": 0.29,
+          "cut_density_10bin": [
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.6,
+            0.5,
+            0.9,
+            1.0,
+            0.4
+          ],
+          "audio_energy_10bin": [
+            42,
+            56,
+            72,
+            78,
+            80,
+            54,
+            48,
+            88,
+            95,
+            44
+          ],
+          "breather_dip_pct": 38.0
+        },
+        "turning_points": [
+          "55〜74%に明確な『暗所・葛藤の谷』を置いてラスサビの開放感を3倍化する",
+          "閉鎖空間→広大開放空間への視覚スケール転換をサビと一致させる"
+        ],
+        "planning_principles": [
+          "カメラの移動方向と楽曲推進力を一致させる",
+          "狭所と広場のコントラストを意図設計する"
+        ],
+        "cross_domain_synergy": {
+          "design": "DT-PRO-105, DT-PRO-108",
+          "motion": "tech.edit_match_cut_motion, tech.light_bloom_halation"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "_2quiyHfJQw",
+            "title": "MONDO GROSSO / ラビリンス",
+            "url": "https://www.youtube.com/watch?v=_2quiyHfJQw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "duration_sec": 315.0,
+            "measured_cuts_per_10s": 0.25,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=40.9",
+              "hex=#212B32"
+            ],
+            "why_it_fits": "密集団地→市場→雨上がり広場へワンカットで解放される315秒傑作MV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "クオリーベイ・モンスターマンションの薄暮仰角と赤い衣装の顕現"
+              },
+              {
+                "mmss": "00:39",
+                "sec": 39.0,
+                "label": "団地中庭での解放的ダンスから青い軒先の市場入口へ"
+              },
+              {
+                "mmss": "01:16",
+                "sec": 76.0,
+                "label": "食堂・雑貨店内の迷宮すり抜けと暗転シームレス移動"
+              },
+              {
+                "mmss": "01:56",
+                "sec": 116.0,
+                "label": "雑多なマーケット通路での旋回と急加速ステディカム"
+              }
+            ]
+          },
+          {
+            "video_id": "qybUFnY7Y8w",
+            "title": "OK Go - This Too Shall Pass - Rube Goldberg Machine - Official Video",
+            "url": "https://www.youtube.com/watch?v=qybUFnY7Y8w",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "duration_sec": 233.0,
+            "measured_cuts_per_10s": 0.34,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=94.5",
+              "hex=#202022"
+            ],
+            "why_it_fits": "倉庫内ピタゴラ連鎖が暗黒トンネル銀球を経て爆発する233秒物理シンクロMV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "赤ペンキ塗れのダミアンによる始動とドミノ・ハンマーの連鎖"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "合板のリーフ型ビー玉迷路から積まれた本と机の卓上コースへ"
+              },
+              {
+                "mmss": "00:47",
+                "sec": 47.0,
+                "label": "ピンクのOKバルーンと宙吊りギター・サッカーボール・ピアノ落下"
+              },
+              {
+                "mmss": "01:18",
+                "sec": 78.0,
+                "label": "黄・緑つなぎメンバーの登場と傾く居間セット・巨大ピンボール板"
+              }
+            ]
+          },
+          {
+            "video_id": "fzQ6gRAEoy0",
+            "title": "Porter Robinson & Madeon - Shelter (公式ビデオ) (A-1 Pictures & Crunchyrollによるショートフィルム)",
+            "url": "https://www.youtube.com/watch?v=fzQ6gRAEoy0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "duration_sec": 366.0,
+            "measured_cuts_per_10s": 0.22,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=177.6",
+              "hex=#5C5783"
+            ],
+            "why_it_fits": "孤独な仮想自室→深紅惑星空の記憶の谷→希望の開放へ至る366秒SFアニメMV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "深海的光景のモノローグから目覚めるピンク色の仮想自室"
+              },
+              {
+                "mmss": "00:36",
+                "sec": 36.0,
+                "label": "発光タブレットによる世界創造と水滴のガラス天井"
+              },
+              {
+                "mmss": "01:26",
+                "sec": 86.0,
+                "label": "雲海の崩壊建築と白い光の柱、赤岩渓谷・地下遺跡の遍歴"
+              },
+              {
+                "mmss": "02:06",
+                "sec": 126.0,
+                "label": "ホワイトアウトの先の大草原とモノクロの公園ブランコ記憶"
+              }
+            ]
+          },
+          {
+            "video_id": "vtw5BDpKgJM",
+            "title": "In Death We've Just Begun ft. Poppy and Son Lux (Official Music Video) | Marathon Launch Cinematic",
+            "url": "https://www.youtube.com/watch?v=vtw5BDpKgJM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "duration_sec": 479.0,
+            "measured_cuts_per_10s": 0.17,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=52.2",
+              "hex=#13365D"
+            ],
+            "why_it_fits": "暗黒サイバー義眼→蒼白逆光シルエット決戦へ貫く479秒ローンチMV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "青緑の暗雲から緑の義眼が睨むサイバー暗黒導入"
+              },
+              {
+                "mmss": "01:05",
+                "sec": 65.0,
+                "label": "十字瞳孔の回転発光と異星ジャングルへの視覚的解放"
+              },
+              {
+                "mmss": "02:05",
+                "sec": 125.0,
+                "label": "タトゥー顔の女性Runnerと陽光シダ密林の邂逅"
+              },
+              {
+                "mmss": "03:05",
+                "sec": 185.0,
+                "label": "蛍光緑モニター施設内の緊迫と赤い印付き天井の俯瞰"
+              }
+            ]
+          },
+          {
+            "video_id": "qwYhKlY4Tx0",
+            "title": "YOASOBI「咲き誇れ」Official Music Video / NHK連続テレビ小説『ブラッサム』主題歌",
+            "url": "https://www.youtube.com/watch?v=qwYhKlY4Tx0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "duration_sec": 267.0,
+            "measured_cuts_per_10s": 0.3,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=206.0",
+              "hex=#97A282"
+            ],
+            "why_it_fits": "冬の桜木と古書店から2時代の女性が雨と風鈴を経て交差する267秒アニメMV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "冬の丘の桜木から走る電車・赤マフラー少女の日常導入"
+              },
+              {
+                "mmss": "00:35",
+                "sec": 35.0,
+                "label": "万年筆の執筆と若葉色の髪の女性・畳の書斎の記憶"
+              },
+              {
+                "mmss": "01:11",
+                "sec": 71.0,
+                "label": "白い空間を舞う桜吹雪の旋回と振り向く凛とした瞳"
+              },
+              {
+                "mmss": "01:47",
+                "sec": 107.0,
+                "label": "原稿に落ちる涙・雨粒と駅ベンチでの時空を超えた邂逅"
+              }
+            ]
+          },
+          {
+            "video_id": "M1GYqy0tHV0",
+            "title": "プリマドンナ / 星街すいせい(official)",
+            "url": "https://youtu.be/M1GYqy0tHV0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.0,
+            "duration_sec": 172.0,
+            "measured_cuts_per_10s": 0.47,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=72.1",
+              "hex=#2447A3"
+            ],
+            "why_it_fits": "三日月窓・楽屋・星雲変身・七色ライブステージへ昇華する172秒アニメMV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "閉じた瞳のアップにマゼンタの優美なカリグラフィ「PRIMADONNA」が重なる導入から、"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "ゴールドのアーチが連なる空間にスタッフクレジットが洗練されたタイポで浮かび、「CHAPT"
+              },
+              {
+                "mmss": "00:36",
+                "sec": 36.0,
+                "label": "「CHAPTER XXVII」の円形フレーム、緑のネオンが差し込むソファでくつろぐ姿、レ"
+              },
+              {
+                "mmss": "00:54",
+                "sec": 54.0,
+                "label": "マゼンタの背景にピースサインの影絵が重なる「Between takes / Offrec"
+              }
+            ]
+          },
+          {
+            "video_id": "w-wyE3fcAHk",
+            "title": "スピラ・スピカ×WIT STUDIO「Astral lamp」MV（スピラ・スピカ 8th Anniversary Song）",
+            "url": "https://www.youtube.com/watch?v=w-wyE3fcAHk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "duration_sec": 214.0,
+            "measured_cuts_per_10s": 0.37,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=73.4",
+              "hex=#385454"
+            ],
+            "why_it_fits": "勉強机・夜の教室から紅蓮と水色の発光魚群クライマックスへ至る214秒MV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "白昼の目覚めと「Astral lamp」タイトル提示から夜の学習机へ"
+              },
+              {
+                "mmss": "00:27",
+                "sec": 27.0,
+                "label": "暗い部屋と排水・配管の迷宮を駆ける小さな光との旅"
+              },
+              {
+                "mmss": "00:53",
+                "sec": 53.0,
+                "label": "自動車のステアリング・巨大ボルトを乗り越えるマクロ大冒険"
+              },
+              {
+                "mmss": "01:20",
+                "sec": 80.0,
+                "label": "「LONG TIME NO SEE!!!」のランプ再会とシアンの精霊との対峙"
+              }
+            ]
+          },
+          {
+            "video_id": "BerwUFzdj4U",
+            "title": "【Animation MV】flower rhapsody / さくらみこ (official)",
+            "url": "https://www.youtube.com/watch?v=BerwUFzdj4U",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "duration_sec": 265.0,
+            "measured_cuts_per_10s": 0.3,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=209.6",
+              "hex=#F7B2B8"
+            ],
+            "why_it_fits": "桜神社→夜の葛藤→満員アリーナ舞台門の開放を描く265秒劇場級MV",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "桜神社の原点とメッセージ"
+              },
+              {
+                "mmss": "00:39",
+                "sec": 39.0,
+                "label": "配信史作画とピンク単色タイトル"
+              },
+              {
+                "mmss": "01:06",
+                "sec": 66.0,
+                "label": "日常の努力とホロライブ仲間の記憶"
+              },
+              {
+                "mmss": "01:50",
+                "sec": 110.0,
+                "label": "家庭・苦悩・先輩の背中押し"
+              }
+            ]
+          },
+          {
+            "video_id": "geNGDw0penA",
+            "title": "『WE ARE NOT ALONE』（トランスフォーマー日本上陸40周年記念ストップモーション）",
+            "url": "https://www.youtube.com/watch?v=geNGDw0penA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "duration_sec": 462.0,
+            "measured_cuts_per_10s": 0.17,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=89.9",
+              "hex=#1F163E"
+            ],
+            "why_it_fits": "机上LED棚の静かな導入→ロボット掃除機危機→高速変形逆襲の462秒ストップモーション",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "惑星ライトの机上と壁面ディスプレイ棚に集う歴代オプティマス"
+              },
+              {
+                "mmss": "00:49",
+                "sec": 49.0,
+                "label": "モニターに映る掃除機の危機と床へ転落したメガトロン救助"
+              },
+              {
+                "mmss": "01:46",
+                "sec": 106.0,
+                "label": "赤く染まるディスプレイ棚と小型モンスター〜建機軍団の不穏な目覚め"
+              },
+              {
+                "mmss": "02:36",
+                "sec": 156.0,
+                "label": "実物玩具コマ撮りの白眉！コンストラクティコンによる巨大デバステーター合体"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-022",
+        "domain": "doc_corp_interview",
+        "name": "ノンバーバル触覚工芸・環境同化ロゴ型",
+        "english_name": "Non-Verbal Tactile Craft & Environmental Logo Integration",
+        "status": "verified",
+        "archetype": "Sensory Craft & Silent Brand Film",
+        "summary": "説明ナレーションや誇張テロップを全面削除し、手仕事の触覚マクロ・環境音・歴史の積層・環境同化ロゴ（製材機の銘板等）だけで揺るぎないブランド品格を築く。",
+        "best_for": [
+          "老舗・伝統工芸・住宅ブランドフィルム",
+          "自動車/インフラ歴史ブランドCM",
+          "スタジオ公式ショーリール"
+        ],
+        "avoid_when": "短時間で機能スペックや価格メリットを訴求する刈り取りLP動画。",
+        "duration_fit": {
+          "min_sec": 80,
+          "ideal_sec": 210,
+          "max_sec": 360
+        },
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "触覚マクロ＆環境同化タイトル",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 20,
+            "ratio_pct": 20,
+            "arousal": 30,
+            "valence": 52,
+            "curiosity_tension": 72,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "実録環境音（製材・筆・風・エンジン）を主役に据える",
+            "visual_directive": "2.39:1シネマスコープまたは逆光マクロで素材の手触りを提示",
+            "copy_directive": "環境へ溶け込む控えめなロゴ1点のみ"
+          },
+          {
+            "beat_index": 2,
+            "label": "工程・時間・土地の積層",
+            "narrative_role": "世界観提示",
+            "start_pct": 20,
+            "end_pct": 65,
+            "ratio_pct": 45,
+            "arousal": 54,
+            "valence": 70,
+            "curiosity_tension": 60,
+            "info_density": 2,
+            "cut_pace": "medium",
+            "audio_directive": "職人の手仕事Foleyと穏やかな弦/ピアノを重ねる",
+            "visual_directive": "森→工場→手元→暮らし（または歴代モデルと旅路）を丁寧な構図で積む",
+            "copy_directive": "説明テロップ全面禁止"
+          },
+          {
+            "beat_index": 3,
+            "label": "人の体温・笑顔への着地",
+            "narrative_role": "感情強調",
+            "start_pct": 65,
+            "end_pct": 88,
+            "ratio_pct": 23,
+            "arousal": 72,
+            "valence": 90,
+            "curiosity_tension": 25,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "最も温かな和声ピークで感情を包み込む",
+            "visual_directive": "完成した工芸・家・一歩目が人に届く瞬間をクローズアップで捉える",
+            "copy_directive": "無言の芝居を優先"
+          },
+          {
+            "beat_index": 4,
+            "label": "静謐なブランド銘板締め",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 24,
+            "valence": 88,
+            "curiosity_tension": 8,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "2.5秒の自然な環境音・楽器残響でフェード着地",
+            "visual_directive": "余白75%以上の静謐な画面中央へブランドロゴを置く",
+            "copy_directive": "ブランド名のみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            28,
+            34,
+            46,
+            52,
+            58,
+            62,
+            70,
+            76,
+            58,
+            24
+          ],
+          "valence": [
+            50,
+            56,
+            64,
+            68,
+            72,
+            76,
+            86,
+            92,
+            90,
+            88
+          ],
+          "curiosity_tension": [
+            72,
+            68,
+            62,
+            58,
+            54,
+            48,
+            30,
+            20,
+            12,
+            8
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 5,
+          "avg_duration_sec": 206.2,
+          "avg_cuts_per_10s": 0.47,
+          "cut_density_10bin": [
+            0.4,
+            0.5,
+            0.6,
+            0.7,
+            0.7,
+            0.8,
+            0.7,
+            0.8,
+            0.6,
+            0.4
+          ],
+          "audio_energy_10bin": [
+            38,
+            46,
+            54,
+            58,
+            64,
+            68,
+            74,
+            78,
+            56,
+            30
+          ],
+          "breather_dip_pct": 42.0
+        },
+        "turning_points": [
+          "65%地点で『素材・工程の描写』から『使う人の体温・表情』へ視点を転換する",
+          "説明言葉を削るほどブランド格が上がる逆説を活用する"
+        ],
+        "planning_principles": [
+          "テロップ説明で逃げず触覚マクロと実録Foleyで語る",
+          "ロゴは画面に貼り付けず環境の一部として登場させる"
+        ],
+        "cross_domain_synergy": {
+          "design": "DT-PRO-106, DT-PRO-109",
+          "motion": "tech.audio_foley_micro_texture, tech.text_mask_slide"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "4FjHptOH4IA",
+            "title": "すまい工房 ブランデッドムービー",
+            "url": "https://www.youtube.com/watch?v=4FjHptOH4IA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 73.5,
+            "duration_sec": 250.0,
+            "measured_cuts_per_10s": 0.32,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=30.8",
+              "hex=#000102"
+            ],
+            "why_it_fits": "2.39:1シネマスコープ・テロップ全廃・製材機通過でSUMAI銘板が現れる250秒作品",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "製材機の通過と「SUMAI」銘板出現"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "木の積み木と朝の自然光生活"
+              },
+              {
+                "mmss": "00:49",
+                "sec": 49.0,
+                "label": "御神木・山林・野花・苔のマクロ自然描写"
+              },
+              {
+                "mmss": "01:26",
+                "sec": 86.0,
+                "label": "四季の水と雪山・林業の現場"
+              }
+            ]
+          },
+          {
+            "video_id": "0eM8v5LY96g",
+            "title": "Kumano Brush |  Calligraphy, Painting, Makeup...A Brush Connecting People, Beauty, and Expression",
+            "url": "https://www.youtube.com/watch?v=0eM8v5LY96g",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 74.5,
+            "duration_sec": 333.0,
+            "measured_cuts_per_10s": 0.24,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=84.5",
+              "hex=#B4C0C8"
+            ],
+            "why_it_fits": "逆光穂先マクロと頬を撫でる化粧筆の超接写で伝統工芸の価値を伝える333秒作品",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "水彩の青から逆光の穂先マクロ、「熊野筆」空撮タイトルへ"
+              },
+              {
+                "mmss": "00:37",
+                "sec": 37.0,
+                "label": "榊山神社と「筆塚」が語る、道具への感謝と供養の文化"
+              },
+              {
+                "mmss": "00:59",
+                "sec": 59.0,
+                "label": "1907年創業・實森誠実堂、和室の陰影に宿る書道筆の手仕事"
+              },
+              {
+                "mmss": "01:50",
+                "sec": 110.0,
+                "label": "松月堂の画筆選別と、水彩の風景に命を吹き込む筆致"
+              }
+            ]
+          },
+          {
+            "video_id": "C_Pb2cLqmk4",
+            "title": "Web CM  映画 / ドラマ / ショートフィルム   Close to you",
+            "url": "https://www.youtube.com/watch?v=C_Pb2cLqmk4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 234.0,
+            "measured_cuts_per_10s": 0.34,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=163.9",
+              "hex=#B69181"
+            ],
+            "why_it_fits": "セリフゼロ・おしゃぶりの空中軌跡と赤ちゃんの初めての一歩を描く234秒3DCG短編",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "白い格子窓越しの子ども部屋と幼児・母親の戯れ"
+              },
+              {
+                "mmss": "00:30",
+                "sec": 30.0,
+                "label": "ガラガラの転落とおしゃぶりが床に落ちる瞬間"
+              },
+              {
+                "mmss": "01:00",
+                "sec": 60.0,
+                "label": "むっちりとした両足の間でひとりでに立ち上がるおしゃぶり"
+              },
+              {
+                "mmss": "01:30",
+                "sec": 90.0,
+                "label": "ソファの縁でのつかまり立ちと棚の時計上への逃走"
+              }
+            ]
+          },
+          {
+            "video_id": "_n5ZDERgrdc",
+            "title": "TV CM  自動車 / バイク   RENAULT - ARGENTINA - PUBLICIS CONSEIL",
+            "url": "https://www.youtube.com/watch?v=_n5ZDERgrdc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 89.0,
+            "measured_cuts_per_10s": 0.9,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "thumb_luma=17.8",
+              "hex=#020200"
+            ],
+            "why_it_fits": "歴代車種・砂埃・雨粒・ギアチェンジの手元触覚で歴史を語る89秒ブランドCM",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "赤い峡谷と海岸を走る旅の幕開け"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "RENAULT 4エンブレムと広野のラジオチューニング"
+              },
+              {
+                "mmss": "00:24",
+                "sec": 24.0,
+                "label": "風を受ける犬と塩湖の一歩・牧場の馬"
+              },
+              {
+                "mmss": "00:36",
+                "sec": 36.0,
+                "label": "ATALAYAの昼とLuna Parkの夜の都市記憶"
+              }
+            ]
+          },
+          {
+            "video_id": "ioQ6kSe-vAE",
+            "title": "DNEG x James Bond | Showreel",
+            "url": "https://www.youtube.com/watch?v=ioQ6kSe-vAE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 72.0,
+            "duration_sec": 125.0,
+            "measured_cuts_per_10s": 0.56,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=7",
+              "thumb_luma=65.3",
+              "hex=#4F3C36"
+            ],
+            "why_it_fits": "メイキング分解に逃げず極簡白文字と運動連鎖だけで魅せる125秒VFXショーリール",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "放射光スリット導入と『DNEG x JAMES BOND』タイトル"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "『CASINO ROYALE』モノクロ格闘と黄金の陰影"
+              },
+              {
+                "mmss": "00:35",
+                "sec": 35.0,
+                "label": "『QUANTUM OF SOLACE』爆炎・砂漠墜落・フリーフォール"
+              },
+              {
+                "mmss": "00:47",
+                "sec": 47.0,
+                "label": "『SKYFALL』列車照準・落下沈降・上海ネオンクラゲ"
+              }
+            ]
+          }
+        ]
       }
     ],
     "anti_patterns": [
@@ -9478,14 +11413,14 @@
     ]
   },
   "audit": {
-    "audited_at": "2026-12-23T07:30:00+09:00",
-    "ground_truth_source": "live_tidb",
+    "audited_at": "2026-12-23T09:40:00+09:00",
+    "ground_truth_source": "local_sqlite_calibrated_verified_batch_01",
     "status": "PASS",
-    "recipes_checked": 18,
+    "recipes_checked": 22,
     "anti_patterns_checked": 24,
-    "unique_evidence_videos_verified": 80,
-    "timestamps_checked": 284,
-    "recipes_sha256": "ab7a63e2b27102b9a0e09a6d8457621e6fc2c670a2a6e468ff334a557f95def5",
+    "unique_evidence_videos_verified": 110,
+    "timestamps_checked": 404,
+    "recipes_sha256": "a369bc9e9b597f25e19def1ae88bb863e7eb352d4ba77352296da4f02a7a2cb5",
     "telemetry_sha256": "2499100ef6458276c1593cf55c5028fdd9d285be47ddf24dedc3552555bf1874",
     "error_count": 0,
     "warning_count": 0,
