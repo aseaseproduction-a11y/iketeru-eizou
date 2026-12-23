@@ -339,37 +339,30 @@ export default function MotionLibrary({
     .filter((c): c is MotionCardItem => Boolean(c));
 
   return (
-    <div className="px-4 sm:px-6 py-6 max-w-7xl mx-auto w-full pb-28">
-      {/* Unified Header Panel */}
-      <div className="rounded-2xl border border-white/10 bg-[oklch(0.13_0.008_285)] p-5 sm:p-6 mb-5 relative overflow-hidden">
-        <div className="absolute -top-10 -right-10 w-96 h-96 bg-gradient-to-br from-cinematic-red/15 via-amber-500/10 to-sky-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col gap-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
+    <div className="px-4 sm:px-6 py-4 max-w-7xl mx-auto w-full pb-28">
+      {/* Unified Header Panel — DT-PRO-008 + DT-PRO-164 + deslop-ui (no blur glow, cards above the fold) */}
+      <div className="rounded-xl border border-white/[0.09] bg-[#111317] p-4 sm:p-5 mb-4">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/[0.08] pb-3">
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="px-2 py-0.5 rounded bg-cinematic-red/20 border border-cinematic-red/40 text-cinematic-red text-[10px] font-bold font-mono">
-                  UNIFIED CREATIVE DICTIONARY v0.3
-                </span>
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono font-bold">
-                  🎬 AEテンプレ {templateReadyTotal}技法 / 実映像サンプル {verifiedOccTotal}
-                </span>
-                <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[10px] font-mono">
-                  全{MOTION_CARDS.length}技法 (2D・3D・光色・実写・音響・FX) · 日次キュー {DAILY_SYNC_META.totalQueued}件
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white mt-1.5">
-                統合映像演出・技法図鑑（2D × 3D × 光/色調整 × 実写撮影/編集 × 音響）
+              <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                統合映像演出・技法図鑑
               </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground mt-1 max-w-3xl">
-                2Dモーション・3Dカメラ・光/色調整・実写撮影/編集・音響の演出効果と使いどころを一覧比較。
-                「抽象デモ ⇄ プロ実映像」を切り替えながら、選んだ技法をレシピや AE テンプレートとしてすぐ制作に活かせます。
+              <p className="text-xs text-muted-foreground mt-0.5">
+                2D・3D・光/色・実写・音響の演出を「抽象デモ ⇄ プロ実映像」で比較し、そのままレシピ・AE出力へ。
               </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] tabular-nums text-white/75">
+              <span>全 <strong className="text-white">{MOTION_CARDS.length}</strong> 技法</span>
+              <span className="text-white/25">/</span>
+              <span>AEテンプレ <strong className="text-emerald-300">{templateReadyTotal}</strong></span>
+              <span className="text-white/25">/</span>
+              <span>実映像 <strong className="text-white">{verifiedOccTotal}</strong></span>
             </div>
           </div>
 
-          {/* 4-Domain Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+          {/* Domain Tabs */}
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={() => {
@@ -379,7 +372,7 @@ export default function MotionLibrary({
               className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all ${
                 selectedDomain === "ALL"
                   ? "bg-white text-black border-white"
-                  : "bg-white/5 text-white/80 border-white/10 hover:bg-white/10"
+                  : "bg-white/[0.04] text-white/80 border-white/10 hover:bg-white/10"
               }`}
             >
               すべて ({MOTION_CARDS.length})
@@ -397,29 +390,32 @@ export default function MotionLibrary({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1.5 transition-all ${
                     active
-                      ? "bg-white text-black border-white shadow"
-                      : "bg-white/5 text-white/80 border-white/10 hover:bg-white/10"
+                      ? "bg-white text-black border-white"
+                      : "bg-white/[0.04] text-white/80 border-white/10 hover:bg-white/10"
                   }`}
                 >
                   {DOMAIN_ICONS[dom.id]}
                   <span>{dom.name_ja}</span>
-                  <span className="text-[10px] font-mono opacity-75">({cnt})</span>
+                  <span className="text-[11px] font-mono opacity-75">({cnt})</span>
                 </button>
               );
             })}
+            <button type="button" data-phase-jump="" className="ml-auto rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-white/80 hover:text-white hover:bg-white/[0.06]" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定・複合演出 ↓</button>
+            <button type="button" data-map-jump="" className="rounded-lg border border-rose-400/35 bg-rose-500/[0.08] px-2.5 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("motion-anti-patterns")?.scrollIntoView({block:"start"}))}}>NG 20か条 ↓</button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" data-phase-jump="" className="w-fit rounded-lg border border-teal-300/40 px-3 py-2 text-xs text-teal-200 hover:bg-teal-500/10" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定案 30件 ＋ プロ複合演出 48組　↓</button>
-            <button type="button" data-map-jump="" className="w-fit rounded-lg border border-rose-400/45 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/20" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("motion-anti-patterns")?.scrollIntoView({block:"start"}))}}>🚫 アンチパターン 20か条（AI臭 10 ＋ 素人NG 10）↓</button>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs" data-series="passage">
-  <span className="text-white/70">新しい抽象デモ</span>
-  {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン","ストライプ帯ワイプ","数値カウントアップ","補色クロスライト","UIパネル展開","オーバーシュート・ポップイン","線画の描き起こし","スナップスライド","円形アイリス転換","ズーム・マッチカット","手描きラインボイル","グリッチヒット","一文字ずつの連鎖出現","ビート同期パルス",...BATCH_STUDIES.map(b=>b.nameJa)].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/10 text-white px-3 py-2" onClick={()=>{
-    const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.number_count_up","tech.light_duotone_cross","tech.panel_expand","tech.overshoot_pop_in","tech.line_draw","tech.snap_slide","tech.iris_wipe","tech.zoom_match_cut","tech.line_boil","tech.glitch_hit","tech.char_stagger","tech.beat_pulse",...BATCH_STUDIES.map(b=>b.tech)][i];
-    const c=MOTION_CARDS_BY_ID.get(id); if(c)setActiveCard(c)
-  }}>{txt} ↗</button>)}
-</div>
+          <details className="rounded-lg border border-white/[0.08] bg-black/25 px-3 py-1.5 text-xs" data-series="passage">
+            <summary className="cursor-pointer select-none font-semibold text-white/75 hover:text-white flex items-center justify-between">
+              <span>抽象デモ・ショートカット一覧（{29 + BATCH_STUDIES.length}件）</span>
+              <span className="font-mono text-[11px] text-white/50">開く ▾</span>
+            </summary>
+            <div className="flex flex-wrap items-center gap-1.5 pt-2.5 pb-1">
+              {["ウィップパン遮蔽転換","静物の回り込み","アクションつなぎ","トラッキング展開","文字のオフセット残像","インパクト・パンチ","ヒットシェイク","ラックフォーカス","スマッシュカット","多層パララックス","ハードシャドウ","ネオンブルーム","文字のマスクスライド","コマ落とし","カードの連鎖展開","ドリー・プッシュイン","ストライプ帯ワイプ","数値カウントアップ","補色クロスライト","UIパネル展開","オーバーシュート・ポップイン","線画の描き起こし","スナップスライド","円形アイリス転換","ズーム・マッチカット","手描きラインボイル","グリッチヒット","一文字ずつの連鎖出現","ビート同期パルス",...BATCH_STUDIES.map(b=>b.nameJa)].map((txt,i)=><button type="button" key={txt} className="rounded bg-white/[0.08] hover:bg-white/15 text-white px-2.5 py-1 text-[11px]" onClick={()=>{
+                const id=["tech.live_whip_incamera_transition","tech.live_gimbal_orbit_follow","tech.live_action_match_cut","tech.tracking_spread","tech.text_echo","tech.impact_punch","tech.shake_hit","tech.cam_rack_focus_dof","tech.live_smash_cut_contrast","tech.layer_parallax","tech.light_noir_hard_shadow","tech.light_neon_cyber_bloom","tech.text_mask_slide","tech.stepped_motion","tech.card_cascade","tech.cam_dolly_push","tech.stripe_wipe","tech.number_count_up","tech.light_duotone_cross","tech.panel_expand","tech.overshoot_pop_in","tech.line_draw","tech.snap_slide","tech.iris_wipe","tech.zoom_match_cut","tech.line_boil","tech.glitch_hit","tech.char_stagger","tech.beat_pulse",...BATCH_STUDIES.map(b=>b.tech)][i];
+                const c=MOTION_CARDS_BY_ID.get(id); if(c)setActiveCard(c)
+              }}>{txt} ↗</button>)}
+            </div>
+          </details>
           {/* Search & quick filters */}
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 min-w-[220px] max-w-md">
@@ -428,7 +424,7 @@ export default function MotionLibrary({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="技法・制作事例・用途で検索（追走、波形、香水）"
+                placeholder="技法・制作事例・用途で検索（追走、波形、導電インク）"
                 className="w-full bg-black/40 border border-white/10 rounded-lg pl-8 pr-8 py-2 text-xs text-white placeholder:text-muted-foreground/50 outline-none focus:border-cinematic-red/50"
               />
               {query && (
@@ -448,10 +444,10 @@ export default function MotionLibrary({
               className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
                 onlyTemplateReady
                   ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50"
-                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+                  : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-white"
               }`}
             >
-              🎬 AEテンプレあり
+              AEテンプレあり
             </button>
             <button
               type="button"
@@ -459,10 +455,10 @@ export default function MotionLibrary({
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                 onlyFirstTen
                   ? "bg-amber-500/20 text-amber-200 border-amber-400/40"
-                  : "bg-white/5 text-muted-foreground border-white/10 hover:text-white"
+                  : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-white"
               }`}
             >
-              ⭐ 主要ピックアップ
+              主要ピックアップ
             </button>
             <button
               type="button"

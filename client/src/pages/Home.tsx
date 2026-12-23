@@ -602,21 +602,21 @@ export default function Home() {
 
         {/* Main content */}
         <main className="flex-1 min-w-0">
-          {/* Hero section */}
-          <div className="relative h-44 sm:h-52 md:h-60 overflow-hidden">
+          {/* Hero section — DT-PRO-001 / deslop-ui compact editorial masthead */}
+          <div className="relative h-32 sm:h-36 md:h-40 overflow-hidden border-b border-white/[0.08]">
             <img
               src={HERO_IMAGE}
               alt="イケてる映像コレクション"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover opacity-55"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/20" />
-            <div className="absolute bottom-0 left-0 right-0 px-6 pb-5">
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+            <div className="absolute bottom-0 left-0 right-0 px-6 pb-4">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                transition={{ duration: 0.35, delay: 0.05 }}
               >
-                <h2 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-white leading-none mb-1.5">
+                <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white leading-none mb-1">
                   <span className="text-cinematic-red">#</span>イケてる映像
                 </h2>
                 <p className="text-xs sm:text-sm text-white/50 max-w-lg leading-relaxed">

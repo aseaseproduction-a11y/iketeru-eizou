@@ -406,45 +406,24 @@ export default function StructurePortalPage() {
 
         {bundle && (
           <>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
-              <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
-                <div className="text-[11px] text-muted-foreground">
-                  収録ドメイン
-                </div>
-                <div className="text-sm sm:text-base font-bold mt-1">
-                  CM/プロモ ＋ MV/OPED ＋ 採用/事例・密着
-                </div>
+            {/* DT-PRO-164 + deslop-ui: single-line Swiss tabular-nums telemetry bar (eliminates 4 bulky KPI tiles + fixes stale ST-018) */}
+            <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 rounded-lg bg-[#111317] border border-white/[0.09] px-4 py-2.5 mb-4 font-mono text-xs tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-white/80">
+                <span>
+                  構成 <strong className="text-white">{bundle.catalog.recipes.length}型</strong>{" "}
+                  <span className="text-white/50">(ST-001〜{String(bundle.catalog.recipes.length).padStart(3, "0")})</span>
+                </span>
+                <span className="text-white/20">|</span>
+                <span>
+                  企画フック <strong className="text-white">{hookBundle ? hookBundle.catalog.recipes.length : "—"}型</strong>
+                </span>
+                <span className="text-white/20">|</span>
+                <span>
+                  回避AP <strong className="text-white">{bundle.catalog.anti_patterns.length}件</strong>
+                </span>
               </div>
-              <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
-                <div className="text-[11px] text-muted-foreground">
-                  構成レシピ数
-                </div>
-                <div className="text-xl font-bold mt-0.5">
-                  {bundle.catalog.recipes.length} 型{" "}
-                  <span className="text-xs font-normal text-muted-foreground">
-                    (ST-001〜018)
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
-                <div className="text-[11px] text-muted-foreground">
-                  回避アンチパターン
-                </div>
-                <div className="text-xl font-bold mt-0.5">
-                  {bundle.catalog.anti_patterns.length} 件{" "}
-                  <span className="text-xs font-normal text-muted-foreground">
-                    (ST-AP-*)
-                  </span>
-                </div>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-3.5">
-                <div className="text-[11px] text-muted-foreground">
-                  実動画物理実測カバレッジ
-                </div>
-                <div className="text-xl font-bold mt-0.5 text-emerald-300">
-                  {bundle.audit.unique_evidence_videos_verified} /{" "}
-                  {bundle.catalog.pilot_scope.pilot_video_count} 本
-                </div>
+              <div className="text-emerald-300 font-semibold">
+                実測 {bundle.audit.unique_evidence_videos_verified} / {bundle.catalog.pilot_scope.pilot_video_count} 本
               </div>
             </div>
 
@@ -477,7 +456,7 @@ export default function StructurePortalPage() {
                       }}
                       className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                         domain === val
-                          ? "bg-emerald-400 text-black border-emerald-400"
+                          ? "bg-[#f3f4f6] text-[#090a0c] border-[#f3f4f6]"
                           : "bg-white/[0.03] text-muted-foreground border-white/10 hover:text-foreground"
                       }`}
                     >

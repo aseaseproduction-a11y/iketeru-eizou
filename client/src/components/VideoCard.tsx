@@ -209,11 +209,12 @@ export default function VideoCard({
     hasCalibratedScore: hasCalibrated,
   });
 
+  /* DT-PRO-177 / DAP-203 / deslop-ui: calm obsidian-glass tags so thumbnail artwork dominates */
   const getTagColor = (tag: string) => {
-    if (video.genres.some((g) => g.name === tag)) return "bg-cinematic-red/70 text-white";
-    if (video.directions.some((d) => d.name === tag)) return "bg-blue-600/70 text-white";
-    if (video.tones.some((t) => t.name === tag)) return "bg-amber-600/70 text-white";
-    return "bg-white/20 text-white/90";
+    if (video.genres.some((g) => g.name === tag)) return "bg-black/75 text-white/95 border border-white/18 backdrop-blur-sm";
+    if (video.directions.some((d) => d.name === tag)) return "bg-black/70 text-slate-200 border border-white/12 backdrop-blur-sm";
+    if (video.tones.some((t) => t.name === tag)) return "bg-black/70 text-amber-200/90 border border-amber-400/25 backdrop-blur-sm";
+    return "bg-black/65 text-white/85 border border-white/12";
   };
 
   return (

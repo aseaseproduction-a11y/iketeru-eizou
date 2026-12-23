@@ -107,7 +107,7 @@
     .baseCard p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-72); }
 
     /* Compact Visual NG Cards (Red X -> Green Check) */
-    .ngCard, .apCard { background: var(--paper-elev); border: 1px solid var(--rule); border-left: 3px solid var(--red-bg); border-radius: 8px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+    .ngCard, .apCard { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 8px; padding: 13px 15px; min-width: 0; overflow-wrap: anywhere; }
     .ngCard h3, .apCard h3 { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.4; }
     .ngFix { font-size: 12px; line-height: 1.55; color: #86efac; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.28); padding: 6px 9px; border-radius: 5px; }
     .ngCard details, .apCard details { margin-top: 6px; }
@@ -165,9 +165,9 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">100</span></button>
-      <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">60</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">100</span></button>
+      <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">60</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
@@ -503,8 +503,9 @@
         const ap = AP_MAP[r.paired_ap];
         document.getElementById('mId').textContent = `${r.id} ｜ ${DOM_LABELS[r.domain] || r.domain} ｜ 回避: ${r.paired_ap}`;
         document.getElementById('mTitle').textContent = r.name;
-        document.getElementById('mProSvg').innerHTML = buildSpecimenSvg(r, 'pro', dIdx);
-        document.getElementById('mNgSvg').innerHTML = buildSpecimenSvg(r, 'ng', dIdx);
+        const scopeSvg = (s, pfx) => s.replace(/\bid="([^"]+)"/g, `id="${pfx}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pfx}$1)`).replace(/href="#([^"]+)"/g, `href="#${pfx}$1"`);
+        document.getElementById('mProSvg').innerHTML = scopeSvg(buildSpecimenSvg(r, 'pro', dIdx), 'mpro-');
+        document.getElementById('mNgSvg').innerHTML = scopeSvg(buildSpecimenSvg(r, 'ng', dIdx), 'mng-');
         document.getElementById('mNgLbl').textContent = `✕ NG 60点（${r.paired_ap}）`;
         document.getElementById('mDesc').textContent = r.core_principle + (ap ? ` ／ 回避対象：${ap.title}` : '');
         document.getElementById('mParams').innerHTML = Object.entries(r.parameters || {}).map(([k,v]) => `<span class="pPill">${esc(k)}: ${esc(v)}</span>`).join('');

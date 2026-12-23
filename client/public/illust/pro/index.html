@@ -44,7 +44,7 @@
     main { max-width: 1320px; margin: 0 auto; padding: 24px 20px 80px; }
 
     /* Compact Visual Hero (zero paragraph wall) */
-    .heroRow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); margin-bottom: 18px; }
+    .heroRow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; }
     .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--red-text); margin-bottom: 6px; }
     h1 { font-size: clamp(24px, 3.4vw, 38px); line-height: 1.12; letter-spacing: -0.03em; margin: 0; font-weight: 800; }
     .flowStrip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--ink-72); }
@@ -107,7 +107,7 @@
     .baseCard p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-72); }
 
     /* Compact Visual NG Cards (Red X -> Green Check) */
-    .ngCard, .apCard { background: var(--paper-elev); border: 1px solid var(--rule); border-left: 3px solid var(--red-bg); border-radius: 8px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+    .ngCard, .apCard { background: var(--paper-elev); border: 1px solid var(--rule); border-radius: 8px; padding: 13px 15px; min-width: 0; overflow-wrap: anywhere; }
     .ngCard h3, .apCard h3 { margin: 6px 0 8px; font-size: 13.5px; line-height: 1.4; }
     .ngFix { font-size: 12px; line-height: 1.55; color: #86efac; background: rgba(22,163,74,0.1); border: 1px solid rgba(22,163,74,0.28); padding: 6px 9px; border-radius: 5px; }
     .ngCard details, .apCard details { margin-top: 6px; }
@@ -183,9 +183,9 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">170</span></button>
-      <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="ngCnt">95</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">170</span></button>
+      <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="ngCnt">95</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
@@ -285,39 +285,105 @@
         const hudRight = fitHud(isPro ? (paramPair ? `${paramPair[0]}: ${String(paramPair[1])}` : 'PRO 95pt') : `${r.paired_ng}: ${NG_MAP[r.paired_ng]?.title || 'NG'}`, 22);
 
         let body = '';
+        const mHex = (r.measured_from_video && Array.isArray(r.measured_from_video.dominant_hex_top3) && r.measured_from_video.dominant_hex_top3.length >= 3)
+          ? r.measured_from_video.dominant_hex_top3 : null;
+        const cA = mHex ? mHex[1] : p.a;
+        const cB = mHex ? mHex[2] : p.b;
+        const cC = p.c;
+
         if (r.domain === 'editorial_anime') {
           if (isPro) {
-            const tilt = (v % 5) * 4 - 8;
+            const arch = v % 6;
             const rimSide = v % 2 === 0 ? 1 : -1;
-            const cx = 160 + (v % 3 - 1) * 26;
-            body = `
-              <defs>
-                <linearGradient id="bg-${gid}" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#0b1320"/>
-                </linearGradient>
-                <linearGradient id="rim-${gid}" x1="${rimSide > 0 ? 1 : 0}" y1="0" x2="${rimSide > 0 ? 0 : 1}" y2="1">
-                  <stop offset="0%" stop-color="${p.b}" stop-opacity="0.95"/><stop offset="100%" stop-color="${p.a}" stop-opacity="0.25"/>
-                </linearGradient>
-              </defs>
-              <rect width="320" height="152" fill="url(#bg-${gid})"/>
-              <line x1="20" y1="98" x2="300" y2="98" stroke="rgba(255,255,255,0.14)" stroke-dasharray="4 4"/>
-              <g transform="translate(${cx},82) rotate(${tilt})">
-                <ellipse cx="0" cy="54" rx="44" ry="8" fill="rgba(0,0,0,0.55)"/>
-                <path d="M-26,46 L-18,-6 C-16,-20 16,-20 18,-6 L26,46 Z" fill="#1e293b" stroke="${p.b}" stroke-width="${v % 3 === 0 ? 2.5 : 1.8}"/>
-                <path d="M${rimSide * 14},-6 L${rimSide * 24},44" stroke="url(#rim-${gid})" stroke-width="3.2" stroke-linecap="round"/>
-                <circle cx="0" cy="-26" r="18" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
-                <path d="M-19,-28 C-16,-48 16,-48 20,-26 C12,-34 -8,-34 -19,-28 Z" fill="${v % 2 === 0 ? p.a : '#334155'}"/>
-                <circle cx="${-5 + rimSide * 2}" cy="-25" r="2.2" fill="#0f172a"/>
-                <circle cx="${6 + rimSide * 2}" cy="-25" r="2.2" fill="#0f172a"/>
-                <path d="M-34,12 Q${-48 - (v % 4) * 4},${-6 + (v % 3) * 6} -16,-4" fill="none" stroke="${p.c}" stroke-width="2.2" stroke-linecap="round"/>
-                <path d="M22,6 L${40 + (v % 3) * 5},${-10 + (v % 4) * 5}" stroke="${p.a}" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="0" cy="-10" r="3" fill="${p.c}"/>
-                <line x1="0" y1="-10" x2="0" y2="38" stroke="rgba(251,191,36,0.45)" stroke-dasharray="2 3"/>
-              </g>
-              <rect x="14" y="14" width="66" height="18" rx="3" fill="rgba(56,189,248,0.16)" stroke="${p.b}" stroke-width="1"/>
-              <text x="20" y="26" fill="#e2e8f0" font-size="9" font-family="monospace">LAYER:${(v % 4) + 4}P</text>
-              <circle cx="${rimSide > 0 ? 286 : 34}" cy="30" r="10" fill="${p.c}" fill-opacity="0.22" stroke="${p.c}" stroke-width="1.2"/>
-            `;
+            if (arch === 0) {
+              // Archetype 0: Rim-Lit Editorial Portrait + 3-Layer Depth
+              body = `
+                <defs>
+                  <linearGradient id="bg-${gid}" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#090d16"/>
+                  </linearGradient>
+                  <linearGradient id="rim-${gid}" x1="${rimSide > 0 ? 1 : 0}" y1="0" x2="${rimSide > 0 ? 0 : 1}" y2="1">
+                    <stop offset="0%" stop-color="${cB}" stop-opacity="0.95"/><stop offset="100%" stop-color="${cA}" stop-opacity="0.35"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="152" fill="url(#bg-${gid})"/>
+                <circle cx="218" cy="64" r="52" fill="${cA}" fill-opacity="0.16"/>
+                <path d="M116,152 C122,96 146,84 166,84 C186,84 210,98 218,152 Z" fill="#182235" stroke="url(#rim-${gid})" stroke-width="2.4"/>
+                <circle cx="166" cy="56" r="24" fill="#f8fafc" stroke="#090d16" stroke-width="2"/>
+                <path d="M140,54 C144,24 190,24 192,56 C182,42 156,42 140,54 Z" fill="${cA}"/>
+                <path d="M188,36 C198,52 194,74 182,84" fill="none" stroke="${cB}" stroke-width="3" stroke-linecap="round"/>
+                <line x1="14" y1="118" x2="306" y2="118" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                <rect x="14" y="12" width="76" height="18" rx="3" fill="rgba(15,23,42,0.8)" stroke="${cB}" stroke-width="1"/>
+                <text x="20" y="24" fill="#e2e8f0" font-size="8.8" font-family="monospace">RIM LIGHT</text>`;
+            } else if (arch === 1) {
+              // Archetype 1: Diagonal Split Action Cut + Kinetic Arc
+              body = `
+                <defs>
+                  <linearGradient id="bg-${gid}" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#0b101a"/><stop offset="100%" stop-color="#171e2e"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="152" fill="url(#bg-${gid})"/>
+                <polygon points="180,0 320,0 320,152 128,152" fill="${cA}" fill-opacity="0.22"/>
+                <line x1="180" y1="0" x2="128" y2="152" stroke="${cA}" stroke-width="2.2"/>
+                <path d="M46,126 Q142,26 276,42" fill="none" stroke="${cC}" stroke-width="3" stroke-linecap="round"/>
+                <path d="M64,136 Q152,52 268,68" fill="none" stroke="${cB}" stroke-width="1.4" stroke-dasharray="5 3"/>
+                <circle cx="192" cy="64" r="20" fill="#f8fafc" stroke="#090d16" stroke-width="2"/>
+                <polygon points="150,140 192,84 234,140" fill="#1e293b" stroke="${cB}" stroke-width="1.8"/>
+                <rect x="14" y="12" width="84" height="18" rx="3" fill="rgba(15,23,42,0.82)" stroke="${cC}" stroke-width="1"/>
+                <text x="20" y="24" fill="#fef3c7" font-size="8.8" font-family="monospace">ACTION ARC</text>`;
+            } else if (arch === 2) {
+              // Archetype 2: Monochrome Ink Panel + Single Vivid Neon Pop (DT-PRO-154)
+              body = `
+                <rect width="320" height="152" fill="#f8fafc"/>
+                <rect x="18" y="14" width="128" height="124" fill="#090a0c"/>
+                <rect x="156" y="14" width="146" height="124" fill="#ffffff" stroke="#090a0c" stroke-width="2.5"/>
+                <path d="M168,124 L214,44 L238,88 L286,32" fill="none" stroke="#ff3b00" stroke-width="4.5" stroke-linejoin="round"/>
+                <circle cx="82" cy="76" r="30" fill="#ffffff"/>
+                <circle cx="82" cy="76" r="14" fill="#090a0c"/>
+                <rect x="24" y="20" width="76" height="17" rx="2" fill="#ff3b00"/>
+                <text x="30" y="32" fill="#ffffff" font-size="8.5" font-weight="700" font-family="monospace">INK + 1 HUE</text>`;
+            } else if (arch === 3) {
+              // Archetype 3: Central Portal Arch Frame + Layered World (DT-PRO-153)
+              body = `
+                <defs>
+                  <linearGradient id="rim-${gid}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#090d16"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="152" fill="#070a10"/>
+                <path d="M108,144 L108,58 A52,44 0 0,1 212,58 L212,144 Z" fill="url(#rim-${gid})" stroke="#ef4444" stroke-width="2.6"/>
+                <circle cx="160" cy="64" r="18" fill="#fef3c7" fill-opacity="0.9"/>
+                <path d="M108,144 L142,96 L176,120 L212,86 L212,144 Z" fill="#0f172a"/>
+                <line x1="160" y1="14" x2="160" y2="144" stroke="#ef4444" stroke-width="1.4" stroke-opacity="0.65"/>
+                <rect x="14" y="12" width="78" height="18" rx="3" fill="rgba(15,23,42,0.85)" stroke="#ef4444"/>
+                <text x="20" y="24" fill="#fecaca" font-size="8.8" font-family="monospace">PORTAL LOCK</text>`;
+            } else if (arch === 4) {
+              // Archetype 4: High-Contrast Yellow/Navy Split Poster Silhouette (DT-PRO-168)
+              body = `
+                <rect width="160" height="152" fill="#0f172a"/>
+                <rect x="160" width="160" height="152" fill="#facc15"/>
+                <circle cx="160" cy="76" r="46" fill="#090a0c" stroke="#ffffff" stroke-width="2"/>
+                <path d="M132,122 C138,88 182,88 188,122 Z" fill="#f8fafc"/>
+                <circle cx="160" cy="64" r="14" fill="#f8fafc"/>
+                <rect x="14" y="12" width="76" height="18" rx="3" fill="#facc15"/>
+                <text x="20" y="24" fill="#090a0c" font-size="8.8" font-weight="700" font-family="monospace">2-ZONE SPLIT</text>`;
+            } else {
+              // Archetype 5: 3-Plane Chiaroscuro Silhouette + Focal Orb
+              body = `
+                <defs>
+                  <linearGradient id="bg-${gid}" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#141824"/><stop offset="100%" stop-color="#080a0f"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="152" fill="url(#bg-${gid})"/>
+                <circle cx="228" cy="54" r="34" fill="${cC}" fill-opacity="0.88"/>
+                <path d="M0,152 L0,104 L98,74 L178,108 L320,86 L320,152 Z" fill="#1e293b"/>
+                <path d="M84,152 L112,72 L134,72 L152,152 Z" fill="#090a0c" stroke="${cB}" stroke-width="1.5"/>
+                <circle cx="123" cy="56" r="13" fill="#090a0c" stroke="${cC}" stroke-width="1.8"/>
+                <rect x="14" y="12" width="84" height="18" rx="3" fill="rgba(15,23,42,0.85)" stroke="${cC}"/>
+                <text x="20" y="24" fill="#fde68a" font-size="8.8" font-family="monospace">SILHOUETTE 3P</text>`;
+            }
           } else {
             body = `
               <rect width="320" height="152" fill="#23252a"/>
@@ -325,40 +391,58 @@
                 <rect x="96" y="34" width="128" height="106" rx="4" fill="#3a3d45" stroke="#525661"/>
                 <circle cx="160" cy="58" r="19" fill="#b4b8c2"/>
                 <rect x="134" y="77" width="52" height="58" fill="#7c808c"/>
-                <line x1="134" y1="84" x2="112" y2="122" stroke="#7c808c" stroke-width="8"/>
-                <line x1="186" y1="84" x2="208" y2="122" stroke="#7c808c" stroke-width="8"/>
-                <circle cx="153" cy="56" r="5" fill="#fff"/><circle cx="167" cy="56" r="5" fill="#fff"/>
-                <circle cx="80" cy="28" r="3" fill="#fde047" opacity="0.6"/>
-                <circle cx="242" cy="44" r="4" fill="#f472b6" opacity="0.6"/>
-                <circle cx="228" cy="112" r="3" fill="#38bdf8" opacity="0.6"/>
                 <line x1="96" y1="34" x2="224" y2="140" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
               </g>
               <rect x="14" y="14" width="102" height="18" rx="3" fill="rgba(239,68,68,0.22)" stroke="#ef4444"/>
-              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: FLAT / SLOP</text>
-            `;
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: FLAT / SLOP</text>`;
           }
         } else if (r.domain === 'background_world') {
           if (isPro) {
-            const hz = 74 + (v % 5) * 8;
-            const vpX = 80 + (v % 4) * 52;
-            body = `
-              <defs>
-                <linearGradient id="sky-${gid}" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0f172a"/><stop offset="65%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="${v % 2 === 0 ? '#f97316' : '#38bdf8'}" stop-opacity="0.55"/>
-                </linearGradient>
-              </defs>
-              <rect width="320" height="${hz}" fill="url(#sky-${gid})"/>
-              <rect y="${hz}" width="320" height="${152 - hz}" fill="#0f172a"/>
-              <path d="M0,${hz} L55,${hz - 24 - (v % 3) * 6} L120,${hz - 12} L195,${hz - 30} L265,${hz - 14} L320,${hz - 22} L320,${hz} Z" fill="#1e293b" opacity="0.65"/>
-              <path d="M0,${hz + 18} L80,${hz - 6} L165,${hz + 8} L245,${hz - 10} L320,${hz + 6} L320,152 L0,152 Z" fill="#172033" opacity="0.88"/>
-              <path d="M0,152 L0,${hz + 28} Q64,${hz + 8} 106,152 Z M320,152 L320,${hz + 22} Q256,${hz + 12} 226,152 Z" fill="#090d16"/>
-              <line x1="0" y1="${hz}" x2="320" y2="${hz}" stroke="${p.a}" stroke-opacity="0.45" stroke-dasharray="5 4"/>
-              <line x1="${vpX}" y1="${hz}" x2="18" y2="152" stroke="rgba(255,255,255,0.22)"/>
-              <line x1="${vpX}" y1="${hz}" x2="302" y2="152" stroke="rgba(255,255,255,0.22)"/>
-              <circle cx="${vpX}" cy="${hz}" r="3.5" fill="${p.b}"/>
-              <rect x="14" y="14" width="84" height="18" rx="3" fill="rgba(56,189,248,0.16)" stroke="${p.a}"/>
-              <text x="20" y="26" fill="#e2e8f0" font-size="9" font-family="monospace">4-DEPTH 120%</text>
-            `;
+            const bgArch = v % 3;
+            const hz = 76 + (v % 4) * 6;
+            if (bgArch === 0) {
+              body = `
+                <defs>
+                  <linearGradient id="sky-${gid}" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0f172a"/><stop offset="65%" stop-color="#1e3a5f"/><stop offset="100%" stop-color="${cA}" stop-opacity="0.55"/>
+                  </linearGradient>
+                </defs>
+                <rect width="320" height="${hz}" fill="url(#sky-${gid})"/>
+                <rect y="${hz}" width="320" height="${152 - hz}" fill="#0c1220"/>
+                <path d="M0,${hz} L60,${hz - 26} L134,${hz - 10} L204,${hz - 32} L276,${hz - 14} L320,${hz - 20} L320,${hz} Z" fill="#1e293b" opacity="0.72"/>
+                <path d="M0,152 L0,${hz + 24} Q64,${hz + 6} 112,152 Z M320,152 L320,${hz + 18} Q252,${hz + 10} 218,152 Z" fill="#070a10"/>
+                <line x1="160" y1="${hz}" x2="18" y2="152" stroke="rgba(255,255,255,0.22)"/>
+                <line x1="160" y1="${hz}" x2="302" y2="152" stroke="rgba(255,255,255,0.22)"/>
+                <circle cx="160" cy="${hz}" r="3.5" fill="${cC}"/>
+                <rect x="14" y="12" width="84" height="18" rx="3" fill="rgba(15,23,42,0.8)" stroke="${p.a}"/>
+                <text x="20" y="24" fill="#e2e8f0" font-size="8.8" font-family="monospace">4-DEPTH 120%</text>`;
+            } else if (bgArch === 1) {
+              // Monochrome Isometric City + Full Moon
+              body = `
+                <rect width="320" height="152" fill="#0b0e14"/>
+                <circle cx="256" cy="40" r="18" fill="#f8fafc"/>
+                <g stroke="rgba(255,255,255,0.18)" stroke-width="1">
+                  <line x1="20" y1="138" x2="180" y2="58"/><line x1="60" y1="152" x2="240" y2="62"/>
+                  <line x1="120" y1="152" x2="300" y2="62"/><line x1="20" y1="78" x2="220" y2="152"/>
+                </g>
+                <polygon points="88,128 88,68 128,50 128,110" fill="#1e293b" stroke="#64748b"/>
+                <polygon points="128,110 128,50 162,66 162,126" fill="#0f172a" stroke="#475569"/>
+                <rect x="14" y="12" width="86" height="18" rx="3" fill="rgba(15,23,42,0.85)" stroke="#94a3b8"/>
+                <text x="20" y="24" fill="#e2e8f0" font-size="8.8" font-family="monospace">ISOMETRIC 2T</text>`;
+            } else {
+              // Sterile Corridor / Architectural Perspective
+              body = `
+                <rect width="320" height="152" fill="#0a0e16"/>
+                <g stroke="rgba(148,163,184,0.32)" fill="none">
+                  <rect x="26" y="16" width="268" height="120"/><rect x="68" y="34" width="184" height="84"/>
+                  <rect x="112" y="52" width="96" height="48"/>
+                  <line x1="26" y1="16" x2="112" y2="52"/><line x1="294" y1="16" x2="208" y2="52"/>
+                  <line x1="26" y1="136" x2="112" y2="100"/><line x1="294" y1="136" x2="208" y2="100"/>
+                </g>
+                <rect x="136" y="64" width="48" height="24" fill="${p.a}" fill-opacity="0.22" stroke="${p.a}"/>
+                <rect x="14" y="12" width="82" height="18" rx="3" fill="rgba(15,23,42,0.85)" stroke="${p.a}"/>
+                <text x="20" y="24" fill="#bae6fd" font-size="8.8" font-family="monospace">1-PT ARCH VP</text>`;
+            }
           } else {
             body = `
               <rect width="320" height="152" fill="#2a2d34"/>
@@ -366,10 +450,8 @@
               <rect x="118" y="34" width="82" height="82" fill="#475569" stroke="#94a3b8"/>
               <rect x="212" y="22" width="88" height="94" fill="#475569" stroke="#94a3b8"/>
               <line x1="0" y1="62" x2="320" y2="112" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <line x1="0" y1="118" x2="320" y2="54" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4 3"/>
               <rect x="14" y="14" width="112" height="18" rx="3" fill="rgba(239,68,68,0.24)" stroke="#ef4444"/>
-              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: NO DEPTH / VP</text>
-            `;
+              <text x="20" y="26" fill="#fecaca" font-size="9" font-family="monospace">NG: NO DEPTH / VP</text>`;
           }
         } else if (r.domain === 'infographic_diagram') {
           if (isPro) {
