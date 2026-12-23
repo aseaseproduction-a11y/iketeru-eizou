@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.5",
+  "schema_version": "0.6",
   "domains": [
     {
       "id": "2d_motion",
@@ -3163,6 +3163,259 @@
         "ロトスコープ貫通",
         "FpzBhk-iVt8",
         "DTXlkJH6TJA"
+      ]
+    },
+    {
+      "no": 86,
+      "id": "tech.unicode_hud_bpm_typo",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "文字・タイポ",
+      "name_ja": "Unicode計測HUD・BPM加速同期モノクロタイポ",
+      "aliases": [
+        "文字コードHUD",
+        "BPM数値連動タイポ",
+        "モノクロ計測タイポ"
+      ],
+      "feel_tags": [
+        "kibi",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "TouchDesigner",
+        "Remotion"
+      ],
+      "primitives": [
+        "prim.opacity",
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.14,
+        0.96,
+        0.22,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 20,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "実写やキャラを排し、黒白モノクロ空間で文字コード・座標・BPMカウンタ等の計測HUDを楽曲加速と1フレーム同期させる極限タイポ演出。",
+      "caution": "HUD数字を単なる飾りでランダム点滅させず、実際のBPM・小節・文字コードと論理連動させる。",
+      "terms": [
+        "Unicode HUD",
+        "BPM加速タイポ",
+        "iWzUxFQQAKY"
+      ]
+    },
+    {
+      "no": 87,
+      "id": "tech.ransom_note_cutout_lyric",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "文字・コラージュ",
+      "name_ja": "雑誌切り抜き・脅迫状ランサムノート一文字貼付",
+      "aliases": [
+        "ランサムノートタイポ",
+        "切り抜き1文字コラージュ",
+        "紙片ストップモーション文字"
+      ],
+      "feel_tags": [
+        "pan",
+        "dokin"
+      ],
+      "tray_roles": [
+        "IN",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Photoshop",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.rotation",
+        "prim.scale",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.12,
+        0.98,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 18,
+        "intensity": 100,
+        "fov_deg": 35
+      },
+      "look_for": "1文字ごとに異なる書体・紙片テクスチャ・微小回転（±6°）を与え、コマ落ち（8〜12fps）でビートごとに叩き付けるように貼り合わせるコラージュ演出。",
+      "caution": "文字サイズと明度差を揃えないと読めなくなる。紙片の縁と背景のコントラスト4.5:1以上を守る。",
+      "terms": [
+        "ランサムノート",
+        "切り抜き文字",
+        "0kHO87Qqjpk"
+      ]
+    },
+    {
+      "no": 88,
+      "id": "tech.retro_crt_multi_gui_cascade",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "UI・レトロ画面",
+      "name_ja": "レトロCRT・携帯ゲーム機・PCウィンドウ多層GUI連鎖",
+      "aliases": [
+        "CRT司令室マルチ画面",
+        "レトロOSウィンドウ連鎖",
+        "GUIダイブ転換"
+      ],
+      "feel_tags": [
+        "kibi",
+        "byun"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects",
+        "Cinema 4D"
+      ],
+      "primitives": [
+        "prim.camera_z",
+        "prim.mask_reveal",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.16,
+        0.95,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 36,
+        "intensity": 92,
+        "fov_deg": 40
+      },
+      "look_for": "レトロCRTモニター群・PCウィンドウ・ゲームUI枠の中へカメラが次々と潜り込み、現実とデジタル界面をシームレスに横断する多層GUI演出。",
+      "caution": "走査線とRGB収差を強く掛けすぎるとウィンドウ内の文字が潰れる。視認可能な解像度上限を守る。",
+      "terms": [
+        "CRT司令室",
+        "マルチGUI",
+        "5Duje_sZko8",
+        "US8cgIk0_qA",
+        "_ajTr-yoQFo"
+      ]
+    },
+    {
+      "no": 89,
+      "id": "tech.prism_crystal_3d_kinetic_type",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "3D・光屈折",
+      "name_ja": "結晶プリズム3D屈折・3色限定空間タイポグラフィ",
+      "aliases": [
+        "結晶プリズム屈折",
+        "3色限定3D空間タイポ",
+        "ガラス分散タイポ"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender Cycles",
+        "Cinema 4D + Octane",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.rotation",
+        "prim.camera_z",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.18,
+        0.94,
+        0.26,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 40,
+        "intensity": 90,
+        "fov_deg": 38
+      },
+      "look_for": "透明な結晶プリズムの屈折・分散光または真紅×漆黒×コバルトブルーの3色限定空間の中を、鋭利な3Dタイポグラフィが貫通するハイエンド演出。",
+      "caution": "色数を増やすと安価な虹色CGに落ちる。最大3色＋高コントラスト黒背景で宝石的透明度を保つ。",
+      "terms": [
+        "結晶プリズム",
+        "3色限定3Dタイポ",
+        "09PfPoj8LAk",
+        "-23SgNWEAvM"
+      ]
+    },
+    {
+      "no": 90,
+      "id": "tech.realtime_projection_silhouette",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "光・シルエット",
+      "name_ja": "漆黒ステージ×リアルタイム投影シルエット同期",
+      "aliases": [
+        "プロジェクションマッピング同期",
+        "黒影ダンサー×白光投影",
+        "空間光柱シルエット"
+      ],
+      "feel_tags": [
+        "suu",
+        "don"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "TouchDesigner",
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.opacity",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.2,
+        0.92,
+        0.28,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 48,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "漆黒の空間に強い白色・単色プロジェクション光と被写体の黒シルエットだけを置き、人体の動きと幾何光の投影をリアルタイム同期させる演出。",
+      "caution": "環境光が漏れて背景の黒が浮くと魔法が解ける。黒レベル5 IRE以下の漆黒アンカーを厳守する。",
+      "terms": [
+        "プロジェクションシルエット",
+        "黒影同期",
+        "_woNBiIyOKI"
       ]
     }
   ]

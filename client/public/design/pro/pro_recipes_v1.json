@@ -1,11 +1,11 @@
 {
-  "schema_version": "11.0",
+  "schema_version": "12.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T10:00:00+09:00",
+  "updated_at": "2026-12-23T10:15:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v11.0【Batch 2 映像50作品横断統合】: 基礎26＋プロ120技法（DT-PRO-001〜120）＋アンチパターン146件（DAP-001〜146）＋実測135事例。",
+  "note": "v12.0【Batch 3 映像130作品横断統合】: 基礎26＋プロ130技法（DT-PRO-001〜130）＋アンチパターン156件（DAP-001〜156）＋実測150事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -142,7 +142,9 @@
             "DT-PRO-103",
             "DT-PRO-110",
             "DT-PRO-111",
-            "DT-PRO-119"
+            "DT-PRO-119",
+            "DT-PRO-121",
+            "DT-PRO-123"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -217,7 +219,9 @@
             "DT-PRO-109",
             "DT-PRO-112",
             "DT-PRO-116",
-            "DT-PRO-118"
+            "DT-PRO-118",
+            "DT-PRO-125",
+            "DT-PRO-129"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -260,7 +264,12 @@
             "DT-PRO-105",
             "DT-PRO-106",
             "DT-PRO-114",
-            "DT-PRO-115"
+            "DT-PRO-115",
+            "DT-PRO-122",
+            "DT-PRO-124",
+            "DT-PRO-126",
+            "DT-PRO-127",
+            "DT-PRO-128"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -328,7 +337,8 @@
             "DT-PRO-098",
             "DT-PRO-099",
             "DT-PRO-100",
-            "DT-PRO-120"
+            "DT-PRO-120",
+            "DT-PRO-130"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -347,7 +357,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 135
+      "total_cases": 150
     }
   },
   "pro_recipes": [
@@ -3587,6 +3597,213 @@
         "web_lp",
         "ui_product"
       ]
+    },
+    {
+      "id": "DT-PRO-121",
+      "name": "Unicode/計測HUD・BPM連動モノクロタイポシステム",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-147",
+      "evidence_cases": [
+        "PRO-VID-B3-01"
+      ],
+      "core_principle": "キャラ・写真を排し、文字コード・座標・数値カウンタの等幅HUDを主役文字と論理連動させて圧倒的な知的密度を作る。",
+      "parameters": {
+        "palette": "mono #222 + #FFF",
+        "hud_font": "tabular mono",
+        "logic_link": "exact"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-122",
+      "name": "ランサムノート（雑誌切抜1文字貼付）コラージュタイポ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-148",
+      "evidence_cases": [
+        "PRO-VID-B3-02"
+      ],
+      "core_principle": "1文字ごとに異なる書体・紙片背景・±6°微回転を与えつつ、全体の行軸と明度差4.5:1を保ってパンクな可読性を両立する。",
+      "parameters": {
+        "tilt_range": "+/- 6 deg",
+        "contrast": ">= 4.5:1",
+        "paper_edge": "sharp cutout"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-123",
+      "name": "レトロCRT司令室＆多世代OSウィンドウ統合GUIレイアウト",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-149",
+      "evidence_cases": [
+        "PRO-VID-B3-03",
+        "PRO-VID-B3-08"
+      ],
+      "core_principle": "レトロCRT枠やPCウィンドウのタイトルバーを情報コンテナとして活用し、高密度データをノスタルジックかつ秩序立てて見せる。",
+      "parameters": {
+        "container": "CRT / OS window",
+        "grid_order": "nested frames"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-124",
+      "name": "真紅×漆黒×コバルトブルー 3色厳格制限3D空間タイポ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-150",
+      "evidence_cases": [
+        "PRO-VID-B3-04"
+      ],
+      "core_principle": "使用する色相を3色のみへ完全ロックし、Z軸奥行きとサイズジャンプ率だけで極限の緊迫感とブランド格を生む。",
+      "parameters": {
+        "colors_max": "3 strict",
+        "depth": "3D Z-layering"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-125",
+      "name": "鮮烈単色面×跳ねる黒シルエット幾何反復ポスター構成",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-151",
+      "evidence_cases": [
+        "PRO-VID-B3-05",
+        "PRO-VID-B3-10"
+      ],
+      "core_principle": "高彩度の単色面（クリムゾン等）にクッキリした黒シルエットと幾何パターンを反復配置し、0.3秒の視線吸引力を最大化する。",
+      "parameters": {
+        "bg": "high-chroma flat",
+        "figure": "crisp dark silhouette"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "poster_graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-126",
+      "name": "結晶プリズム屈折×2色限定サイバーネオン階層設計",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-152",
+      "evidence_cases": [
+        "PRO-VID-B3-06",
+        "PRO-VID-B3-11"
+      ],
+      "core_principle": "暗紫/暗黒アンカーの上へ結晶屈折ハイライトと2色限定ネオン（紫×緑等）を重ね、高密度でも主役タイポが沈まない階層を作る。",
+      "parameters": {
+        "bg_anchor": "dark < 20 luma",
+        "neon_hues": "max 2"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-127",
+      "name": "漆黒ステージ×白光シルエット＆有機マテリアル対比",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-153",
+      "evidence_cases": [
+        "PRO-VID-B3-07",
+        "PRO-VID-B3-15"
+      ],
+      "core_principle": "漆黒の余白に強い白光シルエット、または無骨な洞窟・苔と精密機器の異素材対比を置き、1枚で現代アート級の品格を作る。",
+      "parameters": {
+        "black_floor": "<= 5 IRE",
+        "contrast_type": "organic vs precision"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-128",
+      "name": "漆黒・セピア灰×極細縦書き明朝体＆微粒子グリッチ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-154",
+      "evidence_cases": [
+        "PRO-VID-B3-09"
+      ],
+      "core_principle": "彩度0〜5%の暗灰空間に極細の縦書き明朝体と繊細な逆光粒子だけを配し、静謐な実験美と余白の緊張を作る。",
+      "parameters": {
+        "sat_max": "<= 5%",
+        "type": "ultra-thin vertical Mincho"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "packaging_brand",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-129",
+      "name": "日常風景×超現実『巨大パッケージ』スケール違和感構図",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-155",
+      "evidence_cases": [
+        "PRO-VID-B3-12"
+      ],
+      "core_principle": "製品を説明枠に収めず、現実の街や空間へ10倍スケールの巨大パッケージとして合成配置し、1秒で商品外形を記憶定着させる。",
+      "parameters": {
+        "product_scale": "5x-10x surreal",
+        "ground_shadow": "realistic match"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "poster_graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-130",
+      "name": "常駐ミニマップPIN＋日英二言語固定＆B2B 1カット1主張UI",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+28〜35pt（Batch 3 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-156",
+      "evidence_cases": [
+        "PRO-VID-B3-13",
+        "PRO-VID-B3-14"
+      ],
+      "core_principle": "長尺空撮やB2B紹介では隅に小型位置ピン・日英固定ラベルを常駐させ、視聴者の現在地迷子を0件にする。",
+      "parameters": {
+        "corner_ui": "persistent pin + JP/EN",
+        "claims_per_cut": "1"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "ui_product",
+        "web_lp"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -4555,6 +4772,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "『成長できる！』など抽象語を太ゴシックで貼り、企業への信頼感を損なう。",
       "fix_recipe": "DT-PRO-120"
+    },
+    {
+      "id": "DAP-147",
+      "name": "意味のない飾り英語・ダミー数値HUDの乱発",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "本物のデータと無関係な装飾数字を四隅に散らし、量産AIテンプレ臭くなる。",
+      "fix_recipe": "DT-PRO-121"
+    },
+    {
+      "id": "DAP-148",
+      "name": "書体バラバラ・コントラスト無視の読めないコラージュ文字",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "パンク調を狙って明度差も軸も崩し、1秒で判読不能な文字ノイズになる。",
+      "fix_recipe": "DT-PRO-122"
+    },
+    {
+      "id": "DAP-149",
+      "name": "過剰な走査線・RGBズレによるGUI文字潰れ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "レトロエフェクトを掛けすぎて肝心のウィンドウ内テキストが読めなくなる。",
+      "fix_recipe": "DT-PRO-123"
+    },
+    {
+      "id": "DAP-150",
+      "name": "3D文字への安易なレインボーグラデ＆過剰ドロップシャドウ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "色数制約を破り、安っぽいWordArt風の立体文字に劣化する。",
+      "fix_recipe": "DT-PRO-124"
+    },
+    {
+      "id": "DAP-151",
+      "name": "背景と被写体の明度同化（シルエット輪郭消失）",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "派手な背景模様と主役の明度が近すぎて、0.3秒での形識別が崩壊する。",
+      "fix_recipe": "DT-PRO-125"
+    },
+    {
+      "id": "DAP-152",
+      "name": "4色以上のネオン発光混在によるサイバー飽和",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "画面全体が発光しすぎて目が疲れ、文字も主役も焦点が定まらない。",
+      "fix_recipe": "DT-PRO-126"
+    },
+    {
+      "id": "DAP-153",
+      "name": "黒浮きしたグレー背景のぼんやりシルエット",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "暗部が締まっておらず、アート表現ではなく露出ミス写真に見える。",
+      "fix_recipe": "DT-PRO-127"
+    },
+    {
+      "id": "DAP-154",
+      "name": "極細明朝体の低コントラスト配置・スマホ縮小消失",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "細字を中明度背景に置いてしまい、375px表示で線が消えて読めなくなる。",
+      "fix_recipe": "DT-PRO-128"
+    },
+    {
+      "id": "DAP-155",
+      "name": "接地影なしの浮遊商品切り抜きコラージュ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "製品を拡大配置しても地面への接地影と光源方向が合わず安っぽい合成になる。",
+      "fix_recipe": "DT-PRO-129"
+    },
+    {
+      "id": "DAP-156",
+      "name": "空撮・B2B動画での現在地不明＆複数主張同時詰め込み",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "何の場所・何の課題の映像か分からず視聴者が3秒で離脱する。",
+      "fix_recipe": "DT-PRO-130"
     }
   ],
   "dissected_cases": [
@@ -10875,6 +11162,546 @@
         "color_light_surface": "主要3色 #03071E / #5B5B60 / #262E3F（平均彩度 43.0%）の統制設計",
         "micro_craft_details": "映像シーン起点 [00:00-00:03] パナソニック デジタル ロトスコープ企業PV 30s（8シーン構成）",
         "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-01",
+      "title": "一龠 Unicode文字コード検査HUD タイポ MV",
+      "url": "https://www.youtube.com/watch?v=iWzUxFQQAKY",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "83a0c892b8d67d99",
+      "extracted_recipe_ids": [
+        "DT-PRO-121"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "iWzUxFQQAKY",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 44.7,
+        "luma_contrast_stddev": 53.1,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#222222",
+          "#212121",
+          "#202020"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "モノクロ#222222空間のUnicode文字コード検査HUDとBPMカウンタ連動タイポ構成",
+        "typography_architecture": "DT-PRO-121準拠の階層とコントラスト分離（主要色 #222222）",
+        "grid_and_tension": "実測輝度 44.7/255・コントラスト標準偏差 53.1 の空間設計",
+        "color_light_surface": "主要3色 #222222 / #212121 / #202020（彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:14] 一龠 Unicode文字コード検査HUD タイポ MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-02",
+      "title": "化け物のサーカス 脅迫状ランサムノート MV",
+      "url": "https://www.youtube.com/watch?v=0kHO87Qqjpk",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "b95ebe627fc4824d",
+      "extracted_recipe_ids": [
+        "DT-PRO-122"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0kHO87Qqjpk",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 74.4,
+        "luma_contrast_stddev": 81.1,
+        "mean_saturation_pct": 35.9,
+        "dominant_hex_top3": [
+          "#201042",
+          "#0F0E17",
+          "#CCCDCC"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "濃紫#201042地の上へ雑誌切り抜き脅迫状風に1文字ずつ貼付するパンクタイポ設計",
+        "typography_architecture": "DT-PRO-122準拠の階層とコントラスト分離（主要色 #201042）",
+        "grid_and_tension": "実測輝度 74.4/255・コントラスト標準偏差 81.1 の空間設計",
+        "color_light_surface": "主要3色 #201042 / #0F0E17 / #CCCDCC（彩度 35.9%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:25] 化け物のサーカス 脅迫状ランサムノート MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-03",
+      "title": "レトロCRTモニター司令室 セルシェード リリックMV",
+      "url": "https://www.youtube.com/watch?v=5Duje_sZko8",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "c99a485d2507b077",
+      "extracted_recipe_ids": [
+        "DT-PRO-123"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "5Duje_sZko8",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 52.8,
+        "luma_contrast_stddev": 37.9,
+        "mean_saturation_pct": 33.0,
+        "dominant_hex_top3": [
+          "#251B1A",
+          "#35282E",
+          "#403C45"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "90sSFアニメ調レトロCRTモニター司令室をフル3DCGセルシェードで統合する画面設計",
+        "typography_architecture": "DT-PRO-123準拠の階層とコントラスト分離（主要色 #251B1A）",
+        "grid_and_tension": "実測輝度 52.8/255・コントラスト標準偏差 37.9 の空間設計",
+        "color_light_surface": "主要3色 #251B1A / #35282E / #403C45（彩度 33.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:10] レトロCRTモニター司令室 セルシェード リリックMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-04",
+      "title": "SOS 3色限定3D空間リリックビデオ",
+      "url": "https://www.youtube.com/watch?v=-23SgNWEAvM",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "b771e05cb3d661a1",
+      "extracted_recipe_ids": [
+        "DT-PRO-124"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "-23SgNWEAvM",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 87.3,
+        "luma_contrast_stddev": 47.4,
+        "mean_saturation_pct": 73.7,
+        "dominant_hex_top3": [
+          "#1F49A2",
+          "#A8272E",
+          "#0A348C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "真紅×漆黒×コバルトブルー#1F49A2の厳格3色限定・3D空間リリック設計",
+        "typography_architecture": "DT-PRO-124準拠の階層とコントラスト分離（主要色 #1F49A2）",
+        "grid_and_tension": "実測輝度 87.3/255・コントラスト標準偏差 47.4 の空間設計",
+        "color_light_surface": "主要3色 #1F49A2 / #A8272E / #0A348C（彩度 73.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:23] SOS 3色限定3D空間リリックビデオ（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-05",
+      "title": "ラヴィット 鮮烈色面＆高速幾何転換 MV",
+      "url": "https://www.youtube.com/watch?v=--41OGPMurU",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "b79319843bc91f33",
+      "extracted_recipe_ids": [
+        "DT-PRO-125"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "--41OGPMurU",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 113.6,
+        "luma_contrast_stddev": 64.9,
+        "mean_saturation_pct": 54.0,
+        "dominant_hex_top3": [
+          "#DE1235",
+          "#32211A",
+          "#C1C28B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "鮮烈クリムゾン#DE1235色面と跳ねるシルエット・幾何パターン高速転換レイアウト",
+        "typography_architecture": "DT-PRO-125準拠の階層とコントラスト分離（主要色 #DE1235）",
+        "grid_and_tension": "実測輝度 113.6/255・コントラスト標準偏差 64.9 の空間設計",
+        "color_light_surface": "主要3色 #DE1235 / #32211A / #C1C28B（彩度 54.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:26] ラヴィット 鮮烈色面＆高速幾何転換 MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-06",
+      "title": "サイレント・プリズム 結晶3DCG×高密度タイポ MV",
+      "url": "https://youtu.be/09PfPoj8LAk",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "ace34300afe7cedc",
+      "extracted_recipe_ids": [
+        "DT-PRO-126"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "09PfPoj8LAk",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 184.9,
+        "luma_contrast_stddev": 65.8,
+        "mean_saturation_pct": 23.6,
+        "dominant_hex_top3": [
+          "#B7B8DD",
+          "#ECDDD9",
+          "#676083"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "淡紫プリズム#B7B8DDの結晶3DCG屈折と高密度キネティックタイポ融合設計",
+        "typography_architecture": "DT-PRO-126準拠の階層とコントラスト分離（主要色 #B7B8DD）",
+        "grid_and_tension": "実測輝度 184.9/255・コントラスト標準偏差 65.8 の空間設計",
+        "color_light_surface": "主要3色 #B7B8DD / #ECDDD9 / #676083（彩度 23.6%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:28] サイレント・プリズム 結晶3DCG×高密度タイポ MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-07",
+      "title": "Eclipse/Blue リアルタイム・プロジェクション MV",
+      "url": "https://www.youtube.com/watch?v=_woNBiIyOKI",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "be6b7820e2434414",
+      "extracted_recipe_ids": [
+        "DT-PRO-127"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_woNBiIyOKI",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 93.2,
+        "luma_contrast_stddev": 90.0,
+        "mean_saturation_pct": 38.9,
+        "dominant_hex_top3": [
+          "#EAE4C6",
+          "#050A0E",
+          "#766568"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "オフホワイト投影光#EAE4C6と黒シルエットダンサーだけの美術館級極限対比",
+        "typography_architecture": "DT-PRO-127準拠の階層とコントラスト分離（主要色 #EAE4C6）",
+        "grid_and_tension": "実測輝度 93.2/255・コントラスト標準偏差 90.0 の空間設計",
+        "color_light_surface": "主要3色 #EAE4C6 / #050A0E / #766568（彩度 38.9%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:35] Eclipse/Blue リアルタイム・プロジェクション MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-08",
+      "title": "ワンダーポートディスプレイ 多彩GUIアニメ MV",
+      "url": "https://youtu.be/US8cgIk0_qA",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "37497d0b0172a6de",
+      "extracted_recipe_ids": [
+        "DT-PRO-123"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "US8cgIk0_qA",
+        "calibrated_rank": "A",
+        "calibrated_score": 83.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 190.8,
+        "luma_contrast_stddev": 52.4,
+        "mean_saturation_pct": 21.3,
+        "dominant_hex_top3": [
+          "#C4C3BC",
+          "#EAF0EB",
+          "#B3E1EE"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "携帯ゲーム機・SNS配信・レトロ掲示板CRTなど多世代GUIを1本の画面文法へ統合",
+        "typography_architecture": "DT-PRO-123準拠の階層とコントラスト分離（主要色 #C4C3BC）",
+        "grid_and_tension": "実測輝度 190.8/255・コントラスト標準偏差 52.4 の空間設計",
+        "color_light_surface": "主要3色 #C4C3BC / #EAF0EB / #B3E1EE（彩度 21.3%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:16] ワンダーポートディスプレイ 多彩GUIアニメ MV（7シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-09",
+      "title": "非在に祈ぐ モノクロ縦明朝・ブレイクコア MV",
+      "url": "https://www.youtube.com/watch?v=EGlnTGheKJ0",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "0f856a2618165fd6",
+      "extracted_recipe_ids": [
+        "DT-PRO-128"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "EGlnTGheKJ0",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 104.9,
+        "luma_contrast_stddev": 81.4,
+        "mean_saturation_pct": 9.0,
+        "dominant_hex_top3": [
+          "#030303",
+          "#383F43",
+          "#8F908D"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒#030303・モノクロ灰空間に極細縦書き明朝体と粒子グリッチを据える実験美",
+        "typography_architecture": "DT-PRO-128準拠の階層とコントラスト分離（主要色 #030303）",
+        "grid_and_tension": "実測輝度 104.9/255・コントラスト標準偏差 81.4 の空間設計",
+        "color_light_surface": "主要3色 #030303 / #383F43 / #8F908D（彩度 9.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:26] 非在に祈ぐ モノクロ縦明朝・ブレイクコア MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-10",
+      "title": "Love Taste フューチャーファンク・タイポ MV",
+      "url": "https://www.youtube.com/watch?v=MCmi6ISIGRg",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "d3dcf3d2da2c5d9e",
+      "extracted_recipe_ids": [
+        "DT-PRO-125"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "MCmi6ISIGRg",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 152.0,
+        "luma_contrast_stddev": 79.0,
+        "mean_saturation_pct": 22.0,
+        "dominant_hex_top3": [
+          "#42293E",
+          "#A46899",
+          "#D8A8CA"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "フューチャーファンク調ビビッド配色とポップ欧文・イラストの抜け感レイアウト",
+        "typography_architecture": "DT-PRO-125準拠の階層とコントラスト分離（主要色 #42293E）",
+        "grid_and_tension": "実測輝度 152.0/255・コントラスト標準偏差 79.0 の空間設計",
+        "color_light_surface": "主要3色 #42293E / #A46899 / #D8A8CA（彩度 22.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] Love Taste フューチャーファンク・タイポ MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-11",
+      "title": "ヴィオレッタ サイバーDJ高密度 3DCG MV",
+      "url": "https://youtu.be/_8ZyMJOVLTM",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "34172a94bc2c58be",
+      "extracted_recipe_ids": [
+        "DT-PRO-126"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_8ZyMJOVLTM",
+        "calibrated_rank": "A",
+        "calibrated_score": 83.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 42.3,
+        "luma_contrast_stddev": 40.4,
+        "mean_saturation_pct": 69.5,
+        "dominant_hex_top3": [
+          "#0E061E",
+          "#463471",
+          "#250D49"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗紫#0E061E背景×ネオンパープル＆アシッドグリーンの高密度サイバーDJ階層設計",
+        "typography_architecture": "DT-PRO-126準拠の階層とコントラスト分離（主要色 #0E061E）",
+        "grid_and_tension": "実測輝度 42.3/255・コントラスト標準偏差 40.4 の空間設計",
+        "color_light_surface": "主要3色 #0E061E / #463471 / #250D49（彩度 69.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] ヴィオレッタ サイバーDJ高密度 3DCG MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-12",
+      "title": "巨大パッケージ VFX TV CM",
+      "url": "https://www.youtube.com/watch?v=rZmUf_g_Yms",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "252977accf47d677",
+      "extracted_recipe_ids": [
+        "DT-PRO-129"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "rZmUf_g_Yms",
+        "calibrated_rank": "B+",
+        "calibrated_score": 75.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 60.3,
+        "luma_contrast_stddev": 45.7,
+        "mean_saturation_pct": 75.2,
+        "dominant_hex_top3": [
+          "#771009",
+          "#75150B",
+          "#5A1009"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "日常街並みへ実物大以上の『巨大パッケージ』を出現させる超現実スケール広告構図",
+        "typography_architecture": "DT-PRO-129準拠の階層とコントラスト分離（主要色 #771009）",
+        "grid_and_tension": "実測輝度 60.3/255・コントラスト標準偏差 45.7 の空間設計",
+        "color_light_surface": "主要3色 #771009 / #75150B / #5A1009（彩度 75.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:01] 巨大パッケージ VFX TV CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-13",
+      "title": "B2Bスタートアップ向け 動画広告モーション",
+      "url": "https://www.youtube.com/watch?v=ewxB-3Fm3Ds",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "3df69648a71e5ad6",
+      "extracted_recipe_ids": [
+        "DT-PRO-130"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "ewxB-3Fm3Ds",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 185.4,
+        "luma_contrast_stddev": 63.1,
+        "mean_saturation_pct": 11.5,
+        "dominant_hex_top3": [
+          "#DADDE2",
+          "#D6D3D3",
+          "#5F534F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "B2Bスタートアップ広告で実写×明快キネティックタイポを1カット1主張へ整理",
+        "typography_architecture": "DT-PRO-130準拠の階層とコントラスト分離（主要色 #DADDE2）",
+        "grid_and_tension": "実測輝度 185.4/255・コントラスト標準偏差 63.1 の空間設計",
+        "color_light_surface": "主要3色 #DADDE2 / #D6D3D3 / #5F534F（彩度 11.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:04] B2Bスタートアップ向け 動画広告モーション（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-14",
+      "title": "自治体PR空撮マップPIN常駐映像",
+      "url": "https://www.youtube.com/watch?v=0eNxg1AlCdw",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "89e56e681d07c65a",
+      "extracted_recipe_ids": [
+        "DT-PRO-130"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0eNxg1AlCdw",
+        "calibrated_rank": "B-",
+        "calibrated_score": 63.5,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 115.4,
+        "luma_contrast_stddev": 65.6,
+        "mean_saturation_pct": 25.8,
+        "dominant_hex_top3": [
+          "#52534A",
+          "#2E3130",
+          "#79796F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "左下に市域シルエット＋位置ピン常駐・右下に日英二言語地名を固定する地図UI設計",
+        "typography_architecture": "DT-PRO-130準拠の階層とコントラスト分離（主要色 #52534A）",
+        "grid_and_tension": "実測輝度 115.4/255・コントラスト標準偏差 65.6 の空間設計",
+        "color_light_surface": "主要3色 #52534A / #2E3130 / #79796F（彩度 25.8%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:45] 自治体PR空撮マップPIN常駐映像（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B3-15",
+      "title": "Changes Rising 洞窟苔シンセ Live Session",
+      "url": "https://www.youtube.com/watch?v=AuHOKJ-upSE",
+      "source_gallery": "iketeru-eizou DB (Batch 3 Verified Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "1cd3820eb71c0cdd",
+      "extracted_recipe_ids": [
+        "DT-PRO-127"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "AuHOKJ-upSE",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 54.4,
+        "luma_contrast_stddev": 55.2,
+        "mean_saturation_pct": 38.1,
+        "dominant_hex_top3": [
+          "#080B08",
+          "#3B2E27",
+          "#211511"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漆黒暗室#080B08の赤土洞窟と本物の苔シンセによる有機×テクノロジー対比ルック",
+        "typography_architecture": "DT-PRO-127準拠の階層とコントラスト分離（主要色 #080B08）",
+        "grid_and_tension": "実測輝度 54.4/255・コントラスト標準偏差 55.2 の空間設計",
+        "color_light_surface": "主要3色 #080B08 / #3B2E27 / #211511（彩度 38.1%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:25] Changes Rising 洞窟苔シンセ Live Session（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
       }
     }
   ],

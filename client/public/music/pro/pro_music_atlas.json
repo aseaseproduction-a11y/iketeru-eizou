@@ -1,5 +1,5 @@
 {
-  "schema_version": "5.0",
+  "schema_version": "6.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -97,7 +97,12 @@
         "AP-062",
         "AP-063",
         "AP-064",
-        "AP-065"
+        "AP-065",
+        "AP-066",
+        "AP-067",
+        "AP-068",
+        "AP-069",
+        "AP-070"
       ]
     },
     "stage_2_purpose_routing": {
@@ -105,7 +110,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 22,
+          "count": 24,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -128,12 +133,14 @@
             "MU-PRO-019",
             "MU-PRO-020",
             "MU-PRO-101",
-            "MU-PRO-102"
+            "MU-PRO-102",
+            "MU-PRO-111",
+            "MU-PRO-112"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 22,
+          "count": 24,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -156,12 +163,14 @@
             "MU-PRO-039",
             "MU-PRO-040",
             "MU-PRO-103",
-            "MU-PRO-104"
+            "MU-PRO-104",
+            "MU-PRO-113",
+            "MU-PRO-114"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 22,
+          "count": 24,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -184,12 +193,14 @@
             "MU-PRO-059",
             "MU-PRO-060",
             "MU-PRO-105",
-            "MU-PRO-106"
+            "MU-PRO-106",
+            "MU-PRO-115",
+            "MU-PRO-116"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 22,
+          "count": 24,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -212,12 +223,14 @@
             "MU-PRO-079",
             "MU-PRO-080",
             "MU-PRO-107",
-            "MU-PRO-108"
+            "MU-PRO-108",
+            "MU-PRO-117",
+            "MU-PRO-118"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 22,
+          "count": 24,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -240,7 +253,9 @@
             "MU-PRO-099",
             "MU-PRO-100",
             "MU-PRO-109",
-            "MU-PRO-110"
+            "MU-PRO-110",
+            "MU-PRO-119",
+            "MU-PRO-120"
           ]
         }
       }
@@ -252,11 +267,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 110,
-    "anti_patterns_count": 65,
+    "pro_recipes_count": 120,
+    "anti_patterns_count": 70,
     "anti_pattern_categories": {
-      "ai_slop": 24,
-      "amateur_ng": 28,
+      "ai_slop": 26,
+      "amateur_ng": 31,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -1626,6 +1641,125 @@
         "source_vid": "QFbZZBdTAwE"
       },
       "paired_ap": "AP-030"
+    },
+    {
+      "id": "MU-PRO-111",
+      "domain": "arrangement_structure",
+      "name": "BPM段階加速（174→219）MIDIテンポマップ推進（iWzUxFQQAKY由来）",
+      "core_principle": "セクションごとにBPMを段階加速させ、音量を上げずとも極限のスリルと高揚感を生み出す。",
+      "parameters": {
+        "bpm_ramp": "174 -> 219",
+        "method": "MIDI tempo map",
+        "source_vid": "iWzUxFQQAKY"
+      },
+      "paired_ap": "AP-066"
+    },
+    {
+      "id": "MU-PRO-112",
+      "domain": "arrangement_structure",
+      "name": "ブレイクコア高速崩壊×アンビエント浮遊の極端対比（EGlnTGheKJ0由来）",
+      "core_principle": "激しいブレイクビーツ崩壊区間と無重力アンビエント区間を交互にぶつけ、深い精神世界を描く。",
+      "parameters": {
+        "contrast": "breakcore vs ambient",
+        "source_vid": "EGlnTGheKJ0"
+      },
+      "paired_ap": "AP-067"
+    },
+    {
+      "id": "MU-PRO-113",
+      "domain": "melody_harmony",
+      "name": "アイロニカル高密度ボカロポップ×跳ねるフック（--41OGPMurU/-2KzcaiyBFo由来）",
+      "core_principle": "明るいキャッチー旋律の裏に一瞬の半音毒と2小節ごとの合いの手を仕込み、中毒性を最大化する。",
+      "parameters": {
+        "spice": "bII7 / III7",
+        "ear_candy": "every 2 bars",
+        "source_vid": "--41OGPMurU"
+      },
+      "paired_ap": "AP-017"
+    },
+    {
+      "id": "MU-PRO-114",
+      "domain": "melody_harmony",
+      "name": "フューチャーファンク・7th/9thカッティング＆スラップ跳ね（MCmi6ISIGRg由来）",
+      "core_principle": "BPM122〜132の跳ねるスウィング上へ9th/13thエレピとオクターブベースを重ねて踊れる高揚感を作る。",
+      "parameters": {
+        "bpm": "122-132",
+        "chords": "9th / 13th",
+        "source_vid": "MCmi6ISIGRg"
+      },
+      "paired_ap": "AP-014"
+    },
+    {
+      "id": "MU-PRO-115",
+      "domain": "rhythm_groove_bass",
+      "name": "ブレイクコア高速スライス＋タイト80msサブ分離（EGlnTGheKJ0由来）",
+      "core_principle": "200BPM超の高速ドラムチョップ下でも低域が濁らないよう、サブ減衰を80ms以下に締め切る。",
+      "parameters": {
+        "sub_decay_ms": "<= 80ms",
+        "hpf": "35Hz",
+        "source_vid": "EGlnTGheKJ0"
+      },
+      "paired_ap": "AP-067"
+    },
+    {
+      "id": "MU-PRO-116",
+      "domain": "rhythm_groove_bass",
+      "name": "有機ライブセッション・マルチ楽器ルーパー揺らぎ（AuHOKJ-upSE由来）",
+      "core_principle": "生ベース・エレピ・サックス・パーカスに±10msの自然な後ろノリとルーム空間を宿し肉体性を出す。",
+      "parameters": {
+        "swing_human": "+/- 10ms",
+        "room_wet": "12%",
+        "source_vid": "AuHOKJ-upSE"
+      },
+      "paired_ap": "AP-068"
+    },
+    {
+      "id": "MU-PRO-117",
+      "domain": "sound_design_synth",
+      "name": "サイバーDJ重低音×アシッド303レゾナンス層（_8ZyMJOVLTM由来）",
+      "core_principle": "100Hz以下クリーンサブ＋中域アシッドレゾナンス＋鋭いFMアタックの3層でクラブ級の圧を作る。",
+      "parameters": {
+        "sub_mid_db": "<= +3.0 dB",
+        "acid_res": "65%",
+        "source_vid": "_8ZyMJOVLTM"
+      },
+      "paired_ap": "AP-069"
+    },
+    {
+      "id": "MU-PRO-118",
+      "domain": "sound_design_synth",
+      "name": "結晶プリズム高域ベル＆グレイン透明空間（09PfPoj8LAk由来）",
+      "core_principle": "3〜8kHzの澄んだFM結晶ベルに短めシマー残響を15%混ぜ、3Dガラス屈折映像と完全一致させる。",
+      "parameters": {
+        "bell_band": "3-8kHz",
+        "shimmer_wet": "15%",
+        "source_vid": "09PfPoj8LAk"
+      },
+      "paired_ap": "AP-039"
+    },
+    {
+      "id": "MU-PRO-119",
+      "domain": "mix_master_space",
+      "name": "スタジアム大空間ライブ・ドライ低域×巨大空間上物分離（bVdCJluq0RE由来）",
+      "core_principle": "キックとサブは完全ドライ・モノで芯を保ち、観客アンビエンスと高域スネアだけ大空間へ広げる。",
+      "parameters": {
+        "low_verb": "0% dry",
+        "crowd_hpf": "250Hz",
+        "source_vid": "bVdCJluq0RE"
+      },
+      "paired_ap": "AP-070"
+    },
+    {
+      "id": "MU-PRO-120",
+      "domain": "mix_master_space",
+      "name": "リアルタイム投影アート向け・極限ダイナミックレンジ設計（_woNBiIyOKI由来）",
+      "core_principle": "静寂-32LUFSからピーク-10LUFSまでの深いダイナミクスと微細クリック音像で美術館級没入を作る。",
+      "parameters": {
+        "crest_min": ">= 11 dB",
+        "spatial": "binaural width",
+        "source_vid": "_woNBiIyOKI"
+      },
+      "paired_ap": "AP-028"
     }
   ],
   "anti_patterns": [
@@ -2148,6 +2282,46 @@
       "title": "静謐ブランドCMでのBGM常時鳴らしすぎ（余白殺し）",
       "symptom": "木漏れ日や語りの静けさが主役の30秒CMでBGMを鳴らし続けて品格を壊す。",
       "fix": "環境音・語り優先でBGMは-22dB以下または後半12秒のみ極薄パッドで添える。"
+    },
+    {
+      "id": "AP-066",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "BPM段階加速曲での不自然なタイムストレッチ劣化",
+      "symptom": "テンポアップ時にオーディオを引き伸ばして金属ノイズとトランジェント崩れが起きる。",
+      "fix": "BPMオートメーションは必ずMIDIテンポマップ駆動で再レンダリングする。"
+    },
+    {
+      "id": "AP-067",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ブレイクコア高速刻みでのサブベース濁り衝突",
+      "symptom": "180〜220BPMの高速アーメンブレイク下に長いサブを鳴らし続けて低域が団子になる。",
+      "fix": "ブレイクコアのキック/スネア連打時はサブを80ms以下のタイト減衰＋HPF 35Hzで切る。"
+    },
+    {
+      "id": "AP-068",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ライブセッション風ミックスでの過度クオンタイズ",
+      "symptom": "有機的な生演奏ライブ感を出したいのに100%グリッド補正して命が消える。",
+      "fix": "生演奏ライブループは±8〜16msの人間揺らぎと自然な部屋残響を保持する。"
+    },
+    {
+      "id": "AP-069",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "重低音サイバーDJ系での中高域（1-4kHz）空洞化",
+      "symptom": "サブとハイハットだけ大きくして中域リード・ボーカルが引っ込み迫力が消える。",
+      "fix": "Chorus Sub-Mid <= +3.0dBを守り、中域ベース倍音とボーカルの芯を最前面に置く。"
+    },
+    {
+      "id": "AP-070",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "スタジアム/大空間ライブ演出での無制御ロングリバーブ",
+      "symptom": "大規模会場感を狙って全トラックへ4秒リバーブを掛け、ビートの輪郭が全滅する。",
+      "fix": "キックとベースはドライ維持し、拍手・空間アンビエンスと高域スネアのみ大空間へ送る。"
     }
   ]
 }

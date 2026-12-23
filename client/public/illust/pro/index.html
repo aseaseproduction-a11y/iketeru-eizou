@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>イラスト図鑑 v5.0（ビジュアル100図解）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG65並置比較。イラスト基礎憲法20＋プロ100技法＋NG65件。" />
-  <meta property="og:title" content="プロ水準イラスト図鑑 v5.0｜ビジュアル100図解" />
+  <title>イラスト図鑑 v6.0（ビジュアル100図解）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG70並置比較。イラスト基礎憲法20＋プロ100技法＋NG70件。" />
+  <meta property="og:title" content="プロ水準イラスト図鑑 v6.0｜ビジュアル100図解" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/illust/pro/" />
-  <meta property="og:description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG65並置比較。イラスト基礎憲法20＋プロ100技法＋NG65件。" />
+  <meta property="og:description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG70並置比較。イラスト基礎憲法20＋プロ100技法＋NG70件。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -147,14 +147,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">ILLUST VISUAL ATLAS v5.0</div>
+        <div class="kicker">ILLUST VISUAL ATLAS v6.0</div>
         <h1>プロ水準イラスト図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解110から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解120から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG65回避</span>
+          <span class="stepChip"><b>3</b> NG70回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -165,20 +165,20 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">110</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">120</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="ngCnt">65</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="ngCnt">70</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
       <div class="filterBar">
         <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
-          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (110)</button>
-        <button class="fTab" data-dom="editorial_anime" aria-pressed="false" type="button">キャラ・MV (24)</button>
-        <button class="fTab" data-dom="background_world" aria-pressed="false" type="button">2.5D背景 (22)</button>
-        <button class="fTab" data-dom="infographic_diagram" aria-pressed="false" type="button">SVG図解 (22)</button>
-        <button class="fTab" data-dom="motion_graphic" aria-pressed="false" type="button">モーション図形 (21)</button>
-        <button class="fTab" data-dom="brand_icon_ui" aria-pressed="false" type="button">アイコン・UI (21)</button>
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (120)</button>
+        <button class="fTab" data-dom="editorial_anime" aria-pressed="false" type="button">キャラ・MV (27)</button>
+        <button class="fTab" data-dom="background_world" aria-pressed="false" type="button">2.5D背景 (24)</button>
+        <button class="fTab" data-dom="infographic_diagram" aria-pressed="false" type="button">SVG図解 (24)</button>
+        <button class="fTab" data-dom="motion_graphic" aria-pressed="false" type="button">モーション図形 (23)</button>
+        <button class="fTab" data-dom="brand_icon_ui" aria-pressed="false" type="button">アイコン・UI (22)</button>
         </div>
         <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
       </div>
@@ -192,9 +192,9 @@
     <section class="viewPanel" id="view-ng" role="tabpanel" hidden>
       <div class="filterBar">
         <div class="tabs" id="ngTabs" role="group" aria-label="NG種別フィルタ">
-          <button class="fTab" data-ng="all" aria-pressed="true" type="button">すべて (65)</button>
-        <button class="fTab" data-ng="ai_slop" aria-pressed="false" type="button">🤖 AIイラスト臭 (26)</button>
-        <button class="fTab" data-ng="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG (30)</button>
+          <button class="fTab" data-ng="all" aria-pressed="true" type="button">すべて (70)</button>
+        <button class="fTab" data-ng="ai_slop" aria-pressed="false" type="button">🤖 AIイラスト臭 (28)</button>
+        <button class="fTab" data-ng="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG (33)</button>
         <button class="fTab" data-ng="pipeline_tech" aria-pressed="false" type="button">パイプライン (9)</button>
         </div>
       </div>
@@ -230,7 +230,7 @@
   </div>
 
   <footer>
-    <span>イケてるイラスト図鑑 v5.0（基礎20 / 図解110 / NG65）</span>
+    <span>イケてるイラスト図鑑 v6.0（基礎20 / 図解120 / NG70）</span>
     <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -463,7 +463,7 @@
           ${body}
           <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
-          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG65'} ${esc(r.id)}</text>
+          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG70'} ${esc(r.id)}</text>
           <text x="310" y="169" text-anchor="end" fill="${hudText}" font-size="8.5" font-family="monospace">${esc(hudRight)}</text>
         </svg>`;
       }
