@@ -1,5 +1,5 @@
 {
-  "schema_version": "9.0",
+  "schema_version": "10.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -117,7 +117,12 @@
         "AP-082",
         "AP-083",
         "AP-084",
-        "AP-085"
+        "AP-085",
+        "AP-086",
+        "AP-087",
+        "AP-088",
+        "AP-089",
+        "AP-090"
       ]
     },
     "stage_2_purpose_routing": {
@@ -125,7 +130,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 30,
+          "count": 32,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -156,12 +161,14 @@
             "MU-PRO-131",
             "MU-PRO-132",
             "MU-PRO-141",
-            "MU-PRO-142"
+            "MU-PRO-142",
+            "MU-PRO-151",
+            "MU-PRO-152"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 30,
+          "count": 32,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -192,12 +199,14 @@
             "MU-PRO-133",
             "MU-PRO-134",
             "MU-PRO-143",
-            "MU-PRO-144"
+            "MU-PRO-144",
+            "MU-PRO-153",
+            "MU-PRO-154"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 30,
+          "count": 32,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -228,12 +237,14 @@
             "MU-PRO-135",
             "MU-PRO-136",
             "MU-PRO-145",
-            "MU-PRO-146"
+            "MU-PRO-146",
+            "MU-PRO-155",
+            "MU-PRO-156"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 30,
+          "count": 32,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -264,12 +275,14 @@
             "MU-PRO-137",
             "MU-PRO-138",
             "MU-PRO-147",
-            "MU-PRO-148"
+            "MU-PRO-148",
+            "MU-PRO-157",
+            "MU-PRO-158"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 30,
+          "count": 32,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -300,7 +313,9 @@
             "MU-PRO-139",
             "MU-PRO-140",
             "MU-PRO-149",
-            "MU-PRO-150"
+            "MU-PRO-150",
+            "MU-PRO-159",
+            "MU-PRO-160"
           ]
         }
       }
@@ -312,11 +327,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 150,
-    "anti_patterns_count": 85,
+    "pro_recipes_count": 160,
+    "anti_patterns_count": 90,
     "anti_pattern_categories": {
-      "ai_slop": 32,
-      "amateur_ng": 40,
+      "ai_slop": 34,
+      "amateur_ng": 43,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -3047,6 +3062,296 @@
       "recommended_craft_params": {
         "narration": "0 (foley + space)"
       }
+    },
+    {
+      "id": "MU-PRO-151",
+      "domain": "arrangement_structure",
+      "name": "鏡面万華鏡ワンカット同期・段階ビルドアップ展開（gz9BRl7DVSM由来）",
+      "core_principle": "鏡面反射の増加に合わせてドラム・コーラス層を4小節単位で段階拡張し、高揚を維持する。",
+      "parameters": {
+        "build": "4-bar mirror layers",
+        "source_vid": "gz9BRl7DVSM"
+      },
+      "paired_ap": "AP-086",
+      "measured_from_video": {
+        "source_video_id": "gz9BRl7DVSM",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 261.98,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -8.4,
+        "lra_lu": 7.4,
+        "true_peak_dbtp": 1.1,
+        "crest_factor_db": 12.03,
+        "sub_to_mid_db": 13.7,
+        "spectral_centroid_hz": 2545.9,
+        "measured_dynamic_range_db": 9.97,
+        "measured_breather_pct": 28.0
+      },
+      "recommended_craft_params": {
+        "build": "4-bar mirror layers"
+      }
+    },
+    {
+      "id": "MU-PRO-152",
+      "domain": "arrangement_structure",
+      "name": "白パネル壁解放ワンカット・静謐弾き語り→全面バンド転調（RlUb2F-zLxw由来）",
+      "core_principle": "閉じた部屋の抑えた編成から壁解放の瞬間に全楽器を解き放ち、空間と音楽を完全同期させる。",
+      "parameters": {
+        "release": "sparse to full band",
+        "source_vid": "RlUb2F-zLxw"
+      },
+      "paired_ap": "AP-086",
+      "measured_from_video": {
+        "source_video_id": "RlUb2F-zLxw",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 356.19,
+        "measured_bpm": 86.1,
+        "integrated_lufs": -7.1,
+        "lra_lu": 8.6,
+        "true_peak_dbtp": 1.5,
+        "crest_factor_db": 12.03,
+        "sub_to_mid_db": 14.5,
+        "spectral_centroid_hz": 2785.5,
+        "measured_dynamic_range_db": 36.96,
+        "measured_breather_pct": 95.0
+      },
+      "recommended_craft_params": {
+        "release": "sparse to full band"
+      }
+    },
+    {
+      "id": "MU-PRO-153",
+      "domain": "melody_harmony",
+      "name": "ビッグバンド・ジャズOP・鋭利ブラスユニゾン＆コンガ疾走（mitYwJ83TaE由来）",
+      "core_principle": "冒頭の乾いたコンガ連打から鋭利なホーンユニゾンへ一気に点火し、名作OP級の躍動を刻む。",
+      "parameters": {
+        "horn_attack": "tight unison",
+        "source_vid": "mitYwJ83TaE"
+      },
+      "paired_ap": "AP-089",
+      "measured_from_video": {
+        "source_video_id": "mitYwJ83TaE",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 105.94,
+        "measured_bpm": 92.3,
+        "integrated_lufs": -17.1,
+        "lra_lu": 5.5,
+        "true_peak_dbtp": -4.3,
+        "crest_factor_db": 16.68,
+        "sub_to_mid_db": 11.7,
+        "spectral_centroid_hz": 2049.0,
+        "measured_dynamic_range_db": 3.77,
+        "measured_breather_pct": 1.0
+      },
+      "recommended_craft_params": {
+        "horn_attack": "tight unison"
+      }
+    },
+    {
+      "id": "MU-PRO-154",
+      "domain": "melody_harmony",
+      "name": "反復ピアノリフ×低域808ミニマル・ヒップホップ緊張設計（tvTRZJ-4EyI由来）",
+      "core_principle": "上モノを硬質な単音ピアノリフへ極限削減し、太いサブとボーカルの空間ポケットを最大化する。",
+      "parameters": {
+        "elements": "3-4 sparse",
+        "source_vid": "tvTRZJ-4EyI"
+      },
+      "paired_ap": "AP-090",
+      "measured_from_video": {
+        "source_video_id": "tvTRZJ-4EyI",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 183.61,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -10.4,
+        "lra_lu": 3.4,
+        "true_peak_dbtp": 1.1,
+        "crest_factor_db": 11.14,
+        "sub_to_mid_db": 21.2,
+        "spectral_centroid_hz": 2482.0,
+        "measured_dynamic_range_db": 10.21,
+        "measured_breather_pct": 17.0
+      },
+      "recommended_craft_params": {
+        "elements": "3-4 sparse"
+      }
+    },
+    {
+      "id": "MU-PRO-155",
+      "domain": "rhythm_groove_bass",
+      "name": "夜間歩行ワンカット同期・四つ打ちタイトキック＆シンセベース（vS6wzjpCvec由来）",
+      "core_principle": "歩行テンポと立体文字出現へ完璧に噛み合う四つ打ちパルスとエッジの立ったシンセベースを組む。",
+      "parameters": {
+        "groove": "walk-tempo 4-on-floor",
+        "source_vid": "vS6wzjpCvec"
+      },
+      "paired_ap": "AP-086",
+      "measured_from_video": {
+        "source_video_id": "vS6wzjpCvec",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 288.8,
+        "measured_bpm": 129.2,
+        "integrated_lufs": -5.8,
+        "lra_lu": 5.5,
+        "true_peak_dbtp": 1.9,
+        "crest_factor_db": 10.66,
+        "sub_to_mid_db": 8.1,
+        "spectral_centroid_hz": 2355.5,
+        "measured_dynamic_range_db": 4.27,
+        "measured_breather_pct": 29.0
+      },
+      "recommended_craft_params": {
+        "groove": "walk-tempo 4-on-floor"
+      }
+    },
+    {
+      "id": "MU-PRO-156",
+      "domain": "rhythm_groove_bass",
+      "name": "ヴィンテージ反復ループ×有機ブレイクビーツ階層リズム（WF34N4gJAKE由来）",
+      "core_principle": "ハープやマリンバの有機フレーズとタイトな生ブレイクビーツを重ね、催眠的な推進力を作る。",
+      "parameters": {
+        "loop": "organic poly-layer",
+        "source_vid": "WF34N4gJAKE"
+      },
+      "paired_ap": "AP-087",
+      "measured_from_video": {
+        "source_video_id": "WF34N4gJAKE",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 202.23,
+        "measured_bpm": 117.5,
+        "integrated_lufs": -11.4,
+        "lra_lu": 9.8,
+        "true_peak_dbtp": 0.9,
+        "crest_factor_db": 13.48,
+        "sub_to_mid_db": 14.9,
+        "spectral_centroid_hz": 1956.5,
+        "measured_dynamic_range_db": 14.45,
+        "measured_breather_pct": 43.0
+      },
+      "recommended_craft_params": {
+        "loop": "organic poly-layer"
+      }
+    },
+    {
+      "id": "MU-PRO-157",
+      "domain": "sound_design_synth",
+      "name": "点群ファッション映像・極細デジタルパルス＆無菌シンセテクスチャ（x4_mK9CebB4由来）",
+      "core_principle": "衣服点群の収束タイミングへ同期する高精細クリックと冷徹な正弦波倍音で未来感を作る。",
+      "parameters": {
+        "synth": "pure sine + micro click",
+        "source_vid": "x4_mK9CebB4"
+      },
+      "paired_ap": "AP-087",
+      "measured_from_video": {
+        "source_video_id": "x4_mK9CebB4",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 169.34,
+        "measured_bpm": 112.3,
+        "integrated_lufs": -21.3,
+        "lra_lu": 7.5,
+        "true_peak_dbtp": 0.1,
+        "crest_factor_db": 22.72,
+        "sub_to_mid_db": 10.5,
+        "spectral_centroid_hz": 1586.1,
+        "measured_dynamic_range_db": 6.41,
+        "measured_breather_pct": 51.0
+      },
+      "recommended_craft_params": {
+        "synth": "pure sine + micro click"
+      }
+    },
+    {
+      "id": "MU-PRO-158",
+      "domain": "sound_design_synth",
+      "name": "サンプル音片テスト配置×波形ゲージ連動グラニュラー音響（yu3YGphrBbI由来）",
+      "core_principle": "単発サンプル音片を徐々に規則的グリッドへ整列させ、音そのものが構造化される快感を描く。",
+      "parameters": {
+        "granular": "grid quantization",
+        "source_vid": "yu3YGphrBbI"
+      },
+      "paired_ap": "AP-087",
+      "measured_from_video": {
+        "source_video_id": "yu3YGphrBbI",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 276.89,
+        "measured_bpm": 112.3,
+        "integrated_lufs": -6.3,
+        "lra_lu": 3.3,
+        "true_peak_dbtp": 2.3,
+        "crest_factor_db": 9.05,
+        "sub_to_mid_db": 16.5,
+        "spectral_centroid_hz": 2137.6,
+        "measured_dynamic_range_db": 6.12,
+        "measured_breather_pct": 46.0
+      },
+      "recommended_craft_params": {
+        "granular": "grid quantization"
+      }
+    },
+    {
+      "id": "MU-PRO-159",
+      "domain": "mix_master_space",
+      "name": "施工触覚CM・工具＆素材フォーリー前面配置・超低域ダイナミクス（FN5yqNreuTU由来）",
+      "core_principle": "タイル糊や工具のリアルな摩擦音を最前面へ定位させ、実測-23 LUFS級の深い抑揚で没入させる。",
+      "parameters": {
+        "foley": "front center dry",
+        "source_vid": "FN5yqNreuTU"
+      },
+      "paired_ap": "AP-088",
+      "measured_from_video": {
+        "source_video_id": "FN5yqNreuTU",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 140.0,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -23.1,
+        "lra_lu": 8.3,
+        "true_peak_dbtp": -7.2,
+        "crest_factor_db": 18.8,
+        "sub_to_mid_db": 11.8,
+        "spectral_centroid_hz": 1797.6,
+        "measured_dynamic_range_db": 13.41,
+        "measured_breather_pct": 71.0
+      },
+      "recommended_craft_params": {
+        "foley": "front center dry"
+      }
+    },
+    {
+      "id": "MU-PRO-160",
+      "domain": "mix_master_space",
+      "name": "多面体膨張AV・漆黒静寂からワイドステレオ音場解放ミックス（4jaHcz3d85w由来）",
+      "core_principle": "冒頭の極小モノラル音像から多面体膨張と同時にワイドステレオ帯域へ広げ、視覚スケールと同期する。",
+      "parameters": {
+        "width": "mono to wide swell",
+        "source_vid": "4jaHcz3d85w"
+      },
+      "paired_ap": "AP-087",
+      "measured_from_video": {
+        "source_video_id": "4jaHcz3d85w",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 279.85,
+        "measured_bpm": 136.0,
+        "integrated_lufs": -9.3,
+        "lra_lu": 10.5,
+        "true_peak_dbtp": 0.9,
+        "crest_factor_db": 12.33,
+        "sub_to_mid_db": 8.0,
+        "spectral_centroid_hz": 839.5,
+        "measured_dynamic_range_db": 11.89,
+        "measured_breather_pct": 37.0
+      },
+      "recommended_craft_params": {
+        "width": "mono to wide swell"
+      }
     }
   ],
   "anti_patterns": [
@@ -3729,6 +4034,46 @@
       "title": "15秒アタックモーションでの拍ズレSE＆終端ぶつ切り",
       "symptom": "UI破裂やカット転換とSEが数フレームズレ、最後に音がギロチン切断されて安っぽくなる。",
       "fix": "破裂フレーム±0fへ鋭いトランジェントSEを同期し、末尾0.5秒は綺麗な減衰テールで締める。"
+    },
+    {
+      "id": "AP-086",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ワンカット映像向け楽曲での単調ループ放置＆転調不在",
+      "symptom": "3分以上ワンカットが続くのにセクション変化も音数抜きもなく、途中で視聴者が飽きる。",
+      "fix": "壁解放・空間転換のタイミングへ明確なブレイクと転調・楽器追加を同期配置する。"
+    },
+    {
+      "id": "AP-087",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "ジェネラティブAV音響での無計画ノイズ連打＆低域飽和",
+      "symptom": "クリックや粒状ノイズを常時鳴らし続けて低域と衝突させ、知性ではなく耳障りになる。",
+      "fix": "静寂ノイズフロアを深く取り、高域マイクロクリックと純粋サブベースを帯域完全分離する。"
+    },
+    {
+      "id": "AP-088",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "フォーリー主役CMでのBGM過大ミックスによる触覚音殺し",
+      "symptom": "工具音・紙音・施工音の心地よいASMR触覚を派手なBGMが完全にマスキングしてしまう。",
+      "fix": "触覚フォーリーをセンター手前へ据え、BGMは-18 LUFS以下で支える空間設計にする。"
+    },
+    {
+      "id": "AP-089",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ビバップ・ビッグバンド系OPでのブラス・コンガ位相濁り",
+      "symptom": "生管楽器とパーカッションのトランジェントが潰れてキレのない団子サウンドになる。",
+      "fix": "打楽器アタックをドライに立て、ブラス隊はパンニングと中低域整理で鋭い立ち上がりを保つ。"
+    },
+    {
+      "id": "AP-090",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "ヒップホップ・ミニマルビートでの過剰上モノ詰め込み",
+      "symptom": "808とタイトなピアノ反復が核なのにパッドやシンセを盛りすぎて空間の緊張感を殺す。",
+      "fix": "音数を3〜4要素へ極限削減し、1音ごとのクレストと無音ポケットで迫力を出す。"
     }
   ]
 }

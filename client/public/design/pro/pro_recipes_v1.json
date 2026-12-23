@@ -1,11 +1,11 @@
 {
-  "schema_version": "15.0",
+  "schema_version": "16.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T12:55:00+09:00",
+  "updated_at": "2026-12-23T15:30:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v15.0【Batch 6 映像280作品横断統合・Opus251＋実フレーム実測UI搭載】: 基礎26＋プロ160技法（DT-PRO-101〜160に実測/推奨厳格分離）＋アンチパターン186件＋実測195事例。",
+  "note": "v16.0【Batch 7 映像330作品横断統合・世界基準名作50本実測反映】: 基礎26＋プロ170技法（DT-PRO-101〜170に実測/推奨厳格分離）＋アンチパターン196件＋実測210事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -99,7 +99,8 @@
             "DT-PRO-138",
             "DT-PRO-147",
             "DT-PRO-158",
-            "DT-PRO-159"
+            "DT-PRO-159",
+            "DT-PRO-163"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -152,7 +153,8 @@
             "DT-PRO-131",
             "DT-PRO-149",
             "DT-PRO-150",
-            "DT-PRO-155"
+            "DT-PRO-155",
+            "DT-PRO-164"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -196,7 +198,9 @@
             "DT-PRO-108",
             "DT-PRO-136",
             "DT-PRO-141",
-            "DT-PRO-154"
+            "DT-PRO-154",
+            "DT-PRO-165",
+            "DT-PRO-168"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -236,7 +240,8 @@
             "DT-PRO-132",
             "DT-PRO-137",
             "DT-PRO-148",
-            "DT-PRO-152"
+            "DT-PRO-152",
+            "DT-PRO-169"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -294,7 +299,10 @@
             "DT-PRO-146",
             "DT-PRO-153",
             "DT-PRO-156",
-            "DT-PRO-157"
+            "DT-PRO-157",
+            "DT-PRO-161",
+            "DT-PRO-166",
+            "DT-PRO-170"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -337,7 +345,8 @@
             "DT-PRO-113",
             "DT-PRO-145",
             "DT-PRO-151",
-            "DT-PRO-160"
+            "DT-PRO-160",
+            "DT-PRO-162"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -368,7 +377,8 @@
             "DT-PRO-120",
             "DT-PRO-130",
             "DT-PRO-139",
-            "DT-PRO-140"
+            "DT-PRO-140",
+            "DT-PRO-167"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -387,7 +397,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 195
+      "total_cases": 210
     }
   },
   "pro_recipes": [
@@ -5628,6 +5638,413 @@
         "key_light": "backlight / ember rim",
         "black_floor": "<= 15 luma"
       }
+    },
+    {
+      "id": "DT-PRO-161",
+      "name": "放射万華鏡・ハニカム完全対称グリッド構図",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-187",
+      "evidence_cases": [
+        "PRO-VID-B7-01"
+      ],
+      "core_principle": "中央1点から放射状に反復するハニカム・鏡面グリッドを厳密な角度対称で組み、視覚の吸い込みと高級幾何美を両立する。",
+      "parameters": {
+        "symmetry": "radial / hex mirror",
+        "center_lock": "50%/50%"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "packaging_brand",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "gz9BRl7DVSM",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "01:07-01:30",
+        "extracted_at_sec": 78.5,
+        "frame_sha256_16": "2cbd7c556347575a",
+        "mean_luminance_0_255": 71.5,
+        "luma_contrast_stddev": 61.5,
+        "mean_saturation_pct": 45.6,
+        "dominant_hex_top3": [
+          "#060502",
+          "#3B2211",
+          "#675232"
+        ]
+      },
+      "recommended_craft_params": {
+        "symmetry": "radial / hex mirror",
+        "center_lock": "50%/50%"
+      }
+    },
+    {
+      "id": "DT-PRO-162",
+      "name": "手元実物フォーカス×設計図グリッド触覚マテリアル対比",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-188",
+      "evidence_cases": [
+        "PRO-VID-B7-02",
+        "PRO-VID-B7-03"
+      ],
+      "core_principle": "抽象アイコンではなく『人の手・工具・設計図・模型』の実在マテリアルを中央へ大きく据え、ブランドのものづくり信頼を瞬時に伝える。",
+      "parameters": {
+        "subject": "tactile physical craft",
+        "bg": "blueprint / clean bench"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "web_lp",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "5wEjV2ekSwE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "01:26-01:41",
+        "extracted_at_sec": 93.5,
+        "frame_sha256_16": "1d1a7fbb6a7b667b",
+        "mean_luminance_0_255": 192.8,
+        "luma_contrast_stddev": 34.4,
+        "mean_saturation_pct": 11.7,
+        "dominant_hex_top3": [
+          "#C7C1D0",
+          "#D3CFDF",
+          "#A78484"
+        ]
+      },
+      "recommended_craft_params": {
+        "subject": "tactile physical craft",
+        "bg": "blueprint / clean bench"
+      }
+    },
+    {
+      "id": "DT-PRO-163",
+      "name": "白黒点群・極細幾何ワイヤーの1点収束ファッション設計",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-189",
+      "evidence_cases": [
+        "PRO-VID-B7-04",
+        "PRO-VID-B7-05"
+      ],
+      "core_principle": "色数をモノトーン2色へ絞り、極細ワイヤーと点群密度の疎密だけで立体造形と知的な先進性を演出する。",
+      "parameters": {
+        "palette": "pure mono 2-tone",
+        "stroke": "0.5-1px hairlines"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic",
+        "ui_product"
+      ],
+      "measured_from_video": {
+        "source_video_id": "x4_mK9CebB4",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "01:24-01:45",
+        "extracted_at_sec": 94.5,
+        "frame_sha256_16": "341cd95c66c24a50",
+        "mean_luminance_0_255": 1.6,
+        "luma_contrast_stddev": 15.4,
+        "mean_saturation_pct": 0.1,
+        "dominant_hex_top3": [
+          "#000000",
+          "#292929",
+          "#000001"
+        ]
+      },
+      "recommended_craft_params": {
+        "palette": "pure mono 2-tone",
+        "stroke": "0.5-1px hairlines"
+      }
+    },
+    {
+      "id": "DT-PRO-164",
+      "name": "漆黒データグリッド×波形・％ゲージ精密AVインターフェース",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-190",
+      "evidence_cases": [
+        "PRO-VID-B7-06",
+        "PRO-VID-B7-07"
+      ],
+      "core_principle": "漆黒キャンバス上へ等幅数字のパーセントゲージと細線波形を等間隔グリッド配置し、装飾を排した機能美UIを構築する。",
+      "parameters": {
+        "numerals": "tabular-nums mono",
+        "grid": "strict modular"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "slide_deck",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "yu3YGphrBbI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:35",
+        "extracted_at_sec": 17.5,
+        "frame_sha256_16": "e6b20de037cc4a79",
+        "mean_luminance_0_255": 16.7,
+        "luma_contrast_stddev": 37.2,
+        "mean_saturation_pct": 28.7,
+        "dominant_hex_top3": [
+          "#000000",
+          "#714437",
+          "#250738"
+        ]
+      },
+      "recommended_craft_params": {
+        "numerals": "tabular-nums mono",
+        "grid": "strict modular"
+      }
+    },
+    {
+      "id": "DT-PRO-165",
+      "name": "真俯瞰対称・白パネル建築グリッド開放＆極端魚眼アイキャッチ",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-191",
+      "evidence_cases": [
+        "PRO-VID-B7-08",
+        "PRO-VID-B7-09"
+      ],
+      "core_principle": "通常の目線アングルを捨て、真俯瞰の幾何配置や白壁パネル建築グリッド・極端パースで0.3秒の異質アイキャッチを作る。",
+      "parameters": {
+        "camera": "top-down / wide fisheye",
+        "structure": "architectural grid"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "RlUb2F-zLxw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "03:49-04:36",
+        "extracted_at_sec": 252.5,
+        "frame_sha256_16": "4a495cc5ccde88b5",
+        "mean_luminance_0_255": 94.8,
+        "luma_contrast_stddev": 68.0,
+        "mean_saturation_pct": 12.0,
+        "dominant_hex_top3": [
+          "#191618",
+          "#BEB6B7",
+          "#7B7474"
+        ]
+      },
+      "recommended_craft_params": {
+        "camera": "top-down / wide fisheye",
+        "structure": "architectural grid"
+      }
+    },
+    {
+      "id": "DT-PRO-166",
+      "name": "実空間立体スタンド文字＆着衣キャンバス統合タイポグラフィ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-192",
+      "evidence_cases": [
+        "PRO-VID-B7-10",
+        "PRO-VID-B7-11"
+      ],
+      "core_principle": "文字を平面レイヤーに浮かせず、夜間空間の純白立体物や衣服の図案として環境光・パースと完全統合させる。",
+      "parameters": {
+        "integration": "env-lit 3D / garment",
+        "contrast": "high white-on-dark"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "youtube_thumbnail"
+      ],
+      "measured_from_video": {
+        "source_video_id": "vS6wzjpCvec",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:36-01:12",
+        "extracted_at_sec": 54.0,
+        "frame_sha256_16": "6489a1b6d35d2739",
+        "mean_luminance_0_255": 29.4,
+        "luma_contrast_stddev": 47.0,
+        "mean_saturation_pct": 51.9,
+        "dominant_hex_top3": [
+          "#000000",
+          "#0B1430",
+          "#496474"
+        ]
+      },
+      "recommended_craft_params": {
+        "integration": "env-lit 3D / garment",
+        "contrast": "high white-on-dark"
+      }
+    },
+    {
+      "id": "DT-PRO-167",
+      "name": "黄色罫線フレーム分割シルエット＆漆黒白縦書き1行コピー",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-193",
+      "evidence_cases": [
+        "PRO-VID-B7-12",
+        "PRO-VID-B7-13"
+      ],
+      "core_principle": "極細の黄色罫線で画面を厳格分割したシルエット構成、または完全漆黒上の白縦書き1行コピーで映画・名作OP級の緊張感を作る。",
+      "parameters": {
+        "divider": "sharp yellow hairline",
+        "vertical_copy": "1-line white on black"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "mitYwJ83TaE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:13",
+        "extracted_at_sec": 6.5,
+        "frame_sha256_16": "b44905ce4b8e3258",
+        "mean_luminance_0_255": 14.2,
+        "luma_contrast_stddev": 29.8,
+        "mean_saturation_pct": 20.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#1E5D8F",
+          "#0D273E"
+        ]
+      },
+      "recommended_craft_params": {
+        "divider": "sharp yellow hairline",
+        "vertical_copy": "1-line white on black"
+      }
+    },
+    {
+      "id": "DT-PRO-168",
+      "name": "極彩イエロー単色面×濃紺シルエット＆青黄2色スプリット構図",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-194",
+      "evidence_cases": [
+        "PRO-VID-B7-14"
+      ],
+      "core_principle": "鮮やかな単色イエロー面や青黄2色スプリットの上へ高コントラスト濃紺シルエット群像を配し、0.2秒の視認速度を極大化する。",
+      "parameters": {
+        "split": "yellow/navy + blue/yellow",
+        "title_weight": "900 black"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "210R0ozmLwg",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:25-00:38",
+        "extracted_at_sec": 31.5,
+        "frame_sha256_16": "3f7b7180f4a75198",
+        "mean_luminance_0_255": 155.4,
+        "luma_contrast_stddev": 81.9,
+        "mean_saturation_pct": 80.6,
+        "dominant_hex_top3": [
+          "#FBE000",
+          "#FCE100",
+          "#1A1611"
+        ]
+      },
+      "recommended_craft_params": {
+        "split": "yellow/navy + blue/yellow",
+        "title_weight": "900 black"
+      }
+    },
+    {
+      "id": "DT-PRO-169",
+      "name": "傾斜重力パース×衝撃静止フレーム・スポーツキャンペーン構図",
+      "category": "banner",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-195",
+      "evidence_cases": [
+        "PRO-VID-B7-15"
+      ],
+      "core_principle": "水平線を意図的に傾けた重力空間の中で衝突・跳躍の頂点フレームを切り出し、静止画バナーに圧倒的な運動エネルギーを宿す。",
+      "parameters": {
+        "horizon": "tilted dynamic",
+        "moment": "apex impact frame"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "bUs_mNTNwvE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:18-00:35",
+        "extracted_at_sec": 26.5,
+        "frame_sha256_16": "f99de851948e1775",
+        "mean_luminance_0_255": 25.9,
+        "luma_contrast_stddev": 23.7,
+        "mean_saturation_pct": 22.2,
+        "dominant_hex_top3": [
+          "#181714",
+          "#11100E",
+          "#070707"
+        ]
+      },
+      "recommended_craft_params": {
+        "horizon": "tilted dynamic",
+        "moment": "apex impact frame"
+      }
+    },
+    {
+      "id": "DT-PRO-170",
+      "name": "ネオン夜間高架＆回転楕円フィルム窓・二層奥行きフレーム設計",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+30〜40pt（Batch 7 世界基準名作50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-196",
+      "evidence_cases": [
+        "PRO-VID-B7-12",
+        "PRO-VID-B7-14"
+      ],
+      "core_principle": "フラットな背景模様の中央へ回転楕円窓やネオン夜間シルエットの二層奥行きを設け、視線誘導と余韻を設計する。",
+      "parameters": {
+        "window": "oval / neon depth layer",
+        "layers": "2 distinct planes"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "mitYwJ83TaE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:13",
+        "extracted_at_sec": 6.5,
+        "frame_sha256_16": "b44905ce4b8e3258",
+        "mean_luminance_0_255": 14.2,
+        "luma_contrast_stddev": 29.8,
+        "mean_saturation_pct": 20.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#1E5D8F",
+          "#0D273E"
+        ]
+      },
+      "recommended_craft_params": {
+        "window": "oval / neon depth layer",
+        "layers": "2 distinct planes"
+      }
     }
   ],
   "ai_anti_patterns": [
@@ -6876,6 +7293,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "光と闇のコントラストを消し、高級工芸品やアスリートの威厳が平坦化する。",
       "fix_recipe": "DT-PRO-160"
+    },
+    {
+      "id": "DAP-187",
+      "name": "中心軸がズレた歪み万華鏡＆要素詰め込みすぎの目眩パターン",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "対称角度と中心座標がズレており、美しい幾何ではなく酔うノイズ背景になってしまう。",
+      "fix_recipe": "DT-PRO-161"
+    },
+    {
+      "id": "DAP-188",
+      "name": "質感ゼロのツルツルCG素材だけで語る空虚なクラフト訴求",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "ものづくりや手触りが価値なのにプラスチック的なAI生成CGを使い信頼を失う。",
+      "fix_recipe": "DT-PRO-162"
+    },
+    {
+      "id": "DAP-189",
+      "name": "点群へ虹色グラデとぼかしグローを足した安物サイバー風",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "白黒点群の研ぎ澄まされた緊張感を蛍光グローで濁らせ、量産テンプレ臭が出る。",
+      "fix_recipe": "DT-PRO-163"
+    },
+    {
+      "id": "DAP-190",
+      "name": "プロポーショナル数字のガタつき＆不揃い枠のデータUI",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "等幅数値（tabular-nums）やグリッド基準を守らず、計器・データ表示が素人っぽく崩れる。",
+      "fix_recipe": "DT-PRO-164"
+    },
+    {
+      "id": "DAP-191",
+      "name": "毎回同じ正面バストアップ構図の量産サムネイル",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "俯瞰や建築グリッドの工夫がなく、タイムライン上で他の無数の動画に埋没する。",
+      "fix_recipe": "DT-PRO-165"
+    },
+    {
+      "id": "DAP-192",
+      "name": "実写の明暗・パースを完全無視した浮きテロップ貼り付け",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景の立体感と無関係に標準フォントをベタ置きし、安い合成チラシに見える。",
+      "fix_recipe": "DT-PRO-166"
+    },
+    {
+      "id": "DAP-193",
+      "name": "太すぎる枠線と複数書体混在の煩雑な分割レイアウト",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "罫線が主役より目立ち、縦書き・横書きも無秩序に混在して視線が迷子になる。",
+      "fix_recipe": "DT-PRO-167"
+    },
+    {
+      "id": "DAP-194",
+      "name": "背景4色以上＋縁取り3重文字の飽和ノイズサムネイル",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "2色スプリットの潔さを捨てて全色を高彩度で塗り、結果的に何も読めなくなる。",
+      "fix_recipe": "DT-PRO-168"
+    },
+    {
+      "id": "DAP-195",
+      "name": "動きの途中のブレた中途半端フレーム＋水平平板レイアウト",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "頂点インパクトの瞬間を外し、スポーツやアクションの迫力が完全に死ぬ。",
+      "fix_recipe": "DT-PRO-169"
+    },
+    {
+      "id": "DAP-196",
+      "name": "前景窓と背景のコントラスト差不足による平板つぶれ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "二層構造の明度差を作らず窓枠と奥絵が同化し、奥行き演出が機能しない。",
+      "fix_recipe": "DT-PRO-170"
     }
   ],
   "dissected_cases": [
@@ -16602,6 +17089,756 @@
         "color_light_surface": "主要3色 #0E1210 / #050601 / #030805（彩度 75.1%）の統制設計",
         "micro_craft_details": "映像該当シーン [00:18-00:30] 漆黒スタジオ×スタジアム逆光・群像疾走79秒アンセム映像（8シーン）",
         "why_ai_fails_to_reproduce": "AIは漆黒90%の余白勇気・不動フレーム維持・4色厳格制限・無ナレーションの品格を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-01",
+      "title": "モーションコントロール鏡面万華鏡＆ハニカム多面体ワンカットMV",
+      "url": "https://www.youtube.com/watch?v=gz9BRl7DVSM",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "2cbd7c556347575a",
+      "extracted_recipe_ids": [
+        "DT-PRO-161"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "gz9BRl7DVSM",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 71.5,
+        "luma_contrast_stddev": 61.5,
+        "mean_saturation_pct": 45.6,
+        "dominant_hex_top3": [
+          "#060502",
+          "#3B2211",
+          "#675232"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "01:07-01:30",
+        "scene_frame_sha256_16": "2cbd7c556347575a",
+        "scene_frame_luma_0_255": 71.5,
+        "scene_frame_contrast_stddev": 61.5,
+        "scene_frame_saturation_pct": 45.6,
+        "scene_frame_dominant_hex_top3": [
+          "#060502",
+          "#3B2211",
+          "#675232"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -8.4,
+        "audio_crest_db": 12.03
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "放射状円形万華鏡とハニカム多面体の完全対称グリッドが生む圧倒的光学ポスター構図",
+        "typography_architecture": "DT-PRO-161準拠の階層とコントラスト分離（主要色 #060502）",
+        "grid_and_tension": "実測輝度 71.5/255・コントラスト標準偏差 61.5（shot#3 @78.5s）",
+        "color_light_surface": "主要3色 #060502 / #3B2211 / #675232（彩度 45.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:07-01:30] モーションコントロール鏡面万華鏡＆ハニカム多面体ワンカットMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-02",
+      "title": "掌上ストップモーション連続変形・自動車ブランド126秒CM",
+      "url": "https://www.youtube.com/watch?v=5wEjV2ekSwE",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "1d1a7fbb6a7b667b",
+      "extracted_recipe_ids": [
+        "DT-PRO-162"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "5wEjV2ekSwE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 192.8,
+        "luma_contrast_stddev": 34.4,
+        "mean_saturation_pct": 11.7,
+        "dominant_hex_top3": [
+          "#C7C1D0",
+          "#D3CFDF",
+          "#A78484"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "01:26-01:41",
+        "scene_frame_sha256_16": "1d1a7fbb6a7b667b",
+        "scene_frame_luma_0_255": 192.8,
+        "scene_frame_contrast_stddev": 34.4,
+        "scene_frame_saturation_pct": 11.7,
+        "scene_frame_dominant_hex_top3": [
+          "#C7C1D0",
+          "#D3CFDF",
+          "#A78484"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -20.0,
+        "audio_crest_db": 17.16
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "手のひら中央フォーカス×実物模型連続変態で製品DNAを1カット伝達するブランド構図",
+        "typography_architecture": "DT-PRO-162準拠の階層とコントラスト分離（主要色 #C7C1D0）",
+        "grid_and_tension": "実測輝度 192.8/255・コントラスト標準偏差 34.4（shot#6 @93.5s）",
+        "color_light_surface": "主要3色 #C7C1D0 / #D3CFDF / #A78484（彩度 11.7%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:26-01:41] 掌上ストップモーション連続変形・自動車ブランド126秒CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-03",
+      "title": "設計図壁面×施工格闘・触覚マテリアル140秒ブランドCM",
+      "url": "https://www.youtube.com/watch?v=FN5yqNreuTU",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "bf2e0c495bd93735",
+      "extracted_recipe_ids": [
+        "DT-PRO-162"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "FN5yqNreuTU",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 17.6,
+        "luma_contrast_stddev": 31.1,
+        "mean_saturation_pct": 74.6,
+        "dominant_hex_top3": [
+          "#000505",
+          "#060909",
+          "#020605"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "01:29-01:47",
+        "scene_frame_sha256_16": "bf2e0c495bd93735",
+        "scene_frame_luma_0_255": 17.6,
+        "scene_frame_contrast_stddev": 31.1,
+        "scene_frame_saturation_pct": 74.6,
+        "scene_frame_dominant_hex_top3": [
+          "#000505",
+          "#060909",
+          "#020605"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -23.1,
+        "audio_crest_db": 18.8
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "設計図グリッド壁面×黒工具箱・タイル糊の実在触覚コントラスト設計",
+        "typography_architecture": "DT-PRO-162準拠の階層とコントラスト分離（主要色 #000505）",
+        "grid_and_tension": "実測輝度 17.6/255・コントラスト標準偏差 31.1（shot#6 @98.0s）",
+        "color_light_surface": "主要3色 #000505 / #060909 / #020605（彩度 74.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:29-01:47] 設計図壁面×施工格闘・触覚マテリアル140秒ブランドCM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-04",
+      "title": "点群・幾何線・14体衣服パターン収束ファッション映像",
+      "url": "https://www.youtube.com/watch?v=x4_mK9CebB4",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "341cd95c66c24a50",
+      "extracted_recipe_ids": [
+        "DT-PRO-163"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "x4_mK9CebB4",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 1.6,
+        "luma_contrast_stddev": 15.4,
+        "mean_saturation_pct": 0.1,
+        "dominant_hex_top3": [
+          "#000000",
+          "#292929",
+          "#000001"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "01:24-01:45",
+        "scene_frame_sha256_16": "341cd95c66c24a50",
+        "scene_frame_luma_0_255": 1.6,
+        "scene_frame_contrast_stddev": 15.4,
+        "scene_frame_saturation_pct": 0.1,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#292929",
+          "#000001"
+        ],
+        "audio_measured_bpm": 112.3,
+        "audio_integrated_lufs": -21.3,
+        "audio_crest_db": 22.72
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "白黒点群・極細幾何線による衣服構造の抽象化と1点収束ミニマルファッション設計",
+        "typography_architecture": "DT-PRO-163準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 1.6/255・コントラスト標準偏差 15.4（shot#5 @94.5s）",
+        "color_light_surface": "主要3色 #000000 / #292929 / #000001（彩度 0.1%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:24-01:45] 点群・幾何線・14体衣服パターン収束ファッション映像（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-05",
+      "title": "漆黒スマホ極小画面→光の多面体膨張ジェネラティブ映像",
+      "url": "https://www.youtube.com/watch?v=4jaHcz3d85w",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "1ab3a133e87ce6d1",
+      "extracted_recipe_ids": [
+        "DT-PRO-163"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "4jaHcz3d85w",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 4.6,
+        "luma_contrast_stddev": 27.5,
+        "mean_saturation_pct": 2.7,
+        "dominant_hex_top3": [
+          "#000000",
+          "#D9B76B",
+          "#5E373B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:35",
+        "scene_frame_sha256_16": "1ab3a133e87ce6d1",
+        "scene_frame_luma_0_255": 4.6,
+        "scene_frame_contrast_stddev": 27.5,
+        "scene_frame_saturation_pct": 2.7,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#D9B76B",
+          "#5E373B"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -9.3,
+        "audio_crest_db": 12.33
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漆黒空間上の極小フレームから光の多面体へ幾何膨張するスケール対比UI構図",
+        "typography_architecture": "DT-PRO-163準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 4.6/255・コントラスト標準偏差 27.5（shot#1 @17.5s）",
+        "color_light_surface": "主要3色 #000000 / #D9B76B / #5E373B（彩度 2.7%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:35] 漆黒スマホ極小画面→光の多面体膨張ジェネラティブ映像（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-06",
+      "title": "漆黒空間サンプル音片×波形・パーセントゲージ幾何AV作品",
+      "url": "https://www.youtube.com/watch?v=yu3YGphrBbI",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "e6b20de037cc4a79",
+      "extracted_recipe_ids": [
+        "DT-PRO-164"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "yu3YGphrBbI",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 16.7,
+        "luma_contrast_stddev": 37.2,
+        "mean_saturation_pct": 28.7,
+        "dominant_hex_top3": [
+          "#000000",
+          "#714437",
+          "#250738"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:35",
+        "scene_frame_sha256_16": "e6b20de037cc4a79",
+        "scene_frame_luma_0_255": 16.7,
+        "scene_frame_contrast_stddev": 37.2,
+        "scene_frame_saturation_pct": 28.7,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#714437",
+          "#250738"
+        ],
+        "audio_measured_bpm": 112.3,
+        "audio_integrated_lufs": -6.3,
+        "audio_crest_db": 9.05
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漆黒背景×サンプル音片グリッド＋極小波形＆パーセントゲージ精密データ設計",
+        "typography_architecture": "DT-PRO-164準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 16.7/255・コントラスト標準偏差 37.2（shot#1 @17.5s）",
+        "color_light_surface": "主要3色 #000000 / #714437 / #250738（彩度 28.7%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:35] 漆黒空間サンプル音片×波形・パーセントゲージ幾何AV作品（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-07",
+      "title": "ヴィンテージ額縁崩壊×反復分身＆鏡像空間アニメーションMV",
+      "url": "https://www.youtube.com/watch?v=WF34N4gJAKE",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "d00410875789b829",
+      "extracted_recipe_ids": [
+        "DT-PRO-164"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "WF34N4gJAKE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 94.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 103.9,
+        "luma_contrast_stddev": 51.4,
+        "mean_saturation_pct": 14.3,
+        "dominant_hex_top3": [
+          "#5C5255",
+          "#2F282B",
+          "#837575"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:25-00:50",
+        "scene_frame_sha256_16": "d00410875789b829",
+        "scene_frame_luma_0_255": 103.9,
+        "scene_frame_contrast_stddev": 51.4,
+        "scene_frame_saturation_pct": 14.3,
+        "scene_frame_dominant_hex_top3": [
+          "#5C5255",
+          "#2F282B",
+          "#837575"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -11.4,
+        "audio_crest_db": 13.48
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ヴィンテージ額縁の解体×反復シルエットが奥行きを作るシュールコラージュ設計",
+        "typography_architecture": "DT-PRO-164準拠の階層とコントラスト分離（主要色 #5C5255）",
+        "grid_and_tension": "実測輝度 103.9/255・コントラスト標準偏差 51.4（shot#2 @37.5s）",
+        "color_light_surface": "主要3色 #5C5255 / #2F282B / #837575（彩度 14.3%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:25-00:50] ヴィンテージ額縁崩壊×反復分身＆鏡像空間アニメーションMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-08",
+      "title": "4部屋俯瞰セット×白パネル壁解放ワンカット追従MV",
+      "url": "https://www.youtube.com/watch?v=RlUb2F-zLxw",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "4a495cc5ccde88b5",
+      "extracted_recipe_ids": [
+        "DT-PRO-165"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "RlUb2F-zLxw",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 94.8,
+        "luma_contrast_stddev": 68.0,
+        "mean_saturation_pct": 12.0,
+        "dominant_hex_top3": [
+          "#191618",
+          "#BEB6B7",
+          "#7B7474"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "03:49-04:36",
+        "scene_frame_sha256_16": "4a495cc5ccde88b5",
+        "scene_frame_luma_0_255": 94.8,
+        "scene_frame_contrast_stddev": 68.0,
+        "scene_frame_saturation_pct": 12.0,
+        "scene_frame_dominant_hex_top3": [
+          "#191618",
+          "#BEB6B7",
+          "#7B7474"
+        ],
+        "audio_measured_bpm": 86.1,
+        "audio_integrated_lufs": -7.1,
+        "audio_crest_db": 12.03
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "白パネル壁の建築グリッド解放と明快な空間余白バランスが生む爽快レイアウト",
+        "typography_architecture": "DT-PRO-165準拠の階層とコントラスト分離（主要色 #191618）",
+        "grid_and_tension": "実測輝度 94.8/255・コントラスト標準偏差 68.0（shot#6 @252.5s）",
+        "color_light_surface": "主要3色 #191618 / #BEB6B7 / #7B7474（彩度 12.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [03:49-04:36] 4部屋俯瞰セット×白パネル壁解放ワンカット追従MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-09",
+      "title": "黒装束俯瞰×360度リトルプラネット・ハイコントラスト映像",
+      "url": "https://www.youtube.com/watch?v=tvTRZJ-4EyI",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "dd58bcd063c6b7ad",
+      "extracted_recipe_ids": [
+        "DT-PRO-165"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "tvTRZJ-4EyI",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 67.0,
+        "luma_contrast_stddev": 49.8,
+        "mean_saturation_pct": 33.9,
+        "dominant_hex_top3": [
+          "#3A4C4F",
+          "#0C1619",
+          "#808B87"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:20-00:44",
+        "scene_frame_sha256_16": "dd58bcd063c6b7ad",
+        "scene_frame_luma_0_255": 67.0,
+        "scene_frame_contrast_stddev": 49.8,
+        "scene_frame_saturation_pct": 33.9,
+        "scene_frame_dominant_hex_top3": [
+          "#3A4C4F",
+          "#0C1619",
+          "#808B87"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -10.4,
+        "audio_crest_db": 11.14
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "スモーク逆光シルエット〜真俯瞰・360度空間転換による0.2秒アイコン構図",
+        "typography_architecture": "DT-PRO-165準拠の階層とコントラスト分離（主要色 #3A4C4F）",
+        "grid_and_tension": "実測輝度 67.0/255・コントラスト標準偏差 49.8（shot#2 @32.0s）",
+        "color_light_surface": "主要3色 #3A4C4F / #0C1619 / #808B87（彩度 33.9%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:20-00:44] 黒装束俯瞰×360度リトルプラネット・ハイコントラスト映像（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-10",
+      "title": "実物立体スタンド歌詞×夜間ワンカット連続歩行タイポMV",
+      "url": "https://www.youtube.com/watch?v=vS6wzjpCvec",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "6489a1b6d35d2739",
+      "extracted_recipe_ids": [
+        "DT-PRO-166"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "vS6wzjpCvec",
+        "calibrated_rank": "A+",
+        "calibrated_score": 99.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 29.4,
+        "luma_contrast_stddev": 47.0,
+        "mean_saturation_pct": 51.9,
+        "dominant_hex_top3": [
+          "#000000",
+          "#0B1430",
+          "#496474"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:36-01:12",
+        "scene_frame_sha256_16": "6489a1b6d35d2739",
+        "scene_frame_luma_0_255": 29.4,
+        "scene_frame_contrast_stddev": 47.0,
+        "scene_frame_saturation_pct": 51.9,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#0B1430",
+          "#496474"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -5.8,
+        "audio_crest_db": 10.66
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "夜間実写空間へ純白立体スタンド文字を物理配置する環境統合タイポグラフィ",
+        "typography_architecture": "DT-PRO-166準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 29.4/255・コントラスト標準偏差 47.0（shot#2 @54.0s）",
+        "color_light_surface": "主要3色 #000000 / #0B1430 / #496474（彩度 51.9%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:36-01:12] 実物立体スタンド歌詞×夜間ワンカット連続歩行タイポMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-11",
+      "title": "着衣Tシャツ同期アニメーション×3D文字タイポグラフィMV",
+      "url": "https://www.youtube.com/watch?v=sy1dYFGkPUE",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "ef0d2e9c58ee43ea",
+      "extracted_recipe_ids": [
+        "DT-PRO-166"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "sy1dYFGkPUE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 50.0,
+        "luma_contrast_stddev": 64.5,
+        "mean_saturation_pct": 9.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#95988F",
+          "#050506"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "02:18-02:40",
+        "scene_frame_sha256_16": "ef0d2e9c58ee43ea",
+        "scene_frame_luma_0_255": 50.0,
+        "scene_frame_contrast_stddev": 64.5,
+        "scene_frame_saturation_pct": 9.4,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#95988F",
+          "#050506"
+        ],
+        "audio_measured_bpm": 112.3,
+        "audio_integrated_lufs": -8.1,
+        "audio_crest_db": 13.6
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "着用Tシャツ全面を動くグラフィックキャンバスへ変換するアパレル統合タイポ設計",
+        "typography_architecture": "DT-PRO-166準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 50.0/255・コントラスト標準偏差 64.5（shot#7 @149.0s）",
+        "color_light_surface": "主要3色 #000000 / #95988F / #050506（彩度 9.4%）の統制設計",
+        "micro_craft_details": "映像該当シーン [02:18-02:40] 着衣Tシャツ同期アニメーション×3D文字タイポグラフィMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-12",
+      "title": "白文字タイプ導入×黄色罫線分割・極彩シルエット名作OP",
+      "url": "https://www.youtube.com/watch?v=mitYwJ83TaE",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "b44905ce4b8e3258",
+      "extracted_recipe_ids": [
+        "DT-PRO-167"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "mitYwJ83TaE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 14.2,
+        "luma_contrast_stddev": 29.8,
+        "mean_saturation_pct": 20.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#1E5D8F",
+          "#0D273E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:13",
+        "scene_frame_sha256_16": "b44905ce4b8e3258",
+        "scene_frame_luma_0_255": 14.2,
+        "scene_frame_contrast_stddev": 29.8,
+        "scene_frame_saturation_pct": 20.4,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#1E5D8F",
+          "#0D273E"
+        ],
+        "audio_measured_bpm": 92.3,
+        "audio_integrated_lufs": -17.1,
+        "audio_crest_db": 16.68
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "鋭利な黄色罫線フレーム分割×ビビッド単色シルエット・タイプ文字の黄金比OP設計",
+        "typography_architecture": "DT-PRO-167準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 14.2/255・コントラスト標準偏差 29.8（shot#1 @6.5s）",
+        "color_light_surface": "主要3色 #000000 / #1E5D8F / #0D273E（彩度 20.4%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:13] 白文字タイプ導入×黄色罫線分割・極彩シルエット名作OP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-13",
+      "title": "スマホ縦画面×漆黒縦書きコピー対比120秒受験応援CM",
+      "url": "https://www.youtube.com/watch?v=cTt2PB60VaA",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "9b1b5a877ca82241",
+      "extracted_recipe_ids": [
+        "DT-PRO-167"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "cTt2PB60VaA",
+        "calibrated_rank": "A+",
+        "calibrated_score": 95.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 0.8,
+        "luma_contrast_stddev": 12.3,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#000000",
+          "#444444",
+          "#787878"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "01:38-01:50",
+        "scene_frame_sha256_16": "9b1b5a877ca82241",
+        "scene_frame_luma_0_255": 0.8,
+        "scene_frame_contrast_stddev": 12.3,
+        "scene_frame_saturation_pct": 0.0,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#444444",
+          "#787878"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -19.0,
+        "audio_crest_db": 16.69
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漆黒キャンバス×白縦書き1行コピーと冷光実写の強烈な明暗対比ストーリー設計",
+        "typography_architecture": "DT-PRO-167準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 0.8/255・コントラスト標準偏差 12.3（shot#7 @104.0s）",
+        "color_light_surface": "主要3色 #000000 / #444444 / #787878（彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:38-01:50] スマホ縦画面×漆黒縦書きコピー対比120秒受験応援CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-14",
+      "title": "極彩色集合×青黄スプリット高速ビート同期90秒アニメOP",
+      "url": "https://www.youtube.com/watch?v=210R0ozmLwg",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "3f7b7180f4a75198",
+      "extracted_recipe_ids": [
+        "DT-PRO-168"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "210R0ozmLwg",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 155.4,
+        "luma_contrast_stddev": 81.9,
+        "mean_saturation_pct": 80.6,
+        "dominant_hex_top3": [
+          "#FBE000",
+          "#FCE100",
+          "#1A1611"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:25-00:38",
+        "scene_frame_sha256_16": "3f7b7180f4a75198",
+        "scene_frame_luma_0_255": 155.4,
+        "scene_frame_contrast_stddev": 81.9,
+        "scene_frame_saturation_pct": 80.6,
+        "scene_frame_dominant_hex_top3": [
+          "#FBE000",
+          "#FCE100",
+          "#1A1611"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -7.4,
+        "audio_crest_db": 9.25
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "極彩イエロー単色面×濃紺シルエット群像＆青黄スプリットで一瞬で視線を奪う構図",
+        "typography_architecture": "DT-PRO-168準拠の階層とコントラスト分離（主要色 #FBE000）",
+        "grid_and_tension": "実測輝度 155.4/255・コントラスト標準偏差 81.9（shot#3 @31.5s）",
+        "color_light_surface": "主要3色 #FBE000 / #FCE100 / #1A1611（彩度 80.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:25-00:38] 極彩色集合×青黄スプリット高速ビート同期90秒アニメOP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B7-15",
+      "title": "重力演出×車椅子ラグビー激突・スポーツ大会140秒TV-CM",
+      "url": "https://www.youtube.com/watch?v=bUs_mNTNwvE",
+      "source_gallery": "iketeru-eizou DB (Batch 7 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "f99de851948e1775",
+      "extracted_recipe_ids": [
+        "DT-PRO-169"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "bUs_mNTNwvE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 96.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 25.9,
+        "luma_contrast_stddev": 23.7,
+        "mean_saturation_pct": 22.2,
+        "dominant_hex_top3": [
+          "#181714",
+          "#11100E",
+          "#070707"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:18-00:35",
+        "scene_frame_sha256_16": "f99de851948e1775",
+        "scene_frame_luma_0_255": 25.9,
+        "scene_frame_contrast_stddev": 23.7,
+        "scene_frame_saturation_pct": 22.2,
+        "scene_frame_dominant_hex_top3": [
+          "#181714",
+          "#11100E",
+          "#070707"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -12.9,
+        "audio_crest_db": 15.84
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "重力傾き空間と衝突アクションの瞬間静止が力強さを刻むスポーツキャンペーン構図",
+        "typography_architecture": "DT-PRO-169準拠の階層とコントラスト分離（主要色 #181714）",
+        "grid_and_tension": "実測輝度 25.9/255・コントラスト標準偏差 23.7（shot#2 @26.5s）",
+        "color_light_surface": "主要3色 #181714 / #11100E / #070707（彩度 22.2%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:18-00:35] 重力演出×車椅子ラグビー激突・スポーツ大会140秒TV-CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
       }
     }
   ],
