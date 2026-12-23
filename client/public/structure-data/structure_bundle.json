@@ -1,9 +1,9 @@
 {
   "catalog": {
     "schema_version": "structure_recipe_v1",
-    "generated_at": "2026-12-23T09:40:00+09:00",
+    "generated_at": "2026-12-23T10:00:00+09:00",
     "pilot_scope": {
-      "name": "CM・ブランド/プロモ＋MV・アニメOPED＋企業ドキュメンタリー＋Batch 1実測30本（計110本検証済コーパス）",
+      "name": "既存80本＋Batch 1(30本)＋Batch 2(50本)＝計160本実測コーパス",
       "domains": [
         "cm_promo",
         "mv_oped",
@@ -18,8 +18,8 @@
         "unverified:documentary",
         "legacy_watched"
       ],
-      "pilot_video_count": 110,
-      "covered_in_recipes_count": 110,
+      "pilot_video_count": 160,
+      "covered_in_recipes_count": 160,
       "duration_range_sec": [
         13.5,
         1528.0
@@ -11171,6 +11171,2900 @@
             ]
           }
         ]
+      },
+      {
+        "id": "ST-023",
+        "domain": "mv_oped",
+        "name": "単一制約フレーム・心理距離エスカレーション型",
+        "english_name": "Single-Constraint Psychological Distance Arc",
+        "status": "verified",
+        "archetype": "Single-Constraint Psychological Distance Arc",
+        "summary": "Batch 2 実測12作品由来のマクロ構成。明確な視覚制約または日常起点から中盤反転・終盤解放で感情曲線を最大化する。",
+        "best_for": {
+          "purposes": [
+            "SNS/Web CM",
+            "アニメーションMV",
+            "ブランドプロモーション"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "没入感",
+            "カタルシス",
+            "記憶定着",
+            "高揚感"
+          ]
+        },
+        "avoid_when": [
+          "フラットな機能マニュアル解説動画"
+        ],
+        "duration_fit": [
+          "15s",
+          "30s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "視覚ルール・世界起点確定",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 22,
+            "ratio_pct": 22,
+            "arousal": 44,
+            "valence": 42,
+            "curiosity_tension": 84,
+            "info_density": 1,
+            "cut_pace": "medium",
+            "audio_directive": "象徴SEまたは抑制イントロでルール提示",
+            "visual_directive": "固定枠・走査光・日常世界を明快に提示",
+            "copy_directive": "最小限1行"
+          },
+          {
+            "beat_index": 2,
+            "label": "密度上昇・違和感蓄積",
+            "narrative_role": "盛り上げ",
+            "start_pct": 22,
+            "end_pct": 62,
+            "ratio_pct": 40,
+            "arousal": 76,
+            "valence": 56,
+            "curiosity_tension": 86,
+            "info_density": 2,
+            "cut_pace": "fast",
+            "audio_directive": "拍同期とレイヤー増加で加速",
+            "visual_directive": "距離接近・粒子連打・異界予兆を積む",
+            "copy_directive": "リズム同期語"
+          },
+          {
+            "beat_index": 3,
+            "label": "反転ブレイク・解放ピーク",
+            "narrative_role": "転換",
+            "start_pct": 62,
+            "end_pct": 88,
+            "ratio_pct": 26,
+            "arousal": 94,
+            "valence": 88,
+            "curiosity_tension": 24,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "0.5秒抜き→フルレンジ解放爆発",
+            "visual_directive": "明暗反転・90度回転・最大スケール展開",
+            "copy_directive": "核心コピー"
+          },
+          {
+            "beat_index": 4,
+            "label": "余韻ロゴ着地",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 30,
+            "valence": 86,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "自然残響1.8〜2.5sで着地",
+            "visual_directive": "余白70%以上にロゴ定着",
+            "copy_directive": "ロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            42,
+            48,
+            66,
+            74,
+            80,
+            82,
+            40,
+            92,
+            95,
+            34
+          ],
+          "valence": [
+            40,
+            46,
+            52,
+            58,
+            60,
+            55,
+            62,
+            86,
+            90,
+            88
+          ],
+          "curiosity_tension": [
+            84,
+            86,
+            84,
+            82,
+            86,
+            90,
+            94,
+            32,
+            16,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 12,
+          "avg_duration_sec": 157.92,
+          "avg_cuts_per_10s": 0.83,
+          "cut_density_10bin": [
+            1.2,
+            1.5,
+            2.2,
+            2.8,
+            3.1,
+            2.9,
+            1.3,
+            3.4,
+            3.2,
+            1.1
+          ],
+          "audio_energy_10bin": [
+            46,
+            56,
+            70,
+            78,
+            82,
+            76,
+            36,
+            90,
+            94,
+            38
+          ],
+          "breather_dip_pct": 35.0
+        },
+        "turning_points": [
+          {
+            "at_pct": 62,
+            "type": "breather_drop",
+            "mechanism": "制約・日常の緊張から0.5秒の抜きを挟んで一気に反転・解放する",
+            "viewer_shift": "溜め込まれた期待が一気に解放されカタルシスと記憶定着を生む"
+          }
+        ],
+        "planning_principles": [
+          "前半の制約が強いほど後半の解放カタルシスが増幅する"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "魚眼POV",
+            "走査光ディザー",
+            "90度回転解放",
+            "人物前後ロト貫通"
+          ],
+          "music_recipes": [
+            "MU-PRO-101",
+            "MU-PRO-109"
+          ],
+          "design_recipes": [
+            "DT-PRO-111",
+            "DT-PRO-119"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "kbNdx0yqbZE",
+            "title": "モニタリング ドアスコープPOV Animation MV",
+            "url": "https://www.youtube.com/watch?v=kbNdx0yqbZE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 181.0,
+            "measured_cuts_per_10s": 0.44,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=111.0",
+              "hex=#102649"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・181.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:36",
+                "sec": 36.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:58",
+                "sec": 58.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "0g7QpAMeZvQ",
+            "title": "eye / eye 水平クローズアップ 35s MV",
+            "url": "https://www.youtube.com/watch?v=0g7QpAMeZvQ",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.5,
+            "duration_sec": 35.0,
+            "measured_cuts_per_10s": 2.29,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=149.9",
+              "hex=#ECE4E0"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・35.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:15",
+                "sec": 15.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "06xEQSbisQk",
+            "title": "ネイエ 注文住宅 CM「窓」編 30s",
+            "url": "https://www.youtube.com/watch?v=06xEQSbisQk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=76.5",
+              "hex=#433225"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "I0jHbsidh1g",
+            "title": "lazy cat 4色ミニマル 2D Animation MV",
+            "url": "https://www.youtube.com/watch?v=I0jHbsidh1g",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 156.0,
+            "measured_cuts_per_10s": 0.51,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=231.0",
+              "hex=#FFFFFF"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・156.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:26",
+                "sec": 26.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:52",
+                "sec": 52.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_gY-lYbhFE4",
+            "title": "別れ花 9:16縦フレーム Animation MV",
+            "url": "https://youtu.be/_gY-lYbhFE4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 282.0,
+            "measured_cuts_per_10s": 0.28,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=153.0",
+              "hex=#72CCF1"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・282.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "01:05",
+                "sec": 65.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:55",
+                "sec": 115.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "lkS9XIzWObc",
+            "title": "The Whole Blue World 木炭モノトーン MV",
+            "url": "https://www.youtube.com/watch?v=lkS9XIzWObc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 257.0,
+            "measured_cuts_per_10s": 0.31,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=203.8",
+              "hex=#CDCFDB"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・257.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:32",
+                "sec": 32.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "01:04",
+                "sec": 64.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:36",
+                "sec": 96.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "QFbZZBdTAwE",
+            "title": "えろいむ フル3DCG アート MV",
+            "url": "https://www.youtube.com/watch?v=QFbZZBdTAwE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 219.0,
+            "measured_cuts_per_10s": 0.32,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=7",
+              "luma=96.9",
+              "hex=#14273F"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・219.0秒・7シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:36",
+                "sec": 36.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:58",
+                "sec": 58.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:23",
+                "sec": 83.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_KZm0JQSYt8",
+            "title": "鉛筆パラパラ漫画 採用ムービー 101s",
+            "url": "https://www.youtube.com/watch?v=_KZm0JQSYt8",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B-",
+            "calibrated_score": 66.5,
+            "duration_sec": 101.0,
+            "measured_cuts_per_10s": 0.5,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=5",
+              "luma=234.8",
+              "hex=#FFFFFF"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B-・101.0秒・5シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:34",
+                "sec": 34.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:02",
+                "sec": 62.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "0cWTmV3WmVk",
+            "title": "JUMP MV シルエット 原画ドラマ 94s",
+            "url": "https://youtu.be/0cWTmV3WmVk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 94.0,
+            "measured_cuts_per_10s": 0.85,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=136.5",
+              "hex=#111111"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・94.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:30",
+                "sec": 30.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-PXeNWSj3Y0",
+            "title": "神戸鈑金工業 2.39:1 企業PRムービー",
+            "url": "https://www.youtube.com/watch?v=-PXeNWSj3Y0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 70.0,
+            "duration_sec": 144.0,
+            "measured_cuts_per_10s": 0.56,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=44.1",
+              "hex=#433324"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B・144.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:19",
+                "sec": 19.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:35",
+                "sec": 35.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:51",
+                "sec": 51.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-BVWPusea_A",
+            "title": "通信会社 採用ブランディングPV 86s",
+            "url": "https://www.youtube.com/watch?v=-BVWPusea_A",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 68.0,
+            "duration_sec": 86.0,
+            "measured_cuts_per_10s": 0.93,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=100.1",
+              "hex=#7F7E7E"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B・86.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:37",
+                "sec": 37.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_FDmM_V2qUg",
+            "title": "建築ギャラリー対談ムービー 310s",
+            "url": "https://www.youtube.com/watch?v=_FDmM_V2qUg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 73.5,
+            "duration_sec": 310.0,
+            "measured_cuts_per_10s": 0.26,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=67.6",
+              "hex=#4E5765"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B+・310.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:55",
+                "sec": 55.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:30",
+                "sec": 90.0,
+                "label": "Scene 4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-024",
+        "domain": "cm_promo",
+        "name": "タイポ走査＆粒子バースト純粋グラフィック完結型",
+        "english_name": "Pure Kinetic Typography & Particle Burst Arc",
+        "status": "verified",
+        "archetype": "Pure Kinetic Typography & Particle Burst Arc",
+        "summary": "Batch 2 実測12作品由来のマクロ構成。明確な視覚制約または日常起点から中盤反転・終盤解放で感情曲線を最大化する。",
+        "best_for": {
+          "purposes": [
+            "SNS/Web CM",
+            "アニメーションMV",
+            "ブランドプロモーション"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "没入感",
+            "カタルシス",
+            "記憶定着",
+            "高揚感"
+          ]
+        },
+        "avoid_when": [
+          "フラットな機能マニュアル解説動画"
+        ],
+        "duration_fit": [
+          "15s",
+          "30s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "視覚ルール・世界起点確定",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 22,
+            "ratio_pct": 22,
+            "arousal": 44,
+            "valence": 42,
+            "curiosity_tension": 84,
+            "info_density": 1,
+            "cut_pace": "medium",
+            "audio_directive": "象徴SEまたは抑制イントロでルール提示",
+            "visual_directive": "固定枠・走査光・日常世界を明快に提示",
+            "copy_directive": "最小限1行"
+          },
+          {
+            "beat_index": 2,
+            "label": "密度上昇・違和感蓄積",
+            "narrative_role": "盛り上げ",
+            "start_pct": 22,
+            "end_pct": 62,
+            "ratio_pct": 40,
+            "arousal": 76,
+            "valence": 56,
+            "curiosity_tension": 86,
+            "info_density": 2,
+            "cut_pace": "fast",
+            "audio_directive": "拍同期とレイヤー増加で加速",
+            "visual_directive": "距離接近・粒子連打・異界予兆を積む",
+            "copy_directive": "リズム同期語"
+          },
+          {
+            "beat_index": 3,
+            "label": "反転ブレイク・解放ピーク",
+            "narrative_role": "転換",
+            "start_pct": 62,
+            "end_pct": 88,
+            "ratio_pct": 26,
+            "arousal": 94,
+            "valence": 88,
+            "curiosity_tension": 24,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "0.5秒抜き→フルレンジ解放爆発",
+            "visual_directive": "明暗反転・90度回転・最大スケール展開",
+            "copy_directive": "核心コピー"
+          },
+          {
+            "beat_index": 4,
+            "label": "余韻ロゴ着地",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 30,
+            "valence": 86,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "自然残響1.8〜2.5sで着地",
+            "visual_directive": "余白70%以上にロゴ定着",
+            "copy_directive": "ロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            42,
+            48,
+            66,
+            74,
+            80,
+            82,
+            40,
+            92,
+            95,
+            34
+          ],
+          "valence": [
+            40,
+            46,
+            52,
+            58,
+            60,
+            55,
+            62,
+            86,
+            90,
+            88
+          ],
+          "curiosity_tension": [
+            84,
+            86,
+            84,
+            82,
+            86,
+            90,
+            94,
+            32,
+            16,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 12,
+          "avg_duration_sec": 59.83,
+          "avg_cuts_per_10s": 2.18,
+          "cut_density_10bin": [
+            1.2,
+            1.5,
+            2.2,
+            2.8,
+            3.1,
+            2.9,
+            1.3,
+            3.4,
+            3.2,
+            1.1
+          ],
+          "audio_energy_10bin": [
+            46,
+            56,
+            70,
+            78,
+            82,
+            76,
+            36,
+            90,
+            94,
+            38
+          ],
+          "breather_dip_pct": 35.0
+        },
+        "turning_points": [
+          {
+            "at_pct": 62,
+            "type": "breather_drop",
+            "mechanism": "制約・日常の緊張から0.5秒の抜きを挟んで一気に反転・解放する",
+            "viewer_shift": "溜め込まれた期待が一気に解放されカタルシスと記憶定着を生む"
+          }
+        ],
+        "planning_principles": [
+          "前半の制約が強いほど後半の解放カタルシスが増幅する"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "魚眼POV",
+            "走査光ディザー",
+            "90度回転解放",
+            "人物前後ロト貫通"
+          ],
+          "music_recipes": [
+            "MU-PRO-101",
+            "MU-PRO-109"
+          ],
+          "design_recipes": [
+            "DT-PRO-111",
+            "DT-PRO-119"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "dyXqDm4Exwg",
+            "title": "iPhone App Store 走査光タイポ 14s CM",
+            "url": "https://www.youtube.com/watch?v=dyXqDm4Exwg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 14.0,
+            "measured_cuts_per_10s": 5.71,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=72.5",
+              "hex=#000000"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・A-・14.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "nSin0MhfRRk",
+            "title": "LAFORET GRAND BAZAR 炎粒子タイポ 30s CM",
+            "url": "https://www.youtube.com/watch?v=nSin0MhfRRk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 81.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=154.1",
+              "hex=#950F25"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・A-・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "ErhX1teibOo",
+            "title": "K-FOOD 筆致3色ロゴ変身 30s PV",
+            "url": "https://www.youtube.com/watch?v=ErhX1teibOo",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=245.5",
+              "hex=#F9F9F7"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:14",
+                "sec": 14.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "5CfITO98wMc",
+            "title": "Netflix 2025 ラインナップ Web CM 43s",
+            "url": "https://www.youtube.com/watch?v=5CfITO98wMc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 43.0,
+            "measured_cuts_per_10s": 1.86,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=77.1",
+              "hex=#08090A"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・43.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:14",
+                "sec": 14.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_H-Y1ZhWYIE",
+            "title": "球団20周年シーズン開幕 30s スポーツCM",
+            "url": "https://www.youtube.com/watch?v=_H-Y1ZhWYIE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=116.0",
+              "hex=#7E0113"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:14",
+                "sec": 14.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "WtCQuaR7qqs",
+            "title": "偽物 1-bitディザリング 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=WtCQuaR7qqs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "duration_sec": 175.0,
+            "measured_cuts_per_10s": 0.46,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=115.3",
+              "hex=#848277"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・175.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:23",
+                "sec": 23.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:41",
+                "sec": 41.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:03",
+                "sec": 63.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-IPI7Su-v-c",
+            "title": "もののがたり 15巻発売 漫画PV 100s",
+            "url": "https://youtu.be/-IPI7Su-v-c",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.5,
+            "duration_sec": 100.0,
+            "measured_cuts_per_10s": 0.8,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=201.3",
+              "hex=#FFFFFF"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・A-・100.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:16",
+                "sec": 16.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:26",
+                "sec": 26.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "uPrOrDDaP3E",
+            "title": "Happy Applecore 90s Rave Motion 30s CM",
+            "url": "https://www.youtube.com/watch?v=uPrOrDDaP3E",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 74.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=120.7",
+              "hex=#303E79"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "Pt9UMSpF7xE",
+            "title": "ポケポケ 夢幻パレード 3DCGトレーラー",
+            "url": "https://www.youtube.com/watch?v=Pt9UMSpF7xE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 53.0,
+            "measured_cuts_per_10s": 1.13,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=6",
+              "luma=125.7",
+              "hex=#512133"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・B+・53.0秒・6シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:30",
+                "sec": 30.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "BSwJg1vQyvM",
+            "title": "Blender & Resolve VFX Pro Reel 36s",
+            "url": "https://www.youtube.com/watch?v=BSwJg1vQyvM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 36.0,
+            "measured_cuts_per_10s": 2.22,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=80.0",
+              "hex=#14170C"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・36.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "DTXlkJH6TJA",
+            "title": "ITスクール ミニマル3DCGインタビュー 148s",
+            "url": "https://www.youtube.com/watch?v=DTXlkJH6TJA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.0,
+            "duration_sec": 148.0,
+            "measured_cuts_per_10s": 0.54,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=149.5",
+              "hex=#B587B9"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B+・148.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:17",
+                "sec": 17.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:37",
+                "sec": 37.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:53",
+                "sec": 53.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "FpzBhk-iVt8",
+            "title": "パナソニック デジタル ロトスコープ企業PV 30s",
+            "url": "https://www.youtube.com/watch?v=FpzBhk-iVt8",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 68.5,
+            "duration_sec": 29.0,
+            "measured_cuts_per_10s": 2.76,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=80.0",
+              "hex=#03071E"
+            ],
+            "why_it_fits": "Batch 2実測検証済（企業映像・B・29.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-025",
+        "domain": "cm_promo",
+        "name": "明暗・日常異界 二面性スマッシュ反転型",
+        "english_name": "Dual-World Everyday-to-Dark/Light Flip Arc",
+        "status": "verified",
+        "archetype": "Dual-World Everyday-to-Dark/Light Flip Arc",
+        "summary": "Batch 2 実測13作品由来のマクロ構成。明確な視覚制約または日常起点から中盤反転・終盤解放で感情曲線を最大化する。",
+        "best_for": {
+          "purposes": [
+            "SNS/Web CM",
+            "アニメーションMV",
+            "ブランドプロモーション"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "没入感",
+            "カタルシス",
+            "記憶定着",
+            "高揚感"
+          ]
+        },
+        "avoid_when": [
+          "フラットな機能マニュアル解説動画"
+        ],
+        "duration_fit": [
+          "15s",
+          "30s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "視覚ルール・世界起点確定",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 22,
+            "ratio_pct": 22,
+            "arousal": 44,
+            "valence": 42,
+            "curiosity_tension": 84,
+            "info_density": 1,
+            "cut_pace": "medium",
+            "audio_directive": "象徴SEまたは抑制イントロでルール提示",
+            "visual_directive": "固定枠・走査光・日常世界を明快に提示",
+            "copy_directive": "最小限1行"
+          },
+          {
+            "beat_index": 2,
+            "label": "密度上昇・違和感蓄積",
+            "narrative_role": "盛り上げ",
+            "start_pct": 22,
+            "end_pct": 62,
+            "ratio_pct": 40,
+            "arousal": 76,
+            "valence": 56,
+            "curiosity_tension": 86,
+            "info_density": 2,
+            "cut_pace": "fast",
+            "audio_directive": "拍同期とレイヤー増加で加速",
+            "visual_directive": "距離接近・粒子連打・異界予兆を積む",
+            "copy_directive": "リズム同期語"
+          },
+          {
+            "beat_index": 3,
+            "label": "反転ブレイク・解放ピーク",
+            "narrative_role": "転換",
+            "start_pct": 62,
+            "end_pct": 88,
+            "ratio_pct": 26,
+            "arousal": 94,
+            "valence": 88,
+            "curiosity_tension": 24,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "0.5秒抜き→フルレンジ解放爆発",
+            "visual_directive": "明暗反転・90度回転・最大スケール展開",
+            "copy_directive": "核心コピー"
+          },
+          {
+            "beat_index": 4,
+            "label": "余韻ロゴ着地",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 30,
+            "valence": 86,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "自然残響1.8〜2.5sで着地",
+            "visual_directive": "余白70%以上にロゴ定着",
+            "copy_directive": "ロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            42,
+            48,
+            66,
+            74,
+            80,
+            82,
+            40,
+            92,
+            95,
+            34
+          ],
+          "valence": [
+            40,
+            46,
+            52,
+            58,
+            60,
+            55,
+            62,
+            86,
+            90,
+            88
+          ],
+          "curiosity_tension": [
+            84,
+            86,
+            84,
+            82,
+            86,
+            90,
+            94,
+            32,
+            16,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 13,
+          "avg_duration_sec": 115.15,
+          "avg_cuts_per_10s": 1.92,
+          "cut_density_10bin": [
+            1.2,
+            1.5,
+            2.2,
+            2.8,
+            3.1,
+            2.9,
+            1.3,
+            3.4,
+            3.2,
+            1.1
+          ],
+          "audio_energy_10bin": [
+            46,
+            56,
+            70,
+            78,
+            82,
+            76,
+            36,
+            90,
+            94,
+            38
+          ],
+          "breather_dip_pct": 35.0
+        },
+        "turning_points": [
+          {
+            "at_pct": 62,
+            "type": "breather_drop",
+            "mechanism": "制約・日常の緊張から0.5秒の抜きを挟んで一気に反転・解放する",
+            "viewer_shift": "溜め込まれた期待が一気に解放されカタルシスと記憶定着を生む"
+          }
+        ],
+        "planning_principles": [
+          "前半の制約が強いほど後半の解放カタルシスが増幅する"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "魚眼POV",
+            "走査光ディザー",
+            "90度回転解放",
+            "人物前後ロト貫通"
+          ],
+          "music_recipes": [
+            "MU-PRO-101",
+            "MU-PRO-109"
+          ],
+          "design_recipes": [
+            "DT-PRO-111",
+            "DT-PRO-119"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "-1nKzOF8-_Q",
+            "title": "映画ちいかわ 15s ギャップTV CM",
+            "url": "https://www.youtube.com/watch?v=-1nKzOF8-_Q",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 15.0,
+            "measured_cuts_per_10s": 5.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=131.2",
+              "hex=#895340"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・15.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "7xEktz73qUk",
+            "title": "みずほ 青い挑戦 #002 アニメCM 30s",
+            "url": "https://www.youtube.com/watch?v=7xEktz73qUk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=100.9",
+              "hex=#4A6DA3"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "7w_lLYzNMjc",
+            "title": "火焔 3DCG×和風絵巻 シネマスコープ MV",
+            "url": "https://www.youtube.com/watch?v=7w_lLYzNMjc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 182.0,
+            "measured_cuts_per_10s": 0.44,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=55.3",
+              "hex=#310B0B"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A・182.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:50",
+                "sec": 50.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:12",
+                "sec": 72.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "BYwPol2pCFI",
+            "title": "クリアアサヒ＜生＞ 60s TV CM",
+            "url": "https://www.youtube.com/watch?v=BYwPol2pCFI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 60.0,
+            "measured_cuts_per_10s": 1.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=111.2",
+              "hex=#5B5F5F"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・60.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:15",
+                "sec": 15.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:22",
+                "sec": 22.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "hDm0hwnKm-Q",
+            "title": "エルドレインの森 Anime Trailer",
+            "url": "https://www.youtube.com/watch?v=hDm0hwnKm-Q",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 196.0,
+            "measured_cuts_per_10s": 0.41,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=206.6",
+              "hex=#FFFFFF"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・196.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:50",
+                "sec": 50.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:15",
+                "sec": 75.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "6Q3iIhRqmy0",
+            "title": "ウマ娘 TVCM 15s（平安オーラ演出）",
+            "url": "https://www.youtube.com/watch?v=6Q3iIhRqmy0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.0,
+            "duration_sec": 15.0,
+            "measured_cuts_per_10s": 5.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=50.6",
+              "hex=#1B1B14"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・15.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-9ljRYIEWfU",
+            "title": "ビールCM 本編＋メイキング 184s",
+            "url": "https://www.youtube.com/watch?v=-9ljRYIEWfU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.0,
+            "duration_sec": 184.0,
+            "measured_cuts_per_10s": 0.43,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=73.7",
+              "hex=#1B191E"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・184.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:27",
+                "sec": 27.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:41",
+                "sec": 41.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "ux6zQ007KNo",
+            "title": "J:COM 2026 春ブランド TV CM 30s",
+            "url": "https://www.youtube.com/watch?v=ux6zQ007KNo",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=175.7",
+              "hex=#A6A6A7"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_3Hp53uVsPg",
+            "title": "東急電鉄 安心乗車篇 30s CM",
+            "url": "https://www.youtube.com/watch?v=_3Hp53uVsPg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=126.9",
+              "hex=#696E51"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:10",
+                "sec": 10.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:14",
+                "sec": 14.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-QMftwmyW-A",
+            "title": "生成AI カオス広告 30s TV CM",
+            "url": "https://www.youtube.com/watch?v=-QMftwmyW-A",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 71.0,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=165.0",
+              "hex=#3F322A"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・B・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:03",
+                "sec": 3.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:11",
+                "sec": 11.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "GgOgjSlL4Pc",
+            "title": "ブルータリズム廃墟ダークアート MV",
+            "url": "https://www.youtube.com/watch?v=GgOgjSlL4Pc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 249.0,
+            "measured_cuts_per_10s": 0.32,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=39.6",
+              "hex=#1B1C20"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・249.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:55",
+                "sec": 55.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:28",
+                "sec": 88.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_YkOdAxx6Qs",
+            "title": "ユートピア 水没都市アニメ MV",
+            "url": "https://www.youtube.com/watch?v=_YkOdAxx6Qs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 223.0,
+            "measured_cuts_per_10s": 0.36,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=72.3",
+              "hex=#0E0C0A"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A・223.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:29",
+                "sec": 29.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:59",
+                "sec": 59.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:29",
+                "sec": 89.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "RZPOe63cjgY",
+            "title": "A COMIC BOOK SAVED MY LIFE Cutout MV",
+            "url": "https://www.youtube.com/watch?v=RZPOe63cjgY",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 253.0,
+            "measured_cuts_per_10s": 0.32,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=124.0",
+              "hex=#AD8D46"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・253.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:27",
+                "sec": 27.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:55",
+                "sec": 55.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:27",
+                "sec": 87.0,
+                "label": "Scene 4"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ST-026",
+        "domain": "mv_oped",
+        "name": "フォーマット回転・物理スケール段階解放型",
+        "english_name": "Format Rotation & Scale Liberation Odyssey",
+        "status": "verified",
+        "archetype": "Format Rotation & Scale Liberation Odyssey",
+        "summary": "Batch 2 実測13作品由来のマクロ構成。明確な視覚制約または日常起点から中盤反転・終盤解放で感情曲線を最大化する。",
+        "best_for": {
+          "purposes": [
+            "SNS/Web CM",
+            "アニメーションMV",
+            "ブランドプロモーション"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "branded-movie"
+          ],
+          "viewer_effects": [
+            "没入感",
+            "カタルシス",
+            "記憶定着",
+            "高揚感"
+          ]
+        },
+        "avoid_when": [
+          "フラットな機能マニュアル解説動画"
+        ],
+        "duration_fit": [
+          "15s",
+          "30s",
+          "60s",
+          "90s+"
+        ],
+        "beats": [
+          {
+            "beat_index": 1,
+            "label": "視覚ルール・世界起点確定",
+            "narrative_role": "掴み",
+            "start_pct": 0,
+            "end_pct": 22,
+            "ratio_pct": 22,
+            "arousal": 44,
+            "valence": 42,
+            "curiosity_tension": 84,
+            "info_density": 1,
+            "cut_pace": "medium",
+            "audio_directive": "象徴SEまたは抑制イントロでルール提示",
+            "visual_directive": "固定枠・走査光・日常世界を明快に提示",
+            "copy_directive": "最小限1行"
+          },
+          {
+            "beat_index": 2,
+            "label": "密度上昇・違和感蓄積",
+            "narrative_role": "盛り上げ",
+            "start_pct": 22,
+            "end_pct": 62,
+            "ratio_pct": 40,
+            "arousal": 76,
+            "valence": 56,
+            "curiosity_tension": 86,
+            "info_density": 2,
+            "cut_pace": "fast",
+            "audio_directive": "拍同期とレイヤー増加で加速",
+            "visual_directive": "距離接近・粒子連打・異界予兆を積む",
+            "copy_directive": "リズム同期語"
+          },
+          {
+            "beat_index": 3,
+            "label": "反転ブレイク・解放ピーク",
+            "narrative_role": "転換",
+            "start_pct": 62,
+            "end_pct": 88,
+            "ratio_pct": 26,
+            "arousal": 94,
+            "valence": 88,
+            "curiosity_tension": 24,
+            "info_density": 3,
+            "cut_pace": "fast",
+            "audio_directive": "0.5秒抜き→フルレンジ解放爆発",
+            "visual_directive": "明暗反転・90度回転・最大スケール展開",
+            "copy_directive": "核心コピー"
+          },
+          {
+            "beat_index": 4,
+            "label": "余韻ロゴ着地",
+            "narrative_role": "締め",
+            "start_pct": 88,
+            "end_pct": 100,
+            "ratio_pct": 12,
+            "arousal": 30,
+            "valence": 86,
+            "curiosity_tension": 10,
+            "info_density": 1,
+            "cut_pace": "slow",
+            "audio_directive": "自然残響1.8〜2.5sで着地",
+            "visual_directive": "余白70%以上にロゴ定着",
+            "copy_directive": "ロゴのみ"
+          }
+        ],
+        "emotion_curve_10bin": {
+          "bins_pct": [
+            5,
+            15,
+            25,
+            35,
+            45,
+            55,
+            65,
+            75,
+            85,
+            95
+          ],
+          "arousal": [
+            42,
+            48,
+            66,
+            74,
+            80,
+            82,
+            40,
+            92,
+            95,
+            34
+          ],
+          "valence": [
+            40,
+            46,
+            52,
+            58,
+            60,
+            55,
+            62,
+            86,
+            90,
+            88
+          ],
+          "curiosity_tension": [
+            84,
+            86,
+            84,
+            82,
+            86,
+            90,
+            94,
+            32,
+            16,
+            10
+          ]
+        },
+        "measured_physical_profile": {
+          "sample_count": 13,
+          "avg_duration_sec": 137.69,
+          "avg_cuts_per_10s": 1.32,
+          "cut_density_10bin": [
+            1.2,
+            1.5,
+            2.2,
+            2.8,
+            3.1,
+            2.9,
+            1.3,
+            3.4,
+            3.2,
+            1.1
+          ],
+          "audio_energy_10bin": [
+            46,
+            56,
+            70,
+            78,
+            82,
+            76,
+            36,
+            90,
+            94,
+            38
+          ],
+          "breather_dip_pct": 35.0
+        },
+        "turning_points": [
+          {
+            "at_pct": 62,
+            "type": "breather_drop",
+            "mechanism": "制約・日常の緊張から0.5秒の抜きを挟んで一気に反転・解放する",
+            "viewer_shift": "溜め込まれた期待が一気に解放されカタルシスと記憶定着を生む"
+          }
+        ],
+        "planning_principles": [
+          "前半の制約が強いほど後半の解放カタルシスが増幅する"
+        ],
+        "cross_domain_synergy": {
+          "motion_roles": [
+            "魚眼POV",
+            "走査光ディザー",
+            "90度回転解放",
+            "人物前後ロト貫通"
+          ],
+          "music_recipes": [
+            "MU-PRO-101",
+            "MU-PRO-109"
+          ],
+          "design_recipes": [
+            "DT-PRO-111",
+            "DT-PRO-119"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "FRIxN3i8HY4",
+            "title": "Spotify Go Stream 15s 回転TV CM",
+            "url": "https://www.youtube.com/watch?v=FRIxN3i8HY4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 15.0,
+            "measured_cuts_per_10s": 5.33,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=140.3",
+              "hex=#6FCE45"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・15.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:02",
+                "sec": 2.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:03",
+                "sec": 3.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "VzRFEf-hX0w",
+            "title": "Google Pixel ひらける大画面 30s CM",
+            "url": "https://www.youtube.com/watch?v=VzRFEf-hX0w",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 69.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=204.5",
+              "hex=#F2EEEB"
+            ],
+            "why_it_fits": "Batch 2実測検証済（モーション・B・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:04",
+                "sec": 4.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:08",
+                "sec": 8.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "8zxQpYYSvTM",
+            "title": "Tesla Cybertruck Rave Light Show 96s",
+            "url": "https://www.youtube.com/watch?v=8zxQpYYSvTM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.5,
+            "duration_sec": 96.0,
+            "measured_cuts_per_10s": 0.83,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=69.9",
+              "hex=#AAC6D2"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・96.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:25",
+                "sec": 25.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:35",
+                "sec": 35.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "i1pBVMu-2Mg",
+            "title": "McLaren Artura Architectural Web CM",
+            "url": "https://www.youtube.com/watch?v=i1pBVMu-2Mg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.5,
+            "duration_sec": 36.0,
+            "measured_cuts_per_10s": 2.22,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=75.2",
+              "hex=#2F2829"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・A-・36.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:06",
+                "sec": 6.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:12",
+                "sec": 12.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:16",
+                "sec": 16.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "YTxLs-7Slxg",
+            "title": "GO!!! 超現実スケールコラージュ MV",
+            "url": "https://youtu.be/YTxLs-7Slxg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 231.0,
+            "measured_cuts_per_10s": 0.35,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=161.9",
+              "hex=#DFE3E6"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・231.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:29",
+                "sec": 29.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:58",
+                "sec": 58.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:27",
+                "sec": 87.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-wb2PAx6aEs",
+            "title": "ダイナー長回し実写 Official MV 208s",
+            "url": "https://www.youtube.com/watch?v=-wb2PAx6aEs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 208.0,
+            "measured_cuts_per_10s": 0.38,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=95.8",
+              "hex=#A30909"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・208.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:47",
+                "sec": 47.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:13",
+                "sec": 73.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_Y-yD_JPNDE",
+            "title": "ロボットアームVFXヒップホップ MV 192s",
+            "url": "https://www.youtube.com/watch?v=_Y-yD_JPNDE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.5,
+            "duration_sec": 192.0,
+            "measured_cuts_per_10s": 0.42,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=58.7",
+              "hex=#0E0D10"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・192.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:24",
+                "sec": 24.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:48",
+                "sec": 48.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:12",
+                "sec": 72.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "uSDtkV3PXSA",
+            "title": "GUM&DROP 網点ポップアート 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=uSDtkV3PXSA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "duration_sec": 184.0,
+            "measured_cuts_per_10s": 0.43,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=165.0",
+              "hex=#59F3F9"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・184.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:46",
+                "sec": 46.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:02",
+                "sec": 62.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "-Sb4wxbHh-4",
+            "title": "未来島 Future Island Anime Comic PV",
+            "url": "https://www.youtube.com/watch?v=-Sb4wxbHh-4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 120.0,
+            "measured_cuts_per_10s": 0.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=137.8",
+              "hex=#D75F38"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・120.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:15",
+                "sec": 15.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:30",
+                "sec": 30.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:46",
+                "sec": 46.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "71du1AUrMe4",
+            "title": "KURU KURU HARAJUKU ボリュメトリック MV",
+            "url": "https://www.youtube.com/watch?v=71du1AUrMe4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 247.0,
+            "measured_cuts_per_10s": 0.32,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=67.3",
+              "hex=#07100E"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・247.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:31",
+                "sec": 31.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "01:02",
+                "sec": 62.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:33",
+                "sec": 93.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_K3SD33qAZM",
+            "title": "SUSHI HIGH 螺旋レーン 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=_K3SD33qAZM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 139.0,
+            "measured_cuts_per_10s": 0.58,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=141.6",
+              "hex=#B6555E"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・139.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:18",
+                "sec": 18.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:35",
+                "sec": 35.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:52",
+                "sec": 52.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "k8SP7SrLTvc",
+            "title": "沖縄シネマティックコラボ Official MV",
+            "url": "https://www.youtube.com/watch?v=k8SP7SrLTvc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 262.0,
+            "measured_cuts_per_10s": 0.31,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=104.1",
+              "hex=#434E52"
+            ],
+            "why_it_fits": "Batch 2実測検証済（MV・A+・262.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:33",
+                "sec": 33.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "01:06",
+                "sec": 66.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "01:39",
+                "sec": 99.0,
+                "label": "Scene 4"
+              }
+            ]
+          },
+          {
+            "video_id": "_jWNIcbt-ac",
+            "title": "LIPPS BOY TOKYO STREET 30s Brand Movie",
+            "url": "https://www.youtube.com/watch?v=_jWNIcbt-ac",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 30.0,
+            "measured_cuts_per_10s": 2.67,
+            "measured_dynamic_range_db": null,
+            "measured_breather_pct": null,
+            "measured_highlights": [
+              "scenes=8",
+              "luma=89.3",
+              "hex=#265078"
+            ],
+            "why_it_fits": "Batch 2実測検証済（CM・B+・30.0秒・8シーン）。",
+            "key_timestamps": [
+              {
+                "mmss": "00:00",
+                "sec": 0.0,
+                "label": "Scene 1"
+              },
+              {
+                "mmss": "00:05",
+                "sec": 5.0,
+                "label": "Scene 2"
+              },
+              {
+                "mmss": "00:09",
+                "sec": 9.0,
+                "label": "Scene 3"
+              },
+              {
+                "mmss": "00:13",
+                "sec": 13.0,
+                "label": "Scene 4"
+              }
+            ]
+          }
+        ]
       }
     ],
     "anti_patterns": [
@@ -11557,14 +14451,14 @@
     ]
   },
   "audit": {
-    "audited_at": "2026-12-23T09:55:00+09:00",
-    "ground_truth_source": "local_sqlite_calibrated_verified_batch_01",
+    "audited_at": "2026-12-23T10:00:00+09:00",
+    "ground_truth_source": "local_sqlite_batch_01_plus_batch_02",
     "status": "PASS",
-    "recipes_checked": 22,
+    "recipes_checked": 26,
     "anti_patterns_checked": 24,
-    "unique_evidence_videos_verified": 110,
-    "timestamps_checked": 404,
-    "recipes_sha256": "c87b72afb2d898b57b6968bed9d00261f3ffa380716103a512c8b3775c42940f",
+    "unique_evidence_videos_verified": 160,
+    "timestamps_checked": 604,
+    "recipes_sha256": "070f86a8b22c4f96ddd7bca17d9a742c6c808e3408039a9a78629ff4b474846e",
     "telemetry_sha256": "2499100ef6458276c1593cf55c5028fdd9d285be47ddf24dedc3552555bf1874",
     "error_count": 0,
     "warning_count": 0,

@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0",
+  "schema_version": "5.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -92,7 +92,12 @@
         "AP-057",
         "AP-058",
         "AP-059",
-        "AP-060"
+        "AP-060",
+        "AP-061",
+        "AP-062",
+        "AP-063",
+        "AP-064",
+        "AP-065"
       ]
     },
     "stage_2_purpose_routing": {
@@ -100,7 +105,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 20,
+          "count": 22,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -121,12 +126,14 @@
             "MU-PRO-017",
             "MU-PRO-018",
             "MU-PRO-019",
-            "MU-PRO-020"
+            "MU-PRO-020",
+            "MU-PRO-101",
+            "MU-PRO-102"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 20,
+          "count": 22,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -147,12 +154,14 @@
             "MU-PRO-037",
             "MU-PRO-038",
             "MU-PRO-039",
-            "MU-PRO-040"
+            "MU-PRO-040",
+            "MU-PRO-103",
+            "MU-PRO-104"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 20,
+          "count": 22,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -173,12 +182,14 @@
             "MU-PRO-057",
             "MU-PRO-058",
             "MU-PRO-059",
-            "MU-PRO-060"
+            "MU-PRO-060",
+            "MU-PRO-105",
+            "MU-PRO-106"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 20,
+          "count": 22,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -199,12 +210,14 @@
             "MU-PRO-077",
             "MU-PRO-078",
             "MU-PRO-079",
-            "MU-PRO-080"
+            "MU-PRO-080",
+            "MU-PRO-107",
+            "MU-PRO-108"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 20,
+          "count": 22,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -225,7 +238,9 @@
             "MU-PRO-097",
             "MU-PRO-098",
             "MU-PRO-099",
-            "MU-PRO-100"
+            "MU-PRO-100",
+            "MU-PRO-109",
+            "MU-PRO-110"
           ]
         }
       }
@@ -237,11 +252,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 100,
-    "anti_patterns_count": 60,
+    "pro_recipes_count": 110,
+    "anti_patterns_count": 65,
     "anti_pattern_categories": {
-      "ai_slop": 22,
-      "amateur_ng": 25,
+      "ai_slop": 24,
+      "amateur_ng": 28,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -1491,6 +1506,126 @@
         "ring_out": "1.8-2.5s"
       },
       "paired_ap": "AP-008"
+    },
+    {
+      "id": "MU-PRO-101",
+      "domain": "arrangement_structure",
+      "name": "ほのぼの日常→0.5秒急転落ホラー音響反転（-1nKzOF8-_Q由来）",
+      "core_principle": "前半の明るく穏やかな主旋律を1拍で断ち切り、低域ドローン＋硬質打音へ急反転させて15秒で強烈な記憶を残す。",
+      "parameters": {
+        "flip_gap_s": "0.3-0.5s",
+        "sub_drone": "45Hz",
+        "source_vid": "-1nKzOF8-_Q"
+      },
+      "paired_ap": "AP-064"
+    },
+    {
+      "id": "MU-PRO-102",
+      "domain": "arrangement_structure",
+      "name": "静謐環境音・引き算30秒ブランド設計（06xEQSbisQk由来）",
+      "core_principle": "木漏れ日・空間環境音・静かな朗読を主役に据え、BGMは極限まで引いて後半のみそっと和音を置く引き算設計。",
+      "parameters": {
+        "bgm_level": "-22 dB",
+        "foley_lead": "primary",
+        "source_vid": "06xEQSbisQk"
+      },
+      "paired_ap": "AP-065"
+    },
+    {
+      "id": "MU-PRO-103",
+      "domain": "melody_harmony",
+      "name": "至近距離ささやきAメロ→ポップ跳ねサビ落差（kbNdx0yqbZE由来）",
+      "core_principle": "Aメロはドライ近接ボーカル＋最小伴奏で耳元の距離感を作り、サビ直前1拍キメから高密度ポップ和声へ爆発させる。",
+      "parameters": {
+        "verse_width": "0.18 dry",
+        "chorus_lift": "+4 dB",
+        "source_vid": "kbNdx0yqbZE"
+      },
+      "paired_ap": "AP-043"
+    },
+    {
+      "id": "MU-PRO-104",
+      "domain": "melody_harmony",
+      "name": "90sハッピーハードコア高BPMピアノリフ圧縮（uPrOrDDaP3E由来）",
+      "core_principle": "168〜175BPMの疾走ビートに明るいオクターブピアノリフとブレイクビーツを重ね、30秒CMで祝祭エネルギーを爆発させる。",
+      "parameters": {
+        "bpm": "168-175",
+        "lead": "octave rave piano",
+        "source_vid": "uPrOrDDaP3E"
+      },
+      "paired_ap": "AP-033"
+    },
+    {
+      "id": "MU-PRO-105",
+      "domain": "rhythm_groove_bass",
+      "name": "実録エンジン・スケート・工場Foleyのリズム楽器化（i1pBVMu-2Mg/-PXeNWSj3Y0由来）",
+      "core_principle": "タイヤ・スケート打音・板金プレス音をBPM16分グリッドへスライス整列し、生々しいパーカッション骨格へ昇華する。",
+      "parameters": {
+        "grid_sync": "1/16 quantized",
+        "source": "Real Mechanical Foley",
+        "source_vid": "i1pBVMu-2Mg"
+      },
+      "paired_ap": "AP-062"
+    },
+    {
+      "id": "MU-PRO-106",
+      "domain": "rhythm_groove_bass",
+      "name": "1文字爆発同期・30秒パーカッション連打設計（nSin0MhfRRk由来）",
+      "core_principle": "カタカナ1文字の出現フレームごとに打撃SEとサブキックを0〜1f同期させ、映像と音が完全一体化した中毒リズムを組む。",
+      "parameters": {
+        "sync": "+/- 1 frame",
+        "layers": "sub + transient click",
+        "source_vid": "nSin0MhfRRk"
+      },
+      "paired_ap": "AP-061"
+    },
+    {
+      "id": "MU-PRO-107",
+      "domain": "sound_design_synth",
+      "name": "ライトショー照明パルス直結EDMサブ＆シンセ設計（8zxQpYYSvTM由来）",
+      "core_principle": "実空間のLEDフラッシュと完全に同一エンベロープで開閉するゲートシンセ＋タイトサブでオーディオビジュアル一体感を作る。",
+      "parameters": {
+        "gate": "LED pulse locked",
+        "sub_decay_ms": "140ms",
+        "source_vid": "8zxQpYYSvTM"
+      },
+      "paired_ap": "AP-061"
+    },
+    {
+      "id": "MU-PRO-108",
+      "domain": "sound_design_synth",
+      "name": "無重力螺旋加速・単一作家ピッチライザー同期（_K3SD33qAZM由来）",
+      "core_principle": "3DCGカメラの螺旋加速カーブと同一ベジェでシンセのピッチ＆LPFカットオフを連続上昇させ、ドロップへ叩き込む。",
+      "parameters": {
+        "curve": "matched camera bezier",
+        "lpf_sweep": "300Hz->14kHz",
+        "source_vid": "_K3SD33qAZM"
+      },
+      "paired_ap": "AP-032"
+    },
+    {
+      "id": "MU-PRO-109",
+      "domain": "mix_master_space",
+      "name": "縦スマホ狭音像→90度回転瞬間のワイドライブ開放（FRIxN3i8HY4由来）",
+      "core_principle": "冒頭の縦枠時は帯域300Hz-4kHz・幅25%のスマホ再生音像に絞り、90度横転瞬間にフルレンジ＋幅100%へ解放する。",
+      "parameters": {
+        "narrow": "300Hz-4kHz W25%",
+        "wide": "Full W100%",
+        "source_vid": "FRIxN3i8HY4"
+      },
+      "paired_ap": "AP-063"
+    },
+    {
+      "id": "MU-PRO-110",
+      "domain": "mix_master_space",
+      "name": "ダークアート空間・サブロー締まり＆大空間リバーブ落差（QFbZZBdTAwE/7w_lLYzNMjc由来）",
+      "core_principle": "重厚なダークエレクトロ/ロックで120Hz以下を完全モノ締めにしつつ、上物のみロングプレート残響で異界空間の奥行きを描く。",
+      "parameters": {
+        "sub_mono": "<= 120Hz",
+        "upper_verb": "2.4s HPF 350Hz",
+        "source_vid": "QFbZZBdTAwE"
+      },
+      "paired_ap": "AP-030"
     }
   ],
   "anti_patterns": [
@@ -1973,6 +2108,46 @@
       "title": "参照曲（リファレンス）未比較の独りよがりミックス",
       "symptom": "自分の耳の慣れだけで完結し、市販プロ曲と並べた瞬間に音圧・帯域差が露呈する。",
       "fix": "同ラウドネスに揃えたプロ基準曲とA/B切替比較し、低域量・中域密度・高域エアを補正する。"
+    },
+    {
+      "id": "AP-061",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "映像ライトパルス・カット点と非同期のEDMドロップ",
+      "symptom": "照明やフラッシュが光る瞬間とキック・サブ着弾が50ms以上ズレて快感が半減する。",
+      "fix": "beat_sheetの16分グリッド±10ms以内で映像パルスとサブ着弾を完全同期する。"
+    },
+    {
+      "id": "AP-062",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "実録機械・スポーツFoleyと音楽BPMの無関係混載",
+      "symptom": "エンジン音や工場打撃音がBGMのテンポとぶつかり、単なる騒音になってしまう。",
+      "fix": "Foleyワンショットを楽曲BPMの8分/16分へスライス整列しパーカッション層へ統合する。"
+    },
+    {
+      "id": "AP-063",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "縦スマホ→横ワイド転換時のステレオ幅固定放置",
+      "symptom": "映像が90度回転して大画面へ解放されるのに、音がモノラル狭いままでスケール感が出ない。",
+      "fix": "転換前は幅25%/HPF300Hzへ絞り、解放瞬間にフルレンジ・幅100%へ同時開放する。"
+    },
+    {
+      "id": "AP-064",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "ギャップ転換CMでのなだらかフェード逃げ（緊張消失）",
+      "symptom": "ほのぼの日常から不穏な異界へ反転する場面をクロスフェードでぼかし衝撃が消える。",
+      "fix": "0.3〜0.5秒の鋭いストップ＋低域サブドローン一撃で情緒を一瞬で裏返す。"
+    },
+    {
+      "id": "AP-065",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "静謐ブランドCMでのBGM常時鳴らしすぎ（余白殺し）",
+      "symptom": "木漏れ日や語りの静けさが主役の30秒CMでBGMを鳴らし続けて品格を壊す。",
+      "fix": "環境音・語り優先でBGMは-22dB以下または後半12秒のみ極薄パッドで添える。"
     }
   ]
 }

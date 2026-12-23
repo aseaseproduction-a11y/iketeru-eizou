@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.4",
+  "schema_version": "0.5",
   "domains": [
     {
       "id": "2d_motion",
@@ -2909,6 +2909,260 @@
         "パートカラー発光",
         "_-nLBLtidZ4",
         "_CepR88c3AM"
+      ]
+    },
+    {
+      "no": 81,
+      "id": "tech.fisheye_peephole_pov",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "カメラ・視点",
+      "name_ja": "ドアスコープ魚眼POV固定視点・距離感ドラマ",
+      "aliases": [
+        "覗き穴カメラ",
+        "超広角魚眼歪み",
+        "固定POVフレーム"
+      ],
+      "feel_tags": [
+        "dokin",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects (Optics Compensation)",
+        "Blender",
+        "Live2D"
+      ],
+      "primitives": [
+        "prim.scale",
+        "prim.mask_reveal",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.16,
+        1.0,
+        0.3,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 44,
+        "intensity": 95,
+        "fov_deg": 45
+      },
+      "look_for": "円形ドアスコープ（魚眼レンズ歪み）の固定枠内で、被写体が遠距離からレンズ数cmまで急接近・後退するだけで圧倒的な親密さと緊張を生む視点演出。",
+      "caution": "魚眼歪みと周辺減光を中途半端にすると普通の丸トリミングに見える。極端な遠近誇張が命。",
+      "terms": [
+        "ドアスコープ",
+        "魚眼POV",
+        "kbNdx0yqbZE"
+      ]
+    },
+    {
+      "no": 82,
+      "id": "tech.dither_scanline_malware_sweep",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "文字・タイポ",
+      "name_ja": "粒子ディザー走査光・純黒白タイポスキャン",
+      "aliases": [
+        "バーコード走査リビール",
+        "1-bitディザスキャン",
+        "スキャナー光通過"
+      ],
+      "feel_tags": [
+        "suu",
+        "kibi"
+      ],
+      "tray_roles": [
+        "IN",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "GLSL Shader",
+        "TouchDesigner"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.position",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.18,
+        0.96,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 90,
+        "fov_deg": 35
+      },
+      "look_for": "純黒背景に粒子ディザー付きの白い走査光が左から右へ横切り、通過した瞬間に不正要素を検知・除去して白文字を残す精密スキャン演出。",
+      "caution": "色数を増やすとサイバー雑音化する。純黒#000000×純白#FFFFFFの2値設計を徹底する。",
+      "terms": [
+        "走査光",
+        "1-bitディザー",
+        "dyXqDm4Exwg",
+        "WtCQuaR7qqs"
+      ]
+    },
+    {
+      "no": 83,
+      "id": "tech.aspect_90deg_rotation_unfold",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "転換・フォーマット",
+      "name_ja": "縦9:16→90度回転・フォルダブル画面解放転換",
+      "aliases": [
+        "スマホ回転解放",
+        "大画面展開トランジション",
+        "アスペクト拡張"
+      ],
+      "feel_tags": [
+        "pan",
+        "byun"
+      ],
+      "tray_roles": [
+        "IN",
+        "OUT"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Premiere Pro",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.rotation",
+        "prim.scale",
+        "prim.mask_reveal"
+      ],
+      "speed_curve": [
+        0.14,
+        0.98,
+        0.22,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 30,
+        "intensity": 100,
+        "fov_deg": 40
+      },
+      "look_for": "冒頭を意図的に縦長スマホ枠や閉じた狭い画面で拘束し、サビや製品訴求の瞬間に90度回転または左右観音開きで全画面へ解放するカタルシス転換。",
+      "caution": "回転中の10フレームに180°モーションブラーと音像ワイド化を合わせないと硬く見える。",
+      "terms": [
+        "90度回転解放",
+        "大画面展開",
+        "FRIxN3i8HY4",
+        "VzRFEf-hX0w"
+      ]
+    },
+    {
+      "no": 84,
+      "id": "tech.flame_particle_char_burst",
+      "domain": "micro_fx",
+      "definition_rev": 1,
+      "group": "文字・粒子FX",
+      "name_ja": "一文字バースト粒子爆発・祝祭タイポ連打",
+      "aliases": [
+        "炎粒子タイポ爆発",
+        "カタカナ一文字炸裂",
+        "セール祝祭タイポ"
+      ],
+      "feel_tags": [
+        "don",
+        "pan"
+      ],
+      "tray_roles": [
+        "IN",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects + Particular",
+        "Houdini",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.scale",
+        "prim.position",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.12,
+        0.98,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 100,
+        "fov_deg": 35
+      },
+      "look_for": "人物や商品を一切出さず、1文字ごとに数千の炎・花びら・インク粒子が爆発してリズム連打する祝祭型タイポグラフィ演出。",
+      "caution": "粒子を出しっぱなしにすると文字が読めなくなる。着弾0.15秒後は文字の芯をくっきり残す。",
+      "terms": [
+        "炎粒子タイポ",
+        "一文字爆発",
+        "nSin0MhfRRk",
+        "-IPI7Su-v-c"
+      ]
+    },
+    {
+      "no": 85,
+      "id": "tech.roto_depth_behind_subject",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "実写合成・空間",
+      "name_ja": "実写人物ロトスコープ前後貫通・空間タイポ合成",
+      "aliases": [
+        "人物背面タイポ",
+        "ロト奥行き合成",
+        "実写3D空間文字"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects (Roto Brush 3)",
+        "DaVinci Magic Mask",
+        "Nuke"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.camera_z",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.2,
+        0.9,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 42,
+        "intensity": 88,
+        "fov_deg": 35
+      },
+      "look_for": "実写の人物や建築を精密ロトスコープ分離し、巨大タイポグラフィや3D幾何オブジェを人物の背後と手前へ立体配置して「テロップ貼り付け感」を消す手法。",
+      "caution": "エッジの切り抜きが粗いと安っぽい合成に見える。1.5pxフェザー＋ライトラップで馴染ませる。",
+      "terms": [
+        "人物背面タイポ",
+        "ロトスコープ貫通",
+        "FpzBhk-iVt8",
+        "DTXlkJH6TJA"
       ]
     }
   ]

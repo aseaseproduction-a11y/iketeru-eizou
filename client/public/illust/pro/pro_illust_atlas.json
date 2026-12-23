@@ -1,6 +1,6 @@
 {
-  "schema_version": "4.0",
-  "updated_at": "2026-12-22T23:56:09+09:00",
+  "schema_version": "5.0",
+  "updated_at": "2026-12-23",
   "project": "イケてるイラスト図鑑 v4.0【100技法達成】（基礎20 × 5領域プロ100技法 × アンチパターン60 × 確定12レシピ）",
   "ai_reading_protocol": {
     "rule": "全レシピ・全NGを並列一括読み込みしない。必ず Stage 1（根本基礎20＋共通NG）→ Stage 2（5ドメイン目的別ルーティングで2〜4技法選択）→ Stage 3（必要時のみ技術書50ルール・個人好み7軸）の3段階でロードすること。",
@@ -52,7 +52,9 @@
         "NG-048",
         "NG-049",
         "NG-050",
-        "NG-051"
+        "NG-051",
+        "NG-062",
+        "NG-064"
       ],
       "amateur_ng_ids": [
         "NG-026",
@@ -81,7 +83,10 @@
         "NG-057",
         "NG-058",
         "NG-059",
-        "NG-060"
+        "NG-060",
+        "NG-061",
+        "NG-063",
+        "NG-065"
       ],
       "pipeline_critical_ng_ids": [
         "NG-001",
@@ -120,7 +125,11 @@
             "IL-PRO-055",
             "IL-PRO-056",
             "IL-PRO-057",
-            "IL-PRO-058"
+            "IL-PRO-058",
+            "IL-PRO-101",
+            "IL-PRO-102",
+            "IL-PRO-103",
+            "IL-PRO-104"
           ],
           "adopted_ids": [
             "IL-001",
@@ -154,7 +163,9 @@
             "IL-PRO-065",
             "IL-PRO-066",
             "IL-PRO-067",
-            "IL-PRO-068"
+            "IL-PRO-068",
+            "IL-PRO-105",
+            "IL-PRO-106"
           ],
           "adopted_ids": [
             "IL-009"
@@ -182,7 +193,9 @@
             "IL-PRO-075",
             "IL-PRO-076",
             "IL-PRO-077",
-            "IL-PRO-078"
+            "IL-PRO-078",
+            "IL-PRO-107",
+            "IL-PRO-108"
           ],
           "adopted_ids": [
             "IL-007",
@@ -211,7 +224,8 @@
             "IL-PRO-085",
             "IL-PRO-086",
             "IL-PRO-087",
-            "IL-PRO-088"
+            "IL-PRO-088",
+            "IL-PRO-109"
           ],
           "adopted_ids": [
             "IL-008"
@@ -239,7 +253,8 @@
             "IL-PRO-097",
             "IL-PRO-098",
             "IL-PRO-099",
-            "IL-PRO-100"
+            "IL-PRO-100",
+            "IL-PRO-110"
           ],
           "adopted_ids": [
             "IL-010"
@@ -1544,6 +1559,125 @@
         "white_halo": "0px"
       },
       "paired_ng": "NG-059"
+    },
+    {
+      "id": "IL-PRO-101",
+      "domain": "editorial_anime",
+      "name": "ドアスコープ魚眼POVキャラ遠近誇張（kbNdx0yqbZE由来）",
+      "core_principle": "円形覗き穴マスク内でキャラの顔・瞳を樽型魚眼歪みで誇張し、1枚のキャラ絵に強烈な距離ドラマを宿す。",
+      "parameters": {
+        "fov_feel": "170deg fisheye",
+        "source_vid": "kbNdx0yqbZE"
+      },
+      "paired_ng": "NG-061"
+    },
+    {
+      "id": "IL-PRO-102",
+      "domain": "editorial_anime",
+      "name": "純白キャンバス×4色極限ラフインク線画（I0jHbsidh1g由来）",
+      "core_principle": "純白背景・黒インク線・真紅モチーフ・淡黄瞳の4色だけに縛り、シルエットとネガティブスペースで圧倒的記憶強度を作る。",
+      "parameters": {
+        "colors_max": "4",
+        "white_area": ">= 75%",
+        "source_vid": "I0jHbsidh1g"
+      },
+      "paired_ng": "NG-062"
+    },
+    {
+      "id": "IL-PRO-103",
+      "domain": "editorial_anime",
+      "name": "9:16縦フレーム専用・2人物対角＆色彩対比（_gY-lYbhFE4由来）",
+      "core_principle": "縦画面を前提に黒髪×赤髪の2人物を上下対角へ配置し、空と海の垂直グラデーションで視線を縦に運ぶ。",
+      "parameters": {
+        "aspect": "9:16 vertical",
+        "contrast_pair": "dark vs warm hair",
+        "source_vid": "_gY-lYbhFE4"
+      },
+      "paired_ng": "NG-063"
+    },
+    {
+      "id": "IL-PRO-104",
+      "domain": "editorial_anime",
+      "name": "木炭モノトーン抑制アート＆鉛筆パラパラ線画（lkS9XIzWObc/_KZm0JQSYt8由来）",
+      "core_principle": "彩度を極限まで落とした木炭・鉛筆線画に1点だけ暖色アクセントを置き、物語の情緒と手触りを最大化する。",
+      "parameters": {
+        "texture": "charcoal / pencil",
+        "spot_accent": "1 warm hue",
+        "source_vid": "lkS9XIzWObc"
+      },
+      "paired_ng": "NG-064"
+    },
+    {
+      "id": "IL-PRO-105",
+      "domain": "background_world",
+      "name": "童話ゴシック逆光・2世界転換扉美術（hDm0hwnKm-Q/7xEktz73qUk由来）",
+      "core_principle": "白黒線画の抑圧都市から『青い扉』1枚でフルカラー草原・逆光ファンタジーへ抜ける明確な2世界対比背景を構築する。",
+      "parameters": {
+        "worlds": "Mono -> Vivid",
+        "portal": "single blue door",
+        "source_vid": "7xEktz73qUk"
+      },
+      "paired_ng": "NG-062"
+    },
+    {
+      "id": "IL-PRO-106",
+      "domain": "background_world",
+      "name": "多層ガラス紙切り絵カットアウト2.5D奥行き（RZPOe63cjgY由来）",
+      "core_principle": "色紙・パステル手描きパーツを物理的な層間距離と微細な落とし影で重ね、手触りのある2.5D世界を構築する。",
+      "parameters": {
+        "layers": "4-6 paper planes",
+        "shadow_px": "2-4px soft",
+        "source_vid": "RZPOe63cjgY"
+      },
+      "paired_ng": "NG-065"
+    },
+    {
+      "id": "IL-PRO-107",
+      "domain": "infographic_diagram",
+      "name": "1-bit網点ディザリング＆蛍光色ピーク反転（WtCQuaR7qqs由来）",
+      "core_principle": "白黒1-bitディザの幾何情報世界から感情ピークのみ蛍光黄緑へ色反転させ、視覚インパクトを最大化する。",
+      "parameters": {
+        "dither": "1-bit halftone",
+        "peak_accent": "#a3e635",
+        "source_vid": "WtCQuaR7qqs"
+      },
+      "paired_ng": "NG-064"
+    },
+    {
+      "id": "IL-PRO-108",
+      "domain": "infographic_diagram",
+      "name": "和風妖怪絵巻×数式モノクロ異質レイヤー合成（7w_lLYzNMjc由来）",
+      "core_principle": "無機質な黒板数式・図解レイヤーの背後から極彩色の和風絵巻モチーフを貫通させ、独自の視覚世界を確立する。",
+      "parameters": {
+        "base_layer": "mono math/grid",
+        "hero_layer": "vivid ukiyoe",
+        "source_vid": "7w_lLYzNMjc"
+      },
+      "paired_ng": "NG-062"
+    },
+    {
+      "id": "IL-PRO-109",
+      "domain": "motion_graphic",
+      "name": "シアン×マゼンタ網点ポップ都市＆透過グミ立体（uSDtkV3PXSA由来）",
+      "core_principle": "2Dハーフトーン網点背景と、サブサーフェス透過光を持つ3Dグミ質感を同居させた映像稼働パーツ設計。",
+      "parameters": {
+        "halftone": "Cyan/Magenta",
+        "shader": "translucent gummy",
+        "source_vid": "uSDtkV3PXSA"
+      },
+      "paired_ng": "NG-062"
+    },
+    {
+      "id": "IL-PRO-110",
+      "domain": "brand_icon_ui",
+      "name": "3筆致パーツ変身ブランドアイコン＆可動モジュール（ErhX1teibOo由来）",
+      "core_principle": "ブランドロゴの3つの筆致パーツを個別SVGグループ化し、物語の章アイコンから最終ロゴへシームレス変形させる。",
+      "parameters": {
+        "svg_groups": "3 independent <g>",
+        "morph": "stroke -> icon -> logo",
+        "source_vid": "ErhX1teibOo"
+      },
+      "paired_ng": "NG-065"
     }
   ]
 }

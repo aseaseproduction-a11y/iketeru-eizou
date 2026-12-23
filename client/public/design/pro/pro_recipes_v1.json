@@ -1,11 +1,11 @@
 {
-  "schema_version": "10.0",
+  "schema_version": "11.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T09:40:00+09:00",
+  "updated_at": "2026-12-23T10:00:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v10.0【Batch 1 映像30作品横断マイニング統合】: イケてる映像の検証済30作品から抽出した映像タイポ・タイトル設計・幾何モーション15実測事例（PRO-VID-B1-01〜15）＋10プロ技法（DT-PRO-101〜110）＋10回避AP（DAP-127〜136）を統合。Layer 0 基礎憲法26項目（DT-BASE-001〜026）＋プロトップ水準110技法（DT-PRO-001〜110）＋アンチパターン大全136件（DAP-001〜136）＋実測120事例。",
+  "note": "v11.0【Batch 2 映像50作品横断統合】: 基礎26＋プロ120技法（DT-PRO-001〜120）＋アンチパターン146件（DAP-001〜146）＋実測135事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -94,7 +94,8 @@
             "DT-PRO-039",
             "DT-PRO-040",
             "DT-PRO-060",
-            "DT-PRO-063"
+            "DT-PRO-063",
+            "DT-PRO-117"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -139,7 +140,9 @@
             "DT-PRO-077",
             "DT-PRO-078",
             "DT-PRO-103",
-            "DT-PRO-110"
+            "DT-PRO-110",
+            "DT-PRO-111",
+            "DT-PRO-119"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -211,7 +214,10 @@
             "DT-PRO-081",
             "DT-PRO-082",
             "DT-PRO-104",
-            "DT-PRO-109"
+            "DT-PRO-109",
+            "DT-PRO-112",
+            "DT-PRO-116",
+            "DT-PRO-118"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -252,7 +258,9 @@
             "DT-PRO-101",
             "DT-PRO-102",
             "DT-PRO-105",
-            "DT-PRO-106"
+            "DT-PRO-106",
+            "DT-PRO-114",
+            "DT-PRO-115"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -291,7 +299,8 @@
             "DT-PRO-062",
             "DT-PRO-064",
             "DT-PRO-065",
-            "DT-PRO-090"
+            "DT-PRO-090",
+            "DT-PRO-113"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -318,7 +327,8 @@
             "DT-PRO-097",
             "DT-PRO-098",
             "DT-PRO-099",
-            "DT-PRO-100"
+            "DT-PRO-100",
+            "DT-PRO-120"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -337,7 +347,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 120
+      "total_cases": 135
     }
   },
   "pro_recipes": [
@@ -3369,6 +3379,214 @@
         "slide_deck",
         "web_lp"
       ]
+    },
+    {
+      "id": "DT-PRO-111",
+      "name": "純黒白2値・粒子ディザー走査スキャン表現",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-137",
+      "evidence_cases": [
+        "PRO-VID-B2-01"
+      ],
+      "core_principle": "色数を純黒#000000と純白#FFFFFFのみに絞り、ディザー粒子付きの走査光ラインで『精密検査・安全性』を視覚証明する。",
+      "parameters": {
+        "palette": "#000000 + #FFFFFF",
+        "dither": "1-bit grain scan"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-112",
+      "name": "商品写真ゼロ・単色深紅×1文字粒子バーストセール設計",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-138",
+      "evidence_cases": [
+        "PRO-VID-B2-02"
+      ],
+      "core_principle": "セール広告で価格タグや商品写真を詰め込まず、深紅単色背景×巨大カタカナ1文字＋粒子エネルギーで視線を独占する。",
+      "parameters": {
+        "bg": "#950F25 solid",
+        "photos": "0",
+        "focus": "1 giant char/frame"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic",
+        "youtube_thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-113",
+      "name": "3筆致パーツ分解・再結合ブランドアイデンティティ",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-139",
+      "evidence_cases": [
+        "PRO-VID-B2-03"
+      ],
+      "core_principle": "ロゴを構成する3つの色・筆致パーツをそのまま各セクションの主役モチーフへ展開し、最後に1ロゴへ再収束させる。",
+      "parameters": {
+        "parts": "3 signature strokes",
+        "colors": "3 brand primaries"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "web_lp",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-114",
+      "name": "純白キャンバス×4色極限ミニマル＆超現実スケール対比",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-140",
+      "evidence_cases": [
+        "PRO-VID-B2-04",
+        "PRO-VID-B2-12"
+      ],
+      "core_principle": "純白/オフホワイト余白75%以上に黒線＋アクセント1〜2色、または巨大モチーフ×極小人物の極端スケール差を置く。",
+      "parameters": {
+        "canvas_white": ">= 75%",
+        "colors_max": "4",
+        "scale_ratio": ">= 10:1"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-115",
+      "name": "1-bit網点ディザリング＆木炭モノトーン抑制美",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-141",
+      "evidence_cases": [
+        "PRO-VID-B2-05",
+        "PRO-VID-B2-13"
+      ],
+      "core_principle": "滑らかなデジタルグラデを捨て、1-bit網点ディザまたは木炭モノトーンの硬質な階調制限でアート強度を極限まで高める。",
+      "parameters": {
+        "shading": "1-bit dither / charcoal",
+        "color_flip": "peak only"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-116",
+      "name": "シアン×マゼンタ網点ポップアート＆透過グミ質感",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-142",
+      "evidence_cases": [
+        "PRO-VID-B2-06"
+      ],
+      "core_principle": "印刷網点ハーフトーンの2D背景と、透過光・高光沢の3Dグミ/キャンディ質感を対比させて鮮烈なポップ世界を作る。",
+      "parameters": {
+        "palette": "Cyan + Magenta halftone",
+        "material": "subsurface glossy"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-117",
+      "name": "建築額縁（窓枠）構図＆実写人物背面ロトタイポ",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-143",
+      "evidence_cases": [
+        "PRO-VID-B2-07",
+        "PRO-VID-B2-15"
+      ],
+      "core_principle": "被写体を窓枠・木漏れ日で額縁切り出しするか、人物背面の空間奥行きへタイポを配置して広告の押し付け感を消す。",
+      "parameters": {
+        "framing": "natural window frame",
+        "type_depth": "behind subject"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic",
+        "slide_deck"
+      ]
+    },
+    {
+      "id": "DT-PRO-118",
+      "name": "チーム単色デュオトーン統一×極太スポーツタイポ",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-144",
+      "evidence_cases": [
+        "PRO-VID-B2-08"
+      ],
+      "core_principle": "色のバラついた実写プレー写真群をチーム単色デュオトーンへ強制統一し、上に極太白タイポを乗せて圧倒的統一感を生む。",
+      "parameters": {
+        "photo_grade": "1-hue duotone",
+        "type_color": "#FFFFFF bold"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic",
+        "youtube_thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-119",
+      "name": "高余白クリーンUI×フォーマット回転スケール対比",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-145",
+      "evidence_cases": [
+        "PRO-VID-B2-09",
+        "PRO-VID-B2-11"
+      ],
+      "core_principle": "キャラやライブ起用時こそ装飾テロップを削ぎ落とし、オフホワイト余白または縦→横アスペクト解放でUI自体を主役にする。",
+      "parameters": {
+        "decor_telop": "0",
+        "bg": "#F2EEEB clean",
+        "contrast": "narrow -> wide"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-120",
+      "name": "数値フック統一見出しカード＆2.39:1黒帯細明朝字幕",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+28〜35pt（Batch 2 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-146",
+      "evidence_cases": [
+        "PRO-VID-B2-10",
+        "PRO-VID-B2-14"
+      ],
+      "core_principle": "異ジャンル実績は『具体的数値1行カード』で束ね、インタビュー・採用映像は2.39:1黒帯内の細身明朝体で知性を担保する。",
+      "parameters": {
+        "card_hook": "1 concrete number",
+        "subtitle_font": "thin Mincho in letterbox"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "web_lp",
+        "ui_product"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -4267,6 +4485,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "異なる素材を枠統一なしで並べ、説明小文字を詰め込んでスタジオや企業の格を落とす。",
       "fix_recipe": "DT-PRO-110"
+    },
+    {
+      "id": "DAP-137",
+      "name": "セキュリティ訴求での虹色グラデ＆過剰アイコン乱立",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "純黒白の緊張感を壊し、雑多な発光アイコンで安っぽいサイバーテンプレに落ちる。",
+      "fix_recipe": "DT-PRO-111"
+    },
+    {
+      "id": "DAP-138",
+      "name": "セールバナーの商品写真＋ギザギザ爆弾＋割引率詰め込み",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全要素が叫び合って結果的に1文字も頭に入らない量販チラシ化する。",
+      "fix_recipe": "DT-PRO-112"
+    },
+    {
+      "id": "DAP-139",
+      "name": "ロゴと無関係な装飾パーツの毎回新規ランダム配置",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "ブランドロゴの造形資産を活かさず、画面ごとに別の飾りを使って一貫性が崩壊する。",
+      "fix_recipe": "DT-PRO-113"
+    },
+    {
+      "id": "DAP-140",
+      "name": "余白恐怖症による全面背景塗りつぶし＆均一サイズ配置",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "主役と背景のスケール差や白余白の呼吸が消え、息苦しい画面になる。",
+      "fix_recipe": "DT-PRO-114"
+    },
+    {
+      "id": "DAP-141",
+      "name": "特徴のない滑らかデジタルエアブラシ多用（AI平坦画）",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "テクスチャも階調設計もなく、AIデフォルトのツルツル平坦画に埋没する。",
+      "fix_recipe": "DT-PRO-115"
+    },
+    {
+      "id": "DAP-142",
+      "name": "ポップ表現での彩度MAX全色バラ撒き（視認崩壊）",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "2色主軸＋網点秩序なしに全原色を均等配置し、目がチカチカする素人画になる。",
+      "fix_recipe": "DT-PRO-116"
+    },
+    {
+      "id": "DAP-143",
+      "name": "建築・BtoB映像での説明箇条書きテロップ前面ベタ貼り",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "空間の品格を台無しにし、パワーポイント読み上げ動画に見える。",
+      "fix_recipe": "DT-PRO-117"
+    },
+    {
+      "id": "DAP-144",
+      "name": "色調バラバラの実写スナップ無加工コラージュ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "照明色や背景色が異なる写真をそのまま並べて雑多な同人ポスター化する。",
+      "fix_recipe": "DT-PRO-118"
+    },
+    {
+      "id": "DAP-145",
+      "name": "VTuber/タレント起用時の過剰キラキラ＆派手枠詰め込み",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "タレント周囲を星や集中線で囲みすぎて、本来訴求すべき製品UIが消える。",
+      "fix_recipe": "DT-PRO-119"
+    },
+    {
+      "id": "DAP-146",
+      "name": "採用・実績紹介での極太ポップ体字幕＆抽象スローガン羅列",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "『成長できる！』など抽象語を太ゴシックで貼り、企業への信頼感を損なう。",
+      "fix_recipe": "DT-PRO-120"
     }
   ],
   "dissected_cases": [
@@ -10047,6 +10335,546 @@
         "color_light_surface": "漆黒#010103×ウォームグレー#4F3C36×オフホワイト#BAAEA5の抑制されたシネマ配色",
         "micro_craft_details": "ポートフォリオやデックで説明を削り、純白1行チャプターと最強ビジュアルだけで格を語る設計",
         "why_ai_fails_to_reproduce": "AIは実績スライドに『使用ツール・担当範囲・成果』の小文字箇条書きを詰め込んで格を落とす"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-01",
+      "title": "iPhone App Store 走査光タイポ 14s CM",
+      "url": "https://www.youtube.com/watch?v=dyXqDm4Exwg",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "4c57ce4125b505f8",
+      "extracted_recipe_ids": [
+        "DT-PRO-111"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "dyXqDm4Exwg",
+        "calibrated_rank": "A-",
+        "calibrated_score": 80.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 72.5,
+        "luma_contrast_stddev": 111.5,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FFFFFF",
+          "#1C1C1C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純黒#000000背景に粒子ディザー走査光と純白タイポだけで審査安全性を語る極簡UI表現",
+        "typography_architecture": "DT-PRO-111準拠の階層とコントラスト分離（実測主要色 #000000）",
+        "grid_and_tension": "実測輝度 72.5/255・コントラスト標準偏差 111.5 による明確な空間緊張",
+        "color_light_surface": "主要3色 #000000 / #FFFFFF / #1C1C1C（平均彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:01] iPhone App Store 走査光タイポ 14s CM（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-02",
+      "title": "LAFORET GRAND BAZAR 炎粒子タイポ 30s CM",
+      "url": "https://www.youtube.com/watch?v=nSin0MhfRRk",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "19b3b506c92ffd1e",
+      "extracted_recipe_ids": [
+        "DT-PRO-112"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "nSin0MhfRRk",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 154.1,
+        "luma_contrast_stddev": 70.4,
+        "mean_saturation_pct": 58.7,
+        "dominant_hex_top3": [
+          "#950F25",
+          "#EFBE72",
+          "#D36C47"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "商品写真ゼロ・深紅#950F25背景にカタカナ1文字×炎粒子爆発で祝祭エネルギーを作るセールタイポ",
+        "typography_architecture": "DT-PRO-112準拠の階層とコントラスト分離（実測主要色 #950F25）",
+        "grid_and_tension": "実測輝度 154.1/255・コントラスト標準偏差 70.4 による明確な空間緊張",
+        "color_light_surface": "主要3色 #950F25 / #EFBE72 / #D36C47（平均彩度 58.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:03] LAFORET GRAND BAZAR 炎粒子タイポ 30s CM（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-03",
+      "title": "K-FOOD 筆致3色ロゴ変身 30s PV",
+      "url": "https://www.youtube.com/watch?v=ErhX1teibOo",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "a5aea2820b1f9363",
+      "extracted_recipe_ids": [
+        "DT-PRO-113"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "ErhX1teibOo",
+        "calibrated_rank": "B+",
+        "calibrated_score": 77.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 245.5,
+        "luma_contrast_stddev": 25.5,
+        "mean_saturation_pct": 2.1,
+        "dominant_hex_top3": [
+          "#F9F9F7",
+          "#A2B0BA",
+          "#FDFDFB"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "赤・緑・青の3筆致パーツだけでブランドロゴと3つの価値章をシームレスに繋ぐアイデンティティ設計",
+        "typography_architecture": "DT-PRO-113準拠の階層とコントラスト分離（実測主要色 #F9F9F7）",
+        "grid_and_tension": "実測輝度 245.5/255・コントラスト標準偏差 25.5 による明確な空間緊張",
+        "color_light_surface": "主要3色 #F9F9F7 / #A2B0BA / #FDFDFB（平均彩度 2.1%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:03] K-FOOD 筆致3色ロゴ変身 30s PV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-04",
+      "title": "lazy cat 4色ミニマル 2D Animation MV",
+      "url": "https://www.youtube.com/watch?v=I0jHbsidh1g",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "79dbb48b37695e91",
+      "extracted_recipe_ids": [
+        "DT-PRO-114"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "I0jHbsidh1g",
+        "calibrated_rank": "A+",
+        "calibrated_score": 87.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 231.0,
+        "luma_contrast_stddev": 65.9,
+        "mean_saturation_pct": 2.1,
+        "dominant_hex_top3": [
+          "#FFFFFF",
+          "#ECECEC",
+          "#8B7176"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白#FFFFFF×黒インク線×真紅矢印×淡黄の4色極限で156秒のグラフィック強度を保つレイアウト",
+        "typography_architecture": "DT-PRO-114準拠の階層とコントラスト分離（実測主要色 #FFFFFF）",
+        "grid_and_tension": "実測輝度 231.0/255・コントラスト標準偏差 65.9 による明確な空間緊張",
+        "color_light_surface": "主要3色 #FFFFFF / #ECECEC / #8B7176（平均彩度 2.1%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:13] lazy cat 4色ミニマル 2D Animation MV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-05",
+      "title": "偽物 1-bitディザリング 3DCG MV",
+      "url": "https://www.youtube.com/watch?v=WtCQuaR7qqs",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "630ae9f72f37a00e",
+      "extracted_recipe_ids": [
+        "DT-PRO-115"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "WtCQuaR7qqs",
+        "calibrated_rank": "A+",
+        "calibrated_score": 86.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 115.3,
+        "luma_contrast_stddev": 71.0,
+        "mean_saturation_pct": 32.7,
+        "dominant_hex_top3": [
+          "#848277",
+          "#C3226A",
+          "#302C2A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "白黒1-bit網点ディザリングから感情限界点で蛍光黄緑へ反転する極限コントラスト設計",
+        "typography_architecture": "DT-PRO-115準拠の階層とコントラスト分離（実測主要色 #848277）",
+        "grid_and_tension": "実測輝度 115.3/255・コントラスト標準偏差 71.0 による明確な空間緊張",
+        "color_light_surface": "主要3色 #848277 / #C3226A / #302C2A（平均彩度 32.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:22] 偽物 1-bitディザリング 3DCG MV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-06",
+      "title": "GUM&DROP 網点ポップアート 3DCG MV",
+      "url": "https://www.youtube.com/watch?v=uSDtkV3PXSA",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "ae9c4a43327adca5",
+      "extracted_recipe_ids": [
+        "DT-PRO-116"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "uSDtkV3PXSA",
+        "calibrated_rank": "A+",
+        "calibrated_score": 86.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 165.0,
+        "luma_contrast_stddev": 71.9,
+        "mean_saturation_pct": 54.2,
+        "dominant_hex_top3": [
+          "#59F3F9",
+          "#3E3862",
+          "#71F3FD"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "シアン#59F3F9×マゼンタ網点ポップアート都市×透過グミ質感の現代ヤング向けビジュアル",
+        "typography_architecture": "DT-PRO-116準拠の階層とコントラスト分離（実測主要色 #59F3F9）",
+        "grid_and_tension": "実測輝度 165.0/255・コントラスト標準偏差 71.9 による明確な空間緊張",
+        "color_light_surface": "主要3色 #59F3F9 / #3E3862 / #71F3FD（平均彩度 54.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:13] GUM&DROP 網点ポップアート 3DCG MV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-07",
+      "title": "ネイエ 注文住宅 CM「窓」編 30s",
+      "url": "https://www.youtube.com/watch?v=06xEQSbisQk",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "97138335b6a4d56b",
+      "extracted_recipe_ids": [
+        "DT-PRO-117"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "06xEQSbisQk",
+        "calibrated_rank": "A-",
+        "calibrated_score": 79.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 76.5,
+        "luma_contrast_stddev": 49.8,
+        "mean_saturation_pct": 37.1,
+        "dominant_hex_top3": [
+          "#433225",
+          "#231812",
+          "#5E4E3C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "スペック説明を全廃し木漏れ日の縞と木枠小窓の『額縁構図』だけで空間価値を語るミニマル構成",
+        "typography_architecture": "DT-PRO-117準拠の階層とコントラスト分離（実測主要色 #433225）",
+        "grid_and_tension": "実測輝度 76.5/255・コントラスト標準偏差 49.8 による明確な空間緊張",
+        "color_light_surface": "主要3色 #433225 / #231812 / #5E4E3C（平均彩度 37.1%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:04] ネイエ 注文住宅 CM「窓」編 30s（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-08",
+      "title": "球団20周年シーズン開幕 30s スポーツCM",
+      "url": "https://www.youtube.com/watch?v=_H-Y1ZhWYIE",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "859a896ca26944b3",
+      "extracted_recipe_ids": [
+        "DT-PRO-118"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "_H-Y1ZhWYIE",
+        "calibrated_rank": "B+",
+        "calibrated_score": 75.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 116.0,
+        "luma_contrast_stddev": 89.1,
+        "mean_saturation_pct": 55.5,
+        "dominant_hex_top3": [
+          "#7E0113",
+          "#F3EFEC",
+          "#A57F72"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "実写プレー映像をチーム単色クリムゾン#7E0113へデュオトーン統一し極太タイポを乗せるスポーツ広告",
+        "typography_architecture": "DT-PRO-118準拠の階層とコントラスト分離（実測主要色 #7E0113）",
+        "grid_and_tension": "実測輝度 116.0/255・コントラスト標準偏差 89.1 による明確な空間緊張",
+        "color_light_surface": "主要3色 #7E0113 / #F3EFEC / #A57F72（平均彩度 55.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:04] 球団20周年シーズン開幕 30s スポーツCM（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-09",
+      "title": "Google Pixel ひらける大画面 30s CM",
+      "url": "https://www.youtube.com/watch?v=VzRFEf-hX0w",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "199f7d86345660ec",
+      "extracted_recipe_ids": [
+        "DT-PRO-119"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "VzRFEf-hX0w",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 204.5,
+        "luma_contrast_stddev": 49.4,
+        "mean_saturation_pct": 4.9,
+        "dominant_hex_top3": [
+          "#F2EEEB",
+          "#D5CDC8",
+          "#E5DFDA"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "VTuber起用時の過剰装飾を排し、オフホワイト#F2EEEB余白＋折りたたみ大画面UIを端正に見せる設計",
+        "typography_architecture": "DT-PRO-119準拠の階層とコントラスト分離（実測主要色 #F2EEEB）",
+        "grid_and_tension": "実測輝度 204.5/255・コントラスト標準偏差 49.4 による明確な空間緊張",
+        "color_light_surface": "主要3色 #F2EEEB / #D5CDC8 / #E5DFDA（平均彩度 4.9%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:03] Google Pixel ひらける大画面 30s CM（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-10",
+      "title": "Netflix 2025 ラインナップ Web CM 43s",
+      "url": "https://www.youtube.com/watch?v=5CfITO98wMc",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "18bfff47f464358e",
+      "extracted_recipe_ids": [
+        "DT-PRO-120"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "5CfITO98wMc",
+        "calibrated_rank": "B+",
+        "calibrated_score": 77.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 77.1,
+        "luma_contrast_stddev": 68.5,
+        "mean_saturation_pct": 49.2,
+        "dominant_hex_top3": [
+          "#08090A",
+          "#4F4E42",
+          "#422522"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "異なるジャンルの5作品を『侍292名』など数値フック見出しカードで統一束ねるラインナップ構成",
+        "typography_architecture": "DT-PRO-120準拠の階層とコントラスト分離（実測主要色 #08090A）",
+        "grid_and_tension": "実測輝度 77.1/255・コントラスト標準偏差 68.5 による明確な空間緊張",
+        "color_light_surface": "主要3色 #08090A / #4F4E42 / #422522（平均彩度 49.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:04] Netflix 2025 ラインナップ Web CM 43s（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-11",
+      "title": "Spotify Go Stream 15s 回転TV CM",
+      "url": "https://www.youtube.com/watch?v=FRIxN3i8HY4",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "cecd99ea9e3004ba",
+      "extracted_recipe_ids": [
+        "DT-PRO-119"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "FRIxN3i8HY4",
+        "calibrated_rank": "B+",
+        "calibrated_score": 77.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 140.3,
+        "luma_contrast_stddev": 58.6,
+        "mean_saturation_pct": 59.2,
+        "dominant_hex_top3": [
+          "#6FCE45",
+          "#294D2C",
+          "#5E9753"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ライムグリーン#6FCE45アクセント×縦スマホ枠から90度回転して横全画面へ開くフォーマット対比",
+        "typography_architecture": "DT-PRO-119準拠の階層とコントラスト分離（実測主要色 #6FCE45）",
+        "grid_and_tension": "実測輝度 140.3/255・コントラスト標準偏差 58.6 による明確な空間緊張",
+        "color_light_surface": "主要3色 #6FCE45 / #294D2C / #5E9753（平均彩度 59.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:02] Spotify Go Stream 15s 回転TV CM（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-12",
+      "title": "GO!!! 超現実スケールコラージュ MV",
+      "url": "https://youtu.be/YTxLs-7Slxg",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "39ff3174c5c43241",
+      "extracted_recipe_ids": [
+        "DT-PRO-114"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "YTxLs-7Slxg",
+        "calibrated_rank": "A+",
+        "calibrated_score": 86.0,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 161.9,
+        "luma_contrast_stddev": 69.5,
+        "mean_saturation_pct": 23.7,
+        "dominant_hex_top3": [
+          "#DFE3E6",
+          "#B18579",
+          "#5A342E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "オフホワイト#DFE3E6の広大な余白キャンバスに巨大リンゴと極小人物を置く超現実スケール対比",
+        "typography_architecture": "DT-PRO-114準拠の階層とコントラスト分離（実測主要色 #DFE3E6）",
+        "grid_and_tension": "実測輝度 161.9/255・コントラスト標準偏差 69.5 による明確な空間緊張",
+        "color_light_surface": "主要3色 #DFE3E6 / #B18579 / #5A342E（平均彩度 23.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:29] GO!!! 超現実スケールコラージュ MV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-13",
+      "title": "The Whole Blue World 木炭モノトーン MV",
+      "url": "https://www.youtube.com/watch?v=lkS9XIzWObc",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "2cdc732ce6f2aaf3",
+      "extracted_recipe_ids": [
+        "DT-PRO-115"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "lkS9XIzWObc",
+        "calibrated_rank": "A+",
+        "calibrated_score": 86.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 203.8,
+        "luma_contrast_stddev": 52.2,
+        "mean_saturation_pct": 7.0,
+        "dominant_hex_top3": [
+          "#CDCFDB",
+          "#E6E7EE",
+          "#828393"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "曲名に青を掲げながら木炭モノトーン#CDCFDBで全編を押し切る抑制されたアートディレクション",
+        "typography_architecture": "DT-PRO-115準拠の階層とコントラスト分離（実測主要色 #CDCFDB）",
+        "grid_and_tension": "実測輝度 203.8/255・コントラスト標準偏差 52.2 による明確な空間緊張",
+        "color_light_surface": "主要3色 #CDCFDB / #E6E7EE / #828393（平均彩度 7.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:32] The Whole Blue World 木炭モノトーン MV（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-14",
+      "title": "通信会社 採用ブランディングPV 86s",
+      "url": "https://www.youtube.com/watch?v=-BVWPusea_A",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "daae63ad33a886e8",
+      "extracted_recipe_ids": [
+        "DT-PRO-120"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "-BVWPusea_A",
+        "calibrated_rank": "B",
+        "calibrated_score": 68.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 100.1,
+        "luma_contrast_stddev": 62.1,
+        "mean_saturation_pct": 1.7,
+        "dominant_hex_top3": [
+          "#7F7E7E",
+          "#605E5E",
+          "#0B0A0A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "2.39:1シネマスコープ黒帯内へ細身明朝体字幕と簡潔な昇格年表UIを収める清潔な採用設計",
+        "typography_architecture": "DT-PRO-120準拠の階層とコントラスト分離（実測主要色 #7F7E7E）",
+        "grid_and_tension": "実測輝度 100.1/255・コントラスト標準偏差 62.1 による明確な空間緊張",
+        "color_light_surface": "主要3色 #7F7E7E / #605E5E / #0B0A0A（平均彩度 1.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:12] 通信会社 採用ブランディングPV 86s（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B2-15",
+      "title": "パナソニック デジタル ロトスコープ企業PV 30s",
+      "url": "https://www.youtube.com/watch?v=FpzBhk-iVt8",
+      "source_gallery": "iketeru-eizou DB (Batch 2 Verified Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "365f08eddc3ef75d",
+      "extracted_recipe_ids": [
+        "DT-PRO-117"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "FpzBhk-iVt8",
+        "calibrated_rank": "B",
+        "calibrated_score": 68.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 80.0,
+        "luma_contrast_stddev": 70.4,
+        "mean_saturation_pct": 43.0,
+        "dominant_hex_top3": [
+          "#03071E",
+          "#5B5B60",
+          "#262E3F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "濃紺#03071E暗調と実写空間の人物前後ロト貫通タイポでBtoB統合ブランドを先進表現",
+        "typography_architecture": "DT-PRO-117準拠の階層とコントラスト分離（実測主要色 #03071E）",
+        "grid_and_tension": "実測輝度 80.0/255・コントラスト標準偏差 70.4 による明確な空間緊張",
+        "color_light_surface": "主要3色 #03071E / #5B5B60 / #262E3F（平均彩度 43.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:03] パナソニック デジタル ロトスコープ企業PV 30s（8シーン構成）",
+        "why_ai_fails_to_reproduce": "AIは装飾・色数・説明文字を過剰に足し、この極限の引き算と統一ルールを崩してしまう。"
       }
     }
   ],

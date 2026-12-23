@@ -1,23 +1,23 @@
 {
   "catalog": {
     "schema_version": "hook_recipe_v1",
-    "generated_at": "2026-12-23T09:40:00+09:00",
+    "generated_at": "2026-12-23T10:00:00+09:00",
     "layer": "layer1_concept_hook",
     "corpus_summary": {
-      "total_unique_evidence_videos": 111,
-      "recipe_count": 20,
+      "total_unique_evidence_videos": 161,
+      "recipe_count": 24,
       "anti_pattern_count": 10,
       "calibration_breakdown": {
-        "calibrated_verified": 81,
+        "calibrated_verified": 131,
         "calibrated_unverified_genre": 14,
         "legacy_uncalibrated": 16
       },
       "action_breakdown": {
-        "quote_rt_buzz": 5,
-        "bookmark_save": 6,
-        "purchase_or_cv": 4,
+        "quote_rt_buzz": 6,
+        "bookmark_save": 7,
+        "purchase_or_cv": 5,
         "reply_discussion": 2,
-        "share_empathy": 3
+        "share_empathy": 4
       }
     },
     "recipes": [
@@ -2722,6 +2722,880 @@
             "db_pitch_excerpt": "世界的VFXスタジオDNEGが、『カジノ・ロワイヤル』公開20周年を記念して主演俳優版007全5作の名シーンを125秒に編纂したスタジオ公式ショーリールです。\n技術自慢のメイキング分解に逃げず、白一色の極簡チャプター文字と映画的な運動・色彩の連鎖だけで「カジノ・ロワイヤル」のモノクロ格闘から「スカイフォール」の上海巨大クラゲ、そして「ノー・タイム・トゥ・ダイ」の夕景孤島爆破までを一気呵成の感動体験として見せています。\n制作会社"
           }
         ]
+      },
+      {
+        "id": "HK-021",
+        "name": "固定枠・覗き穴／単一構図縛り型",
+        "english_name": "Single-Frame Constraint & Peephole POV Hook",
+        "tagline": "あえて画角・色数・覗き穴を1つに縛ることで、距離と表情のわずかな変化を極限ドラマ化する",
+        "summary": "Batch 2 実測12作品から抽出。あえて画角・色数・覗き穴を1つに縛ることで、距離と表情のわずかな変化を極限ドラマ化する。",
+        "core_mechanism": "あえて画角・色数・覗き穴を1つに縛ることで、距離と表情のわずかな変化を極限ドラマ化する",
+        "premise_formula": "固定枠・覗き穴／単一構図縛り型のルールを冒頭2秒で明示し、中盤の反転・解放で視聴維持を最大化する。",
+        "opening_0_2s_rule": "0〜2秒で拘束枠・走査光・対比世界の前提を無音でも伝わる1画で確定させる。",
+        "curiosity_gap_question": "この極端な制約・前提が、次の瞬間にどう裏切られ解放されるのか？",
+        "shareable_oneliner_pattern": "『固定枠・覗き穴／単一構図縛り型の発想が刺さりすぎて最後まで見てしまった』",
+        "anti_ai_cliche_guard": "無根拠な派手エフェクト盛りを禁止し、1つの明確な視覚ルールを貫く。",
+        "recommended_structure_ids": [
+          "ST-023",
+          "ST-021"
+        ],
+        "best_for": {
+          "media_formats": [
+            "SNS無音自動再生",
+            "ブランドCM・記念PV",
+            "高維持率アニメーションMV"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "驚嘆",
+            "没入感",
+            "記憶定着",
+            "カタルシス"
+          ]
+        },
+        "avoid_when": [
+          "多数の機能項目を均等に箇条書き紹介するだけの説明動画"
+        ],
+        "planning_principles": [
+          "制約を最初に明示する",
+          "反転・解放の瞬間を音と0〜1f同期させる"
+        ],
+        "marketing_design": {
+          "target_audience": "SNS高速スクロール層およびカルチャー・プロダクト関心層",
+          "target_emotion": "驚嘆・カタルシス",
+          "emotion_before_after": "流し見 → 制約と解放の快感による完走・シェア",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "引用RT・ツッコミ拡散",
+          "desired_action_detail": "発想と演出の切れ味に反応し保存・引用・想起へ繋げる。",
+          "x_sns_success_keys": [
+            "0〜2秒で一目で分かる視覚ルールを提示",
+            "中盤に明確な反転・解放点を配置"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "kbNdx0yqbZE",
+            "title": "モニタリング ドアスコープPOV Animation MV",
+            "url": "https://www.youtube.com/watch?v=kbNdx0yqbZE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 181.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "モニタリング ドアスコープPOV Animation MV の冒頭シーン構成（00:00-00:18）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・181.0秒・主要色 #102649）。"
+          },
+          {
+            "video_id": "0g7QpAMeZvQ",
+            "title": "eye / eye 水平クローズアップ 35s MV",
+            "url": "https://www.youtube.com/watch?v=0g7QpAMeZvQ",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.5,
+            "duration_sec": 35.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "eye / eye 水平クローズアップ 35s MV の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・35.0秒・主要色 #ECE4E0）。"
+          },
+          {
+            "video_id": "06xEQSbisQk",
+            "title": "ネイエ 注文住宅 CM「窓」編 30s",
+            "url": "https://www.youtube.com/watch?v=06xEQSbisQk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ネイエ 注文住宅 CM「窓」編 30s の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・30.0秒・主要色 #433225）。"
+          },
+          {
+            "video_id": "I0jHbsidh1g",
+            "title": "lazy cat 4色ミニマル 2D Animation MV",
+            "url": "https://www.youtube.com/watch?v=I0jHbsidh1g",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 156.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "lazy cat 4色ミニマル 2D Animation MV の冒頭シーン構成（00:00-00:13）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・156.0秒・主要色 #FFFFFF）。"
+          },
+          {
+            "video_id": "_gY-lYbhFE4",
+            "title": "別れ花 9:16縦フレーム Animation MV",
+            "url": "https://youtu.be/_gY-lYbhFE4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "duration_sec": 282.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "別れ花 9:16縦フレーム Animation MV の冒頭シーン構成（00:00-00:25）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・282.0秒・主要色 #72CCF1）。"
+          },
+          {
+            "video_id": "lkS9XIzWObc",
+            "title": "The Whole Blue World 木炭モノトーン MV",
+            "url": "https://www.youtube.com/watch?v=lkS9XIzWObc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 257.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "The Whole Blue World 木炭モノトーン MV の冒頭シーン構成（00:00-00:32）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・257.0秒・主要色 #CDCFDB）。"
+          },
+          {
+            "video_id": "QFbZZBdTAwE",
+            "title": "えろいむ フル3DCG アート MV",
+            "url": "https://www.youtube.com/watch?v=QFbZZBdTAwE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 219.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "えろいむ フル3DCG アート MV の冒頭シーン構成（00:00-00:35）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・219.0秒・主要色 #14273F）。"
+          },
+          {
+            "video_id": "_KZm0JQSYt8",
+            "title": "鉛筆パラパラ漫画 採用ムービー 101s",
+            "url": "https://www.youtube.com/watch?v=_KZm0JQSYt8",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B-",
+            "calibrated_score": 66.5,
+            "duration_sec": 101.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "鉛筆パラパラ漫画 採用ムービー 101s の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B-・101.0秒・主要色 #FFFFFF）。"
+          },
+          {
+            "video_id": "0cWTmV3WmVk",
+            "title": "JUMP MV シルエット 原画ドラマ 94s",
+            "url": "https://youtu.be/0cWTmV3WmVk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 94.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "JUMP MV シルエット 原画ドラマ 94s の冒頭シーン構成（00:00-00:06）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・94.0秒・主要色 #111111）。"
+          },
+          {
+            "video_id": "-PXeNWSj3Y0",
+            "title": "神戸鈑金工業 2.39:1 企業PRムービー",
+            "url": "https://www.youtube.com/watch?v=-PXeNWSj3Y0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 70.0,
+            "duration_sec": 144.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "神戸鈑金工業 2.39:1 企業PRムービー の冒頭シーン構成（00:00-00:18）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B・144.0秒・主要色 #433324）。"
+          },
+          {
+            "video_id": "-BVWPusea_A",
+            "title": "通信会社 採用ブランディングPV 86s",
+            "url": "https://www.youtube.com/watch?v=-BVWPusea_A",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 68.0,
+            "duration_sec": 86.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "通信会社 採用ブランディングPV 86s の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B・86.0秒・主要色 #7F7E7E）。"
+          },
+          {
+            "video_id": "_FDmM_V2qUg",
+            "title": "建築ギャラリー対談ムービー 310s",
+            "url": "https://www.youtube.com/watch?v=_FDmM_V2qUg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 73.5,
+            "duration_sec": 310.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "建築ギャラリー対談ムービー 310s の冒頭シーン構成（00:00-00:25）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B+・310.0秒・主要色 #4E5765）。"
+          }
+        ]
+      },
+      {
+        "id": "HK-022",
+        "name": "走査光・粒子バースト純粋タイポ訴求型",
+        "english_name": "Scanline & Particle-Burst Pure Typography Hook",
+        "tagline": "実写商品カットを捨て、走査光・炎粒子・ロゴ筆致変身のタイポ演出だけで記憶を焼き付ける",
+        "summary": "Batch 2 実測12作品から抽出。実写商品カットを捨て、走査光・炎粒子・ロゴ筆致変身のタイポ演出だけで記憶を焼き付ける。",
+        "core_mechanism": "実写商品カットを捨て、走査光・炎粒子・ロゴ筆致変身のタイポ演出だけで記憶を焼き付ける",
+        "premise_formula": "走査光・粒子バースト純粋タイポ訴求型のルールを冒頭2秒で明示し、中盤の反転・解放で視聴維持を最大化する。",
+        "opening_0_2s_rule": "0〜2秒で拘束枠・走査光・対比世界の前提を無音でも伝わる1画で確定させる。",
+        "curiosity_gap_question": "この極端な制約・前提が、次の瞬間にどう裏切られ解放されるのか？",
+        "shareable_oneliner_pattern": "『走査光・粒子バースト純粋タイポ訴求型の発想が刺さりすぎて最後まで見てしまった』",
+        "anti_ai_cliche_guard": "無根拠な派手エフェクト盛りを禁止し、1つの明確な視覚ルールを貫く。",
+        "recommended_structure_ids": [
+          "ST-024",
+          "ST-019"
+        ],
+        "best_for": {
+          "media_formats": [
+            "SNS無音自動再生",
+            "ブランドCM・記念PV",
+            "高維持率アニメーションMV"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "驚嘆",
+            "没入感",
+            "記憶定着",
+            "カタルシス"
+          ]
+        },
+        "avoid_when": [
+          "多数の機能項目を均等に箇条書き紹介するだけの説明動画"
+        ],
+        "planning_principles": [
+          "制約を最初に明示する",
+          "反転・解放の瞬間を音と0〜1f同期させる"
+        ],
+        "marketing_design": {
+          "target_audience": "SNS高速スクロール層およびカルチャー・プロダクト関心層",
+          "target_emotion": "驚嘆・カタルシス",
+          "emotion_before_after": "流し見 → 制約と解放の快感による完走・シェア",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "保存・資料ストック",
+          "desired_action_detail": "発想と演出の切れ味に反応し保存・引用・想起へ繋げる。",
+          "x_sns_success_keys": [
+            "0〜2秒で一目で分かる視覚ルールを提示",
+            "中盤に明確な反転・解放点を配置"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "dyXqDm4Exwg",
+            "title": "iPhone App Store 走査光タイポ 14s CM",
+            "url": "https://www.youtube.com/watch?v=dyXqDm4Exwg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 14.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "iPhone App Store 走査光タイポ 14s CM の冒頭シーン構成（00:00-00:01）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・A-・14.0秒・主要色 #000000）。"
+          },
+          {
+            "video_id": "nSin0MhfRRk",
+            "title": "LAFORET GRAND BAZAR 炎粒子タイポ 30s CM",
+            "url": "https://www.youtube.com/watch?v=nSin0MhfRRk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 81.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "LAFORET GRAND BAZAR 炎粒子タイポ 30s CM の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・A-・30.0秒・主要色 #950F25）。"
+          },
+          {
+            "video_id": "ErhX1teibOo",
+            "title": "K-FOOD 筆致3色ロゴ変身 30s PV",
+            "url": "https://www.youtube.com/watch?v=ErhX1teibOo",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "K-FOOD 筆致3色ロゴ変身 30s PV の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・B+・30.0秒・主要色 #F9F9F7）。"
+          },
+          {
+            "video_id": "5CfITO98wMc",
+            "title": "Netflix 2025 ラインナップ Web CM 43s",
+            "url": "https://www.youtube.com/watch?v=5CfITO98wMc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 43.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Netflix 2025 ラインナップ Web CM 43s の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・43.0秒・主要色 #08090A）。"
+          },
+          {
+            "video_id": "_H-Y1ZhWYIE",
+            "title": "球団20周年シーズン開幕 30s スポーツCM",
+            "url": "https://www.youtube.com/watch?v=_H-Y1ZhWYIE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "球団20周年シーズン開幕 30s スポーツCM の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・30.0秒・主要色 #7E0113）。"
+          },
+          {
+            "video_id": "WtCQuaR7qqs",
+            "title": "偽物 1-bitディザリング 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=WtCQuaR7qqs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "duration_sec": 175.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "偽物 1-bitディザリング 3DCG MV の冒頭シーン構成（00:00-00:22）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・175.0秒・主要色 #848277）。"
+          },
+          {
+            "video_id": "-IPI7Su-v-c",
+            "title": "もののがたり 15巻発売 漫画PV 100s",
+            "url": "https://youtu.be/-IPI7Su-v-c",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.5,
+            "duration_sec": 100.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "もののがたり 15巻発売 漫画PV 100s の冒頭シーン構成（00:00-00:10）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・A-・100.0秒・主要色 #FFFFFF）。"
+          },
+          {
+            "video_id": "uPrOrDDaP3E",
+            "title": "Happy Applecore 90s Rave Motion 30s CM",
+            "url": "https://www.youtube.com/watch?v=uPrOrDDaP3E",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 74.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Happy Applecore 90s Rave Motion 30s CM の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・B+・30.0秒・主要色 #303E79）。"
+          },
+          {
+            "video_id": "Pt9UMSpF7xE",
+            "title": "ポケポケ 夢幻パレード 3DCGトレーラー",
+            "url": "https://www.youtube.com/watch?v=Pt9UMSpF7xE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 53.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ポケポケ 夢幻パレード 3DCGトレーラー の冒頭シーン構成（00:00-00:09）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・B+・53.0秒・主要色 #512133）。"
+          },
+          {
+            "video_id": "BSwJg1vQyvM",
+            "title": "Blender & Resolve VFX Pro Reel 36s",
+            "url": "https://www.youtube.com/watch?v=BSwJg1vQyvM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 36.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Blender & Resolve VFX Pro Reel 36s の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・36.0秒・主要色 #14170C）。"
+          },
+          {
+            "video_id": "DTXlkJH6TJA",
+            "title": "ITスクール ミニマル3DCGインタビュー 148s",
+            "url": "https://www.youtube.com/watch?v=DTXlkJH6TJA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.0,
+            "duration_sec": 148.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ITスクール ミニマル3DCGインタビュー 148s の冒頭シーン構成（00:00-00:16）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B+・148.0秒・主要色 #B587B9）。"
+          },
+          {
+            "video_id": "FpzBhk-iVt8",
+            "title": "パナソニック デジタル ロトスコープ企業PV 30s",
+            "url": "https://www.youtube.com/watch?v=FpzBhk-iVt8",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 68.5,
+            "duration_sec": 29.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "パナソニック デジタル ロトスコープ企業PV 30s の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（企業映像・B・29.0秒・主要色 #03071E）。"
+          }
+        ]
+      },
+      {
+        "id": "HK-023",
+        "name": "日常静謐→0.5秒異界/闇ギャップ急転落型",
+        "english_name": "Calm Everyday to 0.5s Surreal/Dark Flip Hook",
+        "tagline": "前半のほのぼの日常・暗黒導入・白黒現実から、扉1枚・一言コピーで異界や明世界へ反転させる",
+        "summary": "Batch 2 実測13作品から抽出。前半のほのぼの日常・暗黒導入・白黒現実から、扉1枚・一言コピーで異界や明世界へ反転させる。",
+        "core_mechanism": "前半のほのぼの日常・暗黒導入・白黒現実から、扉1枚・一言コピーで異界や明世界へ反転させる",
+        "premise_formula": "日常静謐→0.5秒異界/闇ギャップ急転落型のルールを冒頭2秒で明示し、中盤の反転・解放で視聴維持を最大化する。",
+        "opening_0_2s_rule": "0〜2秒で拘束枠・走査光・対比世界の前提を無音でも伝わる1画で確定させる。",
+        "curiosity_gap_question": "この極端な制約・前提が、次の瞬間にどう裏切られ解放されるのか？",
+        "shareable_oneliner_pattern": "『日常静謐→0.5秒異界/闇ギャップ急転落型の発想が刺さりすぎて最後まで見てしまった』",
+        "anti_ai_cliche_guard": "無根拠な派手エフェクト盛りを禁止し、1つの明確な視覚ルールを貫く。",
+        "recommended_structure_ids": [
+          "ST-025",
+          "ST-020"
+        ],
+        "best_for": {
+          "media_formats": [
+            "SNS無音自動再生",
+            "ブランドCM・記念PV",
+            "高維持率アニメーションMV"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "驚嘆",
+            "没入感",
+            "記憶定着",
+            "カタルシス"
+          ]
+        },
+        "avoid_when": [
+          "多数の機能項目を均等に箇条書き紹介するだけの説明動画"
+        ],
+        "planning_principles": [
+          "制約を最初に明示する",
+          "反転・解放の瞬間を音と0〜1f同期させる"
+        ],
+        "marketing_design": {
+          "target_audience": "SNS高速スクロール層およびカルチャー・プロダクト関心層",
+          "target_emotion": "驚嘆・カタルシス",
+          "emotion_before_after": "流し見 → 制約と解放の快感による完走・シェア",
+          "primary_action": "share_empathy",
+          "primary_action_label": "感動シェア・布教",
+          "desired_action_detail": "発想と演出の切れ味に反応し保存・引用・想起へ繋げる。",
+          "x_sns_success_keys": [
+            "0〜2秒で一目で分かる視覚ルールを提示",
+            "中盤に明確な反転・解放点を配置"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "-1nKzOF8-_Q",
+            "title": "映画ちいかわ 15s ギャップTV CM",
+            "url": "https://www.youtube.com/watch?v=-1nKzOF8-_Q",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 15.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "映画ちいかわ 15s ギャップTV CM の冒頭シーン構成（00:00-00:02）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・15.0秒・主要色 #895340）。"
+          },
+          {
+            "video_id": "7xEktz73qUk",
+            "title": "みずほ 青い挑戦 #002 アニメCM 30s",
+            "url": "https://www.youtube.com/watch?v=7xEktz73qUk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "みずほ 青い挑戦 #002 アニメCM 30s の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・30.0秒・主要色 #4A6DA3）。"
+          },
+          {
+            "video_id": "7w_lLYzNMjc",
+            "title": "火焔 3DCG×和風絵巻 シネマスコープ MV",
+            "url": "https://www.youtube.com/watch?v=7w_lLYzNMjc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 182.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "火焔 3DCG×和風絵巻 シネマスコープ MV の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A・182.0秒・主要色 #310B0B）。"
+          },
+          {
+            "video_id": "BYwPol2pCFI",
+            "title": "クリアアサヒ＜生＞ 60s TV CM",
+            "url": "https://www.youtube.com/watch?v=BYwPol2pCFI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 80.5,
+            "duration_sec": 60.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "クリアアサヒ＜生＞ 60s TV CM の冒頭シーン構成（00:00-00:08）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・60.0秒・主要色 #5B5F5F）。"
+          },
+          {
+            "video_id": "hDm0hwnKm-Q",
+            "title": "エルドレインの森 Anime Trailer",
+            "url": "https://www.youtube.com/watch?v=hDm0hwnKm-Q",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 196.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "エルドレインの森 Anime Trailer の冒頭シーン構成（00:00-00:25）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・196.0秒・主要色 #FFFFFF）。"
+          },
+          {
+            "video_id": "6Q3iIhRqmy0",
+            "title": "ウマ娘 TVCM 15s（平安オーラ演出）",
+            "url": "https://www.youtube.com/watch?v=6Q3iIhRqmy0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.0,
+            "duration_sec": 15.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ウマ娘 TVCM 15s（平安オーラ演出） の冒頭シーン構成（00:00-00:02）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・15.0秒・主要色 #1B1B14）。"
+          },
+          {
+            "video_id": "-9ljRYIEWfU",
+            "title": "ビールCM 本編＋メイキング 184s",
+            "url": "https://www.youtube.com/watch?v=-9ljRYIEWfU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.0,
+            "duration_sec": 184.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ビールCM 本編＋メイキング 184s の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・184.0秒・主要色 #1B191E）。"
+          },
+          {
+            "video_id": "ux6zQ007KNo",
+            "title": "J:COM 2026 春ブランド TV CM 30s",
+            "url": "https://www.youtube.com/watch?v=ux6zQ007KNo",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 78.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "J:COM 2026 春ブランド TV CM 30s の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・30.0秒・主要色 #A6A6A7）。"
+          },
+          {
+            "video_id": "_3Hp53uVsPg",
+            "title": "東急電鉄 安心乗車篇 30s CM",
+            "url": "https://www.youtube.com/watch?v=_3Hp53uVsPg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "東急電鉄 安心乗車篇 30s CM の冒頭シーン構成（00:00-00:05）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・30.0秒・主要色 #696E51）。"
+          },
+          {
+            "video_id": "-QMftwmyW-A",
+            "title": "生成AI カオス広告 30s TV CM",
+            "url": "https://www.youtube.com/watch?v=-QMftwmyW-A",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 71.0,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "生成AI カオス広告 30s TV CM の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・B・30.0秒・主要色 #3F322A）。"
+          },
+          {
+            "video_id": "GgOgjSlL4Pc",
+            "title": "ブルータリズム廃墟ダークアート MV",
+            "url": "https://www.youtube.com/watch?v=GgOgjSlL4Pc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 249.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ブルータリズム廃墟ダークアート MV の冒頭シーン構成（00:00-00:25）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・249.0秒・主要色 #1B1C20）。"
+          },
+          {
+            "video_id": "_YkOdAxx6Qs",
+            "title": "ユートピア 水没都市アニメ MV",
+            "url": "https://www.youtube.com/watch?v=_YkOdAxx6Qs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "duration_sec": 223.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ユートピア 水没都市アニメ MV の冒頭シーン構成（00:00-00:28）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A・223.0秒・主要色 #0E0C0A）。"
+          },
+          {
+            "video_id": "RZPOe63cjgY",
+            "title": "A COMIC BOOK SAVED MY LIFE Cutout MV",
+            "url": "https://www.youtube.com/watch?v=RZPOe63cjgY",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 253.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "A COMIC BOOK SAVED MY LIFE Cutout MV の冒頭シーン構成（00:00-00:26）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・253.0秒・主要色 #AD8D46）。"
+          }
+        ]
+      },
+      {
+        "id": "HK-024",
+        "name": "縦→横90度回転・スケール＆空間解放型",
+        "english_name": "90-Degree Unfold & Spatial Scale Liberation Hook",
+        "tagline": "狭い縦枠・日常空間から90度回転・折りたたみ展開・円陣ライトショーへ一気にスケール解放する",
+        "summary": "Batch 2 実測13作品から抽出。狭い縦枠・日常空間から90度回転・折りたたみ展開・円陣ライトショーへ一気にスケール解放する。",
+        "core_mechanism": "狭い縦枠・日常空間から90度回転・折りたたみ展開・円陣ライトショーへ一気にスケール解放する",
+        "premise_formula": "縦→横90度回転・スケール＆空間解放型のルールを冒頭2秒で明示し、中盤の反転・解放で視聴維持を最大化する。",
+        "opening_0_2s_rule": "0〜2秒で拘束枠・走査光・対比世界の前提を無音でも伝わる1画で確定させる。",
+        "curiosity_gap_question": "この極端な制約・前提が、次の瞬間にどう裏切られ解放されるのか？",
+        "shareable_oneliner_pattern": "『縦→横90度回転・スケール＆空間解放型の発想が刺さりすぎて最後まで見てしまった』",
+        "anti_ai_cliche_guard": "無根拠な派手エフェクト盛りを禁止し、1つの明確な視覚ルールを貫く。",
+        "recommended_structure_ids": [
+          "ST-026",
+          "ST-020"
+        ],
+        "best_for": {
+          "media_formats": [
+            "SNS無音自動再生",
+            "ブランドCM・記念PV",
+            "高維持率アニメーションMV"
+          ],
+          "genres": [
+            "web-cm",
+            "mv",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "驚嘆",
+            "没入感",
+            "記憶定着",
+            "カタルシス"
+          ]
+        },
+        "avoid_when": [
+          "多数の機能項目を均等に箇条書き紹介するだけの説明動画"
+        ],
+        "planning_principles": [
+          "制約を最初に明示する",
+          "反転・解放の瞬間を音と0〜1f同期させる"
+        ],
+        "marketing_design": {
+          "target_audience": "SNS高速スクロール層およびカルチャー・プロダクト関心層",
+          "target_emotion": "驚嘆・カタルシス",
+          "emotion_before_after": "流し見 → 制約と解放の快感による完走・シェア",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "好意形成・購買/想起",
+          "desired_action_detail": "発想と演出の切れ味に反応し保存・引用・想起へ繋げる。",
+          "x_sns_success_keys": [
+            "0〜2秒で一目で分かる視覚ルールを提示",
+            "中盤に明確な反転・解放点を配置"
+          ]
+        },
+        "evidence_videos": [
+          {
+            "video_id": "FRIxN3i8HY4",
+            "title": "Spotify Go Stream 15s 回転TV CM",
+            "url": "https://www.youtube.com/watch?v=FRIxN3i8HY4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 77.0,
+            "duration_sec": 15.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Spotify Go Stream 15s 回転TV CM の冒頭シーン構成（00:00-00:02）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・15.0秒・主要色 #6FCE45）。"
+          },
+          {
+            "video_id": "VzRFEf-hX0w",
+            "title": "Google Pixel ひらける大画面 30s CM",
+            "url": "https://www.youtube.com/watch?v=VzRFEf-hX0w",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B",
+            "calibrated_score": 69.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Google Pixel ひらける大画面 30s CM の冒頭シーン構成（00:00-00:03）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（モーション・B・30.0秒・主要色 #F2EEEB）。"
+          },
+          {
+            "video_id": "8zxQpYYSvTM",
+            "title": "Tesla Cybertruck Rave Light Show 96s",
+            "url": "https://www.youtube.com/watch?v=8zxQpYYSvTM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 76.5,
+            "duration_sec": 96.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Tesla Cybertruck Rave Light Show 96s の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・96.0秒・主要色 #AAC6D2）。"
+          },
+          {
+            "video_id": "i1pBVMu-2Mg",
+            "title": "McLaren Artura Architectural Web CM",
+            "url": "https://www.youtube.com/watch?v=i1pBVMu-2Mg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A-",
+            "calibrated_score": 79.5,
+            "duration_sec": 36.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "McLaren Artura Architectural Web CM の冒頭シーン構成（00:00-00:05）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・A-・36.0秒・主要色 #2F2829）。"
+          },
+          {
+            "video_id": "YTxLs-7Slxg",
+            "title": "GO!!! 超現実スケールコラージュ MV",
+            "url": "https://youtu.be/YTxLs-7Slxg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 231.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "GO!!! 超現実スケールコラージュ MV の冒頭シーン構成（00:00-00:29）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・231.0秒・主要色 #DFE3E6）。"
+          },
+          {
+            "video_id": "-wb2PAx6aEs",
+            "title": "ダイナー長回し実写 Official MV 208s",
+            "url": "https://www.youtube.com/watch?v=-wb2PAx6aEs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "duration_sec": 208.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ダイナー長回し実写 Official MV 208s の冒頭シーン構成（00:00-00:12）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・208.0秒・主要色 #A30909）。"
+          },
+          {
+            "video_id": "_Y-yD_JPNDE",
+            "title": "ロボットアームVFXヒップホップ MV 192s",
+            "url": "https://www.youtube.com/watch?v=_Y-yD_JPNDE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.5,
+            "duration_sec": 192.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "ロボットアームVFXヒップホップ MV 192s の冒頭シーン構成（00:00-00:24）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・192.0秒・主要色 #0E0D10）。"
+          },
+          {
+            "video_id": "uSDtkV3PXSA",
+            "title": "GUM&DROP 網点ポップアート 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=uSDtkV3PXSA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "duration_sec": 184.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "GUM&DROP 網点ポップアート 3DCG MV の冒頭シーン構成（00:00-00:13）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・184.0秒・主要色 #59F3F9）。"
+          },
+          {
+            "video_id": "-Sb4wxbHh-4",
+            "title": "未来島 Future Island Anime Comic PV",
+            "url": "https://www.youtube.com/watch?v=-Sb4wxbHh-4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 120.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "未来島 Future Island Anime Comic PV の冒頭シーン構成（00:00-00:15）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・120.0秒・主要色 #D75F38）。"
+          },
+          {
+            "video_id": "71du1AUrMe4",
+            "title": "KURU KURU HARAJUKU ボリュメトリック MV",
+            "url": "https://www.youtube.com/watch?v=71du1AUrMe4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "duration_sec": 247.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "KURU KURU HARAJUKU ボリュメトリック MV の冒頭シーン構成（00:00-00:31）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・247.0秒・主要色 #07100E）。"
+          },
+          {
+            "video_id": "_K3SD33qAZM",
+            "title": "SUSHI HIGH 螺旋レーン 3DCG MV",
+            "url": "https://www.youtube.com/watch?v=_K3SD33qAZM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 139.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "SUSHI HIGH 螺旋レーン 3DCG MV の冒頭シーン構成（00:00-00:18）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・139.0秒・主要色 #B6555E）。"
+          },
+          {
+            "video_id": "k8SP7SrLTvc",
+            "title": "沖縄シネマティックコラボ Official MV",
+            "url": "https://www.youtube.com/watch?v=k8SP7SrLTvc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "duration_sec": 262.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "沖縄シネマティックコラボ Official MV の冒頭シーン構成（00:00-00:33）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（MV・A+・262.0秒・主要色 #434E52）。"
+          },
+          {
+            "video_id": "_jWNIcbt-ac",
+            "title": "LIPPS BOY TOKYO STREET 30s Brand Movie",
+            "url": "https://www.youtube.com/watch?v=_jWNIcbt-ac",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "B+",
+            "calibrated_score": 75.5,
+            "duration_sec": 30.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "LIPPS BOY TOKYO STREET 30s Brand Movie の冒頭シーン構成（00:00-00:04）",
+            "db_pitch_excerpt": "Batch 2実測検証済作品（CM・B+・30.0秒・主要色 #265078）。"
+          }
+        ]
       }
     ],
     "anti_patterns": [
@@ -2868,26 +3742,26 @@
     ]
   },
   "audit": {
-    "audited_at": "2026-12-23T09:55:00+09:00",
-    "ground_truth_source": "local_sqlite_calibrated_verified_batch_01",
+    "audited_at": "2026-12-23T10:00:00+09:00",
+    "ground_truth_source": "local_sqlite_batch_01_plus_batch_02",
     "status": "PASS",
-    "recipes_checked": 20,
+    "recipes_checked": 24,
     "anti_patterns_checked": 10,
-    "evidence_entries_checked": 117,
-    "unique_evidence_videos_verified": 111,
+    "evidence_entries_checked": 167,
+    "unique_evidence_videos_verified": 161,
     "calibration_breakdown": {
-      "calibrated_verified": 81,
+      "calibrated_verified": 131,
       "calibrated_unverified_genre": 14,
       "legacy_uncalibrated": 16
     },
     "action_breakdown": {
-      "quote_rt_buzz": 5,
-      "bookmark_save": 6,
-      "purchase_or_cv": 4,
+      "quote_rt_buzz": 6,
+      "bookmark_save": 7,
+      "purchase_or_cv": 5,
       "reply_discussion": 2,
-      "share_empathy": 3
+      "share_empathy": 4
     },
-    "hook_recipes_sha256": "187f97bf409894433e4b89959f5b577e842fccada4c1da2e4877bdff0afa825b",
+    "hook_recipes_sha256": "0125cf30a80e2cfc60576befdbf2254d6c6cb16168f725be5507b870f7d237d9",
     "error_count": 0,
     "warning_count": 0,
     "errors": [],
