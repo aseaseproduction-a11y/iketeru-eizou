@@ -1,11 +1,11 @@
 {
-  "schema_version": "12.0",
+  "schema_version": "13.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T10:15:00+09:00",
+  "updated_at": "2026-12-23T10:36:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v12.0【Batch 3 映像130作品横断統合】: 基礎26＋プロ130技法（DT-PRO-001〜130）＋アンチパターン156件（DAP-001〜156）＋実測150事例。",
+  "note": "v13.0【Batch 4 映像180作品横断統合】: 基礎26＋プロ140技法（DT-PRO-001〜140）＋アンチパターン166件（DAP-001〜166）＋実測165事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -95,7 +95,8 @@
             "DT-PRO-040",
             "DT-PRO-060",
             "DT-PRO-063",
-            "DT-PRO-117"
+            "DT-PRO-117",
+            "DT-PRO-138"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -144,7 +145,8 @@
             "DT-PRO-111",
             "DT-PRO-119",
             "DT-PRO-121",
-            "DT-PRO-123"
+            "DT-PRO-123",
+            "DT-PRO-131"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -185,7 +187,8 @@
             "DT-PRO-087",
             "DT-PRO-088",
             "DT-PRO-107",
-            "DT-PRO-108"
+            "DT-PRO-108",
+            "DT-PRO-136"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -221,7 +224,9 @@
             "DT-PRO-116",
             "DT-PRO-118",
             "DT-PRO-125",
-            "DT-PRO-129"
+            "DT-PRO-129",
+            "DT-PRO-132",
+            "DT-PRO-137"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -269,7 +274,10 @@
             "DT-PRO-124",
             "DT-PRO-126",
             "DT-PRO-127",
-            "DT-PRO-128"
+            "DT-PRO-128",
+            "DT-PRO-133",
+            "DT-PRO-134",
+            "DT-PRO-135"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -338,7 +346,9 @@
             "DT-PRO-099",
             "DT-PRO-100",
             "DT-PRO-120",
-            "DT-PRO-130"
+            "DT-PRO-130",
+            "DT-PRO-139",
+            "DT-PRO-140"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -357,7 +367,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 150
+      "total_cases": 165
     }
   },
   "pro_recipes": [
@@ -3804,6 +3814,212 @@
         "ui_product",
         "web_lp"
       ]
+    },
+    {
+      "id": "DT-PRO-131",
+      "name": "レトロRPGコマンド枠＆音ゲー判定HUD統合UIシステム",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-157",
+      "evidence_cases": [
+        "PRO-VID-B4-01",
+        "PRO-VID-B4-02"
+      ],
+      "core_principle": "整数倍ピクセル枠・ステータスバー・判定帯を装飾ではなく情報階層コンテナとして機能させ、高密度でも迷わせない。",
+      "parameters": {
+        "pixel_scale": "integer nearest",
+        "hud_zones": "top status + center stage"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "web_lp",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-132",
+      "name": "黒余白×縦型スマホ比率・可変1/2/3分割パネルリズム構図",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-158",
+      "evidence_cases": [
+        "PRO-VID-B4-03"
+      ],
+      "core_principle": "純黒の広大な余白に9:16縦型パネルを均等ガターで1〜3枚配置し、少ない要素で最大のリズムと視線誘導を作る。",
+      "parameters": {
+        "bg": "#000 void",
+        "panel_ratio": "9:16 x 1..3",
+        "gutter": "strict equal"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-133",
+      "name": "四隅常設アールデコ＆ゴシック額縁＋4色限定気品パレット",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-159",
+      "evidence_cases": [
+        "PRO-VID-B4-04",
+        "PRO-VID-B4-05"
+      ],
+      "core_principle": "画面四隅に精緻な装飾額縁を常設し、くすみ色＋濃紺＋白＋金など4色制限で200秒超の世界観品格を揺るがせない。",
+      "parameters": {
+        "colors_max": "4 curated",
+        "corner_frame": "safe inset >= 6%"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "packaging_brand",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-134",
+      "name": "シノワズリ装飾シンメトリー劇場舞台・一点集中フレーム",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-160",
+      "evidence_cases": [
+        "PRO-VID-B4-06"
+      ],
+      "core_principle": "左右完全シンメトリーの舞台額縁とシアン×マゼンタ2極配色で、中央被写体の演劇的カリスマを最大化する。",
+      "parameters": {
+        "symmetry": "strict bilateral",
+        "palette": "cyan x magenta"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "youtube_thumbnail"
+      ]
+    },
+    {
+      "id": "DT-PRO-135",
+      "name": "五線譜・楽譜グリッド＆スイス・タイポグラフィ時間軸構成",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-161",
+      "evidence_cases": [
+        "PRO-VID-B4-07"
+      ],
+      "core_principle": "5本水平線と等間隔バーをそのままタイポ・クレジットのベースライングリッドとして使い、音楽的秩序と幾何美を融合する。",
+      "parameters": {
+        "grid": "5-line staff baseline",
+        "style": "Swiss typo"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "slide_deck",
+        "web_lp"
+      ]
+    },
+    {
+      "id": "DT-PRO-136",
+      "name": "角丸CRT枠×極彩色マーブリング流体＋純黒木版画シルエット",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-162",
+      "evidence_cases": [
+        "PRO-VID-B4-08"
+      ],
+      "core_principle": "角丸フレーム内にうねる極彩色マーブリングと純黒シルエットのみを対置し、0.2秒のサムネ視認性とアート強度を両立する。",
+      "parameters": {
+        "frame": "rounded CRT mask",
+        "figure": "#000 woodcut"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic",
+        "banner"
+      ]
+    },
+    {
+      "id": "DT-PRO-137",
+      "name": "高彩度原色紙キャンバス×モノクロ漫画線画＋白小物対比",
+      "category": "banner",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-163",
+      "evidence_cases": [
+        "PRO-VID-B4-09",
+        "PRO-VID-B4-10"
+      ],
+      "core_principle": "マゼンタ・カナリア黄等の原色紙地へモノクロ線画キャラと純白の立体小物を重ね、色同士の喧嘩をゼロにしてスピード感を出す。",
+      "parameters": {
+        "bg": "vivid primary paper",
+        "char": "mono comic + pure white prop"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "poster_graphic"
+      ]
+    },
+    {
+      "id": "DT-PRO-138",
+      "name": "漆黒80%×マット白＆一点コーラルレッド・詩的象徴配置",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-164",
+      "evidence_cases": [
+        "PRO-VID-B4-11",
+        "PRO-VID-B4-12"
+      ],
+      "core_principle": "画面8割を漆黒または深暗色で占め、マット白の象徴物と1点だけのコーラル赤・光窓を置くことで高級感と余韻を極める。",
+      "parameters": {
+        "dark_ratio": ">= 80%",
+        "accent_spots": "1 coral / light window"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic",
+        "packaging_brand"
+      ]
+    },
+    {
+      "id": "DT-PRO-139",
+      "name": "右40%実機スマホ操作UI同期×左60%コントラスト実証分割",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-165",
+      "evidence_cases": [
+        "PRO-VID-B4-13"
+      ],
+      "core_principle": "アプリやWebサービスの訴求では画面右40%に本物の操作UIを常設同期させ、左60%の核メッセージとリアルタイム連動させる。",
+      "parameters": {
+        "split": "60% claim / 40% live UI",
+        "readability": "high contrast"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "web_lp",
+        "ui_product"
+      ]
+    },
+    {
+      "id": "DT-PRO-140",
+      "name": "極限物理実験（30μm透過等）＆補色現場1ショット証明設計",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+28〜36pt（Batch 4 検証済50映像から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-166",
+      "evidence_cases": [
+        "PRO-VID-B4-14",
+        "PRO-VID-B4-15"
+      ],
+      "core_principle": "B2B技術やインフラの価値を箇条書きにせず、石が透ける実験や緑光×オレンジ作業着の1画で0.5秒証明する。",
+      "parameters": {
+        "proof": "single visual experiment",
+        "text_lines": "<= 2"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "web_lp",
+        "banner"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -4842,6 +5058,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "何の場所・何の課題の映像か分からず視聴者が3秒で離脱する。",
       "fix_recipe": "DT-PRO-130"
+    },
+    {
+      "id": "DAP-157",
+      "name": "解像度不揃いのドット枠＋読めない過剰ゲームHUD",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "ぼやけた非整数拡大ドットと情報過多な偽ステータス帯で画面が破綻する。",
+      "fix_recipe": "DT-PRO-131"
+    },
+    {
+      "id": "DAP-158",
+      "name": "ガター不揃い・余白設計なしの窮屈コラージュ分割",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "画面いっぱいに不規則枠を詰め込み、リズム感も抜け感も消滅する。",
+      "fix_recipe": "DT-PRO-132"
+    },
+    {
+      "id": "DAP-159",
+      "name": "主役や文字へ食い込む装飾額縁のタンジェント事故",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "飾り枠の内寸余白を取らず、顔や見出しの端が額縁に刺さって見苦しくなる。",
+      "fix_recipe": "DT-PRO-133"
+    },
+    {
+      "id": "DAP-160",
+      "name": "中心軸のズレた中途半端なシンメトリー構図",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "対称を狙いながら中心が数%ズレ、意図的な緊張ではなく素人ミスに見える。",
+      "fix_recipe": "DT-PRO-134"
+    },
+    {
+      "id": "DAP-161",
+      "name": "罫線・五線譜と文字ベースラインの無関係な交差",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "飾り線を文字の背後に無秩序に重ねてしまい、視認性とスイス的秩序が崩れる。",
+      "fix_recipe": "DT-PRO-135"
+    },
+    {
+      "id": "DAP-162",
+      "name": "派手なマーブリング背景へのカラー文字直置き",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景流体と同明度の着色文字を載せて判読不能になる。",
+      "fix_recipe": "DT-PRO-136"
+    },
+    {
+      "id": "DAP-163",
+      "name": "原色背景×多色フルカラーキャラの彩度大喧嘩",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景もキャラも高彩度で潰し合い、主役と背景の分離が崩壊する。",
+      "fix_recipe": "DT-PRO-137"
+    },
+    {
+      "id": "DAP-164",
+      "name": "暗部80%の中へ差し色を5か所以上散らす焦点崩壊",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "一点集中すべき差し色を画面中に撒いてしまい、ミニマルの緊張が消える。",
+      "fix_recipe": "DT-PRO-138"
+    },
+    {
+      "id": "DAP-165",
+      "name": "小さすぎて操作が読めないモックUI＆説明文の並走",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "スマホUIを豆粒サイズで飾り置きし、結局何ができるか伝わらない。",
+      "fix_recipe": "DT-PRO-139"
+    },
+    {
+      "id": "DAP-166",
+      "name": "B2B技術の抽象ポエム羅列＆ストック握手写真",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "具体的実証を見せず『未来を創る』等の空虚な言葉と凡庸写真で信頼を失う。",
+      "fix_recipe": "DT-PRO-140"
     }
   ],
   "dissected_cases": [
@@ -11702,6 +11988,546 @@
         "color_light_surface": "主要3色 #080B08 / #3B2E27 / #211511（彩度 38.1%）の統制設計",
         "micro_craft_details": "映像シーン起点 [00:00-00:25] Changes Rising 洞窟苔シンセ Live Session（8シーン）",
         "why_ai_fails_to_reproduce": "AIは色数制約・物理接地影・HUD論理整合を崩して量産テンプレ化してしまう。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-01",
+      "title": "16bit見下ろしRPG＆3Dボクセル切替ハイブリッドMV",
+      "url": "https://www.youtube.com/watch?v=HaPyX7kHdSk",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "aff558733c179900",
+      "extracted_recipe_ids": [
+        "DT-PRO-131"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "HaPyX7kHdSk",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 135.7,
+        "luma_contrast_stddev": 71.8,
+        "mean_saturation_pct": 36.5,
+        "dominant_hex_top3": [
+          "#955E6D",
+          "#C09896",
+          "#362C3E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "現実・16bit見下ろしRPG・コマンドバトル枠を上端ステータスUIで統一接続するレイアウト",
+        "typography_architecture": "DT-PRO-131準拠の階層とコントラスト分離（主要色 #955E6D）",
+        "grid_and_tension": "実測輝度 135.7/255・コントラスト標準偏差 71.8 の空間設計",
+        "color_light_surface": "主要3色 #955E6D / #C09896 / #362C3E（彩度 36.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] 16bit見下ろしRPG＆3Dボクセル切替ハイブリッドMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-02",
+      "title": "アシッド緑×マゼンタ網点＆音ゲー判定UI統合MV",
+      "url": "https://www.youtube.com/watch?v=UgZFpO_Y6qo",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "226f3c046b66bb67",
+      "extracted_recipe_ids": [
+        "DT-PRO-131"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "UgZFpO_Y6qo",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 86.7,
+        "luma_contrast_stddev": 75.9,
+        "mean_saturation_pct": 40.3,
+        "dominant_hex_top3": [
+          "#685E64",
+          "#C9AFAB",
+          "#37232D"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "アシッド緑×マゼンタ補色網点の上へ音ゲー判定ログ・ライフバー・WARNING帯を統合",
+        "typography_architecture": "DT-PRO-131準拠の階層とコントラスト分離（主要色 #685E64）",
+        "grid_and_tension": "実測輝度 86.7/255・コントラスト標準偏差 75.9 の空間設計",
+        "color_light_surface": "主要3色 #685E64 / #C9AFAB / #37232D（彩度 40.3%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] アシッド緑×マゼンタ網点＆音ゲー判定UI統合MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-03",
+      "title": "黒余白×縦型スマホ可変1/2/3分割パネル・バイラルMV",
+      "url": "https://www.youtube.com/watch?v=kqj7b59D85Y",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "b01b1dbeef79cb66",
+      "extracted_recipe_ids": [
+        "DT-PRO-132"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "kqj7b59D85Y",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 159.3,
+        "luma_contrast_stddev": 76.1,
+        "mean_saturation_pct": 25.3,
+        "dominant_hex_top3": [
+          "#573A4E",
+          "#7D6F83",
+          "#FEE8EB"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "黒余白の中に縦型スマホ比率のパステルピンク可変パネルを1〜3本出現させるリズム構図",
+        "typography_architecture": "DT-PRO-132準拠の階層とコントラスト分離（主要色 #573A4E）",
+        "grid_and_tension": "実測輝度 159.3/255・コントラスト標準偏差 76.1 の空間設計",
+        "color_light_surface": "主要3色 #573A4E / #7D6F83 / #FEE8EB（彩度 25.3%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:22] 黒余白×縦型スマホ可変1/2/3分割パネル・バイラルMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-04",
+      "title": "ゴシック晩餐会×アールデコ四隅常設額縁4色2DMV",
+      "url": "https://www.youtube.com/watch?v=M_ijFuoASt0",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "60f501c3244bf5a7",
+      "extracted_recipe_ids": [
+        "DT-PRO-133"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "M_ijFuoASt0",
+        "calibrated_rank": "B+",
+        "calibrated_score": 76.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 152.0,
+        "luma_contrast_stddev": 81.8,
+        "mean_saturation_pct": 13.7,
+        "dominant_hex_top3": [
+          "#726C7C",
+          "#332E46",
+          "#F7F6F4"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "四隅常設のアールデコ唐草額縁と、くすみピンク・濃紺・白・金の洗練4色パレット設計",
+        "typography_architecture": "DT-PRO-133準拠の階層とコントラスト分離（主要色 #726C7C）",
+        "grid_and_tension": "実測輝度 152.0/255・コントラスト標準偏差 81.8 の空間設計",
+        "color_light_surface": "主要3色 #726C7C / #332E46 / #F7F6F4（彩度 13.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:26] ゴシック晩餐会×アールデコ四隅常設額縁4色2DMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-05",
+      "title": "モノクロゴシック大聖堂＆ローマ時計盤2DMV",
+      "url": "https://www.youtube.com/watch?v=vIHCFGj_G2E",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "f99cd87e991949ff",
+      "extracted_recipe_ids": [
+        "DT-PRO-133"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "vIHCFGj_G2E",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 92.5,
+        "luma_contrast_stddev": 85.2,
+        "mean_saturation_pct": 19.3,
+        "dominant_hex_top3": [
+          "#D4D9DC",
+          "#131518",
+          "#566169"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "モノクロ大聖堂とローマ数字時計盤で高密度2Dゴシック美術を統制する構図",
+        "typography_architecture": "DT-PRO-133準拠の階層とコントラスト分離（主要色 #D4D9DC）",
+        "grid_and_tension": "実測輝度 92.5/255・コントラスト標準偏差 85.2 の空間設計",
+        "color_light_surface": "主要3色 #D4D9DC / #131518 / #566169（彩度 19.3%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] モノクロゴシック大聖堂＆ローマ時計盤2DMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-06",
+      "title": "シノワズリ装飾シンメトリー劇場舞台シアン×マゼンタMV",
+      "url": "https://www.youtube.com/watch?v=S_jBXqUzm8U",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "f7e61a81b84dd818",
+      "extracted_recipe_ids": [
+        "DT-PRO-134"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "S_jBXqUzm8U",
+        "calibrated_rank": "B+",
+        "calibrated_score": 76.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 134.2,
+        "luma_contrast_stddev": 63.9,
+        "mean_saturation_pct": 61.5,
+        "dominant_hex_top3": [
+          "#5E6491",
+          "#41AED7",
+          "#8D246E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ターコイズシアン×マゼンタのシノワズリ装飾シンメトリー劇場舞台・単一額縁構造",
+        "typography_architecture": "DT-PRO-134準拠の階層とコントラスト分離（主要色 #5E6491）",
+        "grid_and_tension": "実測輝度 134.2/255・コントラスト標準偏差 63.9 の空間設計",
+        "color_light_surface": "主要3色 #5E6491 / #41AED7 / #8D246E（彩度 61.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] シノワズリ装飾シンメトリー劇場舞台シアン×マゼンタMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-07",
+      "title": "夕暮れ都市×五線譜スイス・タイポグラフィMV",
+      "url": "https://www.youtube.com/watch?v=fzRWpcvPJYo&list=PLKosfnGdlrBXVS-zL2aeOjkrXjKCL6drp&index=20",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "03bb0996229ceced",
+      "extracted_recipe_ids": [
+        "DT-PRO-135"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "fzRWpcvPJYo",
+        "calibrated_rank": "A-",
+        "calibrated_score": 79.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 162.2,
+        "luma_contrast_stddev": 62.0,
+        "mean_saturation_pct": 36.8,
+        "dominant_hex_top3": [
+          "#AD8178",
+          "#CEB18E",
+          "#7A4861"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "夕暮れ都市と五線譜・数字・横断歩道のスイス・タイポグラフィ建築的グリッド往復",
+        "typography_architecture": "DT-PRO-135準拠の階層とコントラスト分離（主要色 #AD8178）",
+        "grid_and_tension": "実測輝度 162.2/255・コントラスト標準偏差 62.0 の空間設計",
+        "color_light_surface": "主要3色 #AD8178 / #CEB18E / #7A4861（彩度 36.8%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] 夕暮れ都市×五線譜スイス・タイポグラフィMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-08",
+      "title": "角丸CRT枠×極彩色マーブリング流体＋純黒木版画MV",
+      "url": "https://www.youtube.com/watch?v=nAxSTbugJ_U",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "344e6520be4f0144",
+      "extracted_recipe_ids": [
+        "DT-PRO-136"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "nAxSTbugJ_U",
+        "calibrated_rank": "B+",
+        "calibrated_score": 76.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 64.8,
+        "luma_contrast_stddev": 75.6,
+        "mean_saturation_pct": 48.9,
+        "dominant_hex_top3": [
+          "#000000",
+          "#654438",
+          "#B0B35D"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "角丸CRTフレーム内に極彩色マーブリング流体と木版画調の純黒シルエットだけを配する極限対比",
+        "typography_architecture": "DT-PRO-136準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 64.8/255・コントラスト標準偏差 75.6 の空間設計",
+        "color_light_surface": "主要3色 #000000 / #654438 / #B0B35D（彩度 48.9%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:22] 角丸CRT枠×極彩色マーブリング流体＋純黒木版画MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-09",
+      "title": "原色紙キャンバス×モノクロ漫画キャラ＋飛散インク2DMV",
+      "url": "https://www.youtube.com/watch?v=vjZe8vyryfU",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "2e26fd94f8f1d9b3",
+      "extracted_recipe_ids": [
+        "DT-PRO-137"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "vjZe8vyryfU",
+        "calibrated_rank": "B+",
+        "calibrated_score": 76.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 140.3,
+        "luma_contrast_stddev": 67.7,
+        "mean_saturation_pct": 39.2,
+        "dominant_hex_top3": [
+          "#B4A090",
+          "#484258",
+          "#E2CBBE"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ホットマゼンタ・カナリア黄の原色紙キャンバスへモノクロ漫画キャラと白小物・飛散インクを衝突",
+        "typography_architecture": "DT-PRO-137準拠の階層とコントラスト分離（主要色 #B4A090）",
+        "grid_and_tension": "実測輝度 140.3/255・コントラスト標準偏差 67.7 の空間設計",
+        "color_light_surface": "主要3色 #B4A090 / #484258 / #E2CBBE（彩度 39.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:16] 原色紙キャンバス×モノクロ漫画キャラ＋飛散インク2DMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-10",
+      "title": "カナリアイエロー3D押出タイポ＆標識ハイウェイMV",
+      "url": "https://www.youtube.com/watch?v=l7Lq9OzVsMo",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "7b60164acd3a169d",
+      "extracted_recipe_ids": [
+        "DT-PRO-137"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "l7Lq9OzVsMo",
+        "calibrated_rank": "A-",
+        "calibrated_score": 77.5,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 187.5,
+        "luma_contrast_stddev": 59.9,
+        "mean_saturation_pct": 36.2,
+        "dominant_hex_top3": [
+          "#9A5635",
+          "#FDF7E2",
+          "#D8A783"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "カナリアイエロー単軸×3D押出タイポ＆道路標識・スターバースト窓の高揚グラフィック",
+        "typography_architecture": "DT-PRO-137準拠の階層とコントラスト分離（主要色 #9A5635）",
+        "grid_and_tension": "実測輝度 187.5/255・コントラスト標準偏差 59.9 の空間設計",
+        "color_light_surface": "主要3色 #9A5635 / #FDF7E2 / #D8A783（彩度 36.2%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:10] カナリアイエロー3D押出タイポ＆標識ハイウェイMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-11",
+      "title": "漆黒×マット白＆一点コーラルレッド3DミニマルMV",
+      "url": "https://www.youtube.com/watch?v=viPseCyhyOI",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "4d67c9ef8d660ac7",
+      "extracted_recipe_ids": [
+        "DT-PRO-138"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "viPseCyhyOI",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 27.3,
+        "luma_contrast_stddev": 49.9,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#080808",
+          "#0C0C0C",
+          "#0B0B0B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "漆黒#080808空間にマット白と一点のコーラルレッドだけを配する詩的ミニマル象徴配置",
+        "typography_architecture": "DT-PRO-138準拠の階層とコントラスト分離（主要色 #080808）",
+        "grid_and_tension": "実測輝度 27.3/255・コントラスト標準偏差 49.9 の空間設計",
+        "color_light_surface": "主要3色 #080808 / #0C0C0C / #0B0B0B（彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:18] 漆黒×マット白＆一点コーラルレッド3DミニマルMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-12",
+      "title": "漆黒無数糸×被写界深度ボケ浮遊ひし形窓2DMV",
+      "url": "https://www.youtube.com/watch?v=diDsFjpV8yw",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "f560a8461c2f3e41",
+      "extracted_recipe_ids": [
+        "DT-PRO-138"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "diDsFjpV8yw",
+        "calibrated_rank": "B+",
+        "calibrated_score": 77.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 51.0,
+        "luma_contrast_stddev": 52.6,
+        "mean_saturation_pct": 23.5,
+        "dominant_hex_top3": [
+          "#1A191F",
+          "#08070B",
+          "#323038"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "8割ダークトーンの漆黒糸空間に被写界深度ボケの浮遊ひし形イラスト窓を配する明暗法",
+        "typography_architecture": "DT-PRO-138準拠の階層とコントラスト分離（主要色 #1A191F）",
+        "grid_and_tension": "実測輝度 51.0/255・コントラスト標準偏差 52.6 の空間設計",
+        "color_light_surface": "主要3色 #1A191F / #08070B / #323038（彩度 23.5%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:22] 漆黒無数糸×被写界深度ボケ浮遊ひし形窓2DMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-13",
+      "title": "白ホリ急転漆黒＆右40%実機スマホUI同期Web CM",
+      "url": "https://www.youtube.com/watch?v=A72K1QMRAlw",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "5b8d172749413329",
+      "extracted_recipe_ids": [
+        "DT-PRO-139"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "A72K1QMRAlw",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 154.5,
+        "luma_contrast_stddev": 53.1,
+        "mean_saturation_pct": 23.3,
+        "dominant_hex_top3": [
+          "#ACB8CA",
+          "#B6BDD4",
+          "#4A4441"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "画面右40%に実機スマホ見積り操作UIを同期させ、左60%で価値を語る分割実証レイアウト",
+        "typography_architecture": "DT-PRO-139準拠の階層とコントラスト分離（主要色 #ACB8CA）",
+        "grid_and_tension": "実測輝度 154.5/255・コントラスト標準偏差 53.1 の空間設計",
+        "color_light_surface": "主要3色 #ACB8CA / #B6BDD4 / #4A4441（彩度 23.3%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:13] 白ホリ急転漆黒＆右40%実機スマホUI同期Web CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-14",
+      "title": "花崗岩30ミクロン精密研削・科学実験B2B企業CM",
+      "url": "https://www.youtube.com/watch?v=-nr56fLZ11o",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "be68d8d70432a656",
+      "extracted_recipe_ids": [
+        "DT-PRO-140"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "-nr56fLZ11o",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 150.3,
+        "luma_contrast_stddev": 28.2,
+        "mean_saturation_pct": 3.7,
+        "dominant_hex_top3": [
+          "#B1B0B6",
+          "#9E9EA3",
+          "#8F8F93"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "10mm花崗岩が指先で透ける30μm薄片へ変わる極限物理実験を1画面証明にするB2B設計",
+        "typography_architecture": "DT-PRO-140準拠の階層とコントラスト分離（主要色 #B1B0B6）",
+        "grid_and_tension": "実測輝度 150.3/255・コントラスト標準偏差 28.2 の空間設計",
+        "color_light_surface": "主要3色 #B1B0B6 / #9E9EA3 / #8F8F93（彩度 3.7%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:14] 花崗岩30ミクロン精密研削・科学実験B2B企業CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B4-15",
+      "title": "海運大型船ドローン空撮×機関室緑光15秒企業CM",
+      "url": "https://www.youtube.com/watch?v=1lG3spbvbqI",
+      "source_gallery": "iketeru-eizou DB (Batch 4 Verified Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "709d2718bfd1a991",
+      "extracted_recipe_ids": [
+        "DT-PRO-140"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "1lG3spbvbqI",
+        "calibrated_rank": "B",
+        "calibrated_score": 70.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 33.2,
+        "luma_contrast_stddev": 46.0,
+        "mean_saturation_pct": 63.1,
+        "dominant_hex_top3": [
+          "#000104",
+          "#264255",
+          "#102539"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "濃紺海上ドローン空撮と深い緑光機関室のオレンジ作業着を補色対比させる15秒企業CM",
+        "typography_architecture": "DT-PRO-140準拠の階層とコントラスト分離（主要色 #000104）",
+        "grid_and_tension": "実測輝度 33.2/255・コントラスト標準偏差 46.0 の空間設計",
+        "color_light_surface": "主要3色 #000104 / #264255 / #102539（彩度 63.1%）の統制設計",
+        "micro_craft_details": "映像シーン起点 [00:00-00:03] 海運大型船ドローン空撮×機関室緑光15秒企業CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
       }
     }
   ],

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>音楽図鑑 v6.0（ビジュアル100図解＋試聴）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG70並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP70件。" />
-  <meta property="og:title" content="プロ水準音楽図鑑 v6.0｜ビジュアル100図解＋試聴" />
+  <title>音楽図鑑 v7.0（ビジュアル100図解＋試聴）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG75並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP75件。" />
+  <meta property="og:title" content="プロ水準音楽図鑑 v7.0｜ビジュアル100図解＋試聴" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/music/pro/" />
-  <meta property="og:description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG70並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP70件。" />
+  <meta property="og:description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG75並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP75件。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -147,14 +147,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">MUSIC VISUAL ATLAS v6.0</div>
+        <div class="kicker">MUSIC VISUAL ATLAS v7.0</div>
         <h1>プロ水準音楽図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解120から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解130から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG70回避</span>
+          <span class="stepChip"><b>3</b> NG75回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -165,20 +165,20 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">120</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">130</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">70</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">75</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
       <div class="filterBar">
         <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
-          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (120)</button>
-        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (24)</button>
-        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (24)</button>
-        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (24)</button>
-        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (24)</button>
-        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (24)</button>
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (130)</button>
+        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (26)</button>
+        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (26)</button>
+        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (26)</button>
+        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (26)</button>
+        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (26)</button>
         </div>
         <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
       </div>
@@ -192,9 +192,9 @@
     <section class="viewPanel" id="view-ng" role="tabpanel" hidden>
       <div class="filterBar">
         <div class="tabs" id="apTabs" role="group" aria-label="NG種別フィルタ">
-          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (70)</button>
-        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (26)</button>
-        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (31)</button>
+          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (75)</button>
+        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (28)</button>
+        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (34)</button>
         <button class="fTab" data-ap="pipeline_daw" aria-pressed="false" type="button">検収/DAW (13)</button>
         </div>
       </div>
@@ -230,7 +230,7 @@
   </div>
 
   <footer>
-    <span>イケてる音楽図鑑 v6.0（基礎20 / 図解120＋試聴 / AP70）</span>
+    <span>イケてる音楽図鑑 v7.0（基礎20 / 図解130＋試聴 / AP75）</span>
     <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -429,7 +429,7 @@
           ${body}
           <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
-          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG70'} ${esc(r.id)}</text>
+          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG75'} ${esc(r.id)}</text>
           <text x="310" y="169" text-anchor="end" fill="${hudText}" font-size="8.5" font-family="monospace">${esc(hudRight)}</text>
         </svg>`;
       }

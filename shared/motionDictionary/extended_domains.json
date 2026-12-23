@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.6",
+  "schema_version": "0.7",
   "domains": [
     {
       "id": "2d_motion",
@@ -3416,6 +3416,261 @@
         "プロジェクションシルエット",
         "黒影同期",
         "_woNBiIyOKI"
+      ]
+    },
+    {
+      "no": 91,
+      "id": "tech.rpg_16bit_voxel_mode_switch",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "UI・ゲーム画面",
+      "name_ja": "16bit見下ろしRPG・コマンドUI・3Dボクセル次元切替",
+      "aliases": [
+        "レトロRPG画面切替",
+        "コマンドバトルUI遷移",
+        "ドット×ボクセル転換"
+      ],
+      "feel_tags": [
+        "kibi",
+        "pan"
+      ],
+      "tray_roles": [
+        "TRANS",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Blender",
+        "Aseprite"
+      ],
+      "primitives": [
+        "prim.scale",
+        "prim.opacity",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.14,
+        0.96,
+        0.22,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 94,
+        "fov_deg": 35
+      },
+      "look_for": "現実画面から16bit見下ろしRPG、コマンドバトル枠、3Dボクセル空間へと曲のキメで次元をシームレスに切り替え、上部ステータスUIで一体感を保つ演出。",
+      "caution": "ドット絵と高解像度UIのピクセル比がズレると安っぽくなる。整数倍ニアレスト拡大を徹底する。",
+      "terms": [
+        "16bit RPG切替",
+        "ボクセル次元転換",
+        "HaPyX7kHdSk",
+        "3TUhE6RLwzE"
+      ]
+    },
+    {
+      "no": 92,
+      "id": "tech.live_2d_natural_shadow_comp",
+      "domain": "live_action",
+      "definition_rev": 1,
+      "group": "実写・2D合成",
+      "name_ja": "実写木漏れ日・街中看板トラッキング2Dキャラ自然合成",
+      "aliases": [
+        "実写2D自然光合成",
+        "木漏れ日オクルージョン合成",
+        "街中看板トラッキング浸食"
+      ],
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Mocha Pro",
+        "Nuke"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.mask_reveal",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.2,
+        0.92,
+        0.28,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 36,
+        "intensity": 88,
+        "fov_deg": 38
+      },
+      "look_for": "実写の公園や渋谷の街並みに2Dキャラを平面貼り付けせず、木漏れ日の斑点影・遊具の前後マスク遮蔽・街中看板への平面トラッキングを経て自然に実在させる合成。",
+      "caution": "接地影と環境光の色温度を合わせないと即座に『切り抜き貼り付け』に見える。",
+      "terms": [
+        "木漏れ日2D合成",
+        "看板トラッキング",
+        "h3D9MB5asyI",
+        "nhFgmVDPNlo",
+        "-J3OnxCEzl0"
+      ]
+    },
+    {
+      "no": 93,
+      "id": "tech.vertical_multi_panel_rhythm",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "分割・レイアウト",
+      "name_ja": "黒余白×縦型スマホ可変1/2/3分割パネル・ビート開閉",
+      "aliases": [
+        "縦型可変パネル開閉",
+        "1-2-3分割ビート連動",
+        "黒余白マルチフレーム"
+      ],
+      "feel_tags": [
+        "pan",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN",
+        "TRANS"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Premiere Pro",
+        "Remotion"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.12,
+        0.98,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 16,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "背景美術を削ぎ落とした黒余白の中で、縦型スマホ比率のカラーパネルをビートに合わせて1本・2本・3本と瞬時に開閉させ、画面リズムそのもので中毒性を生む演出。",
+      "caution": "パネル間隔（ガター幅）がガタつくと雑に見える。均等ガターと非対称スナップイージングを固定する。",
+      "terms": [
+        "縦型可変パネル",
+        "黒余白ビート分割",
+        "kqj7b59D85Y"
+      ]
+    },
+    {
+      "no": 94,
+      "id": "tech.marble_crt_woodcut_silhouette",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "流体・シルエット",
+      "name_ja": "角丸CRT枠×極彩色マーブリング流体＋純黒木版画シルエット",
+      "aliases": [
+        "マーブリング流体シルエット",
+        "角丸CRT木版画ルック",
+        "サーマル流体マスク"
+      ],
+      "feel_tags": [
+        "suu",
+        "dokin"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "TouchDesigner",
+        "Blender"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.opacity",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.18,
+        0.94,
+        0.26,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 42,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "角丸CRTマットの内側で、温度変化のようにうねる極彩色マーブリング流体と純黒の木版画シルエットだけを対置し、記号的オブジェと歌詞を鮮烈に浮かび上がらせるルック。",
+      "caution": "マーブリングの彩度と文字色が衝突すると読めない。シルエット・文字は完全純黒または純白へロックする。",
+      "terms": [
+        "マーブリングCRT",
+        "木版画シルエット",
+        "nAxSTbugJ_U"
+      ]
+    },
+    {
+      "no": 95,
+      "id": "tech.ornate_frame_25d_parallax_dolly",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "額縁・パララックス",
+      "name_ja": "四隅装飾額縁・シノワズリ劇場×2.5Dパララックス横ドリー",
+      "aliases": [
+        "装飾額縁2.5Dドリー",
+        "シノワズリ劇場フレーム",
+        "ゴシック洋館パララックス"
+      ],
+      "feel_tags": [
+        "suu",
+        "byun"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Blender",
+        "Live2D"
+      ],
+      "primitives": [
+        "prim.camera_z",
+        "prim.position",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.16,
+        0.95,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 48,
+        "intensity": 90,
+        "fov_deg": 36
+      },
+      "look_for": "画面四隅に常設したアールデコ唐草・ゴシック額縁・シノワズリ舞台枠を最前景アンカーとし、背後の柱・人物・背景をZ軸3〜5層へ分離して優雅に横ドリーさせる演出。",
+      "caution": "前景額縁が主役の顔や歌詞と被るタンジェント事故を避け、内寸セーフエリアを厳格に保つ。",
+      "terms": [
+        "四隅装飾額縁",
+        "2.5Dパララックス",
+        "M_ijFuoASt0",
+        "S_jBXqUzm8U",
+        "H4oQ7Fb0k5Y"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 {
-  "schema_version": "6.0",
+  "schema_version": "7.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -102,7 +102,12 @@
         "AP-067",
         "AP-068",
         "AP-069",
-        "AP-070"
+        "AP-070",
+        "AP-071",
+        "AP-072",
+        "AP-073",
+        "AP-074",
+        "AP-075"
       ]
     },
     "stage_2_purpose_routing": {
@@ -110,7 +115,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 24,
+          "count": 26,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -135,12 +140,14 @@
             "MU-PRO-101",
             "MU-PRO-102",
             "MU-PRO-111",
-            "MU-PRO-112"
+            "MU-PRO-112",
+            "MU-PRO-121",
+            "MU-PRO-122"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 24,
+          "count": 26,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -165,12 +172,14 @@
             "MU-PRO-103",
             "MU-PRO-104",
             "MU-PRO-113",
-            "MU-PRO-114"
+            "MU-PRO-114",
+            "MU-PRO-123",
+            "MU-PRO-124"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 24,
+          "count": 26,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -195,12 +204,14 @@
             "MU-PRO-105",
             "MU-PRO-106",
             "MU-PRO-115",
-            "MU-PRO-116"
+            "MU-PRO-116",
+            "MU-PRO-125",
+            "MU-PRO-126"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 24,
+          "count": 26,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -225,12 +236,14 @@
             "MU-PRO-107",
             "MU-PRO-108",
             "MU-PRO-117",
-            "MU-PRO-118"
+            "MU-PRO-118",
+            "MU-PRO-127",
+            "MU-PRO-128"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 24,
+          "count": 26,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -255,7 +268,9 @@
             "MU-PRO-109",
             "MU-PRO-110",
             "MU-PRO-119",
-            "MU-PRO-120"
+            "MU-PRO-120",
+            "MU-PRO-129",
+            "MU-PRO-130"
           ]
         }
       }
@@ -267,11 +282,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 120,
-    "anti_patterns_count": 70,
+    "pro_recipes_count": 130,
+    "anti_patterns_count": 75,
     "anti_pattern_categories": {
-      "ai_slop": 26,
-      "amateur_ng": 31,
+      "ai_slop": 28,
+      "amateur_ng": 34,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -1760,6 +1775,124 @@
         "source_vid": "_woNBiIyOKI"
       },
       "paired_ap": "AP-028"
+    },
+    {
+      "id": "MU-PRO-121",
+      "domain": "arrangement_structure",
+      "name": "16bitチップチューン↔フルバンド↔コマンドSE階層展開（HaPyX7kHdSk由来）",
+      "core_principle": "8bit/16bit矩形波イントロからコマンド選択SEを合図にフルバンドへ爆発させ、映像の次元切替と一体化する。",
+      "parameters": {
+        "lpf_8bit": "9kHz",
+        "switch_cue": "command SE",
+        "source_vid": "HaPyX7kHdSk"
+      },
+      "paired_ap": "AP-071"
+    },
+    {
+      "id": "MU-PRO-122",
+      "domain": "arrangement_structure",
+      "name": "音ゲーボス曲・変拍子＋WARNING無音ブレイク直撃構造（UgZFpO_Y6qo由来）",
+      "core_principle": "200BPM超の高密度展開の中に意図的なWARNING無音ブレイクと変拍子転調を挿み、極限スリルを作る。",
+      "parameters": {
+        "break_beats": "0.5-1 beat mute",
+        "source_vid": "UgZFpO_Y6qo"
+      },
+      "paired_ap": "AP-072"
+    },
+    {
+      "id": "MU-PRO-123",
+      "domain": "melody_harmony",
+      "name": "ゴシック・アールデコ調ハーモニックマイナー＋鐘ペダル（vIHCFGj_G2E由来）",
+      "core_principle": "ハーモニックマイナーの緊張和声へ時計鐘のペダル音を1小節頭だけ置き、気品と背徳感を両立する。",
+      "parameters": {
+        "scale": "harmonic minor",
+        "bell_eq": "dip 2.5kHz",
+        "source_vid": "vIHCFGj_G2E"
+      },
+      "paired_ap": "AP-073"
+    },
+    {
+      "id": "MU-PRO-124",
+      "domain": "melody_harmony",
+      "name": "ジャズ盆踊り・ヨナ抜き和音階×スウィングブラス交配（R0dez18pxes由来）",
+      "core_principle": "日本の陰旋法・ヨナ抜き旋律へジャズ9thコードと跳ねるスウィングブラスを掛け合わせ強烈な個性を生む。",
+      "parameters": {
+        "scale": "In-sen + Jazz 9th",
+        "source_vid": "R0dez18pxes"
+      },
+      "paired_ap": "AP-014"
+    },
+    {
+      "id": "MU-PRO-125",
+      "domain": "rhythm_groove_bass",
+      "name": "バイラル引き算ビート・極限無音間合い＆跳ねベース（kqj7b59D85Y由来）",
+      "core_principle": "キック・スネア・跳ねベースの3要素へ削ぎ落とし、空白の呼吸と16分裏のキレだけで2,800万再生級の中毒性を生む。",
+      "parameters": {
+        "floor_clean": "<= -48 dBFS",
+        "elements": "3 core",
+        "source_vid": "kqj7b59D85Y"
+      },
+      "paired_ap": "AP-074"
+    },
+    {
+      "id": "MU-PRO-126",
+      "domain": "rhythm_groove_bass",
+      "name": "シノワズリ・トラップ三連ハイハット＆808ピッチグライド（S_jBXqUzm8U由来）",
+      "core_principle": "東洋的ペンタトニック上物と高速1/32三連ハイハット＋重厚808グライドを融合し演劇的グルーヴを作る。",
+      "parameters": {
+        "hat_rolls": "1/32 triplet",
+        "sub_glide": "808 mono",
+        "source_vid": "S_jBXqUzm8U"
+      },
+      "paired_ap": "AP-018"
+    },
+    {
+      "id": "MU-PRO-127",
+      "domain": "sound_design_synth",
+      "name": "親密アコースティック・ピアノ×微細デジタル粒子対比（_O0h2WqEFjo由来）",
+      "core_principle": "生々しいフェルトピアノの近接音像へ微細なクリック・ノイズ粒子を低音量で寄り添わせ、痛切な心理世界を描く。",
+      "parameters": {
+        "piano": "close felt",
+        "glitch_bed": "-24 dBFS",
+        "source_vid": "_O0h2WqEFjo"
+      },
+      "paired_ap": "AP-022"
+    },
+    {
+      "id": "MU-PRO-128",
+      "domain": "sound_design_synth",
+      "name": "地下空間スーパーカー・重低音リバースベース＆金属打撃（eB2kswPDFaI由来）",
+      "core_principle": "空間残響を活かした重低音リバースベースと硬質なメタリックパーカスで、濡れた地下駐車場の冷徹な格を作る。",
+      "parameters": {
+        "reese_sub": "mono <110Hz",
+        "metal_hit": "4-7kHz",
+        "source_vid": "eB2kswPDFaI"
+      },
+      "paired_ap": "AP-069"
+    },
+    {
+      "id": "MU-PRO-129",
+      "domain": "mix_master_space",
+      "name": "キャバレー大群舞ミュージカル・ブラス＆コーラス左右ワイド定位（pWY-S_wGlOs由来）",
+      "core_principle": "リードとキックをセンター芯に固定し、ブラス隊と大群舞コーラスをL/R 65〜85%へ広げて華やかな劇場空間を組む。",
+      "parameters": {
+        "pan_brass": "L/R 70%",
+        "center_lock": "lead + kick",
+        "source_vid": "pWY-S_wGlOs"
+      },
+      "paired_ap": "AP-073"
+    },
+    {
+      "id": "MU-PRO-130",
+      "domain": "mix_master_space",
+      "name": "B2B精密研削・物理フォーリー主導の超クリアCMミックス（-nr56fLZ11o由来）",
+      "core_principle": "精密研削・水・機関室のリアル物理音を主役に据え、BGMはダッキング-12dBで引き立てて説得力を最大化する。",
+      "parameters": {
+        "bgm_duck_db": "-12 dB",
+        "foley_lead": "natural dry",
+        "source_vid": "-nr56fLZ11o"
+      },
+      "paired_ap": "AP-075"
     }
   ],
   "anti_patterns": [
@@ -2322,6 +2455,46 @@
       "title": "スタジアム/大空間ライブ演出での無制御ロングリバーブ",
       "symptom": "大規模会場感を狙って全トラックへ4秒リバーブを掛け、ビートの輪郭が全滅する。",
       "fix": "キックとベースはドライ維持し、拍手・空間アンビエンスと高域スネアのみ大空間へ送る。"
+    },
+    {
+      "id": "AP-071",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "チップチューン矩形波の無フィルタ高域耳刺さり",
+      "symptom": "8bit/16bit矩形波をLPF無しで生楽器の上へ大音量で重ね、3〜6kHzが耳に痛く浮く。",
+      "fix": "チップチューン層はLPF 8〜10kHz＋3.5kHzを-2.5dB整え、バンド帯域へ馴染ませる。"
+    },
+    {
+      "id": "AP-072",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "高速音ゲー曲での全小節フル連打による疲労・緩急喪失",
+      "symptom": "高BPMで休符もブレイクもなく音符を敷き詰め、難関ボス曲のスリルではなく騒音になる。",
+      "fix": "WARNING帯やキメ直前に0.5〜1拍の完全無音ブレイクを置き落差を作る。"
+    },
+    {
+      "id": "AP-073",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ゴシック鐘・チェンバロ・ストリングスの中高域共鳴渋滞",
+      "symptom": "倍音豊富なクラシカル楽器を同じ2〜4kHz帯へ同時配置し、ボーカルが完全に埋もれる。",
+      "fix": "ボーカル帯域2.5kHzをダイナミックEQで空け、鐘は空間アクセントに限定する。"
+    },
+    {
+      "id": "AP-074",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "引き算バイラル曲での無音部ノイズ・リズムよれ",
+      "symptom": "音数を削ぎ落としたアレンジなのにキックとベースの位相・タイミングが甘くグルーヴが死ぬ。",
+      "fix": "音数が少ないほどトランジェント精度と-48dBFS空間クリーン度を厳格に管理する。"
+    },
+    {
+      "id": "AP-075",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "B2B精密CMでの安易なシンセBGM過多による物理音かき消し",
+      "symptom": "せっかくの研削音や現場フォーリーの迫力を凡庸なコーポレートBGMで潰してしまう。",
+      "fix": "物理フォーリー主役時はBGMをサイドチェイン/空間抜きで-12dB以下へ退かせる。"
     }
   ]
 }
