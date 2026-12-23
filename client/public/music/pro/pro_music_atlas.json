@@ -1,5 +1,5 @@
 {
-  "schema_version": "10.0",
+  "schema_version": "11.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -122,7 +122,12 @@
         "AP-087",
         "AP-088",
         "AP-089",
-        "AP-090"
+        "AP-090",
+        "AP-091",
+        "AP-092",
+        "AP-093",
+        "AP-094",
+        "AP-095"
       ]
     },
     "stage_2_purpose_routing": {
@@ -130,7 +135,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 32,
+          "count": 34,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -163,12 +168,14 @@
             "MU-PRO-141",
             "MU-PRO-142",
             "MU-PRO-151",
-            "MU-PRO-152"
+            "MU-PRO-152",
+            "MU-PRO-161",
+            "MU-PRO-162"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 32,
+          "count": 34,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -201,12 +208,14 @@
             "MU-PRO-143",
             "MU-PRO-144",
             "MU-PRO-153",
-            "MU-PRO-154"
+            "MU-PRO-154",
+            "MU-PRO-163",
+            "MU-PRO-164"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 32,
+          "count": 34,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -239,12 +248,14 @@
             "MU-PRO-145",
             "MU-PRO-146",
             "MU-PRO-155",
-            "MU-PRO-156"
+            "MU-PRO-156",
+            "MU-PRO-165",
+            "MU-PRO-166"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 32,
+          "count": 34,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -277,12 +288,14 @@
             "MU-PRO-147",
             "MU-PRO-148",
             "MU-PRO-157",
-            "MU-PRO-158"
+            "MU-PRO-158",
+            "MU-PRO-167",
+            "MU-PRO-168"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 32,
+          "count": 34,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -315,7 +328,9 @@
             "MU-PRO-149",
             "MU-PRO-150",
             "MU-PRO-159",
-            "MU-PRO-160"
+            "MU-PRO-160",
+            "MU-PRO-169",
+            "MU-PRO-170"
           ]
         }
       }
@@ -327,11 +342,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 160,
-    "anti_patterns_count": 90,
+    "pro_recipes_count": 170,
+    "anti_patterns_count": 95,
     "anti_pattern_categories": {
-      "ai_slop": 34,
-      "amateur_ng": 43,
+      "ai_slop": 36,
+      "amateur_ng": 46,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -3352,6 +3367,296 @@
       "recommended_craft_params": {
         "width": "mono to wide swell"
       }
+    },
+    {
+      "id": "MU-PRO-161",
+      "domain": "arrangement_structure",
+      "name": "導電インク点灯96秒CM・ペンフォーリー→温かな弦楽全点灯展開（DEUMG4z7JgY由来）",
+      "core_principle": "ペン先の摩擦音と繊細なピアノ単音から街灯点灯に合わせて弦楽を広げ、企業感動を設計する。",
+      "parameters": {
+        "arc": "pen foley -> full strings",
+        "source_vid": "DEUMG4z7JgY"
+      },
+      "paired_ap": "AP-091",
+      "measured_from_video": {
+        "source_video_id": "DEUMG4z7JgY",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 95.62,
+        "measured_bpm": 172.3,
+        "integrated_lufs": -15.9,
+        "lra_lu": 10.0,
+        "true_peak_dbtp": -0.1,
+        "crest_factor_db": 18.86,
+        "sub_to_mid_db": -4.1,
+        "spectral_centroid_hz": 2226.9,
+        "measured_dynamic_range_db": 10.35,
+        "measured_breather_pct": 19.0
+      },
+      "recommended_craft_params": {
+        "arc": "pen foley -> full strings"
+      }
+    },
+    {
+      "id": "MU-PRO-162",
+      "domain": "arrangement_structure",
+      "name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+      "core_principle": "30秒の極短尺でタイポ出現フレームと打楽器キメを完全同期し、後半夜景で一気に音場を広げる。",
+      "parameters": {
+        "len": "30s exact hit-sync",
+        "source_vid": "9ltHtXPc_zo"
+      },
+      "paired_ap": "AP-092",
+      "measured_from_video": {
+        "source_video_id": "9ltHtXPc_zo",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 30.04,
+        "measured_bpm": 143.6,
+        "integrated_lufs": -20.2,
+        "lra_lu": 6.4,
+        "true_peak_dbtp": -7.3,
+        "crest_factor_db": 17.12,
+        "sub_to_mid_db": 7.0,
+        "spectral_centroid_hz": 3199.3,
+        "measured_dynamic_range_db": 10.04,
+        "measured_breather_pct": 95.0
+      },
+      "recommended_craft_params": {
+        "len": "30s exact hit-sync"
+      }
+    },
+    {
+      "id": "MU-PRO-163",
+      "domain": "melody_harmony",
+      "name": "暗闇スリット導入×聖歌隊コーラス爆発68秒コミックPV設計（LuF7zWmVlgs由来）",
+      "core_principle": "無音に近い暗闇導入から荘厳な合唱モチーフを一気に炸裂させ、鳥肌級の期待感を作る。",
+      "parameters": {
+        "choir_hpf": "220Hz clean",
+        "source_vid": "LuF7zWmVlgs"
+      },
+      "paired_ap": "AP-095",
+      "measured_from_video": {
+        "source_video_id": "LuF7zWmVlgs",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 68.17,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -9.8,
+        "lra_lu": 5.4,
+        "true_peak_dbtp": -0.7,
+        "crest_factor_db": 12.46,
+        "sub_to_mid_db": 13.7,
+        "spectral_centroid_hz": 3138.0,
+        "measured_dynamic_range_db": 8.16,
+        "measured_breather_pct": 57.0
+      },
+      "recommended_craft_params": {
+        "choir_hpf": "220Hz clean"
+      }
+    },
+    {
+      "id": "MU-PRO-164",
+      "domain": "melody_harmony",
+      "name": "合唱応援276秒ブランド映画・静謐独唱→空間拡がりクレッシェンド（gX2YMXVxkhI由来）",
+      "core_principle": "無人教室の乾いた静けさから段階的に合唱ハーモニーを重ね、深い共感と余韻を刻む。",
+      "parameters": {
+        "dynamics": "wide vocal swell",
+        "source_vid": "gX2YMXVxkhI"
+      },
+      "paired_ap": "AP-091",
+      "measured_from_video": {
+        "source_video_id": "gX2YMXVxkhI",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 276.29,
+        "measured_bpm": 143.6,
+        "integrated_lufs": -24.0,
+        "lra_lu": 7.1,
+        "true_peak_dbtp": -9.2,
+        "crest_factor_db": 17.71,
+        "sub_to_mid_db": -3.2,
+        "spectral_centroid_hz": 1801.7,
+        "measured_dynamic_range_db": 8.7,
+        "measured_breather_pct": 42.0
+      },
+      "recommended_craft_params": {
+        "dynamics": "wide vocal swell"
+      }
+    },
+    {
+      "id": "MU-PRO-165",
+      "domain": "rhythm_groove_bass",
+      "name": "モーションロゴ68秒VI・ドット罫線クリック同期ポリリズム（DVTp2N1wuzw由来）",
+      "core_principle": "ノート罫線の幾何展開へ1フレーム単位で噛み合うドライなクリックと軽快パルスを組む。",
+      "parameters": {
+        "sync": "grid-click groove",
+        "source_vid": "DVTp2N1wuzw"
+      },
+      "paired_ap": "AP-092",
+      "measured_from_video": {
+        "source_video_id": "DVTp2N1wuzw",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 68.01,
+        "measured_bpm": 112.3,
+        "integrated_lufs": -16.4,
+        "lra_lu": 11.9,
+        "true_peak_dbtp": 0.2,
+        "crest_factor_db": 20.4,
+        "sub_to_mid_db": 12.4,
+        "spectral_centroid_hz": 2449.7,
+        "measured_dynamic_range_db": 19.78,
+        "measured_breather_pct": 47.0
+      },
+      "recommended_craft_params": {
+        "sync": "grid-click groove"
+      }
+    },
+    {
+      "id": "MU-PRO-166",
+      "domain": "rhythm_groove_bass",
+      "name": "15秒ファッションTV-CM・金雲滑走＆墨飛沫アタックビート（sbD7SBCyfsM由来）",
+      "core_principle": "わずか15秒で記憶を奪う鋭いパーカッシブ・アタックと墨飛沫トランジェントを叩き込む。",
+      "parameters": {
+        "len": "15s punch attack",
+        "source_vid": "sbD7SBCyfsM"
+      },
+      "paired_ap": "AP-092",
+      "measured_from_video": {
+        "source_video_id": "sbD7SBCyfsM",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 15.02,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -9.7,
+        "lra_lu": 2.7,
+        "true_peak_dbtp": 1.0,
+        "crest_factor_db": 11.35,
+        "sub_to_mid_db": 15.3,
+        "spectral_centroid_hz": 2856.7,
+        "measured_dynamic_range_db": 3.21,
+        "measured_breather_pct": 46.0
+      },
+      "recommended_craft_params": {
+        "len": "15s punch attack"
+      }
+    },
+    {
+      "id": "MU-PRO-167",
+      "domain": "sound_design_synth",
+      "name": "書道流体93秒CGI・着筆摩擦フォーリー×漆黒サブパルス音響（4sr8LDdc-uA由来）",
+      "core_principle": "筆が紙に触れる微細音と黒墨バーストに同期する深いサブインパクトで和モダン品格を極める。",
+      "parameters": {
+        "foley": "brush + deep sub",
+        "source_vid": "4sr8LDdc-uA"
+      },
+      "paired_ap": "AP-093",
+      "measured_from_video": {
+        "source_video_id": "4sr8LDdc-uA",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 92.5,
+        "measured_bpm": 53.8,
+        "integrated_lufs": -20.6,
+        "lra_lu": 14.7,
+        "true_peak_dbtp": -2.1,
+        "crest_factor_db": 22.86,
+        "sub_to_mid_db": -7.4,
+        "spectral_centroid_hz": 708.2,
+        "measured_dynamic_range_db": 17.33,
+        "measured_breather_pct": 37.0
+      },
+      "recommended_craft_params": {
+        "foley": "brush + deep sub"
+      }
+    },
+    {
+      "id": "MU-PRO-168",
+      "domain": "sound_design_synth",
+      "name": "指先RGB点灯30秒ディスプレイCM・透明ハーモニクスUIサウンド（g6y9YM0xIv8由来）",
+      "core_principle": "指先タッチとRGB発光へ心地よい高純度チャイム倍音を同期させ、色彩美を耳でも感じさせる。",
+      "parameters": {
+        "ui_tone": "pure harmonic chime",
+        "source_vid": "g6y9YM0xIv8"
+      },
+      "paired_ap": "AP-094",
+      "measured_from_video": {
+        "source_video_id": "g6y9YM0xIv8",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 30.04,
+        "measured_bpm": 103.4,
+        "integrated_lufs": -24.1,
+        "lra_lu": 4.6,
+        "true_peak_dbtp": -11.9,
+        "crest_factor_db": 14.7,
+        "sub_to_mid_db": 9.9,
+        "spectral_centroid_hz": 2055.5,
+        "measured_dynamic_range_db": 8.59,
+        "measured_breather_pct": 44.0
+      },
+      "recommended_craft_params": {
+        "ui_tone": "pure harmonic chime"
+      }
+    },
+    {
+      "id": "MU-PRO-169",
+      "domain": "mix_master_space",
+      "name": "実写俯瞰AR測位172秒CM・環境雑踏×心地よい緑光チャイム定位（LO4wamMlCKQ由来）",
+      "core_principle": "雑踏アンビエンスの中で測位UIの柔らかなパルス音だけを明瞭に浮かせる立体空間ミックス。",
+      "parameters": {
+        "ar_cue": "warm mid-high pocket",
+        "source_vid": "LO4wamMlCKQ"
+      },
+      "paired_ap": "AP-094",
+      "measured_from_video": {
+        "source_video_id": "LO4wamMlCKQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 171.54,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -16.1,
+        "lra_lu": 8.7,
+        "true_peak_dbtp": -1.8,
+        "crest_factor_db": 16.76,
+        "sub_to_mid_db": 12.3,
+        "spectral_centroid_hz": 2205.7,
+        "measured_dynamic_range_db": 12.07,
+        "measured_breather_pct": 55.0
+      },
+      "recommended_craft_params": {
+        "ar_cue": "warm mid-high pocket"
+      }
+    },
+    {
+      "id": "MU-PRO-170",
+      "domain": "mix_master_space",
+      "name": "超高層落下×流体クローム90秒SF-OP・重低音空間＆超高域煌めき（rH8FCwzOdpI由来）",
+      "core_principle": "谷底落下の重厚サブベースとクローム羽ばたきの繊細高域をワイド音場で両立させるSFミックス。",
+      "parameters": {
+        "space": "sub depth + chrome air",
+        "source_vid": "rH8FCwzOdpI"
+      },
+      "paired_ap": "AP-095",
+      "measured_from_video": {
+        "source_video_id": "rH8FCwzOdpI",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 89.98,
+        "measured_bpm": 172.3,
+        "integrated_lufs": -14.1,
+        "lra_lu": 6.3,
+        "true_peak_dbtp": -1.5,
+        "crest_factor_db": 14.17,
+        "sub_to_mid_db": 13.5,
+        "spectral_centroid_hz": 2382.0,
+        "measured_dynamic_range_db": 7.42,
+        "measured_breather_pct": 61.0
+      },
+      "recommended_craft_params": {
+        "space": "sub depth + chrome air"
+      }
     }
   ],
   "anti_patterns": [
@@ -4074,6 +4379,46 @@
       "title": "ヒップホップ・ミニマルビートでの過剰上モノ詰め込み",
       "symptom": "808とタイトなピアノ反復が核なのにパッドやシンセを盛りすぎて空間の緊張感を殺す。",
       "fix": "音数を3〜4要素へ極限削減し、1音ごとのクレストと無音ポケットで迫力を出す。"
+    },
+    {
+      "id": "AP-091",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "企業ブランデッドCMでの過剰音圧張り付き（-7 LUFS常時飽和）",
+      "symptom": "情緒ある手描き点灯や合唱CMなのにEDM並みにコンプ潰しをして温もりと涙腺の余白を壊す。",
+      "fix": "放送・ブランド基準の-15〜-20 LUFSと広いクレストファクターを保ち、終盤点灯で自然に開く。"
+    },
+    {
+      "id": "AP-092",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "15〜30秒TV-CMでの主題不在＆尻切れフェードアウト",
+      "symptom": "短い尺なのにダラダラ前奏を引き、決めロゴの瞬間に音が曖昧に消えて記憶に残らない。",
+      "fix": "開始1秒で象徴音色・リズムを提示し、28秒目のロゴ着地へ明確なキメ和音＋0.5秒余韻を置く。"
+    },
+    {
+      "id": "AP-093",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "書道・和モダン映像への安易な琴ループ＆EDMキック雑合体",
+      "symptom": "流体墨の繊細な物理質感にテンプレ和風ループを貼り付け、安価な観光動画に劣化する。",
+      "fix": "墨の摩擦フォーリーと深い和太鼓低域・静寂の間合いだけで高貴な音像を組む。"
+    },
+    {
+      "id": "AP-094",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "テック製品AR機能CMでの耳障りな高域ビープ音連打",
+      "symptom": "位置誘導やLED発光のSEに鋭すぎるサイン波ビープを多用し、視聴者が不快に感じる。",
+      "fix": "柔らかなマリンバ・木琴系クリックと温かみのある倍音チャイムで心地よいUIフィードバックにする。"
+    },
+    {
+      "id": "AP-095",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "合唱・オーケストラ爆発PVでの帯域団子＆サブ低域濁り",
+      "symptom": "聖歌隊コーラスと重低音打楽器の中低域（200〜400Hz）が衝突して迫力ではなく濁りになる。",
+      "fix": "合唱の250Hz以下を整理し、サブ打楽器はモノラル集中させて荘厳な縦の抜けを確保する。"
     }
   ]
 }

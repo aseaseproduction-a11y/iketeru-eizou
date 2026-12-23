@@ -1,11 +1,11 @@
 {
-  "schema_version": "16.0",
+  "schema_version": "17.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T15:30:00+09:00",
+  "updated_at": "2026-12-23T16:18:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v16.0【Batch 7 映像330作品横断統合・世界基準名作50本実測反映】: 基礎26＋プロ170技法（DT-PRO-101〜170に実測/推奨厳格分離）＋アンチパターン196件＋実測210事例。",
+  "note": "v17.0【Batch 8 映像380作品横断統合・商業CM/ブランド映画/モーションロゴ50本実測反映】: 基礎26＋プロ180技法（DT-PRO-101〜180に実測/推奨厳格分離）＋アンチパターン206件＋実測225事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -100,7 +100,9 @@
             "DT-PRO-147",
             "DT-PRO-158",
             "DT-PRO-159",
-            "DT-PRO-163"
+            "DT-PRO-163",
+            "DT-PRO-174",
+            "DT-PRO-175"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -154,7 +156,8 @@
             "DT-PRO-149",
             "DT-PRO-150",
             "DT-PRO-155",
-            "DT-PRO-164"
+            "DT-PRO-164",
+            "DT-PRO-176"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -200,7 +203,8 @@
             "DT-PRO-141",
             "DT-PRO-154",
             "DT-PRO-165",
-            "DT-PRO-168"
+            "DT-PRO-168",
+            "DT-PRO-178"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -302,7 +306,9 @@
             "DT-PRO-157",
             "DT-PRO-161",
             "DT-PRO-166",
-            "DT-PRO-170"
+            "DT-PRO-170",
+            "DT-PRO-172",
+            "DT-PRO-179"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -346,7 +352,10 @@
             "DT-PRO-145",
             "DT-PRO-151",
             "DT-PRO-160",
-            "DT-PRO-162"
+            "DT-PRO-162",
+            "DT-PRO-171",
+            "DT-PRO-173",
+            "DT-PRO-177"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -378,7 +387,8 @@
             "DT-PRO-130",
             "DT-PRO-139",
             "DT-PRO-140",
-            "DT-PRO-167"
+            "DT-PRO-167",
+            "DT-PRO-180"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -397,7 +407,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 210
+      "total_cases": 225
     }
   },
   "pro_recipes": [
@@ -6043,6 +6053,411 @@
         "window": "oval / neon depth layer",
         "layers": "2 distinct planes"
       }
+    },
+    {
+      "id": "DT-PRO-171",
+      "name": "白紙上・導電インク極細配線＆ミニチュア実光点灯ブランド構図",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-197",
+      "evidence_cases": [
+        "PRO-VID-B8-01"
+      ],
+      "core_principle": "余白豊かな白紙面へ極細の導電インク線とミニチュア実物パーツを配し、実光点灯へ繋げて企業パーパスの誠実さを伝える。",
+      "parameters": {
+        "surface": "clean paper + fine trace",
+        "key_glow": "real-light point"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "web_lp",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "DEUMG4z7JgY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:24",
+        "extracted_at_sec": 18.0,
+        "frame_sha256_16": "b2640335fb76a5a9",
+        "mean_luminance_0_255": 149.0,
+        "luma_contrast_stddev": 18.8,
+        "mean_saturation_pct": 11.4,
+        "dominant_hex_top3": [
+          "#9891A6",
+          "#A099AA",
+          "#A59EAD"
+        ]
+      },
+      "recommended_craft_params": {
+        "surface": "clean paper + fine trace",
+        "key_glow": "real-light point"
+      }
+    },
+    {
+      "id": "DT-PRO-172",
+      "name": "純白90%無空間×黒墨放射バースト・極限モノクロ和モダン構図",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-198",
+      "evidence_cases": [
+        "PRO-VID-B8-02"
+      ],
+      "core_principle": "完全な白無空間9割以上の中に漆黒の筆致・飛沫1点だけを爆発させ、余白の緊張と気品を最高値へ引き上げる。",
+      "parameters": {
+        "white_area": ">= 88%",
+        "contrast": "pure #000 on #FFF"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "packaging_brand",
+        "slide_deck"
+      ],
+      "measured_from_video": {
+        "source_video_id": "4sr8LDdc-uA",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:11",
+        "extracted_at_sec": 5.5,
+        "frame_sha256_16": "9c73b6dfaedaaa3f",
+        "mean_luminance_0_255": 110.1,
+        "luma_contrast_stddev": 57.9,
+        "mean_saturation_pct": 4.6,
+        "dominant_hex_top3": [
+          "#262729",
+          "#828283",
+          "#555557"
+        ]
+      },
+      "recommended_craft_params": {
+        "white_area": ">= 88%",
+        "contrast": "pure #000 on #FFF"
+      }
+    },
+    {
+      "id": "DT-PRO-173",
+      "name": "ドット罫線グリッド×巨大アウトラインロゴ＆反復タイポVIシステム",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-199",
+      "evidence_cases": [
+        "PRO-VID-B8-03",
+        "PRO-VID-B8-04"
+      ],
+      "core_principle": "製品固有のドット罫線や極太反復タイポを構造システムとして使い、巨大ロゴと知的コントラストを組む。",
+      "parameters": {
+        "grid": "product-native dotted rule",
+        "scale_ratio": ">= 6x"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "banner",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "DVTp2N1wuzw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "00:35-00:44",
+        "extracted_at_sec": 39.5,
+        "frame_sha256_16": "a71d90b1e138dea2",
+        "mean_luminance_0_255": 228.2,
+        "luma_contrast_stddev": 7.3,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#E5E5E5",
+          "#E6E6E6",
+          "#D3D3D3"
+        ]
+      },
+      "recommended_craft_params": {
+        "grid": "product-native dotted rule",
+        "scale_ratio": ">= 6x"
+      }
+    },
+    {
+      "id": "DT-PRO-174",
+      "name": "白地モジュラーカード＆黄金比補助線・精密エディトリアル設計",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-200",
+      "evidence_cases": [
+        "PRO-VID-B8-05",
+        "PRO-VID-B8-06"
+      ],
+      "core_principle": "均一余白のモジュラーカードグリッドや黄金比構造線を可視化し、研究・テック領域の論理的信頼感を視覚化する。",
+      "parameters": {
+        "module": "strict 8px card grid",
+        "accent": "1 hairline / orange"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "ui_product",
+        "slide_deck"
+      ],
+      "measured_from_video": {
+        "source_video_id": "k3d_xeVxEOE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "01:38-01:50",
+        "extracted_at_sec": 104.0,
+        "frame_sha256_16": "fee3424c0d0bcba8",
+        "mean_luminance_0_255": 157.5,
+        "luma_contrast_stddev": 74.7,
+        "mean_saturation_pct": 26.8,
+        "dominant_hex_top3": [
+          "#81876B",
+          "#38423C",
+          "#EAEDEC"
+        ]
+      },
+      "recommended_craft_params": {
+        "module": "strict 8px card grid",
+        "accent": "1 hairline / orange"
+      }
+    },
+    {
+      "id": "DT-PRO-175",
+      "name": "浅被写界深度マクロ箱庭＆高彩度ボケ光×極太黒ステンシル対比構図",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-201",
+      "evidence_cases": [
+        "PRO-VID-B8-07",
+        "PRO-VID-B8-08"
+      ],
+      "core_principle": "極浅ピントのマクロ箱庭ジオラマや高彩度ボケ光上の極太黒ステンシル対比で、触覚クラフトと視覚インパクトを両立する。",
+      "parameters": {
+        "dof": "shallow macro F2.8",
+        "stencil": "high rim contrast"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "hyfcLfbD-VU",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:26",
+        "extracted_at_sec": 19.0,
+        "frame_sha256_16": "336126ce0f4eeb5b",
+        "mean_luminance_0_255": 140.3,
+        "luma_contrast_stddev": 82.7,
+        "mean_saturation_pct": 23.3,
+        "dominant_hex_top3": [
+          "#331616",
+          "#DDDEE3",
+          "#924D4F"
+        ]
+      },
+      "recommended_craft_params": {
+        "dof": "shallow macro F2.8",
+        "stencil": "high rim contrast"
+      }
+    },
+    {
+      "id": "DT-PRO-176",
+      "name": "全面RGBドット指先発光＆実写製品接写・極小AR機能UI構図",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-202",
+      "evidence_cases": [
+        "PRO-VID-B8-09",
+        "PRO-VID-B8-10"
+      ],
+      "core_principle": "全面LEDのRGB三原色発光や実写製品接写上の極小UIコピー1点だけで、見えない技術性能を説明文ゼロで直感伝達する。",
+      "parameters": {
+        "ui_density": "1 essential signal",
+        "palette": "dark + RGB / green"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "banner",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "g6y9YM0xIv8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:05-00:09",
+        "extracted_at_sec": 7.0,
+        "frame_sha256_16": "275f7ad0caa3f1a9",
+        "mean_luminance_0_255": 96.1,
+        "luma_contrast_stddev": 58.9,
+        "mean_saturation_pct": 64.6,
+        "dominant_hex_top3": [
+          "#64352B",
+          "#174A3C",
+          "#4C7364"
+        ]
+      },
+      "recommended_craft_params": {
+        "ui_density": "1 essential signal",
+        "palette": "dark + RGB / green"
+      }
+    },
+    {
+      "id": "DT-PRO-177",
+      "name": "低彩度都市背景×一点アクセント焦点ロック・ラグジュアリー広告",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-203",
+      "evidence_cases": [
+        "PRO-VID-B8-11"
+      ],
+      "core_principle": "都市背景の彩度を意図的に抑え、主役アイテム1点だけに焦点と彩度を集中させてラグジュアリー格を確立する。",
+      "parameters": {
+        "bg_sat": "<= 25%",
+        "hero_color": "single vivid accent"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "ohvN6A7Onos",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "00:34-00:40",
+        "extracted_at_sec": 37.0,
+        "frame_sha256_16": "a186dc5daf59cc48",
+        "mean_luminance_0_255": 95.5,
+        "luma_contrast_stddev": 39.7,
+        "mean_saturation_pct": 19.1,
+        "dominant_hex_top3": [
+          "#4D5655",
+          "#696E6D",
+          "#2A2F2E"
+        ]
+      },
+      "recommended_craft_params": {
+        "bg_sat": "<= 25%",
+        "hero_color": "single vivid accent"
+      }
+    },
+    {
+      "id": "DT-PRO-178",
+      "name": "超緻密モノクロペン線画×高コントラスト明朝見出しPV構図",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-204",
+      "evidence_cases": [
+        "PRO-VID-B8-12"
+      ],
+      "core_principle": "高密度な白黒ペン線画の緊張感を保ったまま、白縁・明暗分離した明朝見出しを中央へロックして0.2秒視認性を確保する。",
+      "parameters": {
+        "base": "dense mono lineart",
+        "title": "high-contrast mincho"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "Yvh0-lpa6GE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:09-00:18",
+        "extracted_at_sec": 13.5,
+        "frame_sha256_16": "eee59bff6bff4781",
+        "mean_luminance_0_255": 101.6,
+        "luma_contrast_stddev": 77.3,
+        "mean_saturation_pct": 3.3,
+        "dominant_hex_top3": [
+          "#565756",
+          "#797A79",
+          "#202020"
+        ]
+      },
+      "recommended_craft_params": {
+        "base": "dense mono lineart",
+        "title": "high-contrast mincho"
+      }
+    },
+    {
+      "id": "DT-PRO-179",
+      "name": "純白キャンバス中央・単色象徴ロゴ＆斜めグリッド視点誘導設計",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-205",
+      "evidence_cases": [
+        "PRO-VID-B8-13",
+        "PRO-VID-B8-14"
+      ],
+      "core_principle": "純白余白の中央へ鮮やかな赤い象徴ロゴ1点だけを据える、あるいは斜めグリッド上の明快パネルで視線を一点収束させる。",
+      "parameters": {
+        "framing": "pure white center lock",
+        "focus": "single iconic mark"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "WNbb9qixsRQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "01:31-01:38",
+        "extracted_at_sec": 94.5,
+        "frame_sha256_16": "715ed888d3cd18d5",
+        "mean_luminance_0_255": 244.9,
+        "luma_contrast_stddev": 33.7,
+        "mean_saturation_pct": 3.0,
+        "dominant_hex_top3": [
+          "#FDFDFD",
+          "#DA969B",
+          "#FAFEFE"
+        ]
+      },
+      "recommended_craft_params": {
+        "framing": "pure white center lock",
+        "focus": "single iconic mark"
+      }
+    },
+    {
+      "id": "DT-PRO-180",
+      "name": "深紅×漆黒空間・流体クローム金属反射SFスケールスライド構図",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "+30〜40pt（Batch 8 商業CM・ブランド映画・VI50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-206",
+      "evidence_cases": [
+        "PRO-VID-B8-15"
+      ],
+      "core_principle": "深紅と漆黒の劇的暗部空間へ金属クローム流体反射を浮かべ、未来ビジョンや大型プロジェクト発表の圧倒的スケール感を演出する。",
+      "parameters": {
+        "bg": "dark crimson/black",
+        "material": "liquid chrome"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "rH8FCwzOdpI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:38-00:50",
+        "extracted_at_sec": 44.0,
+        "frame_sha256_16": "b3099882e8bd3b47",
+        "mean_luminance_0_255": 40.8,
+        "luma_contrast_stddev": 47.2,
+        "mean_saturation_pct": 43.6,
+        "dominant_hex_top3": [
+          "#080508",
+          "#2C171F",
+          "#3A2E39"
+        ]
+      },
+      "recommended_craft_params": {
+        "bg": "dark crimson/black",
+        "material": "liquid chrome"
+      }
     }
   ],
   "ai_anti_patterns": [
@@ -7361,6 +7776,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "二層構造の明度差を作らず窓枠と奥絵が同化し、奥行き演出が機能しない。",
       "fix_recipe": "DT-PRO-170"
+    },
+    {
+      "id": "DAP-197",
+      "name": "全面明るく均一照明＋派手CGレンズフレアの嘘っぽい感動CM",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "暗部の静けさを潰して全面を明るくし、安易なCGフレアを貼って実光の誠実さを失う。",
+      "fix_recipe": "DT-PRO-171"
+    },
+    {
+      "id": "DAP-198",
+      "name": "和風背景に金粉・雲・筆文字・落款を全部盛る過剰旅館チラシ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "純白余白の緊張を殺して和風素材を詰め込み、洗練された和モダンではなく土産物屋に見える。",
+      "fix_recipe": "DT-PRO-172"
+    },
+    {
+      "id": "DAP-199",
+      "name": "製品と無関係なランダム図形を並べただけの汎用ロゴアニメ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "罫線やスペック記号といった製品固有のDNAを使わず、どの企業でも同じに見える。",
+      "fix_recipe": "DT-PRO-173"
+    },
+    {
+      "id": "DAP-200",
+      "name": "余白バラバラ・影濃すぎ・角丸不統一の散漫カードLP",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "モジュラーグリッドの秩序を壊してドロップシャドウを盛り、知的な信頼感が消える。",
+      "fix_recipe": "DT-PRO-174"
+    },
+    {
+      "id": "DAP-201",
+      "name": "全画面パンフォーカスで粗が見える平板ミニチュア写真",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "浅い被写界深度と主光源の方向性を欠き、精巧なジオラマが安っぽい玩具写真に見える。",
+      "fix_recipe": "DT-PRO-175"
+    },
+    {
+      "id": "DAP-202",
+      "name": "実写画面の半分を覆う過剰HUDと無意味な英語スペック羅列",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "核心シグナル1点に絞らずSF風UIを盛りすぎて、製品機能が一瞬で伝わらない。",
+      "fix_recipe": "DT-PRO-176"
+    },
+    {
+      "id": "DAP-203",
+      "name": "背景も服も文字も高彩度で主役バッグが埋もれる色喧嘩広告",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景彩度を落とす引き算ができず、ハイブランドの主役製品が視界から消える。",
+      "fix_recipe": "DT-PRO-177"
+    },
+    {
+      "id": "DAP-204",
+      "name": "モノクロ線画へ3色以上のパステル装飾を足して世界観を壊すサムネ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "線画の緊迫感を曖昧な多色グラデで薄め、クリック訴求も世界観も中途半端になる。",
+      "fix_recipe": "DT-PRO-178"
+    },
+    {
+      "id": "DAP-205",
+      "name": "雑多なアイコンだらけで主役が隠れる過剰スマホUIフレーム",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "フレーム内フレームの焦点誘導が機能せず、ただの画面スクショ貼り付けに見える。",
+      "fix_recipe": "DT-PRO-179"
+    },
+    {
+      "id": "DAP-206",
+      "name": "水平平板背景＋標準青グラデーションの退屈なSFプレゼン表紙",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "垂直パースも金属質感もなく、量産パワーポイントテンプレートから抜け出せない。",
+      "fix_recipe": "DT-PRO-180"
     }
   ],
   "dissected_cases": [
@@ -17837,6 +18322,756 @@
         "color_light_surface": "主要3色 #181714 / #11100E / #070707（彩度 22.2%）の統制設計",
         "micro_craft_details": "映像該当シーン [00:18-00:35] 重力演出×車椅子ラグビー激突・スポーツ大会140秒TV-CM（8シーン）",
         "why_ai_fails_to_reproduce": "AIは厳密な物理対称・手作業の触覚・極細点群の秩序・空間統合タイポの必然性を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-01",
+      "title": "導電インク手描き回路×ミニチュア街灯点灯ストップモーション96秒CM",
+      "url": "https://www.youtube.com/watch?v=DEUMG4z7JgY",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "b2640335fb76a5a9",
+      "extracted_recipe_ids": [
+        "DT-PRO-171"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "DEUMG4z7JgY",
+        "calibrated_rank": "A+",
+        "calibrated_score": 92.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 149.0,
+        "luma_contrast_stddev": 18.8,
+        "mean_saturation_pct": 11.4,
+        "dominant_hex_top3": [
+          "#9891A6",
+          "#A099AA",
+          "#A59EAD"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:12-00:24",
+        "scene_frame_sha256_16": "b2640335fb76a5a9",
+        "scene_frame_luma_0_255": 149.0,
+        "scene_frame_contrast_stddev": 18.8,
+        "scene_frame_saturation_pct": 11.4,
+        "scene_frame_dominant_hex_top3": [
+          "#9891A6",
+          "#A099AA",
+          "#A59EAD"
+        ],
+        "audio_measured_bpm": 172.3,
+        "audio_integrated_lufs": -15.9,
+        "audio_crest_db": 18.86
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "クリーンな白紙面へ極細の導電インク配線とミニチュア実物パーツを配し街灯点灯へ繋ぐインフラブランド構図",
+        "typography_architecture": "DT-PRO-171準拠の階層とコントラスト分離（主要色 #9891A6）",
+        "grid_and_tension": "実測輝度 149.0/255・コントラスト標準偏差 18.8（shot#2 @18.0s）",
+        "color_light_surface": "主要3色 #9891A6 / #A099AA / #A59EAD（彩度 11.4%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:12-00:24] 導電インク手描き回路×ミニチュア街灯点灯ストップモーション96秒CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-02",
+      "title": "純白空間・書道着筆×放射状黒墨流体シミュレーション93秒短編",
+      "url": "https://www.youtube.com/watch?v=4sr8LDdc-uA",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "9c73b6dfaedaaa3f",
+      "extracted_recipe_ids": [
+        "DT-PRO-172"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "4sr8LDdc-uA",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 110.1,
+        "luma_contrast_stddev": 57.9,
+        "mean_saturation_pct": 4.6,
+        "dominant_hex_top3": [
+          "#262729",
+          "#828283",
+          "#555557"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:11",
+        "scene_frame_sha256_16": "9c73b6dfaedaaa3f",
+        "scene_frame_luma_0_255": 110.1,
+        "scene_frame_contrast_stddev": 57.9,
+        "scene_frame_saturation_pct": 4.6,
+        "scene_frame_dominant_hex_top3": [
+          "#262729",
+          "#828283",
+          "#555557"
+        ],
+        "audio_measured_bpm": 53.8,
+        "audio_integrated_lufs": -20.6,
+        "audio_crest_db": 22.86
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白無空間の中央着筆から黒墨流体が放射状に飛散する極限ハイコントラスト和モダン構図",
+        "typography_architecture": "DT-PRO-172準拠の階層とコントラスト分離（主要色 #262729）",
+        "grid_and_tension": "実測輝度 110.1/255・コントラスト標準偏差 57.9（shot#1 @5.5s）",
+        "color_light_surface": "主要3色 #262729 / #828283 / #555557（彩度 4.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:11] 純白空間・書道着筆×放射状黒墨流体シミュレーション93秒短編（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-03",
+      "title": "青ドット罫線×巨大ロゴ＆スペック記号ズーム68秒モーションロゴ",
+      "url": "https://www.youtube.com/watch?v=DVTp2N1wuzw",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "a71d90b1e138dea2",
+      "extracted_recipe_ids": [
+        "DT-PRO-173"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "DVTp2N1wuzw",
+        "calibrated_rank": "S-",
+        "calibrated_score": 89.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 228.2,
+        "luma_contrast_stddev": 7.3,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#E5E5E5",
+          "#E6E6E6",
+          "#D3D3D3"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:35-00:44",
+        "scene_frame_sha256_16": "a71d90b1e138dea2",
+        "scene_frame_luma_0_255": 228.2,
+        "scene_frame_contrast_stddev": 7.3,
+        "scene_frame_saturation_pct": 0.0,
+        "scene_frame_dominant_hex_top3": [
+          "#E5E5E5",
+          "#E6E6E6",
+          "#D3D3D3"
+        ],
+        "audio_measured_bpm": 112.3,
+        "audio_integrated_lufs": -16.4,
+        "audio_crest_db": 20.4
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "青ドット罫線グリッドと巨大アウトラインロゴ＆スペック記号を一体化したVIデザイン",
+        "typography_architecture": "DT-PRO-173準拠の階層とコントラスト分離（主要色 #E5E5E5）",
+        "grid_and_tension": "実測輝度 228.2/255・コントラスト標準偏差 7.3（shot#5 @39.5s）",
+        "color_light_surface": "主要3色 #E5E5E5 / #E6E6E6 / #D3D3D3（彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:35-00:44] 青ドット罫線×巨大ロゴ＆スペック記号ズーム68秒モーションロゴ（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-04",
+      "title": "極太キネティックタイポ×都市夜景トラッキング30秒アワードCM",
+      "url": "https://www.youtube.com/watch?v=9ltHtXPc_zo",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "b5b5fc7ab075eef4",
+      "extracted_recipe_ids": [
+        "DT-PRO-173"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "9ltHtXPc_zo",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 10.9,
+        "luma_contrast_stddev": 21.3,
+        "mean_saturation_pct": 32.5,
+        "dominant_hex_top3": [
+          "#000000",
+          "#660519",
+          "#210208"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:16-00:20",
+        "scene_frame_sha256_16": "b5b5fc7ab075eef4",
+        "scene_frame_luma_0_255": 10.9,
+        "scene_frame_contrast_stddev": 21.3,
+        "scene_frame_saturation_pct": 32.5,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#660519",
+          "#210208"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -20.2,
+        "audio_crest_db": 17.12
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "黒背景×鮮烈レッド極太タイポ反復グリッドで大型アワードの熱量を伝える告知設計",
+        "typography_architecture": "DT-PRO-173準拠の階層とコントラスト分離（主要色 #000000）",
+        "grid_and_tension": "実測輝度 10.9/255・コントラスト標準偏差 21.3（shot#5 @18.0s）",
+        "color_light_surface": "主要3色 #000000 / #660519 / #210208（彩度 32.5%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:16-00:20] 極太キネティックタイポ×都市夜景トラッキング30秒アワードCM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-05",
+      "title": "モジュラーグリッド枠×研究カード高速コラージュ110秒テックCM",
+      "url": "https://www.youtube.com/watch?v=k3d_xeVxEOE",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "fee3424c0d0bcba8",
+      "extracted_recipe_ids": [
+        "DT-PRO-174"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "k3d_xeVxEOE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 90.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 157.5,
+        "luma_contrast_stddev": 74.7,
+        "mean_saturation_pct": 26.8,
+        "dominant_hex_top3": [
+          "#81876B",
+          "#38423C",
+          "#EAEDEC"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "01:38-01:50",
+        "scene_frame_sha256_16": "fee3424c0d0bcba8",
+        "scene_frame_luma_0_255": 157.5,
+        "scene_frame_contrast_stddev": 74.7,
+        "scene_frame_saturation_pct": 26.8,
+        "scene_frame_dominant_hex_top3": [
+          "#81876B",
+          "#38423C",
+          "#EAEDEC"
+        ],
+        "audio_measured_bpm": 95.7,
+        "audio_integrated_lufs": -15.0,
+        "audio_crest_db": 17.62
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "白地モジュラーグリッド枠へ研究カード・巨大文字・自然写真を整然と組むテックエディトリアル設計",
+        "typography_architecture": "DT-PRO-174準拠の階層とコントラスト分離（主要色 #81876B）",
+        "grid_and_tension": "実測輝度 157.5/255・コントラスト標準偏差 74.7（shot#8 @104.0s）",
+        "color_light_surface": "主要3色 #81876B / #38423C / #EAEDEC（彩度 26.8%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:38-01:50] モジュラーグリッド枠×研究カード高速コラージュ110秒テックCM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-06",
+      "title": "黄金比フィボナッチ螺旋補助線×840レイヤー俯瞰コンポジット映像",
+      "url": "https://www.youtube.com/watch?v=JodRejOI2Rw",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "657ba35d0943cd84",
+      "extracted_recipe_ids": [
+        "DT-PRO-174"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "JodRejOI2Rw",
+        "calibrated_rank": "A+",
+        "calibrated_score": 92.0,
+        "thumb_size": "640x296",
+        "mean_luminance_0_255": 129.8,
+        "luma_contrast_stddev": 90.5,
+        "mean_saturation_pct": 42.5,
+        "dominant_hex_top3": [
+          "#110A10",
+          "#4F6876",
+          "#FAE0BA"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "01:08-01:30",
+        "scene_frame_sha256_16": "657ba35d0943cd84",
+        "scene_frame_luma_0_255": 129.8,
+        "scene_frame_contrast_stddev": 90.5,
+        "scene_frame_saturation_pct": 42.5,
+        "scene_frame_dominant_hex_top3": [
+          "#110A10",
+          "#4F6876",
+          "#FAE0BA"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -12.2,
+        "audio_crest_db": 13.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "フラット幾何イラスト俯瞰×黄金比補助線とオレンジ色カウンターの精密コンポジット設計",
+        "typography_architecture": "DT-PRO-174準拠の階層とコントラスト分離（主要色 #110A10）",
+        "grid_and_tension": "実測輝度 129.8/255・コントラスト標準偏差 90.5（shot#4 @79.0s）",
+        "color_light_surface": "主要3色 #110A10 / #4F6876 / #FAE0BA（彩度 42.5%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:08-01:30] 黄金比フィボナッチ螺旋補助線×840レイヤー俯瞰コンポジット映像（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-07",
+      "title": "箱庭ジオラマ×ミニチュア作業員マクロ接写88秒ブランド映画",
+      "url": "https://www.youtube.com/watch?v=hyfcLfbD-VU",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "336126ce0f4eeb5b",
+      "extracted_recipe_ids": [
+        "DT-PRO-175"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "hyfcLfbD-VU",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 140.3,
+        "luma_contrast_stddev": 82.7,
+        "mean_saturation_pct": 23.3,
+        "dominant_hex_top3": [
+          "#331616",
+          "#DDDEE3",
+          "#924D4F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:12-00:26",
+        "scene_frame_sha256_16": "336126ce0f4eeb5b",
+        "scene_frame_luma_0_255": 140.3,
+        "scene_frame_contrast_stddev": 82.7,
+        "scene_frame_saturation_pct": 23.3,
+        "scene_frame_dominant_hex_top3": [
+          "#331616",
+          "#DDDEE3",
+          "#924D4F"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -14.1,
+        "audio_crest_db": 14.87
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "浅被写界深度マクロ接写で赤ミニチュア除雪機と白雪ジオラマの精巧さを主役化するクラフト設計",
+        "typography_architecture": "DT-PRO-175準拠の階層とコントラスト分離（主要色 #331616）",
+        "grid_and_tension": "実測輝度 140.3/255・コントラスト標準偏差 82.7（shot#2 @19.0s）",
+        "color_light_surface": "主要3色 #331616 / #DDDEE3 / #924D4F（彩度 23.3%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:12-00:26] 箱庭ジオラマ×ミニチュア作業員マクロ接写88秒ブランド映画（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-08",
+      "title": "フェルト人形ストップモーション×巨大満月・森シルエット90秒OP",
+      "url": "https://www.youtube.com/watch?v=bgo9dJB_icw",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "a7398cfa4e3e7cfe",
+      "extracted_recipe_ids": [
+        "DT-PRO-175"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "bgo9dJB_icw",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 76.1,
+        "luma_contrast_stddev": 66.6,
+        "mean_saturation_pct": 31.3,
+        "dominant_hex_top3": [
+          "#0F0F0F",
+          "#D03A69",
+          "#E68593"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:08",
+        "scene_frame_sha256_16": "a7398cfa4e3e7cfe",
+        "scene_frame_luma_0_255": 76.1,
+        "scene_frame_contrast_stddev": 66.6,
+        "scene_frame_saturation_pct": 31.3,
+        "scene_frame_dominant_hex_top3": [
+          "#0F0F0F",
+          "#D03A69",
+          "#E68593"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -19.3,
+        "audio_crest_db": 10.57
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "高彩度ピンク黄金ボケ光の上へ極太黒ステンシル文字を重ねる強コントラストOPポスター構図",
+        "typography_architecture": "DT-PRO-175準拠の階層とコントラスト分離（主要色 #0F0F0F）",
+        "grid_and_tension": "実測輝度 76.1/255・コントラスト標準偏差 66.6（shot#1 @4.0s）",
+        "color_light_surface": "主要3色 #0F0F0F / #D03A69 / #E68593（彩度 31.3%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:08] フェルト人形ストップモーション×巨大満月・森シルエット90秒OP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-09",
+      "title": "指先LEDドット配列×RGB三原色点灯30秒ディスプレイ製品CM",
+      "url": "https://www.youtube.com/watch?v=g6y9YM0xIv8",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "275f7ad0caa3f1a9",
+      "extracted_recipe_ids": [
+        "DT-PRO-176"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "g6y9YM0xIv8",
+        "calibrated_rank": "A+",
+        "calibrated_score": 90.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 96.1,
+        "luma_contrast_stddev": 58.9,
+        "mean_saturation_pct": 64.6,
+        "dominant_hex_top3": [
+          "#64352B",
+          "#174A3C",
+          "#4C7364"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:05-00:09",
+        "scene_frame_sha256_16": "275f7ad0caa3f1a9",
+        "scene_frame_luma_0_255": 96.1,
+        "scene_frame_contrast_stddev": 58.9,
+        "scene_frame_saturation_pct": 64.6,
+        "scene_frame_dominant_hex_top3": [
+          "#64352B",
+          "#174A3C",
+          "#4C7364"
+        ],
+        "audio_measured_bpm": 103.4,
+        "audio_integrated_lufs": -24.1,
+        "audio_crest_db": 14.7
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "全面LEDドット配列へ指先を添えてRGB三原色を発光させるディスプレイ機能直感デザイン",
+        "typography_architecture": "DT-PRO-176準拠の階層とコントラスト分離（主要色 #64352B）",
+        "grid_and_tension": "実測輝度 96.1/255・コントラスト標準偏差 58.9（shot#2 @7.0s）",
+        "color_light_surface": "主要3色 #64352B / #174A3C / #4C7364（彩度 64.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:05-00:09] 指先LEDドット配列×RGB三原色点灯30秒ディスプレイ製品CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-10",
+      "title": "真上俯瞰クレーン×緑光UI＆位置誘導チェックマーク172秒製品CM",
+      "url": "https://www.youtube.com/watch?v=LO4wamMlCKQ",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "cb2d0e926757d04f",
+      "extracted_recipe_ids": [
+        "DT-PRO-176"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "LO4wamMlCKQ",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 64.2,
+        "luma_contrast_stddev": 53.2,
+        "mean_saturation_pct": 40.7,
+        "dominant_hex_top3": [
+          "#201E1D",
+          "#050E1A",
+          "#444742"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "02:18-02:34",
+        "scene_frame_sha256_16": "cb2d0e926757d04f",
+        "scene_frame_luma_0_255": 64.2,
+        "scene_frame_contrast_stddev": 53.2,
+        "scene_frame_saturation_pct": 40.7,
+        "scene_frame_dominant_hex_top3": [
+          "#201E1D",
+          "#050E1A",
+          "#444742"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -16.1,
+        "audio_crest_db": 16.76
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "実写製品接写＋極小UIコピー『with Precision Finding』と俯瞰緑光誘導のテックCM構図",
+        "typography_architecture": "DT-PRO-176準拠の階層とコントラスト分離（主要色 #201E1D）",
+        "grid_and_tension": "実測輝度 64.2/255・コントラスト標準偏差 53.2（shot#7 @146.0s）",
+        "color_light_surface": "主要3色 #201E1D / #050E1A / #444742（彩度 40.7%）の統制設計",
+        "micro_craft_details": "映像該当シーン [02:18-02:34] 真上俯瞰クレーン×緑光UI＆位置誘導チェックマーク172秒製品CM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-11",
+      "title": "鮮烈レッドバッグ一点強調×橋上モーションコントロール53秒広告",
+      "url": "https://www.youtube.com/watch?v=ohvN6A7Onos",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "a186dc5daf59cc48",
+      "extracted_recipe_ids": [
+        "DT-PRO-177"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "ohvN6A7Onos",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 95.5,
+        "luma_contrast_stddev": 39.7,
+        "mean_saturation_pct": 19.1,
+        "dominant_hex_top3": [
+          "#4D5655",
+          "#696E6D",
+          "#2A2F2E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "00:34-00:40",
+        "scene_frame_sha256_16": "a186dc5daf59cc48",
+        "scene_frame_luma_0_255": 95.5,
+        "scene_frame_contrast_stddev": 39.7,
+        "scene_frame_saturation_pct": 19.1,
+        "scene_frame_dominant_hex_top3": [
+          "#4D5655",
+          "#696E6D",
+          "#2A2F2E"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -14.2,
+        "audio_crest_db": 13.33
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "低彩度ヨーロッパ街並みの中へ鮮烈アクセントカラーを焦点ロックするラグジュアリー広告",
+        "typography_architecture": "DT-PRO-177準拠の階層とコントラスト分離（主要色 #4D5655）",
+        "grid_and_tension": "実測輝度 95.5/255・コントラスト標準偏差 39.7（shot#6 @37.0s）",
+        "color_light_surface": "主要3色 #4D5655 / #696E6D / #2A2F2E（彩度 19.1%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:34-00:40] 鮮烈レッドバッグ一点強調×橋上モーションコントロール53秒広告（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-12",
+      "title": "古地図・線画モーション×緋色アクセント78秒コミック特別PV",
+      "url": "https://www.youtube.com/watch?v=Yvh0-lpa6GE",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "eee59bff6bff4781",
+      "extracted_recipe_ids": [
+        "DT-PRO-178"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Yvh0-lpa6GE",
+        "calibrated_rank": "A+",
+        "calibrated_score": 89.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 101.6,
+        "luma_contrast_stddev": 77.3,
+        "mean_saturation_pct": 3.3,
+        "dominant_hex_top3": [
+          "#565756",
+          "#797A79",
+          "#202020"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:09-00:18",
+        "scene_frame_sha256_16": "eee59bff6bff4781",
+        "scene_frame_luma_0_255": 101.6,
+        "scene_frame_contrast_stddev": 77.3,
+        "scene_frame_saturation_pct": 3.3,
+        "scene_frame_dominant_hex_top3": [
+          "#565756",
+          "#797A79",
+          "#202020"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -9.8,
+        "audio_crest_db": 13.36
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "超緻密モノクロペン線画イラスト×高コントラスト明朝見出しで世界観を一撃伝達するPV設計",
+        "typography_architecture": "DT-PRO-178準拠の階層とコントラスト分離（主要色 #565756）",
+        "grid_and_tension": "実測輝度 101.6/255・コントラスト標準偏差 77.3（shot#2 @13.5s）",
+        "color_light_surface": "主要3色 #565756 / #797A79 / #202020（彩度 3.3%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:09-00:18] 古地図・線画モーション×緋色アクセント78秒コミック特別PV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-13",
+      "title": "黒サングラス反射・紅富士→日の丸ロゴ結着98秒アニメCM",
+      "url": "https://www.youtube.com/watch?v=WNbb9qixsRQ",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "715ed888d3cd18d5",
+      "extracted_recipe_ids": [
+        "DT-PRO-179"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "WNbb9qixsRQ",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 244.9,
+        "luma_contrast_stddev": 33.7,
+        "mean_saturation_pct": 3.0,
+        "dominant_hex_top3": [
+          "#FDFDFD",
+          "#DA969B",
+          "#FAFEFE"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "01:31-01:38",
+        "scene_frame_sha256_16": "715ed888d3cd18d5",
+        "scene_frame_luma_0_255": 244.9,
+        "scene_frame_contrast_stddev": 33.7,
+        "scene_frame_saturation_pct": 3.0,
+        "scene_frame_dominant_hex_top3": [
+          "#FDFDFD",
+          "#DA969B",
+          "#FAFEFE"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -23.0,
+        "audio_crest_db": 15.95
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "純白キャンバス中央へ鮮烈レッドの半円シンボルロゴと端正な1行コピーを結着させる象徴構図",
+        "typography_architecture": "DT-PRO-179準拠の階層とコントラスト分離（主要色 #FDFDFD）",
+        "grid_and_tension": "実測輝度 244.9/255・コントラスト標準偏差 33.7（shot#8 @94.5s）",
+        "color_light_surface": "主要3色 #FDFDFD / #DA969B / #FAFEFE（彩度 3.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:31-01:38] 黒サングラス反射・紅富士→日の丸ロゴ結着98秒アニメCM（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-14",
+      "title": "スマホカメラUI×満月満ち欠け＆切り抜き瞳ロゴ90秒アニメOP",
+      "url": "https://www.youtube.com/watch?v=u5syUWK5d-8",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "bb1cb6bbc3f383fa",
+      "extracted_recipe_ids": [
+        "DT-PRO-179"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "u5syUWK5d-8",
+        "calibrated_rank": "A+",
+        "calibrated_score": 93.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 170.2,
+        "luma_contrast_stddev": 45.9,
+        "mean_saturation_pct": 32.0,
+        "dominant_hex_top3": [
+          "#78A4A8",
+          "#417B8A",
+          "#E8D5A6"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "01:19-01:30",
+        "scene_frame_sha256_16": "bb1cb6bbc3f383fa",
+        "scene_frame_luma_0_255": 170.2,
+        "scene_frame_contrast_stddev": 45.9,
+        "scene_frame_saturation_pct": 32.0,
+        "scene_frame_dominant_hex_top3": [
+          "#78A4A8",
+          "#417B8A",
+          "#E8D5A6"
+        ],
+        "audio_measured_bpm": 112.3,
+        "audio_integrated_lufs": -21.2,
+        "audio_crest_db": 10.42
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "斜めグリッド空間×明快な文字パネル配置で視線を中央へ引き込むキャッチーアニメOP構図",
+        "typography_architecture": "DT-PRO-179準拠の階層とコントラスト分離（主要色 #78A4A8）",
+        "grid_and_tension": "実測輝度 170.2/255・コントラスト標準偏差 45.9（shot#8 @84.5s）",
+        "color_light_surface": "主要3色 #78A4A8 / #417B8A / #E8D5A6（彩度 32.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:19-01:30] スマホカメラUI×満月満ち欠け＆切り抜き瞳ロゴ90秒アニメOP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B8-15",
+      "title": "超高層ビル谷底落下×流体クローム羽ばたき90秒SFアニメOP",
+      "url": "https://www.youtube.com/watch?v=rH8FCwzOdpI",
+      "source_gallery": "iketeru-eizou DB (Batch 8 Ground-Truth Video)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "b3099882e8bd3b47",
+      "extracted_recipe_ids": [
+        "DT-PRO-180"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "rH8FCwzOdpI",
+        "calibrated_rank": "A+",
+        "calibrated_score": 91.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 40.8,
+        "luma_contrast_stddev": 47.2,
+        "mean_saturation_pct": 43.6,
+        "dominant_hex_top3": [
+          "#080508",
+          "#2C171F",
+          "#3A2E39"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "00:38-00:50",
+        "scene_frame_sha256_16": "b3099882e8bd3b47",
+        "scene_frame_luma_0_255": 40.8,
+        "scene_frame_contrast_stddev": 47.2,
+        "scene_frame_saturation_pct": 43.6,
+        "scene_frame_dominant_hex_top3": [
+          "#080508",
+          "#2C171F",
+          "#3A2E39"
+        ],
+        "audio_measured_bpm": 172.3,
+        "audio_integrated_lufs": -14.1,
+        "audio_crest_db": 14.17
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "深紅×漆黒空間に流体クローム金属反射を浮かべる圧倒的スケールのSFビジュアル構図",
+        "typography_architecture": "DT-PRO-180準拠の階層とコントラスト分離（主要色 #080508）",
+        "grid_and_tension": "実測輝度 40.8/255・コントラスト標準偏差 47.2（shot#4 @44.0s）",
+        "color_light_surface": "主要3色 #080508 / #2C171F / #3A2E39（彩度 43.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:38-00:50] 超高層ビル谷底落下×流体クローム羽ばたき90秒SFアニメOP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
       }
     }
   ],
