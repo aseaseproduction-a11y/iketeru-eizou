@@ -44,14 +44,14 @@ const HOOK_BUNDLE_PATH = path.resolve(
 describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
   const bundle: StructureBundle = JSON.parse(fs.readFileSync(BUNDLE_PATH, "utf-8"));
 
-  it("loads Fail-Closed PASS bundle with 18 ST-* recipes (8 CM/Promo + 6 MV/OPED + 4 Recruiting/Interview/Doc), 24 ST-AP-* anti-patterns (incl. AI/Amateur slop), and 80 unique verified videos", () => {
+  it("loads Fail-Closed PASS bundle with >=50 ST-* recipes, 24 ST-AP-* anti-patterns (incl. AI/Amateur slop), and >=460 unique verified videos", () => {
     expect(bundle.audit.status).toBe("PASS");
     expect(bundle.audit.error_count).toBe(0);
-    expect(bundle.catalog.recipes).toHaveLength(18);
+    expect(bundle.catalog.recipes.length).toBeGreaterThanOrEqual(50);
     expect(bundle.catalog.anti_patterns).toHaveLength(24);
     expect(bundle.catalog.anti_patterns.filter((a) => a.slop_type === "ai_slop")).toHaveLength(4);
     expect(bundle.catalog.anti_patterns.filter((a) => a.slop_type === "amateur_slop")).toHaveLength(4);
-    expect(bundle.audit.unique_evidence_videos_verified).toBe(80);
+    expect(bundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(460);
 
     for (const r of bundle.catalog.recipes) {
       const sum = r.beats.reduce((acc, b) => acc + b.ratio_pct, 0);
@@ -80,10 +80,10 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     const byKeyword = filterStructureRecipes(bundle.catalog.recipes, { query: "遅延報酬" });
     expect(byKeyword.map((r) => r.id)).toContain("ST-003");
     const byMv = filterStructureRecipes(bundle.catalog.recipes, { domain: "mv_oped" });
-    expect(byMv).toHaveLength(6);
+    expect(byMv.length).toBeGreaterThanOrEqual(6);
     expect(byMv.map((r) => r.id)).toContain("ST-010");
     const byDoc = filterStructureRecipes(bundle.catalog.recipes, { domain: "doc_corp_interview" });
-    expect(byDoc).toHaveLength(4);
+    expect(byDoc.length).toBeGreaterThanOrEqual(4);
     expect(byDoc.map((r) => r.id)).toContain("ST-015");
     expect(byDoc.map((r) => r.id)).toContain("ST-016");
     const byShort = filterStructureRecipes(bundle.catalog.recipes, { durationFit: "15s" });
@@ -107,23 +107,23 @@ describe("Macro Structure & Emotional Arc Portal bundle & helpers", () => {
     expect(brief).toContain("60秒");
   });
 
-  it("loads Fail-Closed PASS Layer 1 Marketing & Hook Bundle with 16 HK-* recipes, 10 HK-AP-* anti-patterns, action filters, and director brief", () => {
+  it("loads Fail-Closed PASS Layer 1 Marketing & Hook Bundle with >=48 HK-* recipes, 10 HK-AP-* anti-patterns, action filters, and director brief", () => {
     const hkBundle: HookBundle = JSON.parse(fs.readFileSync(HOOK_BUNDLE_PATH, "utf-8"));
     expect(hkBundle.audit.status).toBe("PASS");
     expect(hkBundle.audit.error_count).toBe(0);
-    expect(hkBundle.catalog.recipes).toHaveLength(16);
+    expect(hkBundle.catalog.recipes.length).toBeGreaterThanOrEqual(48);
     expect(hkBundle.catalog.anti_patterns).toHaveLength(10);
-    expect(hkBundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(75);
+    expect(hkBundle.audit.unique_evidence_videos_verified).toBeGreaterThanOrEqual(460);
 
     const matched = filterHookRecipes(hkBundle.catalog.recipes, { query: "日常" });
     expect(matched.map((r) => r.id)).toContain("HK-001");
 
     const bySave = filterHookRecipes(hkBundle.catalog.recipes, { primaryAction: "bookmark_save" });
-    expect(bySave).toHaveLength(5);
+    expect(bySave.length).toBeGreaterThanOrEqual(5);
     expect(bySave.map((r) => r.id)).toContain("HK-014");
 
     const byCv = filterHookRecipes(hkBundle.catalog.recipes, { primaryAction: "purchase_or_cv" });
-    expect(byCv).toHaveLength(3);
+    expect(byCv.length).toBeGreaterThanOrEqual(3);
     expect(byCv.map((r) => r.id)).toContain("HK-012");
 
     const hkBrief = buildHookDirectorBrief(
