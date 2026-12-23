@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>音楽図鑑 v8.0（ビジュアル100図解＋試聴）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG80並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP80件。" />
-  <meta property="og:title" content="プロ水準音楽図鑑 v8.0｜ビジュアル100図解＋試聴" />
+  <title>音楽図鑑 v9.0（ビジュアル100図解＋試聴）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG85並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP85件。" />
+  <meta property="og:title" content="プロ水準音楽図鑑 v9.0｜ビジュアル100図解＋試聴" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/music/pro/" />
-  <meta property="og:description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG80並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP80件。" />
+  <meta property="og:description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG85並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP85件。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -137,6 +137,23 @@
     .toast { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
     .toast.show { opacity: 1; }
     footer { max-width: 1320px; margin: 0 auto; padding: 20px 20px 44px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  
+    .gtSplit { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .gtBox { background: #14171f; border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; min-width: 0; }
+    .gtBox.isMeas { border-color: rgba(134,239,172,0.32); }
+    .gtBoxTitle { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.05em; color: #86efac; margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gtBox.isRec .gtBoxTitle { color: #93c5fd; }
+    .gtGridStats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+    .gtStat { background: rgba(255,255,255,0.03); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font-variant-numeric: tabular-nums; }
+    .gtStatK { display: block; font-size: 10px; color: var(--ink-56); font-family: var(--mono); }
+    .gtStatV { display: block; font-size: 13px; font-weight: 700; color: var(--ink); font-family: var(--mono); margin-top: 2px; }
+    .gtSwatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .gtSw { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; color: var(--ink); background: rgba(255,255,255,0.05); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 7px; font-variant-numeric: tabular-nums; }
+    .gtSwDot { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.35); display: inline-block; flex-shrink: 0; }
+    .gtLink { color: #93c5fd; text-decoration: underline; text-underline-offset: 2px; font-family: var(--mono); font-size: 11px; }
+    .gtRecPills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .gtCardChip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; color: #86efac; background: rgba(22,101,52,0.28); border: 1px solid rgba(134,239,172,0.35); border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    @media (max-width: 720px) { .gtSplit { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -147,14 +164,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">MUSIC VISUAL ATLAS v8.0</div>
+        <div class="kicker">MUSIC VISUAL ATLAS v9.0</div>
         <h1>プロ水準音楽図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解140から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解150から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG80回避</span>
+          <span class="stepChip"><b>3</b> NG85回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -165,20 +182,20 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">140</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vBadge" id="proCnt">150</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">80</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">🚫 NG大全 <span class="vBadge" id="apCnt">85</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
       <div class="filterBar">
         <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
-          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (140)</button>
-        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (28)</button>
-        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (28)</button>
-        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (28)</button>
-        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (28)</button>
-        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (28)</button>
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (150)</button>
+        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (30)</button>
+        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (30)</button>
+        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (30)</button>
+        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (30)</button>
+        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (30)</button>
         </div>
         <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
       </div>
@@ -192,9 +209,9 @@
     <section class="viewPanel" id="view-ng" role="tabpanel" hidden>
       <div class="filterBar">
         <div class="tabs" id="apTabs" role="group" aria-label="NG種別フィルタ">
-          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (80)</button>
-        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (30)</button>
-        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (37)</button>
+          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (85)</button>
+        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (32)</button>
+        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (40)</button>
         <button class="fTab" data-ap="pipeline_daw" aria-pressed="false" type="button">検収/DAW (13)</button>
         </div>
       </div>
@@ -230,7 +247,7 @@
   </div>
 
   <footer>
-    <span>イケてる音楽図鑑 v8.0（基礎20 / 図解140＋試聴 / AP80）</span>
+    <span>イケてる音楽図鑑 v9.0（基礎20 / 図解150＋試聴 / AP85）</span>
     <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -429,7 +446,7 @@
           ${body}
           <rect x="0" y="152" width="320" height="28" fill="${hudBg}"/>
           <line x1="0" y1="152" x2="320" y2="152" stroke="rgba(255,255,255,0.14)"/>
-          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG80'} ${esc(r.id)}</text>
+          <text x="10" y="169" fill="${isPro ? '#86efac' : '#f87171'}" font-size="8.8" font-weight="700" font-family="monospace">${isPro ? 'PRO95' : 'NG85'} ${esc(r.id)}</text>
           <text x="310" y="169" text-anchor="end" fill="${hudText}" font-size="8.5" font-family="monospace">${esc(hudRight)}</text>
         </svg>`;
       }
@@ -476,8 +493,14 @@
         document.getElementById('proGrid').innerHTML = items.map(r => {
           const mode = modeState.get(r.id) || 'pro';
           const dIdx = domIdxMap.get(r.id) || 0;
-          const firstParam = Object.entries(r.parameters || {})[0];
+          const mfv = r.measured_from_video;
+          const firstParam = Object.entries(r.recommended_craft_params || r.parameters || {})[0];
           const chipTxt = firstParam ? `${firstParam[0]}: ${firstParam[1]}` : (DOM_LABELS[r.domain] || r.domain);
+          const chipHtml = (mfv && mfv.measurement_status === 'measured_real_youtube_audio')
+            ? `<span class="gtCardChip">実測 ${esc(mfv.measured_bpm)}BPM ・ ${esc(mfv.integrated_lufs)}LUFS</span>`
+            : (mfv && mfv.measurement_status === 'unavailable_private_on_youtube')
+              ? `<span class="chip">非公開・未実測</span>`
+              : `<span class="chip">${esc(chipTxt)}</span>`;
           return `
           <article class="proCard" data-rid="${esc(r.id)}">
             <div class="specBox">
@@ -496,7 +519,7 @@
             <div class="cardFoot" data-open="${esc(r.id)}">
               <h3 title="${esc(r.name)}">${esc(r.name)}</h3>
               <div class="cardMetaRow">
-                <span class="chip">${esc(chipTxt)}</span>
+                ${chipHtml}
                 <span class="detailLink">比較・詳細 ↗</span>
               </div>
             </div>
@@ -517,7 +540,33 @@
         document.getElementById('mNgSvg').innerHTML = buildSpecimenSvg(r, 'ng', dIdx);
         document.getElementById('mNgLbl').textContent = `✕ NG 60点（${r.paired_ap}）`;
         document.getElementById('mDesc').textContent = r.core_principle + (ap ? ` ／ 回避対象：${ap.title}` : '');
-        document.getElementById('mParams').innerHTML = Object.entries(r.parameters || {}).map(([k,v]) => `<span class="pPill">${esc(k)}: ${esc(v)}</span>`).join('');
+        const mfv = r.measured_from_video;
+        const rec = r.recommended_craft_params || r.parameters || {};
+        const recPills = Object.entries(rec).filter(([k]) => k !== 'source_vid').map(([k,v]) => `<span class="pPill">${esc(k)}: ${esc(v)}</span>`).join('');
+        if (mfv) {
+          const measBody = mfv.measurement_status === 'measured_real_youtube_audio' ? `
+            <div class="gtGridStats">
+              <div class="gtStat"><span class="gtStatK">実測 BPM / 尺</span><span class="gtStatV">${esc(mfv.measured_bpm)} BPM ・ ${esc(mfv.duration_sec)}s</span></div>
+              <div class="gtStat"><span class="gtStatK">音量 (ebur128)</span><span class="gtStatV">${esc(mfv.integrated_lufs)} LUFS (LRA ${esc(mfv.lra_lu)})</span></div>
+              <div class="gtStat"><span class="gtStatK">Crest / DR</span><span class="gtStatV">${esc(mfv.crest_factor_db)} dB / ${esc(mfv.measured_dynamic_range_db)} dB</span></div>
+              <div class="gtStat"><span class="gtStatK">Sub-Mid / 重心</span><span class="gtStatV">${esc(mfv.sub_to_mid_db)} dB / ${esc(mfv.spectral_centroid_hz)} Hz</span></div>
+            </div>` : `<div style="font-size:12px;color:var(--ink-72)">${esc(mfv.note || 'YouTube非公開のため実音声未実測（DB Ch.6記述ベース）')}</div>`;
+          document.getElementById('mParams').style.display = 'block';
+          document.getElementById('mParams').innerHTML = `
+            <div class="gtSplit">
+              <div class="gtBox isMeas">
+                <div class="gtBoxTitle"><span>✓ 元映像 実音声実測 (ebur128+librosa)</span><a class="gtLink" href="https://youtu.be/${esc(mfv.source_video_id)}" target="_blank" rel="noopener">${esc(mfv.source_video_id)} ↗</a></div>
+                ${measBody}
+              </div>
+              <div class="gtBox isRec">
+                <div class="gtBoxTitle"><span>⚙ 制作推奨パラメータ（設計値）</span></div>
+                <div class="gtRecPills">${recPills}</div>
+              </div>
+            </div>`;
+        } else {
+          document.getElementById('mParams').style.display = 'flex';
+          document.getElementById('mParams').innerHTML = recPills;
+        }
         document.getElementById('mPlayPro').onclick = () => playDemo(r.domain, 'pro');
         document.getElementById('mPlayNg').onclick = () => playDemo(r.domain, 'ng');
         document.getElementById('mCopyOne').onclick = async () => {

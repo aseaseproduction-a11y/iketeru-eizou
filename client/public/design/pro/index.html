@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>プロトップ水準デザイン図鑑 v14.0【Batch 5 映像230作品統合】（基礎26 / 150 DT-PRO / 176 DAP / 180事例）｜イケてるデザイン</title>
+  <title>プロトップ水準デザイン図鑑 v15.0【Batch 6 映像280作品統合】（基礎26 / 160 DT-PRO / 186 DAP / 195事例）｜イケてるデザイン</title>
   <meta name="description" content="3段階AI読込プロトコル搭載。基礎憲法26項目（DT-BASE-001〜026）＋7領域105事例の実測解剖から抽出した100のプロ技法（DT-PRO-001〜100）＋AI生成臭＆素人NG含む126のアンチパターン大全（DAP-001〜126）。" />
-  <meta property="og:title" content="プロトップ水準デザイン図鑑 v14.0【150技法・180事例】｜イケてるデザイン" />
+  <meta property="og:title" content="プロトップ水準デザイン図鑑 v15.0【160技法・195事例】｜イケてるデザイン" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/design/pro/" />
   <meta property="og:description" content="Stage 1基礎憲法26＋共通NG25 → Stage 2目的別プロ100技法（DT-PRO-001〜100）＋アンチパターン126件（DAP-001〜126）＋実測105事例。" />
@@ -262,6 +262,12 @@
     body.visualMode .rowFoot { margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .expandHint { appearance: none; cursor: pointer; background: transparent; border: 0; color: #93c5fd; font: 700 11.5px/1.2 var(--mono); padding: 4px 0; }
     .vSecHidden { display: none !important; }
+  
+    .gtSwatches { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; vertical-align: middle; }
+    .gtSw { display: inline-flex; align-items: center; gap: 4px; font-family: var(--mono); font-size: 11px; color: var(--ink); background: rgba(255,255,255,0.05); border: 1px solid var(--rule); border-radius: 4px; padding: 2px 6px; font-variant-numeric: tabular-nums; }
+    .gtSwDot { width: 10px; height: 10px; border-radius: 2px; border: 1px solid rgba(255,255,255,0.35); display: inline-block; flex-shrink: 0; }
+    .gtPill { display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 700; color: #86efac; background: rgba(22,101,52,0.28); border: 1px solid rgba(134,239,172,0.35); border-radius: 4px; padding: 2px 6px; margin-left: 6px; letter-spacing: 0.04em; vertical-align: middle; }
+    .gtLink { color: #93c5fd; text-decoration: underline; text-underline-offset: 2px; font-family: var(--mono); }
   </style>
 </head>
 <body class="visualMode">
@@ -275,15 +281,15 @@
         <div>
           <div class="mastKicker">
             <span class="dotPulse"></span>
-            <span class="liveTag">PRO ATLAS v14.0</span>
-            <span>7 DOMAINS / 150 PRO RECIPES / 180 MEASURED CASES</span>
+            <span class="liveTag">PRO ATLAS v15.0</span>
+            <span>7 DOMAINS / 160 PRO RECIPES / 195 MEASURED CASES</span>
           </div>
           <h1 class="mastTitle">
             AI 60点とプロ 95点を分ける<br>
             <span class="band">クリティカル技法</span>。
           </h1>
           <p class="mastSub">
-            Stage 1 基礎憲法（DT-BASE-001〜026）＋AI臭/素人NG 25か条で土台を固め、Stage 2 目的別ルーティングで7領域180事例・全150技法から2〜5技法を選択適用。全150技法に「PRO 95点 ↔ AI 60点」切替設計図を搭載。
+            Stage 1 基礎憲法（DT-BASE-001〜026）＋AI臭/素人NG 25か条で土台を固め、Stage 2 目的別ルーティングで7領域195事例・全160技法から2〜5技法を選択適用。全160技法に「PRO 95点 ↔ AI 60点」切替設計図を搭載。
           </p>
         </div>
         <div class="mastActions">
@@ -323,10 +329,10 @@
 
     <div class="viewBar" role="tablist" aria-label="表示セクション切替">
       <div class="viewTabs">
-        <button class="vTab" role="tab" data-dview="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vc">150</span></button>
+        <button class="vTab" role="tab" data-dview="pro" aria-selected="true" type="button">🖼️ 図解ギャラリー <span class="vc">160</span></button>
         <button class="vTab" role="tab" data-dview="base" aria-selected="false" type="button">🛡️ 基礎憲法 <span class="vc">26</span></button>
-        <button class="vTab" role="tab" data-dview="ap" aria-selected="false" type="button">🚫 NG大全 <span class="vc">176</span></button>
-        <button class="vTab" role="tab" data-dview="cases" aria-selected="false" type="button">📊 実測事例 <span class="vc">180</span></button>
+        <button class="vTab" role="tab" data-dview="ap" aria-selected="false" type="button">🚫 NG大全 <span class="vc">186</span></button>
+        <button class="vTab" role="tab" data-dview="cases" aria-selected="false" type="button">📊 実測事例 <span class="vc">195</span></button>
       </div>
       <button class="modeToggle" id="densityToggle" type="button">📋 詳細リスト表示へ切替</button>
     </div>
@@ -363,21 +369,21 @@
     </div>
 
     <div class="secHead">
-      <h2 id="recipeHead">プロ差分レシピ（DT-PRO-001 〜 150）</h2>
+      <h2 id="recipeHead">プロ差分レシピ（DT-PRO-001 〜 160）</h2>
       <span class="secMeta" id="recipeCount">100件表示中</span>
     </div>
     <section class="recipeList" id="recipeList" aria-label="プロ差分レシピ一覧"></section>
 
     <div class="secHead">
-      <h2 id="apHead">アンチパターン大全（DAP-001 〜 176：AI生成臭・素人NG・プロ対比）</h2>
+      <h2 id="apHead">アンチパターン大全（DAP-001 〜 186：AI生成臭・素人NG・プロ対比）</h2>
       <span class="secMeta">Stage 1 共通絶対禁止25か条（AI臭10＋素人NG15）＋各技法ペア101件</span>
     </div>
     <div class="filterBar" style="margin-bottom:14px;">
       <div class="filterTabs" id="apFilterTabs" role="group" aria-label="アンチパターン種別フィルタ">
-        <button class="fTab" data-apfilter="all" aria-pressed="true" type="button">すべて <span class="cnt" id="apCntAll">176</span></button>
+        <button class="fTab" data-apfilter="all" aria-pressed="true" type="button">すべて <span class="cnt" id="apCntAll">186</span></button>
         <button class="fTab" data-apfilter="ai_slop" aria-pressed="false" type="button">🤖 AI生成臭 <span class="cnt" id="apCntAi">10</span></button>
         <button class="fTab" data-apfilter="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG <span class="cnt" id="apCntAma">15</span></button>
-        <button class="fTab" data-apfilter="paired_pro" aria-pressed="false" type="button">プロ対比 <span class="cnt" id="apCntPair">151</span></button>
+        <button class="fTab" data-apfilter="paired_pro" aria-pressed="false" type="button">プロ対比 <span class="cnt" id="apCntPair">161</span></button>
       </div>
       <div class="filterRight">
         <button class="fTab" id="copyBanBtn" type="button" style="border-color:rgba(255,107,107,0.45);color:#ff8585;">AI臭＆素人NG 25か条をコピー</button>
@@ -393,7 +399,7 @@
   </main>
 
   <footer>
-    <span>イケてるデザイン｜プロトップ水準図鑑 v14.0【150技法・180事例】（7領域105件実測・3段階AI読込プロトコル搭載）</span>
+    <span>イケてるデザイン｜プロトップ水準図鑑 v15.0【160技法・195事例】（7領域105件実測・3段階AI読込プロトコル搭載）</span>
     <nav aria-label="フッターナビ">
       <a href="/design/">基礎デザイン図鑑</a>
       <a href="/motion">モーション図鑑</a>
@@ -578,6 +584,17 @@
         'DT-PRO-148': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="104" fill="#2EA3ED"/><rect y="104" width="320" height="50" fill="#e5d4b3"/><rect y="154" width="320" height="26" fill="#0f172a"/><text x="160" y="62" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">CLEAN 60% SKY SCREEN</text><circle cx="90" cy="128" r="10" fill="#090a0c"/><circle cx="160" cy="128" r="10" fill="#090a0c"/><circle cx="230" cy="128" r="10" fill="#090a0c"/><text x="160" y="170" text-anchor="middle" fill="#bae6fd" font-size="8.5" font-family="monospace">TOP SKY TEXT + BOTTOM FIXED BAR</text></svg>`,
         'DT-PRO-149': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#fef2f2"/><rect x="12" y="12" width="296" height="156" rx="8" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/><rect x="28" y="28" width="124" height="86" rx="4" fill="#38bdf8" stroke="#090a0c"/><rect x="168" y="42" width="124" height="72" rx="4" fill="#f472b6" stroke="#090a0c"/><text x="160" y="152" text-anchor="middle" fill="#065f46" font-size="8.5" font-weight="700" font-family="monospace">DASHED OUTER BIND + POP WINDOWS</text></svg>`,
         'DT-PRO-150': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1e293b"/><rect x="14" y="14" width="126" height="32" rx="3" fill="#090a0c" stroke="#facc15"/><text x="24" y="34" fill="#facc15" font-size="11" font-weight="900" font-family="monospace">LIVE 03 - 02</text><rect x="14" y="124" width="292" height="34" rx="3" fill="#0f172a" stroke="#38bdf8"/><text x="26" y="145" fill="#ffffff" font-size="11" font-weight="800">中継スコア＆L字フォーマットUI</text><text x="160" y="172" text-anchor="middle" fill="#93c5fd" font-size="8.5" font-family="monospace">INSTANT 0S BROADCAST SCOREBOARD</text></svg>`,
+
+        'DT-PRO-151': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#020204"/><rect x="116" y="34" width="88" height="88" rx="20" fill="#312e81" fill-opacity="0.35" stroke="#818cf8" stroke-width="2"/><path d="M128,42 L192,42" stroke="#38bdf8" stroke-width="2.5"/><path d="M128,114 L192,114" stroke="#f472b6" stroke-width="2"/><text x="160" y="158" text-anchor="middle" fill="#c7d2fe" font-size="8.5" font-family="monospace">90% BLACK + GLASS PRISM IDENT</text></svg>`,
+        'DT-PRO-152': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="106" height="148" fill="#0f172a"/><rect x="106" width="108" height="148" fill="#dc2626"/><rect x="214" width="106" height="148" fill="#facc15"/><rect y="148" width="320" height="32" fill="#090a0c"/><text x="53" y="80" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="900">3DCG</text><text x="160" y="80" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">2D CEL</text><text x="267" y="80" text-anchor="middle" fill="#090a0c" font-size="13" font-weight="900">COMIC</text><text x="160" y="168" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-family="monospace">MULTI-STYLE RELAY + UNIFIED AXIS</text></svg>`,
+        'DT-PRO-153': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#050a19"/><path d="M116,144 L116,66 A44,44 0 0,1 204,66 L204,144 Z" fill="#1e3a8a" fill-opacity="0.4" stroke="#ef4444" stroke-width="3"/><line x1="160" y1="22" x2="160" y2="144" stroke="#ef4444" stroke-width="2"/><line x1="116" y1="84" x2="204" y2="84" stroke="#ef4444" stroke-width="2"/><text x="160" y="166" text-anchor="middle" fill="#fca5a5" font-size="8.5" font-family="monospace">FIXED RED PORTAL WINDOW ANCHOR</text></svg>`,
+        'DT-PRO-154': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#f8fafc"/><rect x="30" y="20" width="260" height="122" fill="#ffffff" stroke="#090a0c" stroke-width="3"/><path d="M40,126 L120,44 L156,88 L266,34" fill="none" stroke="#ec4899" stroke-width="5"/><path d="M220,128 Q260,80 280,104" fill="none" stroke="#22c55e" stroke-width="4"/><text x="160" y="164" text-anchor="middle" fill="#090a0c" font-size="8.5" font-weight="700" font-family="monospace">MONO MANGA + 2-HUE NEON POP OVERLAY</text></svg>`,
+        'DT-PRO-155': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#1b1b1c"/><rect x="38" y="64" width="244" height="24" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/><rect x="42" y="68" width="160" height="16" rx="2" fill="#a855f7"/><text x="160" y="54" text-anchor="middle" fill="#fef3c7" font-size="11" font-family="monospace">RENDERING 67% -> BURST!</text><text x="160" y="156" text-anchor="middle" fill="#fde68a" font-size="8.5" font-family="monospace">UI BAR BURST + 4-COLOR GEOMETRY</text></svg>`,
+        'DT-PRO-156': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#000000"/><text x="160" y="92" text-anchor="middle" fill="#ffffff" font-size="17" font-family="serif" letter-spacing="6">落 下 音</text><text x="160" y="160" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-family="monospace">WORDLESS BLACK + WIDE WHITE MINCHO</text></svg>`,
+        'DT-PRO-157': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="106" height="150" fill="#dc2626"/><rect x="106" width="108" height="150" fill="#facc15"/><rect x="214" width="106" height="150" fill="#2563eb"/><rect y="150" width="320" height="30" fill="#090a0c"/><text x="160" y="96" text-anchor="middle" fill="#090a0c" font-size="42" font-weight="900">三國</text><text x="160" y="169" text-anchor="middle" fill="#f8fafc" font-size="8.5" font-family="monospace">PRIMARY R/Y/B + OVERSIZED KANJI</text></svg>`,
+        'DT-PRO-158': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#08080a"/><g stroke="#e2e8f0" stroke-opacity="0.35" fill="none"><rect x="44" y="24" width="232" height="114"/><line x1="44" y1="81" x2="276" y2="81"/><line x1="160" y1="24" x2="160" y2="138"/><circle cx="160" cy="81" r="36" stroke="#38bdf8" stroke-width="1.5"/></g><text x="160" y="162" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">ARCH WIREFRAME + MICRO DATA UI</text></svg>`,
+        'DT-PRO-159': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#fdf8f0"/><rect x="24" y="26" width="156" height="36" rx="10" fill="#d97706"/><text x="102" y="48" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">仕組みを2Dで直感解説</text><rect x="136" y="76" width="160" height="36" rx="10" fill="#db7093"/><text x="216" y="98" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">会話UIで分かりやすく</text><text x="160" y="156" text-anchor="middle" fill="#57534e" font-size="8.5" font-family="monospace">MUSTARD + DUSTY PINK CHAT EXPLAINER</text></svg>`,
+        'DT-PRO-160': `<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="180" fill="#070a0d"/><line x1="60" y1="22" x2="260" y2="22" stroke="#f8fafc" stroke-width="3"/><line x1="80" y1="34" x2="240" y2="34" stroke="#38bdf8" stroke-width="1.5"/><path d="M90,118 L230,68 L236,78 L96,128 Z" fill="#e2e8f0"/><circle cx="210" cy="96" r="3" fill="#f97316"/><circle cx="136" cy="82" r="2.5" fill="#f97316"/><text x="160" y="162" text-anchor="middle" fill="#cbd5e1" font-size="8.5" font-family="monospace">BACKLIGHT BAR + EMBER CRAFT LUXURY</text></svg>`,
       };
 
       function badAiSpecimen(apId, apName) {
@@ -646,13 +663,33 @@
         listEl.innerHTML = items.map(r => {
           const num = r.id.split('-').pop().slice(-2);
           const ap = data.ai_anti_patterns.find(a => a.id === r.paired_anti_pattern) || {};
-          const meas = r.parameters.measured_evidence || {};
-          const measHtml = Object.entries(meas).map(([cid, obj]) => {
-            const detail = Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join(' / ');
-            return `<li><b>${esc(cid)}</b> — ${esc(detail)}</li>`;
-          }).join('');
-          const prop = r.parameters.recommended_proposal || {};
-          const propHtml = Object.entries(prop).map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(v)}</li>`).join('');
+          const mfv = r.measured_from_video;
+          let measHtml = '';
+          let gtBadge = '';
+          if (mfv) {
+            if (mfv.measurement_status === 'measured_real_in_video_frame' && mfv.frame_sha256_16) {
+              gtBadge = '<span class="gtPill">実フレーム計測済</span>';
+              const sw = (mfv.dominant_hex_top3 || []).map(hx => `<span class="gtSw"><span class="gtSwDot" style="background:${esc(hx)}"></span>${esc(hx)}</span>`).join('');
+              const secStr = mfv.extracted_at_sec != null ? ` @${mfv.extracted_at_sec}s` : '';
+              measHtml = `
+                <li><b>元映像</b>: <a class="gtLink" href="https://youtu.be/${esc(mfv.source_video_id)}" target="_blank" rel="noopener">${esc(mfv.source_video_id)}</a>（shot#${esc(mfv.matched_shot_index)} / ${esc(mfv.matched_mmss)}${esc(secStr)}）</li>
+                <li style="font-variant-numeric:tabular-nums"><b>輝度 / σ / 彩度</b>: ${esc(mfv.mean_luminance_0_255)}/255 ・ σ ${esc(mfv.luma_contrast_stddev)} ・ 彩度 ${esc(mfv.mean_saturation_pct)}%</li>
+                <li><b>実フレーム主要色</b>: <span class="gtSwatches">${sw}</span></li>
+                <li style="font-variant-numeric:tabular-nums"><b>PNG SHA-256</b>: <code>${esc(mfv.frame_sha256_16)}</code></li>`;
+            } else {
+              measHtml = `<li><b>実測状態</b>: ${esc(mfv.measurement_status || 'unavailable')}（元動画非公開のため実測不可・DB記述ベース）</li>`;
+            }
+          } else {
+            const meas = r.parameters.measured_evidence || {};
+            measHtml = Object.entries(meas).map(([cid, obj]) => {
+              const detail = Object.entries(obj).map(([k, v]) => `${k}: ${v}`).join(' / ');
+              return `<li><b>${esc(cid)}</b> — ${esc(detail)}</li>`;
+            }).join('') || '<li>原画実測事例（下部「実測事例」タブ参照）</li>';
+          }
+          const prop = r.recommended_craft_params || r.parameters.recommended_proposal || r.parameters || {};
+          const propHtml = Object.entries(prop)
+            .filter(([k]) => k !== 'measured_evidence' && k !== 'recommended_proposal')
+            .map(([k, v]) => `<li><b>${esc(k)}</b>: ${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</li>`).join('');
           return `
             <article class="recipeRow">
               <div class="rowLeft">
@@ -660,7 +697,7 @@
                   <span class="bigIdx">${esc(num)}</span>
                   <span class="idTag">${esc(r.id)}</span>
                 </div>
-                <div class="catTag">${esc(CAT_LABELS[r.category] || r.category)}</div>
+                <div class="catTag">${esc(CAT_LABELS[r.category] || r.category)}${gtBadge}</div>
                 <div class="specimenWrap">
                   <div class="specToggle" role="group" aria-label="設計図切替">
                     <button type="button" data-mode="pro" data-rid="${esc(r.id)}" aria-pressed="true">PRO 95点</button>
@@ -677,11 +714,11 @@
                 <p class="principle">${esc(r.core_principle)}</p>
                 <div class="specSplit">
                   <div class="specCol">
-                    <h4>Measured Evidence（原画・CSS実測）</h4>
+                    <h4>Measured From Video / 原画実測</h4>
                     <ul>${measHtml}</ul>
                   </div>
                   <div class="specCol">
-                    <h4>Recommended Proposal（制作推奨レンジ）</h4>
+                    <h4>Recommended Craft Params（制作推奨値）</h4>
                     <ul>${propHtml}</ul>
                   </div>
                 </div>

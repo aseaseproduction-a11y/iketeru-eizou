@@ -1,5 +1,5 @@
 {
-  "schema_version": "8.0",
+  "schema_version": "9.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -112,7 +112,12 @@
         "AP-077",
         "AP-078",
         "AP-079",
-        "AP-080"
+        "AP-080",
+        "AP-081",
+        "AP-082",
+        "AP-083",
+        "AP-084",
+        "AP-085"
       ]
     },
     "stage_2_purpose_routing": {
@@ -120,7 +125,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 28,
+          "count": 30,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -149,12 +154,14 @@
             "MU-PRO-121",
             "MU-PRO-122",
             "MU-PRO-131",
-            "MU-PRO-132"
+            "MU-PRO-132",
+            "MU-PRO-141",
+            "MU-PRO-142"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 28,
+          "count": 30,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -183,12 +190,14 @@
             "MU-PRO-123",
             "MU-PRO-124",
             "MU-PRO-133",
-            "MU-PRO-134"
+            "MU-PRO-134",
+            "MU-PRO-143",
+            "MU-PRO-144"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 28,
+          "count": 30,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -217,12 +226,14 @@
             "MU-PRO-125",
             "MU-PRO-126",
             "MU-PRO-135",
-            "MU-PRO-136"
+            "MU-PRO-136",
+            "MU-PRO-145",
+            "MU-PRO-146"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 28,
+          "count": 30,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -251,12 +262,14 @@
             "MU-PRO-127",
             "MU-PRO-128",
             "MU-PRO-137",
-            "MU-PRO-138"
+            "MU-PRO-138",
+            "MU-PRO-147",
+            "MU-PRO-148"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 28,
+          "count": 30,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -285,7 +298,9 @@
             "MU-PRO-129",
             "MU-PRO-130",
             "MU-PRO-139",
-            "MU-PRO-140"
+            "MU-PRO-140",
+            "MU-PRO-149",
+            "MU-PRO-150"
           ]
         }
       }
@@ -297,11 +312,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 140,
-    "anti_patterns_count": 80,
+    "pro_recipes_count": 150,
+    "anti_patterns_count": 85,
     "anti_pattern_categories": {
-      "ai_slop": 30,
-      "amateur_ng": 37,
+      "ai_slop": 32,
+      "amateur_ng": 40,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -2742,6 +2757,296 @@
       "recommended_craft_params": {
         "se_carve": "80-200Hz dynEQ"
       }
+    },
+    {
+      "id": "MU-PRO-141",
+      "domain": "arrangement_structure",
+      "name": "異美術様式85秒PV・スタイル切替同期ビート＆SEリレー（_dj7WN8bWfg由来）",
+      "core_principle": "10人・異様式が切り替わる境目ごとにドラムパターンと特徴SEを1段切替え、85秒の疾走を途切れさせない。",
+      "parameters": {
+        "relay_cue": "style-sync SE",
+        "source_vid": "_dj7WN8bWfg"
+      },
+      "paired_ap": "AP-082",
+      "measured_from_video": {
+        "source_video_id": "_dj7WN8bWfg",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 85.09,
+        "measured_bpm": 129.2,
+        "integrated_lufs": -13.4,
+        "lra_lu": 4.4,
+        "true_peak_dbtp": 0.6,
+        "crest_factor_db": 17.05,
+        "sub_to_mid_db": 7.37,
+        "spectral_centroid_hz": 2115.5,
+        "measured_dynamic_range_db": 10.63,
+        "measured_breather_pct": 16.0
+      },
+      "recommended_craft_params": {
+        "relay_cue": "style-sync SE"
+      }
+    },
+    {
+      "id": "MU-PRO-142",
+      "domain": "arrangement_structure",
+      "name": "重厚商業アニメ90秒OP・静寂低域→原色サビ爆発設計（nW2CpHcmlo4由来）",
+      "core_principle": "前半の重厚な抑圧から一瞬の静寂抜きを経て、サビでフルレンジ解放する90秒OP構造を組む。",
+      "parameters": {
+        "op_len": "90s exact",
+        "source_vid": "nW2CpHcmlo4"
+      },
+      "paired_ap": "AP-076",
+      "measured_from_video": {
+        "source_video_id": "nW2CpHcmlo4",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 90.09,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -21.5,
+        "lra_lu": 3.7,
+        "true_peak_dbtp": -9.6,
+        "crest_factor_db": 13.64,
+        "sub_to_mid_db": 15.79,
+        "spectral_centroid_hz": 2571.2,
+        "measured_dynamic_range_db": 7.76,
+        "measured_breather_pct": 49.0
+      },
+      "recommended_craft_params": {
+        "op_len": "90s exact"
+      }
+    },
+    {
+      "id": "MU-PRO-143",
+      "domain": "melody_harmony",
+      "name": "39秒漫画覚醒PV・高揚モチーフ連打×稲妻アクセント同期（fX9NK-_YqlI由来）",
+      "core_principle": "39秒超短尺で記憶を直撃する上昇モチーフと稲妻・破裂SEを連動させ、覚醒カタルシスを最大化する。",
+      "parameters": {
+        "pv_len": "39s burst",
+        "source_vid": "fX9NK-_YqlI"
+      },
+      "paired_ap": "AP-085",
+      "measured_from_video": {
+        "source_video_id": "fX9NK-_YqlI",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 39.04,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -14.1,
+        "lra_lu": 4.8,
+        "true_peak_dbtp": -0.6,
+        "crest_factor_db": 15.32,
+        "sub_to_mid_db": 17.96,
+        "spectral_centroid_hz": 2120.0,
+        "measured_dynamic_range_db": 11.86,
+        "measured_breather_pct": 42.0
+      },
+      "recommended_craft_params": {
+        "pv_len": "39s burst"
+      }
+    },
+    {
+      "id": "MU-PRO-144",
+      "domain": "melody_harmony",
+      "name": "エレクトロ・スウィング×ライブブラス2色照明同期アレンジ（Mlxn5YCMRVo由来）",
+      "core_principle": "跳ねるスウィング・ブラスフックとタイトな四つ打ちキックを帯域分離し、ライブ会場級の熱狂を作る。",
+      "parameters": {
+        "brass_hpf": "300Hz",
+        "source_vid": "Mlxn5YCMRVo"
+      },
+      "paired_ap": "AP-083",
+      "measured_from_video": {
+        "source_video_id": "Mlxn5YCMRVo",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 225.05,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -10.4,
+        "lra_lu": 7.9,
+        "true_peak_dbtp": 1.4,
+        "crest_factor_db": 14.5,
+        "sub_to_mid_db": 13.71,
+        "spectral_centroid_hz": 2077.5,
+        "measured_dynamic_range_db": 10.84,
+        "measured_breather_pct": 48.0
+      },
+      "recommended_craft_params": {
+        "brass_hpf": "300Hz"
+      }
+    },
+    {
+      "id": "MU-PRO-145",
+      "domain": "rhythm_groove_bass",
+      "name": "和風工芸・焚き火＆海波フォーリー×重低音和太鼓パルス（Ka5zebfsYZo由来）",
+      "core_principle": "実在の炎と波音を土台に、間隔を贅沢に空けた低域和太鼓と金属残響だけで神聖な緊張を刻む。",
+      "parameters": {
+        "pulse": "sparse taiko + foley",
+        "source_vid": "Ka5zebfsYZo"
+      },
+      "paired_ap": "AP-084",
+      "measured_from_video": {
+        "source_video_id": "Ka5zebfsYZo",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 95.81,
+        "measured_bpm": 184.6,
+        "integrated_lufs": -15.1,
+        "lra_lu": 9.6,
+        "true_peak_dbtp": 0.4,
+        "crest_factor_db": 17.81,
+        "sub_to_mid_db": 16.26,
+        "spectral_centroid_hz": 1309.1,
+        "measured_dynamic_range_db": 14.12,
+        "measured_breather_pct": 48.0
+      },
+      "recommended_craft_params": {
+        "pulse": "sparse taiko + foley"
+      }
+    },
+    {
+      "id": "MU-PRO-146",
+      "domain": "rhythm_groove_bass",
+      "name": "建築ワイヤーAV向け・精密グリッチクリック＆微細サブパルス（0c4r8VIZFsQ由来）",
+      "core_principle": "黒白ワイヤーフレームの動きと1ms精度で同期する高域クリックとタイトサブで知的音響空間を構築する。",
+      "parameters": {
+        "clicks": "micro 1ms sync",
+        "source_vid": "0c4r8VIZFsQ"
+      },
+      "paired_ap": "AP-085",
+      "measured_from_video": {
+        "source_video_id": "0c4r8VIZFsQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 141.12,
+        "measured_bpm": 129.2,
+        "integrated_lufs": -8.5,
+        "lra_lu": 5.7,
+        "true_peak_dbtp": 2.6,
+        "crest_factor_db": 12.48,
+        "sub_to_mid_db": 18.76,
+        "spectral_centroid_hz": 2059.9,
+        "measured_dynamic_range_db": 9.14,
+        "measured_breather_pct": 17.0
+      },
+      "recommended_craft_params": {
+        "clicks": "micro 1ms sync"
+      }
+    },
+    {
+      "id": "MU-PRO-147",
+      "domain": "sound_design_synth",
+      "name": "15秒アタックモーション・プログレスバー破裂SE→混合ビート点火（jsEVOjI690Y由来）",
+      "core_principle": "静かなPC読み込み音から±0f精度の破裂トランジェントで一気にビート点火し、15秒を駆け抜ける。",
+      "parameters": {
+        "trigger_sync": "+/- 0f burst",
+        "source_vid": "jsEVOjI690Y"
+      },
+      "paired_ap": "AP-085",
+      "measured_from_video": {
+        "source_video_id": "jsEVOjI690Y",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 15.02,
+        "measured_bpm": 143.6,
+        "integrated_lufs": -9.2,
+        "lra_lu": 1.4,
+        "true_peak_dbtp": -0.8,
+        "crest_factor_db": 9.53,
+        "sub_to_mid_db": 16.9,
+        "spectral_centroid_hz": 1410.4,
+        "measured_dynamic_range_db": 2.27,
+        "measured_breather_pct": 4.0
+      },
+      "recommended_craft_params": {
+        "trigger_sync": "+/- 0f burst"
+      }
+    },
+    {
+      "id": "MU-PRO-148",
+      "domain": "sound_design_synth",
+      "name": "5秒透光ガラス・ブランドアイデント透明和音＆プリズム残響（6sX_BfDnyrg由来）",
+      "core_principle": "0.1秒で澄み切るガラス倍音和音を立ち上げ、濁りのない純粋残響テールで世界最高峰の記憶を刻む。",
+      "parameters": {
+        "ident_len": "5s crystal tail",
+        "source_vid": "6sX_BfDnyrg"
+      },
+      "paired_ap": "AP-081",
+      "measured_from_video": {
+        "source_video_id": "6sX_BfDnyrg",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 5.02,
+        "measured_bpm": 117.5,
+        "integrated_lufs": -20.1,
+        "lra_lu": 1.4,
+        "true_peak_dbtp": -6.2,
+        "crest_factor_db": 13.98,
+        "sub_to_mid_db": 22.6,
+        "spectral_centroid_hz": 335.0,
+        "measured_dynamic_range_db": 21.31,
+        "measured_breather_pct": 47.0
+      },
+      "recommended_craft_params": {
+        "ident_len": "5s crystal tail"
+      }
+    },
+    {
+      "id": "MU-PRO-149",
+      "domain": "mix_master_space",
+      "name": "フラッグシップ製品ティザー・極細リムライト同期・無音空間設計（XANgXO_o8wc由来）",
+      "core_principle": "静寂を8割に保ち、シャッター音・稜線スイープ音だけを立体定位させてフラッグシップの威厳を音で語る。",
+      "parameters": {
+        "silence_ratio": "high contrast",
+        "source_vid": "XANgXO_o8wc"
+      },
+      "paired_ap": "AP-082",
+      "measured_from_video": {
+        "source_video_id": "XANgXO_o8wc",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 38.42,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -11.5,
+        "lra_lu": 8.2,
+        "true_peak_dbtp": 0.1,
+        "crest_factor_db": 12.29,
+        "sub_to_mid_db": 19.14,
+        "spectral_centroid_hz": 871.5,
+        "measured_dynamic_range_db": 10.61,
+        "measured_breather_pct": 10.0
+      },
+      "recommended_craft_params": {
+        "silence_ratio": "high contrast"
+      }
+    },
+    {
+      "id": "MU-PRO-150",
+      "domain": "mix_master_space",
+      "name": "無ナレーション劇場本予告・環境音×間合い重視シネマミックス（-fYxwC8wJsk由来）",
+      "core_principle": "説明音声を一切入れず、実測-13.7 LUFSの深いダイナミクスと環境音の余韻だけで映画祭級の緊張を維持する。",
+      "parameters": {
+        "narration": "0 (foley + space)",
+        "source_vid": "-fYxwC8wJsk"
+      },
+      "paired_ap": "AP-082",
+      "measured_from_video": {
+        "source_video_id": "-fYxwC8wJsk",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 72.34,
+        "measured_bpm": 143.6,
+        "integrated_lufs": -13.7,
+        "lra_lu": 6.0,
+        "true_peak_dbtp": 0.3,
+        "crest_factor_db": 15.44,
+        "sub_to_mid_db": 18.41,
+        "spectral_centroid_hz": 1195.6,
+        "measured_dynamic_range_db": 13.46,
+        "measured_breather_pct": 13.0
+      },
+      "recommended_craft_params": {
+        "narration": "0 (foley + space)"
+      }
     }
   ],
   "anti_patterns": [
@@ -3384,6 +3689,46 @@
       "title": "静謐アート・実験作品での過剰コンプ＆無音空間潰し",
       "symptom": "ミニマルなアコースティック・弦・パンパイプ楽曲を過圧縮し、繊細な呼吸と余白を破壊する。",
       "fix": "アート・実験系はCrest >= 12 dB・実測基準-14 LUFS前後で自然ダイナミクスを守る。"
+    },
+    {
+      "id": "AP-081",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "5秒ブランドアイデントでの長い立ち上がり＆濁り和音",
+      "symptom": "5秒しかないのに2秒かけてフェードインし、記憶に残る象徴和音が鳴る前に終わってしまう。",
+      "fix": "0.1秒で透き通る象徴アタックを鳴らし、純粋な残響テールで3.5秒かけて余韻を刻む。"
+    },
+    {
+      "id": "AP-082",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "映画本予告・トレーラーでのテンプレ・ブラーム音連打",
+      "symptom": "意味もなく重い低音ブラス（BWAAAM）を2秒おきに連打し、量産AIトレーラー臭くなる。",
+      "fix": "無音の間と1拍の鋭いパーカス/環境音ヒットで緊張を作り、ブラームは転換点1回に絞る。"
+    },
+    {
+      "id": "AP-083",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "エレクトロ・スウィング/ライブ録音でのブラス・ドラム位相崩れ",
+      "symptom": "生ブラスと電子ビートのタイミングと帯域が衝突し、高揚感ではなく煩雑な騒音になる。",
+      "fix": "キック・スネアのトランジェントを整理し、ブラスは300Hz以下HPF＋ステレオ分離する。"
+    },
+    {
+      "id": "AP-084",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "和風工芸コンセプト映像での過剰シンセ盛りによる静謐破壊",
+      "symptom": "焚き火・波・鉄の響きが主役なのに派手なEDMシンセを重ねて神聖な品格を壊す。",
+      "fix": "実測-15 LUFS前後の深いダイナミクスで環境音と和打楽器・低域ドローンだけに絞る。"
+    },
+    {
+      "id": "AP-085",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "15秒アタックモーションでの拍ズレSE＆終端ぶつ切り",
+      "symptom": "UI破裂やカット転換とSEが数フレームズレ、最後に音がギロチン切断されて安っぽくなる。",
+      "fix": "破裂フレーム±0fへ鋭いトランジェントSEを同期し、末尾0.5秒は綺麗な減衰テールで締める。"
     }
   ]
 }
