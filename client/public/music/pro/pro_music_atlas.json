@@ -1,5 +1,5 @@
 {
-  "schema_version": "7.1",
+  "schema_version": "8.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
   "copyright_policy": {
@@ -107,7 +107,12 @@
         "AP-072",
         "AP-073",
         "AP-074",
-        "AP-075"
+        "AP-075",
+        "AP-076",
+        "AP-077",
+        "AP-078",
+        "AP-079",
+        "AP-080"
       ]
     },
     "stage_2_purpose_routing": {
@@ -115,7 +120,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（20技法）",
-          "count": 26,
+          "count": 28,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -142,12 +147,14 @@
             "MU-PRO-111",
             "MU-PRO-112",
             "MU-PRO-121",
-            "MU-PRO-122"
+            "MU-PRO-122",
+            "MU-PRO-131",
+            "MU-PRO-132"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 26,
+          "count": 28,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -174,12 +181,14 @@
             "MU-PRO-113",
             "MU-PRO-114",
             "MU-PRO-123",
-            "MU-PRO-124"
+            "MU-PRO-124",
+            "MU-PRO-133",
+            "MU-PRO-134"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 26,
+          "count": 28,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -206,12 +215,14 @@
             "MU-PRO-115",
             "MU-PRO-116",
             "MU-PRO-125",
-            "MU-PRO-126"
+            "MU-PRO-126",
+            "MU-PRO-135",
+            "MU-PRO-136"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 26,
+          "count": 28,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -238,12 +249,14 @@
             "MU-PRO-117",
             "MU-PRO-118",
             "MU-PRO-127",
-            "MU-PRO-128"
+            "MU-PRO-128",
+            "MU-PRO-137",
+            "MU-PRO-138"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 26,
+          "count": 28,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -270,7 +283,9 @@
             "MU-PRO-119",
             "MU-PRO-120",
             "MU-PRO-129",
-            "MU-PRO-130"
+            "MU-PRO-130",
+            "MU-PRO-139",
+            "MU-PRO-140"
           ]
         }
       }
@@ -282,11 +297,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 130,
-    "anti_patterns_count": 75,
+    "pro_recipes_count": 140,
+    "anti_patterns_count": 80,
     "anti_pattern_categories": {
-      "ai_slop": 28,
-      "amateur_ng": 34,
+      "ai_slop": 30,
+      "amateur_ng": 37,
       "pipeline_daw": 13
     },
     "domains_count": 5
@@ -2431,6 +2446,302 @@
         "bgm_duck_db": "-12 dB",
         "foley_lead": "natural dry"
       }
+    },
+    {
+      "id": "MU-PRO-131",
+      "domain": "arrangement_structure",
+      "name": "90秒商業アニメOP・抑制導入→色彩急転サビ爆発設計（dcxhZTb_6zs由来）",
+      "core_principle": "90秒制約の中でAメロ抑制→Bメロ溜め→無音抜き→サビ爆発のダイナミック落差を緻密に組む。",
+      "parameters": {
+        "op_len": "90s exact",
+        "drop_lift": "+5 LUFS",
+        "source_vid": "dcxhZTb_6zs"
+      },
+      "paired_ap": "AP-076",
+      "measured_from_video": {
+        "source_video_id": "dcxhZTb_6zs",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 90.02,
+        "measured_bpm": 86.1,
+        "integrated_lufs": -20.4,
+        "lra_lu": 3.5,
+        "true_peak_dbtp": -9.6,
+        "crest_factor_db": 12.6,
+        "sub_to_mid_db": 13.36,
+        "spectral_centroid_hz": 2793.2,
+        "measured_dynamic_range_db": 4.08,
+        "measured_breather_pct": 49.0
+      },
+      "recommended_craft_params": {
+        "op_len": "90s exact",
+        "drop_lift": "+5 LUFS"
+      }
+    },
+    {
+      "id": "MU-PRO-132",
+      "domain": "arrangement_structure",
+      "name": "青春ギターロック・4色軌道シンクロ＆キメ連打展開（wSTbdqo-j74由来）",
+      "core_principle": "タイトな2本ギター左右分離とサビ前のドラムフィル＋ブレイクで、5,800万再生級の爽快カタルシスを生む。",
+      "parameters": {
+        "guitars": "L/R 85% dual",
+        "vel_human": "72-100",
+        "source_vid": "wSTbdqo-j74"
+      },
+      "paired_ap": "AP-077",
+      "measured_from_video": {
+        "source_video_id": "wSTbdqo-j74",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 254.63,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -11.7,
+        "lra_lu": 3.1,
+        "true_peak_dbtp": -0.1,
+        "crest_factor_db": 14.52,
+        "sub_to_mid_db": 10.11,
+        "spectral_centroid_hz": 2822.9,
+        "measured_dynamic_range_db": 2.73,
+        "measured_breather_pct": 18.0
+      },
+      "recommended_craft_params": {
+        "guitars": "L/R 85% dual",
+        "vel_human": "72-100"
+      }
+    },
+    {
+      "id": "MU-PRO-133",
+      "domain": "melody_harmony",
+      "name": "1億再生級ボカロポップ・3音反復フック＆半音スパイス（e1xCOsgWG0M由来）",
+      "core_principle": "サビ頭を3〜4音の記憶直撃モチーフで反復し、2巡目に転調・半音アプローチを加えて中毒性を完成させる。",
+      "parameters": {
+        "motif": "3-4 note hook",
+        "repeat_lift": "bar 9 twist",
+        "source_vid": "e1xCOsgWG0M"
+      },
+      "paired_ap": "AP-017",
+      "measured_from_video": {
+        "source_video_id": "e1xCOsgWG0M",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 180.0,
+        "measured_bpm": 161.5,
+        "integrated_lufs": -9.6,
+        "lra_lu": 3.9,
+        "true_peak_dbtp": 1.2,
+        "crest_factor_db": 12.04,
+        "sub_to_mid_db": 13.54,
+        "spectral_centroid_hz": 2772.9,
+        "measured_dynamic_range_db": 4.62,
+        "measured_breather_pct": 52.0
+      },
+      "recommended_craft_params": {
+        "motif": "3-4 note hook",
+        "repeat_lift": "bar 9 twist"
+      }
+    },
+    {
+      "id": "MU-PRO-134",
+      "domain": "melody_harmony",
+      "name": "スカ・ブラス×学園ポップ・裏拍カッティング高揚和声（-n1ljTOQK-s由来）",
+      "core_principle": "8分裏の軽快なギター＆オルガン刻みと明るいホーンセクションのコール＆レスポンスで多幸感を作る。",
+      "parameters": {
+        "upbeat_chop": "8th off-beat",
+        "source_vid": "-n1ljTOQK-s"
+      },
+      "paired_ap": "AP-077",
+      "measured_from_video": {
+        "source_video_id": "-n1ljTOQK-s",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 276.29,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -7.0,
+        "lra_lu": 2.9,
+        "true_peak_dbtp": 1.9,
+        "crest_factor_db": 13.04,
+        "sub_to_mid_db": 8.5,
+        "spectral_centroid_hz": 3328.6,
+        "measured_dynamic_range_db": 5.15,
+        "measured_breather_pct": 4.0
+      },
+      "recommended_craft_params": {
+        "upbeat_chop": "8th off-beat"
+      }
+    },
+    {
+      "id": "MU-PRO-135",
+      "domain": "rhythm_groove_bass",
+      "name": "和風ハードコア・重厚ハードキック×三味線・琴高速連打（-14cSTrv6gQ由来）",
+      "core_principle": "センター固定のハードコアキックと左右ステレオの三味線・琴フレーズを帯域分離し和の衝撃を作る。",
+      "parameters": {
+        "kick_pan": "center mono",
+        "koto_eq": "tame 4kHz",
+        "source_vid": "-14cSTrv6gQ"
+      },
+      "paired_ap": "AP-078",
+      "measured_from_video": {
+        "source_video_id": "-14cSTrv6gQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 210.65,
+        "measured_bpm": 117.5,
+        "integrated_lufs": -5.6,
+        "lra_lu": 7.3,
+        "true_peak_dbtp": 6.0,
+        "crest_factor_db": 13.85,
+        "sub_to_mid_db": 11.99,
+        "spectral_centroid_hz": 3297.3,
+        "measured_dynamic_range_db": 9.08,
+        "measured_breather_pct": 17.0
+      },
+      "recommended_craft_params": {
+        "kick_pan": "center mono",
+        "koto_eq": "tame 4kHz"
+      }
+    },
+    {
+      "id": "MU-PRO-136",
+      "domain": "rhythm_groove_bass",
+      "name": "3人マイクリレー・ヒップホップ・バース切替ビートスイッチ（nzxSbWcePIk由来）",
+      "core_principle": "MC交代ごとにハット密度や808パターンを1段切り替え、共通ボーカルバスで統一感と躍動を両立する。",
+      "parameters": {
+        "vocal_bus": "unified comp",
+        "switch": "per 8 bars",
+        "source_vid": "nzxSbWcePIk"
+      },
+      "paired_ap": "AP-079",
+      "measured_from_video": {
+        "source_video_id": "nzxSbWcePIk",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 187.01,
+        "measured_bpm": 92.3,
+        "integrated_lufs": -7.6,
+        "lra_lu": 2.5,
+        "true_peak_dbtp": 1.9,
+        "crest_factor_db": 11.53,
+        "sub_to_mid_db": 12.36,
+        "spectral_centroid_hz": 2634.2,
+        "measured_dynamic_range_db": 6.65,
+        "measured_breather_pct": 21.0
+      },
+      "recommended_craft_params": {
+        "vocal_bus": "unified comp",
+        "switch": "per 8 bars"
+      }
+    },
+    {
+      "id": "MU-PRO-137",
+      "domain": "sound_design_synth",
+      "name": "80sディスコ×8bitシンセブラス＆VHSテープ揺らぎ層（_C7k63knGz8由来）",
+      "core_principle": "温かなアナログポリシンセと8bitアルペジオをLPF 9kHzで調和させ、レトロポップの艶を出す。",
+      "parameters": {
+        "tape_wow": "0.4%",
+        "lpf_8bit": "9kHz",
+        "source_vid": "_C7k63knGz8"
+      },
+      "paired_ap": "AP-071",
+      "measured_from_video": {
+        "source_video_id": "_C7k63knGz8",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 182.18,
+        "measured_bpm": 129.2,
+        "integrated_lufs": -6.1,
+        "lra_lu": 3.4,
+        "true_peak_dbtp": 5.1,
+        "crest_factor_db": 12.86,
+        "sub_to_mid_db": 12.05,
+        "spectral_centroid_hz": 3242.2,
+        "measured_dynamic_range_db": 4.18,
+        "measured_breather_pct": 23.0
+      },
+      "recommended_craft_params": {
+        "tape_wow": "0.4%",
+        "lpf_8bit": "9kHz"
+      }
+    },
+    {
+      "id": "MU-PRO-138",
+      "domain": "sound_design_synth",
+      "name": "モノクロ雪BGA・極小デジタルクリック＆冷徹サイン波空間（0zVssDpHo3w由来）",
+      "core_principle": "純粋サイン波アルペジオと微小クリック・ホワイトノイズの粒だけで氷点下の電子美を構築する。",
+      "parameters": {
+        "sine_pure": "clean sub",
+        "clicks": "high-pass 3kHz",
+        "source_vid": "0zVssDpHo3w"
+      },
+      "paired_ap": "AP-022",
+      "measured_from_video": {
+        "source_video_id": "0zVssDpHo3w",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 119.23,
+        "measured_bpm": 95.7,
+        "integrated_lufs": -8.6,
+        "lra_lu": 4.2,
+        "true_peak_dbtp": 2.2,
+        "crest_factor_db": 12.29,
+        "sub_to_mid_db": 10.15,
+        "spectral_centroid_hz": 1810.0,
+        "measured_dynamic_range_db": 3.75,
+        "measured_breather_pct": 35.0
+      },
+      "recommended_craft_params": {
+        "sine_pure": "clean sub",
+        "clicks": "high-pass 3kHz"
+      }
+    },
+    {
+      "id": "MU-PRO-139",
+      "domain": "mix_master_space",
+      "name": "漆黒実験映画向け・実測-14.2 LUFS自然ダイナミクス設計（9bXWWz5Tv_I由来）",
+      "core_principle": "過剰リミッティングを排し、元映像実測 -14.2 LUFSの自然ダイナミクスで楽器の息遣いと余韻をそのまま届ける。",
+      "parameters": {
+        "crest_min": ">= 12 dB",
+        "lufs_target": "-14 LUFS",
+        "source_vid": "9bXWWz5Tv_I"
+      },
+      "paired_ap": "AP-080",
+      "measured_from_video": {
+        "source_video_id": "9bXWWz5Tv_I",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 800.18,
+        "measured_bpm": 123.0,
+        "integrated_lufs": -14.2,
+        "lra_lu": 11.3,
+        "true_peak_dbtp": -0.5,
+        "crest_factor_db": 16.29,
+        "sub_to_mid_db": 7.47,
+        "spectral_centroid_hz": 956.5,
+        "measured_dynamic_range_db": 10.51,
+        "measured_breather_pct": 75.0
+      },
+      "recommended_craft_params": {
+        "crest_min": ">= 12 dB",
+        "lufs_target": "-14 LUFS"
+      }
+    },
+    {
+      "id": "MU-PRO-140",
+      "domain": "mix_master_space",
+      "name": "2名体制3DCGカーアクション短編・エンジン低域×シネマ音楽分離（PwmkfEsrAMA由来）",
+      "core_principle": "車両エンジンSEの80〜200Hz帯を音楽側ダイナミックEQで自動回避し、迫力と音楽美を両立する。",
+      "parameters": {
+        "se_carve": "80-200Hz dynEQ",
+        "source_vid": "PwmkfEsrAMA"
+      },
+      "paired_ap": "AP-075",
+      "measured_from_video": {
+        "source_video_id": "PwmkfEsrAMA",
+        "measurement_status": "measured_real_youtube_audio",
+        "duration_sec": 150.91,
+        "measured_bpm": 143.6,
+        "integrated_lufs": -13.3,
+        "lra_lu": 11.6,
+        "true_peak_dbtp": 0.1,
+        "crest_factor_db": 14.99,
+        "sub_to_mid_db": 15.55,
+        "spectral_centroid_hz": 2029.1,
+        "measured_dynamic_range_db": 16.69,
+        "measured_breather_pct": 47.0
+      },
+      "recommended_craft_params": {
+        "se_carve": "80-200Hz dynEQ"
+      }
     }
   ],
   "anti_patterns": [
@@ -3033,6 +3344,46 @@
       "title": "B2B精密CMでの安易なシンセBGM過多による物理音かき消し",
       "symptom": "せっかくの研削音や現場フォーリーの迫力を凡庸なコーポレートBGMで潰してしまう。",
       "fix": "物理フォーリー主役時はBGMをサイドチェイン/空間抜きで-12dB以下へ退かせる。"
+    },
+    {
+      "id": "AP-076",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "90秒アニメOPでのサビ前盛り上がり不足・均等平坦構成",
+      "symptom": "TVサイズ90秒の中でA・B・サビの音圧差がなく、タイトルロゴとサビ爆発が噛み合わない。",
+      "fix": "90秒OPは導入抑制→サビ前抜き→サビ最大音圧の落差を明確に作る。"
+    },
+    {
+      "id": "AP-077",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "ギターロック・バンド系での打ち込みベロシティ完全固定",
+      "symptom": "青春ギターロックなのにハイハットとギターカッティングが強弱ゼロでロボット演奏になる。",
+      "fix": "表拍100/裏拍72〜82のヒューマンベロシティと微細タイミング揺らぎを必ず入れる。"
+    },
+    {
+      "id": "AP-078",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "和風ハードコアでの和楽器高域とハードキック歪みの衝突",
+      "symptom": "尺八・琴・三味線の3〜5kHz倍音とハードコアキックのクリップ高域がぶつかり耳が痛い。",
+      "fix": "和楽器は4kHz帯を整理してステレオ配置し、ハードキックはセンター単体へ絞る。"
+    },
+    {
+      "id": "AP-079",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "3人マイクリレー・ラップ曲での声量・EQ質感バラつき",
+      "symptom": "メンバー切替ごとにボーカルの近さや低域の厚みが変わり、1曲の統一感が壊れる。",
+      "fix": "全員共通のボーカルバスコンプと基準LUFS揃えを行い、パンと質感差分だけで個性を出す。"
+    },
+    {
+      "id": "AP-080",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "静謐アート・実験作品での過剰コンプ＆無音空間潰し",
+      "symptom": "ミニマルなアコースティック・弦・パンパイプ楽曲を過圧縮し、繊細な呼吸と余白を破壊する。",
+      "fix": "アート・実験系はCrest >= 12 dB・実測基準-14 LUFS前後で自然ダイナミクスを守る。"
     }
   ]
 }

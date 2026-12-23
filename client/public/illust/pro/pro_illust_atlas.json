@@ -1,5 +1,5 @@
 {
-  "schema_version": "7.1",
+  "schema_version": "8.0",
   "updated_at": "2026-12-23",
   "project": "イケてるイラスト図鑑 v4.0【100技法達成】（基礎20 × 5領域プロ100技法 × アンチパターン60 × 確定12レシピ）",
   "ai_reading_protocol": {
@@ -58,7 +58,9 @@
         "NG-067",
         "NG-069",
         "NG-072",
-        "NG-074"
+        "NG-074",
+        "NG-077",
+        "NG-079"
       ],
       "amateur_ng_ids": [
         "NG-026",
@@ -96,7 +98,10 @@
         "NG-070",
         "NG-071",
         "NG-073",
-        "NG-075"
+        "NG-075",
+        "NG-076",
+        "NG-078",
+        "NG-080"
       ],
       "pipeline_critical_ng_ids": [
         "NG-001",
@@ -145,7 +150,10 @@
             "IL-PRO-113",
             "IL-PRO-121",
             "IL-PRO-122",
-            "IL-PRO-123"
+            "IL-PRO-123",
+            "IL-PRO-131",
+            "IL-PRO-132",
+            "IL-PRO-133"
           ],
           "adopted_ids": [
             "IL-001",
@@ -185,7 +193,9 @@
             "IL-PRO-114",
             "IL-PRO-115",
             "IL-PRO-124",
-            "IL-PRO-125"
+            "IL-PRO-125",
+            "IL-PRO-134",
+            "IL-PRO-135"
           ],
           "adopted_ids": [
             "IL-009"
@@ -219,7 +229,9 @@
             "IL-PRO-116",
             "IL-PRO-117",
             "IL-PRO-126",
-            "IL-PRO-127"
+            "IL-PRO-127",
+            "IL-PRO-136",
+            "IL-PRO-137"
           ],
           "adopted_ids": [
             "IL-007",
@@ -253,7 +265,9 @@
             "IL-PRO-118",
             "IL-PRO-119",
             "IL-PRO-128",
-            "IL-PRO-129"
+            "IL-PRO-129",
+            "IL-PRO-138",
+            "IL-PRO-139"
           ],
           "adopted_ids": [
             "IL-008"
@@ -284,7 +298,8 @@
             "IL-PRO-100",
             "IL-PRO-110",
             "IL-PRO-120",
-            "IL-PRO-130"
+            "IL-PRO-130",
+            "IL-PRO-140"
           ],
           "adopted_ids": [
             "IL-010"
@@ -2478,6 +2493,314 @@
       },
       "recommended_craft_params": {
         "inset": ">= 6% safe"
+      }
+    },
+    {
+      "id": "IL-PRO-131",
+      "domain": "editorial_anime",
+      "name": "単一固定ポーズ×微細表情差分レイヤー設計（e1xCOsgWG0M由来）",
+      "core_principle": "1ポーズ立ち絵の輪郭を不動アンカーとし、目・眉・口・色反転の精密差分パーツだけで3分間を駆動する。",
+      "parameters": {
+        "anchor": "locked base",
+        "parts": "eyes/mouth RGBA",
+        "source_vid": "e1xCOsgWG0M"
+      },
+      "paired_ng": "NG-076",
+      "measured_from_video": {
+        "source_video_id": "e1xCOsgWG0M",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "extracted_at_sec": 9.0,
+        "frame_sha256_16": "2d3058cd4074202d",
+        "mean_luminance_0_255": 109.4,
+        "luma_contrast_stddev": 66.5,
+        "mean_saturation_pct": 65.8,
+        "dominant_hex_top3": [
+          "#DB0006",
+          "#D4C7B8",
+          "#7F4F51"
+        ]
+      },
+      "recommended_craft_params": {
+        "anchor": "locked base",
+        "parts": "eyes/mouth RGBA"
+      }
+    },
+    {
+      "id": "IL-PRO-132",
+      "domain": "editorial_anime",
+      "name": "郊外実写風景×フィルム調ライトラップ2Dキャラ融合（tIvL_TlLckg由来）",
+      "core_principle": "実写の神社・電柱・彼岸花へ2Dキャラを乗せる際、黒レベル一致＋エッジ光回り込みでフィルム一体化する。",
+      "parameters": {
+        "light_wrap": "2px warm",
+        "black_match": "exact",
+        "source_vid": "tIvL_TlLckg"
+      },
+      "paired_ng": "NG-080",
+      "measured_from_video": {
+        "source_video_id": "tIvL_TlLckg",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:27-00:52",
+        "extracted_at_sec": 39.5,
+        "frame_sha256_16": "6744a296981bc22e",
+        "mean_luminance_0_255": 95.3,
+        "luma_contrast_stddev": 42.3,
+        "mean_saturation_pct": 22.8,
+        "dominant_hex_top3": [
+          "#594442",
+          "#5E504D",
+          "#93A094"
+        ]
+      },
+      "recommended_craft_params": {
+        "light_wrap": "2px warm",
+        "black_match": "exact"
+      }
+    },
+    {
+      "id": "IL-PRO-133",
+      "domain": "editorial_anime",
+      "name": "モノトーン×ライラック都会夜景キャラ＆反射ミラー設計（l-OtSO4dsLM由来）",
+      "core_principle": "深夜の横断歩道・カーブミラーを無彩色ベース＋ライラック一点ネオンで統一し孤独感と洗練を両立する。",
+      "parameters": {
+        "palette": "mono + lilac neon",
+        "source_vid": "l-OtSO4dsLM"
+      },
+      "paired_ng": "NG-080",
+      "measured_from_video": {
+        "source_video_id": "l-OtSO4dsLM",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 7,
+        "matched_mmss": "02:35-03:05",
+        "extracted_at_sec": 170.0,
+        "frame_sha256_16": "9f9c547e44cb13fa",
+        "mean_luminance_0_255": 76.3,
+        "luma_contrast_stddev": 45.5,
+        "mean_saturation_pct": 19.0,
+        "dominant_hex_top3": [
+          "#393445",
+          "#1B1B23",
+          "#514A5A"
+        ]
+      },
+      "recommended_craft_params": {
+        "palette": "mono + lilac neon"
+      }
+    },
+    {
+      "id": "IL-PRO-134",
+      "domain": "background_world",
+      "name": "半透明アクリル樹脂・ミニチュア透過光美術（Q35l5Xn-zIk由来）",
+      "core_principle": "飴のように光を透かす半透明樹脂の内部散乱（SSS）と極浅ピントで、触覚的ミニチュア美術を描く。",
+      "parameters": {
+        "sss": "warm backlit",
+        "dof": "macro shallow",
+        "source_vid": "Q35l5Xn-zIk"
+      },
+      "paired_ng": "NG-077",
+      "measured_from_video": {
+        "source_video_id": "Q35l5Xn-zIk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:23",
+        "extracted_at_sec": 11.5,
+        "frame_sha256_16": "241c3bd022254744",
+        "mean_luminance_0_255": 70.8,
+        "luma_contrast_stddev": 49.0,
+        "mean_saturation_pct": 79.1,
+        "dominant_hex_top3": [
+          "#540C69",
+          "#1F0346",
+          "#792282"
+        ]
+      },
+      "recommended_craft_params": {
+        "sss": "warm backlit",
+        "dof": "macro shallow"
+      }
+    },
+    {
+      "id": "IL-PRO-135",
+      "domain": "background_world",
+      "name": "3DCGミニチュア楽器室×2.35:1光学結晶ファンタジー背景（wSTbdqo-j74由来）",
+      "core_principle": "深い暗紫・サファイアのミニチュア室内へ細やかな光学結晶ハイライトを散らし、2Dキャラを際立たせる。",
+      "parameters": {
+        "ratio": "2.35:1",
+        "bg_luma": "< 35",
+        "source_vid": "wSTbdqo-j74"
+      },
+      "paired_ng": "NG-077",
+      "measured_from_video": {
+        "source_video_id": "wSTbdqo-j74",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:43-03:18",
+        "extracted_at_sec": 180.5,
+        "frame_sha256_16": "9219e72061eca6d1",
+        "mean_luminance_0_255": 37.2,
+        "luma_contrast_stddev": 31.2,
+        "mean_saturation_pct": 73.6,
+        "dominant_hex_top3": [
+          "#564775",
+          "#130827",
+          "#040324"
+        ]
+      },
+      "recommended_craft_params": {
+        "ratio": "2.35:1",
+        "bg_luma": "< 35"
+      }
+    },
+    {
+      "id": "IL-PRO-136",
+      "domain": "infographic_diagram",
+      "name": "TVスポーツ中継スコアボード＆実況L字図解テンプレ（m8ErgDgVpZw由来）",
+      "core_principle": "スコア・選手帯・実況L字枠を整理されたSVGグループで構築し、状況比較や物語展開を0秒理解させる。",
+      "parameters": {
+        "layout": "broadcast L-bar",
+        "source_vid": "m8ErgDgVpZw"
+      },
+      "paired_ng": "NG-078",
+      "measured_from_video": {
+        "source_video_id": "m8ErgDgVpZw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:26-00:55",
+        "extracted_at_sec": 40.5,
+        "frame_sha256_16": "09f496eb12bc9ae9",
+        "mean_luminance_0_255": 105.4,
+        "luma_contrast_stddev": 45.7,
+        "mean_saturation_pct": 39.7,
+        "dominant_hex_top3": [
+          "#8D7460",
+          "#7C5A48",
+          "#392B25"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "broadcast L-bar"
+      }
+    },
+    {
+      "id": "IL-PRO-137",
+      "domain": "infographic_diagram",
+      "name": "旅ポラロイド＆ミント破線スクラップブック図解（-EroZjg3acU由来）",
+      "core_principle": "外周破線フレームとブックマークリボン内にポラロイド・吹き出しを配置し、親密な情報ストーリーを組む。",
+      "parameters": {
+        "bind": "dashed mint frame",
+        "source_vid": "-EroZjg3acU"
+      },
+      "paired_ng": "NG-076",
+      "measured_from_video": {
+        "source_video_id": "-EroZjg3acU",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:53-01:02",
+        "extracted_at_sec": 57.5,
+        "frame_sha256_16": "5b8f2d619dc05fa0",
+        "mean_luminance_0_255": 189.7,
+        "luma_contrast_stddev": 62.0,
+        "mean_saturation_pct": 18.3,
+        "dominant_hex_top3": [
+          "#B4B4B1",
+          "#676B6F",
+          "#DDDDDB"
+        ]
+      },
+      "recommended_craft_params": {
+        "bind": "dashed mint frame"
+      }
+    },
+    {
+      "id": "IL-PRO-138",
+      "domain": "motion_graphic",
+      "name": "蛍光グリーン×純黒ハーフトーン網点OPグラフィック（dcxhZTb_6zs由来）",
+      "core_principle": "モアレしない大粒網点と蛍光緑×純黒の極限2値対比で、静止画1枚から爆走するOPの熱量を生む。",
+      "parameters": {
+        "halftone": "bold dot pitch",
+        "source_vid": "dcxhZTb_6zs"
+      },
+      "paired_ng": "NG-078",
+      "measured_from_video": {
+        "source_video_id": "dcxhZTb_6zs",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:24",
+        "extracted_at_sec": 18.0,
+        "frame_sha256_16": "737f39fe68f7605a",
+        "mean_luminance_0_255": 121.2,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 41.6,
+        "dominant_hex_top3": [
+          "#040905",
+          "#35422F",
+          "#F2F8F5"
+        ]
+      },
+      "recommended_craft_params": {
+        "halftone": "bold dot pitch"
+      }
+    },
+    {
+      "id": "IL-PRO-139",
+      "domain": "motion_graphic",
+      "name": "漆黒逆光リムライト×指数減衰多重残像ベクター（9bXWWz5Tv_I由来）",
+      "core_principle": "純黒背景上の白リムライト輪郭を指数減衰不透明度で5〜11層展開し、動きの軌跡を美しい造形にする。",
+      "parameters": {
+        "decay": "100/75/50/30/15%",
+        "source_vid": "9bXWWz5Tv_I"
+      },
+      "paired_ng": "NG-079",
+      "measured_from_video": {
+        "source_video_id": "9bXWWz5Tv_I",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "01:26-03:20",
+        "extracted_at_sec": 143.0,
+        "frame_sha256_16": "4efce487b035caff",
+        "mean_luminance_0_255": 4.7,
+        "luma_contrast_stddev": 14.2,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#030303",
+          "#020202",
+          "#040404"
+        ]
+      },
+      "recommended_craft_params": {
+        "decay": "100/75/50/30/15%"
+      }
+    },
+    {
+      "id": "IL-PRO-140",
+      "domain": "brand_icon_ui",
+      "name": "短冊スリット紙片＆回転レコード3色識別アイコン資産（08TGBLLK8RE由来）",
+      "core_principle": "切り裂き短冊やレコード盤モチーフを黄・シアン・赤の3色ルールでSVGパーツ化し、ブランド識別性を高める。",
+      "parameters": {
+        "colors_max": "3 ID hues",
+        "source_vid": "08TGBLLK8RE"
+      },
+      "paired_ng": "NG-078",
+      "measured_from_video": {
+        "source_video_id": "08TGBLLK8RE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:24-00:36",
+        "extracted_at_sec": 30.0,
+        "frame_sha256_16": "a0dfc93e2d709168",
+        "mean_luminance_0_255": 151.7,
+        "luma_contrast_stddev": 47.8,
+        "mean_saturation_pct": 0.1,
+        "dominant_hex_top3": [
+          "#939393",
+          "#ACACAC",
+          "#555555"
+        ]
+      },
+      "recommended_craft_params": {
+        "colors_max": "3 ID hues"
       }
     }
   ]

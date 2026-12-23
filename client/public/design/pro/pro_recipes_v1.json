@@ -1,11 +1,11 @@
 {
-  "schema_version": "13.1",
+  "schema_version": "14.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T12:00:00+09:00",
+  "updated_at": "2026-12-23T12:15:00+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v13.1【Batch 1〜4 元映像実フレーム＆実音声グラウンディング済】: 基礎26＋プロ140技法（DT-PRO-101〜140に実測値 measured_from_video と推奨値 recommended_craft_params を厳格分離）＋アンチパターン166件＋実測165事例。",
+  "note": "v14.0【Batch 5 映像230作品横断統合・元映像実測グラウンディング済】: 基礎26＋プロ150技法（DT-PRO-101〜150に実測/推奨厳格分離）＋アンチパターン176件＋実測180事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -96,7 +96,8 @@
             "DT-PRO-060",
             "DT-PRO-063",
             "DT-PRO-117",
-            "DT-PRO-138"
+            "DT-PRO-138",
+            "DT-PRO-147"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -146,7 +147,9 @@
             "DT-PRO-119",
             "DT-PRO-121",
             "DT-PRO-123",
-            "DT-PRO-131"
+            "DT-PRO-131",
+            "DT-PRO-149",
+            "DT-PRO-150"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -188,7 +191,8 @@
             "DT-PRO-088",
             "DT-PRO-107",
             "DT-PRO-108",
-            "DT-PRO-136"
+            "DT-PRO-136",
+            "DT-PRO-141"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -226,7 +230,8 @@
             "DT-PRO-125",
             "DT-PRO-129",
             "DT-PRO-132",
-            "DT-PRO-137"
+            "DT-PRO-137",
+            "DT-PRO-148"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -277,7 +282,11 @@
             "DT-PRO-128",
             "DT-PRO-133",
             "DT-PRO-134",
-            "DT-PRO-135"
+            "DT-PRO-135",
+            "DT-PRO-142",
+            "DT-PRO-143",
+            "DT-PRO-144",
+            "DT-PRO-146"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -317,7 +326,8 @@
             "DT-PRO-064",
             "DT-PRO-065",
             "DT-PRO-090",
-            "DT-PRO-113"
+            "DT-PRO-113",
+            "DT-PRO-145"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -367,7 +377,7 @@
     },
     "stage_3_optional_evidence": {
       "description": "具体的な数値根拠（輝度・主要色HEX・H1/本文ジャンプ率・6軸解剖）が必要な場合のみ dissected_cases から対象 case_id を参照する。",
-      "total_cases": 165
+      "total_cases": 180
     }
   },
   "pro_recipes": [
@@ -4796,6 +4806,411 @@
         "proof": "single visual experiment",
         "text_lines": "<= 2"
       }
+    },
+    {
+      "id": "DT-PRO-141",
+      "name": "単一象徴アイコン×高彩度単色全面ロック（1億再生級刷り込み）",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-167",
+      "evidence_cases": [
+        "PRO-VID-B5-01"
+      ],
+      "core_principle": "背景を1色の強象徴色（真紅等）へ完全ロックし、中央の固定シルエットと微細表情差分だけで0.1秒記憶を刻む。",
+      "parameters": {
+        "bg_color": "1 iconic high-chroma",
+        "pose": "locked silhouette"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "e1xCOsgWG0M",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "extracted_at_sec": 9.0,
+        "frame_sha256_16": "2d3058cd4074202d",
+        "mean_luminance_0_255": 109.4,
+        "luma_contrast_stddev": 66.5,
+        "mean_saturation_pct": 65.8,
+        "dominant_hex_top3": [
+          "#DB0006",
+          "#D4C7B8",
+          "#7F4F51"
+        ]
+      },
+      "recommended_craft_params": {
+        "bg_color": "1 iconic high-chroma",
+        "pose": "locked silhouette"
+      }
+    },
+    {
+      "id": "DT-PRO-142",
+      "name": "16:9中央スクエア視線凝縮×アシッド黄・炭黒2色コントラスト",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-168",
+      "evidence_cases": [
+        "PRO-VID-B5-02"
+      ],
+      "core_principle": "ワイド画面の中央1:1スクエアへ主役とタイポを凝縮し、左右余白の緊張とアシッド黄×炭黒の極限明度差で視線を釘付けにする。",
+      "parameters": {
+        "focus_box": "center 1:1 square",
+        "colors": "acid yellow + charcoal"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "youtube_thumbnail",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "03IyS_9Dt0g",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "extracted_at_sec": 9.0,
+        "frame_sha256_16": "dfb13d2e86bf4d21",
+        "mean_luminance_0_255": 65.3,
+        "luma_contrast_stddev": 69.3,
+        "mean_saturation_pct": 42.5,
+        "dominant_hex_top3": [
+          "#19222C",
+          "#8C8F6C",
+          "#17222E"
+        ]
+      },
+      "recommended_craft_params": {
+        "focus_box": "center 1:1 square",
+        "colors": "acid yellow + charcoal"
+      }
+    },
+    {
+      "id": "DT-PRO-143",
+      "name": "ティール暗部→蛍光緑×黒ハーフトーン網点・劇的色彩急転設計",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-169",
+      "evidence_cases": [
+        "PRO-VID-B5-03",
+        "PRO-VID-B5-15"
+      ],
+      "core_principle": "前半を深いティール・濃紺に抑え、サビや転換点で蛍光グリーン×純黒ハーフトーン網点へ一気に切り替えて脳内衝撃を作る。",
+      "parameters": {
+        "shift": "deep teal -> neon green halftone",
+        "contrast": "extreme"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "banner",
+        "youtube_thumbnail"
+      ],
+      "measured_from_video": {
+        "source_video_id": "dcxhZTb_6zs",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:24",
+        "extracted_at_sec": 18.0,
+        "frame_sha256_16": "737f39fe68f7605a",
+        "mean_luminance_0_255": 121.2,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 41.6,
+        "dominant_hex_top3": [
+          "#040905",
+          "#35422F",
+          "#F2F8F5"
+        ]
+      },
+      "recommended_craft_params": {
+        "shift": "deep teal -> neon green halftone",
+        "contrast": "extreme"
+      }
+    },
+    {
+      "id": "DT-PRO-144",
+      "name": "漆黒0 IRE×逆光白リムライト多重残像・モノクロ光彫刻レイアウト",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-170",
+      "evidence_cases": [
+        "PRO-VID-B5-04"
+      ],
+      "core_principle": "環境光を完全遮断した漆黒キャンバスに被写体の逆光エッジ線だけを5〜11層重ね、ミニマル極致の高級アート性を生む。",
+      "parameters": {
+        "black": "0 IRE pure",
+        "echo_layers": "5-11 translucent"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp",
+        "packaging_brand"
+      ],
+      "measured_from_video": {
+        "source_video_id": "9bXWWz5Tv_I",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "01:26-03:20",
+        "extracted_at_sec": 143.0,
+        "frame_sha256_16": "4efce487b035caff",
+        "mean_luminance_0_255": 4.7,
+        "luma_contrast_stddev": 14.2,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#030303",
+          "#020202",
+          "#040404"
+        ]
+      },
+      "recommended_craft_params": {
+        "black": "0 IRE pure",
+        "echo_layers": "5-11 translucent"
+      }
+    },
+    {
+      "id": "DT-PRO-145",
+      "name": "半透明アクリル・樹脂SSS透過光×パステルミニチュア物撮り設計",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-171",
+      "evidence_cases": [
+        "PRO-VID-B5-05"
+      ],
+      "core_principle": "半透明素材の内部透過光（サブサーフェス散乱）と浅い被写界深度で、触れたくなる実物クラフト感と愛着を最大化する。",
+      "parameters": {
+        "material": "translucent resin SSS",
+        "dof": "shallow miniature"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "web_lp",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "Q35l5Xn-zIk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:23",
+        "extracted_at_sec": 11.5,
+        "frame_sha256_16": "241c3bd022254744",
+        "mean_luminance_0_255": 70.8,
+        "luma_contrast_stddev": 49.0,
+        "mean_saturation_pct": 79.1,
+        "dominant_hex_top3": [
+          "#540C69",
+          "#1F0346",
+          "#792282"
+        ]
+      },
+      "recommended_craft_params": {
+        "material": "translucent resin SSS",
+        "dof": "shallow miniature"
+      }
+    },
+    {
+      "id": "DT-PRO-146",
+      "name": "短冊スリット紙片＆雑誌破り紙・3色識別アナログコラージュ",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-172",
+      "evidence_cases": [
+        "PRO-VID-B5-06",
+        "PRO-VID-B5-13"
+      ],
+      "core_principle": "短冊切り裂きや破り紙の粗い繊維エッジを活かしつつ、テーマ色を黄・シアン・赤3色へ統制して雑多さを防ぐ。",
+      "parameters": {
+        "edge": "torn paper fiber",
+        "id_colors": "max 3"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "packaging_brand",
+        "banner"
+      ],
+      "measured_from_video": {
+        "source_video_id": "08TGBLLK8RE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:24-00:36",
+        "extracted_at_sec": 30.0,
+        "frame_sha256_16": "a0dfc93e2d709168",
+        "mean_luminance_0_255": 151.7,
+        "luma_contrast_stddev": 47.8,
+        "mean_saturation_pct": 0.1,
+        "dominant_hex_top3": [
+          "#939393",
+          "#ACACAC",
+          "#555555"
+        ]
+      },
+      "recommended_craft_params": {
+        "edge": "torn paper fiber",
+        "id_colors": "max 3"
+      }
+    },
+    {
+      "id": "DT-PRO-147",
+      "name": "2.35:1シネスコ暗部×発光軌道リボン＆光学結晶3Dレイヤー設計",
+      "category": "web_lp",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-173",
+      "evidence_cases": [
+        "PRO-VID-B5-07",
+        "PRO-VID-B5-14"
+      ],
+      "core_principle": "深い暗紫・サファイア暗部の3D空間へ細く鋭い発光軌道リボンと光学結晶ハイライトを通し、奥行と未来感を両立する。",
+      "parameters": {
+        "aspect": "2.35:1 / dark 3D",
+        "light": "thin ribbon + crystal"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic",
+        "slide_deck"
+      ],
+      "measured_from_video": {
+        "source_video_id": "wSTbdqo-j74",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:43-03:18",
+        "extracted_at_sec": 180.5,
+        "frame_sha256_16": "9219e72061eca6d1",
+        "mean_luminance_0_255": 37.2,
+        "luma_contrast_stddev": 31.2,
+        "mean_saturation_pct": 73.6,
+        "dominant_hex_top3": [
+          "#564775",
+          "#130827",
+          "#040324"
+        ]
+      },
+      "recommended_craft_params": {
+        "aspect": "2.35:1 / dark 3D",
+        "light": "thin ribbon + crystal"
+      }
+    },
+    {
+      "id": "DT-PRO-148",
+      "name": "広大空・白ホリ余白の『文字専用スクリーン化』＆下部常駐帯",
+      "category": "banner",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-174",
+      "evidence_cases": [
+        "PRO-VID-B5-08",
+        "PRO-VID-B5-09"
+      ],
+      "core_principle": "オフホワイト白ホリや快晴の青空を画面上60%のクリーンな文字専用スクリーンとして確保し、下40%へ被写体・分身を収める。",
+      "parameters": {
+        "sky_screen": "top 60% clean",
+        "caption_bar": "consistent bottom"
+      },
+      "transferable_domains": [
+        "banner",
+        "youtube_thumbnail",
+        "slide_deck"
+      ],
+      "measured_from_video": {
+        "source_video_id": "G7_cFQrQNz8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:59-01:28",
+        "extracted_at_sec": 73.5,
+        "frame_sha256_16": "4da2e53fd428a3a8",
+        "mean_luminance_0_255": 221.1,
+        "luma_contrast_stddev": 44.0,
+        "mean_saturation_pct": 8.2,
+        "dominant_hex_top3": [
+          "#F1EBE3",
+          "#EDE7E0",
+          "#F3ECE4"
+        ]
+      },
+      "recommended_craft_params": {
+        "sky_screen": "top 60% clean",
+        "caption_bar": "consistent bottom"
+      }
+    },
+    {
+      "id": "DT-PRO-149",
+      "name": "破線ブックマーク額縁＆ストライプ窓・多層ポップスクラップ設計",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-175",
+      "evidence_cases": [
+        "PRO-VID-B5-10",
+        "PRO-VID-B5-11"
+      ],
+      "core_principle": "外周を破線フレーム・リボン・ストライプ額縁で統一バインドすることで、内部にブラウザ窓や小窓を高密度配置しても破綻させない。",
+      "parameters": {
+        "outer_bind": "dashed frame + ribbon",
+        "inner": "modular pop cards"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "banner",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "JwPSRO3GIsY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:03-02:28",
+        "extracted_at_sec": 135.5,
+        "frame_sha256_16": "44210a18527b75c9",
+        "mean_luminance_0_255": 94.7,
+        "luma_contrast_stddev": 64.6,
+        "mean_saturation_pct": 30.6,
+        "dominant_hex_top3": [
+          "#1B1721",
+          "#7D7575",
+          "#BABEB9"
+        ]
+      },
+      "recommended_craft_params": {
+        "outer_bind": "dashed frame + ribbon",
+        "inner": "modular pop cards"
+      }
+    },
+    {
+      "id": "DT-PRO-150",
+      "name": "TVスポーツ中継スコアボード＆実況L字UI完全模倣インフォ構成",
+      "category": "ui_product",
+      "score_lift_hypothesis": "+29〜38pt（Batch 5 元映像実測50作品から抽出したプロ設計差分）",
+      "paired_anti_pattern": "DAP-176",
+      "evidence_cases": [
+        "PRO-VID-B5-12"
+      ],
+      "core_principle": "視聴者が0秒で構造を熟知しているTV中継スコア枠・選手帯・実況字幕を転用し、複雑な展開や比較を一瞬で理解させる。",
+      "parameters": {
+        "pattern": "broadcast scoreboard UI",
+        "familiarity": "instant 0s"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "slide_deck",
+        "youtube_thumbnail"
+      ],
+      "measured_from_video": {
+        "source_video_id": "m8ErgDgVpZw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:26-00:55",
+        "extracted_at_sec": 40.5,
+        "frame_sha256_16": "09f496eb12bc9ae9",
+        "mean_luminance_0_255": 105.4,
+        "luma_contrast_stddev": 45.7,
+        "mean_saturation_pct": 39.7,
+        "dominant_hex_top3": [
+          "#8D7460",
+          "#7C5A48",
+          "#392B25"
+        ]
+      },
+      "recommended_craft_params": {
+        "pattern": "broadcast scoreboard UI",
+        "familiarity": "instant 0s"
+      }
     }
   ],
   "ai_anti_patterns": [
@@ -5904,6 +6319,76 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "具体的実証を見せず『未来を創る』等の空虚な言葉と凡庸写真で信頼を失う。",
       "fix_recipe": "DT-PRO-140"
+    },
+    {
+      "id": "DAP-167",
+      "name": "特徴のない背景色と毎秒ブレる無秩序なカメラ切替",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "象徴色も固定アイコンも決めずにカットを連打し、視聴後に何も記憶に残らない。",
+      "fix_recipe": "DT-PRO-141"
+    },
+    {
+      "id": "DAP-168",
+      "name": "16:9全幅へ要素を均等バラ撒きした焦点不在レイアウト",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "画面端から端まで隙間なく文字と絵を広げ、視線アンカーが消失する。",
+      "fix_recipe": "DT-PRO-142"
+    },
+    {
+      "id": "DAP-169",
+      "name": "全編同じ蛍光色フルスロットルによる視覚麻痺",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "暗部の溜めを作らず最初から最後まで派手色連打で、サビの衝撃がゼロになる。",
+      "fix_recipe": "DT-PRO-143"
+    },
+    {
+      "id": "DAP-170",
+      "name": "黒浮き灰背景への過剰残像による白濁ノイズ化",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "暗部が締まらず残像を重ねるほど画面が白く汚れて被写体が消える。",
+      "fix_recipe": "DT-PRO-144"
+    },
+    {
+      "id": "DAP-171",
+      "name": "均一フラット照明によるプラスチック安物ルック",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "透過光もリムライトも無く、せっかくの立体素材が安価な平塗りCGに見える。",
+      "fix_recipe": "DT-PRO-145"
+    },
+    {
+      "id": "DAP-172",
+      "name": "色数無制限・境界線ぼやけの散らかったゴミコラージュ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "紙片を10色以上無秩序に貼り、アナログ味ではなく単なる画面ノイズになる。",
+      "fix_recipe": "DT-PRO-146"
+    },
+    {
+      "id": "DAP-173",
+      "name": "極太ネオン光線の顔面・文字横断による視認妨害",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "発光リボンを太く派手にしすぎて、主役の顔や歌詞テキストが読めなくなる。",
+      "fix_recipe": "DT-PRO-147"
+    },
+    {
+      "id": "DAP-174",
+      "name": "被写体の顔や複雑な背景の上へ直接テロップを重ねる事故",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "上部のクリーンな余白を活用せず、ごちゃついた領域へ文字を載せて判読不能にする。",
+      "fix_recipe": "DT-PRO-148"
+    },
+    {
+      "id": "DAP-175",
+      "name": "外周フレームなしのバラバラ小窓乱立による秩序崩壊",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "統一バインド枠を持たずに吹き出しやSNS枠を散らし、視線が迷子になる。",
+      "fix_recipe": "DT-PRO-149"
+    },
+    {
+      "id": "DAP-176",
+      "name": "文字サイズが豆粒・配色ルール無視の偽TVテロップ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "TV中継風の枠だけ真似てフォントサイズ・明度差を崩し、スマホで全く読めない。",
+      "fix_recipe": "DT-PRO-150"
     }
   ],
   "dissected_cases": [
@@ -14130,6 +14615,756 @@
         "color_light_surface": "主要3色 #000104 / #264255 / #102539（彩度 63.1%）の統制設計",
         "micro_craft_details": "映像シーン起点 [00:00-00:03] 海運大型船ドローン空撮×機関室緑光15秒企業CM（8シーン）",
         "why_ai_fails_to_reproduce": "AIは額縁セーフ内寸・整数倍UIピッチ・一点差し色制御・物理実証の説得力を崩しがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-01",
+      "title": "単一固定横顔ポーズ×真紅背景・微細表情差分1億再生MV",
+      "url": "https://www.youtube.com/watch?v=e1xCOsgWG0M",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "8690451c4534baad",
+      "extracted_recipe_ids": [
+        "DT-PRO-141"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "e1xCOsgWG0M",
+        "calibrated_rank": "B+",
+        "calibrated_score": 75.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 105.6,
+        "luma_contrast_stddev": 66.3,
+        "mean_saturation_pct": 70.1,
+        "dominant_hex_top3": [
+          "#D90105",
+          "#D3C8B7",
+          "#DC0308"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:18",
+        "scene_frame_sha256_16": "2d3058cd4074202d",
+        "scene_frame_luma_0_255": 109.4,
+        "scene_frame_contrast_stddev": 66.5,
+        "scene_frame_saturation_pct": 65.8,
+        "scene_frame_dominant_hex_top3": [
+          "#DB0006",
+          "#D4C7B8",
+          "#7F4F51"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -9.6,
+        "audio_crest_db": 12.04
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "真紅単色背景×固定横顔シルエットとキネティックタイポのみで1億再生を獲る象徴構図",
+        "typography_architecture": "DT-PRO-141準拠の階層とコントラスト分離（実フレーム主要色 #DB0006）",
+        "grid_and_tension": "実フレーム輝度 109.4/255・コントラスト標準偏差 66.5（shot#1 @9.0s）",
+        "color_light_surface": "実フレーム主要3色 #DB0006 / #D4C7B8 / #7F4F51（彩度 65.8%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:18] 単一固定横顔ポーズ×真紅背景・微細表情差分1億再生MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-02",
+      "title": "中央スクエア×アシッド黄・炭黒二色キネティックMV",
+      "url": "https://www.youtube.com/watch?v=03IyS_9Dt0g",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "654dda31abf54827",
+      "extracted_recipe_ids": [
+        "DT-PRO-142"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "03IyS_9Dt0g",
+        "calibrated_rank": "B+",
+        "calibrated_score": 75.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 190.5,
+        "luma_contrast_stddev": 71.5,
+        "mean_saturation_pct": 43.7,
+        "dominant_hex_top3": [
+          "#F1F57B",
+          "#C2CCBA",
+          "#434A5B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:18",
+        "scene_frame_sha256_16": "dfb13d2e86bf4d21",
+        "scene_frame_luma_0_255": 65.3,
+        "scene_frame_contrast_stddev": 69.3,
+        "scene_frame_saturation_pct": 42.5,
+        "scene_frame_dominant_hex_top3": [
+          "#19222C",
+          "#8C8F6C",
+          "#17222E"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -8.4,
+        "audio_crest_db": 12.73
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "16:9画面の中央領域へ視線を凝縮しアシッド黄×炭黒二色で貫くロック設計",
+        "typography_architecture": "DT-PRO-142準拠の階層とコントラスト分離（実フレーム主要色 #19222C）",
+        "grid_and_tension": "実フレーム輝度 65.3/255・コントラスト標準偏差 69.3（shot#1 @9.0s）",
+        "color_light_surface": "実フレーム主要3色 #19222C / #8C8F6C / #17222E（彩度 42.5%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:18] 中央スクエア×アシッド黄・炭黒二色キネティックMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-03",
+      "title": "ティール夜街→蛍光緑×黒ハーフトーン急転TVアニメOP",
+      "url": "https://www.youtube.com/watch?v=dcxhZTb_6zs",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "bd2398dab8c91a34",
+      "extracted_recipe_ids": [
+        "DT-PRO-143"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "dcxhZTb_6zs",
+        "calibrated_rank": "S-",
+        "calibrated_score": 90.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 117.2,
+        "luma_contrast_stddev": 103.6,
+        "mean_saturation_pct": 42.7,
+        "dominant_hex_top3": [
+          "#030604",
+          "#374230",
+          "#F4F9F6"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:12-00:24",
+        "scene_frame_sha256_16": "737f39fe68f7605a",
+        "scene_frame_luma_0_255": 121.2,
+        "scene_frame_contrast_stddev": 100.2,
+        "scene_frame_saturation_pct": 41.6,
+        "scene_frame_dominant_hex_top3": [
+          "#040905",
+          "#35422F",
+          "#F2F8F5"
+        ],
+        "audio_measured_bpm": 86.1,
+        "audio_integrated_lufs": -20.4,
+        "audio_crest_db": 12.6
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ティール夜景から一転、蛍光グリーン×純黒ハーフトーン網点へ急転する90秒OPグラフィック",
+        "typography_architecture": "DT-PRO-143準拠の階層とコントラスト分離（実フレーム主要色 #040905）",
+        "grid_and_tension": "実フレーム輝度 121.2/255・コントラスト標準偏差 100.2（shot#2 @18.0s）",
+        "color_light_surface": "実フレーム主要3色 #040905 / #35422F / #F2F8F5（彩度 41.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:12-00:24] ティール夜街→蛍光緑×黒ハーフトーン急転TVアニメOP（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-04",
+      "title": "漆黒逆光リムライト×11重オプティカル残像バレエ実験映画",
+      "url": "https://www.youtube.com/watch?v=9bXWWz5Tv_I",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "c001c791e8ed3108",
+      "extracted_recipe_ids": [
+        "DT-PRO-144"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "9bXWWz5Tv_I",
+        "calibrated_rank": "S+",
+        "calibrated_score": 96.5,
+        "thumb_size": "480x360",
+        "mean_luminance_0_255": 7.4,
+        "luma_contrast_stddev": 25.6,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#020202",
+          "#606060",
+          "#000000"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "01:26-03:20",
+        "scene_frame_sha256_16": "4efce487b035caff",
+        "scene_frame_luma_0_255": 4.7,
+        "scene_frame_contrast_stddev": 14.2,
+        "scene_frame_saturation_pct": 0.0,
+        "scene_frame_dominant_hex_top3": [
+          "#030303",
+          "#020202",
+          "#040404"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -14.2,
+        "audio_crest_db": 16.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "完全漆黒スタジオ×白リムライト多重露光トレイルの彫刻的モノクロ空間設計",
+        "typography_architecture": "DT-PRO-144準拠の階層とコントラスト分離（実フレーム主要色 #030303）",
+        "grid_and_tension": "実フレーム輝度 4.7/255・コントラスト標準偏差 14.2（shot#2 @143.0s）",
+        "color_light_surface": "実フレーム主要3色 #030303 / #020202 / #040404（彩度 0.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:26-03:20] 漆黒逆光リムライト×11重オプティカル残像バレエ実験映画（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-05",
+      "title": "半透明アクリル樹脂人形×ミニチュア美術コマ撮り短編アニメ",
+      "url": "https://www.youtube.com/watch?v=Q35l5Xn-zIk",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "4d3fc1d95f00ce3c",
+      "extracted_recipe_ids": [
+        "DT-PRO-145"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Q35l5Xn-zIk",
+        "calibrated_rank": "S-",
+        "calibrated_score": 91.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 83.7,
+        "luma_contrast_stddev": 68.8,
+        "mean_saturation_pct": 74.3,
+        "dominant_hex_top3": [
+          "#A0A5DA",
+          "#010C82",
+          "#070F72"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:23",
+        "scene_frame_sha256_16": "241c3bd022254744",
+        "scene_frame_luma_0_255": 70.8,
+        "scene_frame_contrast_stddev": 49.0,
+        "scene_frame_saturation_pct": 79.1,
+        "scene_frame_dominant_hex_top3": [
+          "#540C69",
+          "#1F0346",
+          "#792282"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -23.6,
+        "audio_crest_db": 18.38
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "光を透過する半透明アクリル・樹脂ミニチュアと軟照明の触覚プロダクト美",
+        "typography_architecture": "DT-PRO-145準拠の階層とコントラスト分離（実フレーム主要色 #540C69）",
+        "grid_and_tension": "実フレーム輝度 70.8/255・コントラスト標準偏差 49.0（shot#1 @11.5s）",
+        "color_light_surface": "実フレーム主要3色 #540C69 / #1F0346 / #792282（彩度 79.1%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:23] 半透明アクリル樹脂人形×ミニチュア美術コマ撮り短編アニメ（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-06",
+      "title": "ミニチュア劇場×切り裂き紙屑・短冊スリット反転アニメED",
+      "url": "https://youtu.be/08TGBLLK8RE",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "5b5357633d3e2486",
+      "extracted_recipe_ids": [
+        "DT-PRO-146"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "08TGBLLK8RE",
+        "calibrated_rank": "S-",
+        "calibrated_score": 90.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 132.9,
+        "luma_contrast_stddev": 58.1,
+        "mean_saturation_pct": 10.7,
+        "dominant_hex_top3": [
+          "#9BA0A1",
+          "#7B7C77",
+          "#373330"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:24-00:36",
+        "scene_frame_sha256_16": "a0dfc93e2d709168",
+        "scene_frame_luma_0_255": 151.7,
+        "scene_frame_contrast_stddev": 47.8,
+        "scene_frame_saturation_pct": 0.1,
+        "scene_frame_dominant_hex_top3": [
+          "#939393",
+          "#ACACAC",
+          "#555555"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -18.9,
+        "audio_crest_db": 13.17
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "切り裂かれた短冊紙片がめくれて絵柄が立ち上がるアナログ・スリットコラージュ設計",
+        "typography_architecture": "DT-PRO-146準拠の階層とコントラスト分離（実フレーム主要色 #939393）",
+        "grid_and_tension": "実フレーム輝度 151.7/255・コントラスト標準偏差 47.8（shot#3 @30.0s）",
+        "color_light_surface": "実フレーム主要3色 #939393 / #ACACAC / #555555（彩度 0.1%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:24-00:36] ミニチュア劇場×切り裂き紙屑・短冊スリット反転アニメED（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-07",
+      "title": "3DCGミニチュア楽器室×4色発光軌道リボン5,800万再生MV",
+      "url": "https://www.youtube.com/watch?v=wSTbdqo-j74",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "2c94b1298e2c33b2",
+      "extracted_recipe_ids": [
+        "DT-PRO-147"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "wSTbdqo-j74",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 96.8,
+        "luma_contrast_stddev": 62.1,
+        "mean_saturation_pct": 36.2,
+        "dominant_hex_top3": [
+          "#281929",
+          "#4E3251",
+          "#835E90"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:43-03:18",
+        "scene_frame_sha256_16": "9219e72061eca6d1",
+        "scene_frame_luma_0_255": 37.2,
+        "scene_frame_contrast_stddev": 31.2,
+        "scene_frame_saturation_pct": 73.6,
+        "scene_frame_dominant_hex_top3": [
+          "#564775",
+          "#130827",
+          "#040324"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -11.7,
+        "audio_crest_db": 14.52
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗紫3D空間のミニチュア部屋へ4色発光軌道リボンとネオンタイポを立体配置",
+        "typography_architecture": "DT-PRO-147準拠の階層とコントラスト分離（実フレーム主要色 #564775）",
+        "grid_and_tension": "実フレーム輝度 37.2/255・コントラスト標準偏差 31.2（shot#6 @180.5s）",
+        "color_light_surface": "実フレーム主要3色 #564775 / #130827 / #040324（彩度 73.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [02:43-03:18] 3DCGミニチュア楽器室×4色発光軌道リボン5,800万再生MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-08",
+      "title": "単一白ホリ×縦スリット・4分割・パネル跨ぎジャンプMV",
+      "url": "https://www.youtube.com/watch?v=G7_cFQrQNz8",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "08f029431db8df8c",
+      "extracted_recipe_ids": [
+        "DT-PRO-148"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "G7_cFQrQNz8",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 216.8,
+        "luma_contrast_stddev": 49.1,
+        "mean_saturation_pct": 10.8,
+        "dominant_hex_top3": [
+          "#F3ECE2",
+          "#F5EEE5",
+          "#E2E1DA"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:59-01:28",
+        "scene_frame_sha256_16": "4da2e53fd428a3a8",
+        "scene_frame_luma_0_255": 221.1,
+        "scene_frame_contrast_stddev": 44.0,
+        "scene_frame_saturation_pct": 8.2,
+        "scene_frame_dominant_hex_top3": [
+          "#F1EBE3",
+          "#EDE7E0",
+          "#F3ECE4"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -7.6,
+        "audio_crest_db": 13.04
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "オフホワイト白ホリ×縦スリット・4分割グリッド＆下部常駐テロップ帯設計",
+        "typography_architecture": "DT-PRO-148準拠の階層とコントラスト分離（実フレーム主要色 #F1EBE3）",
+        "grid_and_tension": "実フレーム輝度 221.1/255・コントラスト標準偏差 44.0（shot#3 @73.5s）",
+        "color_light_surface": "実フレーム主要3色 #F1EBE3 / #EDE7E0 / #F3ECE4（彩度 8.2%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:59-01:28] 単一白ホリ×縦スリット・4分割・パネル跨ぎジャンプMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-09",
+      "title": "快晴砂丘固定カメラ×3連分身クローン＆稜線巨人化MV",
+      "url": "https://www.youtube.com/watch?v=0l-qw9yRFOA",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "f79c858b5b9079c8",
+      "extracted_recipe_ids": [
+        "DT-PRO-148"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0l-qw9yRFOA",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 157.0,
+        "luma_contrast_stddev": 44.7,
+        "mean_saturation_pct": 53.0,
+        "dominant_hex_top3": [
+          "#2EA3ED",
+          "#D9BEB2",
+          "#52ABEC"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "01:48-02:16",
+        "scene_frame_sha256_16": "918335a424ec3a4d",
+        "scene_frame_luma_0_255": 123.0,
+        "scene_frame_contrast_stddev": 55.3,
+        "scene_frame_saturation_pct": 27.5,
+        "scene_frame_dominant_hex_top3": [
+          "#373837",
+          "#BAADA3",
+          "#715A47"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -8.2,
+        "audio_crest_db": 12.0
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "快晴青空の広大な余白を文字専用スクリーン化し、下部砂丘で3連分身を演じる対比",
+        "typography_architecture": "DT-PRO-148準拠の階層とコントラスト分離（実フレーム主要色 #373837）",
+        "grid_and_tension": "実フレーム輝度 123.0/255・コントラスト標準偏差 55.3（shot#5 @122.0s）",
+        "color_light_surface": "実フレーム主要3色 #373837 / #BAADA3 / #715A47（彩度 27.5%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:48-02:16] 快晴砂丘固定カメラ×3連分身クローン＆稜線巨人化MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-10",
+      "title": "ミント破線フレーム＆ブックマークリボン常時額縁MV",
+      "url": "https://www.youtube.com/watch?v=JwPSRO3GIsY",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "banner",
+      "png_sha256_16": "0a0947faad0c7e15",
+      "extracted_recipe_ids": [
+        "DT-PRO-149"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "JwPSRO3GIsY",
+        "calibrated_rank": "B+",
+        "calibrated_score": 74.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 190.7,
+        "luma_contrast_stddev": 47.0,
+        "mean_saturation_pct": 32.9,
+        "dominant_hex_top3": [
+          "#E4A798",
+          "#C86F7A",
+          "#FDD0C6"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:03-02:28",
+        "scene_frame_sha256_16": "44210a18527b75c9",
+        "scene_frame_luma_0_255": 94.7,
+        "scene_frame_contrast_stddev": 64.6,
+        "scene_frame_saturation_pct": 30.6,
+        "scene_frame_dominant_hex_top3": [
+          "#1B1721",
+          "#7D7575",
+          "#BABEB9"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -13.3,
+        "audio_crest_db": 15.2
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ミント破線フレーム＆ブックマークリボン常時額縁内に吹き出しと小窓を秩序配置",
+        "typography_architecture": "DT-PRO-149準拠の階層とコントラスト分離（実フレーム主要色 #1B1721）",
+        "grid_and_tension": "実フレーム輝度 94.7/255・コントラスト標準偏差 64.6（shot#6 @135.5s）",
+        "color_light_surface": "実フレーム主要3色 #1B1721 / #7D7575 / #BABEB9（彩度 30.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [02:03-02:28] ミント破線フレーム＆ブックマークリボン常時額縁MV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-11",
+      "title": "水色ストライプ額縁×ブラウザ窓UI・5分割ポップMV",
+      "url": "https://www.youtube.com/watch?v=6B_Qy_KP2_o",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "c7bd1567ffb94ce0",
+      "extracted_recipe_ids": [
+        "DT-PRO-149"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "6B_Qy_KP2_o",
+        "calibrated_rank": "B+",
+        "calibrated_score": 75.0,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 170.8,
+        "luma_contrast_stddev": 57.2,
+        "mean_saturation_pct": 44.0,
+        "dominant_hex_top3": [
+          "#99C6E1",
+          "#8750B4",
+          "#F3D4B8"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "01:16-01:40",
+        "scene_frame_sha256_16": "5d177f2a1c8a8f44",
+        "scene_frame_luma_0_255": 139.5,
+        "scene_frame_contrast_stddev": 68.4,
+        "scene_frame_saturation_pct": 54.9,
+        "scene_frame_dominant_hex_top3": [
+          "#5DC8F1",
+          "#1B3078",
+          "#5280BB"
+        ],
+        "audio_measured_bpm": 172.3,
+        "audio_integrated_lufs": -7.4,
+        "audio_crest_db": 12.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "水色ストライプ額縁×ブラウザ窓UI・5分割カラーバーで高密度ポップアートを統制",
+        "typography_architecture": "DT-PRO-149準拠の階層とコントラスト分離（実フレーム主要色 #5DC8F1）",
+        "grid_and_tension": "実フレーム輝度 139.5/255・コントラスト標準偏差 68.4（shot#4 @88.0s）",
+        "color_light_surface": "実フレーム主要3色 #5DC8F1 / #1B3078 / #5280BB（彩度 54.9%）の統制設計",
+        "micro_craft_details": "映像該当シーン [01:16-01:40] 水色ストライプ額縁×ブラウザ窓UI・5分割ポップMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-12",
+      "title": "TVスポーツ中継フォーマット完全模倣×超常バトル3DMV",
+      "url": "https://www.youtube.com/watch?v=m8ErgDgVpZw",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "a615c059b42beaff",
+      "extracted_recipe_ids": [
+        "DT-PRO-150"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "m8ErgDgVpZw",
+        "calibrated_rank": "B",
+        "calibrated_score": 68.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 103.1,
+        "luma_contrast_stddev": 60.5,
+        "mean_saturation_pct": 47.9,
+        "dominant_hex_top3": [
+          "#30231D",
+          "#713921",
+          "#967552"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:26-00:55",
+        "scene_frame_sha256_16": "09f496eb12bc9ae9",
+        "scene_frame_luma_0_255": 105.4,
+        "scene_frame_contrast_stddev": 45.7,
+        "scene_frame_saturation_pct": 39.7,
+        "scene_frame_dominant_hex_top3": [
+          "#8D7460",
+          "#7C5A48",
+          "#392B25"
+        ],
+        "audio_measured_bpm": 99.4,
+        "audio_integrated_lufs": -7.8,
+        "audio_crest_db": 12.62
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "TVスポーツ中継スコアボード・選手L字テロップ・実況字幕フォーマットの完全模倣UI",
+        "typography_architecture": "DT-PRO-150準拠の階層とコントラスト分離（実フレーム主要色 #8D7460）",
+        "grid_and_tension": "実フレーム輝度 105.4/255・コントラスト標準偏差 45.7（shot#2 @40.5s）",
+        "color_light_surface": "実フレーム主要3色 #8D7460 / #7C5A48 / #392B25（彩度 39.7%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:26-00:55] TVスポーツ中継フォーマット完全模倣×超常バトル3DMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-13",
+      "title": "回転レコード盤×雑誌破り紙3色識別コラージュMV",
+      "url": "https://www.youtube.com/watch?v=0fhRwHwNCX8",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "aecf26a79a2cadad",
+      "extracted_recipe_ids": [
+        "DT-PRO-146"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0fhRwHwNCX8",
+        "calibrated_rank": "B",
+        "calibrated_score": 71.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 160.7,
+        "luma_contrast_stddev": 66.7,
+        "mean_saturation_pct": 17.0,
+        "dominant_hex_top3": [
+          "#F3F1F2",
+          "#C0B7BA",
+          "#6C4A55"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:25",
+        "scene_frame_sha256_16": "7aa62b75583616a1",
+        "scene_frame_luma_0_255": 137.4,
+        "scene_frame_contrast_stddev": 73.1,
+        "scene_frame_saturation_pct": 16.8,
+        "scene_frame_dominant_hex_top3": [
+          "#8F6671",
+          "#B09EA3",
+          "#392223"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -12.0,
+        "audio_crest_db": 13.8
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "回転レコード盤×雑誌破り紙コラージュを黄・シアン・赤3色メンバー識別で統一",
+        "typography_architecture": "DT-PRO-146準拠の階層とコントラスト分離（実フレーム主要色 #8F6671）",
+        "grid_and_tension": "実フレーム輝度 137.4/255・コントラスト標準偏差 73.1（shot#1 @12.5s）",
+        "color_light_surface": "実フレーム主要3色 #8F6671 / #B09EA3 / #392223（彩度 16.8%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:00-00:25] 回転レコード盤×雑誌破り紙3色識別コラージュMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-14",
+      "title": "2.35:1シネマスコープ×光学結晶VFX幻想イラストMV",
+      "url": "https://www.youtube.com/watch?v=rSDxc4zp7W4",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "c68b81f0e363245f",
+      "extracted_recipe_ids": [
+        "DT-PRO-147"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "rSDxc4zp7W4",
+        "calibrated_rank": "B+",
+        "calibrated_score": 72.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 163.5,
+        "luma_contrast_stddev": 50.7,
+        "mean_saturation_pct": 28.6,
+        "dominant_hex_top3": [
+          "#7B95BE",
+          "#9AB3D2",
+          "#586B99"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "00:44-01:10",
+        "scene_frame_sha256_16": "7084997159602265",
+        "scene_frame_luma_0_255": 124.8,
+        "scene_frame_contrast_stddev": 74.8,
+        "scene_frame_saturation_pct": 23.0,
+        "scene_frame_dominant_hex_top3": [
+          "#6871A8",
+          "#929BCA",
+          "#0B0C15"
+        ],
+        "audio_measured_bpm": 107.7,
+        "audio_integrated_lufs": -8.8,
+        "audio_crest_db": 13.21
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "2.35:1シネマスコープ比率の深いサファイア暗部から氷結晶ハイライトへ開放する光学設計",
+        "typography_architecture": "DT-PRO-147準拠の階層とコントラスト分離（実フレーム主要色 #6871A8）",
+        "grid_and_tension": "実フレーム輝度 124.8/255・コントラスト標準偏差 74.8（shot#4 @57.0s）",
+        "color_light_surface": "実フレーム主要3色 #6871A8 / #929BCA / #0B0C15（彩度 23.0%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:44-01:10] 2.35:1シネマスコープ×光学結晶VFX幻想イラストMV（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B5-15",
+      "title": "幾何グラフィック×疾走感商業ゲーム内OPアニメーション",
+      "url": "https://youtu.be/QCsb89zRVVE",
+      "source_gallery": "iketeru-eizou DB (Batch 5 Ground-Truth Video)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "bfc6c42e79ad0c3a",
+      "extracted_recipe_ids": [
+        "DT-PRO-143"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "QCsb89zRVVE",
+        "calibrated_rank": "S-",
+        "calibrated_score": 90.5,
+        "thumb_size": "1280x720",
+        "mean_luminance_0_255": 88.9,
+        "luma_contrast_stddev": 68.0,
+        "mean_saturation_pct": 47.2,
+        "dominant_hex_top3": [
+          "#23314D",
+          "#CFB1C1",
+          "#182336"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:14-00:30",
+        "scene_frame_sha256_16": "c414b9849fa71adb",
+        "scene_frame_luma_0_255": 221.0,
+        "scene_frame_contrast_stddev": 44.2,
+        "scene_frame_saturation_pct": 19.6,
+        "scene_frame_dominant_hex_top3": [
+          "#F2E1CA",
+          "#FAFAFA",
+          "#DA8D65"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -7.9,
+        "audio_crest_db": 13.99
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "濃紺×爽やかな幾何学グラフィックを背負う商業ゲームOPの視線誘導レイアウト",
+        "typography_architecture": "DT-PRO-143準拠の階層とコントラスト分離（実フレーム主要色 #F2E1CA）",
+        "grid_and_tension": "実フレーム輝度 221.0/255・コントラスト標準偏差 44.2（shot#2 @22.0s）",
+        "color_light_surface": "実フレーム主要3色 #F2E1CA / #FAFAFA / #DA8D65（彩度 19.6%）の統制設計",
+        "micro_craft_details": "映像該当シーン [00:14-00:30] 幾何グラフィック×疾走感商業ゲーム内OPアニメーション（8シーン）",
+        "why_ai_fails_to_reproduce": "AIは単色象徴の潔さ・暗部の溜め・物理透過質感・余白スクリーン確保を崩して過剰装飾に逃げがちである。"
       }
     }
   ],

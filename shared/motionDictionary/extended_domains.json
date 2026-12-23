@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.7",
+  "schema_version": "0.8",
   "domains": [
     {
       "id": "2d_motion",
@@ -3671,6 +3671,262 @@
         "M_ijFuoASt0",
         "S_jBXqUzm8U",
         "H4oQ7Fb0k5Y"
+      ]
+    },
+    {
+      "no": 96,
+      "id": "tech.optical_echo_rimlight_trail",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "光・残像",
+      "name_ja": "漆黒逆光リムライト×多重露光オプティカル残像トレイル",
+      "aliases": [
+        "多重露光リムライト残像",
+        "オプティカルエコートレイル",
+        "漆黒バレエ残像軌跡"
+      ],
+      "feel_tags": [
+        "suu",
+        "dokin"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "質感"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Nuke",
+        "TouchDesigner"
+      ],
+      "primitives": [
+        "prim.opacity",
+        "prim.mask_reveal",
+        "prim.position"
+      ],
+      "speed_curve": [
+        0.22,
+        0.9,
+        0.3,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 48,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "漆黒スタジオで強い逆光リムライトだけを浴びた被写体の輪郭を、2〜4フレームずつ時間差で5〜11層重ね、運動そのものを光の彫刻として可視化する極致技法。",
+      "caution": "背景黒が浮くと多重加算で画面全体が白濁する。黒レベル完全0と輪郭抽出の清潔さを徹底する。",
+      "terms": [
+        "多重露光残像",
+        "逆光リムライト",
+        "9bXWWz5Tv_I"
+      ]
+    },
+    {
+      "no": 97,
+      "id": "tech.translucent_resin_slit_stopmotion",
+      "domain": "live_action",
+      "definition_rev": 1,
+      "group": "コマ撮り・紙片",
+      "name_ja": "半透明アクリル樹脂コマ撮り＆短冊紙片スリット反転アニメ",
+      "aliases": [
+        "半透明樹脂ストップモーション",
+        "短冊スリット紙片反転",
+        "物理クラフト12fps表現"
+      ],
+      "feel_tags": [
+        "kibi",
+        "pan"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "TRANS"
+      ],
+      "first_ten": false,
+      "software": [
+        "Dragonframe",
+        "Blender",
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.rotation",
+        "prim.mask_reveal",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.16,
+        0.95,
+        0.25,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 30,
+        "intensity": 92,
+        "fov_deg": 40
+      },
+      "look_for": "光を透過する半透明アクリル・樹脂人形や、切り裂かれた短冊状の紙片が12fpsのコマ撮りで次々めくれて絵柄が浮かび上がる触覚的ストップモーション表現。",
+      "caution": "CG再現時はフレーム補間をオフ（Posterize Time 12fps）にし、紙厚・透過散乱（SSS）の物理手触りを残す。",
+      "terms": [
+        "半透明樹脂コマ撮り",
+        "短冊スリット反転",
+        "Q35l5Xn-zIk",
+        "08TGBLLK8RE",
+        "0d3rehA2qUo"
+      ]
+    },
+    {
+      "no": 98,
+      "id": "tech.single_pose_micro_expr_kinetic",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "文字・タイポ",
+      "name_ja": "単一固定構図×微細表情差分＋極限キネティックタイポ",
+      "aliases": [
+        "1枚絵固定構図リリック",
+        "微細表情差分×タイポ主役",
+        "中央スクエア集中タイポ"
+      ],
+      "feel_tags": [
+        "pita",
+        "pan"
+      ],
+      "tray_roles": [
+        "IN",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Remotion",
+        "AviUtl"
+      ],
+      "primitives": [
+        "prim.scale",
+        "prim.position",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.12,
+        0.98,
+        0.2,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 18,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "キャラ構図をあえて1ポーズ（または中央スクエア枠）へ完全固定し、目線・口元・色反転の微細差分と縦横無尽なキネティックタイポだけで3分間を完走させる省素材極致。",
+      "caution": "背景単色とタイポのコントラスト4.5:1以上を守り、ビートごとのサイズ・配置ジャンプ率で飽きをゼロにする。",
+      "terms": [
+        "単一固定ポーズ",
+        "微細表情差分",
+        "e1xCOsgWG0M",
+        "03IyS_9Dt0g",
+        "tXXI5xRqD_I"
+      ]
+    },
+    {
+      "no": 99,
+      "id": "tech.white_cyc_panel_cross_jump",
+      "domain": "live_action",
+      "definition_rev": 1,
+      "group": "分割・実写ギミック",
+      "name_ja": "単一白ホリ／砂丘固定カメラ×パネル跨ぎ・分身・巨人化合成",
+      "aliases": [
+        "白ホリパネル跨ぎジャンプ",
+        "固定カメラ3連分身クローン",
+        "砂丘稜線巨人化ギミック"
+      ],
+      "feel_tags": [
+        "pan",
+        "byun"
+      ],
+      "tray_roles": [
+        "TRANS",
+        "HOLD"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects",
+        "Premiere Pro",
+        "DaVinci Resolve"
+      ],
+      "primitives": [
+        "prim.mask_reveal",
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.14,
+        0.96,
+        0.22,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 94,
+        "fov_deg": 35
+      },
+      "look_for": "白ホリスタジオや快晴砂丘の固定カメラ1箇所のみをキャンバスとし、縦スリット・4分割グリッド跨ぎジャンプ・3連分身・稜線巨人化を段階解禁するアイデア勝利演出。",
+      "caution": "カメラを完全ロックし露出・WBを固定しておかないと合成境界の継ぎ目が露呈する。",
+      "terms": [
+        "白ホリパネル跨ぎ",
+        "固定カメラ分身",
+        "G7_cFQrQNz8",
+        "0l-qw9yRFOA"
+      ]
+    },
+    {
+      "no": 100,
+      "id": "tech.luminous_ribbon_3d_miniature_lyric",
+      "domain": "3d_camera",
+      "definition_rev": 1,
+      "group": "3D・空間リリック",
+      "name_ja": "3DCGミニチュア空間×発光軌道リボン＋2.35:1光学結晶リリック",
+      "aliases": [
+        "発光軌道リボン3Dリリック",
+        "ミニチュア楽器室カメラ周回",
+        "シネスコ光学結晶VFX"
+      ],
+      "feel_tags": [
+        "suu",
+        "byun"
+      ],
+      "tray_roles": [
+        "HOLD",
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "Blender",
+        "After Effects",
+        "Cinema 4D"
+      ],
+      "primitives": [
+        "prim.camera_z",
+        "prim.rotation",
+        "prim.opacity"
+      ],
+      "speed_curve": [
+        0.18,
+        0.94,
+        0.26,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 45,
+        "intensity": 96,
+        "fov_deg": 36
+      },
+      "look_for": "数枚の2Dイラストを3DCGミニチュア空間（部屋・楽器・結晶）の中へ配置し、テーマ色の発光軌道リボンとネオンタイポをカメラ周回で織り上げる現代リリックビデオの到達点。",
+      "caution": "リボン軌跡が主役顔や歌詞を横切らないようZ深度とカメラ被写界深度で明快に分離する。",
+      "terms": [
+        "発光軌道リボン",
+        "3DCGミニチュア空間",
+        "wSTbdqo-j74",
+        "rSDxc4zp7W4"
       ]
     }
   ]
