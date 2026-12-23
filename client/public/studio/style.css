@@ -721,7 +721,7 @@ article,
   }
 }
 
-/* IK_OBSIDIAN_UNIFIED */
+/* IK_OBSIDIAN_UNIFIED v2 (DT-BASE-006 WCAG AA + DT-PRO-008/173 + deslop-ui) */
 html, body {
   background-color: #090a0c !important;
   color: #f3f4f6 !important;
@@ -729,36 +729,149 @@ html, body {
   background-size: 25% 100% !important;
   background-position: center top !important;
 }
-a { color: #ff6b3d; }
-small { color: #ff6b3d !important; }
+a { color: #ff7a52; }
+a:hover { color: #ff9c7d; }
+small { color: rgba(243,244,246,0.68) !important; }
+main > section.intro small,
+#detail small,
+.card small { color: #ff6b3d !important; }
 h1, h2, h3 { color: #f3f4f6 !important; letter-spacing: -0.025em; }
 h1 span { color: #ff3b00 !important; }
 p, li, label, dd, dt, span { color: inherit; }
+
+/* Compact Swiss Studio Header */
+main > section.intro {
+  background-color: transparent !important;
+  border: none !important;
+  margin: 16px 0 12px !important;
+  padding: 0 !important;
+}
+.intro h1 { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.25; }
+#stats {
+  color: rgba(243,244,246,0.74) !important;
+  font-family: Consolas, ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* Remove nested-box slop on filter & mode strips */
+#filters, #modes {
+  background-color: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+#lesson {
+  background-color: #111317 !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 8px !important;
+  padding: 9px 14px !important;
+  margin-bottom: 10px !important;
+}
+#lesson .bar { gap: 12px; }
+#lesson label { font-size: 13px; color: rgba(243,244,246,0.88); }
+#lesson select { padding: 6px 10px; font-size: 13px; }
+#trial strong { color: #ff6b3d !important; }
+#trial small { color: rgba(243,244,246,0.66) !important; }
+
+#filters { margin-bottom: 8px; gap: 8px; }
+#modes { margin: 8px 0 14px !important; gap: 6px; }
+
+/* Form controls + Obsidian native file input button */
 button, input, select, textarea {
-  background: #16181e !important;
+  background: #111317 !important;
   color: #f3f4f6 !important;
   border: 1px solid rgba(255,255,255,0.14) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
-button:hover, button:focus-visible { border-color: #ff3b00 !important; }
+input::placeholder, textarea::placeholder { color: rgba(243,244,246,0.46) !important; }
+input[type="file"] {
+  padding: 7px 10px !important;
+  color: rgba(243,244,246,0.78) !important;
+  font-size: 13px !important;
+}
+input[type="file"]::file-selector-button {
+  background: #1e222b;
+  color: #f3f4f6;
+  border: 1px solid rgba(255,255,255,0.20);
+  border-radius: 5px;
+  padding: 5px 12px;
+  margin-right: 10px;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+input[type="file"]::file-selector-button:hover {
+  border-color: #ff3b00;
+  background: #252a36;
+}
+button:hover, button:focus-visible { border-color: rgba(255,59,0,0.75) !important; }
 button[aria-pressed="true"], button.active, .primary {
   background: #f3f4f6 !important;
   color: #090a0c !important;
   border-color: #f3f4f6 !important;
 }
-section, article, aside, details, .panel, .card, .box, .stage, .result, .output, .preview, pre, code, .localFile, #lesson, .item.current, .note, .observation, .grid span {
-  background-color: #16181e !important;
-  border-color: rgba(255,255,255,0.12) !important;
+button.primary {
+  background: #ff3b00 !important;
+  color: #ffffff !important;
+  border-color: #ff3b00 !important;
+}
+button.primary:hover { background: #e03400 !important; border-color: #e03400 !important; }
+
+/* Surfaces & Cards */
+aside { background-color: transparent !important; border: none !important; }
+article, details, .panel, .box, .stage, .result, .output, .preview, pre, code, .note, .grid span {
+  background-color: #111317 !important;
+  border-color: rgba(255,255,255,0.10) !important;
   color: #f3f4f6 !important;
 }
+.card, .localFile, .observation {
+  background-color: #161920 !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  border-radius: 8px !important;
+  color: #f3f4f6 !important;
+}
+.card { border-top: 2px solid rgba(255,59,0,0.65) !important; }
+.card + .card { border-top: 2px solid rgba(56,189,248,0.65) !important; }
+#detail .localFile small, .localFile small { color: rgba(243,244,246,0.68) !important; font-family: inherit !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+
+/* Left Scene List Items (WCAG AA contrast + calm selection) */
+#count { font-family: Consolas, ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 13px; color: rgba(243,244,246,0.88); }
+.item {
+  background: #111317 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-radius: 8px !important;
+  margin-bottom: 6px;
+  padding: 10px 11px !important;
+}
+.item:hover { border-color: rgba(255,255,255,0.22) !important; background: #161920 !important; }
+.item.current {
+  border-color: rgba(255,255,255,0.24) !important;
+  background-color: #191d26 !important;
+  box-shadow: inset 3px 0 0 #ff3b00;
+}
+.item .stub { background: #1c212c !important; color: rgba(243,244,246,0.78) !important; border: 1px solid rgba(255,255,255,0.08); }
+.item strong { color: #f3f4f6 !important; }
+.item em { color: rgba(243,244,246,0.68) !important; }
+
+/* Alerts, Metadata, Footer (WCAG AA compliant) */
+#risk { color: #fbbf24 !important; font-size: 13.5px; }
 .warn {
   background-color: rgba(245,158,11,0.14) !important;
-  border-color: rgba(245,158,11,0.40) !important;
+  border: 1px solid rgba(245,158,11,0.40) !important;
+  border-radius: 6px;
   color: #fbbf24 !important;
 }
-.item.current {
-  border-color: #ff3b00 !important;
-  background-color: #1a1d24 !important;
-}
-main > section.intro { background-color: transparent !important; border: none !important; }
+.metadata { border-top-color: rgba(255,255,255,0.10) !important; }
+#build { border-top-color: rgba(255,255,255,0.10) !important; }
+footer { color: rgba(243,244,246,0.62) !important; }
 hr { border-color: rgba(255,255,255,0.10) !important; }
-p.reason, p.muted, .muted, .reason, .sub, .meta { color: rgba(243,244,246,0.76) !important; }
+p.reason, p.muted, .muted, .reason, .sub, .meta, details p, .introtext small { color: rgba(243,244,246,0.74) !important; }
+
+@media (max-width: 680px) {
+  main > section.intro { margin: 10px 0 8px !important; }
+  .intro h1 { font-size: 24px !important; }
+  #lesson { padding: 8px 10px !important; margin-bottom: 8px !important; }
+  #modes { margin: 6px 0 10px !important; }
+  .item { margin-bottom: 0; }
+}
