@@ -3,7 +3,7 @@
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-24T00:58:35+09:00",
+  "updated_at": "2026-12-25T00:05:50+09:00",
   "status": "experimental_v4_multidomain_live",
   "note": "v17.0【Batch 8 映像380作品横断統合・商業CM/ブランド映画/モーションロゴ50本実測反映】: 基礎26＋プロ180技法（DT-PRO-101〜180に実測/推奨厳格分離）＋アンチパターン206件＋実測225事例。。追加研究 2026-12-23 作品内の文字と人物配置2件を加え、182技法・227事例。",
   "ai_reading_protocol": {
@@ -247,7 +247,9 @@
             "DT-PRO-152",
             "DT-PRO-169",
             "DT-PRO-201",
-            "DT-PRO-203"
+            "DT-PRO-203",
+            "DT-PRO-205",
+            "DT-PRO-206"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -258,7 +260,9 @@
             "DAP-106",
             "DAP-107",
             "DAP-108",
-            "DAP-035"
+            "DAP-035",
+            "DAP-207",
+            "DAP-208"
           ]
         },
         "poster_graphic": {
@@ -313,7 +317,9 @@
             "DT-PRO-172",
             "DT-PRO-179",
             "DT-PRO-202",
-            "DT-PRO-204"
+            "DT-PRO-204",
+            "DT-PRO-205",
+            "DT-PRO-206"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -338,7 +344,9 @@
             "DAP-119",
             "DAP-120",
             "DAP-121",
-            "DAP-035"
+            "DAP-035",
+            "DAP-207",
+            "DAP-208"
           ]
         },
         "packaging_brand": {
@@ -6803,6 +6811,189 @@
         "slide_deck"
       ],
       "score_lift_hypothesis": "未実測"
+    },
+    {
+      "id": "DT-PRO-205",
+      "name": "操作表示を四隅へ分け、中央に人物の可動範囲を空ける",
+      "core_principle": "f1255。液晶の枠に見える角印、左下の点状の文字と目盛り、右上の電池形、右下の丸い印がある。中央の椅子と頭には同じ太さの記号を重ねていない。",
+      "parameters": {
+        "参照": "00:41",
+        "手順": "背景の明るい窓と椅子を中軸にする。四隅に枠の断片を置き、文字は左下、状態表示は対角へ分ける。頭の回転範囲は空ける。",
+        "確認": "四隅を消しても主役が成立するか。最小サイズで記号が顔や手より先に目に入らないか。",
+        "失敗時": "角印は短く、表示項目は役割で隅にまとめる。動作を一周分重ねてから被る印を外側へ送る。",
+        "応用": "収録画面風の表紙、機能紹介、記録を装うポスター。"
+      },
+      "recommended_craft_params": {
+        "手順": "背景の明るい窓と椅子を中軸にする。四隅に枠の断片を置き、文字は左下、状態表示は対角へ分ける。頭の回転範囲は空ける。",
+        "確認": "四隅を消しても主役が成立するか。最小サイズで記号が顔や手より先に目に入らないか。",
+        "失敗時": "角印は短く、表示項目は役割で隅にまとめる。動作を一周分重ねてから被る印を外側へ送る。",
+        "応用": "収録画面風の表紙、機能紹介、記録を装うポスター。"
+      },
+      "measured_from_video": {
+        "source_video_id": "yfrBPWDTCpE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 41.833333,
+        "frame_sha256_16": "69bd06db21124d86",
+        "mean_luminance_0_255": 67.36,
+        "luma_contrast_stddev": 42.5,
+        "mean_saturation_pct": 52.35,
+        "dominant_hex_top3": [
+          "#112934",
+          "#041312",
+          "#2E4A52"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 1246,
+        "end_frame_exclusive": 1266,
+        "start_sec": 41.533333,
+        "end_sec": 42.2,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 41.833333,
+        "representative_frame": 1255,
+        "source_sha256": "85cd9db49b2ae06515f1c5fc4809f5a3dfdbf0ad8da09fed6ba5ead0eb35ee35",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s",
+      "source_title": "Aiobahn feat. ナナヲアカリ - しあわせになんてならないで (Official Music Video)",
+      "credit_scope": "odyk／イラスト・アニメーション。飴日和／背景イラスト。にへ／モーショングラフィックス等。個別の合成手順は再現案。 このレイアウトの個別担当は未確認。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "主役",
+        "情報の配置",
+        "可読性確認"
+      ],
+      "luma_delta": [
+        0.45,
+        1.59,
+        1.97,
+        0.08,
+        0.02,
+        1.58,
+        0.03,
+        0.04,
+        2.23,
+        1.48,
+        0.04,
+        0.13,
+        0.2,
+        1.75,
+        0.23,
+        1.87,
+        0.38,
+        0.05,
+        1.37
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        1237,
+        1276
+      ],
+      "category": "poster_graphic",
+      "evidence_cases": [
+        "PRO-VID-OG-DRAW-5"
+      ],
+      "transferable_domains": [
+        "poster_graphic",
+        "banner"
+      ],
+      "score_lift_hypothesis": "未実測",
+      "paired_anti_pattern": "DAP-207",
+      "related_recipes": [
+        "VM-PRO-105",
+        "IL-PRO-210",
+        "VM-PRO-126"
+      ]
+    },
+    {
+      "id": "DT-PRO-206",
+      "name": "装飾文字の曲線を背後で切り、暗い人物の外形を通す",
+      "core_principle": "f3640。明るい装飾文字が上側と下辺に広がる。中央では前髪と頬の輪郭で線が途切れる。白い曲線と髪のカーブが顔の外で並走する。",
+      "parameters": {
+        "参照": "02:31",
+        "手順": "主役の頭と手を先に黒い塊で置く。大きな見出しの払いを顔の外へ沿わせ、人物に隠れる位置で文字を切る。必ず読ませる情報は別の空きに組む。",
+        "確認": "装飾文字の表示を切り替えても瞳の形と目の中の光が変わらず、日時や価格が読めるか。",
+        "失敗時": "大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
+        "応用": "ライブ告知のメインビジュアルや雑誌見開き。日時・価格など省略不可の文字には使わない。"
+      },
+      "recommended_craft_params": {
+        "手順": "主役の頭と手を先に黒い塊で置く。大きな見出しの払いを顔の外へ沿わせ、人物に隠れる位置で文字を切る。必ず読ませる情報は別の空きに組む。",
+        "確認": "装飾文字の表示を切り替えても瞳の形と目の中の光が変わらず、日時や価格が読めるか。",
+        "失敗時": "大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
+        "応用": "ライブ告知のメインビジュアルや雑誌見開き。日時・価格など省略不可の文字には使わない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "OWDcn7hl16A",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 151.666667,
+        "frame_sha256_16": "ef9f42449d6d4fb9",
+        "mean_luminance_0_255": 71.68,
+        "luma_contrast_stddev": 81.83,
+        "mean_saturation_pct": 54.55,
+        "dominant_hex_top3": [
+          "#0C0411",
+          "#F9F9F9",
+          "#270516"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 3631,
+        "end_frame_exclusive": 3651,
+        "start_sec": 151.291667,
+        "end_sec": 152.125,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 151.666667,
+        "representative_frame": 3640,
+        "source_sha256": "7ef6e499db83525e764975f2d580d2203518ec4ffa6e5eac78b3e394c2f3276c",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s",
+      "source_title": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]",
+      "credit_scope": "MV欄にODYKほか計5名。個別カットの分担は不明。 このレイアウトの個別担当は未確認。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "主役",
+        "情報の配置",
+        "可読性確認"
+      ],
+      "luma_delta": [
+        2.44,
+        6.64,
+        5.05,
+        12.71,
+        10.07,
+        13.78,
+        21.39,
+        15.29,
+        11.74,
+        16.68,
+        16.18,
+        2.17,
+        21.13,
+        29.85,
+        46.23,
+        55.62,
+        54.17,
+        21.46,
+        58.62
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        3622,
+        3661
+      ],
+      "category": "poster_graphic",
+      "evidence_cases": [
+        "PRO-VID-OG-DRAW-6"
+      ],
+      "transferable_domains": [
+        "poster_graphic",
+        "banner"
+      ],
+      "score_lift_hypothesis": "未実測",
+      "paired_anti_pattern": "DAP-208",
+      "related_recipes": [
+        "VM-PRO-106",
+        "IL-PRO-211"
+      ]
     }
   ],
   "ai_anti_patterns": [
@@ -8191,6 +8382,26 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "垂直パースも金属質感もなく、量産パワーポイントテンプレートから抜け出せない。",
       "fix_recipe": "DT-PRO-180"
+    },
+    {
+      "id": "DAP-207",
+      "anti_pattern_type": "paired_pro",
+      "name": "撮影表示を画面いっぱいに敷き、被写体の可動域を潰す",
+      "symptom": "撮影表示を画面いっぱいに敷き、被写体の可動域を潰す。四隅を消しても主役が成立するか。最小サイズで記号が顔や手より先に目に入らないか。",
+      "fix_recipe": "DT-PRO-205",
+      "fix": "角印は短く、表示項目は役割で隅にまとめる。動作を一周分重ねてから被る印を外側へ送る。",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s"
+    },
+    {
+      "id": "DAP-208",
+      "anti_pattern_type": "paired_pro",
+      "name": "飾り文字の抜き部分へ顔の細部を押し込み、目と字画が競う",
+      "symptom": "飾り文字の抜き部分へ顔の細部を押し込み、目と字画が競う。装飾文字の表示を切り替えても瞳の形と目の中の光が変わらず、日時や価格が読めるか。",
+      "fix_recipe": "DT-PRO-206",
+      "fix": "大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s"
     }
   ],
   "dissected_cases": [
@@ -19609,6 +19820,92 @@
         "color_light_surface": "代表色 #000000, #FDCEDA, #9A707D",
         "micro_craft_details": "空白を装飾で埋めても主役の位置が読みやすくなるかを比較する。",
         "why_ai_fails_to_reproduce": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-OG-DRAW-5",
+      "title": "Aiobahn feat. ナナヲアカリ - しあわせになんてならないで (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "9d6c31635e97c723",
+      "extracted_recipe_ids": [
+        "DT-PRO-205"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "yfrBPWDTCpE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 41.833333,
+        "frame_sha256_16": "69bd06db21124d86",
+        "mean_luminance_0_255": 67.36,
+        "luma_contrast_stddev": 42.5,
+        "mean_saturation_pct": 52.35,
+        "dominant_hex_top3": [
+          "#112934",
+          "#041312",
+          "#2E4A52"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 1246,
+        "end_frame_exclusive": 1266,
+        "start_sec": 41.533333,
+        "end_sec": 42.2,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 41.833333,
+        "representative_frame": 1255,
+        "source_sha256": "85cd9db49b2ae06515f1c5fc4809f5a3dfdbf0ad8da09fed6ba5ead0eb35ee35",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "操作表示を四隅へ分け、中央に人物の可動範囲を空ける",
+        "typography_architecture": "背景の明るい窓と椅子を中軸にする。四隅に枠の断片を置き、文字は左下、状態表示は対角へ分ける。頭の回転範囲は空ける。",
+        "grid_and_tension": "f1255。液晶の枠に見える角印、左下の点状の文字と目盛り、右上の電池形、右下の丸い印がある。中央の椅子と頭には同じ太さの記号を重ねていない。",
+        "color_light_surface": "画面全体の色の上位3群　#112934、#041312、#2E4A52",
+        "micro_craft_details": "四隅を消しても主役が成立するか。最小サイズで記号が顔や手より先に目に入らないか。 角印は短く、表示項目は役割で隅にまとめる。動作を一周分重ねてから被る印を外側へ送る。",
+        "why_ai_fails_to_reproduce": "撮影表示を画面いっぱいに敷き、被写体の可動域を潰す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-OG-DRAW-6",
+      "title": "Aiobahn +81 feat. DEMONDICE - DEMON'S SHOT (Official MV) [Theme for PUKEY GODDESS SHOT TRICK]",
+      "url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "104faa0ff4896e23",
+      "extracted_recipe_ids": [
+        "DT-PRO-206"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "OWDcn7hl16A",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 151.666667,
+        "frame_sha256_16": "ef9f42449d6d4fb9",
+        "mean_luminance_0_255": 71.68,
+        "luma_contrast_stddev": 81.83,
+        "mean_saturation_pct": 54.55,
+        "dominant_hex_top3": [
+          "#0C0411",
+          "#F9F9F9",
+          "#270516"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 3631,
+        "end_frame_exclusive": 3651,
+        "start_sec": 151.291667,
+        "end_sec": 152.125,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 151.666667,
+        "representative_frame": 3640,
+        "source_sha256": "7ef6e499db83525e764975f2d580d2203518ec4ffa6e5eac78b3e394c2f3276c",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "装飾文字の曲線を背後で切り、暗い人物の外形を通す",
+        "typography_architecture": "主役の頭と手を先に黒い塊で置く。大きな見出しの払いを顔の外へ沿わせ、人物に隠れる位置で文字を切る。必ず読ませる情報は別の空きに組む。",
+        "grid_and_tension": "f3640。明るい装飾文字が上側と下辺に広がる。中央では前髪と頬の輪郭で線が途切れる。白い曲線と髪のカーブが顔の外で並走する。",
+        "color_light_surface": "画面全体の色の上位3群　#0C0411、#F9F9F9、#270516",
+        "micro_craft_details": "装飾文字の表示を切り替えても瞳の形と目の中の光が変わらず、日時や価格が読めるか。 大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
+        "why_ai_fails_to_reproduce": "飾り文字の抜き部分へ顔の細部を押し込み、目と字画が競う"
       }
     }
   ],

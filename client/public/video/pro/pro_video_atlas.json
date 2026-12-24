@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-12-24",
-  "project": "プロ水準映像・モーション図鑑（基礎20 / プロ123 / アンチパターン71）",
+  "updated_at": "2026-12-25",
+  "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン78）",
   "ai_reading_protocol": {
     "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
     "stage_1_mandatory": {
@@ -129,8 +129,8 @@
           ]
         },
         "motion_easing_typo": {
-          "label": "モーション・テロップ（34技法）",
-          "count": 34,
+          "label": "モーション・テロップ（39技法）",
+          "count": 39,
           "recipe_ids": [
             "VM-PRO-021",
             "VM-PRO-022",
@@ -165,12 +165,17 @@
             "VM-PRO-116",
             "VM-PRO-119",
             "VM-PRO-120",
-            "VM-PRO-122"
+            "VM-PRO-122",
+            "VM-PRO-126",
+            "VM-PRO-127",
+            "VM-PRO-128",
+            "VM-PRO-129",
+            "VM-PRO-130"
           ]
         },
         "editing_pacing_sound": {
-          "label": "編集・音ハメ・整音（29技法）",
-          "count": 29,
+          "label": "編集・音ハメ・整音（31技法）",
+          "count": 31,
           "recipe_ids": [
             "VM-PRO-041",
             "VM-PRO-042",
@@ -200,7 +205,9 @@
             "VM-PRO-117",
             "VM-PRO-118",
             "VM-PRO-121",
-            "VM-PRO-123"
+            "VM-PRO-123",
+            "VM-PRO-124",
+            "VM-PRO-125"
           ]
         },
         "cinematography_lighting": {
@@ -273,17 +280,17 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 123,
-    "anti_patterns_count": 71,
+    "pro_recipes_count": 130,
+    "anti_patterns_count": 78,
     "anti_pattern_categories": {
       "pipeline_qc": 16,
       "ai_slop": 24,
       "amateur_ng": 29,
-      "キャラクター演出・検品ゲート": 1,
+      "キャラクター演出・検品ゲート": 8,
       "合成・素材品質・検品ゲート": 1
     },
     "domains_count": 5,
-    "total_anti_patterns": 71
+    "total_anti_patterns": 78
   },
   "foundation_rules": [
     {
@@ -2299,7 +2306,7 @@
         "resize": "ffmpeg scale=640:360"
       },
       "source_url": "https://www.youtube.com/watch?v=Ci_zad39Uhw&t=62s",
-      "credit_scope": "ががめ／イラスト・アニメーション。閃光と文字の担当は断定しない。",
+      "credit_scope": "作品クレジットは Illust & Animation ががめ、Illust しぐれうい、Movie 鬼灯わらべ。このカットの作画分担、閃光と文字の個別担当は未確認。",
       "study": "odyk-gagame-20261223",
       "paired_ap": "VM-AP-027",
       "motion_stages": [
@@ -4118,6 +4125,588 @@
         "AN-N04",
         "AN-N12"
       ]
+    },
+    {
+      "id": "VM-PRO-124",
+      "name": "開いた手から頭を挟む構えへ切り替え、同じ構えで全身に戻す",
+      "core_principle": "f1569の全身では手が開き、f1570では閉じた目と頭を挟む前腕の寄りに切り替わる。指を畳む途中は見えない。f1578の構えを保ち、f1579で足先まで見える。",
+      "parameters": {
+        "参照": "01:05",
+        "手順": "遠景で掌を外へ開く。手を耳に寄せる姿勢を先に描き、その形のまま顔と全身の二つの画角を作る。戻った直後は足の開きで次の揺れを予告する。",
+        "確認": "音を切った状態で二度の画角変化が一つの身振りに読めるか。戻る前後の左右の肘を重ねてみる。",
+        "失敗時": "肘の向きと袖で囲う顔の幅を先に合わせ、目の開閉と画角を別工程で調整する。",
+        "応用": "強拍で画面を切り替えても踊りを持続させたい場面。"
+      },
+      "recommended_craft_params": {
+        "手順": "遠景で掌を外へ開く。手を耳に寄せる姿勢を先に描き、その形のまま顔と全身の二つの画角を作る。戻った直後は足の開きで次の揺れを予告する。",
+        "確認": "音を切った状態で二度の画角変化が一つの身振りに読めるか。戻る前後の左右の肘を重ねてみる。",
+        "失敗時": "肘の向きと袖で囲う顔の幅を先に合わせ、目の開閉と画角を別工程で調整する。",
+        "応用": "強拍で画面を切り替えても踊りを持続させたい場面。"
+      },
+      "measured_from_video": {
+        "source_video_id": "viChXQFBbfg",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 65.5,
+        "frame_sha256_16": "068be9d2a360f3c7",
+        "mean_luminance_0_255": 156.44,
+        "luma_contrast_stddev": 45.2,
+        "mean_saturation_pct": 75.79,
+        "dominant_hex_top3": [
+          "#01FCDD",
+          "#3B3B3B",
+          "#DDDDDD"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1563,
+        "end_frame_exclusive": 1583,
+        "start_sec": 65.125,
+        "end_sec": 65.958333,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 65.5,
+        "representative_frame": 1572,
+        "source_sha256": "7c5d460b5ab7fc6d8330c3c5d52d12af62829fcfd5fdfbe727315bd3b2f95aa8",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s",
+      "source_title": "黒鉄たま (CV: 秋奈) - いただきバベル (Aiobahn +81 Remix) [Official Music Video]",
+      "credit_scope": "odyk／イラスト・アニメーション。複製と編集は作品単位の観察。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "掌を開く",
+        "頭を挟む寄りに切り替える",
+        "肘の向きを保って全身に戻す"
+      ],
+      "luma_delta": [
+        4.77,
+        0.01,
+        3.97,
+        0.0,
+        0.0,
+        5.75,
+        74.59,
+        4.45,
+        8.97,
+        5.71,
+        6.81,
+        0.01,
+        8.98,
+        0.0,
+        0.01,
+        21.04,
+        6.5,
+        2.61,
+        5.9
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        1554,
+        1593
+      ],
+      "domain": "editing_pacing_sound",
+      "paired_ap": "VM-AP-072",
+      "related_recipes": [
+        "VM-PRO-102",
+        "IL-PRO-207"
+      ]
+    },
+    {
+      "id": "VM-PRO-125",
+      "name": "顎下と胴の見える範囲を広げ、挿入画をまたいで反りをつなぐ",
+      "core_principle": "f760〜762は顎が胸に近く、目と前髪が大きい。f764で顎下と胴の見える範囲が増える。f765〜767には複数の図柄が入り、f768に反った姿勢と両袖が再び見える。",
+      "parameters": {
+        "参照": "00:31",
+        "手順": "前屈を描くときは顎で首を隠す。反った姿勢は鼻先を上げ、顎と襟の距離を開く。両袖の広がりを残して、間に一枚の図形を挟んでも反りの途中へ戻す。",
+        "確認": "図形を外しても顔の面の向きが切り替わるか。襟だけ拡大縮小していないか。",
+        "失敗時": "頭頂と顎下の見える比率を描き替える。胸の中心線と両袖を前後の姿勢に残す。",
+        "応用": "不穏な笑い、挑発、溜めた息を吐くなど、感情が急に外へ出る芝居。"
+      },
+      "recommended_craft_params": {
+        "手順": "前屈を描くときは顎で首を隠す。反った姿勢は鼻先を上げ、顎と襟の距離を開く。両袖の広がりを残して、間に一枚の図形を挟んでも反りの途中へ戻す。",
+        "確認": "図形を外しても顔の面の向きが切り替わるか。襟だけ拡大縮小していないか。",
+        "失敗時": "頭頂と顎下の見える比率を描き替える。胸の中心線と両袖を前後の姿勢に残す。",
+        "応用": "不穏な笑い、挑発、溜めた息を吐くなど、感情が急に外へ出る芝居。"
+      },
+      "measured_from_video": {
+        "source_video_id": "18kElfuFTco",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 31.666667,
+        "frame_sha256_16": "38ce38aa1995ca52",
+        "mean_luminance_0_255": 76.54,
+        "luma_contrast_stddev": 45.43,
+        "mean_saturation_pct": 56.37,
+        "dominant_hex_top3": [
+          "#F2112C",
+          "#14171A",
+          "#A84B5A"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 751,
+        "end_frame_exclusive": 771,
+        "start_sec": 31.291667,
+        "end_sec": 32.125,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 31.666667,
+        "representative_frame": 760,
+        "source_sha256": "3bae9f5651eb2d6aa75a10c78d659fa04cadd84e54c5bb7c61e3b3bcca5a5ded",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s",
+      "source_title": "『PUKEY GODDESS SHOT TRICK』オープニング映像",
+      "credit_scope": "odyk／アートディレクター・キャラクターデザイン・アニメーター。照明の担当は未確認。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "伏せる",
+        "顎下を見せる",
+        "反りを継ぐ"
+      ],
+      "luma_delta": [
+        27.23,
+        60.09,
+        6.2,
+        20.06,
+        9.25,
+        17.83,
+        17.78,
+        12.38,
+        17.08,
+        23.13,
+        13.58,
+        16.72,
+        41.49,
+        70.36,
+        192.74,
+        62.76,
+        132.94,
+        76.84,
+        0.09
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        742,
+        781
+      ],
+      "domain": "editing_pacing_sound",
+      "paired_ap": "VM-AP-073",
+      "related_recipes": [
+        "VM-PRO-103",
+        "IL-PRO-208"
+      ]
+    },
+    {
+      "id": "VM-PRO-126",
+      "name": "椅子の背を目印に、座った人の回転を読ませる",
+      "core_principle": "f1247は左向き。f1249〜1254は背もたれが身体の手前を通り、f1255は右向き。f1268〜1273では顔がほぼ正面を向いても両膝は画面右寄りで、f1274に両膝が支柱を挟む。",
+      "parameters": {
+        "参照": "00:41",
+        "手順": "床に回転軸を置く。左横、背面、右横、正面の座面を描き、骨盤を座面に乗せる。背面で胴を背もたれの奥へ隠し、横では膝と靴先を先に輪郭へ出す。",
+        "確認": "顔を消して背もたれと膝だけを見たとき、どちら回りか。軸が左右へ往復して見えないか。",
+        "失敗時": "中間に背面を置き、支柱より手前を横切る輪郭を背もたれに渡す。足は座面と別に軌道を取る。",
+        "応用": "固定カメラの室内、車椅子や回転台など、支持物と身体が一緒に向きを変える動き。"
+      },
+      "recommended_craft_params": {
+        "手順": "床に回転軸を置く。左横、背面、右横、正面の座面を描き、骨盤を座面に乗せる。背面で胴を背もたれの奥へ隠し、横では膝と靴先を先に輪郭へ出す。",
+        "確認": "顔を消して背もたれと膝だけを見たとき、どちら回りか。軸が左右へ往復して見えないか。",
+        "失敗時": "中間に背面を置き、支柱より手前を横切る輪郭を背もたれに渡す。足は座面と別に軌道を取る。",
+        "応用": "固定カメラの室内、車椅子や回転台など、支持物と身体が一緒に向きを変える動き。"
+      },
+      "measured_from_video": {
+        "source_video_id": "yfrBPWDTCpE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 41.833333,
+        "frame_sha256_16": "69bd06db21124d86",
+        "mean_luminance_0_255": 67.36,
+        "luma_contrast_stddev": 42.5,
+        "mean_saturation_pct": 52.35,
+        "dominant_hex_top3": [
+          "#112934",
+          "#041312",
+          "#2E4A52"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 1246,
+        "end_frame_exclusive": 1266,
+        "start_sec": 41.533333,
+        "end_sec": 42.2,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 41.833333,
+        "representative_frame": 1255,
+        "source_sha256": "85cd9db49b2ae06515f1c5fc4809f5a3dfdbf0ad8da09fed6ba5ead0eb35ee35",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s",
+      "source_title": "Aiobahn feat. ナナヲアカリ - しあわせになんてならないで (Official Music Video)",
+      "credit_scope": "odyk／イラスト・アニメーション。飴日和／背景イラスト。にへ／モーショングラフィックス等。個別の合成手順は再現案。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "左向きから背面へ",
+        "右向きから顔を先に戻す",
+        "両膝で支柱を挟む"
+      ],
+      "luma_delta": [
+        0.45,
+        1.59,
+        1.97,
+        0.08,
+        0.02,
+        1.58,
+        0.03,
+        0.04,
+        2.23,
+        1.48,
+        0.04,
+        0.13,
+        0.2,
+        1.75,
+        0.23,
+        1.87,
+        0.38,
+        0.05,
+        1.37
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        1237,
+        1276
+      ],
+      "domain": "motion_easing_typo",
+      "paired_ap": "VM-AP-074",
+      "related_recipes": [
+        "VM-PRO-105",
+        "IL-PRO-210",
+        "DT-PRO-205"
+      ]
+    },
+    {
+      "id": "VM-PRO-127",
+      "name": "周囲の反応を先に見せ、口の変化に頭と両手の沈みを続ける",
+      "core_principle": "f1134に画面右下から小さな人物がのぞき、f1135〜1137で両脇に広がる。f1140の開いた口がf1141で歯の見える形に変わる。f1142で頭と両手が沈み、f1143で戻り始める。大きな指とペンの間から目が見え続ける。",
+      "parameters": {
+        "参照": "00:47",
+        "手順": "周囲に先に反応させ、主役がそれを受ける間を取る。次に口の形を変え、頭と両手を一緒に沈めて戻す。指とペンは顔を囲む位置関係を保って動かす。",
+        "確認": "周囲を隠しても口の変化と沈みが順に読めるか。全体に戻し、最も沈む絵でも両目を追えるか。",
+        "失敗時": "周囲の登場を口の変化より先にずらす。最も沈む絵で指先と目の間を開け、戻る途中でも視線が通るようにする。",
+        "応用": "周りのざわめきを受けて、構えたまま答える司会者や指揮者。自分から場を動かす芝居では順番を見直す。"
+      },
+      "recommended_craft_params": {
+        "手順": "周囲に先に反応させ、主役がそれを受ける間を取る。次に口の形を変え、頭と両手を一緒に沈めて戻す。指とペンは顔を囲む位置関係を保って動かす。",
+        "確認": "周囲を隠しても口の変化と沈みが順に読めるか。全体に戻し、最も沈む絵でも両目を追えるか。",
+        "失敗時": "周囲の登場を口の変化より先にずらす。最も沈む絵で指先と目の間を開け、戻る途中でも視線が通るようにする。",
+        "応用": "周りのざわめきを受けて、構えたまま答える司会者や指揮者。自分から場を動かす芝居では順番を見直す。"
+      },
+      "measured_from_video": {
+        "source_video_id": "SNM7Rl8F1QU",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 47.708333,
+        "frame_sha256_16": "ecf7609efd6cdf1b",
+        "mean_luminance_0_255": 114.42,
+        "luma_contrast_stddev": 73.0,
+        "mean_saturation_pct": 46.65,
+        "dominant_hex_top3": [
+          "#F9D6CA",
+          "#EFAF7C",
+          "#501414"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1136,
+        "end_frame_exclusive": 1156,
+        "start_sec": 47.333333,
+        "end_sec": 48.166667,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 47.708333,
+        "representative_frame": 1145,
+        "source_sha256": "3ca25f05fb4cdaf0cd6cc763f56cfedcc2e81649e6cf7656e0e10b3c42810766",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s",
+      "source_title": "【オリジナル楽曲】ウィマーマ・サーガ / しぐれうい(9) vs. しぐれうい (16)【IOSYS（まろん&D.watt）】",
+      "credit_scope": "ががめ／イラスト・アニメーション。なな／イラスト。お菊／映像・文字デザイン。 共同制作のため個々の作画担当は未特定。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "周囲が反応する",
+        "口の形が変わる",
+        "頭と両手が沈んで戻る"
+      ],
+      "luma_delta": [
+        20.91,
+        18.42,
+        25.36,
+        28.07,
+        31.49,
+        36.27,
+        37.81,
+        24.85,
+        17.67,
+        14.47,
+        12.94,
+        14.58,
+        68.25,
+        9.8,
+        9.3,
+        7.96,
+        9.29,
+        10.09,
+        13.11
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        1127,
+        1166
+      ],
+      "domain": "motion_easing_typo",
+      "paired_ap": "VM-AP-075",
+      "related_recipes": [
+        "VM-PRO-107",
+        "IL-PRO-212"
+      ]
+    },
+    {
+      "id": "VM-PRO-128",
+      "name": "靴の開きと、底を見せる向きを別々に変える",
+      "core_principle": "f2690は両靴の間が広く、f2692は画面右の底、f2694は左の底、f2696は甲、f2698は右の底が見える。f2700で両靴が再び開く。表示から一定の拍や原画の間隔は確定できない。",
+      "parameters": {
+        "参照": "01:29",
+        "手順": "足幅の大きい形を区切りにする。次は一方の甲を残し、反対の底を手前に返す。左右を入れ替えてから最初の足幅へ戻す。上体の横移動は靴より小さくする。",
+        "確認": "足元だけで左右どちらが返ったか。上体だけでは小さな揺れに収まっているか。",
+        "失敗時": "幅を変えない試作で底と甲だけを交互に描く。読みやすくなったら横移動を戻す。",
+        "応用": "タップ、道具が跳ねる擬人化。公開動画のコマ間隔を原画の枚数とみなさない。"
+      },
+      "recommended_craft_params": {
+        "手順": "足幅の大きい形を区切りにする。次は一方の甲を残し、反対の底を手前に返す。左右を入れ替えてから最初の足幅へ戻す。上体の横移動は靴より小さくする。",
+        "確認": "足元だけで左右どちらが返ったか。上体だけでは小さな揺れに収まっているか。",
+        "失敗時": "幅を変えない試作で底と甲だけを交互に描く。読みやすくなったら横移動を戻す。",
+        "応用": "タップ、道具が跳ねる擬人化。公開動画のコマ間隔を原画の枚数とみなさない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "byAfC5yW_hw",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 89.933333,
+        "frame_sha256_16": "b94bb234d2cae890",
+        "mean_luminance_0_255": 213.71,
+        "luma_contrast_stddev": 48.12,
+        "mean_saturation_pct": 16.21,
+        "dominant_hex_top3": [
+          "#FDFBF9",
+          "#FCF0D6",
+          "#F5D4B0"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 2689,
+        "end_frame_exclusive": 2709,
+        "start_sec": 89.633333,
+        "end_sec": 90.3,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 89.933333,
+        "representative_frame": 2698,
+        "source_sha256": "72cdac7584741aa5883b997e9cbb50d333d8055246280aa18905dc644be51ded",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s",
+      "source_title": "義足のMoses",
+      "credit_scope": "ががめ本人の投稿。投稿者が公開版のコマ飛びに言及。原画間隔は未確定。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "足幅を開く",
+        "右底から左底へ",
+        "甲と右底を見せて開く"
+      ],
+      "luma_delta": [
+        0.82,
+        1.05,
+        0.93,
+        1.19,
+        1.27,
+        0.86,
+        1.3,
+        1.09,
+        1.55,
+        1.18,
+        2.63,
+        1.01,
+        1.41,
+        0.94,
+        1.69,
+        1.01,
+        1.82,
+        1.17,
+        1.49
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        2680,
+        2719
+      ],
+      "domain": "motion_easing_typo",
+      "paired_ap": "VM-AP-076",
+      "related_recipes": [
+        "VM-PRO-108",
+        "IL-PRO-213"
+      ]
+    },
+    {
+      "id": "VM-PRO-129",
+      "name": "片手ずつ高さを変え、両手が集まってから片脚へ移る",
+      "core_principle": "画面左の手が先に頭の脇へ来る。f1310には両手がそろい、f1315まで頭の脇にある。f1316に両腕が再び伸び、f1323では画面左の靴が上がっている。",
+      "parameters": {
+        "参照": "00:54",
+        "手順": "同じ位置に両手を運ぶとき、一方に長い円弧、他方に短い円弧を与える。両手の目標形が読める間は両靴を見せる。次の姿勢で腰を支える脚へ送り、反対の膝を畳む。",
+        "確認": "手を隠せばどちらの脚で支えるか、足を隠せば左右がどの順でまとまるかを別々に答えられるか。",
+        "失敗時": "両手が集まる絵を先に確認し、反対の膝を上げるタイミングを後ろへ分ける。",
+        "応用": "連続するダンスの決めや、挨拶から踏み出す仕草。振付の発案とアニメーションの担当は分けて扱う。"
+      },
+      "recommended_craft_params": {
+        "手順": "同じ位置に両手を運ぶとき、一方に長い円弧、他方に短い円弧を与える。両手の目標形が読める間は両靴を見せる。次の姿勢で腰を支える脚へ送り、反対の膝を畳む。",
+        "確認": "手を隠せばどちらの脚で支えるか、足を隠せば左右がどの順でまとまるかを別々に答えられるか。",
+        "失敗時": "両手が集まる絵を先に確認し、反対の膝を上げるタイミングを後ろへ分ける。",
+        "応用": "連続するダンスの決めや、挨拶から踏み出す仕草。振付の発案とアニメーションの担当は分けて扱う。"
+      },
+      "measured_from_video": {
+        "source_video_id": "J5tRnYiHifE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 54.596263,
+        "frame_sha256_16": "57129fd8c9e1a4a0",
+        "mean_luminance_0_255": 152.58,
+        "luma_contrast_stddev": 66.94,
+        "mean_saturation_pct": 42.92,
+        "dominant_hex_top3": [
+          "#FBF0EF",
+          "#F5CDEB",
+          "#F4CBD4"
+        ],
+        "source_fps": 23.976,
+        "start_frame": 1300,
+        "end_frame_exclusive": 1320,
+        "start_sec": 54.220888,
+        "end_sec": 55.055055,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 54.596263,
+        "representative_frame": 1309,
+        "source_sha256": "94a9561de3413dc99e62a24ba5b9fff3b236f7f55c1e8fa568c045edb2f0c853",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s",
+      "source_title": "【Official MV】私は、わたしの事が好き。(Short ver.) – HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
+      "credit_scope": "ががめ／アニメーター。振付はSACO MAKITA、リリック・ロゴはZUMA、モーションデザインは朝倉すぐる。 衣装・配色の個別担当は未確認。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "片手を先に運ぶ",
+        "両手を頭の脇にそろえる",
+        "腕を伸ばし片脚へ移る"
+      ],
+      "luma_delta": [
+        6.8,
+        15.78,
+        7.69,
+        14.91,
+        6.14,
+        17.84,
+        4.29,
+        16.98,
+        2.29,
+        12.21,
+        2.91,
+        13.54,
+        3.45,
+        11.51,
+        2.4,
+        26.06,
+        3.41,
+        22.33,
+        1.56
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。",
+      "context_frames": [
+        1291,
+        1330
+      ],
+      "domain": "motion_easing_typo",
+      "paired_ap": "VM-AP-077",
+      "related_recipes": [
+        "VM-PRO-111",
+        "IL-PRO-216"
+      ]
+    },
+    {
+      "id": "VM-PRO-130",
+      "name": "斜めの列の奥へ一人ずつ足し、最後だけ下から合流させる",
+      "core_principle": "f1053→1054で灰色の髪、f1063→1064で淡い髪の人物が左奥に現れる。f1071→1072では下端に輪と頭が現れ、f1073で手を伸ばした小さな人物が列に加わる。先にいる人物の袖がその手前を通り、最後は同じ髪色が隣り合う。",
+      "parameters": {
+        "参照": "00:44",
+        "手順": "パレードなら顔の中心と伸ばした手の先を、それぞれ斜めに並べる。先頭を進めながら列の奥に小さい人物を順に足す。最後の一人は下から顔を出し、直前の袖の奥で手を伸ばして同じ列に収める。",
+        "確認": "登場直前と直後を比べ、どこに一人増えたか分かるか。次に顔を隠し、新しい手が同じ列に戻り、前の袖が手前に見えるか。",
+        "失敗時": "先に合流後の顔の大きさと手の位置を直す。ひとつ前の袖を手前に戻し、その重なりを保てる位置から顔を出す。列全体を一枚の絵として動かすのは避ける。",
+        "応用": "応援団や集合写真の最後の飛び入り。規則的な行進そのものを見せる場面では方向を変えない。登場間隔は人数と画面の広さに応じて決める。転用効果は未実測。"
+      },
+      "recommended_craft_params": {
+        "手順": "パレードなら顔の中心と伸ばした手の先を、それぞれ斜めに並べる。先頭を進めながら列の奥に小さい人物を順に足す。最後の一人は下から顔を出し、直前の袖の奥で手を伸ばして同じ列に収める。",
+        "確認": "登場直前と直後を比べ、どこに一人増えたか分かるか。次に顔を隠し、新しい手が同じ列に戻り、前の袖が手前に見えるか。",
+        "失敗時": "先に合流後の顔の大きさと手の位置を直す。ひとつ前の袖を手前に戻し、その重なりを保てる位置から顔を出す。列全体を一枚の絵として動かすのは避ける。",
+        "応用": "応援団や集合写真の最後の飛び入り。規則的な行進そのものを見せる場面では方向を変えない。登場間隔は人数と画面の広さに応じて決める。転用効果は未実測。"
+      },
+      "measured_from_video": {
+        "source_video_id": "eTplxWaAD8o",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 44.416667,
+        "frame_sha256_16": "7552adf906192933",
+        "mean_luminance_0_255": 71.89,
+        "luma_contrast_stddev": 61.4,
+        "mean_saturation_pct": 59.61,
+        "dominant_hex_top3": [
+          "#6F0804",
+          "#D6C9B3",
+          "#4C0D0A"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1057,
+        "end_frame_exclusive": 1077,
+        "start_sec": 44.041667,
+        "end_sec": 44.875,
+        "scope": "表示用の代表20コマ。観察範囲はcontext_framesの39コマ。終了番号は区間に含めない",
+        "screening_sec": 44.416667,
+        "representative_frame": 1066,
+        "source_sha256": "c1a77f0f8dd02b950db2b5211149b0b315532cde72c3a6a81a894407db3deafd",
+        "resize": "PyAV RGB24 640x360 raw, SHA-256, global colors by 32-level bin median"
+      },
+      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s",
+      "source_title": "Aiobahn +81 feat. ななひら & P丸様。- 天天天国地獄国 (Official Music Video)",
+      "credit_scope": "odyk／イラスト・アニメーション。にへ／コンポジット・モーショングラフィックス。列の登場順と合成方法の個別担当は未確認。",
+      "study": "odyk-gagame-visual-study-02",
+      "motion_stages": [
+        "顔と手で斜めの列を作る",
+        "奥へ一人ずつ加える",
+        "下から入り袖の奥で列に戻る"
+      ],
+      "luma_delta": [
+        9.18,
+        11.86,
+        11.99,
+        11.84,
+        12.03,
+        12.33,
+        23.9,
+        18.57,
+        18.76,
+        18.72,
+        14.24,
+        16.36,
+        16.37,
+        16.02,
+        17.4,
+        25.33,
+        20.28,
+        20.1,
+        20.6
+      ],
+      "evidence_note": "観察は表示フレーム。手順、失敗例と修正は別の作品に使うための提案。作者の工程・意図は未確認。代表f1066は合流前。最初の登場は前後を含む観察区間で参照。別題材への転用効果は未実測。",
+      "context_frames": [
+        1048,
+        1087
+      ],
+      "domain": "motion_easing_typo",
+      "related_recipes": [
+        "VM-PRO-104",
+        "IL-PRO-209"
+      ],
+      "paired_ap": "VM-AP-083"
     }
   ],
   "anti_patterns": [
@@ -4690,6 +5279,90 @@
       "symptom": "キャラクターや前景素材の衣服・肌の内部が誤って透明化され、背景の棚・文字・光が被写体の胴体や腕を貫通して見えてしまう。",
       "root_cause": "被写体のハイライトや影色（白服の水色影など）と色相が近い背景に対してグローバル色距離で内部領域まで透過処理を行い、さらに灰白チェッカー盤上でのみ目視確認したため白服の透過穴を影と誤認したこと。",
       "fix": "①背景抜きは外周フラッドフィルを基本とし、被写体色と被らない高対比背景（または専用マット抽出モデル）を使う。②透過素材の検品では四辺チェックに加え、必ず『高彩度マゼンタ(#FF00FF)背景合成の目視』と『閉輪郭内部の透過穴(interior_hole_px)自動検出』を実施する。"
+    },
+    {
+      "id": "VM-AP-072",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "寄りのたびに腕と顔を初期姿勢へ戻す",
+      "symptom": "寄りのたびに腕と顔を初期姿勢へ戻す。音を切った状態で二度の画角変化が一つの身振りに読めるか。戻る前後の左右の肘を重ねてみる。",
+      "root_cause": "画角ごとに身振りを作り直し、切り替え前後の肘と手の位置を共有していない。",
+      "fix": "肘の向きと袖で囲う顔の幅を先に合わせ、目の開閉と画角を別工程で調整する。",
+      "fix_recipe": "VM-PRO-124",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s"
+    },
+    {
+      "id": "VM-AP-073",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "寄り引きだけで顎返しを済ませる",
+      "symptom": "寄り引きだけで顎返しを済ませる。図形を外しても顔の面の向きが切り替わるか。襟だけ拡大縮小していないか。",
+      "root_cause": "顔を一枚の平面として動かし、首の隠れ方と頭頂の見え方を変えていない。",
+      "fix": "頭頂と顎下の見える比率を描き替える。胸の中心線と両袖を前後の姿勢に残す。",
+      "fix_recipe": "VM-PRO-125",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s"
+    },
+    {
+      "id": "VM-AP-074",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "左右反転した座り絵を二枚つなぎ、回転が首振りに見える",
+      "symptom": "左右反転した座り絵を二枚つなぎ、回転が首振りに見える。顔を消して背もたれと膝だけを見たとき、どちら回りか。軸が左右へ往復して見えないか。",
+      "root_cause": "支柱を中心に回す設計と、前後を入れ替える設計が別々になっている。",
+      "fix": "中間に背面を置き、支柱より手前を横切る輪郭を背もたれに渡す。足は座面と別に軌道を取る。",
+      "fix_recipe": "VM-PRO-126",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s"
+    },
+    {
+      "id": "VM-AP-075",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "周囲と主役が同時に動き、沈んだ顔の目が指に隠れる",
+      "symptom": "周囲と主役が同時に動き、沈んだ顔の目が指に隠れる。周囲を隠しても口の変化と沈みが順に読めるか。全体に戻し、最も沈む絵でも両目を追えるか。",
+      "root_cause": "周囲の反応と主役の返事を同時に始め、手の位置を画面に固定したため、沈む顔に指が重なる。",
+      "fix": "周囲の登場を口の変化より先にずらす。最も沈む絵で指先と目の間を開け、戻る途中でも視線が通るようにする。",
+      "fix_recipe": "VM-PRO-127",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s"
+    },
+    {
+      "id": "VM-AP-076",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "左右の靴を逆方向へ平行移動し続け、アクセントが読めない",
+      "symptom": "左右の靴を逆方向へ平行移動し続け、アクセントが読めない。足元だけで左右どちらが返ったか。上体だけでは小さな揺れに収まっているか。",
+      "root_cause": "靴の位置と靴底の向きを同じ周期で左右対称に変えている。",
+      "fix": "幅を変えない試作で底と甲だけを交互に描く。読みやすくなったら横移動を戻す。",
+      "fix_recipe": "VM-PRO-128",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s"
+    },
+    {
+      "id": "VM-AP-077",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "手の到着と片脚上げが重なり、決め姿勢が一つも読めない",
+      "symptom": "手の到着と片脚上げが重なり、決め姿勢が一つも読めない。手を隠せばどちらの脚で支えるか、足を隠せば左右がどの順でまとまるかを別々に答えられるか。",
+      "root_cause": "上半身と支持脚を同じ時刻に切り替え、手の形が読める区間を残していない。",
+      "fix": "両手が集まる絵を先に確認し、反対の膝を上げるタイミングを後ろへ分ける。",
+      "fix_recipe": "VM-PRO-129",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s"
+    },
+    {
+      "id": "VM-AP-083",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "title": "列全体が一枚の帯に見え、最後の一人が別の列に見える",
+      "symptom": "列全体が一枚の帯に見え、最後の一人が別の列に見える。登場直前と直後を比べ、どこに一人増えたか分かるか。次に顔を隠し、新しい手が同じ列に戻り、前の袖が手前に見えるか。",
+      "root_cause": "全員をまとめて動かし、最後の一人の登場方向だけを変えたため、奥行きを示す大きさと袖の重なりがそろわない。",
+      "fix": "先に合流後の顔の大きさと手の位置を直す。ひとつ前の袖を手前に戻し、その重なりを保てる位置から顔を出す。列全体を一枚の絵として動かすのは避ける。",
+      "fix_recipe": "VM-PRO-130",
+      "study": "odyk-gagame-visual-study-02",
+      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s"
     }
   ]
 }

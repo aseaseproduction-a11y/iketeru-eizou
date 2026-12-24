@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>映像・モーション図鑑 v4.0（ビジュアル100図解）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG60並置比較。映像基礎憲法20＋プロ100技法＋NG60件。" />
-  <meta property="og:title" content="プロ水準映像・モーション図鑑 v4.0｜ビジュアル100図解" />
+  <title>映像・モーション図鑑 v4.0（プロ130技法）｜イケてるクリエイティブ</title>
+  <meta name="description" content="基礎20項目・プロ130技法・失敗例78件。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
+  <meta property="og:title" content="プロ水準映像・モーション図鑑 v4.0｜プロ130技法" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/video/pro/" />
-  <meta property="og:description" content="見てすぐ分かる100実作SVG図解＆PRO95↔NG60並置比較。映像基礎憲法20＋プロ100技法＋NG60件。" />
+  <meta property="og:description" content="基礎20項目・プロ130技法・失敗例78件。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -137,7 +137,16 @@
     .toast { position: fixed; bottom: 20px; right: 20px; background: #16a34a; color: #fff; padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
     .toast.show { opacity: 1; }
     footer { max-width: 1320px; margin: 0 auto; padding: 20px 20px 44px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-52); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-  </style>
+
+    #drawing-study {margin:16px 0;border-block:1px solid var(--rule);color:var(--ink);}
+    #drawing-study summary {cursor:pointer;font-size:14px;font-weight:700;padding:14px 0;}
+    #drawing-study nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 22px;padding-bottom:14px;}
+    #drawing-study a {display:flex;flex-direction:column;align-items:flex-start;padding:12px 4px;gap:5px;border-top:1px solid var(--rule);color:inherit;font-size:14px;text-decoration:none;}
+    #drawing-study a:is(:hover,:focus-visible) strong {text-decoration:underline;}
+    #drawing-study a span {color:var(--ink-72);font-size:13px;}
+    #drawing-study a small {color:#91e8cd;font:12px var(--mono,monospace);}
+    .modalDesc,.pPill {overflow-wrap:anywhere;white-space:normal;max-width:100%;}
+    </style>
 </head>
 <body>
   <header class="ikHeader">
@@ -152,9 +161,9 @@
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解100から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解130から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG60回避</span>
+          <span class="stepChip"><b>3</b> NG78回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -163,6 +172,11 @@
         <a class="btn" href="/video/pro/pro_video_atlas.json" target="_blank" rel="noopener">JSON ↗</a>
       </div>
     </div>
+
+    <details id="drawing-study">
+      <summary>作画と動きの困りごとから探す　11作品・20組</summary>
+    </details>
+    <script src="/drawing-study.js"></script>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
       <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">100</span></button>
@@ -180,7 +194,7 @@
         <button class="fTab" data-dom="cinematography_lighting" aria-pressed="false" type="button">撮影・光 (20)</button>
         <button class="fTab" data-dom="color_vfx_3d" aria-pressed="false" type="button">カラー・3D (20)</button>
         </div>
-        <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
+        <input class="searchInput" id="searchInput" type="search" placeholder="技法名・困りごと・担当者・ID" aria-label="技法を検索" />
       </div>
       <div class="galleryGrid" id="proGrid"></div>
     </section>
@@ -230,8 +244,8 @@
   </div>
 
   <footer>
-    <span>イケてる映像・モーション図鑑 v4.0（基礎20 / 図解100 / NG60）</span>
-    <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
+    <span>イケてる映像・モーション図鑑 v4.0（基礎20 / 図解130 / NG78）</span>
+    <span>カードを選ぶと技法と失敗例を並べて確認できます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -245,6 +259,12 @@
       const DOM_LABELS = { planning_hook_structure: '企画・構成', motion_easing_typo: 'モーション・文字', editing_pacing_sound: '編集・音ハメ', cinematography_lighting: '撮影・光・構図', color_vfx_3d: 'カラー・3D' };
       const AP_MAP = Object.fromEntries(antiList.map(a => [a.id, a]));
       const modeState = new Map();
+      document.querySelectorAll('[data-dom], [data-ap], [data-ng]').forEach(el => {
+        const key = el.dataset.dom || el.dataset.ap || el.dataset.ng;
+        const items = el.dataset.dom ? atlas.pro_recipes : antiList;
+        const count = items.filter(item => key === 'all' || (item.domain || item.category) === key).length;
+        el.textContent = el.textContent.replace(/\(\d+\)/, '(' + count + ')');
+      });
 
       function fitHudText(str, maxUnits) {
         let units = 0, out = '';
@@ -258,6 +278,7 @@
       }
 
       function buildSpecimenSvg(r, mode, domIdx) {
+        if (drawingStudy.has(r.id)) return drawingStudy.diagram(r, AP_MAP[r.paired_ap], mode === 'pro', esc);
         const isPro = mode === 'pro';
         const v = domIdx % 20;
         const paramPair = Object.entries(r.parameters || {})[0];
@@ -456,7 +477,7 @@
         return atlas.pro_recipes.filter(r => {
           if (curDom !== 'all' && r.domain !== curDom) return false;
           if (!q) return true;
-          return [r.id, r.name, r.core_principle, r.paired_ap, JSON.stringify(r.parameters)].join(' ').toLowerCase().includes(q);
+          return [r.id, r.name, r.core_principle, drawingStudy.terms(r.id), r.credit_scope, r.source_url, r.paired_ap, JSON.stringify(r.parameters)].join(' ').toLowerCase().includes(q);
         });
       }
 
@@ -506,8 +527,19 @@
         const scopeSvg = (s, pfx) => s.replace(/\bid="([^"]+)"/g, `id="${pfx}$1"`).replace(/url\(#([^)]+)\)/g, `url(#${pfx}$1)`).replace(/href="#([^"]+)"/g, `href="#${pfx}$1"`);
         document.getElementById('mProSvg').innerHTML = scopeSvg(buildSpecimenSvg(r, 'pro', dIdx), 'mpro-');
         document.getElementById('mNgSvg').innerHTML = scopeSvg(buildSpecimenSvg(r, 'ng', dIdx), 'mng-');
-        document.getElementById('mNgLbl').textContent = `✕ NG 60点（${r.paired_ap}）`;
+        const study = drawingStudy.has(r.id);
+        document.querySelector('.proCol .abLbl span').textContent = study ? '応用手順' : '✓ PRO 95点';
+        document.getElementById('mNgLbl').textContent = study ? '失敗例と直し方' : `✕ NG 60点（${r.paired_ap}）`;
         document.getElementById('mDesc').textContent = r.core_principle + (ap ? ` ／ 回避対象：${ap.title}` : '');
+        if (study || r.id === 'VM-PRO-110') {
+          const source = document.createElement('a');
+          source.href = r.source_url;
+          source.target = '_blank';
+          source.rel = 'noopener';
+          source.style.color = '#91e8cd';
+          source.textContent = '原作の ' + r.parameters['参照'] + ' を開く ↗';
+          document.getElementById('mDesc').append(document.createElement('br'), r.credit_scope, document.createElement('br'), source);
+        }
         document.getElementById('mParams').innerHTML = Object.entries(r.parameters || {}).map(([k,v]) => `<span class="pPill">${esc(k)}: ${esc(v)}</span>`).join('');
         
         document.getElementById('mCopyOne').onclick = async () => {
@@ -566,13 +598,13 @@
 
       document.getElementById('copyStage1Btn').addEventListener('click', async () => {
         const txt = [
-          '# 【Stage 1 毎回必須】基礎憲法20か条＋全60アンチパターン',
+          '# 【Stage 1 毎回必須】基礎憲法20か条＋全78アンチパターン',
           ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
-          '', '# 絶対禁止アンチパターン（60件）',
+          '', '# 絶対禁止アンチパターン（78件）',
           ...antiList.map(a => `- ${a.id} ${a.title}：${a.fix}`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast('Stage 1 基礎20＋全60 NGをコピーしました');
+        showToast('Stage 1 基礎20＋全78 NGをコピーしました');
       });
       document.getElementById('copyPackBtn').addEventListener('click', async () => {
         const items = getFilteredPros();
@@ -585,6 +617,7 @@
       });
 
       renderPros(); renderNgs();
+      drawingStudy.openRequested(openModal);
     })();
   </script>
 </body>
