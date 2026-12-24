@@ -1,0 +1,416 @@
+{
+  "schema_version": "daily_music_antipatterns_v1",
+  "atlas_domain": "music",
+  "updated_at": "2026-12-24T12:07:02+09:00",
+  "reverified_against_live_tidb": true,
+  "live_domain_eligibility_reverified": true,
+  "canonical_atlas_protected": true,
+  "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
+  "total_promoted_ng_cases": 4,
+  "matched_canonical_ap_count": 4,
+  "novel_ng_observation_count": 0,
+  "rejected_at_promotion_count": 0,
+  "items": [
+    {
+      "date": "2026-12-24",
+      "video_id": "09pxn-0cuIE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "銀色の風（映像リメイク）",
+      "url": "https://www.youtube.com/watch?v=09pxn-0cuIE",
+      "ai_rating": "C+",
+      "ai_score": 58,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-083",
+          "ap_name": "エレクトロ・スウィング/ライブ録音でのブラス・ドラム位相崩れ",
+          "severity": "P1",
+          "match_score": 8.3,
+          "matched_terms": [
+            "ライブ",
+            "録音",
+            "ドラム",
+            "高揚感"
+          ]
+        },
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "ドロップ"
+          ]
+        },
+        {
+          "ap_id": "AP-045",
+          "ap_name": "コード進行の無計画なルート跳躍（ベースライン破綻）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "コード",
+            "破綻"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "歌詞の主要モチーフ（トンボの羽、陽炎、閃輝暗点、光の中の少女）を水彩アニメ調の統一された画風で可視化し、イントロの先出しからサビの開放感、屋上バンド演奏、最終和音での閉眼カットまで物語の筋道を通している点は個人制作MVとして評価できる。しかし高速なパンクロック楽曲に対して9〜11秒に及ぶ静止画の長い保持が多くリズムの乖離が目立つ点、複数箇所のI2Vクリップに「Ai」透かしが露出したまま静止画と唐突に繋がれている点、同一イラストの反復再利用と画一的なリリック配置に留まっている点から、商業プロ水準には及ばず個人制作・生成AI中心の未整理が残る評価となる。 / - 参照すべき点: 歌詞内の具象的キーワード（トンボの羽をつまむ→離す、陽炎、閃輝暗点）をイントロで視覚辞典のように先に提示し、本編でリリックと重ねて回収する構成は、低予算MVでもストーリー性を担保する有効な設計である。また、右寄せ主人公イラストの左側余白に縦書きタイトルを置くレイアウト（00:19）は視認性が良い。 - 改善すべき注意点: (1) 生成AI動画の「Ai」透かしは拡大クロップ（105〜110%スケール）またはマスク処理",
+      "eligibility_signals": [
+        "genre:mv",
+        "purpose:MV",
+        "kw:ドロップ",
+        "kw:ブレイク",
+        "kw:Aメロ",
+        "kw:Bメロ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 163.77,
+        "cut_count": 22,
+        "avg_cut_sec": 7.44,
+        "mean_volume_db": -17.5,
+        "max_volume_db": -2.9,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "tsphca0SlHI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Student Showreel 2026 | Incredible Student Work in VFX, Animation, Gaming, Art and Design | IACG",
+      "url": "https://www.youtube.com/watch?v=tsphca0SlHI",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-090",
+          "ap_name": "ヒップホップ・ミニマルビートでの過剰上モノ詰め込み",
+          "severity": "P1",
+          "match_score": 8.3,
+          "matched_terms": [
+            "ヒップホップ",
+            "タイト",
+            "パッド",
+            "シンセ",
+            "緊張感"
+          ]
+        },
+        {
+          "ap_id": "AP-080",
+          "ap_name": "静謐アート・実験作品での過剰コンプ＆無音空間潰し",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "アート",
+            "過剰",
+            "コンプ"
+          ]
+        },
+        {
+          "ap_id": "AP-083",
+          "ap_name": "エレクトロ・スウィング/ライブ録音でのブラス・ドラム位相崩れ",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ライブ",
+            "ブラス",
+            "ドラム"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:38の「UNTIY」スペルミス、00:40のプレビューウィンドウ上部バーの未トリミング、00:42・00:47での作品内テキストと見出し文字の視認性干渉、白背景に溶ける座布団なしの右上ロゴ、エンドカード不在のまま01:05で唐突にフェードアウトする終わり方、実測mean -9.9dB / max 0.0dBの過密音圧など、最終パッケージングと検品精度に明確な課題が残るため、厳格に60点台半ばの評価とした。 / - 参考にすべき構成手法: 多領域の成果物を扱う際、「カテゴリ見出し（約1秒）＋成果物ハイライト（3〜6秒）＋制作過程のブレイクダウン（線画やワイヤーの重ね）」をセットで回すフォーマット、および終盤10%の尺（00:58-01:05）でBGMを完全に切り替えて1つの象徴的な大作カットを長めに魅せる構成は、企業紹介やマルチスキルデモリールに応用しやすい。 - 回避すべき明確な改善点（P1修正項目）: 1. タイトル・テロップのスペルチェック徹底（「UNTIY」のような致命的誤植の排除）。 2. 見出し文字と背景作品の",
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:ドロップ",
+        "kw:ブレイク",
+        "kw:シンセ",
+        "kw:サブベース",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 65.97,
+        "cut_count": 50,
+        "avg_cut_sec": 1.32,
+        "mean_volume_db": -9.9,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "_qdlaMW_qYk",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【モンスト】【アニメMV】アルセーヌ ♪ ファントムシティ【オリジナル楽曲】",
+      "url": "https://www.youtube.com/watch?v=_qdlaMW_qYk",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "パート"
+          ]
+        },
+        {
+          "ap_id": "AP-023",
+          "ap_name": "セクション境目のトランジション皆無（直結カット）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "セクション",
+            "トランジション",
+            "直結"
+          ]
+        },
+        {
+          "ap_id": "AP-045",
+          "ap_name": "コード進行の無計画なルート跳躍（ベースライン破綻）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "進行",
+            "跳躍",
+            "破綻"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で減点理由として、1) 00:30-00:36にかけて靴・衣装・髪型の細部ディテールにカット間の揺らぎがありコンティニュイティが崩れている点、2) 01:23のワイヤー降下で帽子上端に直接ワイヤーが接続されている不自然な描写や01:36の飛行カットの合成の硬さが仕上げの完成度を下げている点、3) 00:12・00:50・00:59・01:31・01:39の黒／赤ベタ画面に標準明朝体を置くカットが多用され、通常のリリックテロップも静的なフェード配置中心でモーショングラフィックスとしての緻密さや立体感に乏しい点が挙げられる。衣装・作画ディテールの統一と、単色ベタ文字カットを減らしたモーショントランジション・タイポ階層設計の導入により / - 応用・参考ポイント: 1. 冒頭4秒の時計「23:59→00:00」と開眼のフック、00:16の「予告状カード」のオーバーレイなど、楽曲のテーマを小道具とタイポで即座に提示する導入設計。 2. 01:10-01:12の「上段＝単語タイポ＋ベタ背景、下段＝カラー連動アクション」という上下2分割構図は、縦型9:16画面のスペース効率を高める実践的なレイ",
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:ブレイク",
+        "kw:Aメロ",
+        "kw:Bメロ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 111.06,
+        "cut_count": 59,
+        "avg_cut_sec": 1.88,
+        "mean_volume_db": -21.1,
+        "max_volume_db": -4.6,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "5j9DHeOkoAU",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "MarrV - I’m Coming (Official Music Video) Dir. By @KvKFilmz",
+      "url": "https://www.youtube.com/watch?v=5j9DHeOkoAU",
+      "ai_rating": "B",
+      "ai_score": 72,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-015",
+          "ap_name": "8周コピペ循環コード（展開ゼロのループ地獄）",
+          "severity": "P0",
+          "match_score": 6.8,
+          "matched_terms": [
+            "循環",
+            "ループ",
+            "イントロ",
+            "アウトロ"
+          ]
+        },
+        {
+          "ap_id": "AP-090",
+          "ap_name": "ヒップホップ・ミニマルビートでの過剰上モノ詰め込み",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ヒップホップ",
+            "タイト",
+            "パッド",
+            "シンセ",
+            "緊張感"
+          ]
+        },
+        {
+          "ap_id": "AP-034",
+          "ap_name": "パッド常時ベタ鳴りによる無音コントラスト消滅",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "パッド",
+            "無音"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "【実視聴と実測データの照合結果】104.58秒（00:00-01:44）の全編映像および2chステレオ音声を実視聴し、metrics.json（1920x1080 / 23.976fps / mean -10.1dB / max 0.0dB / scdet推定64カット・平均1.63秒）と照合した。なお01:02-01:23はscdet検出が少ないものの、実視聴上は暗部同系色の3セットアップ間カットが連続して存在することを確認済み。 【評価根拠（演出5観点・技術5観点）】 - 強み（加点要素）: 狭い一般住居の居室と洗面所という最小限の2ロケーション・3衣装（白タンク＋バラクラバ、白タンク＋ドゥラグ、黒パーカー）のみを用いながら、2 / 応用できる強みとして、極小の狭い室内（今回は洗面所と寝室）であっても、ローアングル煽りと浅い被写界深度、そして環境彩度を落とす冷色グレーディング（白と青のアクセントのみ残す色設計）を徹底すれば、一定の緊迫感あるMVトーンを作れる点が挙げられる。また、冒頭00:02-00:13のように背景カットと黒画面を交互に走らせながら中央にカスタムロゴを据えるタイト",
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:ドロップ",
+        "kw:シンセ",
+        "kw:ベースライン"
+      ],
+      "measured_metrics": {
+        "duration_sec": 104.58,
+        "cut_count": 64,
+        "avg_cut_sec": 1.63,
+        "mean_volume_db": -10.1,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    }
+  ],
+  "copyright_policy": "市販楽曲の音声・MIDI直抽出禁止。実測音量・構成・低評価観点・対応APタグのみ収録。"
+}

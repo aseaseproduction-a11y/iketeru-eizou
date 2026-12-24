@@ -1,0 +1,808 @@
+{
+  "schema_version": "daily_design_antipatterns_v1",
+  "atlas_domain": "design",
+  "updated_at": "2026-12-24T12:07:02+09:00",
+  "reverified_against_live_tidb": true,
+  "live_domain_eligibility_reverified": true,
+  "canonical_atlas_protected": true,
+  "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
+  "total_promoted_ng_cases": 8,
+  "matched_canonical_ap_count": 8,
+  "novel_ng_observation_count": 0,
+  "rejected_at_promotion_count": 0,
+  "items": [
+    {
+      "date": "2026-12-24",
+      "video_id": "D0ZD7g5sU0Q",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "THINK GILLA (Blender Animation)",
+      "url": "https://www.youtube.com/watch?v=D0ZD7g5sU0Q",
+      "ai_rating": "C",
+      "ai_score": 55,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-068",
+          "ap_name": "『アートの上に半透明ボックスで開館時間・料金・アクセスを全部載せる』過密オーバーレイ病",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "アート",
+            "半透明",
+            "ボックス"
+          ]
+        },
+        {
+          "ap_id": "DAP-099",
+          "ap_name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "不自然",
+            "被写体",
+            "不統一"
+          ]
+        },
+        {
+          "ap_id": "DAP-022",
+          "ap_name": "『見た目だけ整えて実装・校正・中間幅・画像軽量化を落とす』片手落ち仕上げ",
+          "severity": "",
+          "match_score": 6.8,
+          "matched_terms": [
+            "実装",
+            "仕上",
+            "フォーム"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、音声や脚本の独自設計がなく、浮遊胴体モデルゆえの接地感不足、表情・口パクの未実装、ホールド区間の硬直したアニメーション、打撃時の質量表現やコンタクトシャドウの欠如、実写風スカイボックスとローポリ地形のライティング不統一、胸元ラベルと字幕の重複など映像技術・仕上げ面の課題が多く、商用・参考上位水準には届かない個人習作レベルと評価した。なおプロキシ版（360p・12fps・モノラル）由来の画質・音質制約は減点対象から除外している。 / - 参考にすべき点（パロディ企画の構造化）: 既存の強固なドラマ構造（セリフ・間・BGM）をそのまま借り受け、キャラクターの置き換えと色分け字幕の意味変換だけでコミュニティ内輪ネタを成立させる手法は、短尺SNS企画やファン向けコンテンツを低予算で素早く検証する際の参考になる。 - 具体的な改善ポイント1（待機・ホールド中のセカンダリーモーション）: 01:03-01:08や01:52-01:58のような長めのリアクションカットでは、完全に静止させるのではなく、呼吸に伴う胸や肩の上下、わずかなカメラのドリフトを入れる",
+      "eligibility_signals": [
+        "kw:モーショングラフィックス",
+        "kw:座布団"
+      ],
+      "measured_metrics": {
+        "duration_sec": 145.52,
+        "cut_count": 30,
+        "avg_cut_sec": 4.85,
+        "mean_volume_db": -20.5,
+        "max_volume_db": -1,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "09pxn-0cuIE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "銀色の風（映像リメイク）",
+      "url": "https://www.youtube.com/watch?v=09pxn-0cuIE",
+      "ai_rating": "C+",
+      "ai_score": 58,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-096",
+          "ap_name": "【素人NG】視線誘導の逆流・迷子（左上より右下が先に目立つ無秩序配置）",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "視線誘導",
+            "左上",
+            "目立"
+          ]
+        },
+        {
+          "ap_id": "DAP-071",
+          "ap_name": "『思考ツールなのに派手な3Dキャラと虹色グラデを盛る』世界観ミスマッチ病",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ツール",
+            "虹色",
+            "グラデ",
+            "世界観"
+          ]
+        },
+        {
+          "ap_id": "DAP-095",
+          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
+          "severity": "",
+          "match_score": 5.3,
+          "matched_terms": [
+            "明朝",
+            "ポップ",
+            "混在",
+            "統一感"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "歌詞の主要モチーフ（トンボの羽、陽炎、閃輝暗点、光の中の少女）を水彩アニメ調の統一された画風で可視化し、イントロの先出しからサビの開放感、屋上バンド演奏、最終和音での閉眼カットまで物語の筋道を通している点は個人制作MVとして評価できる。しかし高速なパンクロック楽曲に対して9〜11秒に及ぶ静止画の長い保持が多くリズムの乖離が目立つ点、複数箇所のI2Vクリップに「Ai」透かしが露出したまま静止画と唐突に繋がれている点、同一イラストの反復再利用と画一的なリリック配置に留まっている点から、商業プロ水準には及ばず個人制作・生成AI中心の未整理が残る評価となる。 / - 参照すべき点: 歌詞内の具象的キーワード（トンボの羽をつまむ→離す、陽炎、閃輝暗点）をイントロで視覚辞典のように先に提示し、本編でリリックと重ねて回収する構成は、低予算MVでもストーリー性を担保する有効な設計である。また、右寄せ主人公イラストの左側余白に縦書きタイトルを置くレイアウト（00:19）は視認性が良い。 - 改善すべき注意点: (1) 生成AI動画の「Ai」透かしは拡大クロップ（105〜110%スケール）またはマスク処理",
+      "eligibility_signals": [
+        "direction:typography",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス"
+      ],
+      "measured_metrics": {
+        "duration_sec": 163.77,
+        "cut_count": 22,
+        "avg_cut_sec": 7.44,
+        "mean_volume_db": -17.5,
+        "max_volume_db": -2.9,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "tsphca0SlHI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Student Showreel 2026 | Incredible Student Work in VFX, Animation, Gaming, Art and Design | IACG",
+      "url": "https://www.youtube.com/watch?v=tsphca0SlHI",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-040",
+          "ap_name": "『白背景＋薄いグレー写真＋控えめ見出し』の熱量ゼロ採用ページ病",
+          "severity": "",
+          "match_score": 10.5,
+          "matched_terms": [
+            "白背景",
+            "グレー",
+            "見出",
+            "熱量"
+          ]
+        },
+        {
+          "ap_id": "DAP-045",
+          "ap_name": "『ダークモード＋ネオンシアン線画＋ゴシック見出し』の量産AIツール病",
+          "severity": "",
+          "match_score": 9.8,
+          "matched_terms": [
+            "線画",
+            "見出",
+            "ツール",
+            "ダーク",
+            "ネオン"
+          ]
+        },
+        {
+          "ap_id": "DAP-131",
+          "ap_name": "ハイエンド工業製品の白背景カタログ＋機能バッジ羅列",
+          "severity": "",
+          "match_score": 9.8,
+          "matched_terms": [
+            "白背景",
+            "カタログ",
+            "機能",
+            "羅列",
+            "ツール"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:38の「UNTIY」スペルミス、00:40のプレビューウィンドウ上部バーの未トリミング、00:42・00:47での作品内テキストと見出し文字の視認性干渉、白背景に溶ける座布団なしの右上ロゴ、エンドカード不在のまま01:05で唐突にフェードアウトする終わり方、実測mean -9.9dB / max 0.0dBの過密音圧など、最終パッケージングと検品精度に明確な課題が残るため、厳格に60点台半ばの評価とした。 / - 参考にすべき構成手法: 多領域の成果物を扱う際、「カテゴリ見出し（約1秒）＋成果物ハイライト（3〜6秒）＋制作過程のブレイクダウン（線画やワイヤーの重ね）」をセットで回すフォーマット、および終盤10%の尺（00:58-01:05）でBGMを完全に切り替えて1つの象徴的な大作カットを長めに魅せる構成は、企業紹介やマルチスキルデモリールに応用しやすい。 - 回避すべき明確な改善点（P1修正項目）: 1. タイトル・テロップのスペルチェック徹底（「UNTIY」のような致命的誤植の排除）。 2. 見出し文字と背景作品の",
+      "eligibility_signals": [
+        "direction:motion-graphics",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:トラッキング",
+        "kw:モーショングラフィックス",
+        "kw:エンドカード"
+      ],
+      "measured_metrics": {
+        "duration_sec": 65.97,
+        "cut_count": 50,
+        "avg_cut_sec": 1.32,
+        "mean_volume_db": -9.9,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "5XsCfEPlpi8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【生成AIでつくる採用動画】看護師編 #ai動画制作  #生成ai #pr動画",
+      "url": "https://www.youtube.com/watch?v=5XsCfEPlpi8",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-099",
+          "ap_name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
+          "severity": "",
+          "match_score": 9.0,
+          "matched_terms": [
+            "不自然",
+            "被写体",
+            "不統一"
+          ]
+        },
+        {
+          "ap_id": "DAP-050",
+          "ap_name": "『映画・映像ビジュアルなのに控えめな36px見出し＋黒帯ボックス』の小粒サムネ病",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "映画",
+            "黒帯",
+            "中央配置"
+          ]
+        },
+        {
+          "ap_id": "DAP-088",
+          "ap_name": "【AI臭】指・歯・背景文字が破綻した生成AI写真を無検品でFV採用",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "破綻",
+            "生成",
+            "不自然"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "課題ありの水準として評価した。 / - 応用・参考ポイント: 撮影許可が降りにくい医療・介護・工場などの採用案件において、「患者・看護師・建物ロゴ・衣装の経過変化（パジャマ→私服＋退院タクシー）」を一貫設計してストーリーを成立させる構成手法は、企画提案のテストパイロット（Vコン）や低予算案件の代替手段として参考になる。特に#08-#09の肩越しリバースショットと#01-#10の玄関対比は、AI生成でもシネマティックな関係性を示す有効な基本型である。 - 明確な改善点（現状の減点要因と修正効果）: 1. テロップの配置と帯スタイルの不統一: 中央配置の",
+      "eligibility_signals": [
+        "kw:カラーパレット",
+        "kw:モーショングラフィックス",
+        "kw:エンドカード",
+        "kw:帯テロップ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 41.01,
+        "cut_count": 7,
+        "avg_cut_sec": 5.86,
+        "mean_volume_db": -20.7,
+        "max_volume_db": -3.5,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "_qdlaMW_qYk",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【モンスト】【アニメMV】アルセーヌ ♪ ファントムシティ【オリジナル楽曲】",
+      "url": "https://www.youtube.com/watch?v=_qdlaMW_qYk",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-204",
+          "ap_name": "モノクロ線画へ3色以上のパステル装飾を足して世界観を壊すサムネ",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "モノクロ",
+            "装飾",
+            "世界観"
+          ]
+        },
+        {
+          "ap_id": "DAP-095",
+          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
+          "severity": "",
+          "match_score": 6.8,
+          "matched_terms": [
+            "明朝",
+            "ポップ",
+            "混在",
+            "統一感"
+          ]
+        },
+        {
+          "ap_id": "DAP-096",
+          "ap_name": "【素人NG】視線誘導の逆流・迷子（左上より右下が先に目立つ無秩序配置）",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "視線誘導",
+            "左上",
+            "右下"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で減点理由として、1) 00:30-00:36にかけて靴・衣装・髪型の細部ディテールにカット間の揺らぎがありコンティニュイティが崩れている点、2) 01:23のワイヤー降下で帽子上端に直接ワイヤーが接続されている不自然な描写や01:36の飛行カットの合成の硬さが仕上げの完成度を下げている点、3) 00:12・00:50・00:59・01:31・01:39の黒／赤ベタ画面に標準明朝体を置くカットが多用され、通常のリリックテロップも静的なフェード配置中心でモーショングラフィックスとしての緻密さや立体感に乏しい点が挙げられる。衣装・作画ディテールの統一と、単色ベタ文字カットを減らしたモーショントランジション・タイポ階層設計の導入により / - 応用・参考ポイント: 1. 冒頭4秒の時計「23:59→00:00」と開眼のフック、00:16の「予告状カード」のオーバーレイなど、楽曲のテーマを小道具とタイポで即座に提示する導入設計。 2. 01:10-01:12の「上段＝単語タイポ＋ベタ背景、下段＝カラー連動アクション」という上下2分割構図は、縦型9:16画面のスペース効率を高める実践的なレイ",
+      "eligibility_signals": [
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス"
+      ],
+      "measured_metrics": {
+        "duration_sec": 111.06,
+        "cut_count": 59,
+        "avg_cut_sec": 1.88,
+        "mean_volume_db": -21.1,
+        "max_volume_db": -4.6,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "Mlp2oyM3rwE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "കിണർ to America 🇺🇸 #ai #animation #lifeisbutadream #malayalam #blender",
+      "url": "https://www.youtube.com/watch?v=Mlp2oyM3rwE",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-022",
+          "ap_name": "『見た目だけ整えて実装・校正・中間幅・画像軽量化を落とす』片手落ち仕上げ",
+          "severity": "",
+          "match_score": 6.8,
+          "matched_terms": [
+            "実装",
+            "仕上",
+            "フォーム"
+          ]
+        },
+        {
+          "ap_id": "DAP-171",
+          "ap_name": "均一フラット照明によるプラスチック安物ルック",
+          "severity": "",
+          "match_score": 6.8,
+          "matched_terms": [
+            "均一",
+            "プラスチック",
+            "リムライト"
+          ]
+        },
+        {
+          "ap_id": "DAP-071",
+          "ap_name": "『思考ツールなのに派手な3Dキャラと虹色グラデを盛る』世界観ミスマッチ病",
+          "severity": "",
+          "match_score": 4.5,
+          "matched_terms": [
+            "思考",
+            "グラデ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、映像技術面ではタイトルに明記された3DCG（Blender）およびAI補助制作に起因する個人制作レベルの粗さが顕著であり、キャラクターのTポーズ気味の硬直モーション、海面渦穴のメッシュ引き伸ばし歪み、衣服燃焼表現の簡易透過処理、手と携帯電話の接地不自然さ、全体的に平坦でプラスチック調のシェーディングなど、モデリング・リグ・ライティング・仕上げの精度に明確な課題が残る。構成力と音設計による企画の面白さは評価できるものの、画作りとCG仕上げの完成度が商用リファレンス水準に達していないため、厳格な技術評価として抑制的な採点とした。 / 応用できるポイント: 1. 空想の思考実験（もし地球を貫通したら）を、視聴者の身近な地域文化と生活苦（井戸水が出ず給水車を待つ現実）に着地させる三段オチのスクリプト設計。 2. 46秒の中で「主観コメディシーン」と「地球儀・断面図の白線インフォグラフィック」を4〜5秒おきに行き来させる視覚的な飽きさせない構造。 3. 視覚的なCGクオリティが簡易であっても、スコップの金属ヒット音や否定SEなど、イベントごとの明確なSE設計でリズムと笑いを成立させる音作",
+      "eligibility_signals": [
+        "kw:モーショングラフィックス",
+        "kw:インフォグラフィック"
+      ],
+      "measured_metrics": {
+        "duration_sec": 45.65,
+        "cut_count": 32,
+        "avg_cut_sec": 1.43,
+        "mean_volume_db": -18.8,
+        "max_volume_db": -0.8,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "wxN4ZS5dQ50",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "「100th スポーツは、人生を輝かせる。」篇（15秒）",
+      "url": "https://www.youtube.com/watch?v=wxN4ZS5dQ50",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-053",
+          "ap_name": "『映像ツールなのに静止画カード＋原色カラフル企業ロゴ並べ』のチグハグLP病",
+          "severity": "",
+          "match_score": 9.0,
+          "matched_terms": [
+            "静止画",
+            "企業",
+            "映像表現",
+            "バラバラ"
+          ]
+        },
+        {
+          "ap_id": "DAP-144",
+          "ap_name": "色調バラバラの実写スナップ無加工コラージュ",
+          "severity": "",
+          "match_score": 9.0,
+          "matched_terms": [
+            "色調",
+            "バラバラ",
+            "実写"
+          ]
+        },
+        {
+          "ap_id": "DAP-095",
+          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
+          "severity": "",
+          "match_score": 8.3,
+          "matched_terms": [
+            "バラバラ",
+            "ポップ",
+            "混在",
+            "ブランド"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "実視聴およびffmpeg実測データ（15.07秒、1920x1080、29.97fps、平均音量-17.5dB、最大音量-0.8dB、scdetカット数12、平均カット尺1.26秒）に基づく評価。100周年と多様なスポーツ協賛を15秒に整理し、緑のコーポレートカラー→競技実写・スチール→大樹合成→100周年ロゴへと繋ぐ意図達成度（16点）と明瞭なVO/BGMバランス（15点）は商用CMとして破綻がない。一方、冒頭00:00-00:04の約3.6秒が単色背景のテキストホールドに留まる点、00:06-00:09の6枚の写真モンタージュに動きやSEのアクセントがなくスライドショー然としている点、競技映像の露出・色調差が各大会素材のまま混在 / 参考になる点として、色味・解像度・撮影環境がバラバラな複数イベントの記録写真や支給素材を15秒CMに組み込む際、00:06-00:09のように「白フレームで囲って統一フォーマットのカード状に見せ、0.5秒前後の等間隔リズムで畳みかける」手法は、素材の質感差を目立たせず情報密度を上げる実務的な解決策として応用しやすい。また、社名の漢字（大樹）を街並み合成",
+      "eligibility_signals": [
+        "direction:motion-graphics",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:トラッキング",
+        "kw:モーショングラフィックス",
+        "kw:エンドカード",
+        "kw:座布団"
+      ],
+      "measured_metrics": {
+        "duration_sec": 15.07,
+        "cut_count": 12,
+        "avg_cut_sec": 1.26,
+        "mean_volume_db": -17.5,
+        "max_volume_db": -0.8,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-24",
+      "video_id": "5j9DHeOkoAU",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "MarrV - I’m Coming (Official Music Video) Dir. By @KvKFilmz",
+      "url": "https://www.youtube.com/watch?v=5j9DHeOkoAU",
+      "ai_rating": "B",
+      "ai_score": 72,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-141",
+          "ap_name": "特徴のない滑らかデジタルエアブラシ多用（AI平坦画）",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "特徴",
+            "多用"
+          ]
+        },
+        {
+          "ap_id": "DAP-201",
+          "ap_name": "全画面パンフォーカスで粗が見える平板ミニチュア写真",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "平板",
+            "写真",
+            "被写界深度"
+          ]
+        },
+        {
+          "ap_id": "DAP-040",
+          "ap_name": "『白背景＋薄いグレー写真＋控えめ見出し』の熱量ゼロ採用ページ病",
+          "severity": "",
+          "match_score": 5.3,
+          "matched_terms": [
+            "グレー",
+            "写真",
+            "カルチャー"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "【実視聴と実測データの照合結果】104.58秒（00:00-01:44）の全編映像および2chステレオ音声を実視聴し、metrics.json（1920x1080 / 23.976fps / mean -10.1dB / max 0.0dB / scdet推定64カット・平均1.63秒）と照合した。なお01:02-01:23はscdet検出が少ないものの、実視聴上は暗部同系色の3セットアップ間カットが連続して存在することを確認済み。 【評価根拠（演出5観点・技術5観点）】 - 強み（加点要素）: 狭い一般住居の居室と洗面所という最小限の2ロケーション・3衣装（白タンク＋バラクラバ、白タンク＋ドゥラグ、黒パーカー）のみを用いながら、2 / 応用できる強みとして、極小の狭い室内（今回は洗面所と寝室）であっても、ローアングル煽りと浅い被写界深度、そして環境彩度を落とす冷色グレーディング（白と青のアクセントのみ残す色設計）を徹底すれば、一定の緊迫感あるMVトーンを作れる点が挙げられる。また、冒頭00:02-00:13のように背景カットと黒画面を交互に走らせながら中央にカスタムロゴを据えるタイト",
+      "eligibility_signals": [
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス"
+      ],
+      "measured_metrics": {
+        "duration_sec": 104.58,
+        "cut_count": 64,
+        "avg_cut_sec": 1.63,
+        "mean_volume_db": -10.1,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    }
+  ]
+}
