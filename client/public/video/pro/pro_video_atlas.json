@@ -1,9 +1,9 @@
 {
   "schema_version": "4.0",
-  "updated_at": "2026-12-23",
-  "project": "プロ水準映像・モーション図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
+  "updated_at": "2026-12-24",
+  "project": "プロ水準映像・モーション図鑑（基礎20 / プロ123 / アンチパターン71）",
   "ai_reading_protocol": {
-    "rule": "全100技法・全60アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
+    "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
     "stage_1_mandatory": {
       "foundation_ids": [
         "VM-BASE-001",
@@ -87,7 +87,16 @@
         "VM-AP-057",
         "VM-AP-058",
         "VM-AP-059",
-        "VM-AP-060"
+        "VM-AP-060",
+        "VM-AP-061",
+        "VM-AP-062",
+        "VM-AP-063",
+        "VM-AP-064",
+        "VM-AP-065",
+        "VM-AP-066",
+        "VM-AP-067",
+        "VM-AP-068",
+        "VM-AP-069"
       ]
     },
     "stage_2_purpose_routing": {
@@ -120,8 +129,8 @@
           ]
         },
         "motion_easing_typo": {
-          "label": "モーション・テロップ（20技法）",
-          "count": 20,
+          "label": "モーション・テロップ（34技法）",
+          "count": 34,
           "recipe_ids": [
             "VM-PRO-021",
             "VM-PRO-022",
@@ -142,12 +151,26 @@
             "VM-PRO-037",
             "VM-PRO-038",
             "VM-PRO-039",
-            "VM-PRO-040"
+            "VM-PRO-040",
+            "VM-PRO-101",
+            "VM-PRO-103",
+            "VM-PRO-104",
+            "VM-PRO-105",
+            "VM-PRO-106",
+            "VM-PRO-107",
+            "VM-PRO-108",
+            "VM-PRO-111",
+            "VM-PRO-113",
+            "VM-PRO-114",
+            "VM-PRO-116",
+            "VM-PRO-119",
+            "VM-PRO-120",
+            "VM-PRO-122"
           ]
         },
         "editing_pacing_sound": {
-          "label": "編集・音ハメ・整音（20技法）",
-          "count": 20,
+          "label": "編集・音ハメ・整音（29技法）",
+          "count": 29,
           "recipe_ids": [
             "VM-PRO-041",
             "VM-PRO-042",
@@ -168,7 +191,16 @@
             "VM-PRO-057",
             "VM-PRO-058",
             "VM-PRO-059",
-            "VM-PRO-060"
+            "VM-PRO-060",
+            "VM-PRO-102",
+            "VM-PRO-109",
+            "VM-PRO-110",
+            "VM-PRO-112",
+            "VM-PRO-115",
+            "VM-PRO-117",
+            "VM-PRO-118",
+            "VM-PRO-121",
+            "VM-PRO-123"
           ]
         },
         "cinematography_lighting": {
@@ -232,18 +264,26 @@
         "/structure",
         "/studio/"
       ]
+    },
+    "animation_practice": {
+      "source": "animation_practice/lessons.json",
+      "guide": "animation_practice/guide.md",
+      "usage": "人物の動きが主題の時に症状から候補を絞る。例外を確認し、先に直す一箇所を選ぶ。観察と応用仮説を分離し、変更前後を二巡検証。原作の手順や作者の意図を推定で埋めない。 各技法のanimation_practice_idsは応用先。出典は各項目のreferenceからevidenceを参照。"
     }
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 100,
-    "anti_patterns_count": 60,
+    "pro_recipes_count": 123,
+    "anti_patterns_count": 71,
     "anti_pattern_categories": {
-      "ai_slop": 22,
-      "amateur_ng": 25,
-      "pipeline_qc": 13
+      "pipeline_qc": 16,
+      "ai_slop": 24,
+      "amateur_ng": 29,
+      "キャラクター演出・検品ゲート": 1,
+      "合成・素材品質・検品ゲート": 1
     },
-    "domains_count": 5
+    "domains_count": 5,
+    "total_anti_patterns": 71
   },
   "foundation_rules": [
     {
@@ -1447,11 +1487,15 @@
     {
       "id": "VM-PRO-097",
       "domain": "color_vfx_3d",
-      "name": "セルルックNPR（BlenderシェーダーtoRGB＋グリースペンシル線）",
-      "core_principle": "3DCGをイラスト調へ仕上げる際、Shader to RGBの2〜3段階調＋輪郭線の太さ強弱でアニメ品質を出す。",
+      "name": "セルルックNPR・Yuma Saito調2D風3DCG（Shader to RGB定数2階調＋2段階Freestyle＋プロ書体）",
+      "core_principle": "写実PBRやAgXくすみを排し、Standardビュー変換＋Diffuse→Shader to RGB→Constant 2段階カラーランプ（純黒回避・インディゴ影）＋2段階線幅Freestyle濃紺インク（外周1.65px・内部0.85px、光沢透過FXは枠線除外）＋面光源＋プロ書体グラフィック看板で『2Dイラストがそのまま立体移動する』Yuma Saito調2D風CGを構築する。",
       "parameters": {
-        "bands": "2-3 cel steps",
-        "outline": "variable width"
+        "view_transform": "Standard (Look: None, NO AgX desaturation)",
+        "cel_shader": "Diffuse BSDF -> Shader to RGB -> RGB to BW -> ColorRamp(CONSTANT, cut 0.24-0.30, shadow tint indigo #3A4870)",
+        "freestyle_2tier": "MainContour 1.65px #141B30 (silhouette/border/external) + FineDetail 0.85px #303E62 (crease 138deg/material_boundary); exclude translucent shine/spill collection via collection_negation='EXCLUSIVE'",
+        "lighting": "1 directional SUN key (angle 1deg) + wide rectangular ceiling AREA fills (avoid POINT circular cel hotspots)",
+        "typography_and_detail": "Pro fonts only (Morisawa MB101 / RodinBokutoh / Futura Std / DIN 1451 / Cascadia Mono) + multi-part silhouettes (PET bottles/cans/cartons/props) + 2D floor reflection & metallic glint planes",
+        "reference_blueprint": "P:/マイドライブ/antigravity_hub/projects/iketeru_video_pro/yuma_saito_2d_cg_recipe.md"
       },
       "paired_ap": "VM-AP-058"
     },
@@ -1487,6 +1531,2593 @@
         "audio": "AAC 320k 48kHz"
       },
       "paired_ap": "VM-AP-057"
+    },
+    {
+      "id": "VM-PRO-101",
+      "name": "横につぶしてから、縦に抜く",
+      "core_principle": "平たい形が一度だけ厚みを取り戻し、急に縦長に変わる。",
+      "parameters": {
+        "参照": "03:06",
+        "手順": "顔の中心線を決め、横長・団子形・縦長の三枚を輪郭から描き直す。細部は元の比率へ戻るまで省く。",
+        "確認": "横と縦の間を均等に割ると、跳ねる力が消える。"
+      },
+      "recommended_craft_params": {
+        "手順": "顔の中心線を決め、横長・団子形・縦長の三枚を輪郭から描き直す。細部は元の比率へ戻るまで省く。",
+        "確認": "横と縦の間を均等に割ると、跳ねる力が消える。"
+      },
+      "measured_from_video": {
+        "source_video_id": "Pr4vYv5rohQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 186.2,
+        "frame_sha256_16": "0ba119911571c7e2",
+        "mean_luminance_0_255": 146.1,
+        "luma_contrast_stddev": 20.6,
+        "mean_saturation_pct": 96.0,
+        "dominant_hex_top3": [
+          "#00FE00",
+          "#7F605C",
+          "#00FF00"
+        ],
+        "source_fps": 60.0,
+        "start_frame": 11160,
+        "end_frame_exclusive": 11180,
+        "start_sec": 186.0,
+        "end_sec": 186.3333,
+        "matched_shot_index": null,
+        "matched_mmss": "03:06-03:07",
+        "scope": "reference_only",
+        "screening_sec": 186.2,
+        "representative_frame": 11172,
+        "source_sha256": "16ecfc6e2b6c368cd02725aa9ba4ac33068a31f0d30df82b8095c1f4cfd5d8e4",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=Pr4vYv5rohQ&t=186s",
+      "credit_scope": "Bandenによるゲーム素材集。個別作画者の記載なし。公式OPのodykクレジットは別資料。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-004",
+      "motion_stages": [
+        "横幅",
+        "厚み",
+        "縦伸び"
+      ],
+      "luma_delta": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.01,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        6.78,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.72,
+        0.0
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-N09",
+        "AN-N06",
+        "AN-D03",
+        "AN-D05",
+        "AN-D10",
+        "AN-D13",
+        "AN-A15",
+        "AN-A05"
+      ],
+      "practice_windows": [
+        "c1_2100",
+        "c1_12600",
+        "c1_23040"
+      ]
+    },
+    {
+      "id": "VM-PRO-102",
+      "name": "分身の列を一人の全身に畳む",
+      "core_principle": "暗い複製の列が画面を埋めた直後、ピンク一色の中央に全身が一人残る。",
+      "parameters": {
+        "参照": "00:55",
+        "手順": "先に一人の決め姿勢を描く。顔の高さをそろえた複製で前の画面を埋め、中央の手の形を手掛かりに単色へ切る。",
+        "確認": "複製が消える瞬間に視線が画面端へ飛ぶ場合は中央の目を先に明るくする。"
+      },
+      "recommended_craft_params": {
+        "手順": "先に一人の決め姿勢を描く。顔の高さをそろえた複製で前の画面を埋め、中央の手の形を手掛かりに単色へ切る。",
+        "確認": "複製が消える瞬間に視線が画面端へ飛ぶ場合は中央の目を先に明るくする。"
+      },
+      "measured_from_video": {
+        "source_video_id": "viChXQFBbfg",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 56.0,
+        "frame_sha256_16": "7a026354e0e19bcb",
+        "mean_luminance_0_255": 94.9,
+        "luma_contrast_stddev": 25.3,
+        "mean_saturation_pct": 92.6,
+        "dominant_hex_top3": [
+          "#FB01B9",
+          "#FB01B5",
+          "#853E70"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1332,
+        "end_frame_exclusive": 1352,
+        "start_sec": 55.5,
+        "end_sec": 56.3333,
+        "matched_shot_index": 3,
+        "matched_mmss": "00:49-01:15",
+        "scope": "videoScenes",
+        "screening_sec": 56.0,
+        "representative_frame": 1344,
+        "source_sha256": "7c5d460b5ab7fc6d8330c3c5d52d12af62829fcfd5fdfbe727315bd3b2f95aa8",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=55s",
+      "credit_scope": "odyk／イラスト・アニメーション。複製と編集は作品単位の観察。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-006",
+      "motion_stages": [
+        "複製",
+        "中央",
+        "単体"
+      ],
+      "luma_delta": [
+        8.27,
+        13.19,
+        8.03,
+        23.56,
+        8.05,
+        8.0,
+        35.48,
+        39.77,
+        12.76,
+        50.78,
+        3.78,
+        4.29,
+        0.01,
+        3.43,
+        0.02,
+        0.01,
+        5.14,
+        7.1,
+        2.31
+      ],
+      "domain": "editing_pacing_sound",
+      "animation_practice_ids": [
+        "AN-N01",
+        "AN-N02",
+        "AN-N11",
+        "AN-A09",
+        "AN-D02"
+      ]
+    },
+    {
+      "id": "VM-PRO-103",
+      "name": "支える点を椅子に置く",
+      "core_principle": "f254から座った人物の足が宙にあり、f260〜264で椅子の台座付近から右へ暗い形が伸びる。",
+      "parameters": {
+        "参照": "00:10",
+        "手順": "着座時の支点を座面と台座へ分ける。靴を床に固定せず、照明境界と影先を別に描く。",
+        "確認": "靴の下を拡大し、接地を示す線が紛れないか確認。影は台座に対して追い、画面座標に固定しない。"
+      },
+      "recommended_craft_params": {
+        "手順": "着座時の支点を座面と台座へ分ける。靴を床に固定せず、照明境界と影先を別に描く。",
+        "確認": "靴の下を拡大し、接地を示す線が紛れないか確認。影は台座に対して追い、画面座標に固定しない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "18kElfuFTco",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 11.0,
+        "frame_sha256_16": "4c5723685c07e8df",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 43.3,
+        "mean_saturation_pct": 44.9,
+        "dominant_hex_top3": [
+          "#171C1E",
+          "#F43E69",
+          "#712F40"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 252,
+        "end_frame_exclusive": 272,
+        "start_sec": 10.5,
+        "end_sec": 11.3333,
+        "matched_shot_index": 3,
+        "matched_mmss": "00:08-00:14",
+        "scope": "videoScenes",
+        "screening_sec": 11.0,
+        "representative_frame": 264,
+        "source_sha256": "3bae9f5651eb2d6aa75a10c78d659fa04cadd84e54c5bb7c61e3b3bcca5a5ded",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=10s",
+      "credit_scope": "odyk／アートディレクター・キャラクターデザイン・アニメーター。照明の担当は未確認。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-061",
+      "motion_stages": [
+        "座面",
+        "台座",
+        "影先"
+      ],
+      "luma_delta": [
+        2.09,
+        33.26,
+        0.75,
+        5.42,
+        1.5,
+        10.24,
+        1.11,
+        12.76,
+        2.1,
+        7.93,
+        1.59,
+        6.7,
+        1.66,
+        4.54,
+        1.37,
+        2.86,
+        3.74,
+        1.99,
+        0.99
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-D08",
+        "AN-A05"
+      ],
+      "practice_windows": [
+        "c3_252"
+      ]
+    },
+    {
+      "id": "VM-PRO-104",
+      "name": "正面顔を縦に割って明暗を交換する",
+      "core_principle": "f233の右半面に赤い目、f235の左半面に青い目。f245で赤へ戻る。中央の直線は残り、反対側は白または黒のシルエットになる。",
+      "parameters": {
+        "参照": "00:09",
+        "手順": "二つの正面顔を目の高さで合わせ、中央の縦マスクを固定して有彩色の側と明暗を同時に交換する。",
+        "確認": "境界位置と目の高さを交互表示で確認する。外側の髪の曲線を画面分割の軸にしない。"
+      },
+      "recommended_craft_params": {
+        "手順": "二つの正面顔を目の高さで合わせ、中央の縦マスクを固定して有彩色の側と明暗を同時に交換する。",
+        "確認": "境界位置と目の高さを交互表示で確認する。外側の髪の曲線を画面分割の軸にしない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "eTplxWaAD8o",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 10.208333,
+        "frame_sha256_16": "04705dc45df798ff",
+        "mean_luminance_0_255": 112.9,
+        "luma_contrast_stddev": 114.4,
+        "mean_saturation_pct": 3.6,
+        "dominant_hex_top3": [
+          "#F6F6F6",
+          "#000000",
+          "#0A0707"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 233,
+        "end_frame_exclusive": 253,
+        "start_sec": 9.7083,
+        "end_sec": 10.5417,
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:29",
+        "scope": "videoScenes",
+        "screening_sec": 10.20833,
+        "representative_frame": 245,
+        "source_sha256": "c1a77f0f8dd02b950db2b5211149b0b315532cde72c3a6a81a894407db3deafd",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=9s",
+      "credit_scope": "odyk／イラスト・アニメーション。にへ／コンポジット・モーショングラフィックス。画面分割の個別担当は未確認。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-036",
+      "motion_stages": [
+        "赤い目",
+        "左右交換",
+        "青い目"
+      ],
+      "luma_delta": [
+        0.51,
+        140.06,
+        0.47,
+        0.17,
+        0.48,
+        0.19,
+        0.49,
+        0.01,
+        0.47,
+        0.02,
+        0.48,
+        140.85,
+        0.65,
+        0.18,
+        0.49,
+        0.02,
+        0.49,
+        0.02,
+        0.49
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-A05",
+        "AN-D09"
+      ],
+      "practice_windows": [
+        "c4_233"
+      ]
+    },
+    {
+      "id": "VM-PRO-105",
+      "name": "部屋を消して動きの輪郭だけ残す",
+      "core_principle": "機材に囲まれて腕を開いた姿が、赤地の白い人型へ替わり、横を向く。",
+      "parameters": {
+        "参照": "00:20",
+        "手順": "室内と単色の二つの背景を用意。足元と肩幅を合わせ、面の切り替え直後は同じ姿勢を置いてから向きを変える。",
+        "確認": "背景の切り替えとポーズ変更が同時だと別人に見える。輪郭だけ重ねて比べる。"
+      },
+      "recommended_craft_params": {
+        "手順": "室内と単色の二つの背景を用意。足元と肩幅を合わせ、面の切り替え直後は同じ姿勢を置いてから向きを変える。",
+        "確認": "背景の切り替えとポーズ変更が同時だと別人に見える。輪郭だけ重ねて比べる。"
+      },
+      "measured_from_video": {
+        "source_video_id": "yfrBPWDTCpE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 20.5,
+        "frame_sha256_16": "6da6757471e874b1",
+        "mean_luminance_0_255": 109.2,
+        "luma_contrast_stddev": 18.7,
+        "mean_saturation_pct": 66.2,
+        "dominant_hex_top3": [
+          "#CA3D60",
+          "#CA3E60",
+          "#B93E5E"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 603,
+        "end_frame_exclusive": 623,
+        "start_sec": 20.1,
+        "end_sec": 20.7667,
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:26",
+        "scope": "videoScenes",
+        "screening_sec": 20.5,
+        "representative_frame": 615,
+        "source_sha256": "85cd9db49b2ae06515f1c5fc4809f5a3dfdbf0ad8da09fed6ba5ead0eb35ee35",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=20s",
+      "credit_scope": "odyk／イラスト・アニメーション。飴日和／背景イラスト。にへ／モーショングラフィックス等。個別の合成手順は再現案。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-008",
+      "motion_stages": [
+        "室内",
+        "人型",
+        "転身"
+      ],
+      "luma_delta": [
+        0.44,
+        4.46,
+        0.42,
+        0.4,
+        0.41,
+        4.28,
+        0.41,
+        1.41,
+        39.82,
+        0.81,
+        2.15,
+        0.35,
+        0.33,
+        0.34,
+        0.1,
+        1.8,
+        0.12,
+        1.74,
+        0.01
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-A05",
+        "AN-D06",
+        "AN-D12",
+        "AN-A04",
+        "AN-D10",
+        "AN-D15"
+      ],
+      "practice_windows": [
+        "c5_1650"
+      ]
+    },
+    {
+      "id": "VM-PRO-106",
+      "name": "両腕を開いたまま顎を返し、顔へ寄る",
+      "core_principle": "腕を広げた姿勢のまま、顔の大きさと向きが変わり、色が反転する。袖も移動する。",
+      "parameters": {
+        "参照": "03:38",
+        "手順": "胸を基準に両腕の開きを保つ。寄りを分けて顎を動かし、袖の位置を顔幅に対して調整する。",
+        "確認": "色反転を外すと顔の向きが読めない場合は顎の高低差を増す。",
+        "適用範囲": "f5241から5242で顔の倍率と袖位置も変わる。顔幅を基準に顎と袖の相対位置を追う。寄りと首の回転を別々に確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "胸を基準に両腕の開きを保つ。寄りを分けて顎を動かし、袖の位置を顔幅に対して調整する。",
+        "確認": "色反転を外すと顔の向きが読めない場合は顎の高低差を増す。"
+      },
+      "measured_from_video": {
+        "source_video_id": "OWDcn7hl16A",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 218.5,
+        "frame_sha256_16": "6d4523b94e6fbce9",
+        "mean_luminance_0_255": 83.2,
+        "luma_contrast_stddev": 51.7,
+        "mean_saturation_pct": 80.9,
+        "dominant_hex_top3": [
+          "#100608",
+          "#922112",
+          "#F6672E"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 5232,
+        "end_frame_exclusive": 5252,
+        "start_sec": 218.0,
+        "end_sec": 218.8333,
+        "matched_shot_index": 14,
+        "matched_mmss": "03:38-03:58",
+        "scope": "videoScenes",
+        "screening_sec": 218.5,
+        "representative_frame": 5244,
+        "source_sha256": "7ef6e499db83525e764975f2d580d2203518ec4ffa6e5eac78b3e394c2f3276c",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=218s",
+      "credit_scope": "MV欄にODYKほか計5名。個別カットの分担は不明。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-034",
+      "motion_stages": [
+        "両袖",
+        "顎",
+        "瞳"
+      ],
+      "luma_delta": [
+        15.04,
+        3.93,
+        23.02,
+        15.3,
+        15.22,
+        3.0,
+        28.82,
+        24.69,
+        9.08,
+        44.48,
+        23.45,
+        69.56,
+        29.88,
+        21.42,
+        22.71,
+        41.43,
+        36.91,
+        30.08,
+        79.96
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-N05",
+        "AN-A01",
+        "AN-A04",
+        "AN-A12",
+        "AN-D09"
+      ]
+    },
+    {
+      "id": "VM-PRO-107",
+      "name": "体格の違う二人を同じ拍で横へ振る",
+      "core_principle": "f1601から左の人物の頭が高い。f1608〜1611の発光を挟んで左右順を保ち、f1612以降は顔の横に手を寄せた二人が同方向に体を振る。",
+      "parameters": {
+        "参照": "01:06",
+        "手順": "各自の靴幅と頭身を別々の基準にし、肩の傾きと手を寄せる向きの変化を合わせる。",
+        "確認": "頭の高さだけで屈伸を判定しない。各人の顔と骨盤の横位置を各自の肩幅で割って比較する。"
+      },
+      "recommended_craft_params": {
+        "手順": "各自の靴幅と頭身を別々の基準にし、肩の傾きと手を寄せる向きの変化を合わせる。",
+        "確認": "頭の高さだけで屈伸を判定しない。各人の顔と骨盤の横位置を各自の肩幅で割って比較する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "SNM7Rl8F1QU",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 67.208333,
+        "frame_sha256_16": "f14aabe025edc0f9",
+        "mean_luminance_0_255": 150.3,
+        "luma_contrast_stddev": 55.7,
+        "mean_saturation_pct": 49.1,
+        "dominant_hex_top3": [
+          "#DE4F69",
+          "#69455D",
+          "#FAA974"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1601,
+        "end_frame_exclusive": 1621,
+        "start_sec": 66.7083,
+        "end_sec": 67.5417,
+        "matched_shot_index": 6,
+        "matched_mmss": "01:07-01:27",
+        "scope": "videoScenes",
+        "screening_sec": 67.20833,
+        "representative_frame": 1613,
+        "source_sha256": "3ca25f05fb4cdaf0cd6cc763f56cfedcc2e81649e6cf7656e0e10b3c42810766",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=66s",
+      "credit_scope": "ががめ／イラスト・アニメーション。なな／イラスト。お菊／映像・文字デザイン。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-036",
+      "motion_stages": [
+        "体格差",
+        "発光",
+        "同方向の傾き"
+      ],
+      "luma_delta": [
+        20.98,
+        15.5,
+        13.07,
+        10.49,
+        8.21,
+        8.8,
+        82.19,
+        44.92,
+        26.85,
+        17.57,
+        18.9,
+        18.92,
+        17.41,
+        20.51,
+        18.22,
+        19.96,
+        21.77,
+        17.46,
+        13.22
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-A13",
+        "AN-A07",
+        "AN-D07"
+      ],
+      "practice_windows": [
+        "c7_1601"
+      ]
+    },
+    {
+      "id": "VM-PRO-108",
+      "name": "靴を身体から離してタップを見せる",
+      "core_principle": "跳躍時に左右の靴が身体から離れ、裏面を見せながら違う向きに回る。",
+      "parameters": {
+        "参照": "01:58",
+        "手順": "左右の靴だけで打音の順序を組む。接地は床基準、空中では靴底の見える面積を変え、胴を後から重ねる。",
+        "確認": "胴を隠して着地の順番を追えない場合は、左右の靴が描く弧を変える。"
+      },
+      "recommended_craft_params": {
+        "手順": "左右の靴だけで打音の順序を組む。接地は床基準、空中では靴底の見える面積を変え、胴を後から重ねる。",
+        "確認": "胴を隠して着地の順番を追えない場合は、左右の靴が描く弧を変える。"
+      },
+      "measured_from_video": {
+        "source_video_id": "byAfC5yW_hw",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 118.7,
+        "frame_sha256_16": "08d8520a81830872",
+        "mean_luminance_0_255": 213.6,
+        "luma_contrast_stddev": 46.3,
+        "mean_saturation_pct": 20.2,
+        "dominant_hex_top3": [
+          "#FDF3D1",
+          "#F3D7B7",
+          "#A48A78"
+        ],
+        "source_fps": 30.0,
+        "start_frame": 3549,
+        "end_frame_exclusive": 3569,
+        "start_sec": 118.3,
+        "end_sec": 118.9667,
+        "matched_shot_index": 8,
+        "matched_mmss": "01:58-02:05",
+        "scope": "videoScenes",
+        "screening_sec": 118.7,
+        "representative_frame": 3561,
+        "source_sha256": "72cdac7584741aa5883b997e9cbb50d333d8055246280aa18905dc644be51ded",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=118s",
+      "credit_scope": "ががめ本人の投稿。投稿者が公開版のコマ飛びに言及。原画間隔は未確定。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-063",
+      "motion_stages": [
+        "接地",
+        "分離",
+        "裏返り"
+      ],
+      "luma_delta": [
+        23.34,
+        22.37,
+        22.36,
+        20.73,
+        19.91,
+        18.9,
+        18.57,
+        17.02,
+        16.08,
+        14.98,
+        13.7,
+        11.4,
+        6.66,
+        7.69,
+        3.33,
+        5.94,
+        6.99,
+        13.1,
+        12.45
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-N03",
+        "AN-N07",
+        "AN-N10",
+        "AN-D01",
+        "AN-D07",
+        "AN-D10",
+        "AN-D11",
+        "AN-A05",
+        "AN-D08",
+        "AN-N16"
+      ],
+      "practice_windows": [
+        "c8_1350",
+        "c8_2850"
+      ]
+    },
+    {
+      "id": "VM-PRO-109",
+      "name": "閉じた目の下から帯を増やして顔を隠す",
+      "core_principle": "目を閉じた顔に右下から紫の帯が進入し、帯の列が顔を覆う。",
+      "parameters": {
+        "参照": "02:31",
+        "手順": "口を通る一列を先に入れ、目を残す。早口に合わせて列を増やし、表情を隠し切ったところで次の姿勢を見せる。",
+        "確認": "最初から全画面を覆うと何を遮ったか伝わらない。",
+        "適用範囲": "f3631で画面右端下寄りに帯の一部、f3632で下側の列、f3636で目元を含む複数列。f3643で次の人物が下から見え始める。割り込み中の顔の遮蔽を許し、復帰後に再確認。"
+      },
+      "recommended_craft_params": {
+        "手順": "口を通る一列を先に入れ、目を残す。早口に合わせて列を増やし、表情を隠し切ったところで次の姿勢を見せる。",
+        "確認": "最初から全画面を覆うと何を遮ったか伝わらない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "M65e5t4XWTc",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 151.5,
+        "frame_sha256_16": "aab91d0ee0c6f674",
+        "mean_luminance_0_255": 178.2,
+        "luma_contrast_stddev": 60.0,
+        "mean_saturation_pct": 36.6,
+        "dominant_hex_top3": [
+          "#AF69F4",
+          "#F9F4F3",
+          "#9638F3"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 3624,
+        "end_frame_exclusive": 3644,
+        "start_sec": 151.0,
+        "end_sec": 151.8333,
+        "matched_shot_index": 10,
+        "matched_mmss": "02:31-02:49",
+        "scope": "videoScenes",
+        "screening_sec": 151.5,
+        "representative_frame": 3636,
+        "source_sha256": "bd1765b2882da700666a0f253fb047107272a98dbeeb5bd6e8ae3e1a6902f6ce",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=M65e5t4XWTc&t=151s",
+      "credit_scope": "ががめ／イラスト。ふにゃ／映像。カジデザイン／タイトルロゴ。帯の動きは作品の編集事例。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-027",
+      "motion_stages": [
+        "口元",
+        "一列",
+        "増殖"
+      ],
+      "luma_delta": [
+        2.42,
+        2.43,
+        2.42,
+        2.4,
+        2.46,
+        4.31,
+        2.39,
+        9.01,
+        15.99,
+        21.25,
+        29.47,
+        29.95,
+        29.33,
+        26.5,
+        28.06,
+        27.2,
+        26.14,
+        23.97,
+        26.06
+      ],
+      "domain": "editing_pacing_sound",
+      "animation_practice_ids": [
+        "AN-A02",
+        "AN-A03",
+        "AN-A08",
+        "AN-A11",
+        "AN-N08"
+      ]
+    },
+    {
+      "id": "VM-PRO-110",
+      "name": "白い閃光の中心に全身を戻す",
+      "core_principle": "暗い文字面で白い星が広がり、白が引いた位置に踊る全身が現れる。",
+      "parameters": {
+        "参照": "01:02",
+        "手順": "先に次の全身の胸位置を決め、手前の白い星の中心をそこへ置く。白が退くときに手足の間へ背景色を通す。",
+        "確認": "白明けに顔を探す必要があれば光の中心と上体の位置を合わせる。",
+        "適用範囲": "胸との一致は試作仮説。閃光中の遮蔽は許し、白が引いた後に胸と光の中心の差を画面幅で割って比較。発光処理の担当は未確認。"
+      },
+      "recommended_craft_params": {
+        "手順": "先に次の全身の胸位置を決め、手前の白い星の中心をそこへ置く。白が退くときに手足の間へ背景色を通す。",
+        "確認": "白明けに顔を探す必要があれば光の中心と上体の位置を合わせる。"
+      },
+      "measured_from_video": {
+        "source_video_id": "Ci_zad39Uhw",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 62.5,
+        "frame_sha256_16": "e246f0267da481d5",
+        "mean_luminance_0_255": 53.3,
+        "luma_contrast_stddev": 58.5,
+        "mean_saturation_pct": 37.8,
+        "dominant_hex_top3": [
+          "#2A254D",
+          "#9781A7",
+          "#020204"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1488,
+        "end_frame_exclusive": 1508,
+        "start_sec": 62.0,
+        "end_sec": 62.8333,
+        "matched_shot_index": 3,
+        "matched_mmss": "00:56-01:28",
+        "scope": "videoScenes",
+        "screening_sec": 62.5,
+        "representative_frame": 1500,
+        "source_sha256": "236340a93e530e62505b8e762b05b0e6bac3e73da67fd80bdeabd38a90243286",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=Ci_zad39Uhw&t=62s",
+      "credit_scope": "ががめ／イラスト・アニメーション。閃光と文字の担当は断定しない。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-027",
+      "motion_stages": [
+        "星",
+        "白面",
+        "全身"
+      ],
+      "luma_delta": [
+        47.64,
+        26.08,
+        93.36,
+        67.77,
+        39.38,
+        8.65,
+        70.88,
+        39.14,
+        5.88,
+        11.23,
+        11.67,
+        5.7,
+        9.67,
+        14.64,
+        40.1,
+        28.91,
+        25.98,
+        27.77,
+        13.18
+      ],
+      "domain": "editing_pacing_sound",
+      "animation_practice_ids": [
+        "AN-D06",
+        "AN-D08",
+        "AN-A05",
+        "AN-A10",
+        "AN-D15",
+        "AN-A16",
+        "AN-N06"
+      ],
+      "practice_windows": [
+        "c10_144",
+        "c10_480"
+      ]
+    },
+    {
+      "id": "VM-PRO-111",
+      "name": "文字と袖を重ねて腕の流れを通す",
+      "core_principle": "f1442〜1449では上げた手と袖が左側の大きな文字に重なる。顔は中央に残り、f1452以降で右側の文字が広がる。",
+      "parameters": {
+        "参照": "01:00",
+        "手順": "文字の前を通る腕と背面の文字を別層にし、顔と文字を識別する線は残す。最大形の前後で文字単体を読める時間を取る。",
+        "確認": "縮小して腕の先と字形を別々に追う。交差の有無より、重なりの前後で語と動作を読めるか確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "文字の前を通る腕と背面の文字を別層にし、顔と文字を識別する線は残す。最大形の前後で文字単体を読める時間を取る。",
+        "確認": "縮小して腕の先と字形を別々に追う。交差の有無より、重なりの前後で語と動作を読めるか確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "J5tRnYiHifE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 60.518792,
+        "frame_sha256_16": "d13bcc72ab439b4e",
+        "mean_luminance_0_255": 155.9,
+        "luma_contrast_stddev": 56.3,
+        "mean_saturation_pct": 50.0,
+        "dominant_hex_top3": [
+          "#507FA3",
+          "#EDC8B0",
+          "#EFF1ED"
+        ],
+        "source_fps": 23.976,
+        "start_frame": 1439,
+        "end_frame_exclusive": 1459,
+        "start_sec": 60.0184,
+        "end_sec": 60.8525,
+        "matched_shot_index": 6,
+        "matched_mmss": "00:52-01:04",
+        "scope": "videoScenes",
+        "screening_sec": 60.51885,
+        "representative_frame": 1451,
+        "source_sha256": "94a9561de3413dc99e62a24ba5b9fff3b236f7f55c1e8fa568c045edb2f0c853",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=60s",
+      "credit_scope": "ががめ／アニメーター。振付はSACO MAKITA、リリック・ロゴはZUMA、モーションデザインは朝倉すぐる。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "VM-AP-027",
+      "motion_stages": [
+        "腕を開く",
+        "文字と交差",
+        "右へ渡す"
+      ],
+      "luma_delta": [
+        13.54,
+        4.8,
+        15.17,
+        3.74,
+        10.06,
+        15.16,
+        15.02,
+        1.86,
+        12.59,
+        1.26,
+        10.59,
+        9.56,
+        13.87,
+        0.79,
+        24.53,
+        0.69,
+        15.02,
+        6.48,
+        12.12
+      ],
+      "domain": "motion_easing_typo",
+      "animation_practice_ids": [
+        "AN-A10",
+        "AN-A05",
+        "AN-D12",
+        "AN-D06",
+        "AN-N11"
+      ],
+      "practice_windows": [
+        "c11_1439",
+        "c11_1460"
+      ]
+    },
+    {
+      "id": "VM-PRO-112",
+      "name": "寄りを先に決め、隅から反応を返す",
+      "core_principle": "全身と横書きから左の胸像と右の青い文字へ切る。画面差の最大は1011コマ目。右下の小さな顔はその後に現れる。",
+      "parameters": {
+        "参照": "00:41",
+        "手順": "主役を左に寄せ、右の文字を読める状態で一度保つ。下端の顔は別の親レイヤーにし、寄りから6〜9コマ後に縁を越えさせる。",
+        "確認": "小顔が先に読まれたら登場を遅らせる。目と文字の端を接触させない。"
+      },
+      "recommended_craft_params": {
+        "手順": "主役を左に寄せ、右の文字を読める状態で一度保つ。下端の顔は別の親レイヤーにし、寄りから6〜9コマ後に縁を越えさせる。",
+        "確認": "小顔が先に読まれたら登場を遅らせる。目と文字の端を接触させない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "skud4TbiK3E",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 42.41667,
+        "frame_sha256_16": "a0176072f802eb14",
+        "mean_luminance_0_255": 148.8,
+        "luma_contrast_stddev": 79.6,
+        "mean_saturation_pct": 40.8,
+        "dominant_hex_top3": [
+          "#26116D",
+          "#F9B1BD",
+          "#B460A0"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1006,
+        "end_frame_exclusive": 1026,
+        "start_sec": 41.9167,
+        "end_sec": 42.75,
+        "regions_320": {
+          "x40_130": 23.96,
+          "x130_190": 23.44,
+          "x190_280": 22.59
+        },
+        "matched_shot_index": 8,
+        "matched_mmss": "00:42-00:45",
+        "matched_keywords": [
+          "寄りと割り込み"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 42.41667,
+        "peak_delta_frame": 1011,
+        "peak_abs_luma_delta": 82.68
+      },
+      "source_url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=41s",
+      "credit_scope": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+      "paired_ap": "VM-AP-027",
+      "motion_stages": [
+        "全身",
+        "寄り",
+        "返事"
+      ],
+      "luma_delta": [
+        6.63,
+        12.47,
+        9.93,
+        9.74,
+        82.68,
+        45.03,
+        27.07,
+        21.12,
+        15.23,
+        19.79,
+        17.81,
+        21.1,
+        12.49,
+        20.08,
+        21.43,
+        23.93,
+        15.66,
+        16.46,
+        13.08
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 1,
+        "title": "頬で笑いから疑いに変える",
+        "goal": "目の高さ・口角・指の形を一緒に替え、体の弾みは続ける。",
+        "credit": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+        "work": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+        "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=34s",
+        "VM": [
+          "VM-PRO-112",
+          "VM-PRO-118"
+        ],
+        "IL": "IL-014",
+        "study": [
+          "ACT-01",
+          "ACT-07"
+        ],
+        "observed": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。",
+        "second_window": "再登場でも輪から片指まで16f、片指から両指まで9f。主区間は17f、9f。半目を瞬きに数えない。",
+        "watch": "手を寄せる1fを残す。口に手が重なる区間で開閉を推定しない。",
+        "animation_practice_ids": [
+          "AN-A10",
+          "AN-A02",
+          "AN-N08",
+          "AN-N09",
+          "AN-D07"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-01",
+            "start": 818,
+            "stop": 866,
+            "fps": 24.0,
+            "source": "skud4TbiK3E"
+          },
+          {
+            "id": "ACT-07",
+            "start": 2968,
+            "stop": 3016,
+            "fps": 24.0,
+            "source": "skud4TbiK3E"
+          }
+        ],
+        "application": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-01.json",
+          "artist3_20261223/acting/ACT-07.json"
+        ],
+        "prototype_hypothesis": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A02",
+        "AN-A10",
+        "AN-D07",
+        "AN-N08",
+        "AN-N09"
+      ]
+    },
+    {
+      "id": "VM-PRO-113",
+      "name": "動揺する顔に行列をかぶせる",
+      "core_principle": "渦巻きの目が上下する顔のアップ。右下から小さな客が列を作り、口元、次いで目の高さまで入り込む。",
+      "parameters": {
+        "参照": "01:07",
+        "手順": "顔の上下が落ち着くまで下段を空ける。食卓と客をまとめた列を右から送り、後半だけ列の高さを上げる。",
+        "確認": "目を読む前に列が横切ると驚きの理由が消える。列を一時的に隠して表情を確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "顔の上下が落ち着くまで下段を空ける。食卓と客をまとめた列を右から送り、後半だけ列の高さを上げる。",
+        "確認": "目を読む前に列が横切ると驚きの理由が消える。列を一時的に隠して表情を確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "6fOpyEwu2gY",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 67.91667,
+        "frame_sha256_16": "55e2c4f2d13f0ee4",
+        "mean_luminance_0_255": 131.7,
+        "luma_contrast_stddev": 62.6,
+        "mean_saturation_pct": 49.9,
+        "dominant_hex_top3": [
+          "#EFD2CD",
+          "#D24F52",
+          "#C83949"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1618,
+        "end_frame_exclusive": 1638,
+        "start_sec": 67.4167,
+        "end_sec": 68.25,
+        "regions_320": {
+          "x40_130": 30.17,
+          "x130_190": 26.34,
+          "x190_280": 24.74
+        },
+        "matched_shot_index": 6,
+        "matched_mmss": "00:57-01:09",
+        "matched_keywords": [
+          "ボンプのウィンク・セス巨大マグロ担ぎとオールスター集合"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 67.91667,
+        "peak_delta_frame": 1620,
+        "peak_abs_luma_delta": 58.61
+      },
+      "source_url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=67s",
+      "credit_scope": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+      "paired_ap": "VM-AP-027",
+      "motion_stages": [
+        "動揺",
+        "一列",
+        "増員"
+      ],
+      "luma_delta": [
+        36.44,
+        58.61,
+        39.7,
+        42.8,
+        32.33,
+        20.49,
+        13.16,
+        12.93,
+        10.26,
+        7.41,
+        14.86,
+        16.08,
+        22.7,
+        28.01,
+        26.69,
+        28.46,
+        26.87,
+        22.93,
+        21.9
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 2,
+        "title": "二人の返事をずらす",
+        "goal": "相棒の目を主役の姿勢に1f先行させる。",
+        "credit": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+        "work": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+        "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s",
+        "VM": [
+          "VM-PRO-113",
+          "VM-PRO-119"
+        ],
+        "IL": "IL-014",
+        "study": [
+          "ACT-02",
+          "ACT-10"
+        ],
+        "observed": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。",
+        "second_window": "別の寄りではk4–5,14–15,25で閉口を確認。画面端や字幕で隠れた間は保留。口を相棒の目と同じ周期で機械的に動かさない。",
+        "watch": "先行量−1fを4回照合。共同制作で挿絵協力エス氏。画風帰属に使わない。",
+        "animation_practice_ids": [
+          "AN-A07",
+          "AN-N01",
+          "AN-N02",
+          "AN-N06",
+          "AN-A08"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-02",
+            "start": 1146,
+            "stop": 1182,
+            "fps": 24.0,
+            "source": "6fOpyEwu2gY"
+          },
+          {
+            "id": "ACT-10",
+            "start": 1584,
+            "stop": 1632,
+            "fps": 24.0,
+            "source": "6fOpyEwu2gY"
+          }
+        ],
+        "application": "主役と相棒の開始時刻を独立させる。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-02.json",
+          "artist3_20261223/acting/ACT-10.json"
+        ],
+        "prototype_hypothesis": "主役と相棒の開始時刻を独立させる。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A07",
+        "AN-A08",
+        "AN-N01",
+        "AN-N02",
+        "AN-N06"
+      ]
+    },
+    {
+      "id": "VM-PRO-114",
+      "name": "同じ二枠で片方だけ振付を進める",
+      "core_principle": "左右の空と中央の星を保ち、左は腕を下げたまま揺れる。右は片脚立ちから腕を伸ばし、両足へ着地する。",
+      "parameters": {
+        "参照": "01:55",
+        "手順": "左右の腰の上下を共通化してから腕と脚を別管理する。片側の大きな姿勢だけを3枚差し替え、もう一方は視線を残す。",
+        "確認": "左右の輪郭だけを並べたときに、能動側と受け側を判別できるか確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "左右の腰の上下を共通化してから腕と脚を別管理する。片側の大きな姿勢だけを3枚差し替え、もう一方は視線を残す。",
+        "確認": "左右の輪郭だけを並べたときに、能動側と受け側を判別できるか確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "19y8YTbvri8",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 115.70833,
+        "frame_sha256_16": "413ba2e1ccb5874e",
+        "mean_luminance_0_255": 98.3,
+        "luma_contrast_stddev": 84.6,
+        "mean_saturation_pct": 78.0,
+        "dominant_hex_top3": [
+          "#000555",
+          "#6CDDD8",
+          "#4694AC"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 2765,
+        "end_frame_exclusive": 2785,
+        "start_sec": 115.2083,
+        "end_sec": 116.0417,
+        "regions_320": {
+          "x40_130": 18.54,
+          "x130_190": 1.05,
+          "x190_280": 18.47
+        },
+        "matched_shot_index": 7,
+        "matched_mmss": "01:37-02:15",
+        "matched_keywords": [
+          "緑「1」FOCUSから「白黒の回転催眠渦巻き」＆黒目ミク・文字化け字幕崩壊"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 115.70833,
+        "peak_delta_frame": 2783,
+        "peak_abs_luma_delta": 18.15
+      },
+      "source_url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s",
+      "credit_scope": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+      "paired_ap": "VM-AP-004",
+      "motion_stages": [
+        "直立",
+        "片脚",
+        "着地"
+      ],
+      "luma_delta": [
+        10.36,
+        11.71,
+        11.87,
+        15.95,
+        11.08,
+        5.19,
+        5.44,
+        8.48,
+        10.7,
+        11.63,
+        14.64,
+        15.03,
+        9.88,
+        4.62,
+        5.58,
+        8.12,
+        10.54,
+        18.15,
+        13.84
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 3,
+        "title": "腕の到達と膝の抜きをずらす",
+        "goal": "手の到達を読ませてから足を抜く。",
+        "credit": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+        "work": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+        "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s",
+        "VM": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "IL": "IL-015",
+        "study": [
+          "ACT-03",
+          "ACT-09"
+        ],
+        "observed": "k0–7は画面右目、31–37は画面左目を閉じる。k23で腕、24で片脚。",
+        "second_window": "k15→16で腕と膝をずらす。23で額脇へ掌を移し、30で両腕上。",
+        "watch": "黄色手袋と桃色袖の異部位比較を廃止。左右手首の同一点が必要。",
+        "animation_practice_ids": [
+          "AN-N01",
+          "AN-N11",
+          "AN-A05",
+          "AN-D03",
+          "AN-D10"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-03",
+            "start": 2760,
+            "stop": 2808,
+            "fps": 24.0,
+            "source": "19y8YTbvri8"
+          },
+          {
+            "id": "ACT-09",
+            "start": 120,
+            "stop": 168,
+            "fps": 24.0,
+            "source": "19y8YTbvri8"
+          }
+        ],
+        "application": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-03.json",
+          "artist3_20261223/acting/ACT-09.json"
+        ],
+        "prototype_hypothesis": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A05",
+        "AN-D03",
+        "AN-D10",
+        "AN-N01",
+        "AN-N11"
+      ]
+    },
+    {
+      "id": "VM-PRO-115",
+      "name": "移動を一コマの枠交替に任せる",
+      "core_principle": "1418フレームの左列から1419の中央列へ、黒地の上で縦枠ごと跳ぶ。着地後に手が頬の前から左右へ開く。",
+      "parameters": {
+        "参照": "00:59",
+        "手順": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。",
+        "確認": "境界に半透明の二人が出ていないか前後のコマを重ねずに確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。",
+        "確認": "境界に半透明の二人が出ていないか前後のコマを重ねずに確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "kqj7b59D85Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 59.58333,
+        "frame_sha256_16": "7d8dc6698ac99449",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 9.2,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FDCEDA",
+          "#9A707D"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1418,
+        "end_frame_exclusive": 1438,
+        "start_sec": 59.0833,
+        "end_sec": 59.9167,
+        "regions_320": {
+          "x40_130": 10.72,
+          "x130_190": 22.82,
+          "x190_280": 3.7
+        },
+        "matched_shot_index": 5,
+        "matched_mmss": "00:57-01:11",
+        "matched_keywords": [
+          "1番サビのダンスとパネル増殖リズム編集"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 59.58333,
+        "peak_delta_frame": 1419,
+        "peak_abs_luma_delta": 135.12
+      },
+      "source_url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
+      "credit_scope": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "雑魚 / 亞北ネル",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "左列",
+        "中央",
+        "開く"
+      ],
+      "luma_delta": [
+        135.12,
+        3.1,
+        1.71,
+        0.81,
+        0.52,
+        1.02,
+        1.54,
+        3.03,
+        4.61,
+        5.83,
+        5.69,
+        4.34,
+        2.83,
+        1.92,
+        1.13,
+        1.11,
+        1.86,
+        2.92,
+        5.4
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 4,
+        "title": "袖を止めて髪先を走らせる",
+        "goal": "袖の隙間で片目を見せ、毛先に長い余韻を持たせる。",
+        "credit": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+        "work": "雑魚 / 亞北ネル",
+        "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
+        "VM": [
+          "VM-PRO-115",
+          "VM-PRO-121"
+        ],
+        "IL": "IL-015",
+        "study": [
+          "ACT-04",
+          "ACT-08"
+        ],
+        "observed": "画面左目を閉じ、k9で逆側、19で両目を閉じ、31で両目を開き、袖から指先を出して手を振る。",
+        "second_window": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
+        "watch": "一本指にしない。見えない指の本数や手の表裏は保留。",
+        "animation_practice_ids": [
+          "AN-N06",
+          "AN-A03",
+          "AN-A06",
+          "AN-D05",
+          "AN-A05"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-04",
+            "start": 1419,
+            "stop": 1467,
+            "fps": 24.0,
+            "source": "kqj7b59D85Y"
+          },
+          {
+            "id": "ACT-08",
+            "start": 4368,
+            "stop": 4416,
+            "fps": 24.0,
+            "source": "kqj7b59D85Y"
+          }
+        ],
+        "application": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-04.json",
+          "artist3_20261223/acting/ACT-08.json"
+        ],
+        "prototype_hypothesis": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A03",
+        "AN-A05",
+        "AN-A06",
+        "AN-D05",
+        "AN-N06"
+      ]
+    },
+    {
+      "id": "VM-PRO-116",
+      "name": "球の大きさを保ち、外周だけ爆ぜさせる",
+      "core_principle": "深紅の地に白い格子の球。内側の模様が動く一方、黄色い光の尖端は長さの異なる輪郭を刻む。",
+      "parameters": {
+        "参照": "01:56",
+        "手順": "球の中心と直径をガイドで固定。外周は短い歯と数本の長い歯を分け、長い歯だけをアクセントで更新する。",
+        "確認": "球ごと等倍で拡縮すると外周の勢いが弱くなる。縮小して円の輪郭が追えるかを見る。"
+      },
+      "recommended_craft_params": {
+        "手順": "球の中心と直径をガイドで固定。外周は短い歯と数本の長い歯を分け、長い歯だけをアクセントで更新する。",
+        "確認": "球ごと等倍で拡縮すると外周の勢いが弱くなる。縮小して円の輪郭が追えるかを見る。"
+      },
+      "measured_from_video": {
+        "source_video_id": "8Z3TbMBfDM0",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 116.61662,
+        "frame_sha256_16": "59e95d567a738c05",
+        "mean_luminance_0_255": 138.5,
+        "luma_contrast_stddev": 75.8,
+        "mean_saturation_pct": 64.9,
+        "dominant_hex_top3": [
+          "#F7D67F",
+          "#A00E1A",
+          "#D7D293"
+        ],
+        "source_fps": 29.97,
+        "start_frame": 3483,
+        "end_frame_exclusive": 3503,
+        "start_sec": 116.2162,
+        "end_sec": 116.8836,
+        "regions_320": {
+          "x40_130": 20.77,
+          "x130_190": 18.39,
+          "x190_280": 25.04
+        },
+        "matched_shot_index": 9,
+        "matched_mmss": "01:53-02:12",
+        "matched_keywords": [
+          "間奏の格子状地球と赤い閃光・白教室の照準グラフィック"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 116.61662,
+        "peak_delta_frame": 3484,
+        "peak_abs_luma_delta": 33.06
+      },
+      "source_url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=116s",
+      "credit_scope": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+      "paired_ap": "VM-AP-004",
+      "motion_stages": [
+        "球体",
+        "放射",
+        "収束前"
+      ],
+      "luma_delta": [
+        33.06,
+        26.98,
+        14.71,
+        13.88,
+        14.54,
+        14.59,
+        15.24,
+        19.19,
+        14.49,
+        17.26,
+        16.73,
+        16.55,
+        15.63,
+        17.17,
+        16.25,
+        17.02,
+        20.91,
+        20.52,
+        22.79
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 5,
+        "title": "口線を消し、目の位置で飛び出す",
+        "goal": "列の歩行から一人が前へ出る瞬間だけ移動量を大きくする。",
+        "credit": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+        "work": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+        "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s",
+        "VM": [
+          "VM-PRO-116",
+          "VM-PRO-122"
+        ],
+        "IL": "IL-016",
+        "study": [
+          "ACT-05",
+          "ACT-11"
+        ],
+        "observed": "k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
+        "second_window": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。",
+        "watch": "従来の相関0.992と反動の記述は撤回。見切れや字幕は欠測。赤い輪郭や別人物を含む一括抽出禁止。",
+        "animation_practice_ids": [
+          "AN-N07",
+          "AN-N10",
+          "AN-D01",
+          "AN-D04",
+          "AN-A12"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-05",
+            "start": 1260,
+            "stop": 1320,
+            "fps": 29.97,
+            "source": "8Z3TbMBfDM0"
+          },
+          {
+            "id": "ACT-11",
+            "start": 4332,
+            "stop": 4392,
+            "fps": 29.97,
+            "source": "8Z3TbMBfDM0"
+          }
+        ],
+        "application": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-05.json",
+          "artist3_20261223/acting/ACT-11.json"
+        ],
+        "prototype_hypothesis": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A12",
+        "AN-D01",
+        "AN-D04",
+        "AN-N07",
+        "AN-N10"
+      ]
+    },
+    {
+      "id": "VM-PRO-117",
+      "name": "部屋の中心に放射の芯を合わせる",
+      "core_principle": "左右対称の青い部屋が1719フレームで赤い放射へ変わる。中央の黒い印が残り、線の間から部屋の輪郭が戻る。",
+      "parameters": {
+        "参照": "00:57",
+        "手順": "襖の合わせ目に放射の中心を置く。背景、放射、印を別にし、背景の濃度を戻しても印の位置は変えない。",
+        "確認": "切替前後を小さく往復表示し、中央の印を探し直すなら中心位置を修正する。"
+      },
+      "recommended_craft_params": {
+        "手順": "襖の合わせ目に放射の中心を置く。背景、放射、印を別にし、背景の濃度を戻しても印の位置は変えない。",
+        "確認": "切替前後を小さく往復表示し、中央の印を探し直すなら中心位置を修正する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "Hy492sTXN0Q",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 57.59092,
+        "frame_sha256_16": "c21c169a3e622378",
+        "mean_luminance_0_255": 140.0,
+        "luma_contrast_stddev": 89.6,
+        "mean_saturation_pct": 25.6,
+        "dominant_hex_top3": [
+          "#DFAB97",
+          "#000000",
+          "#D46A5C"
+        ],
+        "source_fps": 29.97,
+        "start_frame": 1714,
+        "end_frame_exclusive": 1734,
+        "start_sec": 57.1905,
+        "end_sec": 57.8579,
+        "regions_320": {
+          "x40_130": 20.9,
+          "x130_190": 20.4,
+          "x190_280": 21.09
+        },
+        "matched_shot_index": 4,
+        "matched_mmss": "00:45-00:59",
+        "matched_keywords": [
+          "牧場の牛とメリーゴーランド馬の多重透視・旭日集中線"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 57.59092,
+        "peak_delta_frame": 1719,
+        "peak_abs_luma_delta": 97.18
+      },
+      "source_url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=57s",
+      "credit_scope": "エジエレキ（edielec）／制作。音楽は二む。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "せっせっせ",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "青い部屋",
+        "放射",
+        "透け"
+      ],
+      "luma_delta": [
+        17.97,
+        17.3,
+        16.8,
+        0.33,
+        97.18,
+        6.84,
+        8.91,
+        10.06,
+        0.17,
+        12.67,
+        12.93,
+        15.0,
+        15.25,
+        16.26,
+        0.14,
+        16.25,
+        16.79,
+        15.93,
+        0.31
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 6,
+        "title": "黒一色でも読める腕の間隔",
+        "goal": "短い折り返しと長い水平ポーズを交互に入れる。",
+        "credit": "エジエレキ（edielec）／制作。音楽は二む。",
+        "work": "せっせっせ",
+        "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=20s",
+        "VM": [
+          "VM-PRO-117",
+          "VM-PRO-123"
+        ],
+        "IL": "IL-016",
+        "study": [
+          "ACT-06",
+          "ACT-12"
+        ],
+        "observed": "60fで25のポーズ区間。k2で畳み3で胸上、5で手前、6で手首を落とす。10–14の水平は5f。",
+        "second_window": "歩行と色面の変化を別々に読む。頭から色が替わる移行コマもある。",
+        "watch": "外周の一致を全身の一致としない。",
+        "animation_practice_ids": [
+          "AN-N04",
+          "AN-N12",
+          "AN-D02",
+          "AN-D06",
+          "AN-A09"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-06",
+            "start": 600,
+            "stop": 660,
+            "fps": 29.97,
+            "source": "Hy492sTXN0Q"
+          },
+          {
+            "id": "ACT-12",
+            "start": 3147,
+            "stop": 3207,
+            "fps": 29.97,
+            "source": "Hy492sTXN0Q"
+          }
+        ],
+        "application": "シルエットでは両肩・両手・足の間の空間を比較。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-06.json",
+          "artist3_20261223/acting/ACT-12.json"
+        ],
+        "prototype_hypothesis": "シルエットでは両肩・両手・足の間の空間を比較。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A09",
+        "AN-D02",
+        "AN-D06",
+        "AN-N04",
+        "AN-N12"
+      ]
+    },
+    {
+      "id": "VM-PRO-118",
+      "name": "煙の最大面積で衣装を替える",
+      "core_principle": "両手を上げる胸像の下から煙が立つ。906フレームでほぼ全面が白くなり、上へ抜けると赤い衣装と新しい表情に替わる。",
+      "parameters": {
+        "参照": "00:37",
+        "手順": "顔の中心線を共有した前後の絵を用意。煙を下・中央・上の3姿勢で描き、最も隠れた1コマで絵を替える。",
+        "確認": "煙の輪郭の隙間に旧衣装の袖が残らないか、前後2コマずつを確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "顔の中心線を共有した前後の絵を用意。煙を下・中央・上の3姿勢で描き、最も隠れた1コマで絵を替える。",
+        "確認": "煙の輪郭の隙間に旧衣装の袖が残らないか、前後2コマずつを確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "skud4TbiK3E",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 37.75,
+        "frame_sha256_16": "d31d6fc6ef181a80",
+        "mean_luminance_0_255": 242.9,
+        "luma_contrast_stddev": 38.1,
+        "mean_saturation_pct": 3.8,
+        "dominant_hex_top3": [
+          "#FDFDFD",
+          "#A99D9E",
+          "#FEFEFE"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 896,
+        "end_frame_exclusive": 916,
+        "start_sec": 37.3333,
+        "end_sec": 38.1667,
+        "regions_320": {
+          "x40_130": 20.58,
+          "x130_190": 25.76,
+          "x190_280": 17.01
+        },
+        "matched_shot_index": 7,
+        "matched_mmss": "00:37-00:42",
+        "matched_keywords": [
+          "煙で衣装交替"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 37.75,
+        "peak_delta_frame": 906,
+        "peak_abs_luma_delta": 51.81,
+        "near_white_pct": 91.2,
+        "near_white_definition": "frame 906, min(B,G,R)>242 at 320x180"
+      },
+      "source_url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=37s",
+      "credit_scope": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "両手",
+        "煙",
+        "新衣装"
+      ],
+      "luma_delta": [
+        11.96,
+        23.19,
+        15.55,
+        18.77,
+        13.3,
+        13.85,
+        11.3,
+        18.2,
+        24.87,
+        51.81,
+        26.65,
+        50.16,
+        27.48,
+        22.79,
+        12.15,
+        13.75,
+        8.78,
+        15.99,
+        23.23
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 1,
+        "title": "頬で笑いから疑いに変える",
+        "goal": "目の高さ・口角・指の形を一緒に替え、体の弾みは続ける。",
+        "credit": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+        "work": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+        "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=34s",
+        "VM": [
+          "VM-PRO-112",
+          "VM-PRO-118"
+        ],
+        "IL": "IL-014",
+        "study": [
+          "ACT-01",
+          "ACT-07"
+        ],
+        "observed": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。",
+        "second_window": "再登場でも輪から片指まで16f、片指から両指まで9f。主区間は17f、9f。半目を瞬きに数えない。",
+        "watch": "手を寄せる1fを残す。口に手が重なる区間で開閉を推定しない。",
+        "animation_practice_ids": [
+          "AN-A10",
+          "AN-A02",
+          "AN-N08",
+          "AN-N09",
+          "AN-D07"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-01",
+            "start": 818,
+            "stop": 866,
+            "fps": 24.0,
+            "source": "skud4TbiK3E"
+          },
+          {
+            "id": "ACT-07",
+            "start": 2968,
+            "stop": 3016,
+            "fps": 24.0,
+            "source": "skud4TbiK3E"
+          }
+        ],
+        "application": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-01.json",
+          "artist3_20261223/acting/ACT-07.json"
+        ],
+        "prototype_hypothesis": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A02",
+        "AN-A10",
+        "AN-D07",
+        "AN-N08",
+        "AN-N09"
+      ]
+    },
+    {
+      "id": "VM-PRO-119",
+      "name": "二人の足踏みに別々の表情を付ける",
+      "core_principle": "同じ床で左は膝を上げて髪を揺らし、右は傾いて目が丸から細い形へ戻る。白い縁取りで二つの外形が分かれる。",
+      "parameters": {
+        "参照": "00:47",
+        "手順": "両者の接地点を同じ線に置く。左の膝の頂点に対し、右は胴の傾きと目の差分で返す。",
+        "確認": "両者の足場が滑って見えるなら、接地する側の足を一時固定して腰だけを動かす。"
+      },
+      "recommended_craft_params": {
+        "手順": "両者の接地点を同じ線に置く。左の膝の頂点に対し、右は胴の傾きと目の差分で返す。",
+        "確認": "両者の足場が滑って見えるなら、接地する側の足を一時固定して腰だけを動かす。"
+      },
+      "measured_from_video": {
+        "source_video_id": "6fOpyEwu2gY",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 48.20833,
+        "frame_sha256_16": "c330ae98b0639bc2",
+        "mean_luminance_0_255": 193.3,
+        "luma_contrast_stddev": 59.9,
+        "mean_saturation_pct": 23.8,
+        "dominant_hex_top3": [
+          "#F7AFB2",
+          "#F6CCCD",
+          "#9B5260"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1147,
+        "end_frame_exclusive": 1167,
+        "start_sec": 47.7917,
+        "end_sec": 48.625,
+        "regions_320": {
+          "x40_130": 17.98,
+          "x130_190": 16.94,
+          "x190_280": 21.7
+        },
+        "matched_shot_index": 5,
+        "matched_mmss": "00:46-00:57",
+        "matched_keywords": [
+          "赤白スシロー店内へカラー復帰と柳・ボンプのテンポ連打"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 48.20833,
+        "peak_delta_frame": 1148,
+        "peak_abs_luma_delta": 28.52
+      },
+      "source_url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s",
+      "credit_scope": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+      "paired_ap": "VM-AP-004",
+      "motion_stages": [
+        "踏む",
+        "傾く",
+        "目を開く"
+      ],
+      "luma_delta": [
+        28.52,
+        20.68,
+        24.23,
+        18.36,
+        16.27,
+        16.95,
+        10.55,
+        8.88,
+        7.27,
+        8.05,
+        13.28,
+        18.53,
+        26.95,
+        20.07,
+        15.98,
+        12.78,
+        7.4,
+        7.37,
+        6.53
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 2,
+        "title": "二人の返事をずらす",
+        "goal": "相棒の目を主役の姿勢に1f先行させる。",
+        "credit": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+        "work": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+        "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s",
+        "VM": [
+          "VM-PRO-113",
+          "VM-PRO-119"
+        ],
+        "IL": "IL-014",
+        "study": [
+          "ACT-02",
+          "ACT-10"
+        ],
+        "observed": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。",
+        "second_window": "別の寄りではk4–5,14–15,25で閉口を確認。画面端や字幕で隠れた間は保留。口を相棒の目と同じ周期で機械的に動かさない。",
+        "watch": "先行量−1fを4回照合。共同制作で挿絵協力エス氏。画風帰属に使わない。",
+        "animation_practice_ids": [
+          "AN-A07",
+          "AN-N01",
+          "AN-N02",
+          "AN-N06",
+          "AN-A08"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-02",
+            "start": 1146,
+            "stop": 1182,
+            "fps": 24.0,
+            "source": "6fOpyEwu2gY"
+          },
+          {
+            "id": "ACT-10",
+            "start": 1584,
+            "stop": 1632,
+            "fps": 24.0,
+            "source": "6fOpyEwu2gY"
+          }
+        ],
+        "application": "主役と相棒の開始時刻を独立させる。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-02.json",
+          "artist3_20261223/acting/ACT-10.json"
+        ],
+        "prototype_hypothesis": "主役と相棒の開始時刻を独立させる。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A07",
+        "AN-A08",
+        "AN-N01",
+        "AN-N02",
+        "AN-N06"
+      ]
+    },
+    {
+      "id": "VM-PRO-120",
+      "name": "二つの丸窓を縮めて次の印へ渡す",
+      "core_principle": "二人の顔を別々の丸で切り、黒い余白を増やす。円が点になる頃に下方から二色の星が入ってくる。",
+      "parameters": {
+        "参照": "01:06",
+        "手順": "目線ごとに円形の抜き窓を置く。窓の径を先に縮め、最後に左右の点を残したまま新しい図形を中央へ入れる。",
+        "確認": "素材と窓を同率で縮めたときに顔が早く読めなくなる場合、窓と絵の倍率を分離する。"
+      },
+      "recommended_craft_params": {
+        "手順": "目線ごとに円形の抜き窓を置く。窓の径を先に縮め、最後に左右の点を残したまま新しい図形を中央へ入れる。",
+        "確認": "素材と窓を同率で縮めたときに顔が早く読めなくなる場合、窓と絵の倍率を分離する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "19y8YTbvri8",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 66.91667,
+        "frame_sha256_16": "9b0ef50bdc4731ee",
+        "mean_luminance_0_255": 15.7,
+        "luma_contrast_stddev": 49.7,
+        "mean_saturation_pct": 7.7,
+        "dominant_hex_top3": [
+          "#000000",
+          "#86E0F4",
+          "#963157"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1596,
+        "end_frame_exclusive": 1616,
+        "start_sec": 66.5,
+        "end_sec": 67.3333,
+        "regions_320": {
+          "x40_130": 8.49,
+          "x130_190": 1.34,
+          "x190_280": 5.22
+        },
+        "matched_shot_index": 5,
+        "matched_mmss": "01:05-01:18",
+        "matched_keywords": [
+          "漆黒孤立フレームでの「ミク＆テト段階的暗転（笑顔→虚ろ→隈・絶望）」の恐怖"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 66.91667,
+        "peak_delta_frame": 1597,
+        "peak_abs_luma_delta": 14.49
+      },
+      "source_url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=66s",
+      "credit_scope": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "二人",
+        "丸窓",
+        "二つの点"
+      ],
+      "luma_delta": [
+        14.49,
+        13.3,
+        10.77,
+        7.47,
+        4.64,
+        2.84,
+        1.6,
+        1.19,
+        1.4,
+        1.53,
+        1.51,
+        1.57,
+        1.89,
+        2.13,
+        2.28,
+        2.26,
+        2.35,
+        12.99,
+        7.67
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 3,
+        "title": "腕の到達と膝の抜きをずらす",
+        "goal": "手の到達を読ませてから足を抜く。",
+        "credit": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+        "work": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+        "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s",
+        "VM": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "IL": "IL-015",
+        "study": [
+          "ACT-03",
+          "ACT-09"
+        ],
+        "observed": "k0–7は画面右目、31–37は画面左目を閉じる。k23で腕、24で片脚。",
+        "second_window": "k15→16で腕と膝をずらす。23で額脇へ掌を移し、30で両腕上。",
+        "watch": "黄色手袋と桃色袖の異部位比較を廃止。左右手首の同一点が必要。",
+        "animation_practice_ids": [
+          "AN-N01",
+          "AN-N11",
+          "AN-A05",
+          "AN-D03",
+          "AN-D10"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-03",
+            "start": 2760,
+            "stop": 2808,
+            "fps": 24.0,
+            "source": "19y8YTbvri8"
+          },
+          {
+            "id": "ACT-09",
+            "start": 120,
+            "stop": 168,
+            "fps": 24.0,
+            "source": "19y8YTbvri8"
+          }
+        ],
+        "application": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-03.json",
+          "artist3_20261223/acting/ACT-09.json"
+        ],
+        "prototype_hypothesis": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A05",
+        "AN-D03",
+        "AN-D10",
+        "AN-N01",
+        "AN-N11"
+      ]
+    },
+    {
+      "id": "VM-PRO-121",
+      "name": "枠の端で受け渡すパンチ",
+      "core_principle": "右枠の右端から拳が現れ、520フレームで左枠へ飛ぶ。左では腕が既に伸び、残りの時間を姿勢の静止に使う。",
+      "parameters": {
+        "参照": "00:21",
+        "手順": "拳が出る側と伸び切る側の高さをそろえる。中列を描かず、打ち終わりを出始めの3倍ほど保持する。",
+        "確認": "黒地をまたいでも拳の向きが読めるか。着地先の腕を左右反転しない。"
+      },
+      "recommended_craft_params": {
+        "手順": "拳が出る側と伸び切る側の高さをそろえる。中列を描かず、打ち終わりを出始めの3倍ほど保持する。",
+        "確認": "黒地をまたいでも拳の向きが読めるか。着地先の腕を左右反転しない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "kqj7b59D85Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 21.91667,
+        "frame_sha256_16": "436c0f44a7037fba",
+        "mean_luminance_0_255": 68.1,
+        "luma_contrast_stddev": 100.1,
+        "mean_saturation_pct": 8.5,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FED0D6",
+          "#8E6873"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 516,
+        "end_frame_exclusive": 536,
+        "start_sec": 21.5,
+        "end_sec": 22.3333,
+        "regions_320": {
+          "x40_130": 10.12,
+          "x130_190": 0.0,
+          "x190_280": 7.73
+        },
+        "matched_shot_index": 2,
+        "matched_mmss": "00:15-00:28",
+        "matched_keywords": [
+          "3分割パネルによるクレジット提示と間奏リフ"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 21.91667,
+        "peak_delta_frame": 520,
+        "peak_abs_luma_delta": 130.54
+      },
+      "source_url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=21s",
+      "credit_scope": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "雑魚 / 亞北ネル",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "侵入",
+        "端へ跳ぶ",
+        "伸び切る"
+      ],
+      "luma_delta": [
+        0.41,
+        0.49,
+        0.48,
+        130.54,
+        2.75,
+        1.66,
+        2.14,
+        1.55,
+        1.42,
+        1.23,
+        1.03,
+        0.91,
+        0.78,
+        0.6,
+        0.52,
+        0.5,
+        0.32,
+        0.33,
+        0.33
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 4,
+        "title": "袖を止めて髪先を走らせる",
+        "goal": "袖の隙間で片目を見せ、毛先に長い余韻を持たせる。",
+        "credit": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+        "work": "雑魚 / 亞北ネル",
+        "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
+        "VM": [
+          "VM-PRO-115",
+          "VM-PRO-121"
+        ],
+        "IL": "IL-015",
+        "study": [
+          "ACT-04",
+          "ACT-08"
+        ],
+        "observed": "画面左目を閉じ、k9で逆側、19で両目を閉じ、31で両目を開き、袖から指先を出して手を振る。",
+        "second_window": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
+        "watch": "一本指にしない。見えない指の本数や手の表裏は保留。",
+        "animation_practice_ids": [
+          "AN-N06",
+          "AN-A03",
+          "AN-A06",
+          "AN-D05",
+          "AN-A05"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-04",
+            "start": 1419,
+            "stop": 1467,
+            "fps": 24.0,
+            "source": "kqj7b59D85Y"
+          },
+          {
+            "id": "ACT-08",
+            "start": 4368,
+            "stop": 4416,
+            "fps": 24.0,
+            "source": "kqj7b59D85Y"
+          }
+        ],
+        "application": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-04.json",
+          "artist3_20261223/acting/ACT-08.json"
+        ],
+        "prototype_hypothesis": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A03",
+        "AN-A05",
+        "AN-A06",
+        "AN-D05",
+        "AN-N06"
+      ]
+    },
+    {
+      "id": "VM-PRO-122",
+      "name": "群れの中に一人だけ振り向きを通す",
+      "core_principle": "赤い丸目が並ぶ列で、手前の大きな頭の横顔と後ろ髪が入れ替わる。背景の縦縞と遠い小顔は残る。",
+      "parameters": {
+        "参照": "00:42",
+        "手順": "遠景の小顔を横並びの一層にし、手前の一人だけ正面・横・後頭部を作る。耳元の輪を回転方向の目印にする。",
+        "確認": "頭の回転が単なる別人の登場に見えたら、耳元の色と頭頂の高さを前後でそろえる。"
+      },
+      "recommended_craft_params": {
+        "手順": "遠景の小顔を横並びの一層にし、手前の一人だけ正面・横・後頭部を作る。耳元の輪を回転方向の目印にする。",
+        "確認": "頭の回転が単なる別人の登場に見えたら、耳元の色と頭頂の高さを前後でそろえる。"
+      },
+      "measured_from_video": {
+        "source_video_id": "8Z3TbMBfDM0",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 42.84284,
+        "frame_sha256_16": "47cda859f65fba88",
+        "mean_luminance_0_255": 197.7,
+        "luma_contrast_stddev": 50.3,
+        "mean_saturation_pct": 30.0,
+        "dominant_hex_top3": [
+          "#C9EBE8",
+          "#F9FEFC",
+          "#F7EFEC"
+        ],
+        "source_fps": 29.97,
+        "start_frame": 1274,
+        "end_frame_exclusive": 1294,
+        "start_sec": 42.5092,
+        "end_sec": 43.1765,
+        "regions_320": {
+          "x40_130": 5.82,
+          "x130_190": 1.24,
+          "x190_280": 2.39
+        },
+        "matched_shot_index": 4,
+        "matched_mmss": "00:39-00:51",
+        "matched_keywords": [
+          "1番Bメロの行進群像とカプセル帯・巨大骨格の横顔"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 42.84284,
+        "peak_delta_frame": 1289,
+        "peak_abs_luma_delta": 7.76
+      },
+      "source_url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s",
+      "credit_scope": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+      "paired_ap": "VM-AP-004",
+      "motion_stages": [
+        "群れ",
+        "横顔",
+        "後頭部"
+      ],
+      "luma_delta": [
+        2.97,
+        2.93,
+        2.37,
+        1.83,
+        1.71,
+        1.89,
+        1.81,
+        2.17,
+        2.35,
+        3.29,
+        3.98,
+        5.04,
+        6.13,
+        6.93,
+        7.76,
+        7.45,
+        7.55,
+        7.33,
+        6.99
+      ],
+      "domain": "motion_easing_typo",
+      "character_acting": {
+        "scene": 5,
+        "title": "口線を消し、目の位置で飛び出す",
+        "goal": "列の歩行から一人が前へ出る瞬間だけ移動量を大きくする。",
+        "credit": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+        "work": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+        "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s",
+        "VM": [
+          "VM-PRO-116",
+          "VM-PRO-122"
+        ],
+        "IL": "IL-016",
+        "study": [
+          "ACT-05",
+          "ACT-11"
+        ],
+        "observed": "k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
+        "second_window": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。",
+        "watch": "従来の相関0.992と反動の記述は撤回。見切れや字幕は欠測。赤い輪郭や別人物を含む一括抽出禁止。",
+        "animation_practice_ids": [
+          "AN-N07",
+          "AN-N10",
+          "AN-D01",
+          "AN-D04",
+          "AN-A12"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-05",
+            "start": 1260,
+            "stop": 1320,
+            "fps": 29.97,
+            "source": "8Z3TbMBfDM0"
+          },
+          {
+            "id": "ACT-11",
+            "start": 4332,
+            "stop": 4392,
+            "fps": 29.97,
+            "source": "8Z3TbMBfDM0"
+          }
+        ],
+        "application": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-05.json",
+          "artist3_20261223/acting/ACT-11.json"
+        ],
+        "prototype_hypothesis": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A12",
+        "AN-D01",
+        "AN-D04",
+        "AN-N07",
+        "AN-N10"
+      ]
+    },
+    {
+      "id": "VM-PRO-123",
+      "name": "襖を閉め切ってから肖像を開く",
+      "core_principle": "人物のいる和室を襖が覆い、赤い輪が外へ広がる。無地に戻る一瞬を挟み、中央の上下に開く隙間から肖像が現れる。",
+      "parameters": {
+        "参照": "00:24",
+        "手順": "人物を隠す面と肖像を見せる窓を別に作る。閉じた建具を一度残し、取っ手の中点から次の絵を開く。",
+        "確認": "前後の絵が同時に透けると戸の重さが失われる。閉じ切った静止画を抜き出す。"
+      },
+      "recommended_craft_params": {
+        "手順": "人物を隠す面と肖像を見せる窓を別に作る。閉じた建具を一度残し、取っ手の中点から次の絵を開く。",
+        "確認": "前後の絵が同時に透けると戸の重さが失われる。閉じ切った静止画を抜き出す。"
+      },
+      "measured_from_video": {
+        "source_video_id": "Hy492sTXN0Q",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 24.62462,
+        "frame_sha256_16": "83344361cd09095e",
+        "mean_luminance_0_255": 74.8,
+        "luma_contrast_stddev": 59.7,
+        "mean_saturation_pct": 43.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#3F2E0F",
+          "#705E36"
+        ],
+        "source_fps": 29.97,
+        "start_frame": 728,
+        "end_frame_exclusive": 748,
+        "start_sec": 24.291,
+        "end_sec": 24.9583,
+        "regions_320": {
+          "x40_130": 13.01,
+          "x130_190": 16.07,
+          "x190_280": 14.77
+        },
+        "matched_shot_index": 2,
+        "matched_mmss": "00:15-00:29",
+        "matched_keywords": [
+          "鳥頭黒シルエットの怪踊と赤いシャッター眼の肖像"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 24.62462,
+        "peak_delta_frame": 747,
+        "peak_abs_luma_delta": 28.19
+      },
+      "source_url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=24s",
+      "credit_scope": "エジエレキ（edielec）／制作。音楽は二む。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "せっせっせ",
+      "paired_ap": "VM-AP-035",
+      "motion_stages": [
+        "閉じる",
+        "赤い輪",
+        "肖像"
+      ],
+      "luma_delta": [
+        4.08,
+        14.24,
+        17.44,
+        1.49,
+        13.5,
+        0.01,
+        19.7,
+        15.97,
+        7.82,
+        4.59,
+        4.63,
+        0.01,
+        5.08,
+        10.29,
+        22.43,
+        14.27,
+        21.95,
+        0.01,
+        28.19
+      ],
+      "domain": "editing_pacing_sound",
+      "character_acting": {
+        "scene": 6,
+        "title": "黒一色でも読める腕の間隔",
+        "goal": "短い折り返しと長い水平ポーズを交互に入れる。",
+        "credit": "エジエレキ（edielec）／制作。音楽は二む。",
+        "work": "せっせっせ",
+        "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=20s",
+        "VM": [
+          "VM-PRO-117",
+          "VM-PRO-123"
+        ],
+        "IL": "IL-016",
+        "study": [
+          "ACT-06",
+          "ACT-12"
+        ],
+        "observed": "60fで25のポーズ区間。k2で畳み3で胸上、5で手前、6で手首を落とす。10–14の水平は5f。",
+        "second_window": "歩行と色面の変化を別々に読む。頭から色が替わる移行コマもある。",
+        "watch": "外周の一致を全身の一致としない。",
+        "animation_practice_ids": [
+          "AN-N04",
+          "AN-N12",
+          "AN-D02",
+          "AN-D06",
+          "AN-A09"
+        ],
+        "status": "observations_only",
+        "trial": "bridge/library.json",
+        "comparison_allowed": false,
+        "windows": [
+          {
+            "id": "ACT-06",
+            "start": 600,
+            "stop": 660,
+            "fps": 29.97,
+            "source": "Hy492sTXN0Q"
+          },
+          {
+            "id": "ACT-12",
+            "start": 3147,
+            "stop": 3207,
+            "fps": 29.97,
+            "source": "Hy492sTXN0Q"
+          }
+        ],
+        "application": "シルエットでは両肩・両手・足の間の空間を比較。",
+        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "guide": "artist3_20261223/acting/guide.md",
+        "frames": [
+          "artist3_20261223/acting/ACT-06.json",
+          "artist3_20261223/acting/ACT-12.json"
+        ],
+        "prototype_hypothesis": "シルエットでは両肩・両手・足の間の空間を比較。",
+        "runbook": "artist3_20261223/acting/bridge/README.md"
+      },
+      "animation_practice_ids": [
+        "AN-A09",
+        "AN-D02",
+        "AN-D06",
+        "AN-N04",
+        "AN-N12"
+      ]
     }
   ],
   "anti_patterns": [
@@ -1969,6 +4600,96 @@
       "title": "スマホ実機・無音再生（ミュート視聴）の未検証",
       "symptom": "SNSフィードの無音自動再生でテロップもフックも伝わらず素通りされる。",
       "fix": "無音状態でも冒頭3秒と要点テロップだけで内容が100%伝わることを実機サイズで確認する。"
+    },
+    {
+      "id": "VM-AP-061",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "空間・文脈から遊離した主役の貼り付け配置（接地・必然性の不在）",
+      "symptom": "背景空間や楽曲の文脈と無関係に、バラバラの静止画や素材を脈絡なく並べて拡縮・移動しているだけに見え、主役がそこに存在する必然性が感じられない。",
+      "fix": "主役（人物・キャラ・商品等）は背景空間との物理的・物語的接点（接地・共通パース・光源/影の一致・連続した振る舞い）を設計したうえで配置し、脈絡のない静止画の貼り付け移動だけで済ませない。"
+    },
+    {
+      "id": "VM-AP-062",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "小振幅・高周波の往復振動による不自然な物理表現",
+      "symptom": "浮遊・風揺れ・無重力などを表現しようとして小刻みな往復サイン波を与え、狙った物理現象ではなく「ただプルプル震えている」チープな動きになる。",
+      "fix": "安易なその場往復振動を避け、対象の質量・重力・慣性・発生源（どこから生まれどこへ流れるか）に沿った大きな移動軌道と自然な回転・緩急で物理挙動を設計する。"
+    },
+    {
+      "id": "VM-AP-063",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "実音声と未照合の文字・演出タイミング配置",
+      "symptom": "仮テキストや機械的な等間隔タイミングだけで歌詞・字幕・演出を配置し、実際の歌唱や発話の内容・開始位置とズレて強い違和感を生む。",
+      "fix": "歌唱・ナレーション・SEに連動する文字や演出は、必ず実音声の波形・発音タイミングを実測したうえで、実際の内容および発音開始位置と精密に同期させる。"
+    },
+    {
+      "id": "VM-AP-064",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "楽曲のリズム構造を無視した機械的均等編集（グルーヴ喪失）",
+      "symptom": "楽曲が持つアクセントやうねり（裏拍・溜め・ブレイク等）を無視して機械的な均等尺・均一な動きで組み、音のノリと映像が分離してしまう。",
+      "fix": "実音源のリズム構造（強拍・弱拍・裏拍・ブレイク）を解析し、音の手前の予備動作（タメ）→アクセントでの着地/切替→余韻という身体的な緩急でカット割りとモーションを設計する。"
+    },
+    {
+      "id": "VM-AP-065",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "画風・表情・書体・描画端の事前検証不足によるAI臭・破綻混入",
+      "symptom": "汎用生成のテンプレ顔や画一的な表情、事務用フォントの流用、文字化け（豆腐文字）、不要な枠線や画面端の歪み破綻が残ったまま本制作へ進んでしまう。",
+      "fix": "案件に合う画風（画風特徴と表情バリエーションを分離）とプロ書体を事前に少量比較・グリフ確認し、FX境界やレンズ歪み端を含めて書き出し前に実物検品する。"
+    },
+    {
+      "id": "VM-AP-066",
+      "category": "pipeline_qc",
+      "severity": "P1",
+      "title": "切り抜き素材の辺見切れ・焼き込み落ち影の浮遊放置",
+      "symptom": "切り抜き素材の四辺に指先・靴先・小物がぶつかって途切れたまま画面内側へ配置される、または足元の落ち影が素材へ焼き込まれたまま空中で一緒に浮遊する。",
+      "fix": "切り抜き素材は四辺境界の非透明画素を機械検査して見切れを排除し、床の落ち影は素材本体から分離して空間の接地面側（独立レイヤー）で描画する。"
+    },
+    {
+      "id": "VM-AP-067",
+      "category": "pipeline_qc",
+      "severity": "P1",
+      "title": "時刻表示・音連動のフレーム参照基準不整合（時計逆行・前景背景ズレ）",
+      "symptom": "画面上のタイムコードやカウンターで秒とフレームの繰上がりがズレて逆行する、または背景と前景が別々の時刻基準で音解析データを参照し連動が崩れる。",
+      "fix": "タイムコード表示・モーション・音連動の参照先はすべて単一の通算フレーム番号から一括算出し、単調増加および前景・背景の参照時刻一致を機械検証する。"
+    },
+    {
+      "id": "VM-AP-068",
+      "category": "pipeline_qc",
+      "severity": "P1",
+      "title": "編集データと完成動画の仕様乖離・未キー化・無保存終了リスク",
+      "symptom": "付属の編集スクリプトと完成動画の配置・カット内容が食い違う、3Dシーンに編集可能なキーフレーム（Action）が残っていない、またはスクリプトが未保存プロジェクトを無確認で閉じる。",
+      "fix": "編集データ（AE/Blender/XML等）は完成動画と同一仕様に完全同期させ、動きは編集可能なキーフレームとして保存し、自動化スクリプトには既存プロジェクトの無保存破棄を防ぐ安全ガードを入れる。"
+    },
+    {
+      "id": "VM-AP-069",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "主役の顔・目への文字重なり＆セーフエリア逸脱・ID誤引用",
+      "symptom": "テロップや装飾帯が人物の目元に被る、必須ラベルがタイトルセーフ外へはみ出す、また検収・制作レポートで図鑑IDの実内容を確認せず誤引用する。",
+      "fix": "主役の顔・目領域と文字配置を分離（必要時は主役の背面へ配置）して全重要情報を安全域内へ収め、引用する図鑑・NGのIDは正本JSONの実定義と照合してから記載する。"
+    },
+    {
+      "id": "VM-AP-070",
+      "title": "周期・条件発動の手続き的オーバーレイ未検品（顔パーツ二重化・発動フレーム見逃し）",
+      "category": "キャラクター演出・検品ゲート",
+      "severity": "P1",
+      "symptom": "瞬き・口パク・フラッシュ・切替FXなど特定フレームでのみ発動する手続き的描画が、顔や画面上で位置ズレ・二重化破綻を起こしているが、通常カット代表静止画の抽出タイミングとズレて検品をすり抜ける。",
+      "root_cause": "髪や輪郭を含む概算バウンディングボックスから目・口位置を推測して幾何図形を上書きし、かつ『発動中の実フレーム』を1枚も検品シートに含めなかったこと。",
+      "fix": "①顔パーツへの推測座標による幾何図形上書きを禁止し、専用差分レイヤーまたは実ピクセルマスクで制御する。②周期・条件発動する演出は、必ず『発動フレーム本体＋前後1f』を自動抽出して目視検品シートに含める。"
+    },
+    {
+      "id": "VM-AP-071",
+      "title": "透過切り抜き素材の内部欠損・背景貫通（同系色グローバル抜き＆灰白チェッカー盤盲点）",
+      "category": "合成・素材品質・検品ゲート",
+      "severity": "P1",
+      "symptom": "キャラクターや前景素材の衣服・肌の内部が誤って透明化され、背景の棚・文字・光が被写体の胴体や腕を貫通して見えてしまう。",
+      "root_cause": "被写体のハイライトや影色（白服の水色影など）と色相が近い背景に対してグローバル色距離で内部領域まで透過処理を行い、さらに灰白チェッカー盤上でのみ目視確認したため白服の透過穴を影と誤認したこと。",
+      "fix": "①背景抜きは外周フラッドフィルを基本とし、被写体色と被らない高対比背景（または専用マット抽出モデル）を使う。②透過素材の検品では四辺チェックに加え、必ず『高彩度マゼンタ(#FF00FF)背景合成の目視』と『閉輪郭内部の透過穴(interior_hole_px)自動検出』を実施する。"
     }
   ]
 }

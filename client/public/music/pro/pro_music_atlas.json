@@ -1,14 +1,14 @@
 {
   "schema_version": "11.0",
   "updated_at": "2026-12-23",
-  "project": "プロ水準音楽図鑑 v4.0【100技法達成】（基礎20 / プロ100 / アンチパターン60 / 3段階AI読込プロトコル）",
+  "project": "プロ水準音楽図鑑（基礎20 / プロ172 / アンチパターン95）",
   "copyright_policy": {
     "external_audio_in_repo": false,
     "preview_audio_must_be_100pct_local": true,
     "personal_names_count": 0
   },
   "ai_reading_protocol": {
-    "rule": "全100技法・全60アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（目的別ドメインから2〜5技法を選択）→ Stage 3（必要時のみローカル音源/レシピ詳細）の3段階で適用する。",
+    "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（目的別ドメインから2〜5技法を選択）→ Stage 3（必要時のみローカル音源/レシピ詳細）の3段階で適用する。",
     "stage_1_mandatory": {
       "foundation_ids": [
         "MU-BASE-001",
@@ -134,8 +134,8 @@
       "instruction": "制作フェーズ（作曲/編曲/リズム/音色/ミックス）に応じて1〜2ドメインを選び、2〜5技法だけを選択適用する。",
       "routes": {
         "arrangement_structure": {
-          "label": "構成・展開・ブレイク（20技法）",
-          "count": 34,
+          "label": "構成・展開・ブレイク（36技法）",
+          "count": 36,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -170,7 +170,9 @@
             "MU-PRO-151",
             "MU-PRO-152",
             "MU-PRO-161",
-            "MU-PRO-162"
+            "MU-PRO-162",
+            "MU-PRO-202",
+            "MU-PRO-203"
           ]
         },
         "melody_harmony": {
@@ -214,8 +216,8 @@
           ]
         },
         "rhythm_groove_bass": {
-          "label": "リズム・グルーヴ・ベース（20技法）",
-          "count": 34,
+          "label": "リズム・グルーヴ・ベース（35技法）",
+          "count": 35,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -250,7 +252,8 @@
             "MU-PRO-155",
             "MU-PRO-156",
             "MU-PRO-165",
-            "MU-PRO-166"
+            "MU-PRO-166",
+            "MU-PRO-201"
           ]
         },
         "sound_design_synth": {
@@ -342,7 +345,7 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 170,
+    "pro_recipes_count": 173,
     "anti_patterns_count": 95,
     "anti_pattern_categories": {
       "ai_slop": 36,
@@ -3657,6 +3660,135 @@
       "recommended_craft_params": {
         "space": "sub depth + chrome air"
       }
+    },
+    {
+      "id": "MU-PRO-202",
+      "name": "密な二声を単独の一言で切る",
+      "core_principle": "掛け合いの連打を引き、単独の台詞で観客が返事できる空白をつくる。",
+      "parameters": {
+        "参照": "02:03",
+        "試作": "02:03付近を参照。伴奏と合いの手を別に止め、声の余韻が消える前に次の高音を入れる。",
+        "確認": "映像を外しても音の主役が交替したと分かるか。"
+      },
+      "recommended_craft_params": {
+        "試作": "02:03付近を参照。伴奏と合いの手を別に止め、声の余韻が消える前に次の高音を入れる。",
+        "確認": "映像を外しても音の主役が交替したと分かるか。"
+      },
+      "measured_from_video": {
+        "duration_sec": 251.26,
+        "measured_bpm": 152.0,
+        "integrated_lufs": -7.3,
+        "lra_lu": 4.5,
+        "true_peak_dbtp": 2.3,
+        "crest_factor_db": 12.08,
+        "sub_to_mid_db": 0.73,
+        "spectral_centroid_hz": 3171.26,
+        "measured_dynamic_range_db": 9.53,
+        "measured_breather_pct": 14.63,
+        "bpm_method": "librosa global estimate, mono 22050 Hz",
+        "source_video_id": "SNM7Rl8F1QU",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "mp4 / AAC",
+        "method": "配信音声全尺。音量はEBU R128。モノラル22.05kHzでBPM候補、RMS上位95・10百分位差（-60dB超）、有音中央値-6dB未満の窓率、20–100Hz対250–2000Hzを算出。"
+      },
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=123s",
+      "credit_scope": "楽曲の構成と演奏を聴取した事例。アニメーターへの作曲・編曲の帰属なし。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "AP-001",
+      "domain": "arrangement_structure",
+      "music_stages": [
+        "二声",
+        "一言",
+        "応答"
+      ]
+    },
+    {
+      "id": "MU-PRO-201",
+      "name": "声の応酬を足音に引き継ぐ",
+      "core_principle": "語りの交替を先に聞かせ、歌から器楽に移るときに硬い足音へ主役を渡す。",
+      "parameters": {
+        "参照": "01:04〜01:09",
+        "試作": "台詞のアクセントを別トラックの短い打音へ移し、管の長音との隙間を聴く。",
+        "確認": "映像を外しても音の主役が交替したと分かるか。",
+        "適用範囲": "64秒は前振り。68〜69秒付近で硬い連打へ移る聴取上の目安。正確な発音時刻と音源の種類は未実測。"
+      },
+      "recommended_craft_params": {
+        "試作": "台詞のアクセントを別トラックの短い打音へ移し、管の長音との隙間を聴く。",
+        "確認": "映像を外しても音の主役が交替したと分かるか。"
+      },
+      "measured_from_video": {
+        "duration_sec": 155.06,
+        "measured_bpm": 99.38,
+        "integrated_lufs": -17.5,
+        "lra_lu": 6.4,
+        "true_peak_dbtp": -1.0,
+        "crest_factor_db": 19.96,
+        "sub_to_mid_db": -14.88,
+        "spectral_centroid_hz": 1920.65,
+        "measured_dynamic_range_db": 14.16,
+        "measured_breather_pct": 19.91,
+        "bpm_method": "librosa global estimate, mono 22050 Hz",
+        "source_video_id": "byAfC5yW_hw",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "mp4 / AAC",
+        "method": "配信音声全尺。音量はEBU R128。モノラル22.05kHzでBPM候補、RMS上位95・10百分位差（-60dB超）、有音中央値-6dB未満の窓率、20–100Hz対250–2000Hzを算出。"
+      },
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=64s",
+      "credit_scope": "楽曲の構成と演奏を聴取した事例。アニメーターへの作曲・編曲の帰属なし。",
+      "study": "odyk-gagame-20261223",
+      "paired_ap": "AP-001",
+      "domain": "rhythm_groove_bass",
+      "music_stages": [
+        "語り",
+        "合唱",
+        "足音"
+      ]
+    },
+    {
+      "id": "MU-PRO-203",
+      "name": "合唱と返答で同じ句を再提示する",
+      "core_principle": "終盤は明るく重なった声と、輪郭のはっきりした一人の声が交互に前へ出る。",
+      "parameters": {
+        "参照": "02:01",
+        "手順": "合唱と返答を別トラックで作る。合唱の語尾で一人の声の帯域を空け、最後だけ返答を長く伸ばす。",
+        "確認": "画面を閉じても、聞き手が返答を入れる位置を予測できるか。"
+      },
+      "recommended_craft_params": {
+        "手順": "合唱と返答を別トラックで作る。合唱の語尾で一人の声の帯域を空け、最後だけ返答を長く伸ばす。",
+        "確認": "画面を閉じても、聞き手が返答を入れる位置を予測できるか。"
+      },
+      "measured_from_video": {
+        "duration_sec": 154.23,
+        "measured_bpm": 112.35,
+        "integrated_lufs": -14.7,
+        "lra_lu": 4.1,
+        "true_peak_dbtp": -0.4,
+        "crest_factor_db": 16.95,
+        "sub_to_mid_db": -4.18,
+        "spectral_centroid_hz": 2338.82,
+        "measured_dynamic_range_db": 7.46,
+        "measured_breather_pct": 3.48,
+        "bpm_method": "librosa global estimate, mono 22050 Hz",
+        "source_video_id": "skud4TbiK3E",
+        "measurement_status": "measured_real_youtube_audio",
+        "method": "全尺EBU R128、22.05kHzモノラルのlibrosa推定。音声の分離・個別トラックの音量は未実測。",
+        "listening_range_sec": [
+          121,
+          144
+        ],
+        "matched_shot_index": 16
+      },
+      "source_url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=121s",
+      "credit_scope": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+      "paired_ap": "AP-006",
+      "music_stages": [
+        "合唱",
+        "返答",
+        "伸ばす"
+      ],
+      "domain": "arrangement_structure"
     }
   ],
   "anti_patterns": [

@@ -3,9 +3,9 @@
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
-  "updated_at": "2026-12-23T16:18:00+09:00",
+  "updated_at": "2026-12-24T00:58:35+09:00",
   "status": "experimental_v4_multidomain_live",
-  "note": "v17.0【Batch 8 映像380作品横断統合・商業CM/ブランド映画/モーションロゴ50本実測反映】: 基礎26＋プロ180技法（DT-PRO-101〜180に実測/推奨厳格分離）＋アンチパターン206件＋実測225事例。",
+  "note": "v17.0【Batch 8 映像380作品横断統合・商業CM/ブランド映画/モーションロゴ50本実測反映】: 基礎26＋プロ180技法（DT-PRO-101〜180に実測/推奨厳格分離）＋アンチパターン206件＋実測225事例。。追加研究 2026-12-23 作品内の文字と人物配置2件を加え、182技法・227事例。",
   "ai_reading_protocol": {
     "rule": "全レシピ・全アンチパターンを並列一括読み込みしない。必ず Stage 1（根本基礎）→ Stage 2（目的別ルーティングで2〜5技法を選択）→ Stage 3（必要時のみ実測事例参照）の3段階で段階ロードすること。",
     "stage_1_mandatory_foundation": {
@@ -245,7 +245,9 @@
             "DT-PRO-137",
             "DT-PRO-148",
             "DT-PRO-152",
-            "DT-PRO-169"
+            "DT-PRO-169",
+            "DT-PRO-201",
+            "DT-PRO-203"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -255,7 +257,8 @@
             "DAP-105",
             "DAP-106",
             "DAP-107",
-            "DAP-108"
+            "DAP-108",
+            "DAP-035"
           ]
         },
         "poster_graphic": {
@@ -308,7 +311,9 @@
             "DT-PRO-166",
             "DT-PRO-170",
             "DT-PRO-172",
-            "DT-PRO-179"
+            "DT-PRO-179",
+            "DT-PRO-202",
+            "DT-PRO-204"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -332,7 +337,8 @@
             "DAP-118",
             "DAP-119",
             "DAP-120",
-            "DAP-121"
+            "DAP-121",
+            "DAP-035"
           ]
         },
         "packaging_brand": {
@@ -6458,6 +6464,345 @@
         "bg": "dark crimson/black",
         "material": "liquid chrome"
       }
+    },
+    {
+      "id": "DT-PRO-201",
+      "name": "表情を残す斜めの割り込み帯",
+      "core_principle": "口元を隠す帯が目線を残し、次の列が顔を覆うことで中断を伝える。",
+      "parameters": {
+        "参照": "02:31",
+        "手順": "一枚目の上辺を目の下に置き、次の列で初めて目を覆う。",
+        "確認": "最初から全画面を覆うと何を遮ったか伝わらない。",
+        "適用範囲": "帯の下側の列と顔を覆う列を分ける。f3636では意図した遮蔽を許容し、次の人物が現れてから読める領域を再評価する。"
+      },
+      "recommended_craft_params": {
+        "手順": "一枚目の上辺を目の下に置き、次の列で初めて目を覆う。",
+        "確認": "最初から全画面を覆うと何を遮ったか伝わらない。"
+      },
+      "measured_from_video": {
+        "source_video_id": "M65e5t4XWTc",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 151.5,
+        "frame_sha256_16": "aab91d0ee0c6f674",
+        "mean_luminance_0_255": 178.2,
+        "luma_contrast_stddev": 60.0,
+        "mean_saturation_pct": 36.6,
+        "dominant_hex_top3": [
+          "#AF69F4",
+          "#F9F4F3",
+          "#9638F3"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 3624,
+        "end_frame_exclusive": 3644,
+        "start_sec": 151.0,
+        "end_sec": 151.8333,
+        "matched_shot_index": 10,
+        "matched_mmss": "02:31-02:49",
+        "scope": "videoScenes",
+        "screening_sec": 151.5,
+        "representative_frame": 3636,
+        "source_sha256": "bd1765b2882da700666a0f253fb047107272a98dbeeb5bd6e8ae3e1a6902f6ce",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=M65e5t4XWTc&t=151s",
+      "credit_scope": "ががめ／イラスト。ふにゃ／映像。カジデザイン／タイトルロゴ。帯の動きは作品の編集事例。",
+      "study": "odyk-gagame-20261223",
+      "paired_anti_pattern": "DAP-035",
+      "motion_stages": [
+        "口元",
+        "一列",
+        "増殖"
+      ],
+      "luma_delta": [
+        2.42,
+        2.43,
+        2.42,
+        2.4,
+        2.46,
+        4.31,
+        2.39,
+        9.01,
+        15.99,
+        21.25,
+        29.47,
+        29.95,
+        29.33,
+        26.5,
+        28.06,
+        27.2,
+        26.14,
+        23.97,
+        26.06
+      ],
+      "category": "banner",
+      "evidence_cases": [
+        "PRO-VID-OG-9"
+      ],
+      "transferable_domains": [
+        "banner",
+        "slide_deck"
+      ],
+      "score_lift_hypothesis": "未実測"
+    },
+    {
+      "id": "DT-PRO-202",
+      "name": "袖が横切る文字を読ませる",
+      "core_principle": "f1442〜1449では上げた手と袖が左側の大きな文字に重なる。顔は中央に残り、f1452以降で右側の文字が広がる。",
+      "parameters": {
+        "参照": "01:00",
+        "手順": "文字の前を通る腕と背面の文字を別層にし、顔と文字を識別する線は残す。最大形の前後で文字単体を読める時間を取る。",
+        "確認": "縮小して腕の先と字形を別々に追う。交差の有無より、重なりの前後で語と動作を読めるか確認する。",
+        "適用範囲": "腕幅は動作範囲。最長語が収まる横幅は別に確保し、375pxと320px表示で文字の欠けと指先の接触を確認する。"
+      },
+      "recommended_craft_params": {
+        "手順": "文字の前を通る腕と背面の文字を別層にし、顔と文字を識別する線は残す。最大形の前後で文字単体を読める時間を取る。",
+        "確認": "縮小して腕の先と字形を別々に追う。交差の有無より、重なりの前後で語と動作を読めるか確認する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "J5tRnYiHifE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 60.518792,
+        "frame_sha256_16": "d13bcc72ab439b4e",
+        "mean_luminance_0_255": 155.9,
+        "luma_contrast_stddev": 56.3,
+        "mean_saturation_pct": 50.0,
+        "dominant_hex_top3": [
+          "#507FA3",
+          "#EDC8B0",
+          "#EFF1ED"
+        ],
+        "source_fps": 23.976,
+        "start_frame": 1439,
+        "end_frame_exclusive": 1459,
+        "start_sec": 60.0184,
+        "end_sec": 60.8525,
+        "matched_shot_index": 6,
+        "matched_mmss": "00:52-01:04",
+        "scope": "videoScenes",
+        "screening_sec": 60.51885,
+        "representative_frame": 1451,
+        "source_sha256": "94a9561de3413dc99e62a24ba5b9fff3b236f7f55c1e8fa568c045edb2f0c853",
+        "resize": "ffmpeg scale=640:360"
+      },
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=60s",
+      "credit_scope": "ががめ／アニメーター。振付はSACO MAKITA、リリック・ロゴはZUMA、モーションデザインは朝倉すぐる。",
+      "study": "odyk-gagame-20261223",
+      "paired_anti_pattern": "DAP-035",
+      "motion_stages": [
+        "腕を開く",
+        "文字と交差",
+        "右へ渡す"
+      ],
+      "luma_delta": [
+        13.54,
+        4.8,
+        15.17,
+        3.74,
+        10.06,
+        15.16,
+        15.02,
+        1.86,
+        12.59,
+        1.26,
+        10.59,
+        9.56,
+        13.87,
+        0.79,
+        24.53,
+        0.69,
+        15.02,
+        6.48,
+        12.12
+      ],
+      "category": "poster_graphic",
+      "evidence_cases": [
+        "PRO-VID-OG-11"
+      ],
+      "transferable_domains": [
+        "poster_graphic",
+        "slide_deck"
+      ],
+      "score_lift_hypothesis": "未実測",
+      "animation_practice_ids": [
+        "AN-A10",
+        "AN-A05",
+        "AN-D12"
+      ]
+    },
+    {
+      "id": "DT-PRO-203",
+      "name": "寄りの余白に文字を組み直す",
+      "core_principle": "横一列の文を、寄りでは右側の短い二段組へ替える。",
+      "parameters": {
+        "参照": "00:41",
+        "手順": "顔の傾きに合わせて左右の空きを比較する。広い側に一語ずつまとめ、下段の角は空けておく。",
+        "確認": "最小表示で目、語頭、リアクションの順に読めるか。"
+      },
+      "recommended_craft_params": {
+        "手順": "顔の傾きに合わせて左右の空きを比較する。広い側に一語ずつまとめ、下段の角は空けておく。",
+        "確認": "最小表示で目、語頭、リアクションの順に読めるか。"
+      },
+      "measured_from_video": {
+        "source_video_id": "skud4TbiK3E",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 42.41667,
+        "frame_sha256_16": "a0176072f802eb14",
+        "mean_luminance_0_255": 148.8,
+        "luma_contrast_stddev": 79.6,
+        "mean_saturation_pct": 40.8,
+        "dominant_hex_top3": [
+          "#26116D",
+          "#F9B1BD",
+          "#B460A0"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1006,
+        "end_frame_exclusive": 1026,
+        "start_sec": 41.9167,
+        "end_sec": 42.75,
+        "regions_320": {
+          "x40_130": 23.96,
+          "x130_190": 23.44,
+          "x190_280": 22.59
+        },
+        "matched_shot_index": 8,
+        "matched_mmss": "00:42-00:45",
+        "matched_keywords": [
+          "寄りと割り込み"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 42.41667,
+        "peak_delta_frame": 1011,
+        "peak_abs_luma_delta": 82.68
+      },
+      "source_url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=41s",
+      "credit_scope": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+      "paired_anti_pattern": "DAP-014",
+      "motion_stages": [
+        "全身",
+        "寄り",
+        "返事"
+      ],
+      "luma_delta": [
+        6.63,
+        12.47,
+        9.93,
+        9.74,
+        82.68,
+        45.03,
+        27.07,
+        21.12,
+        15.23,
+        19.79,
+        17.81,
+        21.1,
+        12.49,
+        20.08,
+        21.43,
+        23.93,
+        15.66,
+        16.46,
+        13.08
+      ],
+      "category": "banner",
+      "evidence_cases": [
+        "PRO-VID-FCE-1"
+      ],
+      "transferable_domains": [
+        "banner",
+        "slide_deck"
+      ],
+      "score_lift_hypothesis": "未実測"
+    },
+    {
+      "id": "DT-PRO-204",
+      "name": "三列のうち一列だけを点灯する",
+      "core_principle": "二列を黒にして、等幅の残り一列を主役の舞台にする。",
+      "parameters": {
+        "参照": "00:59",
+        "手順": "三つの縦枠を用意し、全身と見出しを一列に収める。別案では同じ枠を隣に入れ替える。",
+        "確認": "空白を装飾で埋めても主役の位置が読みやすくなるかを比較する。"
+      },
+      "recommended_craft_params": {
+        "手順": "三つの縦枠を用意し、全身と見出しを一列に収める。別案では同じ枠を隣に入れ替える。",
+        "確認": "空白を装飾で埋めても主役の位置が読みやすくなるかを比較する。"
+      },
+      "measured_from_video": {
+        "source_video_id": "kqj7b59D85Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 59.58333,
+        "frame_sha256_16": "7d8dc6698ac99449",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 9.2,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FDCEDA",
+          "#9A707D"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1418,
+        "end_frame_exclusive": 1438,
+        "start_sec": 59.0833,
+        "end_sec": 59.9167,
+        "regions_320": {
+          "x40_130": 10.72,
+          "x130_190": 22.82,
+          "x190_280": 3.7
+        },
+        "matched_shot_index": 5,
+        "matched_mmss": "00:57-01:11",
+        "matched_keywords": [
+          "1番サビのダンスとパネル増殖リズム編集"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 59.58333,
+        "peak_delta_frame": 1419,
+        "peak_abs_luma_delta": 135.12
+      },
+      "source_url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
+      "credit_scope": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+      "study": "faruco-channel-edielec-20261223",
+      "source_title": "雑魚 / 亞北ネル",
+      "paired_anti_pattern": "DAP-015",
+      "motion_stages": [
+        "左列",
+        "中央",
+        "開く"
+      ],
+      "luma_delta": [
+        135.12,
+        3.1,
+        1.71,
+        0.81,
+        0.52,
+        1.02,
+        1.54,
+        3.03,
+        4.61,
+        5.83,
+        5.69,
+        4.34,
+        2.83,
+        1.92,
+        1.13,
+        1.11,
+        1.86,
+        2.92,
+        5.4
+      ],
+      "category": "poster_graphic",
+      "evidence_cases": [
+        "PRO-VID-FCE-4"
+      ],
+      "transferable_domains": [
+        "poster_graphic",
+        "slide_deck"
+      ],
+      "score_lift_hypothesis": "未実測"
     }
   ],
   "ai_anti_patterns": [
@@ -19072,6 +19417,198 @@
         "color_light_surface": "主要3色 #080508 / #2C171F / #3A2E39（彩度 43.6%）の統制設計",
         "micro_craft_details": "映像該当シーン [00:38-00:50] 超高層ビル谷底落下×流体クローム羽ばたき90秒SFアニメOP（8シーン）",
         "why_ai_fails_to_reproduce": "AIは実光の減衰・純白9割余白・製品固有グリッド・一点高彩度引き算を崩して過剰装飾に走りがちである。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-OG-9",
+      "title": "【original MV】偉大なる悪魔は実は大天使パトラちゃん様なのだ！【周防パトラ】",
+      "url": "https://www.youtube.com/watch?v=M65e5t4XWTc&t=151s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "banner",
+      "png_sha256_16": "aab91d0ee0c6f674",
+      "extracted_recipe_ids": [
+        "DT-PRO-201"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "M65e5t4XWTc",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 151.5,
+        "frame_sha256_16": "aab91d0ee0c6f674",
+        "mean_luminance_0_255": 178.2,
+        "luma_contrast_stddev": 60.0,
+        "mean_saturation_pct": 36.6,
+        "dominant_hex_top3": [
+          "#AF69F4",
+          "#F9F4F3",
+          "#9638F3"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 3624,
+        "end_frame_exclusive": 3644,
+        "start_sec": 151.0,
+        "end_sec": 151.8333,
+        "matched_shot_index": 10,
+        "matched_mmss": "02:31-02:49",
+        "scope": "videoScenes",
+        "screening_sec": 151.5,
+        "thumb_size": "640x360"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "口元を隠す帯が目線を残し、次の列が顔を覆うことで中断を伝える。",
+        "typography_architecture": "一枚目の上辺を目の下に置き、次の列で初めて目を覆う。",
+        "grid_and_tension": "目を閉じた顔に右下から紫の帯が進入し、帯の列が顔を覆う。",
+        "color_light_surface": "抽出色 #AF69F4, #F9F4F3, #9638F3",
+        "micro_craft_details": "最初から全画面を覆うと何を遮ったか伝わらない。",
+        "why_ai_fails_to_reproduce": "口を通る一列を先に入れ、目を残す。早口に合わせて列を増やし、表情を隠し切ったところで次の姿勢を見せる。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-OG-11",
+      "title": "【Official MV】私は、わたしの事が好き。(Short ver.) – HoneyWorks / かぐや(cv.夏吉ゆうこ) from 超かぐや姫！",
+      "url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=60s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "cbb547dc0e2eb62d",
+      "extracted_recipe_ids": [
+        "DT-PRO-202"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "J5tRnYiHifE",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 60.51885,
+        "frame_sha256_16": "cbb547dc0e2eb62d",
+        "mean_luminance_0_255": 154.7,
+        "luma_contrast_stddev": 55.7,
+        "mean_saturation_pct": 50.9,
+        "dominant_hex_top3": [
+          "#4D7BA6",
+          "#ECC5AC",
+          "#EFF1EE"
+        ],
+        "source_fps": 23.976,
+        "start_frame": 1439,
+        "end_frame_exclusive": 1459,
+        "start_sec": 60.0184,
+        "end_sec": 60.8525,
+        "matched_shot_index": 6,
+        "matched_mmss": "00:52-01:04",
+        "scope": "videoScenes",
+        "screening_sec": 60.51885,
+        "thumb_size": "640x360"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "顔を中心に置くときも、手が伸びる最大範囲を含めて組版する。",
+        "typography_architecture": "一番横に広い姿勢に左右の字を合わせ、余白を次の姿勢でも維持する。",
+        "grid_and_tension": "左右に開いた腕が下がり、中央に立つ人物の外側で大きな文字が交替する。",
+        "color_light_surface": "抽出色 #4D7BA6, #ECC5AC, #EFF1EE",
+        "micro_craft_details": "顔と手を黒塗りにしても字の縁と接する場合は、文字の出を遅らせる。",
+        "why_ai_fails_to_reproduce": "肩から手先までの最大幅を下描きし、文字の置き場を左右に作る。手が引いた側に次の一語を出す。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-FCE-1",
+      "title": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+      "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=41s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "banner",
+      "png_sha256_16": "a0176072f802eb14",
+      "extracted_recipe_ids": [
+        "DT-PRO-203"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "skud4TbiK3E",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 42.41667,
+        "frame_sha256_16": "a0176072f802eb14",
+        "mean_luminance_0_255": 148.8,
+        "luma_contrast_stddev": 79.6,
+        "mean_saturation_pct": 40.8,
+        "dominant_hex_top3": [
+          "#26116D",
+          "#F9B1BD",
+          "#B460A0"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1006,
+        "end_frame_exclusive": 1026,
+        "start_sec": 41.9167,
+        "end_sec": 42.75,
+        "regions_320": {
+          "x40_130": 23.96,
+          "x130_190": 23.44,
+          "x190_280": 22.59
+        },
+        "matched_shot_index": 8,
+        "matched_mmss": "00:42-00:45",
+        "matched_keywords": [
+          "寄りと割り込み"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 42.41667,
+        "peak_delta_frame": 1011,
+        "peak_abs_luma_delta": 82.68,
+        "thumb_size": "640x360"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "横一列の文を、寄りでは右側の短い二段組へ替える。",
+        "typography_architecture": "顔の傾きに合わせて左右の空きを比較する。広い側に一語ずつまとめ、下段の角は空けておく。",
+        "grid_and_tension": "全身と横書きから左の胸像と右の青い文字へ切る。画面差の最大は1011コマ目。右下の小さな顔はその後に現れる。",
+        "color_light_surface": "代表色 #26116D, #F9B1BD, #B460A0",
+        "micro_craft_details": "最小表示で目、語頭、リアクションの順に読めるか。",
+        "why_ai_fails_to_reproduce": "主役を左に寄せ、右の文字を読める状態で一度保つ。下端の顔は別の親レイヤーにし、寄りから6〜9コマ後に縁を越えさせる。"
+      }
+    },
+    {
+      "case_id": "PRO-VID-FCE-4",
+      "title": "雑魚 / 亞北ネル",
+      "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
+      "source_gallery": "iketeru-eizou",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "7d8dc6698ac99449",
+      "extracted_recipe_ids": [
+        "DT-PRO-204"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "kqj7b59D85Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "extracted_at_sec": 59.58333,
+        "frame_sha256_16": "7d8dc6698ac99449",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 9.2,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FDCEDA",
+          "#9A707D"
+        ],
+        "source_fps": 24.0,
+        "start_frame": 1418,
+        "end_frame_exclusive": 1438,
+        "start_sec": 59.0833,
+        "end_sec": 59.9167,
+        "regions_320": {
+          "x40_130": 10.72,
+          "x130_190": 22.82,
+          "x190_280": 3.7
+        },
+        "matched_shot_index": 5,
+        "matched_mmss": "00:57-01:11",
+        "matched_keywords": [
+          "1番サビのダンスとパネル増殖リズム編集"
+        ],
+        "scope": "videoScenes temporal index; visual claim verified separately",
+        "screening_sec": 59.58333,
+        "peak_delta_frame": 1419,
+        "peak_abs_luma_delta": 135.12,
+        "thumb_size": "640x360"
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "二列を黒にして、等幅の残り一列を主役の舞台にする。",
+        "typography_architecture": "三つの縦枠を用意し、全身と見出しを一列に収める。別案では同じ枠を隣に入れ替える。",
+        "grid_and_tension": "1418フレームの左列から1419の中央列へ、黒地の上で縦枠ごと跳ぶ。着地後に手が頬の前から左右へ開く。",
+        "color_light_surface": "代表色 #000000, #FDCEDA, #9A707D",
+        "micro_craft_details": "空白を装飾で埋めても主役の位置が読みやすくなるかを比較する。",
+        "why_ai_fails_to_reproduce": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。"
       }
     }
   ],
