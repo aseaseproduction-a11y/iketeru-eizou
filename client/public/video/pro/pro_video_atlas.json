@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0",
   "updated_at": "2026-12-25",
-  "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン78）",
+  "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン83）",
   "ai_reading_protocol": {
     "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
     "stage_1_mandatory": {
@@ -275,22 +275,53 @@
     "animation_practice": {
       "source": "animation_practice/lessons.json",
       "guide": "animation_practice/guide.md",
-      "usage": "人物の動きが主題の時に症状から候補を絞る。例外を確認し、先に直す一箇所を選ぶ。観察と応用仮説を分離し、変更前後を二巡検証。原作の手順や作者の意図を推定で埋めない。 各技法のanimation_practice_idsは応用先。出典は各項目のreferenceからevidenceを参照。"
+      "usage": "人物の動きが主題の時に症状から候補を絞る。例外を確認し、先に直す一箇所を選ぶ。観察と応用仮説を分離し、変更前後を二巡検証。原作の手順や作者の意図を推定で埋めない。 各技法のanimation_practice_idsは応用先。出典は各項目のreferenceからevidenceを参照。",
+      "benchmark_examples": {
+        "file": "artist3_20261223/acting/techniques.json",
+        "lookup": "artist3_reference.consultations → motion または timing。人物演技はVMの見出しと独立。",
+        "by_need": {
+          "頬を指す瞬間に表情を変える": [
+            "ACT-01",
+            "VM-AP-078"
+          ],
+          "返事を別の部位に渡す": [
+            "ACT-02",
+            "VM-AP-079"
+          ],
+          "腕を先に見せ、同じ導入から決めを変える": [
+            "ACT-03",
+            "VM-AP-077"
+          ],
+          "瞼を切り替える場面と、表情を保つ場面を選ぶ": [
+            "ACT-04",
+            "VM-AP-080"
+          ],
+          "口線を省き、上下の拍と寄りで反応を伝える": [
+            "ACT-05",
+            "VM-AP-081"
+          ],
+          "指先と胴の隙間で、黒い腕を読ませる": [
+            "ACT-06",
+            "VM-AP-082"
+          ]
+        }
+      }
     }
   },
   "stats": {
     "foundation_count": 20,
     "pro_recipes_count": 130,
-    "anti_patterns_count": 78,
+    "anti_patterns_count": 83,
     "anti_pattern_categories": {
       "pipeline_qc": 16,
       "ai_slop": 24,
       "amateur_ng": 29,
       "キャラクター演出・検品ゲート": 8,
-      "合成・素材品質・検品ゲート": 1
+      "合成・素材品質・検品ゲート": 1,
+      "人物演技・作画": 5
     },
     "domains_count": 5,
-    "total_anti_patterns": 78
+    "total_anti_patterns": 83
   },
   "foundation_rules": [
     {
@@ -2439,7 +2470,9 @@
       "parameters": {
         "参照": "00:41",
         "手順": "主役を左に寄せ、右の文字を読める状態で一度保つ。下端の顔は別の親レイヤーにし、寄りから6〜9コマ後に縁を越えさせる。",
-        "確認": "小顔が先に読まれたら登場を遅らせる。目と文字の端を接触させない。"
+        "確認": "小顔が先に読まれたら登場を遅らせる。目と文字の端を接触させない。",
+        "人物演技の注意": "VM-AP-078　手の位置だけを変えて同じ指形を滑らせる。手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。",
+        "人物演技の応用例（観察範囲は別記）": "先に輪・片側・両側の3枚で意味が変わるか見る。片側の瞬間に表情を切り替え、もう片方の手を追わせる。交差と上への移動は別に描く。"
       },
       "recommended_craft_params": {
         "手順": "主役を左に寄せ、右の文字を読める状態で一度保つ。下端の顔は別の親レイヤーにし、寄りから6〜9コマ後に縁を越えさせる。",
@@ -2527,8 +2560,8 @@
           "ACT-07"
         ],
         "observed": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。",
-        "second_window": "再登場でも輪から片指まで16f、片指から両指まで9f。主区間は17f、9f。半目を瞬きに数えない。",
-        "watch": "手を寄せる1fを残す。口に手が重なる区間で開閉を推定しない。",
+        "second_window": "F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。",
+        "watch": "交差と持ち上げを分ける。口が隠れた間の開閉は保留。",
         "animation_practice_ids": [
           "AN-A10",
           "AN-A02",
@@ -2556,14 +2589,119 @@
           }
         ],
         "application": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-01.json",
           "artist3_20261223/acting/ACT-07.json"
         ],
         "prototype_hypothesis": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-01",
+          "title": "頬を指す瞬間に表情を変える",
+          "when": "アップで好意から疑いへ転じる。台詞がなくても切り替わる瞬間を示したい。",
+          "artist": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+          "work": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+          "sources": [
+            {
+              "id": "ACT-01",
+              "source": "skud4TbiK3E",
+              "start": 818,
+              "stop_exclusive": 866,
+              "fps": 24.0,
+              "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+              "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=34s"
+            },
+            {
+              "id": "ACT-07",
+              "source": "skud4TbiK3E",
+              "start": 2968,
+              "stop_exclusive": 3016,
+              "fps": 24.0,
+              "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+              "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=123s"
+            }
+          ],
+          "observation": "F820で両手の輪、837で片指・半目・への字、846で両指、854で交差、855で口元へ。F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。",
+          "proposed_parts": "左右の掌と指の形、目の上縁、口角、頬の色。手と顔の前後関係を独立させる。",
+          "application": "先に輪・片側・両側の3枚で意味が変わるか見る。片側の瞬間に表情を切り替え、もう片方の手を追わせる。交差と上への移動は別に描く。",
+          "exception": "同時に顔を囲う決めポーズなら左右差は不要。隠れた口の形は原作から確定できない。 反応が遅れて届く場面では指と表情をずらす。",
+          "check": "口元を隠しても片指の時点で気分が変わって見えるか。輪の内側が縮小でも抜けるか。 手だけ、顔だけを隠し、指す対象と気分のどちらが失われるか比較。",
+          "VM": [
+            "VM-PRO-112",
+            "VM-PRO-118"
+          ],
+          "IL": "IL-014",
+          "AN": [
+            "AN-A10",
+            "AN-A02",
+            "AN-N08",
+            "AN-N09",
+            "AN-D07"
+          ],
+          "avoid_id": "VM-AP-078",
+          "risk": "手の位置だけを変えて同じ指形を滑らせる",
+          "why": "指の間の穴や指先の向きが変わらず、何を指したのか読めない。",
+          "correction": "手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-014"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-01",
+              "observation": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。"
+            },
+            {
+              "id": "ACT-07",
+              "observation": "F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "指の向きが視線を頬へ戻し、目と口の小さな変化を強調する。",
+          "invariant": "片手で意味を変えてから、反対の手で強める。",
+          "variant": "指の本数、道具、頬以外の指示先、頭身。",
+          "pivot_and_redraw": "手首を支点に輪から指差しへ描き替える。顔より手前に指を重ね、交差で左右の指の上下を決め直す。口を隠す段は別にする。",
+          "timing_transfer": "輪から片指の間を長く、反対の手の追いを短く。2例の17対9は目安。先に読ませたいのは最初の指と表情。",
+          "search_terms": [
+            "ためらい",
+            "ためらう",
+            "手紙",
+            "返事",
+            "指",
+            "手が棒に見える",
+            "指が固い",
+            "セリフなし"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-01",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-07",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A02",
@@ -2571,7 +2709,49 @@
         "AN-D07",
         "AN-N08",
         "AN-N09"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-01/text",
+        "title": "片側の文字を退かせ、顔に視線を戻す",
+        "source_ids": [
+          "ACT-01",
+          "ACT-07"
+        ],
+        "observation": "F836→837、F2997→2998で左の大字が退き、右の字の間が開く。同時に片指・半目・への字へ。F846とF3007で両指が揃う。",
+        "effect_hypothesis": "読む場所を減らすと指先に戻りやすい。",
+        "invariant": "表情の転換を新しい長文の読み始めと競わせない。",
+        "application": "広告なら見出しの片列を消し、商品の指示点を開ける。左右や文字量は変えてよい。",
+        "risk": "顔の前に新しい語を一斉に出す。",
+        "exception": "全文を読ませる字幕は消さず、位置を分ける。",
+        "check": "無音で文字だけを追った後に、最初の片指を拾えるか。",
+        "search_terms": [
+          "歌詞が邪魔",
+          "歌詞",
+          "指先",
+          "ダンスMV",
+          "文字を読み始めると",
+          "演技を見失う",
+          "大きく表示"
+        ],
+        "links": [
+          "DT-PRO-001",
+          "DT-PRO-203",
+          "DAP-001",
+          "DAP-014"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-01",
+            "frame": 837,
+            "beat_delta_ms": 68
+          },
+          {
+            "window": "ACT-07",
+            "frame": 2998,
+            "beat_delta_ms": 63
+          }
+        ]
+      }
     },
     {
       "id": "VM-PRO-113",
@@ -2580,7 +2760,9 @@
       "parameters": {
         "参照": "01:07",
         "手順": "顔の上下が落ち着くまで下段を空ける。食卓と客をまとめた列を右から送り、後半だけ列の高さを上げる。",
-        "確認": "目を読む前に列が横切ると驚きの理由が消える。列を一時的に隠して表情を確認する。"
+        "確認": "目を読む前に列が横切ると驚きの理由が消える。列を一時的に隠して表情を確認する。",
+        "人物演技の注意": "VM-AP-079　二人の全パーツを同じ周期の複製で動かす。役割のある一対の変化だけを前後させ、足場と休止を共有する。",
+        "人物演技の応用例（観察範囲は別記）": "同じ拍の上で、どちらが合図を送り、何で返すかを決める。相棒の目を合図、主役の傾きを返事にした案と逆の案を比較する。"
       },
       "recommended_craft_params": {
         "手順": "顔の上下が落ち着くまで下段を空ける。食卓と客をまとめた列を右から送り、後半だけ列の高さを上げる。",
@@ -2662,13 +2844,13 @@
           "VM-PRO-113",
           "VM-PRO-119"
         ],
-        "IL": "IL-014",
+        "IL": null,
         "study": [
           "ACT-02",
           "ACT-10"
         ],
         "observed": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。",
-        "second_window": "別の寄りではk4–5,14–15,25で閉口を確認。画面端や字幕で隠れた間は保留。口を相棒の目と同じ周期で機械的に動かさない。",
+        "second_window": "寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。",
         "watch": "先行量−1fを4回照合。共同制作で挿絵協力エス氏。画風帰属に使わない。",
         "animation_practice_ids": [
           "AN-A07",
@@ -2697,14 +2879,118 @@
           }
         ],
         "application": "主役と相棒の開始時刻を独立させる。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-02.json",
           "artist3_20261223/acting/ACT-10.json"
         ],
         "prototype_hypothesis": "主役と相棒の開始時刻を独立させる。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-02",
+          "title": "返事を別の部位に渡す",
+          "when": "二人の掛け合いで、同じ拍を共有しながら別々に反応させたい。",
+          "artist": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+          "work": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+          "sources": [
+            {
+              "id": "ACT-02",
+              "source": "6fOpyEwu2gY",
+              "start": 1146,
+              "stop_exclusive": 1182,
+              "fps": 24.0,
+              "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+              "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s"
+            },
+            {
+              "id": "ACT-10",
+              "source": "6fOpyEwu2gY",
+              "start": 1584,
+              "stop_exclusive": 1632,
+              "fps": 24.0,
+              "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+              "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=66s"
+            }
+          ],
+          "observation": "F1149/1159/1169/1179に相棒の目の形、各1f後に主役の両目を結ぶ線の傾きの符号が替わる。寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。",
+          "proposed_parts": "主役の傾き、相棒の目、口の開閉、接地影。",
+          "application": "同じ拍の上で、どちらが合図を送り、何で返すかを決める。相棒の目を合図、主役の傾きを返事にした案と逆の案を比較する。",
+          "exception": "原作の先行は24fpsで約42ms。全パーツに1fずつ付けない。ユニゾンを狙う場面では揃える。",
+          "check": "片方ずつ隠し、どちらを見ても合図の場所が読めるか。口パクの周期は別に決める。",
+          "VM": [
+            "VM-PRO-113",
+            "VM-PRO-119"
+          ],
+          "IL": null,
+          "AN": [
+            "AN-A07",
+            "AN-N01",
+            "AN-N02",
+            "AN-N06",
+            "AN-A08"
+          ],
+          "avoid_id": "VM-AP-079",
+          "risk": "二人の全パーツを同じ周期の複製で動かす",
+          "why": "合図と反応の役割が消え、反復しても会話に見えない。",
+          "correction": "役割のある一対の変化だけを前後させ、足場と休止を共有する。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [],
+          "source_observations": [
+            {
+              "id": "ACT-02",
+              "observation": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。"
+            },
+            {
+              "id": "ACT-10",
+              "observation": "寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "no_direct_style",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "小さい目の変化と大きい姿勢変化が交互に目に入り、二人の応答に見えやすい。",
+          "invariant": "片方が送った合図を別の人物の別の部位で受ける。",
+          "variant": "先行役、目を耳や小物へ、頭の傾きを肩へ。",
+          "pivot_and_redraw": "相棒の上下瞼を眼球より前に置き、丸目と細目を差し替える。主役は首の付け根で傾け、三つ編みが肩を跨ぐ絵で前後を確認。",
+          "timing_transfer": "目の変化の間隔10に対し傾きの遅れ1。合図が一巡する前に応答を始める。口の開閉は別に設計。",
+          "search_terms": [
+            "掛け合い",
+            "二人",
+            "合図",
+            "返事",
+            "足踏み",
+            "同時すぎる"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-02",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-10",
+            "type": "overlap",
+            "intersection_half_open": [
+              1618,
+              1632
+            ]
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A07",
@@ -2717,11 +3003,13 @@
     {
       "id": "VM-PRO-114",
       "name": "同じ二枠で片方だけ振付を進める",
-      "core_principle": "左右の空と中央の星を保ち、左は腕を下げたまま揺れる。右は片脚立ちから腕を伸ばし、両足へ着地する。",
+      "core_principle": "左枠は腕を下げた姿を保つ。右枠はF2768で口の前に手袋を出し、F2776で脚を伸ばし、F2783で片腕を上げ、F2784で片脚を曲げる。接地は画角外。",
       "parameters": {
         "参照": "01:55",
         "手順": "左右の腰の上下を共通化してから腕と脚を別管理する。片側の大きな姿勢だけを3枚差し替え、もう一方は視線を残す。",
-        "確認": "左右の輪郭だけを並べたときに、能動側と受け側を判別できるか確認する。"
+        "確認": "左右の輪郭だけを並べたときに、能動側と受け側を判別できるか確認する。",
+        "人物演技の注意": "VM-AP-077（別作品からの類推）　手と脚の決めを毎回一枚に詰め込む。到達と支持変更を別の絵で試し、次の長めの間で姿勢を読ませる。",
+        "人物演技の応用例（観察範囲は別記）": "腕の方向を先に出し、脚の形を追わせる。額脇で片目を残し、次の決めで上方に広げるか、両掌で笑顔を囲むかを選ぶ。"
       },
       "recommended_craft_params": {
         "手順": "左右の腰の上下を共通化してから腕と脚を別管理する。片側の大きな姿勢だけを3枚差し替え、もう一方は視線を残す。",
@@ -2766,9 +3054,9 @@
       "source_title": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
       "paired_ap": "VM-AP-004",
       "motion_stages": [
-        "直立",
-        "片脚",
-        "着地"
+        "口元に手袋",
+        "脚を伸ばす",
+        "片腕上から片脚へ"
       ],
       "luma_delta": [
         10.36,
@@ -2808,8 +3096,8 @@
           "ACT-03",
           "ACT-09"
         ],
-        "observed": "k0–7は画面右目、31–37は画面左目を閉じる。k23で腕、24で片脚。",
-        "second_window": "k15→16で腕と膝をずらす。23で額脇へ掌を移し、30で両腕上。",
+        "observed": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。",
+        "second_window": "右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
         "watch": "黄色手袋と桃色袖の異部位比較を廃止。左右手首の同一点が必要。",
         "animation_practice_ids": [
           "AN-N01",
@@ -2838,14 +3126,123 @@
           }
         ],
         "application": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-03.json",
           "artist3_20261223/acting/ACT-09.json"
         ],
         "prototype_hypothesis": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-03",
+          "title": "腕を先に見せ、同じ導入から決めを変える",
+          "when": "全身の速い踊りで、顔・掌・支持脚を同時に見せたい。",
+          "artist": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+          "work": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+          "sources": [
+            {
+              "id": "ACT-03",
+              "source": "19y8YTbvri8",
+              "start": 2760,
+              "stop_exclusive": 2808,
+              "fps": 24.0,
+              "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+              "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s"
+            },
+            {
+              "id": "ACT-09",
+              "source": "19y8YTbvri8",
+              "start": 120,
+              "stop_exclusive": 168,
+              "fps": 24.0,
+              "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+              "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=5s"
+            }
+          ],
+          "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+          "proposed_parts": "左右の掌、袖、胸郭、骨盤、左右の支持点、後ろ髪。",
+          "application": "腕の方向を先に出し、脚の形を追わせる。額脇で片目を残し、次の決めで上方に広げるか、両掌で笑顔を囲むかを選ぶ。",
+          "exception": "作画間隔はこの振付の値。接地の力や関節角はこの観察から断定しない。",
+          "check": "手袋と袖を別々に追う。シルエットでどちらの足が残るか、目元の表情が隠れないかを見る。",
+          "VM": [
+            "VM-PRO-114",
+            "VM-PRO-120"
+          ],
+          "IL": "IL-015",
+          "AN": [
+            "AN-N01",
+            "AN-N11",
+            "AN-A05",
+            "AN-D03",
+            "AN-D10"
+          ],
+          "avoid_id": "VM-AP-077",
+          "risk": "手と脚の決めを毎回一枚に詰め込む",
+          "why": "同じ瞬間に輪郭が複数箇所で反転し、注目する順序がなくなる。",
+          "correction": "到達と支持変更を別の絵で試し、次の長めの間で姿勢を読ませる。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-015"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-03",
+              "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。"
+            },
+            {
+              "id": "ACT-09",
+              "observation": "右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "shared_analogy",
+            "parts": "production_proposal",
+            "effect": "hypothesis",
+            "analogy_origin": "VM-PRO-129"
+          },
+          "effect_hypothesis": "導入を覚えた観客は最後の手の位置と表情の違いに気づきやすい。",
+          "invariant": "腕で方向を示し、脚が追い、目の脇に一度集める。",
+          "variant": "腕を広げる方向、最後の表情、左右の役割。",
+          "pivot_and_redraw": "肩と骨盤を別支点にする。曲げ脚が軸脚の前を横切る絵で腿と靴を描き替える。前腕が顔前を通る絵と額の脇で止まる絵で掌を交換する。",
+          "timing_transfer": "腕から脚の間は次の保持より短い。F2783から1・7・7f、F135から1・7・8f。手を読ませてから身体全体を開く。",
+          "search_terms": [
+            "ダンス",
+            "振付",
+            "反復",
+            "マンネリ",
+            "支持脚",
+            "片脚",
+            "決め"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "shared_analogy",
+          "parts": "production_proposal",
+          "effect": "hypothesis",
+          "analogy_origin": "VM-PRO-129"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-03",
+            "type": "overlap",
+            "intersection_half_open": [
+              2765,
+              2785
+            ]
+          },
+          {
+            "id": "ACT-09",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A05",
@@ -2853,7 +3250,45 @@
         "AN-D10",
         "AN-N01",
         "AN-N11"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-03/repeat",
+        "title": "同じ入りから結末を分ける",
+        "source_ids": [
+          "ACT-03",
+          "ACT-09"
+        ],
+        "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+        "effect_hypothesis": "既視感が最後の違いを見る準備になる。",
+        "invariant": "初めの順序を共有し、終点の外形に差を作る。",
+        "application": "反復タイトルは同じ順で集め、最後だけ上へ放つか中央に畳む。",
+        "risk": "全回を複製する、または導入から全部変える。",
+        "exception": "ループの継ぎ目を隠すときは終点を合わせる。",
+        "check": "終点を隠せば同系統、終点だけなら異なる役割と読めるか。",
+        "search_terms": [
+          "反復",
+          "ダンスMV",
+          "振付",
+          "マンネリ",
+          "変化"
+        ],
+        "links": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-03",
+            "frame": 2798,
+            "beat_delta_ms": -120
+          },
+          {
+            "window": "ACT-09",
+            "frame": 151,
+            "beat_delta_ms": -140
+          }
+        ]
+      }
     },
     {
       "id": "VM-PRO-115",
@@ -2862,7 +3297,9 @@
       "parameters": {
         "参照": "00:59",
         "手順": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。",
-        "確認": "境界に半透明の二人が出ていないか前後のコマを重ねずに確認する。"
+        "確認": "境界に半透明の二人が出ていないか前後のコマを重ねずに確認する。",
+        "人物演技の注意": "VM-AP-080　一定間隔の瞬きで意図した半目と左右差を上書きする。感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。",
+        "人物演技の応用例（観察範囲は別記）": "状態が変わる絵にだけ左右別の指示を置く。無表情を保つ段では顔を固定して枠や隣の反復像に変化を渡す。"
       },
       "recommended_craft_params": {
         "手順": "画面を三等分し、列の表示をホールドキー（中間を補間しないキー）で切り替える。着地先では手と髪に別の動きを残す。",
@@ -2935,8 +3372,8 @@
       "domain": "editing_pacing_sound",
       "character_acting": {
         "scene": 4,
-        "title": "袖を止めて髪先を走らせる",
-        "goal": "袖の隙間で片目を見せ、毛先に長い余韻を持たせる。",
+        "title": "袖口と瞼の切替を枠の移動と分ける",
+        "goal": "瞼の左右と袖口の開きを読ませ、枠を移した後も人物を見失わせない。",
         "credit": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
         "work": "雑魚 / 亞北ネル",
         "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
@@ -2949,7 +3386,7 @@
           "ACT-04",
           "ACT-08"
         ],
-        "observed": "画面左目を閉じ、k9で逆側、19で両目を閉じ、31で両目を開き、袖から指先を出して手を振る。",
+        "observed": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。",
         "second_window": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
         "watch": "一本指にしない。見えない指の本数や手の表裏は保留。",
         "animation_practice_ids": [
@@ -2979,14 +3416,122 @@
           }
         ],
         "application": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-04.json",
           "artist3_20261223/acting/ACT-08.json"
         ],
         "prototype_hypothesis": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-04",
+          "title": "瞼を切り替える場面と、表情を保つ場面を選ぶ",
+          "when": "ウインクから手振りへ移る、または同じ顔を反復させたい。",
+          "artist": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+          "work": "雑魚 / 亞北ネル",
+          "sources": [
+            {
+              "id": "ACT-04",
+              "source": "kqj7b59D85Y",
+              "start": 1419,
+              "stop_exclusive": 1467,
+              "fps": 24.0,
+              "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+              "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s"
+            },
+            {
+              "id": "ACT-08",
+              "source": "kqj7b59D85Y",
+              "start": 4368,
+              "stop_exclusive": 4416,
+              "fps": 24.0,
+              "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+              "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=182s"
+            }
+          ],
+          "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
+          "proposed_parts": "左右の上瞼・下瞼、虹彩、眉、袖口、指先、髪の根元と先。",
+          "application": "状態が変わる絵にだけ左右別の指示を置く。無表情を保つ段では顔を固定して枠や隣の反復像に変化を渡す。",
+          "exception": "半目は瞬きの途中とは限らない。口が袖に隠れたときは閉口と数えない。",
+          "check": "顔だけの一覧で左右と感情が分かるか。全身で見たとき、手の出現が表情の変化を補うか。",
+          "VM": [
+            "VM-PRO-115",
+            "VM-PRO-121"
+          ],
+          "IL": "IL-015",
+          "AN": [
+            "AN-N06",
+            "AN-A03",
+            "AN-A06",
+            "AN-D05",
+            "AN-A05"
+          ],
+          "avoid_id": "VM-AP-080",
+          "risk": "一定間隔の瞬きで意図した半目と左右差を上書きする",
+          "why": "持続する表情と通過する表情が同じ制御になっている。",
+          "correction": "感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-015"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-04",
+              "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。"
+            },
+            {
+              "id": "ACT-08",
+              "observation": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "片目の左右差が変化の印になり、形を保つ顔は周囲の動きを比較する基準になる。",
+          "invariant": "片目、両閉、半目を別の状態として扱う。",
+          "variant": "ウインクの側、顔を保つ時間、変化を受け持つ袖や枠。",
+          "pivot_and_redraw": "目尻側を基準に上瞼を虹彩の前で切り替える。袖が口を覆う絵では顔より前、指が袖口から出る絵では袖の手前に指先を描き足す。",
+          "timing_transfer": "交替間隔は9・10・12f。別例は顔の形を48f維持。次の意味が来るまで顔を保ち、自動瞬きを割り込ませない。",
+          "search_terms": [
+            "半目",
+            "瞬き",
+            "閉眼",
+            "ためらい",
+            "指",
+            "ためらう",
+            "沈黙",
+            "目をそらす"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-04",
+            "type": "overlap",
+            "intersection_half_open": [
+              1419,
+              1438
+            ]
+          },
+          {
+            "id": "ACT-08",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A03",
@@ -2994,7 +3539,50 @@
         "AN-A06",
         "AN-D05",
         "AN-N06"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-04/panel",
+        "title": "枠を飛ばし、到着後の持ち物を見せる",
+        "source_ids": [
+          "VM-PRO-121",
+          "ACT-04"
+        ],
+        "observation": "観察窓のF516–519は右枠に鞄を持つ人物。F520で左枠に切り替わり、F535までの範囲で腕の先に長方形の物が見える。スマートフォンのように見えるが用途は未確定。 別区間のF1458→1459は中央から右へ全身ごと移る。",
+        "effect_hypothesis": "黒地に残す一窓が次に読む場所を限定する。",
+        "invariant": "枠の交換は短く、交換後は持ち物の輪郭が読めるまで保つ。",
+        "application": "商品名と製品の二窓を交替。観察窓内の4対16は前後を切った値で、保持比の規定には使わない。",
+        "risk": "黒帯を横断する架空の軌道を足す。",
+        "exception": "連続する物体追跡が必須なら途中の位置を見せる。",
+        "check": "切替直後に人物、道具、文字が重なっていないか。",
+        "search_terms": [
+          "画面分割",
+          "歌詞が邪魔",
+          "指先",
+          "縦枠",
+          "スマートフォン",
+          "黒余白"
+        ],
+        "links": [
+          "DT-PRO-132",
+          "DT-PRO-204",
+          "DAP-158",
+          "DAP-015"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-04",
+            "frame": 1459,
+            "beat_delta_ms": -184
+          }
+        ],
+        "extra_window": {
+          "source": "kqj7b59D85Y",
+          "source_sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+          "start": 516,
+          "stop_exclusive": 536,
+          "fps": 24
+        }
+      }
     },
     {
       "id": "VM-PRO-116",
@@ -3003,7 +3591,9 @@
       "parameters": {
         "参照": "01:56",
         "手順": "球の中心と直径をガイドで固定。外周は短い歯と数本の長い歯を分け、長い歯だけをアクセントで更新する。",
-        "確認": "球ごと等倍で拡縮すると外周の勢いが弱くなる。縮小して円の輪郭が追えるかを見る。"
+        "確認": "球ごと等倍で拡縮すると外周の勢いが弱くなる。縮小して円の輪郭が追えるかを見る。",
+        "人物演技の注意": "VM-AP-081　欠測を補間して反動や口の芝居を作家の規則にする。両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。",
+        "人物演技の応用例（観察範囲は別記）": "遠景は群れの上下の位相差に演技を持たせる。近景で初めて目や手の情報を増やす。"
       },
       "recommended_craft_params": {
         "手順": "球の中心と直径をガイドで固定。外周は短い歯と数本の長い歯を分け、長い歯だけをアクセントで更新する。",
@@ -3090,7 +3680,7 @@
           "ACT-05",
           "ACT-11"
         ],
-        "observed": "k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
+        "observed": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
         "second_window": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。",
         "watch": "従来の相関0.992と反動の記述は撤回。見切れや字幕は欠測。赤い輪郭や別人物を含む一括抽出禁止。",
         "animation_practice_ids": [
@@ -3120,14 +3710,121 @@
           }
         ],
         "application": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-05.json",
           "artist3_20261223/acting/ACT-11.json"
         ],
         "prototype_hypothesis": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-05",
+          "title": "口線を省き、上下の拍と寄りで反応を伝える",
+          "when": "単純な顔の群像から一人に注目を移したい。",
+          "artist": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+          "work": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+          "sources": [
+            {
+              "id": "ACT-05",
+              "source": "8Z3TbMBfDM0",
+              "start": 1260,
+              "stop_exclusive": 1320,
+              "fps": 29.97,
+              "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+              "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s"
+            },
+            {
+              "id": "ACT-11",
+              "source": "8Z3TbMBfDM0",
+              "start": 4332,
+              "stop_exclusive": 4392,
+              "fps": 29.97,
+              "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+              "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=144s"
+            }
+          ],
+          "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。F1301–1304の赤い両眼の中点Yは187.49→168.45→155.01→145.55付近。F1299–1300は欠測。別区間の中央はF4334/4346/4358で高く、6f後に低い。F4369で目の寄りに切り替わる。",
+          "proposed_parts": "前列と後列、顔の白地、左右の赤い目、寄りの別原画。",
+          "application": "遠景は群れの上下の位相差に演技を持たせる。近景で初めて目や手の情報を増やす。",
+          "exception": "寄りでは造形語彙が変わる。全ての顔から口を消す指示にはしない。",
+          "check": "顔を小さくしても先に浮く人物を選べるか。画面移動を顔自身の反動と取り違えていないか。",
+          "VM": [
+            "VM-PRO-116",
+            "VM-PRO-122"
+          ],
+          "IL": "IL-016",
+          "AN": [
+            "AN-N07",
+            "AN-N10",
+            "AN-D01",
+            "AN-D04",
+            "AN-A12"
+          ],
+          "avoid_id": "VM-AP-081",
+          "risk": "欠測を補間して反動や口の芝居を作家の規則にする",
+          "why": "字幕・見切れ・別人物の赤い輪郭を同じ目と誤認する。",
+          "correction": "両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-016"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-05",
+              "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。"
+            },
+            {
+              "id": "ACT-11",
+              "observation": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "顔の情報を絞ると、群れから外れる高さや前後差が目につく。",
+          "invariant": "群像の周期を見せ、主役の位置または画角を一つ変える。",
+          "variant": "人数、浮く方向、顔の記号、寄りで増やす情報。",
+          "pivot_and_redraw": "列ごとに足元を基準に上下を分け、前景の頭が列を遮る絵から前景を独立。極端な寄りで目の輪郭とハイライトを新しく描く。",
+          "timing_transfer": "F4334から高低差を6fごとに反転し12fで戻る。寄りは別カット。欠測区間から加減速を決めない。",
+          "search_terms": [
+            "縮小",
+            "見分け",
+            "見分けにくい",
+            "群像",
+            "同じ制服",
+            "主役を見失う",
+            "スマートフォン",
+            "小さい顔"
+          ],
+          "observation_limit": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
+          "turn_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-05",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-11",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A12",
@@ -3144,7 +3841,9 @@
       "parameters": {
         "参照": "00:57",
         "手順": "襖の合わせ目に放射の中心を置く。背景、放射、印を別にし、背景の濃度を戻しても印の位置は変えない。",
-        "確認": "切替前後を小さく往復表示し、中央の印を探し直すなら中心位置を修正する。"
+        "確認": "切替前後を小さく往復表示し、中央の印を探し直すなら中心位置を修正する。",
+        "人物演技の注意": "VM-AP-082　輪郭が重なったまま指の内側だけを描き込む。手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。",
+        "人物演技の応用例（観察範囲は別記）": "上段を残したまま下段との間に背景が抜ける原画を作る。指を開く絵と腕を長く伸ばす絵を分け、縮小した黒一色で比較。"
       },
       "recommended_craft_params": {
         "手順": "襖の合わせ目に放射の中心を置く。背景、放射、印を別にし、背景の濃度を戻しても印の位置は変えない。",
@@ -3226,13 +3925,13 @@
           "VM-PRO-117",
           "VM-PRO-123"
         ],
-        "IL": "IL-016",
+        "IL": null,
         "study": [
           "ACT-06",
           "ACT-12"
         ],
-        "observed": "60fで25のポーズ区間。k2で畳み3で胸上、5で手前、6で手首を落とす。10–14の水平は5f。",
-        "second_window": "歩行と色面の変化を別々に読む。頭から色が替わる移行コマもある。",
+        "observed": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。",
+        "second_window": "頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。",
         "watch": "外周の一致を全身の一致としない。",
         "animation_practice_ids": [
           "AN-N04",
@@ -3261,14 +3960,115 @@
           }
         ],
         "application": "シルエットでは両肩・両手・足の間の空間を比較。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-06.json",
           "artist3_20261223/acting/ACT-12.json"
         ],
         "prototype_hypothesis": "シルエットでは両肩・両手・足の間の空間を比較。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-06",
+          "title": "指先と胴の隙間で、黒い腕を読ませる",
+          "when": "内側の線や表情を使えない影絵・逆光・小さな人物。",
+          "artist": "エジエレキ（edielec）／制作。音楽は二む。",
+          "work": "せっせっせ",
+          "sources": [
+            {
+              "id": "ACT-06",
+              "source": "Hy492sTXN0Q",
+              "start": 600,
+              "stop_exclusive": 660,
+              "fps": 29.97,
+              "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+              "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=20s"
+            },
+            {
+              "id": "ACT-12",
+              "source": "Hy492sTXN0Q",
+              "start": 3147,
+              "stop_exclusive": 3207,
+              "fps": 29.97,
+              "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+              "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=105s"
+            }
+          ],
+          "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。",
+          "proposed_parts": "頭の明部、腕の外形、手首、指の隙間、胴、背景、色の境界。",
+          "application": "上段を残したまま下段との間に背景が抜ける原画を作る。指を開く絵と腕を長く伸ばす絵を分け、縮小した黒一色で比較。",
+          "exception": "実写・加工・作画の工程は特定できない。外形から骨格や影の内側を推定しない。",
+          "check": "上と下の輪郭を別々に指せるか。手の同一性を輪郭だけで決めていないか。",
+          "VM": [
+            "VM-PRO-117",
+            "VM-PRO-123"
+          ],
+          "IL": null,
+          "AN": [
+            "AN-N04",
+            "AN-N12",
+            "AN-D02",
+            "AN-D06",
+            "AN-A09"
+          ],
+          "avoid_id": "VM-AP-082",
+          "risk": "輪郭が重なったまま指の内側だけを描き込む",
+          "why": "縮小すると手が胴に吸収され、描き込みが演技に寄与しない。",
+          "correction": "手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [],
+          "source_observations": [
+            {
+              "id": "ACT-06",
+              "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。"
+            },
+            {
+              "id": "ACT-12",
+              "observation": "頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "no_direct_style",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "上段が残るため、下段に現れる指先の隙間だけでも変化を認識できる。",
+          "invariant": "残す外形と新しく見せる外形を分ける。",
+          "variant": "腕を枝や袖に置換。見える隙間の方向と大きさ。",
+          "pivot_and_redraw": "制作では肩から肘までを支え、手首から先を交換。胴と腕が一体になる絵では黒い合成輪郭、再び分かれる絵で肘と開いた指を描き直す。隠れた腕の左右は未確定。",
+          "timing_transfer": "下段の開きは3fと2f、最初の水平は5f。短い分離と長い止めを対比し、手首の落下速度に換算しない。",
+          "search_terms": [
+            "手が棒に見える",
+            "影絵",
+            "逆光",
+            "指先",
+            "黒つぶれ",
+            "腕が消える"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-06",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-12",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A09",
@@ -3276,7 +4076,382 @@
         "AN-D06",
         "AN-N04",
         "AN-N12"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-06/color",
+        "title": "一部から渡す色と一斉に替える色",
+        "source_ids": [
+          "ACT-12"
+        ],
+        "observation": "中央の頭と胴はF3150で黄／緑、3151で黄。3164で両方赤。3176–3177で青／赤、3178で青。3190で緑／青、3191から3202まで緑。3203で黄／緑、3204で黄。",
+        "effect_hypothesis": "小さな色の先行が次の主色を予告する。",
+        "invariant": "輪郭の移動と色の境界を別に管理する。",
+        "application": "タイトルの先頭字から残りへ色を渡す。強く切る箇所だけ一斉に変更。",
+        "risk": "移行色を全画面の中間色に平均する。",
+        "exception": "色が状態や警告を示す場合は混在を避ける。",
+        "check": "白黒でも形が残るか、二領域を別に見て順序が読めるか。",
+        "search_terms": [
+          "色替え",
+          "配色",
+          "移行",
+          "頭",
+          "胴",
+          "タイトル"
+        ],
+        "links": [
+          "DT-PRO-019",
+          "DAP-020"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-12",
+            "frame": 3150,
+            "beat_delta_ms": 128
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3164,
+            "beat_delta_ms": 154
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3176,
+            "beat_delta_ms": 113
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3190,
+            "beat_delta_ms": 139
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3203,
+            "beat_delta_ms": 131
+          }
+        ],
+        "measurement": {
+          "size": [
+            640,
+            360
+          ],
+          "median_xyxy_exclusive": [
+            [
+              310,
+              90,
+              330,
+              113
+            ],
+            [
+              310,
+              165,
+              330,
+              188
+            ]
+          ],
+          "samples_head_body": [
+            [
+              3147,
+              "緑",
+              "緑"
+            ],
+            [
+              3148,
+              "緑",
+              "緑"
+            ],
+            [
+              3149,
+              "緑",
+              "緑"
+            ],
+            [
+              3150,
+              "黄",
+              "緑"
+            ],
+            [
+              3151,
+              "黄",
+              "黄"
+            ],
+            [
+              3152,
+              "黄",
+              "黄"
+            ],
+            [
+              3153,
+              "黄",
+              "黄"
+            ],
+            [
+              3154,
+              "黄",
+              "黄"
+            ],
+            [
+              3155,
+              "黄",
+              "黄"
+            ],
+            [
+              3156,
+              "黄",
+              "黄"
+            ],
+            [
+              3157,
+              "黄",
+              "黄"
+            ],
+            [
+              3158,
+              "黄",
+              "黄"
+            ],
+            [
+              3159,
+              "黄",
+              "黄"
+            ],
+            [
+              3160,
+              "黄",
+              "黄"
+            ],
+            [
+              3161,
+              "黄",
+              "黄"
+            ],
+            [
+              3162,
+              "黄",
+              "黄"
+            ],
+            [
+              3163,
+              "黄",
+              "黄"
+            ],
+            [
+              3164,
+              "赤",
+              "赤"
+            ],
+            [
+              3165,
+              "赤",
+              "赤"
+            ],
+            [
+              3166,
+              "赤",
+              "赤"
+            ],
+            [
+              3167,
+              "赤",
+              "赤"
+            ],
+            [
+              3168,
+              "赤",
+              "赤"
+            ],
+            [
+              3169,
+              "赤",
+              "赤"
+            ],
+            [
+              3170,
+              "赤",
+              "赤"
+            ],
+            [
+              3171,
+              "赤",
+              "赤"
+            ],
+            [
+              3172,
+              "赤",
+              "赤"
+            ],
+            [
+              3173,
+              "赤",
+              "赤"
+            ],
+            [
+              3174,
+              "赤",
+              "赤"
+            ],
+            [
+              3175,
+              "赤",
+              "赤"
+            ],
+            [
+              3176,
+              "青",
+              "赤"
+            ],
+            [
+              3177,
+              "青",
+              "赤"
+            ],
+            [
+              3178,
+              "青",
+              "青"
+            ],
+            [
+              3179,
+              "青",
+              "青"
+            ],
+            [
+              3180,
+              "青",
+              "青"
+            ],
+            [
+              3181,
+              "青",
+              "青"
+            ],
+            [
+              3182,
+              "青",
+              "青"
+            ],
+            [
+              3183,
+              "青",
+              "青"
+            ],
+            [
+              3184,
+              "青",
+              "青"
+            ],
+            [
+              3185,
+              "青",
+              "青"
+            ],
+            [
+              3186,
+              "青",
+              "青"
+            ],
+            [
+              3187,
+              "青",
+              "青"
+            ],
+            [
+              3188,
+              "青",
+              "青"
+            ],
+            [
+              3189,
+              "青",
+              "青"
+            ],
+            [
+              3190,
+              "緑",
+              "青"
+            ],
+            [
+              3191,
+              "緑",
+              "緑"
+            ],
+            [
+              3192,
+              "緑",
+              "緑"
+            ],
+            [
+              3193,
+              "緑",
+              "緑"
+            ],
+            [
+              3194,
+              "緑",
+              "緑"
+            ],
+            [
+              3195,
+              "緑",
+              "緑"
+            ],
+            [
+              3196,
+              "緑",
+              "緑"
+            ],
+            [
+              3197,
+              "緑",
+              "緑"
+            ],
+            [
+              3198,
+              "緑",
+              "緑"
+            ],
+            [
+              3199,
+              "緑",
+              "緑"
+            ],
+            [
+              3200,
+              "緑",
+              "緑"
+            ],
+            [
+              3201,
+              "緑",
+              "緑"
+            ],
+            [
+              3202,
+              "緑",
+              "緑"
+            ],
+            [
+              3203,
+              "黄",
+              "緑"
+            ],
+            [
+              3204,
+              "黄",
+              "黄"
+            ],
+            [
+              3205,
+              "黄",
+              "黄"
+            ],
+            [
+              3206,
+              "黄",
+              "黄"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "VM-PRO-118",
@@ -3285,7 +4460,9 @@
       "parameters": {
         "参照": "00:37",
         "手順": "顔の中心線を共有した前後の絵を用意。煙を下・中央・上の3姿勢で描き、最も隠れた1コマで絵を替える。",
-        "確認": "煙の輪郭の隙間に旧衣装の袖が残らないか、前後2コマずつを確認する。"
+        "確認": "煙の輪郭の隙間に旧衣装の袖が残らないか、前後2コマずつを確認する。",
+        "人物演技の注意": "VM-AP-078　手の位置だけを変えて同じ指形を滑らせる。手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。",
+        "人物演技の応用例（観察範囲は別記）": "先に輪・片側・両側の3枚で意味が変わるか見る。片側の瞬間に表情を切り替え、もう片方の手を追わせる。交差と上への移動は別に描く。"
       },
       "recommended_craft_params": {
         "手順": "顔の中心線を共有した前後の絵を用意。煙を下・中央・上の3姿勢で描き、最も隠れた1コマで絵を替える。",
@@ -3375,8 +4552,8 @@
           "ACT-07"
         ],
         "observed": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。",
-        "second_window": "再登場でも輪から片指まで16f、片指から両指まで9f。主区間は17f、9f。半目を瞬きに数えない。",
-        "watch": "手を寄せる1fを残す。口に手が重なる区間で開閉を推定しない。",
+        "second_window": "F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。",
+        "watch": "交差と持ち上げを分ける。口が隠れた間の開閉は保留。",
         "animation_practice_ids": [
           "AN-A10",
           "AN-A02",
@@ -3404,14 +4581,119 @@
           }
         ],
         "application": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-01.json",
           "artist3_20261223/acting/ACT-07.json"
         ],
         "prototype_hypothesis": "指の接触と上下移動を別イベントにする。交差の意図は断定しない。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-01",
+          "title": "頬を指す瞬間に表情を変える",
+          "when": "アップで好意から疑いへ転じる。台詞がなくても切り替わる瞬間を示したい。",
+          "artist": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+          "work": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+          "sources": [
+            {
+              "id": "ACT-01",
+              "source": "skud4TbiK3E",
+              "start": 818,
+              "stop_exclusive": 866,
+              "fps": 24.0,
+              "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+              "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=34s"
+            },
+            {
+              "id": "ACT-07",
+              "source": "skud4TbiK3E",
+              "start": 2968,
+              "stop_exclusive": 3016,
+              "fps": 24.0,
+              "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+              "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=123s"
+            }
+          ],
+          "observation": "F820で両手の輪、837で片指・半目・への字、846で両指、854で交差、855で口元へ。F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。",
+          "proposed_parts": "左右の掌と指の形、目の上縁、口角、頬の色。手と顔の前後関係を独立させる。",
+          "application": "先に輪・片側・両側の3枚で意味が変わるか見る。片側の瞬間に表情を切り替え、もう片方の手を追わせる。交差と上への移動は別に描く。",
+          "exception": "同時に顔を囲う決めポーズなら左右差は不要。隠れた口の形は原作から確定できない。 反応が遅れて届く場面では指と表情をずらす。",
+          "check": "口元を隠しても片指の時点で気分が変わって見えるか。輪の内側が縮小でも抜けるか。 手だけ、顔だけを隠し、指す対象と気分のどちらが失われるか比較。",
+          "VM": [
+            "VM-PRO-112",
+            "VM-PRO-118"
+          ],
+          "IL": "IL-014",
+          "AN": [
+            "AN-A10",
+            "AN-A02",
+            "AN-N08",
+            "AN-N09",
+            "AN-D07"
+          ],
+          "avoid_id": "VM-AP-078",
+          "risk": "手の位置だけを変えて同じ指形を滑らせる",
+          "why": "指の間の穴や指先の向きが変わらず、何を指したのか読めない。",
+          "correction": "手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-014"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-01",
+              "observation": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。"
+            },
+            {
+              "id": "ACT-07",
+              "observation": "F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "指の向きが視線を頬へ戻し、目と口の小さな変化を強調する。",
+          "invariant": "片手で意味を変えてから、反対の手で強める。",
+          "variant": "指の本数、道具、頬以外の指示先、頭身。",
+          "pivot_and_redraw": "手首を支点に輪から指差しへ描き替える。顔より手前に指を重ね、交差で左右の指の上下を決め直す。口を隠す段は別にする。",
+          "timing_transfer": "輪から片指の間を長く、反対の手の追いを短く。2例の17対9は目安。先に読ませたいのは最初の指と表情。",
+          "search_terms": [
+            "ためらい",
+            "ためらう",
+            "手紙",
+            "返事",
+            "指",
+            "手が棒に見える",
+            "指が固い",
+            "セリフなし"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-01",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-07",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A02",
@@ -3419,7 +4701,49 @@
         "AN-D07",
         "AN-N08",
         "AN-N09"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-01/text",
+        "title": "片側の文字を退かせ、顔に視線を戻す",
+        "source_ids": [
+          "ACT-01",
+          "ACT-07"
+        ],
+        "observation": "F836→837、F2997→2998で左の大字が退き、右の字の間が開く。同時に片指・半目・への字へ。F846とF3007で両指が揃う。",
+        "effect_hypothesis": "読む場所を減らすと指先に戻りやすい。",
+        "invariant": "表情の転換を新しい長文の読み始めと競わせない。",
+        "application": "広告なら見出しの片列を消し、商品の指示点を開ける。左右や文字量は変えてよい。",
+        "risk": "顔の前に新しい語を一斉に出す。",
+        "exception": "全文を読ませる字幕は消さず、位置を分ける。",
+        "check": "無音で文字だけを追った後に、最初の片指を拾えるか。",
+        "search_terms": [
+          "歌詞が邪魔",
+          "歌詞",
+          "指先",
+          "ダンスMV",
+          "文字を読み始めると",
+          "演技を見失う",
+          "大きく表示"
+        ],
+        "links": [
+          "DT-PRO-001",
+          "DT-PRO-203",
+          "DAP-001",
+          "DAP-014"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-01",
+            "frame": 837,
+            "beat_delta_ms": 68
+          },
+          {
+            "window": "ACT-07",
+            "frame": 2998,
+            "beat_delta_ms": 63
+          }
+        ]
+      }
     },
     {
       "id": "VM-PRO-119",
@@ -3428,7 +4752,9 @@
       "parameters": {
         "参照": "00:47",
         "手順": "両者の接地点を同じ線に置く。左の膝の頂点に対し、右は胴の傾きと目の差分で返す。",
-        "確認": "両者の足場が滑って見えるなら、接地する側の足を一時固定して腰だけを動かす。"
+        "確認": "両者の足場が滑って見えるなら、接地する側の足を一時固定して腰だけを動かす。",
+        "人物演技の注意": "VM-AP-079　二人の全パーツを同じ周期の複製で動かす。役割のある一対の変化だけを前後させ、足場と休止を共有する。",
+        "人物演技の応用例（観察範囲は別記）": "同じ拍の上で、どちらが合図を送り、何で返すかを決める。相棒の目を合図、主役の傾きを返事にした案と逆の案を比較する。"
       },
       "recommended_craft_params": {
         "手順": "両者の接地点を同じ線に置く。左の膝の頂点に対し、右は胴の傾きと目の差分で返す。",
@@ -3510,13 +4836,13 @@
           "VM-PRO-113",
           "VM-PRO-119"
         ],
-        "IL": "IL-014",
+        "IL": null,
         "study": [
           "ACT-02",
           "ACT-10"
         ],
         "observed": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。",
-        "second_window": "別の寄りではk4–5,14–15,25で閉口を確認。画面端や字幕で隠れた間は保留。口を相棒の目と同じ周期で機械的に動かさない。",
+        "second_window": "寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。",
         "watch": "先行量−1fを4回照合。共同制作で挿絵協力エス氏。画風帰属に使わない。",
         "animation_practice_ids": [
           "AN-A07",
@@ -3545,14 +4871,118 @@
           }
         ],
         "application": "主役と相棒の開始時刻を独立させる。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-02.json",
           "artist3_20261223/acting/ACT-10.json"
         ],
         "prototype_hypothesis": "主役と相棒の開始時刻を独立させる。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-02",
+          "title": "返事を別の部位に渡す",
+          "when": "二人の掛け合いで、同じ拍を共有しながら別々に反応させたい。",
+          "artist": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+          "work": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+          "sources": [
+            {
+              "id": "ACT-02",
+              "source": "6fOpyEwu2gY",
+              "start": 1146,
+              "stop_exclusive": 1182,
+              "fps": 24.0,
+              "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+              "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s"
+            },
+            {
+              "id": "ACT-10",
+              "source": "6fOpyEwu2gY",
+              "start": 1584,
+              "stop_exclusive": 1632,
+              "fps": 24.0,
+              "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+              "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=66s"
+            }
+          ],
+          "observation": "F1149/1159/1169/1179に相棒の目の形、各1f後に主役の両目を結ぶ線の傾きの符号が替わる。寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。",
+          "proposed_parts": "主役の傾き、相棒の目、口の開閉、接地影。",
+          "application": "同じ拍の上で、どちらが合図を送り、何で返すかを決める。相棒の目を合図、主役の傾きを返事にした案と逆の案を比較する。",
+          "exception": "原作の先行は24fpsで約42ms。全パーツに1fずつ付けない。ユニゾンを狙う場面では揃える。",
+          "check": "片方ずつ隠し、どちらを見ても合図の場所が読めるか。口パクの周期は別に決める。",
+          "VM": [
+            "VM-PRO-113",
+            "VM-PRO-119"
+          ],
+          "IL": null,
+          "AN": [
+            "AN-A07",
+            "AN-N01",
+            "AN-N02",
+            "AN-N06",
+            "AN-A08"
+          ],
+          "avoid_id": "VM-AP-079",
+          "risk": "二人の全パーツを同じ周期の複製で動かす",
+          "why": "合図と反応の役割が消え、反復しても会話に見えない。",
+          "correction": "役割のある一対の変化だけを前後させ、足場と休止を共有する。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [],
+          "source_observations": [
+            {
+              "id": "ACT-02",
+              "observation": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。"
+            },
+            {
+              "id": "ACT-10",
+              "observation": "寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "no_direct_style",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "小さい目の変化と大きい姿勢変化が交互に目に入り、二人の応答に見えやすい。",
+          "invariant": "片方が送った合図を別の人物の別の部位で受ける。",
+          "variant": "先行役、目を耳や小物へ、頭の傾きを肩へ。",
+          "pivot_and_redraw": "相棒の上下瞼を眼球より前に置き、丸目と細目を差し替える。主役は首の付け根で傾け、三つ編みが肩を跨ぐ絵で前後を確認。",
+          "timing_transfer": "目の変化の間隔10に対し傾きの遅れ1。合図が一巡する前に応答を始める。口の開閉は別に設計。",
+          "search_terms": [
+            "掛け合い",
+            "二人",
+            "合図",
+            "返事",
+            "足踏み",
+            "同時すぎる"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-02",
+            "type": "overlap",
+            "intersection_half_open": [
+              1147,
+              1167
+            ]
+          },
+          {
+            "id": "ACT-10",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A07",
@@ -3569,7 +4999,9 @@
       "parameters": {
         "参照": "01:06",
         "手順": "目線ごとに円形の抜き窓を置く。窓の径を先に縮め、最後に左右の点を残したまま新しい図形を中央へ入れる。",
-        "確認": "素材と窓を同率で縮めたときに顔が早く読めなくなる場合、窓と絵の倍率を分離する。"
+        "確認": "素材と窓を同率で縮めたときに顔が早く読めなくなる場合、窓と絵の倍率を分離する。",
+        "人物演技の注意": "VM-AP-077（別作品からの類推）　手と脚の決めを毎回一枚に詰め込む。到達と支持変更を別の絵で試し、次の長めの間で姿勢を読ませる。",
+        "人物演技の応用例（観察範囲は別記）": "腕の方向を先に出し、脚の形を追わせる。額脇で片目を残し、次の決めで上方に広げるか、両掌で笑顔を囲むかを選ぶ。"
       },
       "recommended_craft_params": {
         "手順": "目線ごとに円形の抜き窓を置く。窓の径を先に縮め、最後に左右の点を残したまま新しい図形を中央へ入れる。",
@@ -3656,8 +5088,8 @@
           "ACT-03",
           "ACT-09"
         ],
-        "observed": "k0–7は画面右目、31–37は画面左目を閉じる。k23で腕、24で片脚。",
-        "second_window": "k15→16で腕と膝をずらす。23で額脇へ掌を移し、30で両腕上。",
+        "observed": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。",
+        "second_window": "右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
         "watch": "黄色手袋と桃色袖の異部位比較を廃止。左右手首の同一点が必要。",
         "animation_practice_ids": [
           "AN-N01",
@@ -3686,14 +5118,120 @@
           }
         ],
         "application": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-03.json",
           "artist3_20261223/acting/ACT-09.json"
         ],
         "prototype_hypothesis": "支持側を決めて腰を運び、手と膝の頂点をずらす。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-03",
+          "title": "腕を先に見せ、同じ導入から決めを変える",
+          "when": "全身の速い踊りで、顔・掌・支持脚を同時に見せたい。",
+          "artist": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+          "work": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+          "sources": [
+            {
+              "id": "ACT-03",
+              "source": "19y8YTbvri8",
+              "start": 2760,
+              "stop_exclusive": 2808,
+              "fps": 24.0,
+              "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+              "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s"
+            },
+            {
+              "id": "ACT-09",
+              "source": "19y8YTbvri8",
+              "start": 120,
+              "stop_exclusive": 168,
+              "fps": 24.0,
+              "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+              "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=5s"
+            }
+          ],
+          "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+          "proposed_parts": "左右の掌、袖、胸郭、骨盤、左右の支持点、後ろ髪。",
+          "application": "腕の方向を先に出し、脚の形を追わせる。額脇で片目を残し、次の決めで上方に広げるか、両掌で笑顔を囲むかを選ぶ。",
+          "exception": "作画間隔はこの振付の値。接地の力や関節角はこの観察から断定しない。",
+          "check": "手袋と袖を別々に追う。シルエットでどちらの足が残るか、目元の表情が隠れないかを見る。",
+          "VM": [
+            "VM-PRO-114",
+            "VM-PRO-120"
+          ],
+          "IL": "IL-015",
+          "AN": [
+            "AN-N01",
+            "AN-N11",
+            "AN-A05",
+            "AN-D03",
+            "AN-D10"
+          ],
+          "avoid_id": "VM-AP-077",
+          "risk": "手と脚の決めを毎回一枚に詰め込む",
+          "why": "同じ瞬間に輪郭が複数箇所で反転し、注目する順序がなくなる。",
+          "correction": "到達と支持変更を別の絵で試し、次の長めの間で姿勢を読ませる。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-015"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-03",
+              "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。"
+            },
+            {
+              "id": "ACT-09",
+              "observation": "右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "shared_analogy",
+            "parts": "production_proposal",
+            "effect": "hypothesis",
+            "analogy_origin": "VM-PRO-129"
+          },
+          "effect_hypothesis": "導入を覚えた観客は最後の手の位置と表情の違いに気づきやすい。",
+          "invariant": "腕で方向を示し、脚が追い、目の脇に一度集める。",
+          "variant": "腕を広げる方向、最後の表情、左右の役割。",
+          "pivot_and_redraw": "肩と骨盤を別支点にする。曲げ脚が軸脚の前を横切る絵で腿と靴を描き替える。前腕が顔前を通る絵と額の脇で止まる絵で掌を交換する。",
+          "timing_transfer": "腕から脚の間は次の保持より短い。F2783から1・7・7f、F135から1・7・8f。手を読ませてから身体全体を開く。",
+          "search_terms": [
+            "ダンス",
+            "振付",
+            "反復",
+            "マンネリ",
+            "支持脚",
+            "片脚",
+            "決め"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "shared_analogy",
+          "parts": "production_proposal",
+          "effect": "hypothesis",
+          "analogy_origin": "VM-PRO-129"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-03",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-09",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A05",
@@ -3701,20 +5239,60 @@
         "AN-D10",
         "AN-N01",
         "AN-N11"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-03/repeat",
+        "title": "同じ入りから結末を分ける",
+        "source_ids": [
+          "ACT-03",
+          "ACT-09"
+        ],
+        "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+        "effect_hypothesis": "既視感が最後の違いを見る準備になる。",
+        "invariant": "初めの順序を共有し、終点の外形に差を作る。",
+        "application": "反復タイトルは同じ順で集め、最後だけ上へ放つか中央に畳む。",
+        "risk": "全回を複製する、または導入から全部変える。",
+        "exception": "ループの継ぎ目を隠すときは終点を合わせる。",
+        "check": "終点を隠せば同系統、終点だけなら異なる役割と読めるか。",
+        "search_terms": [
+          "反復",
+          "ダンスMV",
+          "振付",
+          "マンネリ",
+          "変化"
+        ],
+        "links": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-03",
+            "frame": 2798,
+            "beat_delta_ms": -120
+          },
+          {
+            "window": "ACT-09",
+            "frame": 151,
+            "beat_delta_ms": -140
+          }
+        ]
+      }
     },
     {
       "id": "VM-PRO-121",
-      "name": "枠の端で受け渡すパンチ",
-      "core_principle": "右枠の右端から拳が現れ、520フレームで左枠へ飛ぶ。左では腕が既に伸び、残りの時間を姿勢の静止に使う。",
+      "name": "黒地を挟み、右の鞄から左の手元へ切り替える",
+      "core_principle": "観察窓のF516–519は右枠に鞄を持つ人物。F520で左枠に切り替わり、F535までの範囲で腕の先に長方形の物が見える。スマートフォンのように見えるが用途は未確定。",
       "parameters": {
         "参照": "00:21",
-        "手順": "拳が出る側と伸び切る側の高さをそろえる。中列を描かず、打ち終わりを出始めの3倍ほど保持する。",
-        "確認": "黒地をまたいでも拳の向きが読めるか。着地先の腕を左右反転しない。"
+        "手順": "黒地の左右に縦枠を作る。片方だけを表示し、次の枠では腕と持ち物の外形を先に読ませる。",
+        "確認": "中央に移動の中間画を足さず、枠の切替直後に持ち物が指先と分離して見えるか。",
+        "人物演技の注意": "VM-AP-080　一定間隔の瞬きで意図した半目と左右差を上書きする。感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。",
+        "人物演技の応用例（観察範囲は別記）": "状態が変わる絵にだけ左右別の指示を置く。無表情を保つ段では顔を固定して枠や隣の反復像に変化を渡す。"
       },
       "recommended_craft_params": {
-        "手順": "拳が出る側と伸び切る側の高さをそろえる。中列を描かず、打ち終わりを出始めの3倍ほど保持する。",
-        "確認": "黒地をまたいでも拳の向きが読めるか。着地先の腕を左右反転しない。"
+        "手順": "黒地の左右に縦枠を作る。片方だけを表示し、次の枠では腕と持ち物の外形を先に読ませる。",
+        "確認": "中央に移動の中間画を足さず、枠の切替直後に持ち物が指先と分離して見えるか。"
       },
       "measured_from_video": {
         "source_video_id": "kqj7b59D85Y",
@@ -3755,9 +5333,9 @@
       "source_title": "雑魚 / 亞北ネル",
       "paired_ap": "VM-AP-035",
       "motion_stages": [
-        "侵入",
-        "端へ跳ぶ",
-        "伸び切る"
+        "右枠に鞄",
+        "左枠に切替",
+        "腕の先の長方形を見せる"
       ],
       "luma_delta": [
         0.41,
@@ -3783,8 +5361,8 @@
       "domain": "editing_pacing_sound",
       "character_acting": {
         "scene": 4,
-        "title": "袖を止めて髪先を走らせる",
-        "goal": "袖の隙間で片目を見せ、毛先に長い余韻を持たせる。",
+        "title": "袖口と瞼の切替を枠の移動と分ける",
+        "goal": "瞼の左右と袖口の開きを読ませ、枠を移した後も人物を見失わせない。",
         "credit": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
         "work": "雑魚 / 亞北ネル",
         "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s",
@@ -3797,7 +5375,7 @@
           "ACT-04",
           "ACT-08"
         ],
-        "observed": "画面左目を閉じ、k9で逆側、19で両目を閉じ、31で両目を開き、袖から指先を出して手を振る。",
+        "observed": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。",
         "second_window": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
         "watch": "一本指にしない。見えない指の本数や手の表裏は保留。",
         "animation_practice_ids": [
@@ -3827,14 +5405,119 @@
           }
         ],
         "application": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-04.json",
           "artist3_20261223/acting/ACT-08.json"
         ],
         "prototype_hypothesis": "開閉する目の左右を別々に指定。手首と袖口は別パーツ。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-04",
+          "title": "瞼を切り替える場面と、表情を保つ場面を選ぶ",
+          "when": "ウインクから手振りへ移る、または同じ顔を反復させたい。",
+          "artist": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+          "work": "雑魚 / 亞北ネル",
+          "sources": [
+            {
+              "id": "ACT-04",
+              "source": "kqj7b59D85Y",
+              "start": 1419,
+              "stop_exclusive": 1467,
+              "fps": 24.0,
+              "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+              "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s"
+            },
+            {
+              "id": "ACT-08",
+              "source": "kqj7b59D85Y",
+              "start": 4368,
+              "stop_exclusive": 4416,
+              "fps": 24.0,
+              "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+              "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=182s"
+            }
+          ],
+          "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
+          "proposed_parts": "左右の上瞼・下瞼、虹彩、眉、袖口、指先、髪の根元と先。",
+          "application": "状態が変わる絵にだけ左右別の指示を置く。無表情を保つ段では顔を固定して枠や隣の反復像に変化を渡す。",
+          "exception": "半目は瞬きの途中とは限らない。口が袖に隠れたときは閉口と数えない。",
+          "check": "顔だけの一覧で左右と感情が分かるか。全身で見たとき、手の出現が表情の変化を補うか。",
+          "VM": [
+            "VM-PRO-115",
+            "VM-PRO-121"
+          ],
+          "IL": "IL-015",
+          "AN": [
+            "AN-N06",
+            "AN-A03",
+            "AN-A06",
+            "AN-D05",
+            "AN-A05"
+          ],
+          "avoid_id": "VM-AP-080",
+          "risk": "一定間隔の瞬きで意図した半目と左右差を上書きする",
+          "why": "持続する表情と通過する表情が同じ制御になっている。",
+          "correction": "感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-015"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-04",
+              "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。"
+            },
+            {
+              "id": "ACT-08",
+              "observation": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "片目の左右差が変化の印になり、形を保つ顔は周囲の動きを比較する基準になる。",
+          "invariant": "片目、両閉、半目を別の状態として扱う。",
+          "variant": "ウインクの側、顔を保つ時間、変化を受け持つ袖や枠。",
+          "pivot_and_redraw": "目尻側を基準に上瞼を虹彩の前で切り替える。袖が口を覆う絵では顔より前、指が袖口から出る絵では袖の手前に指先を描き足す。",
+          "timing_transfer": "交替間隔は9・10・12f。別例は顔の形を48f維持。次の意味が来るまで顔を保ち、自動瞬きを割り込ませない。",
+          "search_terms": [
+            "半目",
+            "瞬き",
+            "閉眼",
+            "ためらい",
+            "指",
+            "ためらう",
+            "沈黙",
+            "目をそらす"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-04",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-08",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A03",
@@ -3842,20 +5525,67 @@
         "AN-A06",
         "AN-D05",
         "AN-N06"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-04/panel",
+        "title": "枠を飛ばし、到着後の持ち物を見せる",
+        "source_ids": [
+          "VM-PRO-121",
+          "ACT-04"
+        ],
+        "observation": "観察窓のF516–519は右枠に鞄を持つ人物。F520で左枠に切り替わり、F535までの範囲で腕の先に長方形の物が見える。スマートフォンのように見えるが用途は未確定。 別区間のF1458→1459は中央から右へ全身ごと移る。",
+        "effect_hypothesis": "黒地に残す一窓が次に読む場所を限定する。",
+        "invariant": "枠の交換は短く、交換後は持ち物の輪郭が読めるまで保つ。",
+        "application": "商品名と製品の二窓を交替。観察窓内の4対16は前後を切った値で、保持比の規定には使わない。",
+        "risk": "黒帯を横断する架空の軌道を足す。",
+        "exception": "連続する物体追跡が必須なら途中の位置を見せる。",
+        "check": "切替直後に人物、道具、文字が重なっていないか。",
+        "search_terms": [
+          "画面分割",
+          "歌詞が邪魔",
+          "指先",
+          "縦枠",
+          "スマートフォン",
+          "黒余白"
+        ],
+        "links": [
+          "DT-PRO-132",
+          "DT-PRO-204",
+          "DAP-158",
+          "DAP-015"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-04",
+            "frame": 1459,
+            "beat_delta_ms": -184
+          }
+        ],
+        "extra_window": {
+          "source": "kqj7b59D85Y",
+          "source_sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+          "start": 516,
+          "stop_exclusive": 536,
+          "fps": 24
+        }
+      }
     },
     {
       "id": "VM-PRO-122",
-      "name": "群れの中に一人だけ振り向きを通す",
-      "core_principle": "赤い丸目が並ぶ列で、手前の大きな頭の横顔と後ろ髪が入れ替わる。背景の縦縞と遠い小顔は残る。",
+      "name": "後列に髪を重ねてから前景の片目を見せる",
+      "core_principle": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。",
       "parameters": {
         "参照": "00:42",
-        "手順": "遠景の小顔を横並びの一層にし、手前の一人だけ正面・横・後頭部を作る。耳元の輪を回転方向の目印にする。",
-        "確認": "頭の回転が単なる別人の登場に見えたら、耳元の色と頭頂の高さを前後でそろえる。"
+        "手順": "後列の正面像と左から入る頭を別の層に置く。後列の目が隠れる段と、前景の片目が現れる段を分ける。",
+        "確認": "F1288の目が前景のものと分かり、F1291–1293でも同じ片目が見えるか。",
+        "人物演技の注意": "VM-AP-081　欠測を補間して反動や口の芝居を作家の規則にする。両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。",
+        "人物演技の応用例（観察範囲は別記）": "遠景は群れの上下の位相差に演技を持たせる。近景で初めて目や手の情報を増やす。",
+        "判読の限界": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
+        "応用仮説": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
       },
       "recommended_craft_params": {
-        "手順": "遠景の小顔を横並びの一層にし、手前の一人だけ正面・横・後頭部を作る。耳元の輪を回転方向の目印にする。",
-        "確認": "頭の回転が単なる別人の登場に見えたら、耳元の色と頭頂の高さを前後でそろえる。"
+        "手順": "後列の正面像と左から入る頭を別の層に置く。後列の目が隠れる段と、前景の片目が現れる段を分ける。",
+        "確認": "F1288の目が前景のものと分かり、F1291–1293でも同じ片目が見えるか。"
       },
       "measured_from_video": {
         "source_video_id": "8Z3TbMBfDM0",
@@ -3896,9 +5626,10 @@
       "source_title": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
       "paired_ap": "VM-AP-004",
       "motion_stages": [
-        "群れ",
-        "横顔",
-        "後頭部"
+        "群像",
+        "左端の前景の髪が後列を覆う",
+        "前景の赤い片目が現れる",
+        "左向きの横顔を保つ"
       ],
       "luma_delta": [
         2.97,
@@ -3938,7 +5669,7 @@
           "ACT-05",
           "ACT-11"
         ],
-        "observed": "k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
+        "observed": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。",
         "second_window": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。",
         "watch": "従来の相関0.992と反動の記述は撤回。見切れや字幕は欠測。赤い輪郭や別人物を含む一括抽出禁止。",
         "animation_practice_ids": [
@@ -3968,14 +5699,124 @@
           }
         ],
         "application": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-05.json",
           "artist3_20261223/acting/ACT-11.json"
         ],
         "prototype_hypothesis": "手前の顔を別レイヤーにする。Y軌跡の反動を自動挿入しない。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-05",
+          "title": "口線を省き、上下の拍と寄りで反応を伝える",
+          "when": "単純な顔の群像から一人に注目を移したい。",
+          "artist": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+          "work": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+          "sources": [
+            {
+              "id": "ACT-05",
+              "source": "8Z3TbMBfDM0",
+              "start": 1260,
+              "stop_exclusive": 1320,
+              "fps": 29.97,
+              "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+              "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s"
+            },
+            {
+              "id": "ACT-11",
+              "source": "8Z3TbMBfDM0",
+              "start": 4332,
+              "stop_exclusive": 4392,
+              "fps": 29.97,
+              "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+              "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=144s"
+            }
+          ],
+          "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。F1301–1304の赤い両眼の中点Yは187.49→168.45→155.01→145.55付近。F1299–1300は欠測。別区間の中央はF4334/4346/4358で高く、6f後に低い。F4369で目の寄りに切り替わる。",
+          "proposed_parts": "前列と後列、顔の白地、左右の赤い目、寄りの別原画。",
+          "application": "遠景は群れの上下の位相差に演技を持たせる。近景で初めて目や手の情報を増やす。",
+          "exception": "寄りでは造形語彙が変わる。全ての顔から口を消す指示にはしない。",
+          "check": "顔を小さくしても先に浮く人物を選べるか。画面移動を顔自身の反動と取り違えていないか。",
+          "VM": [
+            "VM-PRO-116",
+            "VM-PRO-122"
+          ],
+          "IL": "IL-016",
+          "AN": [
+            "AN-N07",
+            "AN-N10",
+            "AN-D01",
+            "AN-D04",
+            "AN-A12"
+          ],
+          "avoid_id": "VM-AP-081",
+          "risk": "欠測を補間して反動や口の芝居を作家の規則にする",
+          "why": "字幕・見切れ・別人物の赤い輪郭を同じ目と誤認する。",
+          "correction": "両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [
+            "IL-016"
+          ],
+          "source_observations": [
+            {
+              "id": "ACT-05",
+              "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。"
+            },
+            {
+              "id": "ACT-11",
+              "observation": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "same_work",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "顔の情報を絞ると、群れから外れる高さや前後差が目につく。",
+          "invariant": "群像の周期を見せ、主役の位置または画角を一つ変える。",
+          "variant": "人数、浮く方向、顔の記号、寄りで増やす情報。",
+          "pivot_and_redraw": "列ごとに足元を基準に上下を分け、前景の頭が列を遮る絵から前景を独立。極端な寄りで目の輪郭とハイライトを新しく描く。",
+          "timing_transfer": "F4334から高低差を6fごとに反転し12fで戻る。寄りは別カット。欠測区間から加減速を決めない。",
+          "search_terms": [
+            "縮小",
+            "見分け",
+            "見分けにくい",
+            "群像",
+            "同じ制服",
+            "主役を見失う",
+            "スマートフォン",
+            "小さい顔"
+          ],
+          "observation_limit": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
+          "turn_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-05",
+            "type": "overlap",
+            "intersection_half_open": [
+              1274,
+              1294
+            ]
+          },
+          {
+            "id": "ACT-11",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A12",
@@ -3983,7 +5824,9 @@
         "AN-D04",
         "AN-N07",
         "AN-N10"
-      ]
+      ],
+      "observation_limit": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
+      "application_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
     },
     {
       "id": "VM-PRO-123",
@@ -3992,7 +5835,9 @@
       "parameters": {
         "参照": "00:24",
         "手順": "人物を隠す面と肖像を見せる窓を別に作る。閉じた建具を一度残し、取っ手の中点から次の絵を開く。",
-        "確認": "前後の絵が同時に透けると戸の重さが失われる。閉じ切った静止画を抜き出す。"
+        "確認": "前後の絵が同時に透けると戸の重さが失われる。閉じ切った静止画を抜き出す。",
+        "人物演技の注意": "VM-AP-082　輪郭が重なったまま指の内側だけを描き込む。手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。",
+        "人物演技の応用例（観察範囲は別記）": "上段を残したまま下段との間に背景が抜ける原画を作る。指を開く絵と腕を長く伸ばす絵を分け、縮小した黒一色で比較。"
       },
       "recommended_craft_params": {
         "手順": "人物を隠す面と肖像を見せる窓を別に作る。閉じた建具を一度残し、取っ手の中点から次の絵を開く。",
@@ -4074,13 +5919,13 @@
           "VM-PRO-117",
           "VM-PRO-123"
         ],
-        "IL": "IL-016",
+        "IL": null,
         "study": [
           "ACT-06",
           "ACT-12"
         ],
-        "observed": "60fで25のポーズ区間。k2で畳み3で胸上、5で手前、6で手首を落とす。10–14の水平は5f。",
-        "second_window": "歩行と色面の変化を別々に読む。頭から色が替わる移行コマもある。",
+        "observed": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。",
+        "second_window": "頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。",
         "watch": "外周の一致を全身の一致としない。",
         "animation_practice_ids": [
           "AN-N04",
@@ -4109,14 +5954,115 @@
           }
         ],
         "application": "シルエットでは両肩・両手・足の間の空間を比較。",
-        "scope": "別区間の補足。作品本体の測定時刻と混ぜない。",
+        "scope": "人物演技の補足。映像本項の観察範囲はmeasured_from_videoを参照。",
         "guide": "artist3_20261223/acting/guide.md",
         "frames": [
           "artist3_20261223/acting/ACT-06.json",
           "artist3_20261223/acting/ACT-12.json"
         ],
         "prototype_hypothesis": "シルエットでは両肩・両手・足の間の空間を比較。",
-        "runbook": "artist3_20261223/acting/bridge/README.md"
+        "runbook": "artist3_20261223/acting/bridge/README.md",
+        "transfer": {
+          "id": "ACT-06",
+          "title": "指先と胴の隙間で、黒い腕を読ませる",
+          "when": "内側の線や表情を使えない影絵・逆光・小さな人物。",
+          "artist": "エジエレキ（edielec）／制作。音楽は二む。",
+          "work": "せっせっせ",
+          "sources": [
+            {
+              "id": "ACT-06",
+              "source": "Hy492sTXN0Q",
+              "start": 600,
+              "stop_exclusive": 660,
+              "fps": 29.97,
+              "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+              "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=20s"
+            },
+            {
+              "id": "ACT-12",
+              "source": "Hy492sTXN0Q",
+              "start": 3147,
+              "stop_exclusive": 3207,
+              "fps": 29.97,
+              "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+              "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=105s"
+            }
+          ],
+          "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。",
+          "proposed_parts": "頭の明部、腕の外形、手首、指の隙間、胴、背景、色の境界。",
+          "application": "上段を残したまま下段との間に背景が抜ける原画を作る。指を開く絵と腕を長く伸ばす絵を分け、縮小した黒一色で比較。",
+          "exception": "実写・加工・作画の工程は特定できない。外形から骨格や影の内側を推定しない。",
+          "check": "上と下の輪郭を別々に指せるか。手の同一性を輪郭だけで決めていないか。",
+          "VM": [
+            "VM-PRO-117",
+            "VM-PRO-123"
+          ],
+          "IL": null,
+          "AN": [
+            "AN-N04",
+            "AN-N12",
+            "AN-D02",
+            "AN-D06",
+            "AN-A09"
+          ],
+          "avoid_id": "VM-AP-082",
+          "risk": "輪郭が重なったまま指の内側だけを描き込む",
+          "why": "縮小すると手が胴に吸収され、描き込みが演技に寄与しない。",
+          "correction": "手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。",
+          "status": "原作からの観察と応用案。部品構成は提案。",
+          "linked_art": [],
+          "source_observations": [
+            {
+              "id": "ACT-06",
+              "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。"
+            },
+            {
+              "id": "ACT-12",
+              "observation": "頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。"
+            }
+          ],
+          "relation": {
+            "sources": "same_video_distinct_windows",
+            "VM": "related_entries_check_intersection",
+            "IL": "no_direct_style",
+            "avoid_id": "derived_risk",
+            "parts": "production_proposal",
+            "effect": "hypothesis"
+          },
+          "effect_hypothesis": "上段が残るため、下段に現れる指先の隙間だけでも変化を認識できる。",
+          "invariant": "残す外形と新しく見せる外形を分ける。",
+          "variant": "腕を枝や袖に置換。見える隙間の方向と大きさ。",
+          "pivot_and_redraw": "制作では肩から肘までを支え、手首から先を交換。胴と腕が一体になる絵では黒い合成輪郭、再び分かれる絵で肘と開いた指を描き直す。隠れた腕の左右は未確定。",
+          "timing_transfer": "下段の開きは3fと2f、最初の水平は5f。短い分離と長い止めを対比し、手首の落下速度に換算しない。",
+          "search_terms": [
+            "手が棒に見える",
+            "影絵",
+            "逆光",
+            "指先",
+            "黒つぶれ",
+            "腕が消える"
+          ]
+        },
+        "reference_scope": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "window_relation": [
+          {
+            "id": "ACT-06",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          },
+          {
+            "id": "ACT-12",
+            "type": "same_work_other_window",
+            "intersection_half_open": null
+          }
+        ]
       },
       "animation_practice_ids": [
         "AN-A09",
@@ -4124,7 +6070,382 @@
         "AN-D06",
         "AN-N04",
         "AN-N12"
-      ]
+      ],
+      "timing_example": {
+        "id": "ACT-06/color",
+        "title": "一部から渡す色と一斉に替える色",
+        "source_ids": [
+          "ACT-12"
+        ],
+        "observation": "中央の頭と胴はF3150で黄／緑、3151で黄。3164で両方赤。3176–3177で青／赤、3178で青。3190で緑／青、3191から3202まで緑。3203で黄／緑、3204で黄。",
+        "effect_hypothesis": "小さな色の先行が次の主色を予告する。",
+        "invariant": "輪郭の移動と色の境界を別に管理する。",
+        "application": "タイトルの先頭字から残りへ色を渡す。強く切る箇所だけ一斉に変更。",
+        "risk": "移行色を全画面の中間色に平均する。",
+        "exception": "色が状態や警告を示す場合は混在を避ける。",
+        "check": "白黒でも形が残るか、二領域を別に見て順序が読めるか。",
+        "search_terms": [
+          "色替え",
+          "配色",
+          "移行",
+          "頭",
+          "胴",
+          "タイトル"
+        ],
+        "links": [
+          "DT-PRO-019",
+          "DAP-020"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-12",
+            "frame": 3150,
+            "beat_delta_ms": 128
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3164,
+            "beat_delta_ms": 154
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3176,
+            "beat_delta_ms": 113
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3190,
+            "beat_delta_ms": 139
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3203,
+            "beat_delta_ms": 131
+          }
+        ],
+        "measurement": {
+          "size": [
+            640,
+            360
+          ],
+          "median_xyxy_exclusive": [
+            [
+              310,
+              90,
+              330,
+              113
+            ],
+            [
+              310,
+              165,
+              330,
+              188
+            ]
+          ],
+          "samples_head_body": [
+            [
+              3147,
+              "緑",
+              "緑"
+            ],
+            [
+              3148,
+              "緑",
+              "緑"
+            ],
+            [
+              3149,
+              "緑",
+              "緑"
+            ],
+            [
+              3150,
+              "黄",
+              "緑"
+            ],
+            [
+              3151,
+              "黄",
+              "黄"
+            ],
+            [
+              3152,
+              "黄",
+              "黄"
+            ],
+            [
+              3153,
+              "黄",
+              "黄"
+            ],
+            [
+              3154,
+              "黄",
+              "黄"
+            ],
+            [
+              3155,
+              "黄",
+              "黄"
+            ],
+            [
+              3156,
+              "黄",
+              "黄"
+            ],
+            [
+              3157,
+              "黄",
+              "黄"
+            ],
+            [
+              3158,
+              "黄",
+              "黄"
+            ],
+            [
+              3159,
+              "黄",
+              "黄"
+            ],
+            [
+              3160,
+              "黄",
+              "黄"
+            ],
+            [
+              3161,
+              "黄",
+              "黄"
+            ],
+            [
+              3162,
+              "黄",
+              "黄"
+            ],
+            [
+              3163,
+              "黄",
+              "黄"
+            ],
+            [
+              3164,
+              "赤",
+              "赤"
+            ],
+            [
+              3165,
+              "赤",
+              "赤"
+            ],
+            [
+              3166,
+              "赤",
+              "赤"
+            ],
+            [
+              3167,
+              "赤",
+              "赤"
+            ],
+            [
+              3168,
+              "赤",
+              "赤"
+            ],
+            [
+              3169,
+              "赤",
+              "赤"
+            ],
+            [
+              3170,
+              "赤",
+              "赤"
+            ],
+            [
+              3171,
+              "赤",
+              "赤"
+            ],
+            [
+              3172,
+              "赤",
+              "赤"
+            ],
+            [
+              3173,
+              "赤",
+              "赤"
+            ],
+            [
+              3174,
+              "赤",
+              "赤"
+            ],
+            [
+              3175,
+              "赤",
+              "赤"
+            ],
+            [
+              3176,
+              "青",
+              "赤"
+            ],
+            [
+              3177,
+              "青",
+              "赤"
+            ],
+            [
+              3178,
+              "青",
+              "青"
+            ],
+            [
+              3179,
+              "青",
+              "青"
+            ],
+            [
+              3180,
+              "青",
+              "青"
+            ],
+            [
+              3181,
+              "青",
+              "青"
+            ],
+            [
+              3182,
+              "青",
+              "青"
+            ],
+            [
+              3183,
+              "青",
+              "青"
+            ],
+            [
+              3184,
+              "青",
+              "青"
+            ],
+            [
+              3185,
+              "青",
+              "青"
+            ],
+            [
+              3186,
+              "青",
+              "青"
+            ],
+            [
+              3187,
+              "青",
+              "青"
+            ],
+            [
+              3188,
+              "青",
+              "青"
+            ],
+            [
+              3189,
+              "青",
+              "青"
+            ],
+            [
+              3190,
+              "緑",
+              "青"
+            ],
+            [
+              3191,
+              "緑",
+              "緑"
+            ],
+            [
+              3192,
+              "緑",
+              "緑"
+            ],
+            [
+              3193,
+              "緑",
+              "緑"
+            ],
+            [
+              3194,
+              "緑",
+              "緑"
+            ],
+            [
+              3195,
+              "緑",
+              "緑"
+            ],
+            [
+              3196,
+              "緑",
+              "緑"
+            ],
+            [
+              3197,
+              "緑",
+              "緑"
+            ],
+            [
+              3198,
+              "緑",
+              "緑"
+            ],
+            [
+              3199,
+              "緑",
+              "緑"
+            ],
+            [
+              3200,
+              "緑",
+              "緑"
+            ],
+            [
+              3201,
+              "緑",
+              "緑"
+            ],
+            [
+              3202,
+              "緑",
+              "緑"
+            ],
+            [
+              3203,
+              "黄",
+              "緑"
+            ],
+            [
+              3204,
+              "黄",
+              "黄"
+            ],
+            [
+              3205,
+              "黄",
+              "黄"
+            ],
+            [
+              3206,
+              "黄",
+              "黄"
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "VM-PRO-124",
@@ -5350,7 +7671,144 @@
       "fix": "両手が集まる絵を先に確認し、反対の膝を上げるタイミングを後ろへ分ける。",
       "fix_recipe": "VM-PRO-129",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s"
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s",
+      "artist3_relation": {
+        "type": "shared_analogy",
+        "origin": "VM-PRO-129",
+        "applies_to": "ACT-03",
+        "scope": "別作品からの類推。参照元は映像正本のVM-PRO-129。"
+      }
+    },
+    {
+      "id": "VM-AP-078",
+      "title": "手の位置だけを変えて同じ指形を滑らせる",
+      "category": "人物演技・作画",
+      "severity": "P1",
+      "symptom": "指の間の穴や指先の向きが変わらず、何を指したのか読めない。",
+      "root_cause": "手の位置だけを変えて同じ指形を滑らせる",
+      "fix": "手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。 口元を隠しても片指の時点で気分が変わって見えるか。輪の内側が縮小でも抜けるか。 手だけ、顔だけを隠し、指す対象と気分のどちらが失われるか比較。",
+      "scope": "同時に顔を囲う決めポーズなら左右差は不要。隠れた口の形は原作から確定できない。 反応が遅れて届く場面では指と表情をずらす。",
+      "basis": "原作の観察に基づく制作上の注意。原作の欠陥ではない。",
+      "fix_recipe": "VM-PRO-112",
+      "basis_type": "derived_risk",
+      "search_terms": [
+        "ためらい",
+        "ためらう",
+        "手紙",
+        "返事",
+        "指",
+        "手が棒に見える",
+        "指が固い",
+        "セリフなし"
+      ],
+      "derived_from_windows": [
+        "ACT-01",
+        "ACT-07"
+      ]
+    },
+    {
+      "id": "VM-AP-079",
+      "title": "二人の全パーツを同じ周期の複製で動かす",
+      "category": "人物演技・作画",
+      "severity": "P1",
+      "symptom": "合図と反応の役割が消え、反復しても会話に見えない。",
+      "root_cause": "二人の全パーツを同じ周期の複製で動かす",
+      "fix": "役割のある一対の変化だけを前後させ、足場と休止を共有する。 片方ずつ隠し、どちらを見ても合図の場所が読めるか。口パクの周期は別に決める。",
+      "scope": "原作の先行は24fpsで約42ms。全パーツに1fずつ付けない。ユニゾンを狙う場面では揃える。",
+      "basis": "原作の観察に基づく制作上の注意。原作の欠陥ではない。",
+      "fix_recipe": "VM-PRO-113",
+      "basis_type": "derived_risk",
+      "search_terms": [
+        "掛け合い",
+        "二人",
+        "合図",
+        "返事",
+        "足踏み",
+        "同時すぎる"
+      ],
+      "derived_from_windows": [
+        "ACT-02",
+        "ACT-10"
+      ]
+    },
+    {
+      "id": "VM-AP-080",
+      "title": "一定間隔の瞬きで意図した半目と左右差を上書きする",
+      "category": "人物演技・作画",
+      "severity": "P1",
+      "symptom": "持続する表情と通過する表情が同じ制御になっている。",
+      "root_cause": "一定間隔の瞬きで意図した半目と左右差を上書きする",
+      "fix": "感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。 顔だけの一覧で左右と感情が分かるか。全身で見たとき、手の出現が表情の変化を補うか。",
+      "scope": "半目は瞬きの途中とは限らない。口が袖に隠れたときは閉口と数えない。",
+      "basis": "原作の観察に基づく制作上の注意。原作の欠陥ではない。",
+      "fix_recipe": "VM-PRO-115",
+      "basis_type": "derived_risk",
+      "search_terms": [
+        "半目",
+        "瞬き",
+        "閉眼",
+        "ためらい",
+        "指",
+        "ためらう",
+        "沈黙",
+        "目をそらす"
+      ],
+      "derived_from_windows": [
+        "ACT-04",
+        "ACT-08"
+      ]
+    },
+    {
+      "id": "VM-AP-081",
+      "title": "欠測を補間して反動や口の芝居を作家の規則にする",
+      "category": "人物演技・作画",
+      "severity": "P1",
+      "symptom": "字幕・見切れ・別人物の赤い輪郭を同じ目と誤認する。",
+      "root_cause": "欠測を補間して反動や口の芝居を作家の規則にする",
+      "fix": "両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。 顔を小さくしても先に浮く人物を選べるか。画面移動を顔自身の反動と取り違えていないか。",
+      "scope": "寄りでは造形語彙が変わる。全ての顔から口を消す指示にはしない。",
+      "basis": "原作の観察に基づく制作上の注意。原作の欠陥ではない。",
+      "fix_recipe": "VM-PRO-116",
+      "basis_type": "derived_risk",
+      "search_terms": [
+        "縮小",
+        "見分け",
+        "見分けにくい",
+        "群像",
+        "同じ制服",
+        "主役を見失う",
+        "スマートフォン",
+        "小さい顔"
+      ],
+      "derived_from_windows": [
+        "ACT-05",
+        "ACT-11"
+      ]
+    },
+    {
+      "id": "VM-AP-082",
+      "title": "輪郭が重なったまま指の内側だけを描き込む",
+      "category": "人物演技・作画",
+      "severity": "P1",
+      "symptom": "縮小すると手が胴に吸収され、描き込みが演技に寄与しない。",
+      "root_cause": "輪郭が重なったまま指の内側だけを描き込む",
+      "fix": "手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。 上と下の輪郭を別々に指せるか。手の同一性を輪郭だけで決めていないか。",
+      "scope": "実写・加工・作画の工程は特定できない。外形から骨格や影の内側を推定しない。",
+      "basis": "原作の観察に基づく制作上の注意。原作の欠陥ではない。",
+      "fix_recipe": "VM-PRO-117",
+      "basis_type": "derived_risk",
+      "search_terms": [
+        "手が棒に見える",
+        "影絵",
+        "逆光",
+        "指先",
+        "黒つぶれ",
+        "腕が消える"
+      ],
+      "derived_from_windows": [
+        "ACT-06",
+        "ACT-12"
+      ]
     },
     {
       "id": "VM-AP-083",
@@ -5364,5 +7822,1097 @@
       "study": "odyk-gagame-visual-study-02",
       "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s"
     }
-  ]
+  ],
+  "artist3_reference": {
+    "revision": "2026-12-25",
+    "scope": "原作6本の12区間、計612コマの既存分析を再参照。Fは原版先頭0。資料中の左右は画面基準。個別の作例を根拠にした知見で、作者の工程や共通設定を断定しない。",
+    "consultations": [
+      {
+        "search_terms": [
+          "ためらい",
+          "ためらう",
+          "手紙",
+          "セリフなし",
+          "返事に迷う"
+        ],
+        "use": [
+          "ACT-01",
+          "ACT-04",
+          "IL-PRO-011",
+          "NG-107",
+          "VM-AP-078",
+          "VM-AP-080",
+          "AN-A11",
+          "AN-A15"
+        ],
+        "proposal": "手紙を出しかけて止め、相手に視線を移し、一瞬そらす。指腹を紙に残して再開。紙を隠しても迷いが伝わるか。",
+        "relation": "transfer_only"
+      },
+      {
+        "search_terms": [
+          "縮小",
+          "見分けにくい",
+          "同じ制服",
+          "スマートフォン",
+          "主役を見失う"
+        ],
+        "use": [
+          "ACT-05",
+          "IL-016",
+          "IL-PRO-205",
+          "NG-109",
+          "NG-110",
+          "VM-AP-081"
+        ],
+        "proposal": "全員の輪郭を簡略化し、主役だけ高さが変わる時刻をずらす。小画面で服の色を消しても特定できるか。",
+        "relation": "transfer_only"
+      },
+      {
+        "search_terms": [
+          "歌詞が邪魔",
+          "歌詞",
+          "指先",
+          "文字を読み始めると",
+          "演技を見失って"
+        ],
+        "use": [
+          "ACT-01/text",
+          "ACT-04/panel",
+          "DT-PRO-001",
+          "DT-PRO-132",
+          "DT-PRO-203",
+          "DT-PRO-204",
+          "DAP-001",
+          "DAP-158"
+        ],
+        "proposal": "先に指先の移動範囲を空ける。表情の変わり目で文字を一列引き、次の語は手の止めで読ませる。",
+        "relation": "transfer_only"
+      },
+      {
+        "search_terms": [
+          "手が棒に見える",
+          "指が固い",
+          "触った感じ",
+          "握る"
+        ],
+        "use": [
+          "ACT-01",
+          "ACT-06",
+          "AN-A15",
+          "AN-N08",
+          "VM-AP-078",
+          "NG-111"
+        ],
+        "proposal": "接触前、指腹が着く時、残りの指が追う時の三形を描き分ける。対象との隙間と袖の前後関係を確認する。",
+        "relation": "transfer_only"
+      }
+    ],
+    "motion": [
+      {
+        "id": "ACT-01",
+        "title": "頬を指す瞬間に表情を変える",
+        "when": "アップで好意から疑いへ転じる。台詞がなくても切り替わる瞬間を示したい。",
+        "artist": "ファル公（FARUCO）／絵・音声MIX・動画。原曲はナナヲアカリ。",
+        "work": "【原神】全部ホントで全部ウソじゃ【ファルザン】",
+        "sources": [
+          {
+            "id": "ACT-01",
+            "source": "skud4TbiK3E",
+            "start": 818,
+            "stop_exclusive": 866,
+            "fps": 24.0,
+            "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+            "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=34s"
+          },
+          {
+            "id": "ACT-07",
+            "source": "skud4TbiK3E",
+            "start": 2968,
+            "stop_exclusive": 3016,
+            "fps": 24.0,
+            "sha256": "106f1484de437b4bd79af7ee9eca97b37d2c803f5ee1ef14d945b98eeb5af2f9",
+            "url": "https://www.youtube.com/watch?v=skud4TbiK3E&t=123s"
+          }
+        ],
+        "observation": "F820で両手の輪、837で片指・半目・への字、846で両指、854で交差、855で口元へ。F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。",
+        "proposed_parts": "左右の掌と指の形、目の上縁、口角、頬の色。手と顔の前後関係を独立させる。",
+        "application": "先に輪・片側・両側の3枚で意味が変わるか見る。片側の瞬間に表情を切り替え、もう片方の手を追わせる。交差と上への移動は別に描く。",
+        "exception": "同時に顔を囲う決めポーズなら左右差は不要。隠れた口の形は原作から確定できない。 反応が遅れて届く場面では指と表情をずらす。",
+        "check": "口元を隠しても片指の時点で気分が変わって見えるか。輪の内側が縮小でも抜けるか。 手だけ、顔だけを隠し、指す対象と気分のどちらが失われるか比較。",
+        "VM": [
+          "VM-PRO-112",
+          "VM-PRO-118"
+        ],
+        "IL": "IL-014",
+        "AN": [
+          "AN-A10",
+          "AN-A02",
+          "AN-N08",
+          "AN-N09",
+          "AN-D07"
+        ],
+        "avoid_id": "VM-AP-078",
+        "risk": "手の位置だけを変えて同じ指形を滑らせる",
+        "why": "指の間の穴や指先の向きが変わらず、何を指したのか読めない。",
+        "correction": "手の形と指す先を先に原画にする。腕の移動はその後でつなぐ。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [
+          "IL-014"
+        ],
+        "source_observations": [
+          {
+            "id": "ACT-01",
+            "observation": "k19で片指・半目、28で両側から頬を指す。36で既に指が交差、37で口元へ上げる。"
+          },
+          {
+            "id": "ACT-07",
+            "observation": "F2968は画面右の片手、F2972で両側。F2981で輪、2998で片指・半目・への字、3007で両指。両区間とも17f→9f。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "effect_hypothesis": "指の向きが視線を頬へ戻し、目と口の小さな変化を強調する。",
+        "invariant": "片手で意味を変えてから、反対の手で強める。",
+        "variant": "指の本数、道具、頬以外の指示先、頭身。",
+        "pivot_and_redraw": "手首を支点に輪から指差しへ描き替える。顔より手前に指を重ね、交差で左右の指の上下を決め直す。口を隠す段は別にする。",
+        "timing_transfer": "輪から片指の間を長く、反対の手の追いを短く。2例の17対9は目安。先に読ませたいのは最初の指と表情。",
+        "search_terms": [
+          "ためらい",
+          "ためらう",
+          "手紙",
+          "返事",
+          "指",
+          "手が棒に見える",
+          "指が固い",
+          "セリフなし"
+        ]
+      },
+      {
+        "id": "ACT-02",
+        "title": "返事を別の部位に渡す",
+        "when": "二人の掛け合いで、同じ拍を共有しながら別々に反応させたい。",
+        "artist": "ファル公（FARUCO）／作詞・作編曲・映像。歌はななひら、挿絵協力はエス、MIXは妃舞ゆにこ。",
+        "work": "スシロー新エリー都店へようこそ！feat.ななひら【ゼンゼロスシロー】",
+        "sources": [
+          {
+            "id": "ACT-02",
+            "source": "6fOpyEwu2gY",
+            "start": 1146,
+            "stop_exclusive": 1182,
+            "fps": 24.0,
+            "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+            "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=47s"
+          },
+          {
+            "id": "ACT-10",
+            "source": "6fOpyEwu2gY",
+            "start": 1584,
+            "stop_exclusive": 1632,
+            "fps": 24.0,
+            "sha256": "8d93d5c8bfc2747a6f85e57b40697247c55e20a060db52199c2cd959682be703",
+            "url": "https://www.youtube.com/watch?v=6fOpyEwu2gY&t=66s"
+          }
+        ],
+        "observation": "F1149/1159/1169/1179に相棒の目の形、各1f後に主役の両目を結ぶ線の傾きの符号が替わる。寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。",
+        "proposed_parts": "主役の傾き、相棒の目、口の開閉、接地影。",
+        "application": "同じ拍の上で、どちらが合図を送り、何で返すかを決める。相棒の目を合図、主役の傾きを返事にした案と逆の案を比較する。",
+        "exception": "原作の先行は24fpsで約42ms。全パーツに1fずつ付けない。ユニゾンを狙う場面では揃える。",
+        "check": "片方ずつ隠し、どちらを見ても合図の場所が読めるか。口パクの周期は別に決める。",
+        "VM": [
+          "VM-PRO-113",
+          "VM-PRO-119"
+        ],
+        "IL": null,
+        "AN": [
+          "AN-A07",
+          "AN-N01",
+          "AN-N02",
+          "AN-N06",
+          "AN-A08"
+        ],
+        "avoid_id": "VM-AP-079",
+        "risk": "二人の全パーツを同じ周期の複製で動かす",
+        "why": "合図と反応の役割が消え、反復しても会話に見えない。",
+        "correction": "役割のある一対の変化だけを前後させ、足場と休止を共有する。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [],
+        "source_observations": [
+          {
+            "id": "ACT-02",
+            "observation": "主役の両目を結ぶ線は−17.1〜+15.38°。k4,14,24,34で符号反転。相棒の目の形は3,13,23,33で反転。"
+          },
+          {
+            "id": "ACT-10",
+            "observation": "寄りではF1588–1589、1598–1599、1608–1609（k4–5、14–15、24–25）で閉口。F1618–1619は保留。共同挿絵のため演技のみ参照。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "effect_hypothesis": "小さい目の変化と大きい姿勢変化が交互に目に入り、二人の応答に見えやすい。",
+        "invariant": "片方が送った合図を別の人物の別の部位で受ける。",
+        "variant": "先行役、目を耳や小物へ、頭の傾きを肩へ。",
+        "pivot_and_redraw": "相棒の上下瞼を眼球より前に置き、丸目と細目を差し替える。主役は首の付け根で傾け、三つ編みが肩を跨ぐ絵で前後を確認。",
+        "timing_transfer": "目の変化の間隔10に対し傾きの遅れ1。合図が一巡する前に応答を始める。口の開閉は別に設計。",
+        "search_terms": [
+          "掛け合い",
+          "二人",
+          "合図",
+          "返事",
+          "足踏み",
+          "同時すぎる"
+        ]
+      },
+      {
+        "id": "ACT-03",
+        "title": "腕を先に見せ、同じ導入から決めを変える",
+        "when": "全身の速い踊りで、顔・掌・支持脚を同時に見せたい。",
+        "artist": "channel（CAST／x_cast_x）／映像。音楽はサツキ。",
+        "work": "メズマライザー / 初音ミク・重音テトSV - Mesmerizer",
+        "sources": [
+          {
+            "id": "ACT-03",
+            "source": "19y8YTbvri8",
+            "start": 2760,
+            "stop_exclusive": 2808,
+            "fps": 24.0,
+            "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+            "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=115s"
+          },
+          {
+            "id": "ACT-09",
+            "source": "19y8YTbvri8",
+            "start": 120,
+            "stop_exclusive": 168,
+            "fps": 24.0,
+            "sha256": "347aa7490ed10af29df705498a8677d29ef0d0ccf2ba05ae6813f70d41a223b0",
+            "url": "https://www.youtube.com/watch?v=19y8YTbvri8&t=5s"
+          }
+        ],
+        "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+        "proposed_parts": "左右の掌、袖、胸郭、骨盤、左右の支持点、後ろ髪。",
+        "application": "腕の方向を先に出し、脚の形を追わせる。額脇で片目を残し、次の決めで上方に広げるか、両掌で笑顔を囲むかを選ぶ。",
+        "exception": "作画間隔はこの振付の値。接地の力や関節角はこの観察から断定しない。",
+        "check": "手袋と袖を別々に追う。シルエットでどちらの足が残るか、目元の表情が隠れないかを見る。",
+        "VM": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "IL": "IL-015",
+        "AN": [
+          "AN-N01",
+          "AN-N11",
+          "AN-A05",
+          "AN-D03",
+          "AN-D10"
+        ],
+        "avoid_id": "VM-AP-077",
+        "risk": "手と脚の決めを毎回一枚に詰め込む",
+        "why": "同じ瞬間に輪郭が複数箇所で反転し、注目する順序がなくなる。",
+        "correction": "到達と支持変更を別の絵で試し、次の長めの間で姿勢を読ませる。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [
+          "IL-015"
+        ],
+        "source_observations": [
+          {
+            "id": "ACT-03",
+            "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。"
+          },
+          {
+            "id": "ACT-09",
+            "observation": "右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "shared_analogy",
+          "parts": "production_proposal",
+          "effect": "hypothesis",
+          "analogy_origin": "VM-PRO-129"
+        },
+        "effect_hypothesis": "導入を覚えた観客は最後の手の位置と表情の違いに気づきやすい。",
+        "invariant": "腕で方向を示し、脚が追い、目の脇に一度集める。",
+        "variant": "腕を広げる方向、最後の表情、左右の役割。",
+        "pivot_and_redraw": "肩と骨盤を別支点にする。曲げ脚が軸脚の前を横切る絵で腿と靴を描き替える。前腕が顔前を通る絵と額の脇で止まる絵で掌を交換する。",
+        "timing_transfer": "腕から脚の間は次の保持より短い。F2783から1・7・7f、F135から1・7・8f。手を読ませてから身体全体を開く。",
+        "search_terms": [
+          "ダンス",
+          "振付",
+          "反復",
+          "マンネリ",
+          "支持脚",
+          "片脚",
+          "決め"
+        ]
+      },
+      {
+        "id": "ACT-04",
+        "title": "瞼を切り替える場面と、表情を保つ場面を選ぶ",
+        "when": "ウインクから手振りへ移る、または同じ顔を反復させたい。",
+        "artist": "channelcaststation（channel／CAST／x_cast_x）／MV。作詞作編曲・MIX・原盤制作は柊マグネタイト。",
+        "work": "雑魚 / 亞北ネル",
+        "sources": [
+          {
+            "id": "ACT-04",
+            "source": "kqj7b59D85Y",
+            "start": 1419,
+            "stop_exclusive": 1467,
+            "fps": 24.0,
+            "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+            "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=59s"
+          },
+          {
+            "id": "ACT-08",
+            "source": "kqj7b59D85Y",
+            "start": 4368,
+            "stop_exclusive": 4416,
+            "fps": 24.0,
+            "sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+            "url": "https://www.youtube.com/watch?v=kqj7b59D85Y&t=182s"
+          }
+        ],
+        "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。",
+        "proposed_parts": "左右の上瞼・下瞼、虹彩、眉、袖口、指先、髪の根元と先。",
+        "application": "状態が変わる絵にだけ左右別の指示を置く。無表情を保つ段では顔を固定して枠や隣の反復像に変化を渡す。",
+        "exception": "半目は瞬きの途中とは限らない。口が袖に隠れたときは閉口と数えない。",
+        "check": "顔だけの一覧で左右と感情が分かるか。全身で見たとき、手の出現が表情の変化を補うか。",
+        "VM": [
+          "VM-PRO-115",
+          "VM-PRO-121"
+        ],
+        "IL": "IL-015",
+        "AN": [
+          "AN-N06",
+          "AN-A03",
+          "AN-A06",
+          "AN-D05",
+          "AN-A05"
+        ],
+        "avoid_id": "VM-AP-080",
+        "risk": "一定間隔の瞬きで意図した半目と左右差を上書きする",
+        "why": "持続する表情と通過する表情が同じ制御になっている。",
+        "correction": "感情の切替点と保持区間を先に書き、必要な箇所だけ閉眼を足す。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [
+          "IL-015"
+        ],
+        "source_observations": [
+          {
+            "id": "ACT-04",
+            "observation": "F1419は画面左目を閉じ、1428で逆側、1438で両閉、1450で両開と袖口の指先。1459で中央から右枠へ切り替わり、片手は目の脇、反対の腕と片脚は画面右へ。"
+          },
+          {
+            "id": "ACT-08",
+            "observation": "別カットは半目と歯を見せた口のまま48f。同じ作家でも顔を更新しない選択がある。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "effect_hypothesis": "片目の左右差が変化の印になり、形を保つ顔は周囲の動きを比較する基準になる。",
+        "invariant": "片目、両閉、半目を別の状態として扱う。",
+        "variant": "ウインクの側、顔を保つ時間、変化を受け持つ袖や枠。",
+        "pivot_and_redraw": "目尻側を基準に上瞼を虹彩の前で切り替える。袖が口を覆う絵では顔より前、指が袖口から出る絵では袖の手前に指先を描き足す。",
+        "timing_transfer": "交替間隔は9・10・12f。別例は顔の形を48f維持。次の意味が来るまで顔を保ち、自動瞬きを割り込ませない。",
+        "search_terms": [
+          "半目",
+          "瞬き",
+          "閉眼",
+          "ためらい",
+          "指",
+          "ためらう",
+          "沈黙",
+          "目をそらす"
+        ]
+      },
+      {
+        "id": "ACT-05",
+        "title": "口線を省き、上下の拍と寄りで反応を伝える",
+        "when": "単純な顔の群像から一人に注目を移したい。",
+        "artist": "エジエレキ（edielec）／映像・イラスト。音楽と詞はピノキオピー。",
+        "work": "ピノキオピー - ありふれたせかいせいふく feat. 初音ミク / Common World Domination",
+        "sources": [
+          {
+            "id": "ACT-05",
+            "source": "8Z3TbMBfDM0",
+            "start": 1260,
+            "stop_exclusive": 1320,
+            "fps": 29.97,
+            "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+            "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=42s"
+          },
+          {
+            "id": "ACT-11",
+            "source": "8Z3TbMBfDM0",
+            "start": 4332,
+            "stop_exclusive": 4392,
+            "fps": 29.97,
+            "sha256": "1d0c1ffd9d7e515183961ee41519c7eb5bde02d90d0c7037c916d13b31977cb9",
+            "url": "https://www.youtube.com/watch?v=8Z3TbMBfDM0&t=144s"
+          }
+        ],
+        "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。F1301–1304の赤い両眼の中点Yは187.49→168.45→155.01→145.55付近。F1299–1300は欠測。別区間の中央はF4334/4346/4358で高く、6f後に低い。F4369で目の寄りに切り替わる。",
+        "proposed_parts": "前列と後列、顔の白地、左右の赤い目、寄りの別原画。",
+        "application": "遠景は群れの上下の位相差に演技を持たせる。近景で初めて目や手の情報を増やす。",
+        "exception": "寄りでは造形語彙が変わる。全ての顔から口を消す指示にはしない。",
+        "check": "顔を小さくしても先に浮く人物を選べるか。画面移動を顔自身の反動と取り違えていないか。",
+        "VM": [
+          "VM-PRO-116",
+          "VM-PRO-122"
+        ],
+        "IL": "IL-016",
+        "AN": [
+          "AN-N07",
+          "AN-N10",
+          "AN-D01",
+          "AN-D04",
+          "AN-A12"
+        ],
+        "avoid_id": "VM-AP-081",
+        "risk": "欠測を補間して反動や口の芝居を作家の規則にする",
+        "why": "字幕・見切れ・別人物の赤い輪郭を同じ目と誤認する。",
+        "correction": "両目が見える区間だけで移動方向を記録し、隠れた区間は未計測として設計案と分ける。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [
+          "IL-016"
+        ],
+        "source_observations": [
+          {
+            "id": "ACT-05",
+            "observation": "F1283から左端の青緑の髪が後列の正面像に重なる。F1285で桃色の輪が見え、F1288で前景の赤い片目が左端に現れる。F1291–1293も輪の左に赤い片目と白い頬が見え、横顔は画面左を向く。ACT-05ではF1294–1297も横顔が続く。F1298から下側に入る正面像は別に追う。k39は一部見切れ、40は字幕。左右の赤色成分の中点Yは41→44で187.49→168.45→155.01→145.55付近。上昇を続ける。"
+          },
+          {
+            "id": "ACT-11",
+            "observation": "別の並びで中央が高いのは2,14,26、低いのは8,20,32。37で目の寄りへ切替。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "same_work",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "effect_hypothesis": "顔の情報を絞ると、群れから外れる高さや前後差が目につく。",
+        "invariant": "群像の周期を見せ、主役の位置または画角を一つ変える。",
+        "variant": "人数、浮く方向、顔の記号、寄りで増やす情報。",
+        "pivot_and_redraw": "列ごとに足元を基準に上下を分け、前景の頭が列を遮る絵から前景を独立。極端な寄りで目の輪郭とハイライトを新しく描く。",
+        "timing_transfer": "F4334から高低差を6fごとに反転し12fで戻る。寄りは別カット。欠測区間から加減速を決めない。",
+        "search_terms": [
+          "縮小",
+          "見分け",
+          "見分けにくい",
+          "群像",
+          "同じ制服",
+          "主役を見失う",
+          "スマートフォン",
+          "小さい顔"
+        ],
+        "observation_limit": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
+        "turn_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
+      },
+      {
+        "id": "ACT-06",
+        "title": "指先と胴の隙間で、黒い腕を読ませる",
+        "when": "内側の線や表情を使えない影絵・逆光・小さな人物。",
+        "artist": "エジエレキ（edielec）／制作。音楽は二む。",
+        "work": "せっせっせ",
+        "sources": [
+          {
+            "id": "ACT-06",
+            "source": "Hy492sTXN0Q",
+            "start": 600,
+            "stop_exclusive": 660,
+            "fps": 29.97,
+            "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+            "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=20s"
+          },
+          {
+            "id": "ACT-12",
+            "source": "Hy492sTXN0Q",
+            "start": 3147,
+            "stop_exclusive": 3207,
+            "fps": 29.97,
+            "sha256": "da8d51dfcb1f08c092f9aa98955e12b8980a583ae4f507e861665406b3eca550",
+            "url": "https://www.youtube.com/watch?v=Hy492sTXN0Q&t=105s"
+          }
+        ],
+        "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。",
+        "proposed_parts": "頭の明部、腕の外形、手首、指の隙間、胴、背景、色の境界。",
+        "application": "上段を残したまま下段との間に背景が抜ける原画を作る。指を開く絵と腕を長く伸ばす絵を分け、縮小した黒一色で比較。",
+        "exception": "実写・加工・作画の工程は特定できない。外形から骨格や影の内側を推定しない。",
+        "check": "上と下の輪郭を別々に指せるか。手の同一性を輪郭だけで決めていないか。",
+        "VM": [
+          "VM-PRO-117",
+          "VM-PRO-123"
+        ],
+        "IL": null,
+        "AN": [
+          "AN-N04",
+          "AN-N12",
+          "AN-D02",
+          "AN-D06",
+          "AN-A09"
+        ],
+        "avoid_id": "VM-AP-082",
+        "risk": "輪郭が重なったまま指の内側だけを描き込む",
+        "why": "縮小すると手が胴に吸収され、描き込みが演技に寄与しない。",
+        "correction": "手首・肘の外形を先にずらし、背景が抜ける場所を残してから内側を描く。",
+        "status": "原作からの観察と応用案。部品構成は提案。",
+        "linked_art": [],
+        "source_observations": [
+          {
+            "id": "ACT-06",
+            "observation": "F605の上段に拳状の輪郭。606–608ではそれを残して下段に開いた指の腕が見える。610–614は水平の腕。F656→657–658も上段を残して下段が現れる。同じ手首の軌跡は未確定。"
+          },
+          {
+            "id": "ACT-12",
+            "observation": "頭側と胴で色が異なるのはF3150、3176–3177、3190、3203。F3202は緑。F3163→3164では単色の黄から赤に切り替わる。"
+          }
+        ],
+        "relation": {
+          "sources": "same_video_distinct_windows",
+          "VM": "related_entries_check_intersection",
+          "IL": "no_direct_style",
+          "avoid_id": "derived_risk",
+          "parts": "production_proposal",
+          "effect": "hypothesis"
+        },
+        "effect_hypothesis": "上段が残るため、下段に現れる指先の隙間だけでも変化を認識できる。",
+        "invariant": "残す外形と新しく見せる外形を分ける。",
+        "variant": "腕を枝や袖に置換。見える隙間の方向と大きさ。",
+        "pivot_and_redraw": "制作では肩から肘までを支え、手首から先を交換。胴と腕が一体になる絵では黒い合成輪郭、再び分かれる絵で肘と開いた指を描き直す。隠れた腕の左右は未確定。",
+        "timing_transfer": "下段の開きは3fと2f、最初の水平は5f。短い分離と長い止めを対比し、手首の落下速度に換算しない。",
+        "search_terms": [
+          "手が棒に見える",
+          "影絵",
+          "逆光",
+          "指先",
+          "黒つぶれ",
+          "腕が消える"
+        ]
+      }
+    ],
+    "timing": [
+      {
+        "id": "ACT-01/text",
+        "title": "片側の文字を退かせ、顔に視線を戻す",
+        "source_ids": [
+          "ACT-01",
+          "ACT-07"
+        ],
+        "observation": "F836→837、F2997→2998で左の大字が退き、右の字の間が開く。同時に片指・半目・への字へ。F846とF3007で両指が揃う。",
+        "effect_hypothesis": "読む場所を減らすと指先に戻りやすい。",
+        "invariant": "表情の転換を新しい長文の読み始めと競わせない。",
+        "application": "広告なら見出しの片列を消し、商品の指示点を開ける。左右や文字量は変えてよい。",
+        "risk": "顔の前に新しい語を一斉に出す。",
+        "exception": "全文を読ませる字幕は消さず、位置を分ける。",
+        "check": "無音で文字だけを追った後に、最初の片指を拾えるか。",
+        "search_terms": [
+          "歌詞が邪魔",
+          "歌詞",
+          "指先",
+          "ダンスMV",
+          "文字を読み始めると",
+          "演技を見失う",
+          "大きく表示"
+        ],
+        "links": [
+          "DT-PRO-001",
+          "DT-PRO-203",
+          "DAP-001",
+          "DAP-014"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-01",
+            "frame": 837,
+            "beat_delta_ms": 68
+          },
+          {
+            "window": "ACT-07",
+            "frame": 2998,
+            "beat_delta_ms": 63
+          }
+        ]
+      },
+      {
+        "id": "ACT-04/panel",
+        "title": "枠を飛ばし、到着後の持ち物を見せる",
+        "source_ids": [
+          "VM-PRO-121",
+          "ACT-04"
+        ],
+        "observation": "観察窓のF516–519は右枠に鞄を持つ人物。F520で左枠に切り替わり、F535までの範囲で腕の先に長方形の物が見える。スマートフォンのように見えるが用途は未確定。 別区間のF1458→1459は中央から右へ全身ごと移る。",
+        "effect_hypothesis": "黒地に残す一窓が次に読む場所を限定する。",
+        "invariant": "枠の交換は短く、交換後は持ち物の輪郭が読めるまで保つ。",
+        "application": "商品名と製品の二窓を交替。観察窓内の4対16は前後を切った値で、保持比の規定には使わない。",
+        "risk": "黒帯を横断する架空の軌道を足す。",
+        "exception": "連続する物体追跡が必須なら途中の位置を見せる。",
+        "check": "切替直後に人物、道具、文字が重なっていないか。",
+        "search_terms": [
+          "画面分割",
+          "歌詞が邪魔",
+          "指先",
+          "縦枠",
+          "スマートフォン",
+          "黒余白"
+        ],
+        "links": [
+          "DT-PRO-132",
+          "DT-PRO-204",
+          "DAP-158",
+          "DAP-015"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-04",
+            "frame": 1459,
+            "beat_delta_ms": -184
+          }
+        ],
+        "extra_window": {
+          "source": "kqj7b59D85Y",
+          "source_sha256": "5314836803268fc6f4bd3cdf0a633550f98bdbab8fdb9d1a18d903f60d7b5c55",
+          "start": 516,
+          "stop_exclusive": 536,
+          "fps": 24
+        }
+      },
+      {
+        "id": "ACT-06/color",
+        "title": "一部から渡す色と一斉に替える色",
+        "source_ids": [
+          "ACT-12"
+        ],
+        "observation": "中央の頭と胴はF3150で黄／緑、3151で黄。3164で両方赤。3176–3177で青／赤、3178で青。3190で緑／青、3191から3202まで緑。3203で黄／緑、3204で黄。",
+        "effect_hypothesis": "小さな色の先行が次の主色を予告する。",
+        "invariant": "輪郭の移動と色の境界を別に管理する。",
+        "application": "タイトルの先頭字から残りへ色を渡す。強く切る箇所だけ一斉に変更。",
+        "risk": "移行色を全画面の中間色に平均する。",
+        "exception": "色が状態や警告を示す場合は混在を避ける。",
+        "check": "白黒でも形が残るか、二領域を別に見て順序が読めるか。",
+        "search_terms": [
+          "色替え",
+          "配色",
+          "移行",
+          "頭",
+          "胴",
+          "タイトル"
+        ],
+        "links": [
+          "DT-PRO-019",
+          "DAP-020"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-12",
+            "frame": 3150,
+            "beat_delta_ms": 128
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3164,
+            "beat_delta_ms": 154
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3176,
+            "beat_delta_ms": 113
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3190,
+            "beat_delta_ms": 139
+          },
+          {
+            "window": "ACT-12",
+            "frame": 3203,
+            "beat_delta_ms": 131
+          }
+        ],
+        "measurement": {
+          "size": [
+            640,
+            360
+          ],
+          "median_xyxy_exclusive": [
+            [
+              310,
+              90,
+              330,
+              113
+            ],
+            [
+              310,
+              165,
+              330,
+              188
+            ]
+          ],
+          "samples_head_body": [
+            [
+              3147,
+              "緑",
+              "緑"
+            ],
+            [
+              3148,
+              "緑",
+              "緑"
+            ],
+            [
+              3149,
+              "緑",
+              "緑"
+            ],
+            [
+              3150,
+              "黄",
+              "緑"
+            ],
+            [
+              3151,
+              "黄",
+              "黄"
+            ],
+            [
+              3152,
+              "黄",
+              "黄"
+            ],
+            [
+              3153,
+              "黄",
+              "黄"
+            ],
+            [
+              3154,
+              "黄",
+              "黄"
+            ],
+            [
+              3155,
+              "黄",
+              "黄"
+            ],
+            [
+              3156,
+              "黄",
+              "黄"
+            ],
+            [
+              3157,
+              "黄",
+              "黄"
+            ],
+            [
+              3158,
+              "黄",
+              "黄"
+            ],
+            [
+              3159,
+              "黄",
+              "黄"
+            ],
+            [
+              3160,
+              "黄",
+              "黄"
+            ],
+            [
+              3161,
+              "黄",
+              "黄"
+            ],
+            [
+              3162,
+              "黄",
+              "黄"
+            ],
+            [
+              3163,
+              "黄",
+              "黄"
+            ],
+            [
+              3164,
+              "赤",
+              "赤"
+            ],
+            [
+              3165,
+              "赤",
+              "赤"
+            ],
+            [
+              3166,
+              "赤",
+              "赤"
+            ],
+            [
+              3167,
+              "赤",
+              "赤"
+            ],
+            [
+              3168,
+              "赤",
+              "赤"
+            ],
+            [
+              3169,
+              "赤",
+              "赤"
+            ],
+            [
+              3170,
+              "赤",
+              "赤"
+            ],
+            [
+              3171,
+              "赤",
+              "赤"
+            ],
+            [
+              3172,
+              "赤",
+              "赤"
+            ],
+            [
+              3173,
+              "赤",
+              "赤"
+            ],
+            [
+              3174,
+              "赤",
+              "赤"
+            ],
+            [
+              3175,
+              "赤",
+              "赤"
+            ],
+            [
+              3176,
+              "青",
+              "赤"
+            ],
+            [
+              3177,
+              "青",
+              "赤"
+            ],
+            [
+              3178,
+              "青",
+              "青"
+            ],
+            [
+              3179,
+              "青",
+              "青"
+            ],
+            [
+              3180,
+              "青",
+              "青"
+            ],
+            [
+              3181,
+              "青",
+              "青"
+            ],
+            [
+              3182,
+              "青",
+              "青"
+            ],
+            [
+              3183,
+              "青",
+              "青"
+            ],
+            [
+              3184,
+              "青",
+              "青"
+            ],
+            [
+              3185,
+              "青",
+              "青"
+            ],
+            [
+              3186,
+              "青",
+              "青"
+            ],
+            [
+              3187,
+              "青",
+              "青"
+            ],
+            [
+              3188,
+              "青",
+              "青"
+            ],
+            [
+              3189,
+              "青",
+              "青"
+            ],
+            [
+              3190,
+              "緑",
+              "青"
+            ],
+            [
+              3191,
+              "緑",
+              "緑"
+            ],
+            [
+              3192,
+              "緑",
+              "緑"
+            ],
+            [
+              3193,
+              "緑",
+              "緑"
+            ],
+            [
+              3194,
+              "緑",
+              "緑"
+            ],
+            [
+              3195,
+              "緑",
+              "緑"
+            ],
+            [
+              3196,
+              "緑",
+              "緑"
+            ],
+            [
+              3197,
+              "緑",
+              "緑"
+            ],
+            [
+              3198,
+              "緑",
+              "緑"
+            ],
+            [
+              3199,
+              "緑",
+              "緑"
+            ],
+            [
+              3200,
+              "緑",
+              "緑"
+            ],
+            [
+              3201,
+              "緑",
+              "緑"
+            ],
+            [
+              3202,
+              "緑",
+              "緑"
+            ],
+            [
+              3203,
+              "黄",
+              "緑"
+            ],
+            [
+              3204,
+              "黄",
+              "黄"
+            ],
+            [
+              3205,
+              "黄",
+              "黄"
+            ],
+            [
+              3206,
+              "黄",
+              "黄"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "ACT-03/repeat",
+        "title": "同じ入りから結末を分ける",
+        "source_ids": [
+          "ACT-03",
+          "ACT-09"
+        ],
+        "observation": "右の赤い衣装。F2783で片腕、2784で片脚、2791で額側へ腕を移して画面左目を閉じ、2798で両腕上、2806で胸に手を集める。右の赤い衣装。F135→136→143で同じ導入。F150まで額側、F151–167は顔の両脇に掌を開き、両目を閉じて笑う。",
+        "effect_hypothesis": "既視感が最後の違いを見る準備になる。",
+        "invariant": "初めの順序を共有し、終点の外形に差を作る。",
+        "application": "反復タイトルは同じ順で集め、最後だけ上へ放つか中央に畳む。",
+        "risk": "全回を複製する、または導入から全部変える。",
+        "exception": "ループの継ぎ目を隠すときは終点を合わせる。",
+        "check": "終点を隠せば同系統、終点だけなら異なる役割と読めるか。",
+        "search_terms": [
+          "反復",
+          "ダンスMV",
+          "振付",
+          "マンネリ",
+          "変化"
+        ],
+        "links": [
+          "VM-PRO-114",
+          "VM-PRO-120"
+        ],
+        "beat_samples": [
+          {
+            "window": "ACT-03",
+            "frame": 2798,
+            "beat_delta_ms": -120
+          },
+          {
+            "window": "ACT-09",
+            "frame": 151,
+            "beat_delta_ms": -140
+          }
+        ]
+      }
+    ],
+    "timing_note": "拍差は既存の推定拍に対する符号付きミリ秒。歌詞・楽器・音節との意味上の同期や制作意図は未検証。"
+  }
 }

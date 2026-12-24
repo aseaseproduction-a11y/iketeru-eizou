@@ -1,0 +1,102 @@
+{
+  "schema_version": "daily_video_tutorials_v1",
+  "atlas_domain": "video",
+  "content_kind": "tutorial_knowhow",
+  "updated_at": "2026-12-25T08:57:07+09:00",
+  "canonical_atlas_protected": true,
+  "total_registered": 1,
+  "items": [
+    {
+      "date": "2026-12-25",
+      "video_id": "TRaN4lIrpqk",
+      "title": "【背景メイキング】ジオメトリノードで日本の山道ジェネレータを作ってみた【Blender】",
+      "creator": "サコッシュ伊藤3D",
+      "url": "https://www.youtube.com/watch?v=TRaN4lIrpqk",
+      "era": "recent",
+      "duration_sec": 639.06,
+      "tutorial_domain": "blender_3d",
+      "topic_category": "blender_3d",
+      "usefulness_score": 92,
+      "summary_3lines": "Blenderのジオメトリノードとシェーダー・コンポジットを連携させ、カーブ1本の編集だけで道路・ガードレール・電柱/電線・地形・植生・照明まで連動生成する日本の山道ジェネレータ設計講座。\n植木算（Ceil+1）による端部保証、Raycast接地、Store Named Attributeでの擬似UV連携、Geometry Proximity地形平坦化、Dot Productによる片側山/片側谷の分離など実務で汎用的に使える数理ノード構成を網羅。\n仕上げにはLight Path（Is Camera Ray）によるHDRI背景×Sky Texture照明の分離、遠景限定Volume Scatter（Density 0.003）、RGB Curves＋Glare（Bloom）＋Unsharp Maskによる空気感・ルック構築まで一貫して実測解説している。",
+      "related_recipe_ids": [
+        "VM-PRO-090",
+        "VM-PRO-091",
+        "VM-PRO-098"
+      ],
+      "related_antipattern_ids": [
+        "VM-AP-013",
+        "VM-AP-041",
+        "VM-AP-058",
+        "VM-AP-061"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "02:07",
+          "technique_title": "植木算（Curve Length÷間隔→Ceil+1）による支柱・電柱の両端保証等間隔配置",
+          "ng_example": "Resample CurveのLength指定や固定Count値で支柱を配置すると、カーブ延長時に終端に支柱が来ず欠けたり間隔が不揃いになる。",
+          "pro_solution": "カーブ全長を基準間隔で割ってCeilで切り上げ、さらに+1（植木算）した本数でResampleすることで、長さを変えても始点・終点の両端を含めた等間隔配置を保証する。",
+          "concrete_parameters": "Curve Length → Math(Divide: Value 4.000 [電柱は Integer: 10]) → Math(Ceil) → Math(Add: Value 1.000) → Resample Curve(Mode: Count)"
+        },
+        {
+          "timestamp": "02:51",
+          "technique_title": "RaycastのHit Positionスナップによる起伏地形への非貫通・自動接地",
+          "ng_example": "道路や支柱を平坦なZ=0基準で配置すると、高低差のある山道カーブで支柱や看板が宙に浮く・地形に埋没する（VM-AP-061）。",
+          "pro_solution": "配置ポイントまたはベースカーブから地面メッシュへRaycastを飛ばし、Hit PositionをSet Positionへ渡すことで地形の起伏に自動追従・非貫通接地させる。",
+          "concrete_parameters": "Raycast(Target Geometry: 地面メッシュ, Ray Direction: 下向き/Z軸) → Hit Position → Set Position(Position)"
+        },
+        {
+          "timestamp": "03:20",
+          "technique_title": "Store Named Attributeによるカーブ追従プロシージャル道路標示（白線・破線・タイヤ跡）と排水カマボコ断面",
+          "ng_example": "カーブをメッシュ化した後でUV展開や手動ペイントで白線・破線を描くと、カーブの延長や曲げ直しでテクスチャが歪み都度修正が必要になる。また完全フラットの道路面はCG臭さ（VM-AP-058）が出る。",
+          "pro_solution": "Curve to Mesh前にカーブ進行方向（Spline Parameter）と横断方向（断面X位置）をStore Named Attributeで保存し、シェーダー側でAttributeとして受け取り数式（Divide/Fraction/Less Than）で破線・路肩線・タイヤ跡（Noise+Color Ramp）・路肩苔を生成する。形状はFloat Curveで中央がわずかに高いカマボコ断面にする。",
+          "concrete_parameters": "GN側: Spline Parameter → Store Named Attribute(curves_along) / 断面Position.X → Store Named Attribute(curves_across)。Shader側: Attribute(curves_across)→Absolute→Less Than(0.095)でセンター線幅、Attribute(curves_along)→Divide(5.000)→Fraction→Less Than(0.540)で破線ピッチをMultiply合成。さらにSpline Parameter(Factor)→Float Curveで道路中央のカマボコ排水断面を生成。"
+        },
+        {
+          "timestamp": "04:46",
+          "technique_title": "Geometry Proximity×Map Rangeによる道路周辺の自動地形平坦化（切り開き）",
+          "ng_example": "ノイズで山岳地形を生成したまま道路カーブを通すと、山肌が道路面を突き破って道路が埋まり、カーブを動かすたびにスカルプト修正が必要になる。",
+          "pro_solution": "地形ジオメトリ上で道路メッシュとの最短距離をGeometry Proximityで取得し、Map Rangeで一定距離内の地形ノイズ高さを0へ減衰させることで、カーブ編集に連動して道路周辺だけが自動で切り開き平坦化される。",
+          "concrete_parameters": "地形メッシュ側: Geometry Proximity(Target: 道路ジオメトリ, Distance) → Map Range(Clamp: True, From Min: 4.000, From Max: 6.000, To Min: 0.000, To Max: 1.000) → 山岳ノイズ変位（Z高さ）へ乗算し道路周辺4m以内を完全平坦化・4〜6mをなだらかに接続。"
+        },
+        {
+          "timestamp": "05:17",
+          "technique_title": "Dot Product（内積）の左右判定による「片側山・片側谷」の非対称山道地形生成",
+          "ng_example": "道路の左右両側に対して均一に山岳ノイズを適用すると、ただの溝や谷底になり日本の山道らしい「片側が法面（山）・片側が崖（谷）」の構図にならない。",
+          "pro_solution": "道路上の最寄り点からの方向ベクトルと道路の向きをDot Product（内積）で判定して左右を切り分け、片側のみ標高を上げて法面・山を作り、反対側を下げて谷にする。",
+          "concrete_parameters": "Geometry Proximity(Sample Position)と現在頂点Positionの差分ベクトル、および道路進行方向/直交ベクトルをDot Productで内積計算し、出力の正負で片側（山側）と逆側（谷側）の地形高さ係数を分離制御。"
+        },
+        {
+          "timestamp": "05:56",
+          "technique_title": "法線勾配フィルタによる急斜面植生除外＆Bounding Box連動のGrid自動解像度維持",
+          "ng_example": "地形全体に無条件で木を散布すると崖や急斜面にも不自然に直立した木が生えすぎる。また地形Gridのサイズ・頂点数を固定にすると、道路を長く伸ばした時にポリゴンが粗くなり地形と植生が破綻する。",
+          "pro_solution": "法線（Normal）の傾きフィルタで急斜面を散布対象から除外し、さらに道路のBounding BoxサイズとGridの大きさ・頂点数を連動させることで、道路をどこまで伸ばしても同じメッシュ解像度と自然な植生分布を維持する。",
+          "concrete_parameters": "植生フィルタ: Normal(Z成分)を閾値判定し水平に近い面のSelectionのみDistribute Points on Facesへ入力。解像度連動: 道路カーブのBounding Boxサイズを取得し、地形GridのSizeおよびVertices数を動的算出してポリゴン密度を一定維持。"
+        },
+        {
+          "timestamp": "07:28",
+          "technique_title": "Floored Modulo＋Geometry Proximityのテーパー電柱ボルト吸着＆Float Curveによる電線たるみ再現",
+          "ng_example": "先細り（テーパー）形状の電柱に固定Xオフセットで足場ボルトを並べると上段で宙に浮き、電線を直線で繋ぐと重力感のないピンと張った不自然な線になる。",
+          "pro_solution": "インデックスの剰余（Floored Modulo）で交互配置したボルトをGeometry Proximityでテーパー表面へ吸着させ、電線はPoints to Curveで生成後Spline Parameter＋Float Curveで中央が自重で垂れ下がる曲線を与える。",
+          "concrete_parameters": "足場ボルト: 支柱ポイントのIndex → Floored Modulo(2)で左右オフセット方向を交互切替 ＋ Geometry Proximityでテーパー電柱の表面へ吸着配置。電線: 装着点同士をPoints to Curveで接続 → Resample Curve → Spline Parameter(Factor) → Float Curve（中央が下がるU字カーブ）→ Set Position(Z)。"
+        },
+        {
+          "timestamp": "08:52",
+          "technique_title": "曲面メッシュに対するカーブ係数属性（擬似UV）保存による均一幅ストライプ描画（反射板）",
+          "ng_example": "円柱側面にObject座標やGenerated座標のままWave Textureを適用すると、曲率により端の縞模様が引き伸ばされたり幅が揃わなくなる。",
+          "pro_solution": "ジオメトリノードでメッシュ化する直前に縦カーブと横（周）カーブそれぞれの係数をStore Named Attributeで保存し、擬似UV座標としてシェーダーのWave Textureへ渡すことで曲面でも均一幅の反射板ストライプを描画する。",
+          "concrete_parameters": "GN側(Reflector): Curve Line(Start Z: 0.67 m, End Z: 1.37 m)→Store Named Attribute(Reflector_height)、Curve Circle(Resolution: 32, Radius: 1 m)→Spline Parameter(Factor)→Store Named Attribute(Reflector) → Curve to Mesh。Shader側: Reflector_heightをGreater Than(0.080)×Less Than(0.920)で上下マスクし、ReflectorをWave Texture(Scale: 0.500)→Color Ramp(Constant, Pos: 0.540)で縞模様化。"
+        },
+        {
+          "timestamp": "09:50",
+          "technique_title": "Light PathによるSky Texture×HDRI分離照明＋遠景限定Volume Scatter＋コンポジット3段仕上げ",
+          "ng_example": "デフォルト環境光や単一HDRIのみだと葉の繊細な陰影や明暗差が出にくく（VM-AP-041）、霧なしレンダリングでは遠景の木々が手前と同等のコントラストになり奥行き・空気感が失われる。",
+          "pro_solution": "Light Path(Is Camera Ray)でカメラ直視の背景空には暗いHDRIを、シーン照明には物理Sky Textureを使うハイブリッド設定を行い、遠景のみを囲う立方体に極薄Volume Scatterを適用して空気遠近法を作った上で、コンポジターのRGB Curves・Glare(Bloom)・Unsharp Maskで光のにじみと質感を引き締める。",
+          "concrete_parameters": "World: Sky Texture(Sun Size: 38.4°, Sun Intensity: 0.700, Sun Elevation: 19.6°, Strength: 0.250)とEnvironment Texture(HDRI)をLight Path(Is Camera Ray)でMix Shader切替。大気: 奥の空間にCube配置しVolume Scatter(Density: 0.003, Anisotropy: 0.000)。仕上げ: CompositorでRGB Curves → Glare(Bloom, Quality: Medium, Strength: 1.000, Size: 0.500) ＋ Lens Distortion(Factor: 0.050) ＋ Unsharp Mask。"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存のvideo図鑑（VM-PRO-090〜098等）はライティング・ハードサーフェス質感・Zデプス/フォグコンポジット等の個別仕上げ技法が中心であり、Blenderジオメトリノードを用いた「1本のカーブ編集に地形・インフラ・植生・属性シェーダーが破綻なく自動追従するプロシージャル環境ジェネレータ設計パターン（植木算Ceil+1端部保証、Store Named Attribute擬似UV連携、Geometry Proximity地形切り開き、Dot Product左右山谷分離、Bounding Box解像度連動、Light Pathによる背景HDRI×Sky Textureハイブリッド照明）」は未登録かつ汎用性が極めて高い新規知見である。",
+      "observed_span": "00:00-10:39",
+      "full_video_watched": true
+    }
+  ]
+}

@@ -1138,6 +1138,115 @@
       "fix_recipe": "IL-PRO-216",
       "study": "odyk-gagame-visual-study-02",
       "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s"
+    },
+    {
+      "id": "NG-107",
+      "title": "上瞼・眉・虹彩の重みを一枚に縮める",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "engine": "sd_forge / svg_code",
+      "auto_detectable": false,
+      "symptom": "半目で眉と瞼が一帯になり、瞳の光まで横棒になる。",
+      "root_cause": "目の開きと眼球の大きさを一括で変形。",
+      "fix": "眉の隙間を残し、上瞼の輪郭で虹彩を覆う。半目の原画と閉眼の線を別に確認。",
+      "evidence_scope": "IL-014の観察からの仮説。試作24bのCAND-B F065–070で扁平化を確認。",
+      "status": "制作時の注意。具体的な修正方法は応用案。",
+      "basis_types": [
+        "derived_risk",
+        "trial_24b"
+      ],
+      "search_terms": [
+        "ためらい",
+        "半目",
+        "指",
+        "瞬き"
+      ]
+    },
+    {
+      "id": "NG-108",
+      "title": "半目と閉眼を線幅だけで描き分ける",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "engine": "sd_forge / svg_code",
+      "auto_detectable": false,
+      "symptom": "眠い・冷めた表情と瞬きの区別がなくなる。",
+      "root_cause": "眉、瞼、目の中の明るい隙間を同じ線に統合。",
+      "fix": "眼の内側を細く見せる絵と、瞼の線だけの絵を並べて縮小する。",
+      "evidence_scope": "IL-015 F4370とF1438の対比から導いた注意。",
+      "status": "制作時の注意。具体的な修正方法は応用案。",
+      "basis_types": [
+        "derived_risk"
+      ],
+      "search_terms": [
+        "半目",
+        "閉眼",
+        "袖口"
+      ]
+    },
+    {
+      "id": "NG-109",
+      "title": "記号顔の空白を一般的な美少女表現で埋める",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "engine": "sd_forge / svg_code",
+      "auto_detectable": false,
+      "symptom": "縮小すると縦の白抜きが消え、目や輪郭が平凡な点になる。",
+      "root_cause": "背景、髪、目の面積バランスを変えずに陰影やまつげだけを加えた。",
+      "fix": "最小表示サイズで先に白地と目の抜きを作る。寄りの描き込みは別の絵に分ける。",
+      "evidence_scope": "IL-016 F1315とF4369の対比。寄りへの描き込み自体は許容。",
+      "status": "制作時の注意。具体的な修正方法は応用案。",
+      "basis_types": [
+        "derived_risk"
+      ],
+      "search_terms": [
+        "縮小",
+        "見分けにくい",
+        "群像"
+      ]
+    },
+    {
+      "id": "NG-110",
+      "title": "一枚から読んだ比率や配色を作家の全カットに固定する",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "engine": "sd_forge / svg_code",
+      "auto_detectable": false,
+      "symptom": "別頭身・別構図で目が髪や耳に接し、同じポーズ以外で破綻する。",
+      "root_cause": "特定人物の設定と、その場面での情報の強弱を混同した。",
+      "fix": "同作の寄りと引き、別作品を比べ、維持する関係と場面ごとに変える形を別欄に書く。共同制作では担当範囲を確認する。",
+      "evidence_scope": "3例共通。画風の一致度や学習済みモデルの存在を示さない。",
+      "status": "制作時の注意。具体的な修正方法は応用案。",
+      "basis_types": [
+        "cross_work_caution"
+      ],
+      "search_terms": [
+        "縮小",
+        "見分け",
+        "画風",
+        "固定"
+      ]
+    },
+    {
+      "id": "NG-111",
+      "title": "重ねた部品の順序を固定し、境界の中間画を省く",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "engine": "sd_forge / svg_code",
+      "auto_detectable": false,
+      "symptom": "耳飾りが一枚で消える、肘が袖を切る、靴の下に脚がはみ出す。",
+      "root_cause": "輪郭の連続性を確認せず、角度で表示だけを切り替えている。",
+      "fix": "手前・境界・奥の3状態で外形を見比べる。隠れる側をマスクし、手前の袖や靴の線を残す。意図した一枚切替とは分ける。",
+      "evidence_scope": "試作24b独立検収の失敗例。原作の欠点や制作手順ではない。",
+      "status": "制作時の注意。具体的な修正方法は応用案。",
+      "basis_types": [
+        "trial_24b"
+      ],
+      "search_terms": [
+        "手が棒に見える",
+        "肘",
+        "袖口",
+        "重なり"
+      ]
     }
   ]
 }
