@@ -873,7 +873,82 @@
         "tech.posterize12_risograph_edge",
         "tech.stipple_grain_wedge_wipe"
       ]
+    },
+    {
+      "id": "MAP-051",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "大量リリック層への同一エクスプレッション個別コピペ＆Position直上書き事故",
+      "threshold": "50枚以上のテキストレイヤーへ同一式をハードコード複製し、微調整でキーフレーム済み transform.position を直接ずらす状態",
+      "symptom": "式の1箇所修正に数百レイヤーの手直しが必要になり、位置微調整でイージング軌道まで壊れる（OTOIRO『ヴァンパイア』277層解剖の対極）。",
+      "pro_fix": "Exp ヌルのマーカーコメントへ共通式を集約して eval() 参照し、レイアウト微調整は ADBE Geometry2（トランスフォームFX）のオフセットで行う（tech.otoiro_marker_eval_counter_tilt）。",
+      "related_techs": [
+        "tech.otoiro_marker_eval_counter_tilt"
+      ]
+    },
+    {
+      "id": "MAP-052",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "拍同期ポーズ変形での全レイヤー個別キーフレーム手打ち（Ctrl_beat位相分離の欠如）",
+      "threshold": "BPM拍に合わせて跳ねる複数パーツに対し、ポーズ値と拍タイミングを分離せず全層に数十個のキーを直打ちする状態",
+      "symptom": "BPMや拍アクセントを1箇所直すだけで全パーツの同期が崩れ、修正コストが爆発する。",
+      "pro_fix": "各層はポーズA/Bの2キーのみ保持し、拍進行は単一 Ctrl_beat（0〜100%）スライダーと valueAtTime(time-0.1) 遅延参照で一括駆動する（tech.otoiro_ctrl_beat_phase_remapper）。",
+      "related_techs": [
+        "tech.otoiro_ctrl_beat_phase_remapper"
+      ]
+    },
+    {
+      "id": "MAP-053",
+      "category": "amateur",
+      "severity": "P0",
+      "title": "最上位Posterize Time調整レイヤー一括適用による3Dカメラパン・スクロールのカクつき破綻",
+      "threshold": "セルアニメ調のコマ落としを狙ってコンポ最上位に Posterize Time(8〜12) を掛け、高速カメラパンまで12fps化してしまう状態",
+      "symptom": "カメラ横移動や背景パノラマ横断がストロボ状にガタつき、視聴者の目が疲れる素人アニメ風映像になる。",
+      "pro_fix": "コンポとカメラは24/30fpsフルフレームを維持し、キャラ変形や質感プロパティのみ valueAtTime(Math.floor(time*12)/12) で個別量子化する（tech.otoiro_prop_quantize12_whip_squash）。",
+      "related_techs": [
+        "tech.otoiro_prop_quantize12_whip_squash",
+        "tech.posterize12_risograph_edge"
+      ]
+    },
+    {
+      "id": "MAP-054",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "進入速度無視の固定振幅バウンス＆不透明度クロスフェードによる二重表情ゴースト",
+      "threshold": "移動距離50pxでも800pxでも同じ振幅で跳ね、目パチ・口パク差分を不透明度イーズで重ねて半透明の二重目が出る状態",
+      "symptom": "物理法則に反するわざとらしいバウンスと、途中フレームで目が4つ透けて見える致命的な作画破綻が起きる。",
+      "pro_fix": "velocityAtTime(key(n).time - frameDuration/10) で進入速度比例の減衰弾性を計算し、表情差分は Checkbox Control で 0/100% 排他切替する（tech.otoiro_velocity_elastic_switchboard）。",
+      "related_techs": [
+        "tech.otoiro_velocity_elastic_switchboard"
+      ]
+    },
+    {
+      "id": "MAP-055",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "高周波wiggle直結の折れ線リボン＆手塗り個別フォグによる奥行きトーン不統一",
+      "threshold": "リボンや髪の波打ちに高周波 wiggle() を直結し、多層背景の空気遠近を各レイヤー手塗りでバラバラに設定する状態",
+      "symptom": "しなやかな布や髪が痙攣したようにガタつき、夕景→夜景などの照明変更時に背景フォグが全層破綻する。",
+      "pro_fix": "連続波動には1Dパーリン noise(time*20)*70 を使い、奥行きフォグはレイヤー番号 No × CC Toner Blend 式で Control ヌルから一元制御する（tech.mozuya_depth_index_toner_corridor）。",
+      "related_techs": [
+        "tech.mozuya_impulse100_perlin_ribbon",
+        "tech.mozuya_depth_index_toner_corridor"
+      ]
+    },
+    {
+      "id": "MAP-056",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "無クランプ2.5D顔リグの輪郭逸脱＆連続サイン波だけの玩具的HUDメーター",
+      "threshold": "2.5D顔リグに clamp() 上限がなく後ろ髪が同方向へ動き、HUD計器が全バー滑らかなサイン波だけで上下する状態",
+      "symptom": "少しカメラや顔を振った瞬間に目が顔の輪郭から外れ、HUD画面が安っぽいスクリーンセーバーに見える。",
+      "pro_fix": "顔リグは clamp(pov,-30,30) と +1 : +1/3 : -1/3 の前後逆視差比率を適用し、HUDバーは MapRange(Steps=4) で離散量子化する（tech.coloso_clamped_pov_headturn_rig, tech.coloso_slitscan_stepped4_hud）。",
+      "related_techs": [
+        "tech.coloso_clamped_pov_headturn_rig",
+        "tech.coloso_slitscan_stepped4_hud"
+      ]
     }
   ],
-  "total_count": 50
+  "total_count": 56
 }

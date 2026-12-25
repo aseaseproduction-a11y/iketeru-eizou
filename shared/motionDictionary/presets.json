@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-58-verified-cbr-parallel-factory",
+  "generated_from": "presets-66-verified-cbr-parallel-factory",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -3736,6 +3736,472 @@
         "suu"
       ],
       "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.lyric_bus.otoiro_marker_eval_counter_tilt",
+      "preset_rev": 1,
+      "technique_id": "tech.otoiro_marker_eval_counter_tilt",
+      "name_ja": "OTOIRO式マーカーコメントeval()バス＆隣接Z逆回転ミラーリリック（24f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。マーカーコメントeval()バス＋Geometry2上下オフセット（上547px / 下810px）＆隣接±Z逆回転ミラー収束を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_59_OtoiroMarkerEvalCounterTilt_24f_v1.mp4",
+      "reproduced_sheet": "sheet_59_otoiro_marker_eval_counter_tilt.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_59_OtoiroMarkerEvalCounterTilt_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_59_OtoiroMarkerEvalCounterTilt_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "onset_frame": 6,
+        "peak_tilt_deg": 12.0,
+        "geometry2_offset_y_px": 110,
+        "settle_frame": 30
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "top_px_f5_to_f18": [
+          0,
+          547
+        ],
+        "bot_px_f5_to_f18": [
+          0,
+          810
+        ],
+        "settle_mad": 0.73482
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.beat_remap.otoiro_ctrl_beat_neighbor_trail",
+      "preset_rev": 1,
+      "technique_id": "tech.otoiro_ctrl_beat_phase_remapper",
+      "name_ja": "OTOIRO式 Ctrl_beat(0-100%)位相リマップポップ＆-0.1s隣接トレイル（36f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。2ポーズ分離×Ctrl_beat(0-100%)駆動で拍ポップ 6回（面積比 2.29x）＆-0.1s隣接トレイル追従を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_60_OtoiroCtrlBeatPhaseTrail_36f_v1.mp4",
+      "reproduced_sheet": "sheet_60_otoiro_ctrl_beat_phase_trail.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_60_OtoiroCtrlBeatPhaseTrail_36f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_60_OtoiroCtrlBeatPhaseTrail_36f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "beat_frames": [
+          8,
+          20,
+          32
+        ],
+        "pose_scale_range_pct": [
+          100,
+          148
+        ],
+        "neighbor_lag_sec": 0.1
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "area_min_px": 6084,
+        "area_max_px": 13924,
+        "pop_area_ratio": 2.289,
+        "ctrl_beat_peaks": 6
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pon",
+        "pata"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.anime_snap.otoiro_quantize12_whip_squash",
+      "preset_rev": 1,
+      "technique_id": "tech.otoiro_prop_quantize12_whip_squash",
+      "name_ja": "OTOIRO式 属性単独12fps離散化×30fps背景滑走＆[0.1,80]スクワッシュ（24f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps背景滑走（23/23連続更新）× 属性単独12fps量子化（保持 14f / ステップ跳躍 9回）の共存を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_61_OtoiroQuantize12WhipSquash_24f_v1.mp4",
+      "reproduced_sheet": "sheet_61_otoiro_quantize12_whip_squash.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_61_OtoiroQuantize12WhipSquash_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_61_OtoiroQuantize12WhipSquash_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "property_quantize_fps": 12,
+        "camera_bg_fps": 30,
+        "whip_ease": [
+          0.1,
+          80.0
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "bg_30fps_smooth_steps": 23,
+        "char_12fps_holds": 14,
+        "char_12fps_jumps": 9
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "byun",
+        "pon"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.mozuya_impulse.inf100_perlin_wave_ribbon",
+      "preset_rev": 1,
+      "technique_id": "tech.mozuya_impulse100_perlin_ribbon",
+      "name_ja": "百舌谷式 [100,2.4]極限初速ブレーキ＆1Dパーリン連続波リボン（30f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。[100,2.4]極限減速（開始4f到達率 64.8%）＋1Dパーリン連続リボン波動（余韻フラックス 0.86）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_63_MozuyaImpulse100PerlinRibbon_30f_v1.mp4",
+      "reproduced_sheet": "sheet_63_mozuya_impulse100_perlin_ribbon.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_63_MozuyaImpulse100PerlinRibbon_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_63_MozuyaImpulse100PerlinRibbon_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "in_influence": 99.0,
+        "out_influence": 2.4,
+        "perlin_freq": 12.0,
+        "max_effects": 2
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "first_4f_travel_pct": 64.75,
+        "total_dx_px": 467.4,
+        "perlin_wave_tail_flux": 0.86
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "byun",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.spatial_fog.mozuya_depth_toner_corridor",
+      "preset_rev": 1,
+      "technique_id": "tech.mozuya_depth_index_toner_corridor",
+      "name_ja": "百舌谷Coloso式 連番No駆動・大気遠近フォグ＆左右対称3Dコリドー前進（36f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。連番No駆動の大気遠近階調（遠景霧 194 ＞ 近景 80）＆左右対称コリドー誤差 0.04 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_64_MozuyaDepthTonerCorridor_36f_v1.mp4",
+      "reproduced_sheet": "sheet_64_mozuya_depth_toner_corridor.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_64_MozuyaDepthTonerCorridor_36f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_64_MozuyaDepthTonerCorridor_36f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "depth_planes": 5,
+        "symmetry_inversion": [
+          -1,
+          1
+        ],
+        "dolly_z_range": [
+          -980,
+          -440
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "corridor_symmetry_mad": 0.037,
+        "far_fog_luma": 193.9,
+        "near_fg_luma": 79.5,
+        "dolly_flux": 0.972
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.char_25d.coloso_clamped_pov_headturn",
+      "preset_rev": 1,
+      "technique_id": "tech.coloso_clamped_pov_headturn_rig",
+      "name_ja": "Coloso式 クランプ付きpovヌル3比率（+1:+1/3:-1/3）2.5D振り向き視差（36f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。顔パーツ +104.7px × 後髪逆視差 -168.0px の3比率振り向き＆可動域上限クランプ誤差 0.11px を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_65_ColosoClampedPovHeadturn_36f_v1.mp4",
+      "reproduced_sheet": "sheet_65_coloso_clamped_pov_headturn.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_65_ColosoClampedPovHeadturn_36f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_65_ColosoClampedPovHeadturn_36f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "pov_clamp_px": 48,
+        "ratios": [
+          1.0,
+          0.333,
+          -0.333
+        ],
+        "clamp_hold_start_frame": 28
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "features_dx_px": 104.7,
+        "back_hair_counter_dx_px": -168.0,
+        "clamp_lock_drift_px": 0.11
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.hud_vfx.coloso_slitscan_stepped4_hud",
+      "preset_rev": 1,
+      "technique_id": "tech.coloso_slitscan_stepped4_hud",
+      "name_ja": "Coloso式 時間位相差スリット走査＆4段階量子化テレメトリHUDバー（30f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。4段階量子化HUDメーター（離散保持 16f / 段階ジャンプ 11回）＆左領域スリット走査フラックス 3.20 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_66_ColosoSlitscanStepped4Hud_30f_v1.mp4",
+      "reproduced_sheet": "sheet_66_coloso_slitscan_stepped4_hud.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_66_ColosoSlitscanStepped4Hud_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_66_ColosoSlitscanStepped4Hud_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "quantized_steps": 4,
+        "hud_bars": 4,
+        "slitscan_bands": 8
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "stepped4_hold_frames": 16,
+        "stepped4_level_jumps": 11,
+        "slitscan_left_flux": 3.2
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "zaza"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.char_rig.otoiro_velocity_elastic_switchboard",
+      "preset_rev": 1,
+      "technique_id": "tech.otoiro_velocity_elastic_switchboard",
+      "name_ja": "OTOIRO式 velocityAtTime進入速度減衰バウンス＆チェックボックス瞬時切替（30f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。velocityAtTime進入速度比例オーバーシュート（最高 726px → 収束 636px）＆f20チェックボックス瞬時切替を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_62_OtoiroVelocityElasticSwitch_30f_v1.mp4",
+      "reproduced_sheet": "sheet_62_otoiro_velocity_elastic_switch.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_62_OtoiroVelocityElasticSwitch_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_62_OtoiroVelocityElasticSwitch_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "arrival_frame": 12,
+        "freq_hz": 3.2,
+        "decay": 5.5,
+        "checkbox_flip_frame": 20
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "overshoot_peak_x_px": 725.9,
+        "settled_x_px": 636.1,
+        "checkbox_rb_delta": [
+          -157.4,
+          94.0
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pon",
+        "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
       "verification_axes": {
         "preset_verified": true,
         "custom_export_verified": true,

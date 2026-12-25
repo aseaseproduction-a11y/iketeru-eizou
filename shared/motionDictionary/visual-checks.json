@@ -229,5 +229,61 @@
     "look_for": "移動軌跡はカクつかず滑らかなまま、輪郭のインク滲みだけが12fpsのリズムで心地よく揺らぐこと。",
     "caution": "コンポ全体に Posterize Time 調整レイヤーを掛けると高速パンまでカクついて気持ちよさが死ぬ。",
     "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.otoiro_marker_eval_counter_tilt",
+    "definition_rev": 1,
+    "look_for": "対向リリックや装飾パーツが完全同期で逆回転ミラーし、キーフレーム軌道を壊さずオフセット調整できること。",
+    "caution": "270枚以上のテキストレイヤーへ同じエクスプレッション文字列を個別コピペすると修正時に全層手直し破綻する（MAP-051）。",
+    "extra_evidence": "Verified via OTOIRO AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.otoiro_ctrl_beat_phase_remapper",
+    "definition_rev": 1,
+    "look_for": "ポーズ振幅とBPM拍打点が完全分離され、拍ごとに主役ポップと -0.1s（3f）遅れの残像トレイルが気持ちよく跳ねること。",
+    "caution": "BPM変更や拍ズレ修正のたびに全レイヤーのScale/Positionキーフレームを手で打ち直すとタイミングがバラつく（MAP-052）。",
+    "extra_evidence": "Verified via OTOIRO AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.otoiro_prop_quantize12_whip_squash",
+    "definition_rev": 1,
+    "look_for": "カメラワークは30fpsでヌルヌル滑走しながら、キャラのポップ変形だけが12fps作画アニメの歯切れで弾けること。",
+    "caution": "最上位の調整レイヤーに Posterize Time(12) を掛けるとカメラパンや背景スクロールまでカクついて破綻する（MAP-053）。",
+    "extra_evidence": "Verified via OTOIRO AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.otoiro_velocity_elastic_switchboard",
+    "definition_rev": 1,
+    "look_for": "速い移動ほど大きく・遅い移動ほど小さく物理整合した減衰オーバーシュートが発生し、表情切替に半透明ブレンド事故がないこと。",
+    "caution": "進入速度と無関係な固定振幅バウンスや不透明度クロスフェードによる表情切替（二重目パチ事故）は厳禁（MAP-054）。",
+    "extra_evidence": "Verified via OTOIRO AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.mozuya_impulse100_perlin_ribbon",
+    "definition_rev": 1,
+    "look_for": "弾丸のような初速からピタリと吸い付く減速と、風になびく絹リボンのような連続微分可能な波打ちが共存すること。",
+    "caution": "Wave Warp の位相や角度に高周波 wiggle() を直接入れるとフレームごとに折れ曲がり流体美が壊れる（MAP-055）。",
+    "extra_evidence": "Verified via 百舌谷 AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.mozuya_depth_index_toner_corridor",
+    "definition_rev": 1,
+    "look_for": "奥のレイヤーほど自動的に空気色に溶け込み、カメラ前進時に自然な大気遠近グラデーションと回廊視差が生まれること。",
+    "caution": "奥行きフォグを全レイヤー個別の Gaussian Blur や手塗りカラーで付けると色調変更時に全層破綻する（MAP-055）。",
+    "extra_evidence": "Verified via 百舌谷 AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.coloso_clamped_pov_headturn_rig",
+    "definition_rev": 1,
+    "look_for": "povヌルを横に動かすだけで、目鼻と輪郭と後ろ髪が逆方向を含む立体視差で自然に振り向き、可動域外でもパーツが顔から外れないこと。",
+    "caution": "クランプなしで pov を直結したり後ろ髪を同方向へ動かすと、少し大きく動かした瞬間に目鼻が輪郭から飛び出す（MAP-056）。",
+    "extra_evidence": "Verified via Coloso AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.coloso_slitscan_stepped4_hud",
+    "definition_rev": 1,
+    "look_for": "連続グラデには出せない4段階離散ステップの計器バー反応と、時間軸スリットスキャン特有の有機的歪みが両立すること。",
+    "caution": "SF/HUDバーグラフを滑らかなサイン波0〜100%連続伸縮だけで動かすとイコライザー玩具のようなAI臭が出る（MAP-056）。",
+    "extra_evidence": "Verified via Coloso AEP Deep Dissection & AE 16bpc Preset Factory"
   }
 ]

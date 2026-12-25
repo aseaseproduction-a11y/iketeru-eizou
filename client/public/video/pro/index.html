@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>映像・モーション図鑑 v5.1（プロ175技法 / NG126件）｜イケてるクリエイティブ</title>
-  <meta name="description" content="基礎20項目・プロ175技法・失敗例126件（CBR+いっしん空間響図学統合）。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
-  <meta property="og:title" content="プロ水準映像・モーション図鑑 v5.1｜プロ175技法・NG126件" />
+  <title>映像・モーション図鑑 v5.2（プロ189技法 / NG134件）｜イケてるクリエイティブ</title>
+  <meta name="description" content="基礎20項目・プロ189技法・失敗例134件（CBR+いっしん/OTOIRO/百舌谷/Coloso統合）。" />
+  <meta property="og:title" content="プロ水準映像・モーション図鑑 v5.2｜プロ189技法・NG134件" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/video/pro/" />
-  <meta property="og:description" content="基礎20項目・プロ175技法・失敗例126件（CBR+いっしん空間響図学統合）。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
+  <meta property="og:description" content="基礎20項目・プロ189技法・失敗例134件（CBR+いっしん/OTOIRO/百舌谷/Coloso統合）。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -162,14 +162,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">VIDEO & MOTION VISUAL ATLAS v5.1 · CBR EXEC</div>
+        <div class="kicker">VIDEO & MOTION VISUAL ATLAS v5.2 · CBR EXEC</div>
         <h1>映像・モーション図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解175から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解189から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG126回避</span>
+          <span class="stepChip"><b>3</b> NG134回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -185,9 +185,9 @@
     <script src="/drawing-study.js"></script>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">100</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">189</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">60</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">134</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
@@ -201,6 +201,13 @@
         <button class="fTab" data-dom="color_vfx_3d" aria-pressed="false" type="button">カラー・3D (20)</button>
         </div>
         <input class="searchInput" id="searchInput" type="search" placeholder="技法名・困りごと・担当者・ID" aria-label="技法を検索" />
+      </div>
+            <div class="tabs" id="provQuickChips" role="group" aria-label="解剖出典フィルタ" style="margin:-4px 0 12px;display:flex;flex-wrap:wrap;gap:6px;">
+        <button class="fTab" data-prov="" aria-pressed="true" type="button">全出典</button>
+        <button class="fTab" data-prov="いっしん" aria-pressed="false" type="button">いっしん・空間響図学</button>
+        <button class="fTab" data-prov="OTOIRO" aria-pressed="false" type="button">OTOIRO MV解剖</button>
+        <button class="fTab" data-prov="百舌谷" aria-pressed="false" type="button">百舌谷 AEP解剖</button>
+        <button class="fTab" data-prov="Coloso" aria-pressed="false" type="button">Coloso AE/Blender</button>
       </div>
       <div class="galleryGrid" id="proGrid"></div>
     </section>
@@ -250,7 +257,7 @@
   </div>
 
   <footer>
-    <span>イケてる映像・モーション図鑑 v5.1（基礎20 / 図解175 / NG126）</span>
+    <span>イケてる映像・モーション図鑑 v5.2（基礎20 / 図解189 / NG134）</span>
     <span>カードを選ぶと技法と失敗例を並べて確認できます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -622,6 +629,17 @@
         showToast(`表示中 ${items.length} 技法パックをコピーしました`);
       });
 
+            const provBox = document.getElementById('provQuickChips');
+      if (provBox) {
+        provBox.addEventListener('click', e => {
+          const b = e.target.closest('[data-prov]'); if (!b) return;
+          provBox.querySelectorAll('[data-prov]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          const qVal = b.getAttribute('data-prov') || '';
+          const inp = document.getElementById('searchInput');
+          if (inp) inp.value = qVal;
+          curQ = qVal; renderPros();
+        });
+      }
       renderPros(); renderNgs();
       drawingStudy.openRequested(openModal);
     

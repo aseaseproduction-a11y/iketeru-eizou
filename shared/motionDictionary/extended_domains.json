@@ -9647,6 +9647,462 @@
         "shutter_angle_deg": 180,
         "shutter_phase_deg": -90
       }
+    },
+    {
+      "no": 174,
+      "id": "tech.otoiro_marker_eval_counter_tilt",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "タイポグラフィ＆歌詞出現",
+      "name_ja": "マーカーコメント一元評価バス＆隣接Z逆回転ミラーリリック（OTOIRO『ヴァンパイア』式）",
+      "aliases": [
+        "タイポグラフィ＆歌詞出現",
+        "OTOIRO",
+        "マーカーコメント一元評価バス＆隣接Z"
+      ],
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "対向リリックや装飾パーツが完全同期で逆回転ミラーし、キーフレーム軌道を壊さずオフセット調整できること。",
+      "caution": "270枚以上のテキストレイヤーへ同じエクスプレッション文字列を個別コピペすると修正時に全層手直し破綻する（MAP-051）。",
+      "terms": [
+        "otoiro marker eval counter tilt",
+        "マーカーコメント一元評価バス＆隣接Z逆回転ミラーリリック（OTOIRO『ヴァンパイア』式）",
+        "OTOIRO",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.otoiro_marker_eval_counter_tilt",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.lyric_bus.otoiro_marker_eval_counter_tilt",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "OTOIRO"
+      }
+    },
+    {
+      "no": 175,
+      "id": "tech.otoiro_ctrl_beat_phase_remapper",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "音楽連動＆グルーヴ",
+      "name_ja": "Ctrl_beat 0-100%位相リマップ弾性ポップ＆-0.1s隣接トレイル（OTOIRO『アニマル』式）",
+      "aliases": [
+        "音楽連動＆グルーヴ",
+        "OTOIRO",
+        "Ctrl_beat 0-100%位相"
+      ],
+      "feel_tags": [
+        "pon",
+        "pata"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "ポーズ振幅とBPM拍打点が完全分離され、拍ごとに主役ポップと -0.1s（3f）遅れの残像トレイルが気持ちよく跳ねること。",
+      "caution": "BPM変更や拍ズレ修正のたびに全レイヤーのScale/Positionキーフレームを手で打ち直すとタイミングがバラつく（MAP-052）。",
+      "terms": [
+        "otoiro ctrl beat phase remapper",
+        "Ctrl_beat 0-100%位相リマップ弾性ポップ＆-0.1s隣接トレイル（OTOIRO『アニマル』式）",
+        "OTOIRO",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.otoiro_ctrl_beat_phase_remapper",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.beat_remap.otoiro_ctrl_beat_neighbor_trail",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "OTOIRO"
+      }
+    },
+    {
+      "no": 176,
+      "id": "tech.otoiro_prop_quantize12_whip_squash",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "手描き・アニメ質感",
+      "name_ja": "プロパティ単独12fps離散化×[0.1,80]極限スナップ＆独立XYスクワッシュ（OTOIRO『チェリーポップ』式）",
+      "aliases": [
+        "手描き・アニメ質感",
+        "OTOIRO",
+        "プロパティ単独12fps離散化×[0"
+      ],
+      "feel_tags": [
+        "byun",
+        "pon"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "カメラワークは30fpsでヌルヌル滑走しながら、キャラのポップ変形だけが12fps作画アニメの歯切れで弾けること。",
+      "caution": "最上位の調整レイヤーに Posterize Time(12) を掛けるとカメラパンや背景スクロールまでカクついて破綻する（MAP-053）。",
+      "terms": [
+        "otoiro prop quantize12 whip squash",
+        "プロパティ単独12fps離散化×[0.1,80]極限スナップ＆独立XYスクワッシュ（OTOIRO『チェリーポップ』式）",
+        "OTOIRO",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.otoiro_prop_quantize12_whip_squash",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.anime_snap.otoiro_quantize12_whip_squash",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "OTOIRO"
+      }
+    },
+    {
+      "no": 177,
+      "id": "tech.otoiro_velocity_elastic_switchboard",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "キャラ演技＆リグ",
+      "name_ja": "到着直前速度検出（velocityAtTime）減衰バウンス＆表情チェックボックス切替盤（OTOIRO『テレパシ』式）",
+      "aliases": [
+        "キャラ演技＆リグ",
+        "OTOIRO",
+        "到着直前速度検出（velocityA"
+      ],
+      "feel_tags": [
+        "pon",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "速い移動ほど大きく・遅い移動ほど小さく物理整合した減衰オーバーシュートが発生し、表情切替に半透明ブレンド事故がないこと。",
+      "caution": "進入速度と無関係な固定振幅バウンスや不透明度クロスフェードによる表情切替（二重目パチ事故）は厳禁（MAP-054）。",
+      "terms": [
+        "otoiro velocity elastic switchboard",
+        "到着直前速度検出（velocityAtTime）減衰バウンス＆表情チェックボックス切替盤（OTOIRO『テレパシ』式）",
+        "OTOIRO",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.otoiro_velocity_elastic_switchboard",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.char_rig.otoiro_velocity_elastic_switchboard",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "OTOIRO"
+      }
+    },
+    {
+      "no": 178,
+      "id": "tech.mozuya_impulse100_perlin_ribbon",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "イージング＆物理法則",
+      "name_ja": "[100, 2.4] 極限初速ブレーキ＆1Dパーリンノイズ連続リボン波（百舌谷『サチュレーター』式）",
+      "aliases": [
+        "イージング＆物理法則",
+        "百舌谷",
+        "[100, 2.4] 極限初速ブレー"
+      ],
+      "feel_tags": [
+        "byun",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "弾丸のような初速からピタリと吸い付く減速と、風になびく絹リボンのような連続微分可能な波打ちが共存すること。",
+      "caution": "Wave Warp の位相や角度に高周波 wiggle() を直接入れるとフレームごとに折れ曲がり流体美が壊れる（MAP-055）。",
+      "terms": [
+        "mozuya impulse100 perlin ribbon",
+        "[100, 2.4] 極限初速ブレーキ＆1Dパーリンノイズ連続リボン波（百舌谷『サチュレーター』式）",
+        "百舌谷",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.mozuya_impulse100_perlin_ribbon",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.mozuya_impulse.inf100_perlin_wave_ribbon",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "百舌谷"
+      }
+    },
+    {
+      "no": 179,
+      "id": "tech.mozuya_depth_index_toner_corridor",
+      "domain": "3d_spatial",
+      "definition_rev": 1,
+      "group": "空間・多層パララックス",
+      "name_ja": "連番インデックスNo駆動・CC Toner空気遠近フォグ＆左右対称コリドー複製（百舌谷Coloso幻想空間式）",
+      "aliases": [
+        "空間・多層パララックス",
+        "百舌谷",
+        "連番インデックスNo駆動・CC To"
+      ],
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "奥のレイヤーほど自動的に空気色に溶け込み、カメラ前進時に自然な大気遠近グラデーションと回廊視差が生まれること。",
+      "caution": "奥行きフォグを全レイヤー個別の Gaussian Blur や手塗りカラーで付けると色調変更時に全層破綻する（MAP-055）。",
+      "terms": [
+        "mozuya depth index toner corridor",
+        "連番インデックスNo駆動・CC Toner空気遠近フォグ＆左右対称コリドー複製（百舌谷Coloso幻想空間式）",
+        "百舌谷",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.mozuya_depth_index_toner_corridor",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.spatial_fog.mozuya_depth_toner_corridor",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "百舌谷"
+      }
+    },
+    {
+      "no": 180,
+      "id": "tech.coloso_clamped_pov_headturn_rig",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "キャラ演技＆リグ",
+      "name_ja": "クランプ付き単一povヌル3比率（+1 : +1/3 : -1/3）2.5D振り向き顔リグ（Coloso 2.5Dキャラ式）",
+      "aliases": [
+        "キャラ演技＆リグ",
+        "Coloso",
+        "クランプ付き単一povヌル3比率（+"
+      ],
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "povヌルを横に動かすだけで、目鼻と輪郭と後ろ髪が逆方向を含む立体視差で自然に振り向き、可動域外でもパーツが顔から外れないこと。",
+      "caution": "クランプなしで pov を直結したり後ろ髪を同方向へ動かすと、少し大きく動かした瞬間に目鼻が輪郭から飛び出す（MAP-056）。",
+      "terms": [
+        "coloso clamped pov headturn rig",
+        "クランプ付き単一povヌル3比率（+1 : +1/3 : -1/3）2.5D振り向き顔リグ（Coloso 2.5Dキャラ式）",
+        "Coloso",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.coloso_clamped_pov_headturn_rig",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.char_25d.coloso_clamped_pov_headturn",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "Coloso"
+      }
+    },
+    {
+      "no": 181,
+      "id": "tech.coloso_slitscan_stepped4_hud",
+      "domain": "micro_fx",
+      "definition_rev": 1,
+      "group": "図形＆計器UI",
+      "name_ja": "Time Displacement時間スリット走査＆4段階MapRange量子化テレメトリHUD（Coloso吉田×金澤式）",
+      "aliases": [
+        "図形＆計器UI",
+        "Coloso",
+        "Time Displacement時"
+      ],
+      "feel_tags": [
+        "shaki",
+        "zaza"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.05,
+        0.96,
+        0.12,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 95,
+        "fov_deg": 35
+      },
+      "look_for": "連続グラデには出せない4段階離散ステップの計器バー反応と、時間軸スリットスキャン特有の有機的歪みが両立すること。",
+      "caution": "SF/HUDバーグラフを滑らかなサイン波0〜100%連続伸縮だけで動かすとイコライザー玩具のようなAI臭が出る（MAP-056）。",
+      "terms": [
+        "coloso slitscan stepped4 hud",
+        "Time Displacement時間スリット走査＆4段階MapRange量子化テレメトリHUD（Coloso吉田×金澤式）",
+        "Coloso",
+        "aep_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.coloso_slitscan_stepped4_hud",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.hud_vfx.coloso_slitscan_stepped4_hud",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "Coloso"
+      }
     }
   ]
 }
