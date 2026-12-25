@@ -1,14 +1,14 @@
 {
   "schema": "iketeru.motion_anti_patterns.v1.0",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-25",
   "purpose": "モーション制作・AI生成（After Effects / Remotion / HyperFrames / HTML Canvas / Blender）において、素人っぽさ（Amateur NG）とAI生成臭（AI-Slop NG）を機械的・視覚的に排除するための絶対回避カタログ。",
   "ai_enforcement_rule": "モーション・映像制作の設計および実装時は、常に P0 絶対禁止項目（MAP-001〜006, 011, 014）と該当領域の MAP-* を回避宣言し、書き出し前に自己点検・実測監査を行うこと。",
   "counts": {
-    "total": 20,
-    "ai_slop": 10,
-    "amateur": 10,
-    "p0": 10,
-    "p1": 10
+    "total": 45,
+    "ai_slop": 20,
+    "amateur": 25,
+    "p0": 16,
+    "p1": 29
   },
   "items": [
     {
@@ -21,7 +21,10 @@
       "symptom": "要素が一定速度でスーッと動き、終端で急にピタッと止まる。連続カードが横に渋滞して読めない。",
       "pro_fix": "速度グラフで非対称イージングを数値設計する（Snap-out: IN 8〜15% / OUT 85〜95%、Whip-in: IN 90% / OUT 10%）。初速で離して長い減速で着地させる。",
       "threshold": "主役モーションの等速（linear）禁止／標準33.3%放置禁止。速度影響70〜95%を基準。",
-      "related_techs": ["tech.snap_slide", "tech.card_cascade"],
+      "related_techs": [
+        "tech.snap_slide",
+        "tech.card_cascade"
+      ],
       "study_proof": "QUEUE（#02）",
       "source": "iketeru-motion-design 一致ルール2・4 / QUEUE 独立検収",
       "demo_kind": "linear_vs_snap"
@@ -36,7 +39,10 @@
       "symptom": "登場が終わったカードやロゴが、意図もなくフワフワ揺れ続けたり拡縮を繰り返す。",
       "pro_fix": "空き時間は『段階的開示』『カメラ移動』『UI進行』など意味のある演出ルートを割り当てるか、潔く完全静止（Hold 25f以上）で読ませる。",
       "threshold": "意味のないサイン波アイドルループ（float/breathe/pulse）を常時演出として禁止。",
-      "related_techs": ["tech.panel_expand", "tech.text_mask_slide"],
+      "related_techs": [
+        "tech.panel_expand",
+        "tech.text_mask_slide"
+      ],
       "study_proof": "全22組の終端F50〜74完全静止設計",
       "source": "HyperFrames motion-doctrine（No Idle Wobble）",
       "demo_kind": "idle_wobble"
@@ -51,7 +57,10 @@
       "symptom": "見出しやカードが着地時に3回以上びよんびよん往復し、落ち着きも視認性も失う。",
       "pro_fix": "bounce.out / elastic.out は原則禁止。弾みが必要なポップ系でも back.out(1.4〜1.7) 相当の1回戻し（102〜106%）までに抑え、硬派案件はオーバーシュート0で減速着地する。",
       "threshold": "企業・UI・ブランド案件で2回以上の往復バウンス禁止。オーバーシュート上限 +6%。",
-      "related_techs": ["tech.overshoot_pop_in", "tech.impact_punch"],
+      "related_techs": [
+        "tech.overshoot_pop_in",
+        "tech.impact_punch"
+      ],
       "study_proof": "IN → OUT（#01）",
       "source": "HyperFrames motion-doctrine / IN → OUT 独立検収",
       "demo_kind": "rubber_bounce"
@@ -66,7 +75,11 @@
       "symptom": "罫線と文字が同時に開き、3枚のカードが横一列のまま同時にスライドしてくる。",
       "pro_fix": "案内役（罫線・親枠・数字）を先に着地させてから本命を開き、同格要素は2〜6f（67〜200ms）ずつ段差（Stagger）をつけて読順を統制する。",
       "threshold": "複製・同格要素の同時開始（0f差）禁止。総Staggerは500ms以内。",
-      "related_techs": ["tech.line_draw", "tech.card_cascade", "tech.snap_slide"],
+      "related_techs": [
+        "tech.line_draw",
+        "tech.card_cascade",
+        "tech.snap_slide"
+      ],
       "study_proof": "FORM（#05）・CONVERGE（#04）・QUEUE（#02）",
       "source": "iketeru-motion-design 一致ルール9 / FORM・CONVERGE 独立検収",
       "demo_kind": "simultaneous_burst"
@@ -81,7 +94,11 @@
       "symptom": "シーンAとシーンBが毎回ぼんやり重なって入れ替わり、眠いスライドショーになる。",
       "pro_fix": "画面上の実体（キャリア）や同一方向の動きでカットを跨ぐ（Cut-the-Curve・ワイプ・アイリス・マッチカット）。理由なきディゾルブを廃止する。",
       "threshold": "回想・時間経過など明確な演出意図のないシーン間クロスフェード禁止。",
-      "related_techs": ["tech.stripe_wipe", "tech.iris_wipe", "tech.live_whip_incamera_transition"],
+      "related_techs": [
+        "tech.stripe_wipe",
+        "tech.iris_wipe",
+        "tech.live_whip_incamera_transition"
+      ],
       "study_proof": "TRANSIT（#11）・LUMA（#14）",
       "source": "HyperFrames motion-doctrine（The Seam Law / Carriers）",
       "demo_kind": "muddy_crossfade"
@@ -96,7 +113,11 @@
       "symptom": "シーンAが止まってから切替、または縮小で退場した直後に拡大で登場し、画面がガクッと逆流する。",
       "pro_fix": "カット前後は双方とも移動中（速度非ゼロ）で繋ぎ、軸・方向・Z拡縮の符号（拡大なら拡大、縮小なら縮小）を一致させる。",
       "threshold": "マッチカット／転換境界での速度0停止・ベクトル反転・Z符号反転を禁止。",
-      "related_techs": ["tech.zoom_match_cut", "tech.live_action_match_cut", "tech.cam_dolly_push"],
+      "related_techs": [
+        "tech.zoom_match_cut",
+        "tech.live_action_match_cut",
+        "tech.cam_dolly_push"
+      ],
       "study_proof": "PLAYERS（#15）",
       "source": "HyperFrames motion-doctrine（Vector Law / Seam Gate）",
       "demo_kind": "broken_momentum"
@@ -111,7 +132,10 @@
       "symptom": "発光要素同士の間の暗部が光で埋まり、画面全体が白っぽく霞んでコントラストが死ぬ。",
       "pro_fix": "発光はしきい値・アルファ基準で範囲を限定し、狭い拡散半径（σ≈1.6px目安）で芯と暗部の隙間をくっきり保つ。",
       "threshold": "隣接光源間の暗部隙間を潰す広域グロー禁止。局所発光＋暗部コントラスト維持。",
-      "related_techs": ["tech.light_neon_cyber_bloom", "tech.light_noir_hard_shadow"],
+      "related_techs": [
+        "tech.light_neon_cyber_bloom",
+        "tech.light_noir_hard_shadow"
+      ],
       "study_proof": "DRIFT（#42）",
       "source": "iketeru-motion-design 一致ルール21 / DRIFT 独立検収",
       "demo_kind": "over_bloom"
@@ -126,7 +150,10 @@
       "symptom": "静かな説明カットでも画面中を粒が飛び、文字が絶えず赤青にズレて読みにくい。",
       "pro_fix": "装飾は物語・因果があるものだけ残す。グリッチはカット境界を跨ぐ1〜2fの局所帯変位だけに留め、即座に0へ戻す。",
       "threshold": "常時RGBグリッチ・無因果パーティクル散布禁止。グリッチ尺は1〜3f上限。",
-      "related_techs": ["tech.glitch_hit", "tech.shake_hit"],
+      "related_techs": [
+        "tech.glitch_hit",
+        "tech.shake_hit"
+      ],
       "study_proof": "RELAY（#23 設計）",
       "source": "iketeru-motion-design 一致ルール24 / DT-BASE-014",
       "demo_kind": "random_noise"
@@ -141,7 +168,11 @@
       "symptom": "背景と一緒に見出し文字が小さく遠ざかる、または色切替のたびに文字が横に跳ねて目が疲れる。",
       "pro_fix": "背景が動いても主役見出しの座標・サイズは固定アンカーに据え、背景との速度差・明度差で主役を絶対的1位に保つ。",
       "threshold": "読ませる見出しの無根拠な移動・背景同調縮小禁止。主役の明度差・静止安定を最優先。",
-      "related_techs": ["tech.cam_dolly_push", "tech.light_duotone_cross", "tech.layer_parallax"],
+      "related_techs": [
+        "tech.cam_dolly_push",
+        "tech.light_duotone_cross",
+        "tech.layer_parallax"
+      ],
       "study_proof": "ECHO（#26）・FLIP SIDE（#48）",
       "source": "iketeru-motion-design 原則5 / ECHO・FLIP SIDE 独立検収",
       "demo_kind": "floating_headline"
@@ -156,7 +187,11 @@
       "symptom": "手描き輪郭が30Hzでビリビリ震え、収束アニメーション直後に0〜2fで文字へ急転換する。",
       "pro_fix": "手描き・コマ落とし質感は2コマ保持（12〜15fps感）を基準にし、ブランド終止やクライマックス直前には0.25〜0.5sの静かな『間（溜め）』を設ける。",
       "threshold": "手描きボイルの30/60Hz常時更新回避。終止直前の間は6〜15f（0.2〜0.5s）目安。",
-      "related_techs": ["tech.line_boil", "tech.stepped_motion", "tech.iris_wipe"],
+      "related_techs": [
+        "tech.line_boil",
+        "tech.stepped_motion",
+        "tech.iris_wipe"
+      ],
       "study_proof": "MIMI（#24）・DART（#25）・LUMA（#14）",
       "source": "HyperFrames motion-doctrine（Stillness before climax）/ MIMI・LUMA 独立検収",
       "demo_kind": "buzzing_vs_twos"
@@ -171,7 +206,10 @@
       "symptom": "一時停止すると文字が端に寄りすぎている、コントラストが低い、情報の優先順位が分からない。",
       "pro_fix": "動かす前に静止画1枚で成立させる（余白・整列・コントラスト比7倍以上・3〜5色以内）。最終フレームで必ず絵として完成させる。",
       "threshold": "静止画検品（320px縮小視認含む）未通過のままアニメーション着手禁止。",
-      "related_techs": ["tech.text_mask_slide", "tech.tracking_spread"],
+      "related_techs": [
+        "tech.text_mask_slide",
+        "tech.tracking_spread"
+      ],
       "study_proof": "PRESS（#06）",
       "source": "iketeru-motion-design 原則1 / DT-BASE-007・010",
       "demo_kind": "broken_still"
@@ -186,7 +224,10 @@
       "symptom": "手前の窓と奥の窓がまったく同じ速さで横に流れ、奥行きや重さの違いが感じられない。",
       "pro_fix": "Z深度に応じて手前ほど速く・奥ほど遅く速度差を設計する（多層パララックス）。大きい要素は重くゆったり、小さい要素は速くキレよく動かす。",
       "threshold": "複数レイヤー構成での全層同速スクロール禁止。手前/奥の明確な速度比を設定。",
-      "related_techs": ["tech.layer_parallax", "tech.panel_expand"],
+      "related_techs": [
+        "tech.layer_parallax",
+        "tech.panel_expand"
+      ],
       "study_proof": "ORCHARD（#20）",
       "source": "iketeru-motion-design 一致ルール6 / ORCHARD 独立検収",
       "demo_kind": "flat_parallax"
@@ -201,7 +242,10 @@
       "symptom": "カメラが直進するはずが弧を描いて膨らみ、停止直前に少し行き過ぎて戻る。",
       "pro_fix": "環境設定で『空間補間法にリニアを使用』をオンにし、カメラ本体にはキーを打たず3Dヌル（移動用・回転用・揺れ用）へ親子付けして役割分離する。",
       "threshold": "カメラ本体への直接複数キー打ち禁止。動きの種類ごとに3Dヌルを分離。",
-      "related_techs": ["tech.cam_dolly_push", "tech.live_gimbal_orbit_follow"],
+      "related_techs": [
+        "tech.cam_dolly_push",
+        "tech.live_gimbal_orbit_follow"
+      ],
       "study_proof": "ECHO（#26）",
       "source": "iketeru-motion-design 一致ルール3・6・28",
       "demo_kind": "drunk_camera"
@@ -216,7 +260,10 @@
       "symptom": "明るいパネルで目が疲れ、edit_qc_audit の Q-PIC-03（90 IRE超 25%超）に引っかかる。",
       "pro_fix": "大面積の明色面は #E8E1CD（BT.709 Y′≤225・90 IRE超 0%）以下に抑え、最小線幅5/15px以上を320px縮小画面で実測確認する。",
       "threshold": "Q-PIC-03（>90 IRE 25%超 / 100 IRE 2%超）違反0件。320pxでの判読必須。",
-      "related_techs": ["tech.snap_slide", "tech.number_count_up"],
+      "related_techs": [
+        "tech.snap_slide",
+        "tech.number_count_up"
+      ],
       "study_proof": "QUEUE Return 48 配色改訂（#F6EFDB→#E8E1CD）",
       "source": "iketeru-edit-qc Q-PIC-03 / Return 48 実測教訓",
       "demo_kind": "white_clip"
@@ -231,7 +278,10 @@
       "symptom": "スリット幅が詰まって文字の抜けが窮屈、または移動途中に別レイヤーの文字と重なる。",
       "pro_fix": "マスク境界には十分な行間余白（320px基準28px目安）を取り、複数群を揃えるときは横分離を先行させてから縦揃えするなど非衝突軌道を設計する。",
       "threshold": "文字・パーツ同士の移動中オーバーラップ（外接枠衝突）禁止。",
-      "related_techs": ["tech.text_mask_slide", "tech.zoom_match_cut"],
+      "related_techs": [
+        "tech.text_mask_slide",
+        "tech.zoom_match_cut"
+      ],
       "study_proof": "PRESS（#06）・PLAYERS（#15）",
       "source": "PRESS・PLAYERS 独立検収＆事前検算教訓",
       "demo_kind": "cramped_collision"
@@ -246,7 +296,10 @@
       "symptom": "新メッセージ追加のたびに固定メニューまでガクッと縦に引っ張られる。",
       "pro_fix": "骨格となる親枠・左メニュー・ヘッダーは0px不動の基準アンカーに固定し、中身の差分スロットだけを動かす。",
       "threshold": "UI紹介での固定ナビ／外枠の不要な追従移動（px差>0）を禁止。",
-      "related_techs": ["tech.panel_expand", "tech.number_count_up"],
+      "related_techs": [
+        "tech.panel_expand",
+        "tech.number_count_up"
+      ],
       "study_proof": "THREAD（#03）・DONE（#09）",
       "source": "THREAD 独立検収（左メニュー完全固定 vs 追従比較）",
       "demo_kind": "wobbling_chrome"
@@ -261,7 +314,10 @@
       "symptom": "光の輪の端が不自然な直線で切断され、拡大中だけ罫線がボテッと太くなる。",
       "pro_fix": "エフェクトを掛けるプリコンポには十分な余白を取るか『レイヤーのサイズを変更』を有効化し、拡縮する枠線はレイヤースタイル『境界線』や式で線幅を一定に保つ。",
       "threshold": "ブラー・影・グローのバウンディングボックス切断0件。拡縮時の線幅歪み禁止。",
-      "related_techs": ["tech.line_draw", "tech.panel_expand"],
+      "related_techs": [
+        "tech.line_draw",
+        "tech.panel_expand"
+      ],
       "study_proof": "iketeru-motion-design 共通検品基準",
       "source": "iketeru-motion-design 一致ルール22・25",
       "demo_kind": "clipped_bounds"
@@ -276,7 +332,10 @@
       "symptom": "前のカットはミニマル紺×金なのに、次のカットだけ原色レインボー＆別フォントで粒子も消える。",
       "pro_fix": "作品全体のパレットを3〜5色に絞り、ビネット・粒子・トーン・コマ落としなどの質感は最上位の調整レイヤーで全カット統一適用する。",
       "threshold": "無計画な6色以上の多色混在禁止。ルックは最上位調整レイヤーで一元管理。",
-      "related_techs": ["tech.light_duotone_cross", "tech.stepped_motion"],
+      "related_techs": [
+        "tech.light_duotone_cross",
+        "tech.stepped_motion"
+      ],
       "study_proof": "全22組共通トークン設計（#102337 / #FFD477 / #E8E1CD）",
       "source": "iketeru-motion-design 原則6・8 / 一致ルール7・10",
       "demo_kind": "inconsistent_look"
@@ -291,7 +350,10 @@
       "symptom": "画面が出てから一瞬遅れてドンッと音が鳴る、または全アクションに同じ大きさのSEが鳴り続ける。",
       "pro_fix": "単発グラフィックの着地は0f厳密同期を基準にし、山場直前に一瞬の無音・暗転（引き算）を挟んで対比を作る。必ずブラインド試聴で最終判断する。",
       "threshold": "単発出現での無意図な+4f以上の打音遅延禁止。ラウドネス -14±1 LUFS / TP≤-1.0 dBTP。",
-      "related_techs": ["tech.live_smash_cut_contrast", "tech.audio_whoosh_impact_sync"],
+      "related_techs": [
+        "tech.live_smash_cut_contrast",
+        "tech.audio_whoosh_impact_sync"
+      ],
       "study_proof": "Return 31 音画ブラインド試聴（0f vs +4f）・VAULT（#59）",
       "source": "Return 31 人間ブラインド試聴実証 / iketeru-edit-qc Q-AUD-01",
       "demo_kind": "audio_desync"
@@ -306,10 +368,448 @@
       "symptom": "ループの繋ぎ目で毎回『ッ』と一瞬止まる、または結論テキストが読了前に消える。",
       "pro_fix": "ループは重複1フレームを必ず削って速度を連続させ、読ませる結論・見出しは着地後に最低25f（約0.83秒）以上のクリーンな静止保持を確保する。",
       "threshold": "ループ終端の重複フレーム0件。結論・見出しの静止読了時間 ≥0.8s（30fpsで25f）。",
-      "related_techs": ["tech.number_count_up", "tech.line_draw"],
+      "related_techs": [
+        "tech.number_count_up",
+        "tech.line_draw"
+      ],
       "study_proof": "DONE（#09）・全22組の終端25f静止標準",
       "source": "iketeru-motion-design 原則9 / 一致ルール29 / 全22組設計基準",
       "demo_kind": "loop_hitch"
+    },
+    {
+      "id": "MAP-021",
+      "category": "amateur",
+      "severity": "P0",
+      "title": "文字レイヤーへの横Scale変形（長体・平体）による字形破壊",
+      "short_tag": "横Scale文字潰し",
+      "why_bad": "TransformのScale Xだけを160%→100%に動かすと文字の縦画だけが太く歪み、書体デザイナーの骨格設計が一瞬で崩壊する。",
+      "symptom": "トラッキング演出のつもりで文字を横に引き伸ばしてゴムのように潰れる。",
+      "pro_fix": "Scaleは[100,100]固定とし、必ずText Animatorの `ADBE Text Tracking Amount` で字形幅を保ったまま字間だけを動かす。",
+      "threshold": "横Scale文字潰しが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.tracking_spread"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-022",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "常時wiggle()掛けっぱなしによる船酔いカメラ＆静止不能",
+      "short_tag": "常時wiggle船酔い",
+      "why_bad": "手持ち感や迫力を出そうとカメラ全体に常時wiggle(2,15)を掛け続け、文字を読むべき静かなカットまで画面が揺れ続けて視聴者を酔わせる。",
+      "symptom": "最初から最後まで画面が不規則にフラフラ揺れ、どこが本当のインパクト打点か分からない。",
+      "pro_fix": "移動用の親3Dヌルと衝撃用の子3Dヌルを分離し、打点から8フレーム対数減衰で0.0px完全静止へ戻す。",
+      "threshold": "常時wiggle船酔いが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.shake_hit",
+        "tech.two_stage_camera_null_rig"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-023",
+      "category": "amateur",
+      "severity": "P0",
+      "title": "全編RGB色収差（Chromatic Aberration）常時貼り付けによる文字滲み",
+      "short_tag": "常時RGB色ズレ",
+      "why_bad": "エモさやVFX感を出そうと最上位調整レイヤーに常時3〜6pxのRGBチャンネルズレを掛け、すべての日本語テロップの縁が赤青に滲んで判読性が崩壊する。",
+      "symptom": "静止している字幕や顔の輪郭までずっと赤と青に二重ブレしている。",
+      "pro_fix": "RGB分離はグリッチ転換の6フレーム以内だけに限定し、通常フレームでは色ズレ0.0pxに完全収束させる。",
+      "threshold": "常時RGB色ズレが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.glitch_hit",
+        "tech.rgb_micro_slice_6f_converge"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-024",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "8bpc色深度＋強グロー一発掛けによる空・肌のベタ白飛び（>90 IRE）",
+      "short_tag": "8bpc強グロー白飛び",
+      "why_bad": "8bpcプロジェクトのまま半径50px強度1.5の単一グローを掛け、夕焼け空やキャラの顔が255ベタ白に飽和して階調バンディングが出る。",
+      "symptom": "画面の25%以上が90 IREを超え（Q-PIC-03不合格）、ハイライトのディテールが真っ白に消える。",
+      "pro_fix": "必ず16bpc以上に設定し、高閾値・低強度の二段光学グロー（r18 + r96）でp99<=235（88 IRE以下）にロールオフ保護する。",
+      "threshold": "8bpc強グロー白飛びが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.light_film_halation",
+        "tech.dual_stage_optical_halation"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-025",
+      "category": "amateur",
+      "severity": "P0",
+      "title": "BGMとSEの1トラック事前ミックス焼き込み（AE/Premiere上での個別調整不能）",
+      "short_tag": "音声1本焼き込み",
+      "why_bad": "映像ソフトへ入れる前にBGMと効果音を1本のWAVに混ぜてしまい、あとから『SEだけ2dB下げたい』『打点を1fずらしたい』という微調整が一切できなくなる。",
+      "symptom": "タイムラインに音声レイヤーが1本しかなく、編集可能性（Editable-First）憲法に違反する。",
+      "pro_fix": "必ず `[BGM]` トラックとイベントごとの `[SE]` トラックをAE/Premiere上で完全分離配置する。",
+      "threshold": "音声1本焼き込みが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.audio_se_minus6dbfs_2f_lock"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-026",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "テロップやUIパネルをPNG画像として焼き込み生成（後から1文字も直せない）",
+      "short_tag": "画像焼き込み字幕",
+      "why_bad": "文字を画像生成やラスタライズPNGで作って動画に貼り、誤字修正やフォント変更・文言差し替えが不可能な納品物になる。",
+      "symptom": "AE内にTextLayerが0個で、字幕が全部PNGフッテージになっている。",
+      "pro_fix": "すべてのテロップ・見出し・数値は必ずAEネイティブ `TextLayer`（または `.srt` / PSDテキスト層）として生成する。",
+      "threshold": "画像焼き込み字幕が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.text_mask_slide",
+        "tech.adaptive_luma_scrim_reveal"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-027",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "カット境目での常時表示ヘッダー・ロゴ1フレーム瞬断（サブコンポ閉じ込めミス）",
+      "short_tag": "ヘッダー1f瞬断",
+      "why_bad": "常時出しておくべき上部ステータスバーやロゴを各カットのサブコンポ側に別々に入れた結果、カット切替フレームで1f消えたり位置が1pxズレる。",
+      "symptom": "カットが変わる瞬間に上部バーがパチッと瞬きして消える（Q-OVL-01不合格）。",
+      "pro_fix": "常時表示オーバーレイは必ずメインコンポジション最上位の単一連続レイヤー（in=0..out=total）として1パス合成する。",
+      "threshold": "ヘッダー1f瞬断が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.continuous_top_progress_hairline"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-028",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "3Dカード180°回転後の裏面『鏡文字（左右反転）』放置",
+      "short_tag": "3D裏面鏡文字",
+      "why_bad": "1枚のテキスト/カードレイヤーをそのままY軸180°回転させてしまい、裏返った後の文字が左右逆の鏡文字になって読めない。",
+      "symptom": "フリップ完了後にロゴや文字が裏返しに表示される典型的なAE 3D初心者ミス。",
+      "pro_fix": "投影幅が最小になる90°直交フレーム（f_mid）で表レイヤーを切って正立した裏レイヤーへスイッチする。",
+      "threshold": "3D裏面鏡文字が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.space_3d_card_flip",
+        "tech.y180_backface_card_swap"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-029",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "プロポーショナルフォントでの数値カウントによる桁幅・単位ガタつき",
+      "short_tag": "数字カウント横揺れ",
+      "why_bad": "等幅設定のないフォントで000→128とカウントアップさせ、『1』と『8』の文字幅差で毎フレーム数字全体と右隣の単位が左右に激しく振動する。",
+      "symptom": "カウント中に『%』や『fps』がガタガタ横揺れして安っぽく見える。",
+      "pro_fix": "数値カウントには等幅フォント（tabular-nums / monospace）とゼロパディングまたは右揃え固定アンカーを使う。",
+      "threshold": "数字カウント横揺れが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.number_count_up",
+        "tech.tabular_metric_slot_lock"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-030",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "イラストパーツ根本の塗り足しゼロ切り抜きによる回転時の『白裂け隙間』",
+      "short_tag": "パーツ根本白裂け",
+      "why_bad": "髪やマフラー・腕を切り抜いた際、重なり裏側の塗り足し（Bleed）を描かずに分離したため、AEで3°揺らした瞬間に首元や生え際に背景色の裂け目が見える。",
+      "symptom": "風揺れアニメーションの最大角度でキャラの頭や肩に不自然な隙間が露出する。",
+      "pro_fix": "回転ピボット裏側へ最低28〜36pxのオクルージョン塗り足しを確保してから32bit RGBA出力する。",
+      "threshold": "パーツ根本白裂けが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.hair_scarf_pivot_phase_sway"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-031",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "明るい空・白壁上での薄い固定30%黒スクリムによる白文字消失",
+      "short_tag": "薄黒帯で文字消失",
+      "why_bad": "暗いカットで作ったopacity 30%の下地帯をそのまま明るい夕空カットにも流用し、白文字のコントラストが2:1以下に落ちて全く読めなくなる。",
+      "symptom": "背景が明るくなったカットだけ字幕が背景に溶けて消える。",
+      "pro_fix": "背景領域のBT.709平均輝度YからWCAG >= 7.0:1を満たすスクリム不透明度（最大0.88）を逆算適用する。",
+      "threshold": "薄黒帯で文字消失が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.adaptive_luma_scrim_reveal"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-032",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "SEアタックピークと視覚インパクトフレームの4f以上音ズレ",
+      "short_tag": "SE打点4f遅れ",
+      "why_bad": "SE音声ファイルの先頭に120msの無音頭があるのにそのままカット頭へ配置し、映像が弾けた4フレーム後に遅れて音が鳴る。",
+      "symptom": "ポップインやカット切替と効果音が噛み合わず締まりがない（Q-AUD-02不合格）。",
+      "pro_fix": "音声ファイルの波形ピーク（オンセット時刻）を実測し、視覚インパクトの-1f〜+1f以内へオフセット配置する。",
+      "threshold": "SE打点4f遅れが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.audio_se_minus6dbfs_2f_lock"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-033",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "SEステム単体ピーク過大（>-3 dBFS）によるBGMマスキングと音割れ",
+      "short_tag": "SE爆音バランス崩壊",
+      "why_bad": "効果音を原音0dBFSのまま並べてしまい、バッジが出るたびにBGMが押し潰されてマスターTrue Peakが-1.0 dBTPを突破する。",
+      "symptom": "効果音だけが耳に刺さるように大きく、音楽のグルーヴが寸断される。",
+      "pro_fix": "SEステム単体のピークは必ず-6.5 dBFS以下に整音し、最終MP4で-14±1 LUFS / <=-1.15 dBTPに収める。",
+      "threshold": "SE爆音バランス崩壊が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.audio_se_minus6dbfs_2f_lock"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-034",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "手描きボイル演出を30fps毎フレーム連続変化させて陽炎のようにヌルヌル揺れる",
+      "short_tag": "30fpsヌルヌル歪み",
+      "why_bad": "Turbulent DisplaceのEvolutionをリニア連続アニメーションにしてしまい、手描き作画ではなく水中の熱揺らぎのような不気味なCG歪みになる。",
+      "symptom": "線画が毎フレームぬめぬめと蠢いて気持ち悪い。",
+      "pro_fix": "必ず3フレームまたは4フレーム保持（Holdキーフレーム / posterizeTime(10)）の離散ステップ更新にし重心ドリフトを3px以内に抑える。",
+      "threshold": "30fpsヌルヌル歪みが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.line_boil",
+        "tech.stepped_10fps_edge_boil_hold"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-035",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "前景ボケ玉・パーティクルが人物の瞳・顔中央を横切る視線妨害",
+      "short_tag": "顔面ゴミボケ被り",
+      "why_bad": "雰囲気作りのつもりで散らした白い玉ボケや塵パーティクルが主役キャラの目や口の上を通過し、レンズの汚れや作画ミスに見える。",
+      "symptom": "一番見せたい表情アップの顔の上に半透明の白い丸が被っている。",
+      "pro_fix": "前景ボケは `face_safe_box` から完全退避させ、下部手すり帯または左右端20%のみへ低不透明度で配置する。",
+      "threshold": "顔面ゴミボケ被りが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.foreground_bokeh_sandwich_depth"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-036",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "意味のないダミー英字・乱数コード・偽プログレスバーの四隅散布",
+      "short_tag": "四隅ダミーHUD汚染",
+      "why_bad": "画面の間を持たせようと `SYS_ERR_0x99` やランダムに上下する偽バーを四隅に大量配置し、安っぽいテンプレサイバー動画になる。",
+      "symptom": "本編の内容と無関係な飾り英語がチカチカ動いて主役とテロップの邪魔をする。",
+      "pro_fix": "画面上のメタデータは実際の作品PHASE番号・BPM・実進行バーなど『意味と実測根拠のある1〜2要素』だけに削ぎ落とす。",
+      "threshold": "四隅ダミーHUD汚染が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.continuous_top_progress_hairline"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-037",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "残像エコー（Text Echo）が文字着地後も消えずに残り続ける二重三重滲み",
+      "short_tag": "着地後エコー残り",
+      "why_bad": "移動中の残像レイヤーを停止位置でもオフセットしたまま残してしまい、止まった見出しがピンボケ二重文字になって読めない。",
+      "symptom": "見出しが止まったあとも後ろに薄い文字がズレて重なり続けている。",
+      "pro_fix": "2f/4f遅れの残像レイヤーはすべて同一の終端座標へ着地させ、静止フレームでは主文字の真裏へ100%重なって収束させる。",
+      "threshold": "着地後エコー残りが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.text_echo",
+        "tech.triple_echo_stagger_converge"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-038",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "回転リング・計器ダイヤルのアンカーポイント偏心によるガタつき回転",
+      "short_tag": "アンカー偏心ガタ回転",
+      "why_bad": "円形パーツのアンカーポイントが幾何学中心から3〜8pxズレたまま回転キーを打ち、フラフープのように偏心してガタガタ回る。",
+      "symptom": "精密であるはずのダイヤルリングが中心ズレで歪んで回る。",
+      "pro_fix": "同一1920x1080キャンバスの厳密中心 `(960.0, 540.0)` または `sourceRectAtTime` 幾何中心へアンカーを一致させてから回転させる。",
+      "threshold": "アンカー偏心ガタ回転が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.vortex_ring",
+        "tech.swiss_vernier_counter_dial"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-039",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "5フレーム以上の長い白フラッシュ連発による白飛びQC違反と網膜疲労",
+      "short_tag": "長尺白フラッシュ",
+      "why_bad": "打点強調の白フラッシュを8〜15フレームも維持してしまい、画面が真っ白に飛んで映像の勢いではなくただ眩しいだけの動画になる。",
+      "symptom": "サビのたびに0.5秒間画面が真っ白になって絵が見えない。",
+      "pro_fix": "インパクトフラッシュは最大2フレーム（66ms）限定とし、直後のフレームで通常露出へ即復帰させる。",
+      "threshold": "長尺白フラッシュが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.cel_impact_2f_inversion_flash"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-040",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "前景遮蔽ワイプで柱が画面を覆いきる前に背景が切り替わる継ぎ目露出",
+      "short_tag": "遮蔽ワイプ継ぎ目バレ",
+      "why_bad": "手前の柱やオブジェクトが画面の60%しか隠していないのに背景カットを切り替えてしまい、左右にパッと切り替わった継ぎ目が丸見えになる。",
+      "symptom": "前景ワイプのつもりなのに背景のハードカット境界が露出して失敗している。",
+      "pro_fix": "遮蔽オブジェクト幅を画面幅以上（またはカメラ最近接通過）にし、被覆率100%のフレーム（f_mid）で背景inPoint/outPointを切り替える。",
+      "threshold": "遮蔽ワイプ継ぎ目バレが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.live_foreground_wipe_reveal",
+        "tech.foreground_pillar_occlude_cut"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-041",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "PCフルレンジRGB書き出しをフラグ無指定でMP4化した黒浮き・色褪せ劣化",
+      "short_tag": "色域変換漏れ黒浮き",
+      "why_bad": "AE中間AVI（PCレンジ）をそのまま素のffmpegでMP4に変換し、コントラストが白っぽく眠くなるか逆に暗部が黒潰れする。",
+      "symptom": "AEプレビューと書き出し後MP4で黒の締まりと彩度が違って見える（Q-OVL-02）。",
+      "pro_fix": "`scale=in_range=pc:out_range=tv,format=yuv420p` と `-colorspace bt709 -color_primaries bt709 -color_trc bt709` を明示指定する。",
+      "threshold": "色域変換漏れ黒浮きが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.dual_stage_optical_halation"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-042",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "英語UIエフェクト表示名（'Gaussian Blur'等）直書きJSXによる日本語版AE実行クラッシュ",
+      "short_tag": "英語UI名JSXクラッシュ",
+      "why_bad": "ExtendScript内で `addProperty('Transform')` や `addProperty('Glow')` と英語表示名を直書きし、日本語版After Effectsで実行した瞬間にエラー停止する。",
+      "symptom": "英語版記事のコードを貼った結果、日本語AE環境でエフェクトが1個も適用されない。",
+      "pro_fix": "100%内部 `matchName`（`ADBE Transform Group`, `ADBE Glo2`, `ADBE Motion Blur`, `ADBE Turbulent Displace`）のみで記述する。",
+      "threshold": "英語UI名JSXクラッシュが検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.two_stage_camera_null_rig"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-043",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "AEビルド後の実レイヤーRead-Back検証省略によるサイレント欠落放置",
+      "short_tag": "Read-Back検証省略",
+      "why_bad": "JSXを投げただけで完成と思い込み、フォント不足やパス解決ミスでレイヤーが欠落していることに気づかないままレンダリングする。",
+      "symptom": "設計書には書いたはずのテロップやSEレイヤーが実 `.aep` に入っていない（VM-AP-068）。",
+      "pro_fix": "必ずAE内部から全レイヤーの `kind / in / out / enabled` を `ae_layers_readback.json` へ書き出して設計書と自動照合する。",
+      "threshold": "Read-Back検証省略が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.two_stage_camera_null_rig"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-044",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "イコライザー図解への虹色グラデーション＋強ネオンブルーム貼り付け",
+      "short_tag": "虹色ネオン波形臭",
+      "why_bad": "音楽連動バーと聞くたびに紫・シアン・ピンクのグラデーションと強いぼかし発光を付け、令和のエディトリアルMVではなく平成のフリー素材感が出る。",
+      "symptom": "せっかくの洗練されたイラスト・タイポ画面がネオン波形1つで一気に安っぽくなる。",
+      "pro_fix": "グラデーションとグローを全廃し、作品パレットに統合された単色ソリッド矩形の時間差（2f Stagger）モーションだけで組む。",
+      "threshold": "虹色ネオン波形臭が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.solid_5bar_2f_phase_equalizer"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-045",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "390pxスマホ縮小確認を飛ばした極細1px小文字・右下タイムスタンプ死角被り",
+      "short_tag": "スマホ縮小判読不能",
+      "why_bad": "27インチPCモニター全画面だけで見た目を確認し、スマホ幅390pxに縮小した途端に注釈が読めず右下の重要語が再生時間UIで隠れる。",
+      "symptom": "モバイル視聴時に何と書いているか判別できない（Q-PIC-10不合格）。",
+      "pro_fix": "1080p基準で字幕最小56〜60px・右下死角（x>1612, y>950）配置禁止とし、必ず横390px縮小シートで実視認検品する。",
+      "threshold": "スマホ縮小判読不能が検出された場合は検収ブロック。",
+      "related_techs": [
+        "tech.adaptive_luma_scrim_reveal"
+      ],
+      "study_proof": "CBR v1.0 1f-Landmark Audit",
+      "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
+      "demo_kind": "pro_guard"
     }
   ]
 }

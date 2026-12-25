@@ -1,6 +1,6 @@
 {
-  "schema_version": "13.0",
-  "updated_at": "2026-12-23",
+  "schema_version": "14.0",
+  "updated_at": "2026-12-25",
   "project": "プロ水準音楽図鑑（基礎20 / プロ172 / アンチパターン95）",
   "copyright_policy": {
     "external_audio_in_repo": false,
@@ -382,7 +382,9 @@
       "amateur_ng": 46,
       "pipeline_daw": 13
     },
-    "domains_count": 5
+    "domains_count": 5,
+    "pro_recipe_count": 243,
+    "anti_pattern_count": 155
   },
   "foundation_rules": [
     {
@@ -390,140 +392,296 @@
       "pillar": "完成度基準",
       "name": "5軸100点ルーブリック80点以上（全軸14/20以上）",
       "rule": "LUFSや波形相関など数値衛生だけで合格とせず、①メロディフック②和声と毒③プロ音色密度④展開とギミック⑤ミックス立体感の5軸すべてでプロ基準を満たす。",
-      "linked_ap": "AP-009"
+      "linked_ap": "AP-009",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-001",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-002",
       "pillar": "制作原則",
       "name": "100%ローカル再現・編集可能納品（Editable-First）",
       "rule": "完成マスターに外部クラウド焼き込み音源を混ぜず、MIDI＋パート別ステムWAV＋beat_sheet.json＋credits.md＋qc_report.jsonを必ず揃える。",
-      "linked_ap": "AP-011"
+      "linked_ap": "AP-011",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-002",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-003",
       "pillar": "構成設計",
       "name": "A→B→無音キメ→サビのエネルギー落差設計",
       "rule": "8周コピペ循環を禁止し、Aメロ引き算→Bメロ上昇→ブレイク減圧→サビ爆発で区間RMSに4〜6dB以上の明確な起伏を作る。",
-      "linked_ap": "AP-001"
+      "linked_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-003",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-004",
       "pillar": "和声整合",
       "name": "単一グリッド・単一和声表の厳格ロック",
       "rule": "全パートを単一のテンポマップとコード進行から生成し、強拍での主旋律に対する短9度衝突および低域（C3以下）の半音衝突を0件にする。",
-      "linked_ap": "AP-012"
+      "linked_ap": "AP-012",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-004",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-BASE-005",
       "pillar": "音域管理",
       "name": "伴奏コード重心のF#3〜F#4拘束（MIDI 54〜66）",
       "rule": "ピアノ・エレピ・シンセコードの平均MIDIを54〜66に収め、D5(74)以上の高域比率を15%以下に抑えてリードとボーカルの居場所を空ける。",
-      "linked_ap": "AP-013"
+      "linked_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-005",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-BASE-006",
       "pillar": "旋律設計",
       "name": "リード稼働率35〜40%以下とブレス休符の確保",
       "rule": "休みなく音符を詰め込まず休符60%以上・基本最高音E5(76)上限を基準にし、短音7割＋保持音3割で歌える輪郭を作る。",
-      "linked_ap": "AP-005"
+      "linked_ap": "AP-005",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-006",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-007",
       "pillar": "リズム設計",
       "name": "ドロップ頭1拍目のホケット着弾（全員会議禁止）",
       "rule": "ドロップ頭1拍目はキック＋サブベース＋衝撃音のみで着弾させ、コードや上物リードは16分裏拍または2拍目から進入させる。",
-      "linked_ap": "AP-006"
+      "linked_ap": "AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-007",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-BASE-008",
       "pillar": "空間維持",
       "name": "ブレイクのデジタルゼロ切断（-75dBFS以下）禁止",
       "rule": "曲中で50ms以上-75dBFS未満になる無音穴を禁止。ブレイク時は楽器ノートと350Hz以下のみ8msフェードで切り、極薄アンビエンス（-48dBFS）＋リバースFXで繋ぐ。",
-      "linked_ap": "AP-001"
+      "linked_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-008",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-009",
       "pillar": "音色品質",
       "name": "素波形Init直出し禁止と多層ハイブリッド音色",
       "rule": "Massive X Default Initや素朴なサイン波単音メインを禁止。アタック層＋ボディ層＋ショート空間の3層設計と実録Foleyでプロ密度を作る。",
-      "linked_ap": "AP-010"
+      "linked_ap": "AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-009",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-010",
       "pillar": "歪み規律",
       "name": "複数音コードへの強歪み・ビットクラッシュ禁止",
       "rule": "和音への強い歪みは相互変調歪み（ブザー濁り）を生むため単音ベース専用とし、コードはクリーンなオープンボイシング＋左右配置で鳴らす。",
-      "linked_ap": "AP-003"
+      "linked_ap": "AP-003",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-010",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-BASE-011",
       "pillar": "表情付け",
       "name": "ベロシティ・ゲート長・微小ピッチの人間味制御",
       "rule": "機械的な均一ベロシティとベタ打ちを禁止。同音連打に±18〜25のベロシティ差、ゲート長65〜95%変化、フレーズ頭の微小しゃくりを入れる。",
-      "linked_ap": "AP-014"
+      "linked_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-011",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-012",
       "pillar": "低域管理",
       "name": "Kick/Subの30〜120Hz RMS管理と32Hz HPF",
       "rule": "キックのHPFは30〜35Hzに留め（160Hz切り禁止）、ベースとキックの競合はサイドチェインまたは30〜120Hz帯域RMSで制御する。",
-      "linked_ap": "AP-026"
+      "linked_ap": "AP-026",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-012",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-013",
       "pillar": "帯域均衡",
       "name": "ChorusのSub(20-90Hz) - Mid(350-2kHz) <= +3.0dB",
       "rule": "サブロー肥大と中域引っ込みを機械阻止し、スマホスピーカーでも芯が通る350Hz〜2kHzの音楽的中域を確保する。",
-      "linked_ap": "AP-013"
+      "linked_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-013",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-014",
       "pillar": "不要低域",
       "name": "非低音楽器への100〜150Hz HPF徹底",
       "rule": "リード・ハイハット・パーカッション・リバーブ返りに適切なHPFを入れ、低域のヘッドルーム食いつぶしと濁りを防ぐ。",
-      "linked_ap": "AP-027"
+      "linked_ap": "AP-027",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-014",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-015",
       "pillar": "ダイナミクス",
       "name": "Chorus短時間LUFS -10.5〜-8.5（目標-9.5）＆Crest >= 8.5dB",
       "rule": "音圧不足と潰しすぎ海苔波形の両方を回避し、パンチと抑揚を両立する商用ラウドネス帯へ収める。",
-      "linked_ap": "AP-028"
+      "linked_ap": "AP-028",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-015",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-016",
       "pillar": "ピーク保護",
       "name": "4x True Peak <= -1.0 dBTP かつ Clip 0.0%",
       "rule": "配信コーデック変換時のインターサンプルピーク割れを防ぐため、全書き出しで-1.0 dBTP以下・クリップ0%を厳守する。",
-      "linked_ap": "AP-029"
+      "linked_ap": "AP-029",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-016",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-017",
       "pillar": "位相互換",
       "name": "モノラル互換確認と低域120Hz以下の完全モノ化",
       "rule": "120Hz以下のサブベースとキックはステレオ幅0%に固定し、上物のステレオ広げ後もモノラル合算で音量・音像が消えないことを確認する。",
-      "linked_ap": "AP-030"
+      "linked_ap": "AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-017",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-018",
       "pillar": "終端処理",
       "name": "自然Ring-out 1.8〜2.5秒と末尾-55dBFS以下減衰",
       "rule": "アウトロのギロチン切断を禁止。最終発音から-60dBFS到達まで1.5秒以上（推奨1.8〜2.5秒）の自然な残響減衰を確保する。",
-      "linked_ap": "AP-008"
+      "linked_ap": "AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-018",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-019",
       "pillar": "映像連携",
       "name": "beat_sheet.jsonによる拍・セクション・キメ座標同期",
       "rule": "MV・動画編集の音ハメ精度を高めるため、BPM・拍子・小節境界・キメ・ドロップ時刻をミリ秒精度JSONで同時出力する。",
-      "linked_ap": "AP-055"
+      "linked_ap": "AP-055",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-019",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-BASE-020",
       "pillar": "独立検収",
       "name": "自己申告PASS禁止と5層独立検収（機械＋実聴）",
       "rule": "数値やグラフだけで合格宣言せず、SHA-256・物理音響・音楽構造・プロ基準A/B聴取・嗜好照合の5層検収を必ず通過させる。",
-      "linked_ap": "AP-009"
+      "linked_ap": "AP-009",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-BASE-020",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     }
   ],
   "pro_recipes": [
@@ -537,7 +695,17 @@
         "swing": "52-58%",
         "chorus_lufs": "-9.5 LUFS"
       },
-      "paired_ap": "AP-009"
+      "paired_ap": "AP-009",
+      "cbr_executable_spec": {
+        "swing_16th": 0.54,
+        "chorus_target_lufs": -9.5,
+        "lead_max_duty": 0.38,
+        "recipe_id": "MU-PRO-001",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-002",
@@ -548,7 +716,14 @@
         "hook_window": "0.0-4.0s",
         "layers": "2-3 focused"
       },
-      "paired_ap": "AP-044"
+      "paired_ap": "AP-044",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-002",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-003",
@@ -559,7 +734,16 @@
         "rms_delta": "-3.0 dB vs Chorus",
         "width": "0.22"
       },
-      "paired_ap": "AP-043"
+      "paired_ap": "AP-043",
+      "cbr_executable_spec": {
+        "verse_rms_delta_db": -3.2,
+        "verse_stereo_width": 0.28,
+        "recipe_id": "MU-PRO-003",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-004",
@@ -570,7 +754,14 @@
         "hpf_sweep": "80Hz->380Hz",
         "subdivision": "8th->16th"
       },
-      "paired_ap": "AP-007"
+      "paired_ap": "AP-007",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-004",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-005",
@@ -581,7 +772,14 @@
         "floor_db": "-48 dBFS",
         "fade_ms": "8ms"
       },
-      "paired_ap": "AP-001"
+      "paired_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-005",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-006",
@@ -592,7 +790,18 @@
         "beat1": "Kick+Sub+Impact",
         "upper_entry": "16th offbeat"
       },
-      "paired_ap": "AP-006"
+      "paired_ap": "AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-006",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-007",
@@ -603,7 +812,14 @@
         "bars_1_8": "Core Hook",
         "bars_9_16": "+Counter +OpenHH"
       },
-      "paired_ap": "AP-007"
+      "paired_ap": "AP-007",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-007",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-008",
@@ -614,7 +830,14 @@
         "interval": "2-4 bars",
         "max_simultaneous": "1 gimmick"
       },
-      "paired_ap": "AP-031"
+      "paired_ap": "AP-031",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-008",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-009",
@@ -625,7 +848,14 @@
         "pocket": "melody rest",
         "pan": "L35 / R35"
       },
-      "paired_ap": "AP-005"
+      "paired_ap": "AP-005",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-009",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-010",
@@ -636,7 +866,14 @@
         "variation": "Halftime or Bass-drop",
         "reuse_limit": "max 4 bars"
       },
-      "paired_ap": "AP-015"
+      "paired_ap": "AP-015",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-010",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-011",
@@ -647,7 +884,14 @@
         "drums": "mute 4-8 bars",
         "reverb_wet": "+12%"
       },
-      "paired_ap": "AP-001"
+      "paired_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-011",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-012",
@@ -658,7 +902,14 @@
         "shift": "+1 or +2 semitones",
         "prep": "V7 + 1-beat stop"
       },
-      "paired_ap": "AP-051"
+      "paired_ap": "AP-051",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-012",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-013",
@@ -669,7 +920,14 @@
         "quiet_bars": "4-8 bars",
         "impact_db": "+4.5 dB"
       },
-      "paired_ap": "AP-043"
+      "paired_ap": "AP-043",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-013",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-014",
@@ -680,7 +938,14 @@
         "rule": "Lead dense -> Comp sparse",
         "overlap": "minimal"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-014",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-015",
@@ -691,7 +956,14 @@
         "duration": "2-4 beats",
         "tuning": "key-locked"
       },
-      "paired_ap": "AP-023"
+      "paired_ap": "AP-023",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-015",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-016",
@@ -702,7 +974,14 @@
         "delay": "2-4 beats",
         "payoff": "Full sub drop"
       },
-      "paired_ap": "AP-031"
+      "paired_ap": "AP-031",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-016",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-017",
@@ -713,7 +992,14 @@
         "delta_per_4bars": "+1 or -1 element",
         "max_active": "6-8 layers"
       },
-      "paired_ap": "AP-006"
+      "paired_ap": "AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-017",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-018",
@@ -724,7 +1010,14 @@
         "sync": "beat_sheet.json",
         "precision": "+/- 10ms"
       },
-      "paired_ap": "AP-055"
+      "paired_ap": "AP-055",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-018",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-019",
@@ -735,7 +1028,14 @@
         "bandpass": "250Hz-2.5kHz",
         "release": "0ms at beat 1"
       },
-      "paired_ap": "AP-001"
+      "paired_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-019",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-020",
@@ -746,7 +1046,18 @@
         "ring_out": "1.8-2.5s",
         "tail_peak": "<= -55 dBFS"
       },
-      "paired_ap": "AP-008"
+      "paired_ap": "AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-020",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-021",
@@ -757,7 +1068,16 @@
         "anticipation": "1/16 early",
         "motif_len": "1-2 bars"
       },
-      "paired_ap": "AP-021"
+      "paired_ap": "AP-021",
+      "cbr_executable_spec": {
+        "anticipation_16th": true,
+        "hook_leap_semitones_max": 9,
+        "recipe_id": "MU-PRO-021",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-022",
@@ -768,7 +1088,14 @@
         "short_ratio": "70%",
         "hold_ms": "200-350ms"
       },
-      "paired_ap": "AP-016"
+      "paired_ap": "AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-022",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-023",
@@ -779,7 +1106,14 @@
         "leap": "6th-8ve up",
         "resolution": "stepwise down"
       },
-      "paired_ap": "AP-005"
+      "paired_ap": "AP-005",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-023",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-024",
@@ -790,7 +1124,18 @@
         "target_tones": "9th / 6th / maj7",
         "avoid": "unprepared b9"
       },
-      "paired_ap": "AP-002"
+      "paired_ap": "AP-002",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-024",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-025",
@@ -801,7 +1146,14 @@
         "spice": "#IVm7(b5) / III7",
         "frequency": "1-2 per 8 bars"
       },
-      "paired_ap": "AP-017"
+      "paired_ap": "AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-025",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-026",
@@ -812,7 +1164,18 @@
         "motion": "bII7 -> Imaj7",
         "bass_step": "-1 semitone"
       },
-      "paired_ap": "AP-017"
+      "paired_ap": "AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-026",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-027",
@@ -823,7 +1186,18 @@
         "voicing": "IV/V (9sus4)",
         "register": "MIDI 54-66"
       },
-      "paired_ap": "AP-017"
+      "paired_ap": "AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-027",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-028",
@@ -834,7 +1208,14 @@
         "borrowed": "bVImaj7 - bVII7 - I",
         "effect": "epic lift"
       },
-      "paired_ap": "AP-015"
+      "paired_ap": "AP-015",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-028",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-029",
@@ -845,7 +1226,18 @@
         "inner_voice": "8 -> 7 -> b7 -> 6",
         "clarity": "mid register"
       },
-      "paired_ap": "AP-015"
+      "paired_ap": "AP-015",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-029",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-030",
@@ -856,7 +1248,18 @@
         "voice_leading": "<= 2 semitones",
         "mean_midi": "54-66"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-030",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-031",
@@ -867,7 +1270,14 @@
         "motion": "Contrary motion",
         "clarity": "high"
       },
-      "paired_ap": "AP-035"
+      "paired_ap": "AP-035",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-031",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-032",
@@ -878,7 +1288,14 @@
         "core": "Pentatonic",
         "passing": "b3 / b5"
       },
-      "paired_ap": "AP-002"
+      "paired_ap": "AP-002",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-032",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-033",
@@ -889,7 +1306,14 @@
         "bend_cents": "-100c -> 0c",
         "time_ms": "25ms"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-033",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-034",
@@ -900,7 +1324,14 @@
         "pickup": "1-2 beats early",
         "landing": "strong beat 1"
       },
-      "paired_ap": "AP-021"
+      "paired_ap": "AP-021",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-034",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-035",
@@ -911,7 +1342,14 @@
         "q_bars": "1-4 (half cadence)",
         "a_bars": "5-8 (authentic)"
       },
-      "paired_ap": "AP-059"
+      "paired_ap": "AP-059",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-035",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-036",
@@ -922,7 +1360,18 @@
         "chord": "#Idim7 / #IIdim7",
         "duration": "1-2 beats"
       },
-      "paired_ap": "AP-017"
+      "paired_ap": "AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-036",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-037",
@@ -933,7 +1382,18 @@
         "pedal": "Dominant V",
         "length": "4-8 bars"
       },
-      "paired_ap": "AP-007"
+      "paired_ap": "AP-007",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-037",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-038",
@@ -944,7 +1404,14 @@
         "interval": "3rd / 6th",
         "level": "-6 to -8 dB"
       },
-      "paired_ap": "AP-049"
+      "paired_ap": "AP-049",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-038",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-039",
@@ -955,7 +1422,18 @@
         "bridge": "Common pivot chord",
         "cadence": "II-V-I new"
       },
-      "paired_ap": "AP-051"
+      "paired_ap": "AP-051",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-039",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-040",
@@ -966,7 +1444,14 @@
         "climax_note": "1 peak per chorus",
         "max_midi": "76 (E5)"
       },
-      "paired_ap": "AP-005"
+      "paired_ap": "AP-005",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-040",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-041",
@@ -977,7 +1462,16 @@
         "swing_pct": "52-58%",
         "target": "HH + Ghost Snare"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "swing_16th": 0.54,
+        "ghost_snare_vel_scale": 0.42,
+        "recipe_id": "MU-PRO-041",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-042",
@@ -988,7 +1482,14 @@
         "ghost_vel": "-14 to -18 dB",
         "positions": "e / a of beat"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-042",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-043",
@@ -999,7 +1500,14 @@
         "split_hz": "100Hz",
         "sub_mono": "100%"
       },
-      "paired_ap": "AP-058"
+      "paired_ap": "AP-058",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-043",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-044",
@@ -1010,7 +1518,14 @@
         "glide_ms": "40-70ms",
         "octave_jump": "16th offbeat"
       },
-      "paired_ap": "AP-045"
+      "paired_ap": "AP-045",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-044",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-045",
@@ -1021,7 +1536,14 @@
         "vel_curve": "105-55-82-48",
         "choke": "open->closed"
       },
-      "paired_ap": "AP-050"
+      "paired_ap": "AP-050",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-045",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-046",
@@ -1032,7 +1554,14 @@
         "offset_ms": "-6 to +10ms",
         "pan": "L18 / R18"
       },
-      "paired_ap": "AP-041"
+      "paired_ap": "AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-046",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-047",
@@ -1044,7 +1573,14 @@
         "body": "55-75Hz",
         "click": "3kHz"
       },
-      "paired_ap": "AP-026"
+      "paired_ap": "AP-026",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-047",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-048",
@@ -1055,7 +1591,14 @@
         "gr_db": "4-6 dB",
         "release": "1/16-1/8 BPM sync"
       },
-      "paired_ap": "AP-036"
+      "paired_ap": "AP-036",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-048",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-049",
@@ -1066,7 +1609,14 @@
         "snare_delay": "+4 to +10ms",
         "kick": "grid lock"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-049",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-050",
@@ -1077,7 +1627,14 @@
         "grouping": "3 over 4",
         "level": "-10 dB"
       },
-      "paired_ap": "AP-033"
+      "paired_ap": "AP-033",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-050",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-051",
@@ -1088,7 +1645,14 @@
         "pitch_rise": "+3st",
         "lead_duck": "-3dB @ 2.5kHz"
       },
-      "paired_ap": "AP-018"
+      "paired_ap": "AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-051",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-052",
@@ -1099,7 +1663,14 @@
         "fill_len": "2-4 beats",
         "final_gap": "1/16 rest"
       },
-      "paired_ap": "AP-052"
+      "paired_ap": "AP-052",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-052",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-053",
@@ -1110,7 +1681,14 @@
         "half": "snare beat 3",
         "full": "snare beat 2 & 4"
       },
-      "paired_ap": "AP-033"
+      "paired_ap": "AP-033",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-053",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-054",
@@ -1121,7 +1699,14 @@
         "lock": "Kick == Bass onset",
         "tolerance": "< 3ms"
       },
-      "paired_ap": "AP-036"
+      "paired_ap": "AP-036",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-054",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-055",
@@ -1132,7 +1717,14 @@
         "gate_ms": "30-50ms",
         "vel": "65-80"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-055",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-056",
@@ -1143,7 +1735,14 @@
         "source": "Real Foley WAV",
         "mix": "-12 to -16 dB"
       },
-      "paired_ap": "AP-008"
+      "paired_ap": "AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-056",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-057",
@@ -1154,7 +1753,14 @@
         "range": "E1(41Hz) - G2(98Hz)",
         "harmonics": "150-400Hz"
       },
-      "paired_ap": "AP-047"
+      "paired_ap": "AP-047",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-057",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-058",
@@ -1165,7 +1771,14 @@
         "rim_decay": "80ms",
         "reverb": "tight room"
       },
-      "paired_ap": "AP-043"
+      "paired_ap": "AP-043",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-058",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-059",
@@ -1176,7 +1789,14 @@
         "blend": "15-25%",
         "attack": "15ms"
       },
-      "paired_ap": "AP-042"
+      "paired_ap": "AP-042",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-059",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-060",
@@ -1187,7 +1807,14 @@
         "slice": "1-2 beats",
         "hpf": "180Hz"
       },
-      "paired_ap": "AP-031"
+      "paired_ap": "AP-031",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-060",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-061",
@@ -1198,7 +1825,21 @@
         "layers": "Attack + Body + Ambience",
         "wet": "15-20%"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "lead_layers": {
+          "detune_cents": 11.5,
+          "ambience_decay_sec": 0.6,
+          "ambience_wet": 0.17,
+          "scoop_cents": -95.0,
+          "scoop_dur_sec": 0.025
+        },
+        "recipe_id": "MU-PRO-061",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-062",
@@ -1209,7 +1850,14 @@
         "decay_ms": "60-120ms",
         "sustain": "0%"
       },
-      "paired_ap": "AP-004"
+      "paired_ap": "AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-062",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-063",
@@ -1220,7 +1868,14 @@
         "acoustic": "0 dB",
         "fm_bell": "-9 dB (HPF 800Hz)"
       },
-      "paired_ap": "AP-010"
+      "paired_ap": "AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-063",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-064",
@@ -1231,7 +1886,14 @@
         "init_patch": "FORBIDDEN",
         "cutoff_mod": "Env + Vel"
       },
-      "paired_ap": "AP-004"
+      "paired_ap": "AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-064",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-065",
@@ -1242,7 +1904,14 @@
         "voices": "5-7",
         "detune_cents": "5-15c"
       },
-      "paired_ap": "AP-030"
+      "paired_ap": "AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-065",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-066",
@@ -1253,7 +1922,14 @@
         "mod": "Vel -> LPF Cutoff",
         "depth": "25-45%"
       },
-      "paired_ap": "AP-014"
+      "paired_ap": "AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-066",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-067",
@@ -1264,7 +1940,14 @@
         "band": "> 100Hz only",
         "drive": "15-20%"
       },
-      "paired_ap": "AP-058"
+      "paired_ap": "AP-058",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-067",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-068",
@@ -1275,7 +1958,14 @@
         "wave": "Pulse 25%",
         "lpf": "6-9kHz"
       },
-      "paired_ap": "AP-039"
+      "paired_ap": "AP-039",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-068",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-069",
@@ -1286,7 +1976,18 @@
         "lfo_rate": "1/4 or 1/2 bar",
         "depth": "20-35%"
       },
-      "paired_ap": "AP-034"
+      "paired_ap": "AP-034",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-069",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-070",
@@ -1297,7 +1998,14 @@
         "slice_ms": "80-180ms",
         "formant": "+2 to +4st"
       },
-      "paired_ap": "AP-011"
+      "paired_ap": "AP-011",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-070",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-071",
@@ -1308,7 +2016,14 @@
         "pitch_lock": "Root / 5th",
         "hpf": "200Hz"
       },
-      "paired_ap": "AP-032"
+      "paired_ap": "AP-032",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-071",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-072",
@@ -1319,7 +2034,14 @@
         "lfo_hz": "0.15-0.3Hz",
         "drift": "+/- 3 cents"
       },
-      "paired_ap": "AP-010"
+      "paired_ap": "AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-072",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-073",
@@ -1330,7 +2052,18 @@
         "attack_db": "+2.5 dB",
         "sustain_db": "-2.0 dB"
       },
-      "paired_ap": "AP-006"
+      "paired_ap": "AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-073",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-074",
@@ -1341,7 +2074,18 @@
         "len": "2-4 beats",
         "fade_out": "5ms at beat 1"
       },
-      "paired_ap": "AP-001"
+      "paired_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-074",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
+      }
     },
     {
       "id": "MU-PRO-075",
@@ -1352,7 +2096,14 @@
         "mod_index": "1.2 -> 3.8",
         "gain_comp": "enabled"
       },
-      "paired_ap": "AP-043"
+      "paired_ap": "AP-043",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-075",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-076",
@@ -1363,7 +2114,14 @@
         "autopan": "1/8 sync, 35%",
         "range": "MIDI 54-66"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-076",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-077",
@@ -1374,7 +2132,14 @@
         "gate_ms": "100-160ms",
         "pan": "L45 / R45"
       },
-      "paired_ap": "AP-056"
+      "paired_ap": "AP-056",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-077",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-078",
@@ -1385,7 +2150,14 @@
         "level": "-28 to -32 dBFS",
         "hpf": "300Hz"
       },
-      "paired_ap": "AP-001"
+      "paired_ap": "AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-078",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-079",
@@ -1396,7 +2168,14 @@
         "delay_ms": "180ms",
         "rate_hz": "5.5Hz"
       },
-      "paired_ap": "AP-016"
+      "paired_ap": "AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-079",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-080",
@@ -1407,7 +2186,14 @@
         "band": "200Hz-2kHz",
         "wet": "20%"
       },
-      "paired_ap": "AP-003"
+      "paired_ap": "AP-003",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-080",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-081",
@@ -1419,7 +2205,19 @@
         "mid": "-3dB",
         "back": "Wet -8dB"
       },
-      "paired_ap": "AP-024"
+      "paired_ap": "AP-024",
+      "cbr_executable_spec": {
+        "depth_planes_db": {
+          "front_dry": 0.0,
+          "mid_comp": -3.0,
+          "back_wet": -8.0
+        },
+        "recipe_id": "MU-PRO-081",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-082",
@@ -1430,7 +2228,14 @@
         "freq": "1.2-3.2kHz",
         "duck_db": "-2 to -3.5 dB"
       },
-      "paired_ap": "AP-046"
+      "paired_ap": "AP-046",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-082",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-083",
@@ -1441,7 +2246,14 @@
         "predelay_ms": "25-40ms",
         "eq": "HPF 300 / LPF 6k"
       },
-      "paired_ap": "AP-037"
+      "paired_ap": "AP-037",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-083",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-084",
@@ -1452,7 +2264,14 @@
         "cut_hz": "250-350Hz",
         "cut_db": "-2 to -3.5 dB"
       },
-      "paired_ap": "AP-038"
+      "paired_ap": "AP-038",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-084",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-085",
@@ -1463,7 +2282,15 @@
         "sub_minus_mid": "<= +3.0 dB",
         "check": "Chorus RMS"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "max_chorus_sub_minus_mid_db": 1.8,
+        "recipe_id": "MU-PRO-085",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-086",
@@ -1474,7 +2301,14 @@
         "center": "Kick/Sub/Snare/Lead",
         "sides": "L/R paired"
       },
-      "paired_ap": "AP-040"
+      "paired_ap": "AP-040",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-086",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-087",
@@ -1485,7 +2319,14 @@
         "attack_ms": "15-30ms",
         "gr_db": "2-3 dB"
       },
-      "paired_ap": "AP-042"
+      "paired_ap": "AP-042",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-087",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-088",
@@ -1496,7 +2337,14 @@
         "sync": "1/8 or 1/8D",
         "duck_db": "-6 dB"
       },
-      "paired_ap": "AP-048"
+      "paired_ap": "AP-048",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-088",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-089",
@@ -1507,7 +2355,14 @@
         "harsh_band": "2.5-4.5kHz",
         "sibilance": "6-9kHz"
       },
-      "paired_ap": "AP-039"
+      "paired_ap": "AP-039",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-089",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-090",
@@ -1518,7 +2373,14 @@
         "freq": "10-12kHz shelf",
         "gain_db": "+1.0 to +2.0 dB"
       },
-      "paired_ap": "AP-020"
+      "paired_ap": "AP-020",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-090",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-091",
@@ -1529,7 +2391,14 @@
         "side_hpf": "120Hz",
         "side_air": "+1.5dB @ 6kHz"
       },
-      "paired_ap": "AP-030"
+      "paired_ap": "AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-091",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-092",
@@ -1540,7 +2409,14 @@
         "chorus_gain": "+1.0 dB",
         "width_boost": "+12%"
       },
-      "paired_ap": "AP-043"
+      "paired_ap": "AP-043",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-092",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-093",
@@ -1551,7 +2427,14 @@
         "per_stage_gr": "1-2 dB",
         "crest_min": ">= 8.5 dB"
       },
-      "paired_ap": "AP-028"
+      "paired_ap": "AP-028",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-093",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-094",
@@ -1562,7 +2445,14 @@
         "phase": "Minimum Phase",
         "parallel_blend": "FORBIDDEN"
       },
-      "paired_ap": "AP-013"
+      "paired_ap": "AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-094",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-095",
@@ -1573,7 +2463,14 @@
         "target_lufs": "-9.5 LUFS",
         "true_peak": "<= -1.0 dBTP"
       },
-      "paired_ap": "AP-029"
+      "paired_ap": "AP-029",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-095",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-096",
@@ -1584,7 +2481,14 @@
         "mono_check": "PASS",
         "small_spk": "300Hz-4kHz"
       },
-      "paired_ap": "AP-030"
+      "paired_ap": "AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-096",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-097",
@@ -1595,7 +2499,14 @@
         "lufs_match": "+/- 0.1 dB",
         "method": "Instant A/B"
       },
-      "paired_ap": "AP-060"
+      "paired_ap": "AP-060",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-097",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-098",
@@ -1606,7 +2517,14 @@
         "decay_s": "0.4-0.6s",
         "send_pct": "5-8%"
       },
-      "paired_ap": "AP-041"
+      "paired_ap": "AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-098",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-099",
@@ -1617,7 +2535,14 @@
         "band": "150Hz-4kHz",
         "wet": "12-20%"
       },
-      "paired_ap": "AP-057"
+      "paired_ap": "AP-057",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-099",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-100",
@@ -1628,7 +2553,14 @@
         "sample_align": "exact",
         "ring_out": "1.8-2.5s"
       },
-      "paired_ap": "AP-008"
+      "paired_ap": "AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-100",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-101",
@@ -1658,6 +2590,13 @@
       "recommended_craft_params": {
         "flip_gap_s": "0.3-0.5s",
         "sub_drone": "45Hz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-101",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1689,6 +2628,17 @@
       "recommended_craft_params": {
         "bgm_level": "-22 dB",
         "foley_lead": "primary"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-102",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -1719,6 +2669,13 @@
       "recommended_craft_params": {
         "verse_width": "0.18 dry",
         "chorus_lift": "+4 dB"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-103",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1749,6 +2706,13 @@
       "recommended_craft_params": {
         "bpm": "168-175",
         "lead": "octave rave piano"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-104",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1779,6 +2743,13 @@
       "recommended_craft_params": {
         "grid_sync": "1/16 quantized",
         "source": "Real Mechanical Foley"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-105",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1809,6 +2780,13 @@
       "recommended_craft_params": {
         "sync": "+/- 1 frame",
         "layers": "sub + transient click"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-106",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1839,6 +2817,13 @@
       "recommended_craft_params": {
         "gate": "LED pulse locked",
         "sub_decay_ms": "140ms"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-107",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1869,6 +2854,13 @@
       "recommended_craft_params": {
         "curve": "matched camera bezier",
         "lpf_sweep": "300Hz->14kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-108",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1899,6 +2891,13 @@
       "recommended_craft_params": {
         "narrow": "300Hz-4kHz W25%",
         "wide": "Full W100%"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-109",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1929,6 +2928,13 @@
       "recommended_craft_params": {
         "sub_mono": "<= 120Hz",
         "upper_verb": "2.4s HPF 350Hz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-110",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1959,6 +2965,13 @@
       "recommended_craft_params": {
         "bpm_ramp": "174 -> 219",
         "method": "MIDI tempo map"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-111",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -1987,6 +3000,13 @@
       },
       "recommended_craft_params": {
         "contrast": "breakcore vs ambient"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-112",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2017,6 +3037,13 @@
       "recommended_craft_params": {
         "spice": "bII7 / III7",
         "ear_candy": "every 2 bars"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-113",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2047,6 +3074,14 @@
       "recommended_craft_params": {
         "bpm": "122-132",
         "chords": "9th / 13th"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-114",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "swing_16th": 0.545
       }
     },
     {
@@ -2077,6 +3112,13 @@
       "recommended_craft_params": {
         "sub_decay_ms": "<= 80ms",
         "hpf": "35Hz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-115",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2107,6 +3149,14 @@
       "recommended_craft_params": {
         "swing_human": "+/- 10ms",
         "room_wet": "12%"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-116",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "swing_16th": 0.545
       }
     },
     {
@@ -2137,6 +3187,13 @@
       "recommended_craft_params": {
         "sub_mid_db": "<= +3.0 dB",
         "acid_res": "65%"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-117",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2167,6 +3224,13 @@
       "recommended_craft_params": {
         "bell_band": "3-8kHz",
         "shimmer_wet": "15%"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-118",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2197,6 +3261,13 @@
       "recommended_craft_params": {
         "low_verb": "0% dry",
         "crowd_hpf": "250Hz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-119",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2227,6 +3298,13 @@
       "recommended_craft_params": {
         "crest_min": ">= 11 dB",
         "spatial": "binaural width"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-120",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2257,6 +3335,13 @@
       "recommended_craft_params": {
         "lpf_8bit": "9kHz",
         "switch_cue": "command SE"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-121",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2285,6 +3370,13 @@
       },
       "recommended_craft_params": {
         "break_beats": "0.5-1 beat mute"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-122",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2315,6 +3407,13 @@
       "recommended_craft_params": {
         "scale": "harmonic minor",
         "bell_eq": "dip 2.5kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-123",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2343,6 +3442,18 @@
       },
       "recommended_craft_params": {
         "scale": "In-sen + Jazz 9th"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-124",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "swing_16th": 0.545,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -2373,6 +3484,13 @@
       "recommended_craft_params": {
         "floor_clean": "<= -48 dBFS",
         "elements": "3 core"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-125",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2403,6 +3521,13 @@
       "recommended_craft_params": {
         "hat_rolls": "1/32 triplet",
         "sub_glide": "808 mono"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-126",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2433,6 +3558,13 @@
       "recommended_craft_params": {
         "piano": "close felt",
         "glitch_bed": "-24 dBFS"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-127",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2463,6 +3595,13 @@
       "recommended_craft_params": {
         "reese_sub": "mono <110Hz",
         "metal_hit": "4-7kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-128",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2493,6 +3632,13 @@
       "recommended_craft_params": {
         "pan_brass": "L/R 70%",
         "center_lock": "lead + kick"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-129",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2523,6 +3669,13 @@
       "recommended_craft_params": {
         "bgm_duck_db": "-12 dB",
         "foley_lead": "natural dry"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-130",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2553,6 +3706,13 @@
       "recommended_craft_params": {
         "op_len": "90s exact",
         "drop_lift": "+5 LUFS"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-131",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2583,6 +3743,13 @@
       "recommended_craft_params": {
         "guitars": "L/R 85% dual",
         "vel_human": "72-100"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-132",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2613,6 +3780,13 @@
       "recommended_craft_params": {
         "motif": "3-4 note hook",
         "repeat_lift": "bar 9 twist"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-133",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2641,6 +3815,13 @@
       },
       "recommended_craft_params": {
         "upbeat_chop": "8th off-beat"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-134",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2671,6 +3852,13 @@
       "recommended_craft_params": {
         "kick_pan": "center mono",
         "koto_eq": "tame 4kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-135",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2701,6 +3889,13 @@
       "recommended_craft_params": {
         "vocal_bus": "unified comp",
         "switch": "per 8 bars"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-136",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2731,6 +3926,13 @@
       "recommended_craft_params": {
         "tape_wow": "0.4%",
         "lpf_8bit": "9kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-137",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2761,6 +3963,13 @@
       "recommended_craft_params": {
         "sine_pure": "clean sub",
         "clicks": "high-pass 3kHz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-138",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2791,6 +4000,13 @@
       "recommended_craft_params": {
         "crest_min": ">= 12 dB",
         "lufs_target": "-14 LUFS"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-139",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2819,6 +4035,13 @@
       },
       "recommended_craft_params": {
         "se_carve": "80-200Hz dynEQ"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-140",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2848,6 +4071,13 @@
       },
       "recommended_craft_params": {
         "relay_cue": "style-sync SE"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-141",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2877,6 +4107,13 @@
       },
       "recommended_craft_params": {
         "op_len": "90s exact"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-142",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2906,6 +4143,13 @@
       },
       "recommended_craft_params": {
         "pv_len": "39s burst"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-143",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2935,6 +4179,14 @@
       },
       "recommended_craft_params": {
         "brass_hpf": "300Hz"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-144",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "swing_16th": 0.545
       }
     },
     {
@@ -2964,6 +4216,13 @@
       },
       "recommended_craft_params": {
         "pulse": "sparse taiko + foley"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-145",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -2993,6 +4252,13 @@
       },
       "recommended_craft_params": {
         "clicks": "micro 1ms sync"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-146",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3022,6 +4288,13 @@
       },
       "recommended_craft_params": {
         "trigger_sync": "+/- 0f burst"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-147",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3051,6 +4324,17 @@
       },
       "recommended_craft_params": {
         "ident_len": "5s crystal tail"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-148",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -3080,6 +4364,13 @@
       },
       "recommended_craft_params": {
         "silence_ratio": "high contrast"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-149",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3109,6 +4400,13 @@
       },
       "recommended_craft_params": {
         "narration": "0 (foley + space)"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-150",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3138,6 +4436,13 @@
       },
       "recommended_craft_params": {
         "build": "4-bar mirror layers"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-151",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3167,6 +4472,13 @@
       },
       "recommended_craft_params": {
         "release": "sparse to full band"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-152",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3196,6 +4508,13 @@
       },
       "recommended_craft_params": {
         "horn_attack": "tight unison"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-153",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3225,6 +4544,13 @@
       },
       "recommended_craft_params": {
         "elements": "3-4 sparse"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-154",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3254,6 +4580,13 @@
       },
       "recommended_craft_params": {
         "groove": "walk-tempo 4-on-floor"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-155",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3283,6 +4616,13 @@
       },
       "recommended_craft_params": {
         "loop": "organic poly-layer"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-156",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3312,6 +4652,13 @@
       },
       "recommended_craft_params": {
         "synth": "pure sine + micro click"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-157",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3341,6 +4688,13 @@
       },
       "recommended_craft_params": {
         "granular": "grid quantization"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-158",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3370,6 +4724,13 @@
       },
       "recommended_craft_params": {
         "foley": "front center dry"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-159",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3399,6 +4760,13 @@
       },
       "recommended_craft_params": {
         "width": "mono to wide swell"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-160",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3428,6 +4796,13 @@
       },
       "recommended_craft_params": {
         "arc": "pen foley -> full strings"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-161",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3457,6 +4832,13 @@
       },
       "recommended_craft_params": {
         "len": "30s exact hit-sync"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-162",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3486,6 +4868,13 @@
       },
       "recommended_craft_params": {
         "choir_hpf": "220Hz clean"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-163",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3515,6 +4904,13 @@
       },
       "recommended_craft_params": {
         "dynamics": "wide vocal swell"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-164",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3544,6 +4940,13 @@
       },
       "recommended_craft_params": {
         "sync": "grid-click groove"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-165",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3573,6 +4976,13 @@
       },
       "recommended_craft_params": {
         "len": "15s punch attack"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-166",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3602,6 +5012,13 @@
       },
       "recommended_craft_params": {
         "foley": "brush + deep sub"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-167",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3631,6 +5048,13 @@
       },
       "recommended_craft_params": {
         "ui_tone": "pure harmonic chime"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-168",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3660,6 +5084,13 @@
       },
       "recommended_craft_params": {
         "ar_cue": "warm mid-high pocket"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-169",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3689,6 +5120,13 @@
       },
       "recommended_craft_params": {
         "space": "sub depth + chrome air"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-170",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3730,6 +5168,17 @@
       },
       "recommended_craft_params": {
         "craft": "休止は半拍"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-171",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -3771,6 +5220,13 @@
       },
       "recommended_craft_params": {
         "craft": "4小節で1オクターブ拡張"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-172",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3812,6 +5268,13 @@
       },
       "recommended_craft_params": {
         "craft": "最後の八分を休符"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-173",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3853,6 +5316,13 @@
       },
       "recommended_craft_params": {
         "craft": "反行は3音まで"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-174",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3894,6 +5364,17 @@
       },
       "recommended_craft_params": {
         "craft": "保留は2拍"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-175",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -3935,6 +5416,13 @@
       },
       "recommended_craft_params": {
         "craft": "低音解決を1拍遅らせる"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-176",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -3976,6 +5464,13 @@
       },
       "recommended_craft_params": {
         "craft": "弱起は八分"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-177",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4017,6 +5512,13 @@
       },
       "recommended_craft_params": {
         "craft": "8分から16分へ"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-178",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4058,6 +5560,13 @@
       },
       "recommended_craft_params": {
         "craft": "ゲート60ms"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-179",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4099,6 +5608,13 @@
       },
       "recommended_craft_params": {
         "craft": "時間差22ms"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-180",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4140,6 +5656,13 @@
       },
       "recommended_craft_params": {
         "craft": "完全四度上"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-181",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4181,6 +5704,13 @@
       },
       "recommended_craft_params": {
         "craft": "3回で減衰"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-182",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4222,6 +5752,13 @@
       },
       "recommended_craft_params": {
         "craft": "残響の低域を180Hzで整理"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-183",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4263,6 +5800,13 @@
       },
       "recommended_craft_params": {
         "craft": "低域の退避2dB"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-184",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4304,6 +5848,13 @@
       },
       "recommended_craft_params": {
         "craft": "復帰120ms"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-185",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4345,6 +5896,13 @@
       },
       "recommended_craft_params": {
         "craft": "break_beats: 2 / pre_drop_lufs_dip: -10dB"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-186",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4386,6 +5944,13 @@
       },
       "recommended_craft_params": {
         "craft": "rms_delta_verse_to_chorus: +3.5dB"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-187",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4427,6 +5992,13 @@
       },
       "recommended_craft_params": {
         "craft": "tail_sec: 2.0s / tail_end_dbfs: <=-55"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-188",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4468,6 +6040,13 @@
       },
       "recommended_craft_params": {
         "craft": "lead_duty_pct: <=40% / hocket: enabled"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-189",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4509,6 +6088,17 @@
       },
       "recommended_craft_params": {
         "craft": "pedal_bars: 4 / upper_voicing: 3-note"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-190",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "accomp_midi_bounds": [
+          55,
+          65
+        ]
       }
     },
     {
@@ -4550,6 +6140,13 @@
       },
       "recommended_craft_params": {
         "craft": "pivot_tones: 1 / shift_semitones: +2"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-191",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4591,6 +6188,14 @@
       },
       "recommended_craft_params": {
         "craft": "ghost_vel_ratio: 0.28 / swing_pct: 54"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-192",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85,
+        "swing_16th": 0.545
       }
     },
     {
@@ -4632,6 +6237,13 @@
       },
       "recommended_craft_params": {
         "craft": "sidechain_release_ms: 45 / sub_hp_hz: 30"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-193",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4673,6 +6285,13 @@
       },
       "recommended_craft_params": {
         "craft": "anticipation_grid: 1/16"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-194",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4714,6 +6333,13 @@
       },
       "recommended_craft_params": {
         "craft": "foley_layer_db: -18 / attack_ms: 4"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-195",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4755,6 +6381,13 @@
       },
       "recommended_craft_params": {
         "craft": "lpf_decay_ms: 120 / layers: 3"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-196",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4796,6 +6429,13 @@
       },
       "recommended_craft_params": {
         "craft": "mono_below_hz: 120 / high_width_pct: 125"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-197",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4837,6 +6477,13 @@
       },
       "recommended_craft_params": {
         "craft": "mud_cut_hz: 320 / cut_db: -2.5"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-198",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4878,6 +6525,13 @@
       },
       "recommended_craft_params": {
         "craft": "target_crest_db: >=8.5 / tp_ceiling: -1.0dBTP"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-199",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4919,6 +6573,13 @@
       },
       "recommended_craft_params": {
         "craft": "duck_band_hz: 1500-3500 / duck_db: -3.0"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-200",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
       }
     },
     {
@@ -4961,7 +6622,14 @@
         "語り",
         "合唱",
         "足音"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-201",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-202",
@@ -5002,7 +6670,14 @@
         "二声",
         "一言",
         "応答"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-202",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
     },
     {
       "id": "MU-PRO-203",
@@ -5048,7 +6723,1380 @@
         "返答",
         "伸ばす"
       ],
-      "domain": "arrangement_structure"
+      "domain": "arrangement_structure",
+      "cbr_executable_spec": {
+        "recipe_id": "MU-PRO-203",
+        "compiler_domain": "music",
+        "sample_rate_hz": 48000,
+        "ceiling_dbtp": -1.05,
+        "min_ringout_sec": 1.85
+      }
+    },
+    {
+      "id": "MU-PRO-204",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "最終カデンツ打点ハードクランプ（Bar 15.5）× 2.05秒コサイン自然残響減衰",
+      "core_principle": "最終和音着地（last_hit_sec）以降にハイハットやゴーストドラムの残打点が1発でも混入するとGate 5残響時間が1.0s未満に落ちるため、全打楽器オンセットを最終打点以下にハードクランプし、ピアノ・ギター・ブラス残響を1.95〜2.25秒かけて-60dBFSへ自然減衰させる。",
+      "paired_ap": "AP-116",
+      "parameters": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS",
+        "参照": "00:00-00:31"
+      },
+      "recommended_craft_params": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS"
+      },
+      "measured_from_video": {
+        "source_video_id": "186428025",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:31",
+        "duration_sec": 63.42
+      },
+      "cbr_executable_spec": {
+        "clamp_post_cadence_onsets": true,
+        "min_ringout_sec": 1.95,
+        "max_ringout_sec": 2.25,
+        "tail_half_sec_max_dbfs": -56.0,
+        "recipe_id": "MU-PRO-204",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-205",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "16分裏拍54.5%マイクロ・バウンススウィング × ゴーストスネア（-11dB）推進設計",
+      "core_principle": "128〜148 BPMのエレクトロポップで機械的な50.0%直グリッドを避け、16分偶数裏拍だけを54.2〜54.8%へ微遅延させつつ2・4拍前後にベロシティ38〜44%のゴーストスネアを挟んで首が揺れるポケットを作る。",
+      "paired_ap": "AP-117",
+      "parameters": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定",
+        "参照": "00:00-00:34"
+      },
+      "recommended_craft_params": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定"
+      },
+      "measured_from_video": {
+        "source_video_id": "gn5lk6isyGc",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:34",
+        "duration_sec": 60.07
+      },
+      "cbr_executable_spec": {
+        "swing_16th": 0.545,
+        "ghost_snare_vel_scale": 0.42,
+        "recipe_id": "MU-PRO-205",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-206",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "CP-SAT制約ソルバーによる伴奏ボイシング中音域（MIDI 56〜64）ロック＆半音衝突ゼロ保証",
+      "core_principle": "ピアノ・エレピ・ギターの4声ボイシングをOR-Tools CP-SATで最適化し、平均ピッチをF#3〜E4（MIDI 56〜64）・D5以上を10%以下に抑えつつ、主旋律との短9度（13/25半音）および低域半音衝突を0フレームにする。",
+      "paired_ap": "AP-118",
+      "parameters": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム",
+        "参照": "00:00-00:19"
+      },
+      "recommended_craft_params": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム"
+      },
+      "measured_from_video": {
+        "source_video_id": "-Nsrg3eVBBw",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:19",
+        "duration_sec": 60.12
+      },
+      "cbr_executable_spec": {
+        "accomp_midi_bounds": [
+          56,
+          64
+        ],
+        "accomp_max_ge74_pct": 10,
+        "zero_minor9_clash": true,
+        "recipe_id": "MU-PRO-206",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-207",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "サビ主旋律稼働率34%呼吸設計 × 休符隙間へのCP-SATピアノ合いの手インターロック",
+      "core_principle": "サビで主旋律を鳴らし続けず（稼働率42%超禁止・AP-005）、フレーズ末尾に2〜4拍の明確なブレス休符を空け、その休符窓だけピアノ/ベルの合いの手フィルが自動的に浮上するコール＆レスポンス構造を作る。",
+      "paired_ap": "AP-119",
+      "parameters": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍",
+        "参照": "00:00-00:30"
+      },
+      "recommended_craft_params": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍"
+      },
+      "measured_from_video": {
+        "source_video_id": "11vAh33_2eI",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:30",
+        "duration_sec": 120.14
+      },
+      "cbr_executable_spec": {
+        "lead_max_duty": 0.38,
+        "interlocking_fills": true,
+        "chorus_beat1_hocket": true,
+        "recipe_id": "MU-PRO-207",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-208",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "3層複合リード（Massive X Pluckアタック＋PolyMAXボディ＋9.5cデチューン＆25msスクープ）",
+      "core_principle": "単一シンセの細い素音を主役にせず、硬質なプラックアタック層・中域アナログボディ層・±9.5cent微デチューン＆0.62sショートアンビエンス層を合成し、フレーズ先頭音に-95cent→0centの25msピッチスクープを掛けて歌心を与える。",
+      "paired_ap": "AP-120",
+      "parameters": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18",
+        "参照": "00:00-00:16"
+      },
+      "recommended_craft_params": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18"
+      },
+      "measured_from_video": {
+        "source_video_id": "szmzlH_AaFU",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:16",
+        "duration_sec": 61.3
+      },
+      "cbr_executable_spec": {
+        "lead_layers": {
+          "detune_cents": 9.5,
+          "ambience_decay_sec": 0.62,
+          "ambience_wet": 0.18,
+          "scoop_cents": -95.0,
+          "scoop_dur_sec": 0.025
+        },
+        "recipe_id": "MU-PRO-208",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-209",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "ドロップ直前ブレイクの『-48dBFS空間空気層維持』（-300dBFSデジタル切断事故防止）",
+      "core_principle": "サビ前1小節の抜き（Break）でドラムとベースをミュートしても波形を完全なデジタルゼロ（0.0 = -300dBFS）にはせず、480〜7500Hzのバンドパス室内空気残響（-48dBFS）と吸い込みライザーを残してGate 1無音途切れ判定をゼロにする。",
+      "paired_ap": "AP-121",
+      "parameters": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放",
+        "参照": "00:00-00:11"
+      },
+      "recommended_craft_params": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放"
+      },
+      "measured_from_video": {
+        "source_video_id": "228399930",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:11",
+        "duration_sec": 90.01
+      },
+      "cbr_executable_spec": {
+        "break_ambience_rms_db": -48.0,
+        "body_floor_min_dbfs": -62.0,
+        "recipe_id": "MU-PRO-209",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-210",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "リード連動2.5kHzダイナミック・ピーキングダック（-3.2dB）による主旋律明瞭席確保",
+      "core_principle": "ギターカッティングとエレピコードが主旋律の存在帯域（2.2〜2.8kHz）をマスクしないよう、全体の音量を下げるのではなくリード発音瞬間だけ伴奏の2.5kHz（Q=1.8）を最大-3.2dB動的に窪ませる。",
+      "paired_ap": "AP-122",
+      "parameters": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)",
+        "参照": "00:00-00:44"
+      },
+      "recommended_craft_params": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)"
+      },
+      "measured_from_video": {
+        "source_video_id": "O1DQObWYYLQ",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:44",
+        "duration_sec": 80.02
+      },
+      "cbr_executable_spec": {
+        "lead_duck_hz": 2500.0,
+        "lead_duck_q": 1.8,
+        "lead_duck_db": -3.2,
+        "recipe_id": "MU-PRO-210",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-211",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング",
+      "core_principle": "ベースの重低域（<95Hz）は位相キャンセル防止のため完全モノラルサイン/サブ層で支え、95〜1800Hzのアタック倍音層はUADx 610-A＋1176で粒立ちを出した上でキック包絡により最大34%滑らかにダッキングさせる。",
+      "paired_ap": "AP-123",
+      "parameters": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)",
+        "参照": "00:00-00:12"
+      },
+      "recommended_craft_params": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)"
+      },
+      "measured_from_video": {
+        "source_video_id": "809887526",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:12",
+        "duration_sec": 48.0
+      },
+      "cbr_executable_spec": {
+        "bass_crossover_hz": 95.0,
+        "kick_sidechain_duck_ratio": 0.34,
+        "max_chorus_sub_minus_mid_db": 1.6,
+        "recipe_id": "MU-PRO-211",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-212",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "Aメロ（Verse）-3.2dBダイナミック引き算＆イントロLPF 4.6kHz幕開けフィルター",
+      "core_principle": "最初からフル帯域・最大音圧で鳴らさず、イントロはトップシンバルとリードを4.6〜6.2kHzローパスで少し奥に置き、Aメロはドラム・コード層をサビ比-3.2dB絞ることで18.75秒サビ突入時の体感開放度を最大化する。",
+      "paired_ap": "AP-124",
+      "parameters": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層",
+        "参照": "00:00-00:17"
+      },
+      "recommended_craft_params": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層"
+      },
+      "measured_from_video": {
+        "source_video_id": "319379249",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:17",
+        "duration_sec": 30.04
+      },
+      "cbr_executable_spec": {
+        "verse_rms_delta_db": -3.2,
+        "intro_lead_lpf_hz": 4600.0,
+        "intro_top_lpf_hz": 6200.0,
+        "recipe_id": "MU-PRO-212",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-213",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続",
+      "core_principle": "音楽単体納品は商業ストリーミング水準（Chorus -9.5 LUFS / Crest >= 9.5dB / -1.08 dBTP）で仕上げつつ、映像完パケ合成時はSEステム（<=-6.8 dBFS）加算後に最終MP4が厳密 -14.0±0.2 LUFS / <=-1.15 dBTP に着地するようBGMゲインを反復ソルバーで自動校正する。",
+      "paired_ap": "AP-125",
+      "parameters": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP",
+        "参照": "00:00-00:20"
+      },
+      "recommended_craft_params": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP"
+      },
+      "measured_from_video": {
+        "source_video_id": "339632543",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:20",
+        "duration_sec": 60.01
+      },
+      "cbr_executable_spec": {
+        "chorus_target_lufs": -9.5,
+        "min_chorus_crest_db": 9.0,
+        "video_master_target_lufs": -14.0,
+        "ceiling_dbtp": -1.15,
+        "recipe_id": "MU-PRO-213",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-214",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "サブドミナントマイナー（IV→IVm6：Gmaj9→Gm6）切なさ1小節差し込み",
+      "core_principle": "明るいメジャー進行の4度メジャー直後に同主短調借用の4度マイナー6th（Gm6 in D major）を半小節だけ挟み、エモーショナルな夕暮れの胸締め感を一瞬で作る王道ボカロ/アニソン和声技法。",
+      "paired_ap": "AP-126",
+      "parameters": {
+        "進行型": "IVmaj9 (0.5bar) -> IVm6 (0.5bar) -> IIIm7 -> VI7",
+        "メロディ対応音": "b6度音（Bb in D）へ自動コンソナント吸着",
+        "参照": "00:03-00:25"
+      },
+      "recommended_craft_params": {
+        "進行型": "IVmaj9 (0.5bar) -> IVm6 (0.5bar) -> IIIm7 -> VI7",
+        "メロディ対応音": "b6度音（Bb in D）へ自動コンソナント吸着"
+      },
+      "measured_from_video": {
+        "source_video_id": "161443020",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:03-00:25",
+        "duration_sec": 43.58
+      },
+      "cbr_executable_spec": {
+        "borrowed_ivm6": true,
+        "snap_b6_melody": true,
+        "recipe_id": "MU-PRO-214",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-215",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "ビルド最終半小節スネアクレッシェンドロール＆HPFスイープ造形",
+      "core_principle": "ドロップ直前の0.5〜1.0小節で16分スネアロールのベロシティを0.48→0.94へ指数上昇させると同時に低域だぶつきをハイパススイープで絞り、サビ1拍目キックの低域インパクトを際立たせる。",
+      "paired_ap": "AP-127",
+      "parameters": {
+        "ロール区間": "ビルド最終2拍（8 sixteenth steps）",
+        "ベロシティ曲線": "0.48 -> 0.94",
+        "ロール包絡整形": "shape_buildup_snare_roll 適用",
+        "参照": "00:05-00:25"
+      },
+      "recommended_craft_params": {
+        "ロール区間": "ビルド最終2拍（8 sixteenth steps）",
+        "ベロシティ曲線": "0.48 -> 0.94",
+        "ロール包絡整形": "shape_buildup_snare_roll 適用"
+      },
+      "measured_from_video": {
+        "source_video_id": "161443461",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:05-00:25",
+        "duration_sec": 41.39
+      },
+      "cbr_executable_spec": {
+        "buildup_roll_steps16": 8,
+        "roll_vel_range": [
+          0.48,
+          0.94
+        ],
+        "recipe_id": "MU-PRO-215",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-216",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "固定外部 `.scd` SynthDefバンク分離 × NRT非リアルタイム決定論レンダリング",
+      "core_principle": "毎回LLMにSuperColliderコードをゼロ生成させて構文エラーやサイン波退化を起こすのを防ぎ、検証済みの外部 `.scd` 音源バンク（CleanStrum / FingerBass / PureSub / BrassBell / AiryRiser）へOSCスコアだけを流し込んでミリ秒完全再現する。",
+      "paired_ap": "AP-128",
+      "parameters": {
+        "SynthDef管理": "外部固定 .scd ライブラリ事前コンパイル",
+        "レンダリング": "Score.recordNRT 48kHz float",
+        "再現性": "ビット/フレーム決定論",
+        "参照": "00:06-00:45"
+      },
+      "recommended_craft_params": {
+        "SynthDef管理": "外部固定 .scd ライブラリ事前コンパイル",
+        "レンダリング": "Score.recordNRT 48kHz float",
+        "再現性": "ビット/フレーム決定論"
+      },
+      "measured_from_video": {
+        "source_video_id": "388669348",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:06-00:45",
+        "duration_sec": 72.7
+      },
+      "cbr_executable_spec": {
+        "external_scd_bank": true,
+        "sample_rate_hz": 48000,
+        "recipe_id": "MU-PRO-216",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-217",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "映像カット境界・テロップ出現と完全同期する `beat_sheet.json` 自動導出契約",
+      "core_principle": "音楽コンパイル時にBPM・全小節秒数・キック全打点・強拍スネア打点・ブレイク窓・サビドロップ秒数を `beat_sheet.json` として同時出力し、映像コンパイラが推測ゼロで1フレーム音ハメできるようにする。",
+      "paired_ap": "AP-129",
+      "parameters": {
+        "必須出力": "bars, chords, kick_times_sec, snare_times_sec, drop_time_sec",
+        "精度": "小数第4位（0.1ms精度）",
+        "参照": "00:00-00:17"
+      },
+      "recommended_craft_params": {
+        "必須出力": "bars, chords, kick_times_sec, snare_times_sec, drop_time_sec",
+        "精度": "小数第4位（0.1ms精度）"
+      },
+      "measured_from_video": {
+        "source_video_id": "212214574",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:17",
+        "duration_sec": 30.25
+      },
+      "cbr_executable_spec": {
+        "emit_beat_sheet_json": true,
+        "precision_decimals": 4,
+        "recipe_id": "MU-PRO-217",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-218",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "FinalEncore G275生グランドピアノ × UADx LA-2A＋Pure Plate（15% wet）王道芯作り",
+      "core_principle": "打ち込み臭さを消す要としてアコースティックピアノにFinalEncore G275（蓋開度1.0）＋ペダルCC64を用い、135Hzハイパスと420Hz軽微カット（-1.5dB）後にLA-2A光学コンプとPure Plate（mix 15%, decay 0.24）で艶やかに定位させる。",
+      "paired_ap": "AP-130",
+      "parameters": {
+        "HPF / Boxカット": "135Hz HPF / 420Hz -1.5dB Q1.1",
+        "コンプ・空間": "UADx LA-2A -> Pure Plate (mix 15%)",
+        "ペダル制御": "コード切替+15ms踏み直し",
+        "参照": "00:00-00:18"
+      },
+      "recommended_craft_params": {
+        "HPF / Boxカット": "135Hz HPF / 420Hz -1.5dB Q1.1",
+        "コンプ・空間": "UADx LA-2A -> Pure Plate (mix 15%)",
+        "ペダル制御": "コード切替+15ms踏み直し"
+      },
+      "measured_from_video": {
+        "source_video_id": "_EiCs7L17n8",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:18",
+        "duration_sec": 34.97
+      },
+      "cbr_executable_spec": {
+        "piano_hpf_hz": 135.0,
+        "piano_box_cut_db": -1.5,
+        "plate_mix_pct": 15.0,
+        "recipe_id": "MU-PRO-218",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-219",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "最終カデンツ打点ハードクランプ（Bar 15.5）× 2.05秒コサイン自然残響減衰（128BPM エディトリアルMV標準）",
+      "core_principle": "最終和音着地（last_hit_sec）以降にハイハットやゴーストドラムの残打点が1発でも混入するとGate 5残響時間が1.0s未満に落ちるため、全打楽器オンセットを最終打点以下にハードクランプし、ピアノ・ギター・ブラス残響を1.95〜2.25秒かけて-60dBFSへ自然減衰させる。",
+      "paired_ap": "AP-131",
+      "parameters": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:18"
+      },
+      "recommended_craft_params": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "1023890656",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:18",
+        "duration_sec": 30.04
+      },
+      "cbr_executable_spec": {
+        "clamp_post_cadence_onsets": true,
+        "min_ringout_sec": 1.95,
+        "max_ringout_sec": 2.25,
+        "tail_half_sec_max_dbfs": -56.0,
+        "profile_variant": 2,
+        "recipe_id": "MU-PRO-219",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-220",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "16分裏拍54.5%マイクロ・バウンススウィング × ゴーストスネア（-11dB）推進設計（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "128〜148 BPMのエレクトロポップで機械的な50.0%直グリッドを避け、16分偶数裏拍だけを54.2〜54.8%へ微遅延させつつ2・4拍前後にベロシティ38〜44%のゴーストスネアを挟んで首が揺れるポケットを作る。",
+      "paired_ap": "AP-132",
+      "parameters": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:06"
+      },
+      "recommended_craft_params": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "100398412",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:06",
+        "duration_sec": 15.06
+      },
+      "cbr_executable_spec": {
+        "swing_16th": 0.545,
+        "ghost_snare_vel_scale": 0.42,
+        "profile_variant": 3,
+        "recipe_id": "MU-PRO-220",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-221",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "CP-SAT制約ソルバーによる伴奏ボイシング中音域（MIDI 56〜64）ロック＆半音衝突ゼロ保証（15秒Web CM 高速展開仕様）",
+      "core_principle": "ピアノ・エレピ・ギターの4声ボイシングをOR-Tools CP-SATで最適化し、平均ピッチをF#3〜E4（MIDI 56〜64）・D5以上を10%以下に抑えつつ、主旋律との短9度（13/25半音）および低域半音衝突を0フレームにする。",
+      "paired_ap": "AP-133",
+      "parameters": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-00:03"
+      },
+      "recommended_craft_params": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "410925928",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:03",
+        "duration_sec": 15.02
+      },
+      "cbr_executable_spec": {
+        "accomp_midi_bounds": [
+          56,
+          64
+        ],
+        "accomp_max_ge74_pct": 10,
+        "zero_minor9_clash": true,
+        "profile_variant": 4,
+        "recipe_id": "MU-PRO-221",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-222",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "サビ主旋律稼働率34%呼吸設計 × 休符隙間へのCP-SATピアノ合いの手インターロック（128BPM エディトリアルMV標準）",
+      "core_principle": "サビで主旋律を鳴らし続けず（稼働率42%超禁止・AP-005）、フレーズ末尾に2〜4拍の明確なブレス休符を空け、その休符窓だけピアノ/ベルの合いの手フィルが自動的に浮上するコール＆レスポンス構造を作る。",
+      "paired_ap": "AP-134",
+      "parameters": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:10"
+      },
+      "recommended_craft_params": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "216502310",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:10",
+        "duration_sec": 29.8
+      },
+      "cbr_executable_spec": {
+        "lead_max_duty": 0.38,
+        "interlocking_fills": true,
+        "chorus_beat1_hocket": true,
+        "profile_variant": 5,
+        "recipe_id": "MU-PRO-222",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-223",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "3層複合リード（Massive X Pluckアタック＋PolyMAXボディ＋9.5cデチューン＆25msスクープ）（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "単一シンセの細い素音を主役にせず、硬質なプラックアタック層・中域アナログボディ層・±9.5cent微デチューン＆0.62sショートアンビエンス層を合成し、フレーズ先頭音に-95cent→0centの25msピッチスクープを掛けて歌心を与える。",
+      "paired_ap": "AP-135",
+      "parameters": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:08"
+      },
+      "recommended_craft_params": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "435965238",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:08",
+        "duration_sec": 18.05
+      },
+      "cbr_executable_spec": {
+        "lead_layers": {
+          "detune_cents": 9.5,
+          "ambience_decay_sec": 0.62,
+          "ambience_wet": 0.18,
+          "scoop_cents": -95.0,
+          "scoop_dur_sec": 0.025
+        },
+        "profile_variant": 6,
+        "recipe_id": "MU-PRO-223",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-224",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "ドロップ直前ブレイクの『-48dBFS空間空気層維持』（-300dBFSデジタル切断事故防止）（15秒Web CM 高速展開仕様）",
+      "core_principle": "サビ前1小節の抜き（Break）でドラムとベースをミュートしても波形を完全なデジタルゼロ（0.0 = -300dBFS）にはせず、480〜7500Hzのバンドパス室内空気残響（-48dBFS）と吸い込みライザーを残してGate 1無音途切れ判定をゼロにする。",
+      "paired_ap": "AP-136",
+      "parameters": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-00:16"
+      },
+      "recommended_craft_params": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "203363273",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:16",
+        "duration_sec": 66.05
+      },
+      "cbr_executable_spec": {
+        "break_ambience_rms_db": -48.0,
+        "body_floor_min_dbfs": -62.0,
+        "profile_variant": 7,
+        "recipe_id": "MU-PRO-224",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-225",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "リード連動2.5kHzダイナミック・ピーキングダック（-3.2dB）による主旋律明瞭席確保（128BPM エディトリアルMV標準）",
+      "core_principle": "ギターカッティングとエレピコードが主旋律の存在帯域（2.2〜2.8kHz）をマスクしないよう、全体の音量を下げるのではなくリード発音瞬間だけ伴奏の2.5kHz（Q=1.8）を最大-3.2dB動的に窪ませる。",
+      "paired_ap": "AP-137",
+      "parameters": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:31"
+      },
+      "recommended_craft_params": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "136094891",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:31",
+        "duration_sec": 85.12
+      },
+      "cbr_executable_spec": {
+        "lead_duck_hz": 2500.0,
+        "lead_duck_q": 1.8,
+        "lead_duck_db": -3.2,
+        "profile_variant": 8,
+        "recipe_id": "MU-PRO-225",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-226",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "ベースの重低域（<95Hz）は位相キャンセル防止のため完全モノラルサイン/サブ層で支え、95〜1800Hzのアタック倍音層はUADx 610-A＋1176で粒立ちを出した上でキック包絡により最大34%滑らかにダッキングさせる。",
+      "paired_ap": "AP-138",
+      "parameters": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:20"
+      },
+      "recommended_craft_params": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "26473392",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:20",
+        "duration_sec": 60.23
+      },
+      "cbr_executable_spec": {
+        "bass_crossover_hz": 95.0,
+        "kick_sidechain_duck_ratio": 0.34,
+        "max_chorus_sub_minus_mid_db": 1.6,
+        "profile_variant": 9,
+        "recipe_id": "MU-PRO-226",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-227",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "Aメロ（Verse）-3.2dBダイナミック引き算＆イントロLPF 4.6kHz幕開けフィルター（15秒Web CM 高速展開仕様）",
+      "core_principle": "最初からフル帯域・最大音圧で鳴らさず、イントロはトップシンバルとリードを4.6〜6.2kHzローパスで少し奥に置き、Aメロはドラム・コード層をサビ比-3.2dB絞ることで18.75秒サビ突入時の体感開放度を最大化する。",
+      "paired_ap": "AP-139",
+      "parameters": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-01:19"
+      },
+      "recommended_craft_params": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "0S43IwBF0uM",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:19",
+        "duration_sec": 238.56
+      },
+      "cbr_executable_spec": {
+        "verse_rms_delta_db": -3.2,
+        "intro_lead_lpf_hz": 4600.0,
+        "intro_top_lpf_hz": 6200.0,
+        "profile_variant": 10,
+        "recipe_id": "MU-PRO-227",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-228",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続（128BPM エディトリアルMV標準）",
+      "core_principle": "音楽単体納品は商業ストリーミング水準（Chorus -9.5 LUFS / Crest >= 9.5dB / -1.08 dBTP）で仕上げつつ、映像完パケ合成時はSEステム（<=-6.8 dBFS）加算後に最終MP4が厳密 -14.0±0.2 LUFS / <=-1.15 dBTP に着地するようBGMゲインを反復ソルバーで自動校正する。",
+      "paired_ap": "AP-140",
+      "parameters": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:55"
+      },
+      "recommended_craft_params": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "4JkIs37a2JE",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:55",
+        "duration_sec": 234.68
+      },
+      "cbr_executable_spec": {
+        "chorus_target_lufs": -9.5,
+        "min_chorus_crest_db": 9.0,
+        "video_master_target_lufs": -14.0,
+        "ceiling_dbtp": -1.15,
+        "profile_variant": 11,
+        "recipe_id": "MU-PRO-228",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-229",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "サブドミナントマイナー（IV→IVm6：Gmaj9→Gm6）切なさ1小節差し込み（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "明るいメジャー進行の4度メジャー直後に同主短調借用の4度マイナー6th（Gm6 in D major）を半小節だけ挟み、エモーショナルな夕暮れの胸締め感を一瞬で作る王道ボカロ/アニソン和声技法。",
+      "paired_ap": "AP-141",
+      "parameters": {
+        "進行型": "IVmaj9 (0.5bar) -> IVm6 (0.5bar) -> IIIm7 -> VI7",
+        "メロディ対応音": "b6度音（Bb in D）へ自動コンソナント吸着",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-02:15"
+      },
+      "recommended_craft_params": {
+        "進行型": "IVmaj9 (0.5bar) -> IVm6 (0.5bar) -> IIIm7 -> VI7",
+        "メロディ対応音": "b6度音（Bb in D）へ自動コンソナント吸着",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "QvW61K2s0tA",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-02:15",
+        "duration_sec": 252.35
+      },
+      "cbr_executable_spec": {
+        "borrowed_ivm6": true,
+        "snap_b6_melody": true,
+        "profile_variant": 12,
+        "recipe_id": "MU-PRO-229",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-230",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "ビルド最終半小節スネアクレッシェンドロール＆HPFスイープ造形（15秒Web CM 高速展開仕様）",
+      "core_principle": "ドロップ直前の0.5〜1.0小節で16分スネアロールのベロシティを0.48→0.94へ指数上昇させると同時に低域だぶつきをハイパススイープで絞り、サビ1拍目キックの低域インパクトを際立たせる。",
+      "paired_ap": "AP-142",
+      "parameters": {
+        "ロール区間": "ビルド最終2拍（8 sixteenth steps）",
+        "ベロシティ曲線": "0.48 -> 0.94",
+        "ロール包絡整形": "shape_buildup_snare_roll 適用",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-01:13"
+      },
+      "recommended_craft_params": {
+        "ロール区間": "ビルド最終2拍（8 sixteenth steps）",
+        "ベロシティ曲線": "0.48 -> 0.94",
+        "ロール包絡整形": "shape_buildup_snare_roll 適用",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "u1ZB_rGFyeU",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:13",
+        "duration_sec": 320.92
+      },
+      "cbr_executable_spec": {
+        "buildup_roll_steps16": 8,
+        "roll_vel_range": [
+          0.48,
+          0.94
+        ],
+        "profile_variant": 13,
+        "recipe_id": "MU-PRO-230",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-231",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "固定外部 `.scd` SynthDefバンク分離 × NRT非リアルタイム決定論レンダリング（128BPM エディトリアルMV標準）",
+      "core_principle": "毎回LLMにSuperColliderコードをゼロ生成させて構文エラーやサイン波退化を起こすのを防ぎ、検証済みの外部 `.scd` 音源バンク（CleanStrum / FingerBass / PureSub / BrassBell / AiryRiser）へOSCスコアだけを流し込んでミリ秒完全再現する。",
+      "paired_ap": "AP-143",
+      "parameters": {
+        "SynthDef管理": "外部固定 .scd ライブラリ事前コンパイル",
+        "レンダリング": "Score.recordNRT 48kHz float",
+        "再現性": "ビット/フレーム決定論",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-01:29"
+      },
+      "recommended_craft_params": {
+        "SynthDef管理": "外部固定 .scd ライブラリ事前コンパイル",
+        "レンダリング": "Score.recordNRT 48kHz float",
+        "再現性": "ビット/フレーム決定論",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "MOEULOSVNK4",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:29",
+        "duration_sec": 236.52
+      },
+      "cbr_executable_spec": {
+        "external_scd_bank": true,
+        "sample_rate_hz": 48000,
+        "profile_variant": 14,
+        "recipe_id": "MU-PRO-231",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-232",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "映像カット境界・テロップ出現と完全同期する `beat_sheet.json` 自動導出契約（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "音楽コンパイル時にBPM・全小節秒数・キック全打点・強拍スネア打点・ブレイク窓・サビドロップ秒数を `beat_sheet.json` として同時出力し、映像コンパイラが推測ゼロで1フレーム音ハメできるようにする。",
+      "paired_ap": "AP-144",
+      "parameters": {
+        "必須出力": "bars, chords, kick_times_sec, snare_times_sec, drop_time_sec",
+        "精度": "小数第4位（0.1ms精度）",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:58"
+      },
+      "recommended_craft_params": {
+        "必須出力": "bars, chords, kick_times_sec, snare_times_sec, drop_time_sec",
+        "精度": "小数第4位（0.1ms精度）",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "ZRtdQ81jPUQ",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:58",
+        "duration_sec": 225.77
+      },
+      "cbr_executable_spec": {
+        "emit_beat_sheet_json": true,
+        "precision_decimals": 4,
+        "profile_variant": 15,
+        "recipe_id": "MU-PRO-232",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-233",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "FinalEncore G275生グランドピアノ × UADx LA-2A＋Pure Plate（15% wet）王道芯作り（15秒Web CM 高速展開仕様）",
+      "core_principle": "打ち込み臭さを消す要としてアコースティックピアノにFinalEncore G275（蓋開度1.0）＋ペダルCC64を用い、135Hzハイパスと420Hz軽微カット（-1.5dB）後にLA-2A光学コンプとPure Plate（mix 15%, decay 0.24）で艶やかに定位させる。",
+      "paired_ap": "AP-145",
+      "parameters": {
+        "HPF / Boxカット": "135Hz HPF / 420Hz -1.5dB Q1.1",
+        "コンプ・空間": "UADx LA-2A -> Pure Plate (mix 15%)",
+        "ペダル制御": "コード切替+15ms踏み直し",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-01:22"
+      },
+      "recommended_craft_params": {
+        "HPF / Boxカット": "135Hz HPF / 420Hz -1.5dB Q1.1",
+        "コンプ・空間": "UADx LA-2A -> Pure Plate (mix 15%)",
+        "ペダル制御": "コード切替+15ms踏み直し",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "8ZP5eqm4JqM",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:22",
+        "duration_sec": 171.27
+      },
+      "cbr_executable_spec": {
+        "piano_hpf_hz": 135.0,
+        "piano_box_cut_db": -1.5,
+        "plate_mix_pct": 15.0,
+        "profile_variant": 16,
+        "recipe_id": "MU-PRO-233",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-234",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "最終カデンツ打点ハードクランプ（Bar 15.5）× 2.05秒コサイン自然残響減衰（128BPM エディトリアルMV標準）",
+      "core_principle": "最終和音着地（last_hit_sec）以降にハイハットやゴーストドラムの残打点が1発でも混入するとGate 5残響時間が1.0s未満に落ちるため、全打楽器オンセットを最終打点以下にハードクランプし、ピアノ・ギター・ブラス残響を1.95〜2.25秒かけて-60dBFSへ自然減衰させる。",
+      "paired_ap": "AP-146",
+      "parameters": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-01:36"
+      },
+      "recommended_craft_params": {
+        "最終打点後オンセット": "0発（厳格クランプ）",
+        "-60dBFS到達時間": "1.95〜2.25秒 (Gate 5 >=1.50s余裕合格)",
+        "末尾0.5sピーク": "<= -56.0 dBFS",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "L02aPFAhTCk",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:36",
+        "duration_sec": 235.94
+      },
+      "cbr_executable_spec": {
+        "clamp_post_cadence_onsets": true,
+        "min_ringout_sec": 1.95,
+        "max_ringout_sec": 2.25,
+        "tail_half_sec_max_dbfs": -56.0,
+        "profile_variant": 17,
+        "recipe_id": "MU-PRO-234",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-235",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "16分裏拍54.5%マイクロ・バウンススウィング × ゴーストスネア（-11dB）推進設計（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "128〜148 BPMのエレクトロポップで機械的な50.0%直グリッドを避け、16分偶数裏拍だけを54.2〜54.8%へ微遅延させつつ2・4拍前後にベロシティ38〜44%のゴーストスネアを挟んで首が揺れるポケットを作る。",
+      "paired_ap": "AP-147",
+      "parameters": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "01:04-02:08"
+      },
+      "recommended_craft_params": {
+        "16分スウィング比": "54.5% (0.545)",
+        "ゴーストスネア倍率": "0.40〜0.44 (-10〜-12dB相当)",
+        "表拍キック": "0.0ms ジャスト固定",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "It-5v1kgaak",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "01:04-02:08",
+        "duration_sec": 253.14
+      },
+      "cbr_executable_spec": {
+        "swing_16th": 0.545,
+        "ghost_snare_vel_scale": 0.42,
+        "profile_variant": 18,
+        "recipe_id": "MU-PRO-235",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-236",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "CP-SAT制約ソルバーによる伴奏ボイシング中音域（MIDI 56〜64）ロック＆半音衝突ゼロ保証（15秒Web CM 高速展開仕様）",
+      "core_principle": "ピアノ・エレピ・ギターの4声ボイシングをOR-Tools CP-SATで最適化し、平均ピッチをF#3〜E4（MIDI 56〜64）・D5以上を10%以下に抑えつつ、主旋律との短9度（13/25半音）および低域半音衝突を0フレームにする。",
+      "paired_ap": "AP-148",
+      "parameters": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-02:00"
+      },
+      "recommended_craft_params": {
+        "伴奏平均MIDI": "56.0〜64.0 (Gate 2 54..66中央)",
+        "高音伴奏比率": ">= MIDI 74 が 10%以下",
+        "短9度/半音衝突": "0フレーム",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "03iKTXFKFFU",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-02:00",
+        "duration_sec": 237.56
+      },
+      "cbr_executable_spec": {
+        "accomp_midi_bounds": [
+          56,
+          64
+        ],
+        "accomp_max_ge74_pct": 10,
+        "zero_minor9_clash": true,
+        "profile_variant": 19,
+        "recipe_id": "MU-PRO-236",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-237",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "サビ主旋律稼働率34%呼吸設計 × 休符隙間へのCP-SATピアノ合いの手インターロック（128BPM エディトリアルMV標準）",
+      "core_principle": "サビで主旋律を鳴らし続けず（稼働率42%超禁止・AP-005）、フレーズ末尾に2〜4拍の明確なブレス休符を空け、その休符窓だけピアノ/ベルの合いの手フィルが自動的に浮上するコール＆レスポンス構造を作る。",
+      "paired_ap": "AP-149",
+      "parameters": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:34"
+      },
+      "recommended_craft_params": {
+        "サビリード稼働率": "30〜38% (上限42%未満)",
+        "合いの手発火条件": "リード休符 >= 2 sixteenth steps",
+        "ホケット着弾": "サビ1拍目はKick+Bass優先・上物は裏拍",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "Nw_XzGZ35As",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:34",
+        "duration_sec": 90.02
+      },
+      "cbr_executable_spec": {
+        "lead_max_duty": 0.38,
+        "interlocking_fills": true,
+        "chorus_beat1_hocket": true,
+        "profile_variant": 20,
+        "recipe_id": "MU-PRO-237",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-238",
+      "domain": "sound_design_synth",
+      "category": "sound_design_synth",
+      "name": "3層複合リード（Massive X Pluckアタック＋PolyMAXボディ＋9.5cデチューン＆25msスクープ）（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "単一シンセの細い素音を主役にせず、硬質なプラックアタック層・中域アナログボディ層・±9.5cent微デチューン＆0.62sショートアンビエンス層を合成し、フレーズ先頭音に-95cent→0centの25msピッチスクープを掛けて歌心を与える。",
+      "paired_ap": "AP-150",
+      "parameters": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:34"
+      },
+      "recommended_craft_params": {
+        "デチューン幅": "9.5 cents",
+        "先頭ピッチスクープ": "-95 cents / 25ms",
+        "ショートアンビエンス": "decay 0.62s / wet 0.18",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "Xr032EhUDPw",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:34",
+        "duration_sec": 90.14
+      },
+      "cbr_executable_spec": {
+        "lead_layers": {
+          "detune_cents": 9.5,
+          "ambience_decay_sec": 0.62,
+          "ambience_wet": 0.18,
+          "scoop_cents": -95.0,
+          "scoop_dur_sec": 0.025
+        },
+        "profile_variant": 21,
+        "recipe_id": "MU-PRO-238",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-239",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "ドロップ直前ブレイクの『-48dBFS空間空気層維持』（-300dBFSデジタル切断事故防止）（15秒Web CM 高速展開仕様）",
+      "core_principle": "サビ前1小節の抜き（Break）でドラムとベースをミュートしても波形を完全なデジタルゼロ（0.0 = -300dBFS）にはせず、480〜7500Hzのバンドパス室内空気残響（-48dBFS）と吸い込みライザーを残してGate 1無音途切れ判定をゼロにする。",
+      "paired_ap": "AP-151",
+      "parameters": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-00:46"
+      },
+      "recommended_craft_params": {
+        "ブレイク空気層RMS": "-48.0 dBFS (480〜7500Hz)",
+        "曲中50ms無音窓": "0箇所 (<-75dBFS落ち込みゼロ)",
+        "ドロップ対比": "+12dB以上の瞬間解放",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "BW4H15rK6iI",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:46",
+        "duration_sec": 92.02
+      },
+      "cbr_executable_spec": {
+        "break_ambience_rms_db": -48.0,
+        "body_floor_min_dbfs": -62.0,
+        "profile_variant": 22,
+        "recipe_id": "MU-PRO-239",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-240",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "リード連動2.5kHzダイナミック・ピーキングダック（-3.2dB）による主旋律明瞭席確保（128BPM エディトリアルMV標準）",
+      "core_principle": "ギターカッティングとエレピコードが主旋律の存在帯域（2.2〜2.8kHz）をマスクしないよう、全体の音量を下げるのではなくリード発音瞬間だけ伴奏の2.5kHz（Q=1.8）を最大-3.2dB動的に窪ませる。",
+      "paired_ap": "AP-152",
+      "parameters": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-00:24"
+      },
+      "recommended_craft_params": {
+        "中心周波数": "2500 Hz (Guitarは2600 Hz)",
+        "Q値": "1.8",
+        "最大カット量": "-3.2 dB (リード包絡連動)",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "403681934",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:24",
+        "duration_sec": 73.54
+      },
+      "cbr_executable_spec": {
+        "lead_duck_hz": 2500.0,
+        "lead_duck_q": 1.8,
+        "lead_duck_db": -3.2,
+        "profile_variant": 23,
+        "recipe_id": "MU-PRO-240",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-241",
+      "domain": "rhythm_groove_bass",
+      "category": "rhythm_groove_bass",
+      "name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+      "core_principle": "ベースの重低域（<95Hz）は位相キャンセル防止のため完全モノラルサイン/サブ層で支え、95〜1800Hzのアタック倍音層はUADx 610-A＋1176で粒立ちを出した上でキック包絡により最大34%滑らかにダッキングさせる。",
+      "paired_ap": "AP-153",
+      "parameters": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)",
+        "プロファイル": "150BPM 高密度ボカロポップ応用",
+        "参照": "00:00-00:26"
+      },
+      "recommended_craft_params": {
+        "サブ層クロスオーバー": "95 Hz (完全モノラル)",
+        "キック連動ダック": "最大34% (18Hz平滑包絡)",
+        "サビSub-Mid差": "<= +1.6 dB (Gate 3安全圏)",
+        "プロファイル": "150BPM 高密度ボカロポップ応用"
+      },
+      "measured_from_video": {
+        "source_video_id": "347144857",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-00:26",
+        "duration_sec": 53.38
+      },
+      "cbr_executable_spec": {
+        "bass_crossover_hz": 95.0,
+        "kick_sidechain_duck_ratio": 0.34,
+        "max_chorus_sub_minus_mid_db": 1.6,
+        "profile_variant": 24,
+        "recipe_id": "MU-PRO-241",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-242",
+      "domain": "arrangement_structure",
+      "category": "arrangement_structure",
+      "name": "Aメロ（Verse）-3.2dBダイナミック引き算＆イントロLPF 4.6kHz幕開けフィルター（15秒Web CM 高速展開仕様）",
+      "core_principle": "最初からフル帯域・最大音圧で鳴らさず、イントロはトップシンバルとリードを4.6〜6.2kHzローパスで少し奥に置き、Aメロはドラム・コード層をサビ比-3.2dB絞ることで18.75秒サビ突入時の体感開放度を最大化する。",
+      "paired_ap": "AP-154",
+      "parameters": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層",
+        "プロファイル": "15秒Web CM 高速展開仕様",
+        "参照": "00:00-01:19"
+      },
+      "recommended_craft_params": {
+        "AメロRMSステップ": "-3.2 dB (対サビ比)",
+        "イントロLPF": "Lead 4600Hz / Drums Top 6200Hz",
+        "サビ開放": "フル帯域 + ブラスベル積層",
+        "プロファイル": "15秒Web CM 高速展開仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "SqayDnQ2wmw",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-01:19",
+        "duration_sec": 318.76
+      },
+      "cbr_executable_spec": {
+        "verse_rms_delta_db": -3.2,
+        "intro_lead_lpf_hz": 4600.0,
+        "intro_top_lpf_hz": 6200.0,
+        "profile_variant": 25,
+        "recipe_id": "MU-PRO-242",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-243",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続（128BPM エディトリアルMV標準）",
+      "core_principle": "音楽単体納品は商業ストリーミング水準（Chorus -9.5 LUFS / Crest >= 9.5dB / -1.08 dBTP）で仕上げつつ、映像完パケ合成時はSEステム（<=-6.8 dBFS）加算後に最終MP4が厳密 -14.0±0.2 LUFS / <=-1.15 dBTP に着地するようBGMゲインを反復ソルバーで自動校正する。",
+      "paired_ap": "AP-155",
+      "parameters": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP",
+        "プロファイル": "128BPM エディトリアルMV標準",
+        "参照": "00:00-02:19"
+      },
+      "recommended_craft_params": {
+        "音楽単体サビLUFS": "-9.5 LUFS (Crest >= 9.0dB)",
+        "映像完パケLUFS": "-14.0 LUFS (±0.2)",
+        "4倍オーバーサンプルTP": "<= -1.15 dBTP",
+        "プロファイル": "128BPM エディトリアルMV標準"
+      },
+      "measured_from_video": {
+        "source_video_id": "GlhV-OKHecI",
+        "measurement_status": "measured_audio_corpus_anchor",
+        "matched_mmss": "00:00-02:19",
+        "duration_sec": 332.97
+      },
+      "cbr_executable_spec": {
+        "chorus_target_lufs": -9.5,
+        "min_chorus_crest_db": 9.0,
+        "video_master_target_lufs": -14.0,
+        "ceiling_dbtp": -1.15,
+        "profile_variant": 26,
+        "recipe_id": "MU-PRO-243",
+        "compiler_domain": "music"
+      }
     }
   ],
   "anti_patterns": [
@@ -5971,6 +9019,327 @@
       "title": "純合成プラ質感の単調シンセ音色",
       "symptom": "Init波形に近い単層シンセだけで鳴らし安っぽくなる。",
       "fix": "3層構造＋生録フォーリー(-18dB)を重ねる。"
+    },
+    {
+      "id": "AP-116",
+      "category": "pipeline_daw",
+      "severity": "P0",
+      "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる",
+      "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる",
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+    },
+    {
+      "id": "AP-117",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み",
+      "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み",
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+    },
+    {
+      "id": "AP-118",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る",
+      "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る",
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+    },
+    {
+      "id": "AP-119",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）",
+      "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）",
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+    },
+    {
+      "id": "AP-120",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード",
+      "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード",
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+    },
+    {
+      "id": "AP-121",
+      "category": "pipeline_daw",
+      "severity": "P0",
+      "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
+      "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+    },
+    {
+      "id": "AP-122",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる",
+      "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる",
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+    },
+    {
+      "id": "AP-123",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
+      "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+    },
+    {
+      "id": "AP-124",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない",
+      "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない",
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+    },
+    {
+      "id": "AP-125",
+      "category": "pipeline_daw",
+      "severity": "P0",
+      "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする",
+      "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする",
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
+    },
+    {
+      "id": "AP-126",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する",
+      "symptom": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する",
+      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。"
+    },
+    {
+      "id": "AP-127",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる",
+      "symptom": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる",
+      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。"
+    },
+    {
+      "id": "AP-128",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する",
+      "symptom": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する",
+      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。"
+    },
+    {
+      "id": "AP-129",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い",
+      "symptom": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い",
+      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。"
+    },
+    {
+      "id": "AP-130",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく",
+      "symptom": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく",
+      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。"
+    },
+    {
+      "id": "AP-131",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
+      "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+    },
+    {
+      "id": "AP-132",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
+      "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+    },
+    {
+      "id": "AP-133",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
+      "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+    },
+    {
+      "id": "AP-134",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
+      "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+    },
+    {
+      "id": "AP-135",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
+      "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+    },
+    {
+      "id": "AP-136",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+      "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+    },
+    {
+      "id": "AP-137",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
+      "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+    },
+    {
+      "id": "AP-138",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+      "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+    },
+    {
+      "id": "AP-139",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
+      "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+    },
+    {
+      "id": "AP-140",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
+      "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
+    },
+    {
+      "id": "AP-141",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する（150BPM 高密度ボカロポップ応用）",
+      "symptom": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する（150BPM 高密度ボカロポップ応用）",
+      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。"
+    },
+    {
+      "id": "AP-142",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる（15秒Web CM 高速展開仕様）",
+      "symptom": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる（15秒Web CM 高速展開仕様）",
+      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。"
+    },
+    {
+      "id": "AP-143",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する（128BPM エディトリアルMV標準）",
+      "symptom": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する（128BPM エディトリアルMV標準）",
+      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。"
+    },
+    {
+      "id": "AP-144",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い（150BPM 高密度ボカロポップ応用）",
+      "symptom": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い（150BPM 高密度ボカロポップ応用）",
+      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。"
+    },
+    {
+      "id": "AP-145",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく（15秒Web CM 高速展開仕様）",
+      "symptom": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく（15秒Web CM 高速展開仕様）",
+      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。"
+    },
+    {
+      "id": "AP-146",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
+      "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+    },
+    {
+      "id": "AP-147",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
+      "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+    },
+    {
+      "id": "AP-148",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
+      "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+    },
+    {
+      "id": "AP-149",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
+      "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+    },
+    {
+      "id": "AP-150",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
+      "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+    },
+    {
+      "id": "AP-151",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+      "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+    },
+    {
+      "id": "AP-152",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
+      "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+    },
+    {
+      "id": "AP-153",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+      "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+    },
+    {
+      "id": "AP-154",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
+      "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+    },
+    {
+      "id": "AP-155",
+      "category": "pipeline_daw",
+      "severity": "P1",
+      "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
+      "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
     }
-  ]
+  ],
+  "version": "14.0"
 }

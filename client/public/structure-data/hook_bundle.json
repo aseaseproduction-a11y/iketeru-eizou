@@ -1,23 +1,26 @@
 {
   "catalog": {
     "schema_version": "hook_recipe_v1",
-    "generated_at": "2026-12-23T17:55:06+09:00",
+    "generated_at": "2026-12-25T13:06:19+09:00",
     "layer": "layer1_concept_hook",
     "corpus_summary": {
-      "total_unique_evidence_videos": 461,
-      "recipe_count": 48,
-      "anti_pattern_count": 10,
+      "total_unique_evidence_videos": 690,
+      "recipe_count": 88,
+      "anti_pattern_count": 25,
       "calibration_breakdown": {
         "calibrated_verified": 275,
         "calibrated_unverified_genre": 71,
         "legacy_uncalibrated": 115
       },
       "action_breakdown": {
-        "bookmark_save": 13,
-        "purchase_or_cv": 11,
-        "quote_rt_buzz": 9,
-        "reply_discussion": 2,
-        "share_empathy": 13
+        "quote_rt_buzz": 15,
+        "bookmark_save": 25,
+        "purchase_or_cv": 16,
+        "reply_discussion": 7,
+        "share_empathy": 19,
+        "click_cv": 2,
+        "quote_rt": 3,
+        "empathy": 1
       }
     },
     "recipes": [
@@ -157,7 +160,14 @@
             "hook_mechanism_note": "普通のジムでの筋トレ風景から、突然の腕巨大化・並走・衝突という物理逸脱へ振り切る。",
             "db_pitch_excerpt": "日常的なジムやコインランドリーの反復動作を、回転トランジションや画面分割UI、2Dアニメ挿入、巨大腕VFX、群衆疾走へと段階的にエスカレートさせ、最後は無音と生音による監視カメラ映像へ着地させる構成力に優れたMVリファレ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-001",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-002",
@@ -295,7 +305,14 @@
             "hook_mechanism_note": "社員の『手』と白い長テーブルの仕掛け穴だけで80年の歴史を149秒ワンカットで描き切る。",
             "db_pitch_excerpt": "創立80周年という節目を、過去のアーカイブ映像の羅列ではなく「社員自身の手と指」だけで紡ぐ約1分49秒の完全ワンカット歴史絵巻として構築したブランデッドムービーです。戦後から東京タワー、煌めく夜景、太陽光・風力発電の未来"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-002",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-003",
@@ -433,7 +450,14 @@
             "hook_mechanism_note": "古いNokia白黒液晶携帯のDND画面からドット地図・クレイ・団地中庭へシュール連鎖させるメディア衝突。",
             "db_pitch_excerpt": "フランス気鋭の監督Léa Esmailiと世界的VFXスタジオMathematicが手を組んだ、Yvnnis「EMOTICONE」の155秒ミクストメディアMVです。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-003",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-004",
@@ -571,7 +595,14 @@
             "hook_mechanism_note": "金属リグのロケット・筆塗り人形・Dragonframe画面など手仕事の舞台裏そのものを魅力的な作品へ凝縮。",
             "db_pitch_excerpt": "テック企業やゲーム・アプリブランドが「デジタルな体験」を「触覚的で温かみのあるクラフト」として魅せるための最高峰リファレンスです。本編CMだけでなく、造形・ペイント・リギング・コマ撮りといった制作過程そのものをクリーンな"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-004",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-005",
@@ -709,7 +740,14 @@
             "hook_mechanism_note": "和食由来の自然素材とコスメをジェル・蜂蜜・クリームの極上シズル3DCGで言語不要のサムストップ映像へ。",
             "db_pitch_excerpt": "和食由来の自然素材と化粧品パッケージをポップで触覚的な3DCG世界へ融合させ、言語を超えたグローバルSNS訴求を実現したブランドリールです。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-005",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-006",
@@ -834,7 +872,14 @@
             "hook_mechanism_note": "100年の栄光だけでなく葛藤期の不安定さを鋭い問いとモノクロ×臙脂で反転させ誇りへ昇華。",
             "db_pitch_excerpt": "1. 臙脂色・白い手描き線・モノクロ写真・鋭い問いの4要素だけで100年の誇りと葛藤を描く周年記念傑作。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-006",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "reply_discussion"
+        }
       },
       {
         "id": "HK-007",
@@ -972,7 +1017,14 @@
             "hook_mechanism_note": "固定カメラ×コンクリート壁×鋭利な幾何学光面という極小要素だけで中毒的な空間分割錯視を生む。",
             "db_pitch_excerpt": "固定カメラとコンクリート壁のミニマルな空間で、鋭利な幾何学光面と男女ダンサーの動きを衝突させました。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-007",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-008",
@@ -1110,7 +1162,14 @@
             "hook_mechanism_note": "観光ポスターではなく山菜採り・赤かぶ漬け・干し餅・古川祭という実在する暮らしの手仕事で心に残す。",
             "db_pitch_excerpt": "岐阜県飛騨市のシティプロモーション動画「暮らし息づくこのまちに」は、観光名所の羅列や説明ナレーションを排し、市民の四季の日常と手仕事をフィルム調のシネマスコープ映像で描いたAランク（85点）の生活ドキュメンタリー型ブラン"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-008",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-009",
@@ -1234,7 +1293,14 @@
             "hook_mechanism_note": "SDGsと終末時計という重いテーマを、本音インタビューとユーモアを混ぜて自分事化させた式典OP。",
             "db_pitch_excerpt": "1. SDGsと終末時計23:59という重い主題を、審査員の本音インタビューと報道引用にユーモアを混ぜて描いた2分16秒の式典OPである。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-009",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-010",
@@ -1358,7 +1424,14 @@
             "hook_mechanism_note": "シュールな謎かけと鮮烈な色彩対比で最後まで展開を読ませず引き込むアニメーションMV。",
             "db_pitch_excerpt": "実測尺は 01:54（114.2 秒）、解像度は 640×360、画面比率は 16:9（レターボックスなしのフルフレーム）、フレームレートは 29.97 fps、音声あり（平均音量 -13.9 dB、最大音量 0.0 d"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-010",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "reply_discussion"
+        }
       },
       {
         "id": "HK-011",
@@ -1482,7 +1555,14 @@
             "hook_mechanism_note": "数千枚の手描きイラストと本物のストップモーションという物理挑戦でHondaの技術史を証明。",
             "db_pitch_excerpt": "世界的ストップモーション作家PESがHondaのために手掛けた、121秒のグローバル・ブランディングCM『Paper』です。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-011",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-012",
@@ -1605,7 +1685,14 @@
             "hook_mechanism_note": "実物プリーツ生地のマクロ撮影とクレイ3Dの触覚対比で、布地の魅力を言語なしで伝えるSNS映像。",
             "db_pitch_excerpt": "1. プリーツ生地とドット柄を「ゲレンデ・宇宙・岩壁」に見立て、3人の3Dキャラが遊ぶイッセイミヤケのホリデー映像。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-012",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-013",
@@ -1728,7 +1815,14 @@
             "hook_mechanism_note": "4:3昭和歌謡の既知フォーマットを真顔ステップで現代ミーム化し2.8億再生へ導いた金字塔。",
             "db_pitch_excerpt": "累計2.8億回超再生を誇る、日本ミュージックビデオ史上の金字塔・サカナクション「新宝島」です。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-013",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-014",
@@ -1852,7 +1946,14 @@
             "hook_mechanism_note": "全く異なる十数作品を色彩と運動の連続性で1本のカタログへ再作曲したハイパー・モンタージュ。",
             "db_pitch_excerpt": "ドラマOP・アイドルMV・アニメ・公共図解など全く異なる十数作品を、色彩と運動の連続性で再作曲した「ハイパー・モンタージュ」形式のショーリールです。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-014",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-015",
@@ -1976,7 +2077,14 @@
             "hook_mechanism_note": "バッグの直接物撮りを排し、世界観への憧れ層へ縦型25秒の手描き情緒でブランド好意を醸成。",
             "db_pitch_excerpt": "1. パリのブティックの綿毛から飛び立った白い鳥が世界の自然を旅し、想いを届ける25秒の縦型手描きアニメーションです。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-015",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-016",
@@ -2100,7 +2208,14 @@
             "hook_mechanism_note": "歴代作品を見て育った少年と家族の記憶を畳部屋から実物大立像まで繋ぐ、50周年コミュニティ誇り映画。",
             "db_pitch_excerpt": "機動戦士ガンダム50周年に向け、歴代作品を見て育った一人の少年の成長と家族の記憶を描いた5分46秒のプロローグムービーです。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-016",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-017",
@@ -2210,7 +2325,14 @@
             "hook_mechanism_note": "冒頭0秒からの単一物理インパクトと極限の引き算画面で機能価値を即座に伝える短尺CM",
             "db_pitch_excerpt": "本映像は、ロッテのハードグミ商品「KAZITTE!（カジッテ）」のプロモーションCM本編（00:00〜00:15、約14.8秒）に、YouTube投稿チャンネル「JP AD PLAY」の登録案内アウトロ（00:15〜00:17、約2.1秒）が付加された、実測16.88秒（00:17）の動画である。映像仕様は解像度640"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-017",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-018",
@@ -2372,7 +2494,14 @@
             "hook_mechanism_note": "ポケポケ テーマ拡張パック「紅蓮ブレイズ」PV DB全シーン照合 shot#2（00:10-00:30）",
             "db_pitch_excerpt": "本映像は、尺53.17秒（00:53）、解像度640×360、画面比率16:9（フル画面表示・レターボックスなし）、30.0fps、音声あり（実測平均音量 -16.9 dB、最大音量 -2.8 dB）で構成された、スマートフォン向けデジタルカードゲーム『Pokémon TRADING CARD GAME Pocket』"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-018",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-019",
@@ -2533,7 +2662,14 @@
             "hook_mechanism_note": "Astral lamp 8th Anniversary Official MV DB全シーン照合 shot#6（02:14-02:40）",
             "db_pitch_excerpt": "スピラ・スピカのデビュー8周年を飾る、WIT STUDIO・大倉啓右監督によるオリジナルアニメーションMV「Astral lamp」（3分34秒）です。\n勉強机や車のハンドル、夜の教室といった人間の日常空間を、小さな精霊と光る相棒が冒険し、やがて紅蓮と水色の壮大な発光魚群が交錯するクライマックスへと突き進みます。\n緻密"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-019",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-020",
@@ -2733,7 +2869,14 @@
             "hook_mechanism_note": "DNEG Cinematic VFX Showreel 実測該当シーン shot#6（01:27-01:52）｜実音声 99.4BPM / -21.7LUFS / 実フレーム主要色 #939CA3",
             "db_pitch_excerpt": "世界的VFXスタジオDNEGが、『カジノ・ロワイヤル』公開20周年を記念してダニエル・クレイグ版007全5作の名シーンを125秒に編纂したスタジオ公式ショーリールです。\n技術自慢のメイキング分解に逃げず、白一色の極簡チャプター文字と映画的な運動・色彩の連鎖だけで「カジノ・ロワイヤル」のモノクロ格闘から「スカイフォール」"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-020",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-021",
@@ -2945,7 +3088,14 @@
             "hook_mechanism_note": "建築ギャラリー対談ムービー 310s DB全シーン照合 shot#7（03:45-04:40）",
             "db_pitch_excerpt": "本映像は、実測尺309.71秒（05:10）、解像度854×480、画面比率427:240（約16:9、レターボックスなし）、フレームレート23.976fps、音声ありの不動産ブランディング対談ムービーである。三菱地所レジデンス公式チャンネルによる「ザ・パークハウス 武蔵小杉タワーズ（ノース）」のプロモーションとして、"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-021",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-022",
@@ -3157,7 +3307,14 @@
             "hook_mechanism_note": "パナソニック デジタル ロトスコープ企業PV 30s 実測該当シーン shot#1（00:00-00:03）｜実音声 152.0BPM / -24.0LUFS / 実フレーム主要色 #838576",
             "db_pitch_excerpt": "本映像「パナソニック デジタル　プロモーションムービー（2026年Version）」は、実尺30.09秒（00:30）、解像度640×360、画面比率16:9（レターボックスなしの全面表示）、フレームレート29.97fps、音声あり（実測平均音量 -27.4dB、最大音量 -8.4dB）で構成されたコーポレート・プロモ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-022",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-023",
@@ -3382,7 +3539,14 @@
             "hook_mechanism_note": "A COMIC BOOK SAVED MY LIFE Cutout MV 実測該当シーン shot#8（03:39-04:13）｜実音声 95.7BPM / -9.3LUFS / 実フレーム主要色 #10100D",
             "db_pitch_excerpt": "切り絵・厚紙工作の立体質感と2Dコミックのペン画・擬音表現を融合させ、アーティストの原体験から現在までを「コミック表紙から銀河・瞳を経て机上へ戻る円環構造」で描き切った高品質アニメーションMV。効果音をあえて入れず描き文字タイポグラフィで躍動感を補完する手法は、音楽主体のMVやブランドストーリー動画の設計リファレンスと"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-023",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-024",
@@ -3607,7 +3771,14 @@
             "hook_mechanism_note": "LIPPS BOY TOKYO STREET 30s Brand Movie DB全シーン照合 shot#5（00:17-00:20）",
             "db_pitch_excerpt": "本映像は、メンズコスメブランド「LIPPS BOY」のブランドムービー「TOKYO STREET STYLING.」編（30秒Ver.）である。実測仕様は尺30.09秒（00:30）、解像度854×480、表示アスペクト比427:240（実質16:9フル画面、上下左右のレターボックスなし）、フレームレート23.976f"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-024",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-025",
@@ -3832,7 +4003,14 @@
             "hook_mechanism_note": "巨大パッケージ VFX TV CM 実測該当シーン shot#2（00:02-00:04）｜実音声 123.0BPM / -14.0LUFS / 実フレーム主要色 #661109",
             "db_pitch_excerpt": "本映像は、池田模範堂の「ヒビケア」シリーズを紹介する実尺15.07秒（00:15）の15秒テレビCMフォーマット作品である。映像仕様は解像度640×360、画面比率16:9（レターボックスなしのフルフレーム）、フレームレート23.976fps、音声あり（実測平均音量 -17.7 dB、最大音量 -4.8 dB）で構成さ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-025",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-026",
@@ -4044,7 +4222,14 @@
             "hook_mechanism_note": "リンネ 洋館書斎ミクストメディア MV DB全シーン照合 shot#4（01:58-02:38）",
             "db_pitch_excerpt": "本映像は、尺 05:17（316.63秒）、解像度 854x480、表示アスペクト比 427:240（左右に細い黒帯のピラーボックスを伴う画角）、フレームレート 23.976fps、音声あり（実測平均音量 -9.7 dB、最大音量 0.0 dB）のミュージックビデオである。ffmpeg scdet（閾値 10.0）によ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-026",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-027",
@@ -4256,7 +4441,14 @@
             "hook_mechanism_note": "自治体PR空撮マップPIN常駐映像 実測該当シーン shot#7（06:00-07:10）｜実音声 161.5BPM / -13.2LUFS / 実フレーム主要色 #13112C",
             "db_pitch_excerpt": "本動画は、実測尺486.62秒（08:07）、解像度854×480、画面比率427:240（約16:9、常時レターボックスなし。00:11〜00:14のみ上下黒帯が開く演出あり）、フレームレート29.97fps、音声あり（実測平均音量-15.7dB、最大音量0.0dB）の自治体公式PR空撮ムービーである。ナレーションや"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-027",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-028",
@@ -4481,7 +4673,14 @@
             "hook_mechanism_note": "Batch 3 検証済モーション作品 #37（R_03wZK7LZ0） DB全シーン照合 shot#7（00:16-00:21）",
             "db_pitch_excerpt": "本作は、アメリカン・エキスプレス（AmericanExpressJP）のビジネス・カードをテーマにした、尺 21.94秒（00:22）、解像度 640×360、画面比率 16:9（レターボックスなし）、フレームレート 30.0fps、音声あり（実測平均音量 -16.8 dB、最大音量 -1.2 dB）の 2D フラット"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-028",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-029",
@@ -4706,7 +4905,14 @@
             "hook_mechanism_note": "角丸CRT枠×極彩色マーブリング流体＋純黒木版画MV 実測該当シーン shot#1（00:00-00:22）｜実音声 107.7BPM / -5.9LUFS / 実フレーム主要色 #000000",
             "db_pitch_excerpt": "本作は、キタニタツヤの楽曲「次回予告」（英題：Preview of Me）の公式リリックビデオ（実尺 03:11／191.05秒、解像度 640×360、表示アスペクト比 16:9、フレームレート 24.0fps、音声あり）である。16:9の画面左右に黒のピラーボックスを設け、四隅が丸く切り抜かれた4:3比率相当のレト"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-029",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-030",
@@ -4931,7 +5137,14 @@
             "hook_mechanism_note": "砂漠レース場・35mmフィルム4K極彩色クラシックMV DB全シーン照合 shot#8（03:16-03:43）",
             "db_pitch_excerpt": "本映像は、尺 03:43（223.42秒）、解像度 640x480、画面比率 4:3（レターボックスなし）、フレームレート 24.0fps、音声あり（実測平均音量 -12.7 dB、最大音量 -0.0 dB）の洋楽ミュージックビデオ（Mariah Carey - Loverboy ft. Cameo）である。scdet"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-030",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-031",
@@ -5143,7 +5356,14 @@
             "hook_mechanism_note": "都会的ダークポップ・高精細イラスト×モーションMV DB全シーン照合 shot#4（00:55-01:12）",
             "db_pitch_excerpt": "本映像は、尺03:24（204.31秒）、解像度854×480、表示アスペクト比427:240（約16:9ワイド画面、常設のレターボックスなし。ただし01:57のみ横長のスリット枠から全画面へ開く演出あり）、フレームレート30.0fps、音声あり（実測平均音量-10.7dB、最大音量0.0dB）の2Dイラストアニメーシ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-031",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-032",
@@ -5355,7 +5575,14 @@
             "hook_mechanism_note": "豪華キャバレー大群舞×ナイトクラブ二軸ミュージカルMV 実測該当シーン shot#3（00:56-01:32）｜実音声 123.0BPM / -6.2LUFS / 実フレーム主要色 #070112",
             "db_pitch_excerpt": "本映像は「清 竜人２５『Mr.PLAY BOY…♡』Music Video」（実尺 04:59／299.4秒、解像度 640×360、画面比率 16:9・レターボックスなし、24.0fps、音声あり）の実写ミュージックビデオである。左上には全編を通じてレーベルロゴ「TOY'S FACTORY」が常時表示される。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-032",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-033",
@@ -5579,7 +5806,14 @@
             "hook_mechanism_note": "回転レコード盤×雑誌破り紙3色識別コラージュMV 実測該当シーン shot#1（00:00-00:25）｜実音声 143.6BPM / -12.0LUFS / 実フレーム主要色 #8F6671",
             "db_pitch_excerpt": "本映像は、KMNZによる楽曲「META FICTION (Prod. by ☆Taku Takahashi (m-flo))」の公式ミュージックビデオである。実測尺は216.78秒（03:37）、解像度は854x480、表示画面比率は427:240（約16:9ワイド画面、本編パートでは上下に黒帯状のレターボックス配置あ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-033",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-034",
@@ -5790,7 +6024,14 @@
             "hook_mechanism_note": "耽美ゴシック洋館3DCGカメラワーク×美麗イラストMV DB全シーン照合 shot#1（00:00-00:26）",
             "db_pitch_excerpt": "本映像は、藍月なくるの楽曲「ロマネスクミラージュ」の公式ミュージックビデオであり、実測尺は 208.56 秒（03:29）、解像度は 854×480、表示アスペクト比は 427:240（実質 16:9 相当、本編映像の上下に細い黒帯レターボックスを配置）、フレームレートは 24.0 fps、音声トラックあり（平均音量"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-034",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-035",
@@ -6014,7 +6255,14 @@
             "hook_mechanism_note": "ロココサロン×マゼンタ光・ブレイクダンス対比MV DB全シーン照合 shot#2（00:23-00:50）",
             "db_pitch_excerpt": "本映像は、実測尺04:16（256.07秒）、解像度640×360、画面比率16:9（レターボックスなし、03:18〜03:21の振り返りインサート部のみ周囲にわずかな黒縁あり）、29.97fps、音声あり（実測平均音量-13.5 dB、最大音量0.0 dB）のダンスパフォーマンス兼イベント告知動画である。全体は「前半"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-035",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
+        }
       },
       {
         "id": "HK-036",
@@ -6225,7 +6473,14 @@
             "hook_mechanism_note": "ティール夜街→蛍光緑×黒ハーフトーン急転TVアニメOP 実測該当シーン shot#2（00:12-00:24）｜実音声 86.1BPM / -20.4LUFS / 実フレーム主要色 #040905",
             "db_pitch_excerpt": "スタジオカラーとサンライズがタッグを組み、鶴巻和哉監督×米津玄師「Plazma」で描き出す『機動戦士Gundam GQuuuuuuX』の90秒オープニングです。\nティール色の夜の街から一転、蛍光グリーンと黒のハーフトーン図形で構成されたメカ疾走と六角形粒子のタイトルロゴへ爆発する視覚設計が圧巻です。\n現代的なグラフィッ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-036",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-037",
@@ -6451,7 +6706,14 @@
             "hook_mechanism_note": "建築ワイヤーフレーム×3D球体・極小データUI AV作品 実測該当シーン shot#6（01:36-01:55）｜Opus実音声 129.2BPM / -8.5LUFS / 実フレーム主要色 #DDDBE0",
             "db_pitch_excerpt": "本作（動画ID 0c4r8VIZFsQ、メタデータ上のタイトル expresser、制作者 Cube）は、実測尺 02:21（141.18秒）、解像度 640×360、画面比率 16:9、フレームレート 30.0fps、音声あり（実測平均音量 -9.9dB、最大音量 0.0dB）の 3D・2D 複合モーショングラフィッ"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-037",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-038",
@@ -6677,7 +6939,14 @@
             "hook_mechanism_note": "宇宙人専門保険SFヒューマンドラマ76秒公式記念PV DB全シーン照合 shot#2（00:09-00:17）",
             "db_pitch_excerpt": "本作は、小学館の漫画作品『COSMOS』（著・田村隆平）の公式プロモーションビデオ（モーションコミックPV）である。実測尺は75.81秒（01:16）、解像度は854×480、画面比率は427:240（約16:9）、フレームレートは30.0fps、音声あり（実測平均音量 -16.1 dB、最大音量 0.0 dB）で構成"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-038",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-039",
@@ -6890,7 +7159,14 @@
             "hook_mechanism_note": "複数アニメ動作共鳴・ハイヒール同期124秒ダンスAMV DB全シーン照合 shot#4（00:52-01:10）",
             "db_pitch_excerpt": "本作は、実測尺 124.09 秒（02:04）、解像度 854×480、画面比率 427:240（約 16:9 横長画角）、フレームレート 23.976 fps、音声あり（実測平均音量 -10.5 dB、最大音量 0.0 dB）のアニメーション系 MAD／AMV 作品である（入力メタデータ上のタイトルは「【MAD/AM"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-039",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-040",
@@ -7103,7 +7379,14 @@
             "hook_mechanism_note": "AIテック本社潜入×ロングインタビュー24分ドキュメンタリー DB全シーン照合 shot#1（00:00-01:45）",
             "db_pitch_excerpt": "本映像は、実測尺24分01秒（1441.49秒）、解像度640x360、画面比率16:9（レターボックスなしのフルフレーム）、フレームレート23.976fps、音声あり（実測平均音量-21.2 dB、最大音量-2.5 dB）の経済・テクノロジー系ドキュメンタリー番組（Bloomberg Originals制作、番組名「"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-040",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-041",
@@ -7330,7 +7613,14 @@
             "hook_mechanism_note": "車窓の静寂×床パンダウン光設計150秒鉄道ブランドCM DB全シーン照合 shot#7（01:54-02:10）",
             "db_pitch_excerpt": "カンヌライオンズを受賞し、世界中の映像専門家やVFXアーティストをも驚嘆させた相鉄・東急直通線記念ムービー『父と娘の風景』です。\n明るい電車の車内を奥へと歩いていく父と娘の周囲に、少しずつ成長した別の年齢の父娘キャストを実在のまま並べて撮影・接続するという驚異的な空間コレオグラフィにより、「1本の車両を通過する＝12年"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-041",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-042",
@@ -7557,7 +7847,14 @@
             "hook_mechanism_note": "白熱ブラインダー光の壁×ドーム熱狂241秒ライブ映像 DB全シーン照合 shot#7（03:06-03:35）",
             "db_pitch_excerpt": "東京ドーム公演という超大規模イベントを、テレビ中継的な均一な明るさではなく、黒を深く締めた暗部と深紅・シアンの鋭利な光だけで描き切った映画品質のライブシネマ映像です。\n巨大廃墟セットと濃密なスモーク越しに望遠レンズで演者を射抜く覗き見構図や、あえて音圧を詰め込まず14dBものダイナミックレンジを残した音響設計により、現"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-042",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-043",
@@ -7771,7 +8068,14 @@
             "hook_mechanism_note": "サーマル発光空間×3DCGポップ造形コラボブランド映像 DB全シーン照合 shot#7（02:40-03:08）",
             "db_pitch_excerpt": "村上隆とJP THE WAVYのユニット「MNNK Bro.」がLouis Vuittonとのコラボを祝して放つ、世界的映像監督デュオBRTHRによる3分38秒の超大作MVです。\n東京の下町居酒屋街に停まるお花柄タクシーの劇的導入から、虹色にワープするトンネルを経て、白いモノグラム・マルチカラーの巨大ボストンバッグ内部"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-043",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-044",
@@ -7985,7 +8289,14 @@
             "hook_mechanism_note": "白地線画スケッチ→黒反転シルエット閃光193秒アニメMV DB全シーン照合 shot#2（00:45-01:25）",
             "db_pitch_excerpt": "イラスト主体の楽曲MVでありながら、シネマスコープ導入、モノクロ線画UIレイアウト、3DCG浮遊時計空間、水没廃墟都市グリッチを曲展開ごとに大胆に切り替え、限られた原画点数で高い視覚的没入感とリズム同期を実現したハイブリッド・リリックMVである。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-044",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-045",
@@ -8211,7 +8522,14 @@
             "hook_mechanism_note": "雨夜線画イラスト×ノワール詩的短編82秒アートアニメーション DB全シーン照合 shot#4（00:34-00:44）",
             "db_pitch_excerpt": "エストニアの巨匠プリート＆オルガ・パルンによる『雨のなかのダイバー』抜粋クリップは、商業アニメや均一なAIルックとは一線を画す「木炭・インク質感のモノクロ2D表現」と「白黒反転の夢幻構図」が最大の武器です。本YouTube個体自体は2010年公開のSD抜粋映像のため仕上げ解像度には時代的制約があるものの、出版・音楽MV"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-045",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-046",
@@ -8437,7 +8755,14 @@
             "hook_mechanism_note": "純白ホリゾント演奏×黒シルエット対比267秒アニメバンドMV DB全シーン照合 shot#2（00:25-01:02）",
             "db_pitch_excerpt": "何もない白い空間でのバンド演奏が、楽曲の進行とともに嵐の空、地面から隆起する夜の墓地、そしてゾンビの群れが踊り狂うカオスな世界へと変貌し、朝日のホワイトアウトとともにキャラクター紹介で鮮やかに幕を閉じる、ストーリー性と音ハメが高度に融合したアニメーションMV。"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-046",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-047",
@@ -8650,7 +8975,14 @@
             "hook_mechanism_note": "ダッチアングル疾走×隙間覗き見289秒実写シネマティックMV DB全シーン照合 shot#5（02:30-03:08）",
             "db_pitch_excerpt": "サカナクション「怪獣」が9,400万再生超の歴史的ヒットを記録した、田中裕介監督による289秒のワンロケーション心理サスペンスMVです。\n角川大映スタジオに組まれた黄緑タイルの無限地下回廊を舞台に、大きな白い卵（真理・知の象徴）を抱えた山口一郎が「NORM」と書かれた出口や黒コートの追手・謎の人物たちから執拗に追い詰め"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-047",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
+        }
       },
       {
         "id": "HK-048",
@@ -8863,7 +9195,14 @@
             "hook_mechanism_note": "満月レンガ廃墟×扉光・近代都市遠景256秒物語イラストMV DB全シーン照合 shot#2（00:26-00:55）",
             "db_pitch_excerpt": "1. 【どんな映像か】hololive-EN所属Nanashi Mumeiのオリジナル楽曲「mumei」のために、映像作家・大鳥（Otori）が手掛けた4分16秒のモノクロ・アニメーションMVです。\n2. 【何が武器か】墨黒と生成り色の2色基調に微細な色収差を加えた圧倒的なアートディレクションと、ランタンを持った小さな"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-048",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
+        }
       },
       {
         "id": "HK-049",
@@ -9082,6 +9421,13 @@
         "recommended_craft_params": {
           "opening": "暗い面から光る縁だけを切り出す",
           "payoff": "最初の縁とロゴを重ねる"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-049",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "purchase_or_cv"
         }
       },
       {
@@ -9331,6 +9677,13 @@
         "recommended_craft_params": {
           "opening": "操作前の不便を一つの数字で見せる",
           "payoff": "利用場面に戻す"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-050",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
         }
       },
       {
@@ -9565,6 +9918,13 @@
         "recommended_craft_params": {
           "opening": "紙面の一角に未完の言葉を残す",
           "payoff": "紙の余白へ戻る"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-051",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
         }
       },
       {
@@ -9799,6 +10159,13 @@
         "recommended_craft_params": {
           "opening": "人物を動かす前に背景を横へ送る",
           "payoff": "遠景に行き先を置く"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-052",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "share_empathy"
         }
       },
       {
@@ -10063,6 +10430,13 @@
         "recommended_craft_params": {
           "opening": "円弧の欠けに小さな影を置く",
           "payoff": "外から同じ円を見る"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-053",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
         }
       },
       {
@@ -10327,6 +10701,13 @@
         "recommended_craft_params": {
           "opening": "日用品を通常と違う場所に一つだけ置く",
           "payoff": "暮らしに戻す"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-054",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "reply_discussion"
         }
       },
       {
@@ -10606,6 +10987,13 @@
         "recommended_craft_params": {
           "opening": "目線だけを先に切り返す",
           "payoff": "結果を引き画で見せる"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-055",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt_buzz"
         }
       },
       {
@@ -10915,6 +11303,13 @@
         "recommended_craft_params": {
           "opening": "次の背景にも残す線を最初に決める",
           "payoff": "最初の形を再発見"
+        },
+        "cbr_executable_spec": {
+          "recipe_id": "HK-056",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
         }
       },
       {
@@ -11145,7 +11540,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "高速ダイブカメラと慣性チェーン（shot#8 04:56-05:55 / 照合語: カメラ・奥）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-057",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-058",
@@ -11375,7 +11777,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "同心円シルエット膨張と形状転換（shot#4 02:55-03:45 / 照合語: 転換）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-058",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "click_cv"
+        }
       },
       {
         "id": "HK-059",
@@ -11605,7 +12014,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "極接写マクロ焦点と逆光輪郭演出（shot#5 01:26-01:45 / 照合語: 回転・金属）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-059",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt"
+        }
       },
       {
         "id": "HK-060",
@@ -11835,7 +12251,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "高コントラスト閃光と作画インパクト（shot#2 00:28-00:56 / 照合語: アニメ）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-060",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "bookmark_save"
+        }
       },
       {
         "id": "HK-061",
@@ -12051,7 +12474,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "極接写マクロ焦点と逆光輪郭演出（shot#5 01:29-01:58 / 照合語: 回転・金属）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-061",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt"
+        }
       },
       {
         "id": "HK-062",
@@ -12267,7 +12697,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "高コントラスト閃光と作画インパクト（shot#1 00:00-00:28 / 照合語: アニメ・線）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-062",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "click_cv"
+        }
       },
       {
         "id": "HK-063",
@@ -12483,7 +12920,14 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "紙質感コラージュとコマ撮り転換（shot#6 02:35-02:59 / 照合語: 紙）"
           }
-        ]
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-063",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "quote_rt"
+        }
       },
       {
         "id": "HK-064",
@@ -12699,6 +13143,2685 @@
             "duration_source": "db_scenes_max_end",
             "hook_mechanism_note": "極接写マクロ焦点と逆光輪郭演出（shot#4 00:37-00:49 / 照合語: 回転・光沢）"
           }
+        ],
+        "cbr_executable_spec": {
+          "recipe_id": "HK-064",
+          "compiler_domain": "macro_hook",
+          "opening_shock_within_sec": 0.5,
+          "mute_legible_0_2s": true,
+          "primary_action": "empathy"
+        }
+      },
+      {
+        "id": "HK-065",
+        "name": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型",
+        "english_name": "0.4s Precision Instrument Lock into Real Landscape (1)",
+        "tagline": "精密な製図計器の初動と、温度ある現実/アニメ風景を0.4秒で噛み合わせる",
+        "summary": "冒頭12フレーム以内にスイス製図計器やタイムコード針の鋭い機械的初動を見せた直後、夕暮れ屋上や実写街角など空気温度のある風景レイヤーを背後に立ち上げ、『冷たい精度 × 温かい情景』の対比でAIデモ臭を消して指を止めさせる。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "純粋なUIデモは冷たくスルーされ、ただの風景フェードインは眠くて離脱される。0.4秒以内に『測定針がロックする機械的快感』と『風で髪が揺れる生活空気感』を同一画面内で衝突させると、知的好奇心と情緒移入が同時に発火する。",
+        "premise_formula": "[0.4秒の精密計器初動・数値ロック] × [温度ある多層風景の同居] → [サビでの計器全開放と空間ドリー解放]",
+        "opening_0_2s_rule": "フェードイン0フレーム。f0から背景情景を提示しつつ、f1〜f12でバーミリオン指針またはルーラー目盛りを非対称イーズ（IN 12 / OUT 92）でロックオンさせる。",
+        "curiosity_gap_question": "この精密な位相カウントが100%（またはドロップ時刻）に達した瞬間、風景はどう変わるのか？",
+        "shareable_oneliner_pattern": "「製図計器と夕暮れアニメ空気感の噛み合わせが気持ち良すぎて何回もループした」",
+        "anti_ai_cliche_guard": "意味不明なSFサイバーHUD文字や緑色マトリックス文字列を散らさない。等幅の実測数値（BPM・秒数・PHASE番号）1〜2項目と1px構造線のみに絞る。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-067",
+          "ST-072"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "映像・デザイン・ボカロMV感度の高いSNS視聴層およびクリエイター層",
+          "target_emotion": "精密快感とノスタルジーの同時発火",
+          "emotion_before_after": "流し見モード → 『設計が美しすぎる、あとでコマ送りで見よう』と即保存",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "資料ブクマ・制作リファレンス保存",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後に資料ブクマ・制作リファレンス保存を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.4,
+          "mute_legible_0_2s": true,
+          "ban_fade_in_black": true,
+          "max_hud_metrics": 2,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "_ve4M4UsJQo",
+            "title": "Honda - The Cog",
+            "url": "https://www.youtube.com/watch?v=_ve4M4UsJQo",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S+",
+            "calibrated_score": 97.5,
+            "overall_rating": "S+",
+            "technique_rating": "A+",
+            "duration_sec": 120.05,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-00:30）",
+            "db_pitch_excerpt": "1個の歯車から120秒かけ実車Accord完成形へ至る極小→極大の最高峰。実測DR 32.0dB・抜き61.3%、音響エネルギーは70〜80%区間の26.4から80〜90%で80.7、90〜100%で91.6へ上昇。"
+          },
+          {
+            "video_id": "433532815",
+            "title": "BAO BAO ORIGIN｜BAO BAO ISSEY MIYAKE",
+            "url": "https://vimeo.com/433532815",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 68.76,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-00:23）",
+            "db_pitch_excerpt": "1枚の三角形の誕生から白ギャラリー群舞→暗黒空間の波→プリズム壁＆ロゴへ段階進化（実測DR 29.4dB・抜き23.3%）。"
+          },
+          {
+            "video_id": "tvs9OLtw8Ao",
+            "title": "Light Assembly",
+            "url": "https://www.youtube.com/watch?v=tvs9OLtw8Ao",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 120.14,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-00:45）",
+            "db_pitch_excerpt": "極細CAD線1本から解体・光束計測・無数のSIGMA機マトリクス・光輪レンズ垂直統合へ至る序破急結の模範。"
+          }
+        ]
+      },
+      {
+        "id": "HK-066",
+        "name": "Before/After 0秒並列スプリット即提示・逆算種明かし型",
+        "english_name": "Zero-Second Split Before/After Reverse Dissection (1)",
+        "tagline": "結果を隠さず0秒目に素人版とプロ完成版を左右並列で見せ、差分の理由で最後まで引っ張る",
+        "summary": "もったいぶった前置きを全廃し、1フレーム目から左に『よくある60点AI出力』・右に『プロ基準v2完成形』を同一構図で並列提示。『たった3箇所の数値差だけでここまで変わる』という再現可能性でブックマーク保存を爆発させる。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "SNS視聴者は結論を焦らされると2秒で離脱する。逆に0秒目で圧倒的な視覚差（Before/After）を突きつけると、『何が違うのか？自分にも再現できるのか？』という具体的学習欲求へ即座に切り替わる。",
+        "premise_formula": "[0秒目の同一条件Before/After並列] → [差を生む3つの数値ルール解剖] → [統合フル再生カタルシス]",
+        "opening_0_2s_rule": "0.0秒から左右（または上下）50:50スプリットでBeforeとAfterを同時再生し、0.6秒以内に差分箇所へ1点だけバーミリオン矢印または枠を点灯させる。",
+        "curiosity_gap_question": "一見そっくりな素材なのに、なぜ右側だけ圧倒的にプロっぽく見えるのか？その具体的な3つの数値は何か？",
+        "shareable_oneliner_pattern": "「これ保存必須。素人っぽさの正体が感覚じゃなくて具体的なフレーム数で全部言語化されてる」",
+        "anti_ai_cliche_guard": "Before側をわざと汚く歪ませる不誠実な比較を禁止。同一素材・同一フォントでイージングや余白・スクリム数値だけを変えた誠実な比較にする。",
+        "recommended_structure_ids": [
+          "ST-014",
+          "ST-068",
+          "ST-075"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "動画編集・UIデザイン・DTM・イラストの品質壁に悩む実務者＆発注者層",
+          "target_emotion": "霧が晴れる納得感と即試したい衝動",
+          "emotion_before_after": "言語化できないモヤモヤ → 『ここを直せばよかったのか！』という確信と即ブクマ",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "永久保存・チーム共有ブクマ",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後に永久保存・チーム共有ブクマを自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.2,
+          "split_ab_intro": true,
+          "strict_ab_geometry_match": true,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "1200030245",
+            "title": "Food Forest - Ketelbroek",
+            "url": "https://vimeo.com/1200030245",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 33.17,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:13）",
+            "db_pitch_excerpt": "33秒短尺で方眼紙のペン先→生態系ジオラマ→クローシュ封印（抜き）→料理顕現→暗転ロゴを完遂（実測DR 33.5dB）。"
+          },
+          {
+            "video_id": "260493809",
+            "title": "Apple - Buck Artist Film",
+            "url": "https://vimeo.com/260493809",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 95.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 48.53,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:26）",
+            "db_pitch_excerpt": "純黒導入→70–80%で105 cuts/10sまで加速する怒涛の連打→00:38で一気に音を抜きiMac Pro降臨へ落とす対比の極致（DR 15.8dB）。"
+          },
+          {
+            "video_id": "392913695",
+            "title": "T.LEAGUE Smash it!",
+            "url": "https://vimeo.com/392913695",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 30.04,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:15）",
+            "db_pitch_excerpt": "00:15から俯瞰と余白で溜め、00:20に『打破』を見せる。音響エネルギーは約15〜18秒で85.0、18〜21秒で34.2まで落ち、21〜24秒で90.0、24〜27秒で95.3に達する。"
+          }
+        ]
+      },
+      {
+        "id": "HK-067",
+        "name": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型",
+        "english_name": "Silent Vacuum Frame into Delayed Drop Detonation (1)",
+        "tagline": "いきなり大音量で始めず、0.8秒の『吸い込み静寂』を作ってから最初のビートを叩き込む",
+        "summary": "冒頭0.0〜0.8秒をあえて環境空気音（-48dBFS）と極小の予備動作（髪の浮き上がり・針の逆回転タメ）だけに絞り、0.8秒目で最初の重低音キックと大見出しタイポを1フレーム誤差ゼロで直撃させる高維持率MV/CMフック。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "タイムライン上の他動画が0秒目から騒がしく鳴る中、0.8秒の計算された『予備動作タメ（Anticipation）』が入ると視聴者の注意が画面中央へ吸い寄せられ、直後の1撃目の体感音圧が2倍以上に増幅される。",
+        "premise_formula": "[0.8秒の逆方向タメ予備動作＋空気層] → [f24ジャストの打点爆発＋タイポ出現] → [高速ビート推進]",
+        "opening_0_2s_rule": "0.0〜0.8sで主役またはカメラをわずかに引き（スケール100→96%）、0.80s（24f）でスケール127%ポップイン＋SE/Kickを±0f同期発火させる。",
+        "curiosity_gap_question": "この吸い込まれるような初撃の先に、どんなサビの景色が待っているのか？",
+        "shareable_oneliner_pattern": "「開始0.8秒のタメからの1発目の音ハメ気持ち良すぎて鳥肌立った」",
+        "anti_ai_cliche_guard": "0.8秒のタメを『ただの黒画面無音（-300dBFS）』にしないこと。必ず視覚の予備動作と-48dBFSの空間空気音を維持する。",
+        "recommended_structure_ids": [
+          "ST-004",
+          "ST-069",
+          "ST-078"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "MV・アニメOP・モーションリールを好む視聴層",
+          "target_emotion": "身体が跳ねるグルーヴ快感と高揚",
+          "emotion_before_after": "受動的なスクロール → 1発目の打点で心拍が同期し最後まで離脱不能になる",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "音ハメ快感の引用RT拡散",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後に音ハメ快感の引用RT拡散を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.85,
+          "anticipation_pre_roll_frames": 24,
+          "max_sync_error_frames": 1.0,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "s4dAQP5MlCs",
+            "title": "映画『GROTESQQQUE-グロテスク-』本予告｜11月6日(金)公開",
+            "url": "https://youtu.be/s4dAQP5MlCs",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 100.03,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:50）",
+            "db_pitch_excerpt": "100秒予告編で55%地点に紅の暗転ブレイク（ディップ57.2）を置き、00:56の主題歌解禁後、60〜70%区間で87.2、70〜80%で89.3まで上がる。"
+          },
+          {
+            "video_id": "186428025",
+            "title": "IBM Leadership Agenda",
+            "url": "https://vimeo.com/186428025",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 63.42,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:31）",
+            "db_pitch_excerpt": "63秒の高密度モーショングラフィックスの中で45–55%に明確な音響ディップ（88.5→31.4）を挿入し、終盤の89.1再加速へ繋ぐ。"
+          },
+          {
+            "video_id": "gn5lk6isyGc",
+            "title": "ポカリスエット 2021年 新CM「でも君が見えた」篇",
+            "url": "https://www.youtube.com/watch?v=gn5lk6isyGc",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 60.07,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:34）",
+            "db_pitch_excerpt": "閉塞（廊下）→突破（扉・藤棚）→暗幕再会（45%ディップ34.8）→講堂大群舞（55%ピーク94.8）→シズル＆青空の60秒叙事詩。"
+          }
+        ]
+      },
+      {
+        "id": "HK-068",
+        "name": "『常識否定11文字コピー』＋即座の物理実演証拠フック型",
+        "english_name": "11-Char Myth-Breaker Copy Backed by Instant Physical Proof (1)",
+        "tagline": "定説を覆す短い断言コピーと、その証拠となる実物挙動を1.5秒以内に同時提示する",
+        "summary": "抽象的な問題提起（『こんなお悩みありませんか？』）を禁止し、冒頭1.5秒で業界の思い込みを覆す11文字以内の断言コピーと、それを裏付ける実測波形・実物比較映像を同じフレーム内に突きつけて議論と購買検討を喚起する。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "言葉だけの挑発は釣り広告として嫌悪されるが、断言と同じ画面に『動かぬ実物証拠（実測メーター・比較挙動）』が映っていると、専門家の誠実な知見として強い信頼とリプライ議論を生む。",
+        "premise_formula": "[11文字以内の定説破壊コピー] ＋ [同一画面内の実測・実物証拠] → [3ステップの論理回収とオファー]",
+        "opening_0_2s_rule": "0.3秒以内に固定トラックマット7fスライドで11文字以内の主コピーを着地させ、背後または隣で証拠映像を同時に動かす。",
+        "curiosity_gap_question": "なぜ今まで常識だと思っていたやり方が間違いで、代替案はどう機能するのか？",
+        "shareable_oneliner_pattern": "「ずっと〇〇だと思い込んでたけど、この実測比較見たら一発で納得した…」",
+        "anti_ai_cliche_guard": "『衝撃の事実！』『誰も教えてくれない』といった情報商材臭い煽り枕詞を禁止し、具体的な対象名と数値で断言する。",
+        "recommended_structure_ids": [
+          "ST-018",
+          "ST-070",
+          "ST-082"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "専門スキルやプロダクト選定に関心の高い実務層・意思決定者層",
+          "target_emotion": "知的刺激と誰かに語りたくなる発見感",
+          "emotion_before_after": "既知感によるスルー → 『これは議論になるぞ』と自分の経験を添えて引用共有",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプライ議論・引用見解表明",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後にリプライ議論・引用見解表明を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "max_hook_chars": 11,
+          "ban_clickbait_preambles": true,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "-Nsrg3eVBBw",
+            "title": "サントリー生ビール『あゆみさんと祭り』篇 60秒 河合優実",
+            "url": "https://www.youtube.com/watch?v=-Nsrg3eVBBw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 60.12,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:19）",
+            "db_pitch_excerpt": "孤独→猛練習→45%音響ディップ（40.0）→祭り連帯（87.1）→51秒まで商品缶を出さない遅延報酬カタルシスの典型。"
+          },
+          {
+            "video_id": "11vAh33_2eI",
+            "title": "「Fate/Grand Order」10th Anniversary Movie",
+            "url": "https://youtu.be/11vAh33_2eI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 120.14,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:30）",
+            "db_pitch_excerpt": "静謐な導入→祝宴の高揚→月夜の静かな語らい→夜明けの雲海と振り返る笑顔へ至る120秒エモーショナル叙事詩（DR 19.3dB）。"
+          },
+          {
+            "video_id": "szmzlH_AaFU",
+            "title": "Wear Your Best Life",
+            "url": "https://www.youtube.com/watch?v=szmzlH_AaFU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 61.3,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:16）",
+            "db_pitch_excerpt": "都市→新生命→躍動（55%ピーク94.7）→夜の休息→山頂からの肯定へ、機能訴求を人生の感情曲線に溶かし込んだ傑作。"
+          }
+        ]
+      },
+      {
+        "id": "HK-069",
+        "name": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型",
+        "english_name": "Macro Tactile Sensory Trigger into Brand World (1)",
+        "tagline": "触覚と聴覚を同時に撫でるマクロ物質質感から始め、引きで全体像を明かす",
+        "summary": "CGっぽいツルツルした全景ではなく、紙の繊維・真鍮計器の刻印・ピアノハンマーのフェルト・雨粒の表面張力など『指先で触れられそうな極接写＋生フォーリー音』で0〜2秒を掴み、そこから一気に空間を引き開く高品位ブランドフック。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "AI生成動画が最も苦手とするのが『一貫した微細物質感と生フォーリー音の同期』。これを冒頭1秒で提示すると、脳が瞬時に『本物のクラフト作品だ』と格付けし、ブランドへの好意と購買意欲が跳ね上がる。",
+        "premise_formula": "[極接写の物質テクスチャ＋同期ミクロ接触音] → [カメラ引きによる全体造形開示] → [ブランド余韻着地]",
+        "opening_0_2s_rule": "画面の70%を単一素材の極接写ディテールと斜光リムライトで埋め、微細な接触SEを±1f以内で同期させてから2秒目に引き始める。",
+        "curiosity_gap_question": "この美しい質感のパーツは、全体としてどんなプロダクト／世界の姿をしているのか？",
+        "shareable_oneliner_pattern": "「冒頭1秒の質感と音だけで職人のこだわりが伝わってくる…」",
+        "anti_ai_cliche_guard": "プラスチックのような均一スペキュラーや過剰なデジタルシャープネスを避け、16bpcの柔らかなハイライトロールオフ（<=88 IRE）を守る。",
+        "recommended_structure_ids": [
+          "ST-001",
+          "ST-071",
+          "ST-085"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "品質や審美眼を重視する購買層・ブランドファン層",
+          "target_emotion": "所有欲をくすぐる物質的快感と信頼",
+          "emotion_before_after": "広告警戒モード → 質感への惚れ込みから『実物を見たい・欲しい』へ転換",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "商品詳細遷移・指名購買検討",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後に商品詳細遷移・指名購買検討を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.6,
+          "macro_closeup_intro": true,
+          "highlight_rolloff_max_ire": 88.0,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "228399930",
+            "title": "HONDA 'Dream Makers'",
+            "url": "https://vimeo.com/228399930",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 90.01,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-00:11）",
+            "db_pitch_excerpt": "紙面コンテ⇔実写列車・モキャップ・砂漠・巨大ロボを往復し、最後IDパス逆分解から白ホリHONDAロゴへ帰還（DR 15.5dB）。"
+          },
+          {
+            "video_id": "O1DQObWYYLQ",
+            "title": "Arts Council Tokyo Promotional Animation",
+            "url": "https://www.youtube.com/watch?v=O1DQObWYYLQ",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 80.02,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-00:44）",
+            "db_pitch_excerpt": "カット0の完全連続変態。単体迷路キューブ→地下錯視ディップ（45%: 52.8）→広場解放＆紙吹雪（75%: 95.1）→キューブ開封ロゴ。"
+          },
+          {
+            "video_id": "809887526",
+            "title": "Asana — Forward.",
+            "url": "https://vimeo.com/809887526",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 48.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-00:12）",
+            "db_pitch_excerpt": "『楕円・円』モチーフ1つを暗黒球体→赤ドット軌道→実写小窓→『FORWARD』のO文字ロゴへ貫通回収（DR 23.5dB）。"
+          }
+        ]
+      },
+      {
+        "id": "HK-070",
+        "name": "日常の『言えなかった1行本音』静寂タイポ共感フック型",
+        "english_name": "Unsaid Everyday Confession on Quiet Twilight Stage (1)",
+        "tagline": "誰もが心の中で思っていた小さな本音1行を、夕暮れの余白に静かに置く",
+        "summary": "派手なエフェクトで煽るのではなく、帰り道の歩道橋や屋上・夜のデスクなど『1人の時間』の情景に、誰もが抱えながら言葉にできなかった短い独白1行（16文字以内）を端正な明朝/ゴシックでそっと置き、深い共感シェアを呼び起こす。【主戦場：X/SNS 15-30秒MV・リール】",
+        "core_mechanism": "SNSで最も強い『友達へのDM共有・共感リポスト』を生むのは大げさな感動話ではなく、『これ今の自分のことだ』と刺さる具体的で静かな情景と言葉の組み合わせである。",
+        "premise_formula": "[具体的な時間帯・場所の空気感（夕暮れ/深夜）] × [16文字以内の飾らない本音] → [サビでの視界開放と肯定]",
+        "opening_0_2s_rule": "余白65%以上の情景カット上で、風揺れまたは環境光の変化とともに0.4秒から1行コピーを静かに立ち上げる（過剰バウンス禁止）。",
+        "curiosity_gap_question": "この静かな独白の主人公は、30秒後にどんな気持ちの出口へ辿り着くのか？",
+        "shareable_oneliner_pattern": "「夜中にこれ流れてきてちょっと泣きそうになった。今の自分に刺さりすぎる」",
+        "anti_ai_cliche_guard": "『夢に向かって輝き続けよう』のようなAI特有の空虚なポジティブポエムを厳禁とし、具体的な時間帯・温度・手触りの語彙だけを使う。",
+        "recommended_structure_ids": [
+          "ST-066",
+          "ST-073",
+          "ST-088"
+        ],
+        "best_for": {
+          "media_formats": [
+            "X/SNS 15-30秒MV・リール",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "仕事や創作・日常の節目にいる20〜40代SNS層・音楽/MVリスナー層",
+          "target_emotion": "静かな共鳴と心の解放感",
+          "emotion_before_after": "孤独なタイムライン閲覧 → 『自分の気持ちを代弁してくれた』と共感シェア",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感リポスト・友人DM共有",
+          "desired_action_detail": "X/SNS 15-30秒MV・リールにおいて視聴完了直後に共感リポスト・友人DM共有を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "min_breather_whitespace_pct": 65,
+          "max_hook_chars": 16,
+          "ban_rubber_bounce": true,
+          "format_focus": "X/SNS 15-30秒MV・リール"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "319379249",
+            "title": "WRC 2018",
+            "url": "https://vimeo.com/319379249",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 30.04,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-00:17）",
+            "db_pitch_excerpt": "30秒で一定の疾走カメラ推進を保ったまま昼の森→夜→雪山を連続バイオーム横断し消失点からロゴ形成。"
+          },
+          {
+            "video_id": "339632543",
+            "title": "Microsoft SharePoint | Product Film",
+            "url": "https://vimeo.com/339632543",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 60.01,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-00:20）",
+            "db_pitch_excerpt": "UIタイルの触覚挙動→夕焼けパステル地平線で中盤解放→ラスト10秒でダークモード反転＆Microsoft終幕（DR 15.2dB・抜き25.8%）。"
+          },
+          {
+            "video_id": "161443020",
+            "title": "Nike ~ Air Max Day '16 ~ Mark Parker",
+            "url": "https://vimeo.com/161443020",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 43.58,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:03-00:25）",
+            "db_pitch_excerpt": "布皺・ローラー・ソール分解・リング軌道をフォーリー同期でリレーし、3足行進から製品確定カットへ導くプロダクト造形美。"
+          }
+        ]
+      },
+      {
+        "id": "HK-071",
+        "name": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型（15秒Web CM高速獲得仕様）",
+        "english_name": "0.4s Precision Instrument Lock into Real Landscape (2)",
+        "tagline": "精密な製図計器の初動と、温度ある現実/アニメ風景を0.4秒で噛み合わせる",
+        "summary": "冒頭12フレーム以内にスイス製図計器やタイムコード針の鋭い機械的初動を見せた直後、夕暮れ屋上や実写街角など空気温度のある風景レイヤーを背後に立ち上げ、『冷たい精度 × 温かい情景』の対比でAIデモ臭を消して指を止めさせる。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "純粋なUIデモは冷たくスルーされ、ただの風景フェードインは眠くて離脱される。0.4秒以内に『測定針がロックする機械的快感』と『風で髪が揺れる生活空気感』を同一画面内で衝突させると、知的好奇心と情緒移入が同時に発火する。",
+        "premise_formula": "[0.4秒の精密計器初動・数値ロック] × [温度ある多層風景の同居] → [サビでの計器全開放と空間ドリー解放]",
+        "opening_0_2s_rule": "フェードイン0フレーム。f0から背景情景を提示しつつ、f1〜f12でバーミリオン指針またはルーラー目盛りを非対称イーズ（IN 12 / OUT 92）でロックオンさせる。",
+        "curiosity_gap_question": "この精密な位相カウントが100%（またはドロップ時刻）に達した瞬間、風景はどう変わるのか？",
+        "shareable_oneliner_pattern": "「製図計器と夕暮れアニメ空気感の噛み合わせが気持ち良すぎて何回もループした」",
+        "anti_ai_cliche_guard": "意味不明なSFサイバーHUD文字や緑色マトリックス文字列を散らさない。等幅の実測数値（BPM・秒数・PHASE番号）1〜2項目と1px構造線のみに絞る。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-067",
+          "ST-072"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "映像・デザイン・ボカロMV感度の高いSNS視聴層およびクリエイター層",
+          "target_emotion": "精密快感とノスタルジーの同時発火",
+          "emotion_before_after": "流し見モード → 『設計が美しすぎる、あとでコマ送りで見よう』と即保存",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "資料ブクマ・制作リファレンス保存",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後に資料ブクマ・制作リファレンス保存を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.4,
+          "mute_legible_0_2s": true,
+          "ban_fade_in_black": true,
+          "max_hud_metrics": 2,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "161443461",
+            "title": "Nike ~ Air Max Day '16 ~ Hiroshi Fujiwara",
+            "url": "https://vimeo.com/161443461",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 41.39,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:05-00:25）",
+            "db_pitch_excerpt": "プーリー・糸通し・12足グリッド選別・ジッパーの物理フォーリー連鎖＋55%音響ディップ（49.6）からの3足浮遊スライド着地。"
+          },
+          {
+            "video_id": "388669348",
+            "title": "WASO - instagram CG movie reel",
+            "url": "https://vimeo.com/388669348",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 72.7,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:06-00:45）",
+            "db_pitch_excerpt": "原料・ジェル・弾性クリームの触覚リレーを-21.1dBの品格ある音圧で繋ぎ、全ラインナップ回転カルーセルへ統合。"
+          },
+          {
+            "video_id": "212214574",
+            "title": "Nike ~ Air Max Day ‘17 ~ Remix",
+            "url": "https://vimeo.com/212214574",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 30.25,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-00:17）",
+            "db_pitch_excerpt": "30秒・25.8 cuts/10s（冒頭10%で43 cuts/10s）の超高速音ハメ。00:17モノクロ反転と75%瞬間ディップ（4.5）で飽和を完全回避。"
+          }
+        ]
+      },
+      {
+        "id": "HK-072",
+        "name": "Before/After 0秒並列スプリット即提示・逆算種明かし型（15秒Web CM高速獲得仕様）",
+        "english_name": "Zero-Second Split Before/After Reverse Dissection (2)",
+        "tagline": "結果を隠さず0秒目に素人版とプロ完成版を左右並列で見せ、差分の理由で最後まで引っ張る",
+        "summary": "もったいぶった前置きを全廃し、1フレーム目から左に『よくある60点AI出力』・右に『プロ基準v2完成形』を同一構図で並列提示。『たった3箇所の数値差だけでここまで変わる』という再現可能性でブックマーク保存を爆発させる。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "SNS視聴者は結論を焦らされると2秒で離脱する。逆に0秒目で圧倒的な視覚差（Before/After）を突きつけると、『何が違うのか？自分にも再現できるのか？』という具体的学習欲求へ即座に切り替わる。",
+        "premise_formula": "[0秒目の同一条件Before/After並列] → [差を生む3つの数値ルール解剖] → [統合フル再生カタルシス]",
+        "opening_0_2s_rule": "0.0秒から左右（または上下）50:50スプリットでBeforeとAfterを同時再生し、0.6秒以内に差分箇所へ1点だけバーミリオン矢印または枠を点灯させる。",
+        "curiosity_gap_question": "一見そっくりな素材なのに、なぜ右側だけ圧倒的にプロっぽく見えるのか？その具体的な3つの数値は何か？",
+        "shareable_oneliner_pattern": "「これ保存必須。素人っぽさの正体が感覚じゃなくて具体的なフレーム数で全部言語化されてる」",
+        "anti_ai_cliche_guard": "Before側をわざと汚く歪ませる不誠実な比較を禁止。同一素材・同一フォントでイージングや余白・スクリム数値だけを変えた誠実な比較にする。",
+        "recommended_structure_ids": [
+          "ST-014",
+          "ST-068",
+          "ST-075"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "動画編集・UIデザイン・DTM・イラストの品質壁に悩む実務者＆発注者層",
+          "target_emotion": "霧が晴れる納得感と即試したい衝動",
+          "emotion_before_after": "言語化できないモヤモヤ → 『ここを直せばよかったのか！』という確信と即ブクマ",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "永久保存・チーム共有ブクマ",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後に永久保存・チーム共有ブクマを自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.2,
+          "split_ab_intro": true,
+          "strict_ab_geometry_match": true,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "_EiCs7L17n8",
+            "title": "『呪術廻戦』8・9巻同時発売記念スペシャルPV",
+            "url": "https://www.youtube.com/watch?v=_EiCs7L17n8",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 34.97,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:18）",
+            "db_pitch_excerpt": "35秒・25.4 cuts/10s。冒頭の狂気フックから00:18のまばゆい蒼空転調（明暗反転）を経て書影着地までノンストップ。"
+          },
+          {
+            "video_id": "1023890656",
+            "title": "UNIQLO KOREA OOH",
+            "url": "https://vimeo.com/1023890656",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 30.04,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:18）",
+            "db_pitch_excerpt": "OOH 30秒。グリッド高速スクロール→35%の無音抜き（0.0）→巨大タイポ衝突→ラスト2.5秒の純白ミニマル急ブレーキ着地。"
+          },
+          {
+            "video_id": "100398412",
+            "title": "Clash Dance (SPACE SHOWER TV STATION ID 2014)",
+            "url": "https://vimeo.com/100398412",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 15.06,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:06）",
+            "db_pitch_excerpt": "15秒極短尺。1.5〜2.5秒周期の鋭い幾何学光面＆男女マッチカット音ハメで飽きさせず胸元ロゴへ着地。"
+          }
+        ]
+      },
+      {
+        "id": "HK-073",
+        "name": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型（15秒Web CM高速獲得仕様）",
+        "english_name": "Silent Vacuum Frame into Delayed Drop Detonation (2)",
+        "tagline": "いきなり大音量で始めず、0.8秒の『吸い込み静寂』を作ってから最初のビートを叩き込む",
+        "summary": "冒頭0.0〜0.8秒をあえて環境空気音（-48dBFS）と極小の予備動作（髪の浮き上がり・針の逆回転タメ）だけに絞り、0.8秒目で最初の重低音キックと大見出しタイポを1フレーム誤差ゼロで直撃させる高維持率MV/CMフック。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "タイムライン上の他動画が0秒目から騒がしく鳴る中、0.8秒の計算された『予備動作タメ（Anticipation）』が入ると視聴者の注意が画面中央へ吸い寄せられ、直後の1撃目の体感音圧が2倍以上に増幅される。",
+        "premise_formula": "[0.8秒の逆方向タメ予備動作＋空気層] → [f24ジャストの打点爆発＋タイポ出現] → [高速ビート推進]",
+        "opening_0_2s_rule": "0.0〜0.8sで主役またはカメラをわずかに引き（スケール100→96%）、0.80s（24f）でスケール127%ポップイン＋SE/Kickを±0f同期発火させる。",
+        "curiosity_gap_question": "この吸い込まれるような初撃の先に、どんなサビの景色が待っているのか？",
+        "shareable_oneliner_pattern": "「開始0.8秒のタメからの1発目の音ハメ気持ち良すぎて鳥肌立った」",
+        "anti_ai_cliche_guard": "0.8秒のタメを『ただの黒画面無音（-300dBFS）』にしないこと。必ず視覚の予備動作と-48dBFSの空間空気音を維持する。",
+        "recommended_structure_ids": [
+          "ST-004",
+          "ST-069",
+          "ST-078"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "MV・アニメOP・モーションリールを好む視聴層",
+          "target_emotion": "身体が跳ねるグルーヴ快感と高揚",
+          "emotion_before_after": "受動的なスクロール → 1発目の打点で心拍が同期し最後まで離脱不能になる",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "音ハメ快感の引用RT拡散",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後に音ハメ快感の引用RT拡散を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.85,
+          "anticipation_pre_roll_frames": 24,
+          "max_sync_error_frames": 1.0,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "410925928",
+            "title": "Studio-Kleiner-STORYTEL-OpenYourEars",
+            "url": "https://vimeo.com/410925928",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 15.02,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:03）",
+            "db_pitch_excerpt": "15秒・平均-26.2dBの意図的静寂戦略。スイッチ点灯→耳からのインク流入→色彩充満で『Open Your Ears』を五感体験化。"
+          },
+          {
+            "video_id": "216502310",
+            "title": "Nike Air Max 2017 ~ Vapor",
+            "url": "https://vimeo.com/216502310",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 29.8,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:10）",
+            "db_pitch_excerpt": "カット0の30秒2周ループ構成。パステル浮遊都市→45%ディップ（17.7）→水飛沫ポータルからVaporMax顕現→再び都市へ回帰。"
+          },
+          {
+            "video_id": "435965238",
+            "title": "FENDI SS20 Strap You  -  Dir.Cut",
+            "url": "https://vimeo.com/435965238",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 85.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 18.05,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:08）",
+            "db_pitch_excerpt": "18秒・DR 34.8dB・抜き45.8%。コーラル海面の太陽から始まりアイソメ建築の跳躍を経て再び太陽へ戻る優雅なループ。"
+          }
+        ]
+      },
+      {
+        "id": "HK-074",
+        "name": "『常識否定11文字コピー』＋即座の物理実演証拠フック型（15秒Web CM高速獲得仕様）",
+        "english_name": "11-Char Myth-Breaker Copy Backed by Instant Physical Proof (2)",
+        "tagline": "定説を覆す短い断言コピーと、その証拠となる実物挙動を1.5秒以内に同時提示する",
+        "summary": "抽象的な問題提起（『こんなお悩みありませんか？』）を禁止し、冒頭1.5秒で業界の思い込みを覆す11文字以内の断言コピーと、それを裏付ける実測波形・実物比較映像を同じフレーム内に突きつけて議論と購買検討を喚起する。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "言葉だけの挑発は釣り広告として嫌悪されるが、断言と同じ画面に『動かぬ実物証拠（実測メーター・比較挙動）』が映っていると、専門家の誠実な知見として強い信頼とリプライ議論を生む。",
+        "premise_formula": "[11文字以内の定説破壊コピー] ＋ [同一画面内の実測・実物証拠] → [3ステップの論理回収とオファー]",
+        "opening_0_2s_rule": "0.3秒以内に固定トラックマット7fスライドで11文字以内の主コピーを着地させ、背後または隣で証拠映像を同時に動かす。",
+        "curiosity_gap_question": "なぜ今まで常識だと思っていたやり方が間違いで、代替案はどう機能するのか？",
+        "shareable_oneliner_pattern": "「ずっと〇〇だと思い込んでたけど、この実測比較見たら一発で納得した…」",
+        "anti_ai_cliche_guard": "『衝撃の事実！』『誰も教えてくれない』といった情報商材臭い煽り枕詞を禁止し、具体的な対象名と数値で断言する。",
+        "recommended_structure_ids": [
+          "ST-018",
+          "ST-070",
+          "ST-082"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "専門スキルやプロダクト選定に関心の高い実務層・意思決定者層",
+          "target_emotion": "知的刺激と誰かに語りたくなる発見感",
+          "emotion_before_after": "既知感によるスルー → 『これは議論になるぞ』と自分の経験を添えて引用共有",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプライ議論・引用見解表明",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後にリプライ議論・引用見解表明を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "max_hook_chars": 11,
+          "ban_clickbait_preambles": true,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "203363273",
+            "title": "MailChimp // Introducing Facebook Ads",
+            "url": "https://vimeo.com/203363273",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 66.05,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:16）",
+            "db_pitch_excerpt": "ミント→ピンク→イエローの色章とレジ・カルーセル・ジェンガの物理比喩で、66秒のサービス解説を紙芝居にせず快活に統合。"
+          },
+          {
+            "video_id": "136094891",
+            "title": "ITV2 ~ Twosomes",
+            "url": "https://vimeo.com/136094891",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 85.12,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:31）",
+            "db_pitch_excerpt": "8つの対比オブジェクト章を『静寂→一点破裂』の統一音響ルールで数珠繋ぎするアンソロジーの傑作（DR 15.1dB）。"
+          },
+          {
+            "video_id": "26473392",
+            "title": "MUSIC SAVES TOMORROW (SPACE SHOWER TV STATION ID 2011)",
+            "url": "https://vimeo.com/26473392",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 60.23,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:20）",
+            "db_pitch_excerpt": "音叉1音から始まり『音の波紋で日常が歪む』単一ルールで7断片を繋ぎ、公園余韻とヘッドホンで美しく回収。"
+          }
+        ]
+      },
+      {
+        "id": "HK-075",
+        "name": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型（15秒Web CM高速獲得仕様）",
+        "english_name": "Macro Tactile Sensory Trigger into Brand World (2)",
+        "tagline": "触覚と聴覚を同時に撫でるマクロ物質質感から始め、引きで全体像を明かす",
+        "summary": "CGっぽいツルツルした全景ではなく、紙の繊維・真鍮計器の刻印・ピアノハンマーのフェルト・雨粒の表面張力など『指先で触れられそうな極接写＋生フォーリー音』で0〜2秒を掴み、そこから一気に空間を引き開く高品位ブランドフック。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "AI生成動画が最も苦手とするのが『一貫した微細物質感と生フォーリー音の同期』。これを冒頭1秒で提示すると、脳が瞬時に『本物のクラフト作品だ』と格付けし、ブランドへの好意と購買意欲が跳ね上がる。",
+        "premise_formula": "[極接写の物質テクスチャ＋同期ミクロ接触音] → [カメラ引きによる全体造形開示] → [ブランド余韻着地]",
+        "opening_0_2s_rule": "画面の70%を単一素材の極接写ディテールと斜光リムライトで埋め、微細な接触SEを±1f以内で同期させてから2秒目に引き始める。",
+        "curiosity_gap_question": "この美しい質感のパーツは、全体としてどんなプロダクト／世界の姿をしているのか？",
+        "shareable_oneliner_pattern": "「冒頭1秒の質感と音だけで職人のこだわりが伝わってくる…」",
+        "anti_ai_cliche_guard": "プラスチックのような均一スペキュラーや過剰なデジタルシャープネスを避け、16bpcの柔らかなハイライトロールオフ（<=88 IRE）を守る。",
+        "recommended_structure_ids": [
+          "ST-001",
+          "ST-071",
+          "ST-085"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "品質や審美眼を重視する購買層・ブランドファン層",
+          "target_emotion": "所有欲をくすぐる物質的快感と信頼",
+          "emotion_before_after": "広告警戒モード → 質感への惚れ込みから『実物を見たい・欲しい』へ転換",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "商品詳細遷移・指名購買検討",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後に商品詳細遷移・指名購買検討を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.6,
+          "macro_closeup_intro": true,
+          "highlight_rolloff_max_ire": 88.0,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "0S43IwBF0uM",
+            "title": "The Chemical Brothers - Star Guitar",
+            "url": "https://www.youtube.com/watch?v=0S43IwBF0uM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S+",
+            "calibrated_score": 97.0,
+            "overall_rating": "S+",
+            "technique_rating": "A+",
+            "duration_sec": 238.56,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-01:19）",
+            "db_pitch_excerpt": "車窓固定視点1つで全楽器の拍を風景出現へフレーム同期させ、草原から大都市操車場へと音楽的旅を積み上げる金字塔。"
+          },
+          {
+            "video_id": "4JkIs37a2JE",
+            "title": "Jamiroquai - Virtual Insanity (Official Video)",
+            "url": "https://www.youtube.com/watch?v=4JkIs37a2JE",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S+",
+            "calibrated_score": 97.0,
+            "overall_rating": "S+",
+            "technique_rating": "A+",
+            "duration_sec": 234.68,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-00:55）",
+            "db_pitch_excerpt": "白い動く部屋という単一制約の中で『驚異→狭い廊下の閉塞→カラス＆複数ソファ→血の侵食』の4段階変容を完遂。"
+          },
+          {
+            "video_id": "QvW61K2s0tA",
+            "title": "OK Go – The One Moment – Official Video",
+            "url": "https://www.youtube.com/watch?v=QvW61K2s0tA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 95.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 252.35,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-02:15）",
+            "db_pitch_excerpt": "実時間4.2秒の閃光提示→超スロー分解でラストサビに巨大絵具間欠泉を同期→全体像回収の三段構え。"
+          }
+        ]
+      },
+      {
+        "id": "HK-076",
+        "name": "日常の『言えなかった1行本音』静寂タイポ共感フック型（15秒Web CM高速獲得仕様）",
+        "english_name": "Unsaid Everyday Confession on Quiet Twilight Stage (2)",
+        "tagline": "誰もが心の中で思っていた小さな本音1行を、夕暮れの余白に静かに置く",
+        "summary": "派手なエフェクトで煽るのではなく、帰り道の歩道橋や屋上・夜のデスクなど『1人の時間』の情景に、誰もが抱えながら言葉にできなかった短い独白1行（16文字以内）を端正な明朝/ゴシックでそっと置き、深い共感シェアを呼び起こす。【主戦場：15秒Web CM・LPヒーロー】",
+        "core_mechanism": "SNSで最も強い『友達へのDM共有・共感リポスト』を生むのは大げさな感動話ではなく、『これ今の自分のことだ』と刺さる具体的で静かな情景と言葉の組み合わせである。",
+        "premise_formula": "[具体的な時間帯・場所の空気感（夕暮れ/深夜）] × [16文字以内の飾らない本音] → [サビでの視界開放と肯定]",
+        "opening_0_2s_rule": "余白65%以上の情景カット上で、風揺れまたは環境光の変化とともに0.4秒から1行コピーを静かに立ち上げる（過剰バウンス禁止）。",
+        "curiosity_gap_question": "この静かな独白の主人公は、30秒後にどんな気持ちの出口へ辿り着くのか？",
+        "shareable_oneliner_pattern": "「夜中にこれ流れてきてちょっと泣きそうになった。今の自分に刺さりすぎる」",
+        "anti_ai_cliche_guard": "『夢に向かって輝き続けよう』のようなAI特有の空虚なポジティブポエムを厳禁とし、具体的な時間帯・温度・手触りの語彙だけを使う。",
+        "recommended_structure_ids": [
+          "ST-066",
+          "ST-073",
+          "ST-088"
+        ],
+        "best_for": {
+          "media_formats": [
+            "15秒Web CM・LPヒーロー",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "仕事や創作・日常の節目にいる20〜40代SNS層・音楽/MVリスナー層",
+          "target_emotion": "静かな共鳴と心の解放感",
+          "emotion_before_after": "孤独なタイムライン閲覧 → 『自分の気持ちを代弁してくれた』と共感シェア",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感リポスト・友人DM共有",
+          "desired_action_detail": "15秒Web CM・LPヒーローにおいて視聴完了直後に共感リポスト・友人DM共有を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "min_breather_whitespace_pct": 65,
+          "max_hook_chars": 16,
+          "ban_rubber_bounce": true,
+          "format_focus": "15秒Web CM・LPヒーロー"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "u1ZB_rGFyeU",
+            "title": "OK Go - I Won't Let You Down - Official Video",
+            "url": "https://www.youtube.com/watch?v=u1ZB_rGFyeU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 95.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 320.92,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-01:13）",
+            "db_pitch_excerpt": "4人の白スタジオ→屋外30人→数千人の傘ドット絵→雲海突破と7段階以上のエスカレーションで5分超を無カット牽引。"
+          },
+          {
+            "video_id": "MOEULOSVNK4",
+            "title": "MV  モーショングラフィックス   OK Go - A Stone Only Rolls Downhill (Official Video)",
+            "url": "https://www.youtube.com/watch?v=MOEULOSVNK4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 236.52,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-01:29）",
+            "db_pitch_excerpt": "スマホ1台→4→12→再帰入れ子→64台大宇宙→再び1台の手の中へ戻る数学的インフレ＆円環回収の完成形。"
+          },
+          {
+            "video_id": "ZRtdQ81jPUQ",
+            "title": "YOASOBI「アイドル」 Official Music Video",
+            "url": "https://www.youtube.com/watch?v=ZRtdQ81jPUQ",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 225.77,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-00:58）",
+            "db_pitch_excerpt": "1番の極彩色アイドル→2番赤黒ホラー嫉妬反転→Cメロ包帯ハートの痛み→大サビ満開ステージ解放→双子継承の完璧な感情曲線。"
+          }
+        ]
+      },
+      {
+        "id": "HK-077",
+        "name": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型（60秒ブランドストーリー展開）",
+        "english_name": "0.4s Precision Instrument Lock into Real Landscape (3)",
+        "tagline": "精密な製図計器の初動と、温度ある現実/アニメ風景を0.4秒で噛み合わせる",
+        "summary": "冒頭12フレーム以内にスイス製図計器やタイムコード針の鋭い機械的初動を見せた直後、夕暮れ屋上や実写街角など空気温度のある風景レイヤーを背後に立ち上げ、『冷たい精度 × 温かい情景』の対比でAIデモ臭を消して指を止めさせる。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "純粋なUIデモは冷たくスルーされ、ただの風景フェードインは眠くて離脱される。0.4秒以内に『測定針がロックする機械的快感』と『風で髪が揺れる生活空気感』を同一画面内で衝突させると、知的好奇心と情緒移入が同時に発火する。",
+        "premise_formula": "[0.4秒の精密計器初動・数値ロック] × [温度ある多層風景の同居] → [サビでの計器全開放と空間ドリー解放]",
+        "opening_0_2s_rule": "フェードイン0フレーム。f0から背景情景を提示しつつ、f1〜f12でバーミリオン指針またはルーラー目盛りを非対称イーズ（IN 12 / OUT 92）でロックオンさせる。",
+        "curiosity_gap_question": "この精密な位相カウントが100%（またはドロップ時刻）に達した瞬間、風景はどう変わるのか？",
+        "shareable_oneliner_pattern": "「製図計器と夕暮れアニメ空気感の噛み合わせが気持ち良すぎて何回もループした」",
+        "anti_ai_cliche_guard": "意味不明なSFサイバーHUD文字や緑色マトリックス文字列を散らさない。等幅の実測数値（BPM・秒数・PHASE番号）1〜2項目と1px構造線のみに絞る。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-067",
+          "ST-072"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "映像・デザイン・ボカロMV感度の高いSNS視聴層およびクリエイター層",
+          "target_emotion": "精密快感とノスタルジーの同時発火",
+          "emotion_before_after": "流し見モード → 『設計が美しすぎる、あとでコマ送りで見よう』と即保存",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "資料ブクマ・制作リファレンス保存",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後に資料ブクマ・制作リファレンス保存を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.4,
+          "mute_legible_0_2s": true,
+          "ban_fade_in_black": true,
+          "max_hud_metrics": 2,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "8ZP5eqm4JqM",
+            "title": "ビビデバ / 星街すいせい",
+            "url": "https://www.youtube.com/watch?v=8ZP5eqm4JqM",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 171.27,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-01:22）",
+            "db_pitch_excerpt": "虚構の撮影スタジオ→中盤ボイコット反抗→180度反転早着替え→東京夜景解放ダンス→青いガラスの靴余韻の3幕構成。"
+          },
+          {
+            "video_id": "L02aPFAhTCk",
+            "title": "「Fate/Grand Order」Memorial Movie 2023",
+            "url": "https://youtu.be/L02aPFAhTCk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 235.94,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-01:36）",
+            "db_pitch_excerpt": "遺物序章→戦火→中盤の王の孤独と祈り（落ちサビ抜き）→金色騎士団総力決戦→雪山望む白廊下の静かな帰還。"
+          },
+          {
+            "video_id": "It-5v1kgaak",
+            "title": "初音ミク　が　オリジナル曲を歌ってくれたよ「1996」",
+            "url": "https://www.youtube.com/watch?v=It-5v1kgaak",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 253.14,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（01:04-02:08）",
+            "db_pitch_excerpt": "4点の紙小道具リレー＋中盤『電池切れで消えた』喪失のどん底→大人になっての上京＆再会→新旧世代共演カタルシス。"
+          }
+        ]
+      },
+      {
+        "id": "HK-078",
+        "name": "Before/After 0秒並列スプリット即提示・逆算種明かし型（60秒ブランドストーリー展開）",
+        "english_name": "Zero-Second Split Before/After Reverse Dissection (3)",
+        "tagline": "結果を隠さず0秒目に素人版とプロ完成版を左右並列で見せ、差分の理由で最後まで引っ張る",
+        "summary": "もったいぶった前置きを全廃し、1フレーム目から左に『よくある60点AI出力』・右に『プロ基準v2完成形』を同一構図で並列提示。『たった3箇所の数値差だけでここまで変わる』という再現可能性でブックマーク保存を爆発させる。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "SNS視聴者は結論を焦らされると2秒で離脱する。逆に0秒目で圧倒的な視覚差（Before/After）を突きつけると、『何が違うのか？自分にも再現できるのか？』という具体的学習欲求へ即座に切り替わる。",
+        "premise_formula": "[0秒目の同一条件Before/After並列] → [差を生む3つの数値ルール解剖] → [統合フル再生カタルシス]",
+        "opening_0_2s_rule": "0.0秒から左右（または上下）50:50スプリットでBeforeとAfterを同時再生し、0.6秒以内に差分箇所へ1点だけバーミリオン矢印または枠を点灯させる。",
+        "curiosity_gap_question": "一見そっくりな素材なのに、なぜ右側だけ圧倒的にプロっぽく見えるのか？その具体的な3つの数値は何か？",
+        "shareable_oneliner_pattern": "「これ保存必須。素人っぽさの正体が感覚じゃなくて具体的なフレーム数で全部言語化されてる」",
+        "anti_ai_cliche_guard": "Before側をわざと汚く歪ませる不誠実な比較を禁止。同一素材・同一フォントでイージングや余白・スクリム数値だけを変えた誠実な比較にする。",
+        "recommended_structure_ids": [
+          "ST-014",
+          "ST-068",
+          "ST-075"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "動画編集・UIデザイン・DTM・イラストの品質壁に悩む実務者＆発注者層",
+          "target_emotion": "霧が晴れる納得感と即試したい衝動",
+          "emotion_before_after": "言語化できないモヤモヤ → 『ここを直せばよかったのか！』という確信と即ブクマ",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "永久保存・チーム共有ブクマ",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後に永久保存・チーム共有ブクマを自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.2,
+          "split_ab_intro": true,
+          "strict_ab_geometry_match": true,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "03iKTXFKFFU",
+            "title": "KizunaAI『かもね』Official Music Video",
+            "url": "https://www.youtube.com/watch?v=03iKTXFKFFU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 237.56,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-02:00）",
+            "db_pitch_excerpt": "暗室の眠り→物質界探索→鏡の自己統合→夜明けの東京→OSウィンドウへ収まる原点回帰の4段階エモーショナル旅路。"
+          },
+          {
+            "video_id": "Nw_XzGZ35As",
+            "title": "TVアニメ「ダンダダン」オープニング映像｜Creepy Nuts「オトノケ」",
+            "url": "https://www.youtube.com/watch?v=Nw_XzGZ35As",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 95.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 90.02,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:34）",
+            "db_pitch_excerpt": "90秒・14.4 cuts/10s。怪奇ネオン掴み→34〜45sリアル心霊風景（現実着地）→中毒ダンス→68〜90s墨絵疾走＆背中合わせ締めの黄金比。"
+          },
+          {
+            "video_id": "Xr032EhUDPw",
+            "title": "TVアニメ『呪術廻戦』第3期「死滅回游 前編」ノンクレジットOPムービー／OPテーマ：King Gnu「AIZO」｜毎週木曜深夜0時26分（24時26分）～MBS/TBS系28局にて放送中!!",
+            "url": "https://www.youtube.com/watch?v=Xr032EhUDPw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 90.14,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:34）",
+            "db_pitch_excerpt": "90秒・12.1 cuts/10s。冒頭35秒を丸ごと重厚イントロに使い黄金ロゴで二幕分割、終盤15秒で0.5秒連射モンタージュへ雪崩れ込む。"
+          }
+        ]
+      },
+      {
+        "id": "HK-079",
+        "name": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型（60秒ブランドストーリー展開）",
+        "english_name": "Silent Vacuum Frame into Delayed Drop Detonation (3)",
+        "tagline": "いきなり大音量で始めず、0.8秒の『吸い込み静寂』を作ってから最初のビートを叩き込む",
+        "summary": "冒頭0.0〜0.8秒をあえて環境空気音（-48dBFS）と極小の予備動作（髪の浮き上がり・針の逆回転タメ）だけに絞り、0.8秒目で最初の重低音キックと大見出しタイポを1フレーム誤差ゼロで直撃させる高維持率MV/CMフック。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "タイムライン上の他動画が0秒目から騒がしく鳴る中、0.8秒の計算された『予備動作タメ（Anticipation）』が入ると視聴者の注意が画面中央へ吸い寄せられ、直後の1撃目の体感音圧が2倍以上に増幅される。",
+        "premise_formula": "[0.8秒の逆方向タメ予備動作＋空気層] → [f24ジャストの打点爆発＋タイポ出現] → [高速ビート推進]",
+        "opening_0_2s_rule": "0.0〜0.8sで主役またはカメラをわずかに引き（スケール100→96%）、0.80s（24f）でスケール127%ポップイン＋SE/Kickを±0f同期発火させる。",
+        "curiosity_gap_question": "この吸い込まれるような初撃の先に、どんなサビの景色が待っているのか？",
+        "shareable_oneliner_pattern": "「開始0.8秒のタメからの1発目の音ハメ気持ち良すぎて鳥肌立った」",
+        "anti_ai_cliche_guard": "0.8秒のタメを『ただの黒画面無音（-300dBFS）』にしないこと。必ず視覚の予備動作と-48dBFSの空間空気音を維持する。",
+        "recommended_structure_ids": [
+          "ST-004",
+          "ST-069",
+          "ST-078"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "MV・アニメOP・モーションリールを好む視聴層",
+          "target_emotion": "身体が跳ねるグルーヴ快感と高揚",
+          "emotion_before_after": "受動的なスクロール → 1発目の打点で心拍が同期し最後まで離脱不能になる",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "音ハメ快感の引用RT拡散",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後に音ハメ快感の引用RT拡散を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.85,
+          "anticipation_pre_roll_frames": 24,
+          "max_sync_error_frames": 1.0,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "BW4H15rK6iI",
+            "title": "TVアニメ「ジョジョの奇妙な冒険」 OP映像",
+            "url": "https://youtu.be/BW4H15rK6iI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 92.02,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:46）",
+            "db_pitch_excerpt": "92秒・10.3 cuts/10s。歴代コマ逆行掴み→侵略→立体漫画コマ間奏→螺旋階段決戦ピーク→深海へ沈む石仮面余韻の5幕凝縮。"
+          },
+          {
+            "video_id": "403681934",
+            "title": "2020 Vision Get Wild Award | 放視大賞",
+            "url": "https://vimeo.com/403681934",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 73.54,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:24）",
+            "db_pitch_excerpt": "73.5秒・DR 20.3dB・抜き29.3%。3〜6秒周期の異種スタイル対決に00:27漆黒対峙＆00:49赤球スウェル溜めを効かせ液体決着。"
+          },
+          {
+            "video_id": "347144857",
+            "title": "Stranger Things 3 Main Title",
+            "url": "https://vimeo.com/347144857",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 53.38,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:26）",
+            "db_pitch_excerpt": "53.4秒・カット0のタイトル設計の極致。16分シンセアルペジオの脈動に同期し巨文字迷宮から00:39の数字『3』顕現へ一点収束。"
+          }
+        ]
+      },
+      {
+        "id": "HK-080",
+        "name": "『常識否定11文字コピー』＋即座の物理実演証拠フック型（60秒ブランドストーリー展開）",
+        "english_name": "11-Char Myth-Breaker Copy Backed by Instant Physical Proof (3)",
+        "tagline": "定説を覆す短い断言コピーと、その証拠となる実物挙動を1.5秒以内に同時提示する",
+        "summary": "抽象的な問題提起（『こんなお悩みありませんか？』）を禁止し、冒頭1.5秒で業界の思い込みを覆す11文字以内の断言コピーと、それを裏付ける実測波形・実物比較映像を同じフレーム内に突きつけて議論と購買検討を喚起する。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "言葉だけの挑発は釣り広告として嫌悪されるが、断言と同じ画面に『動かぬ実物証拠（実測メーター・比較挙動）』が映っていると、専門家の誠実な知見として強い信頼とリプライ議論を生む。",
+        "premise_formula": "[11文字以内の定説破壊コピー] ＋ [同一画面内の実測・実物証拠] → [3ステップの論理回収とオファー]",
+        "opening_0_2s_rule": "0.3秒以内に固定トラックマット7fスライドで11文字以内の主コピーを着地させ、背後または隣で証拠映像を同時に動かす。",
+        "curiosity_gap_question": "なぜ今まで常識だと思っていたやり方が間違いで、代替案はどう機能するのか？",
+        "shareable_oneliner_pattern": "「ずっと〇〇だと思い込んでたけど、この実測比較見たら一発で納得した…」",
+        "anti_ai_cliche_guard": "『衝撃の事実！』『誰も教えてくれない』といった情報商材臭い煽り枕詞を禁止し、具体的な対象名と数値で断言する。",
+        "recommended_structure_ids": [
+          "ST-018",
+          "ST-070",
+          "ST-082"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "専門スキルやプロダクト選定に関心の高い実務層・意思決定者層",
+          "target_emotion": "知的刺激と誰かに語りたくなる発見感",
+          "emotion_before_after": "既知感によるスルー → 『これは議論になるぞ』と自分の経験を添えて引用共有",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプライ議論・引用見解表明",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後にリプライ議論・引用見解表明を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "max_hook_chars": 11,
+          "ban_clickbait_preambles": true,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "SqayDnQ2wmw",
+            "title": "Aphex Twin - T69 Collapse",
+            "url": "https://www.youtube.com/watch?v=SqayDnQ2wmw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 95.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 318.76,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-01:19）",
+            "db_pitch_excerpt": "情報コード→街の記憶→フォトグラメトリ崩壊→ブラックホール暗転特異点→巨大ロゴ遺跡再生→宇宙幾何学昇華の6段階破壊と再生。"
+          },
+          {
+            "video_id": "GlhV-OKHecI",
+            "title": "Squarepusher – Terminal Slam",
+            "url": "https://www.youtube.com/watch?v=GlhV-OKHecI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 332.97,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-02:19）",
+            "db_pitch_excerpt": "渋谷交差点起動→2D枠→ピクセルソート→3D結晶→山手線ジャック→都市全体爆発→再び交差点へ戻る空間×技法同期ステップアップ。"
+          },
+          {
+            "video_id": "261640164",
+            "title": "Nhelv",
+            "url": "https://vimeo.com/261640164",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 90.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 166.4,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:06-00:41）",
+            "db_pitch_excerpt": "実測26.0 cuts/10s・-9.5dBの極限音ハメ。白黒反転→朱赤爆発→白銀虚無3D崩壊→ラスト完全純白アウトロの強烈静寂落差。"
+          }
+        ]
+      },
+      {
+        "id": "HK-081",
+        "name": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型（60秒ブランドストーリー展開）",
+        "english_name": "Macro Tactile Sensory Trigger into Brand World (3)",
+        "tagline": "触覚と聴覚を同時に撫でるマクロ物質質感から始め、引きで全体像を明かす",
+        "summary": "CGっぽいツルツルした全景ではなく、紙の繊維・真鍮計器の刻印・ピアノハンマーのフェルト・雨粒の表面張力など『指先で触れられそうな極接写＋生フォーリー音』で0〜2秒を掴み、そこから一気に空間を引き開く高品位ブランドフック。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "AI生成動画が最も苦手とするのが『一貫した微細物質感と生フォーリー音の同期』。これを冒頭1秒で提示すると、脳が瞬時に『本物のクラフト作品だ』と格付けし、ブランドへの好意と購買意欲が跳ね上がる。",
+        "premise_formula": "[極接写の物質テクスチャ＋同期ミクロ接触音] → [カメラ引きによる全体造形開示] → [ブランド余韻着地]",
+        "opening_0_2s_rule": "画面の70%を単一素材の極接写ディテールと斜光リムライトで埋め、微細な接触SEを±1f以内で同期させてから2秒目に引き始める。",
+        "curiosity_gap_question": "この美しい質感のパーツは、全体としてどんなプロダクト／世界の姿をしているのか？",
+        "shareable_oneliner_pattern": "「冒頭1秒の質感と音だけで職人のこだわりが伝わってくる…」",
+        "anti_ai_cliche_guard": "プラスチックのような均一スペキュラーや過剰なデジタルシャープネスを避け、16bpcの柔らかなハイライトロールオフ（<=88 IRE）を守る。",
+        "recommended_structure_ids": [
+          "ST-001",
+          "ST-071",
+          "ST-085"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "品質や審美眼を重視する購買層・ブランドファン層",
+          "target_emotion": "所有欲をくすぐる物質的快感と信頼",
+          "emotion_before_after": "広告警戒モード → 質感への惚れ込みから『実物を見たい・欲しい』へ転換",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "商品詳細遷移・指名購買検討",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後に商品詳細遷移・指名購買検討を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.6,
+          "macro_closeup_intro": true,
+          "highlight_rolloff_max_ire": 88.0,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "fhzKLBZJC3w",
+            "title": "King Gnu - SPECIALZ",
+            "url": "https://www.youtube.com/watch?v=fhzKLBZJC3w",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 241.09,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-01:58）",
+            "db_pitch_excerpt": "衝撃フック＆『特別か？』設問→異種表現インフレ→都心ロボットvs怪獣カオス頂点→赤絨毯大階段全員集合フィナーレ。"
+          },
+          {
+            "video_id": "LPKOtyKepcg",
+            "title": "Yvnnis - EMOTICONE",
+            "url": "https://www.youtube.com/watch?v=LPKOtyKepcg",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 155.06,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-01:00）",
+            "db_pitch_excerpt": "155秒・13.5 cuts/10s・DR 18.0dB・抜き33.9%。携帯DND液晶起動→記憶と身体のデジタル暴走→現実炎上→ストリートビュー空中脱出。"
+          },
+          {
+            "video_id": "M2cckDmNLMI",
+            "title": "米津玄師 Kenshi Yonezu - KICKBACK",
+            "url": "https://www.youtube.com/watch?v=M2cckDmNLMI",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 227.25,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-01:40）",
+            "db_pitch_excerpt": "密室ジム起動→草原開放→クローン軍団大暴走ピーク→再びシアン光ジムのルームランナー引きエンドロールへ帰還する4幕円環。"
+          }
+        ]
+      },
+      {
+        "id": "HK-082",
+        "name": "日常の『言えなかった1行本音』静寂タイポ共感フック型（60秒ブランドストーリー展開）",
+        "english_name": "Unsaid Everyday Confession on Quiet Twilight Stage (3)",
+        "tagline": "誰もが心の中で思っていた小さな本音1行を、夕暮れの余白に静かに置く",
+        "summary": "派手なエフェクトで煽るのではなく、帰り道の歩道橋や屋上・夜のデスクなど『1人の時間』の情景に、誰もが抱えながら言葉にできなかった短い独白1行（16文字以内）を端正な明朝/ゴシックでそっと置き、深い共感シェアを呼び起こす。【主戦場：60秒ブランドムービー・採用映像】",
+        "core_mechanism": "SNSで最も強い『友達へのDM共有・共感リポスト』を生むのは大げさな感動話ではなく、『これ今の自分のことだ』と刺さる具体的で静かな情景と言葉の組み合わせである。",
+        "premise_formula": "[具体的な時間帯・場所の空気感（夕暮れ/深夜）] × [16文字以内の飾らない本音] → [サビでの視界開放と肯定]",
+        "opening_0_2s_rule": "余白65%以上の情景カット上で、風揺れまたは環境光の変化とともに0.4秒から1行コピーを静かに立ち上げる（過剰バウンス禁止）。",
+        "curiosity_gap_question": "この静かな独白の主人公は、30秒後にどんな気持ちの出口へ辿り着くのか？",
+        "shareable_oneliner_pattern": "「夜中にこれ流れてきてちょっと泣きそうになった。今の自分に刺さりすぎる」",
+        "anti_ai_cliche_guard": "『夢に向かって輝き続けよう』のようなAI特有の空虚なポジティブポエムを厳禁とし、具体的な時間帯・温度・手触りの語彙だけを使う。",
+        "recommended_structure_ids": [
+          "ST-066",
+          "ST-073",
+          "ST-088"
+        ],
+        "best_for": {
+          "media_formats": [
+            "60秒ブランドムービー・採用映像",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "仕事や創作・日常の節目にいる20〜40代SNS層・音楽/MVリスナー層",
+          "target_emotion": "静かな共鳴と心の解放感",
+          "emotion_before_after": "孤独なタイムライン閲覧 → 『自分の気持ちを代弁してくれた』と共感シェア",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感リポスト・友人DM共有",
+          "desired_action_detail": "60秒ブランドムービー・採用映像において視聴完了直後に共感リポスト・友人DM共有を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "min_breather_whitespace_pct": 65,
+          "max_hook_chars": 16,
+          "ban_rubber_bounce": true,
+          "format_focus": "60秒ブランドムービー・採用映像"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "ebzEEEdjHj0",
+            "title": "Bonobo - No Reason (feat. Nick Murphy) (Official Video)",
+            "url": "https://www.youtube.com/watch?v=ebzEEEdjHj0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 243.6,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-01:51）",
+            "db_pitch_excerpt": "朝の和室目覚め→無限回廊へカメラ前進→モノの洪水＆巨大顔面ピーク→カメラ後退で夜の畳へ完全シームレス帰還する対称構成。"
+          },
+          {
+            "video_id": "7sxVHYZ_PnA",
+            "title": "Harry Styles - Aperture (Official Video)",
+            "url": "https://www.youtube.com/watch?v=7sxVHYZ_PnA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 89.5,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 351.11,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-01:35）",
+            "db_pitch_excerpt": "5分51秒・DR 14.4dB・抜き23.3%。前半サスペンス逃走から02:55リフトダンス解放へ推進力を切り替え、元のベッドへ円環帰還。"
+          },
+          {
+            "video_id": "LIlZCmETvsY",
+            "title": "サカナクション / 新宝島　-Music Video-",
+            "url": "https://www.youtube.com/watch?v=LIlZCmETvsY",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 92.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 312.89,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-01:55）",
+            "db_pitch_excerpt": "5分13秒をテレビ特番1ブロック構成に凝縮。看板点灯→ダンス→中盤ショートコント3カット抜き→生バンド大爆発→ネオン看板余韻。"
+          }
+        ]
+      },
+      {
+        "id": "HK-083",
+        "name": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型（9:16縦型ショート最適化仕様）",
+        "english_name": "0.4s Precision Instrument Lock into Real Landscape (4)",
+        "tagline": "精密な製図計器の初動と、温度ある現実/アニメ風景を0.4秒で噛み合わせる",
+        "summary": "冒頭12フレーム以内にスイス製図計器やタイムコード針の鋭い機械的初動を見せた直後、夕暮れ屋上や実写街角など空気温度のある風景レイヤーを背後に立ち上げ、『冷たい精度 × 温かい情景』の対比でAIデモ臭を消して指を止めさせる。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "純粋なUIデモは冷たくスルーされ、ただの風景フェードインは眠くて離脱される。0.4秒以内に『測定針がロックする機械的快感』と『風で髪が揺れる生活空気感』を同一画面内で衝突させると、知的好奇心と情緒移入が同時に発火する。",
+        "premise_formula": "[0.4秒の精密計器初動・数値ロック] × [温度ある多層風景の同居] → [サビでの計器全開放と空間ドリー解放]",
+        "opening_0_2s_rule": "フェードイン0フレーム。f0から背景情景を提示しつつ、f1〜f12でバーミリオン指針またはルーラー目盛りを非対称イーズ（IN 12 / OUT 92）でロックオンさせる。",
+        "curiosity_gap_question": "この精密な位相カウントが100%（またはドロップ時刻）に達した瞬間、風景はどう変わるのか？",
+        "shareable_oneliner_pattern": "「製図計器と夕暮れアニメ空気感の噛み合わせが気持ち良すぎて何回もループした」",
+        "anti_ai_cliche_guard": "意味不明なSFサイバーHUD文字や緑色マトリックス文字列を散らさない。等幅の実測数値（BPM・秒数・PHASE番号）1〜2項目と1px構造線のみに絞る。",
+        "recommended_structure_ids": [
+          "ST-006",
+          "ST-067",
+          "ST-072"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "映像・デザイン・ボカロMV感度の高いSNS視聴層およびクリエイター層",
+          "target_emotion": "精密快感とノスタルジーの同時発火",
+          "emotion_before_after": "流し見モード → 『設計が美しすぎる、あとでコマ送りで見よう』と即保存",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "資料ブクマ・制作リファレンス保存",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後に資料ブクマ・制作リファレンス保存を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.4,
+          "mute_legible_0_2s": true,
+          "ban_fade_in_black": true,
+          "max_hud_metrics": 2,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "U-RDB7Vd0_s",
+            "title": "”KATABUI” TOWA TEI",
+            "url": "https://www.youtube.com/watch?v=U-RDB7Vd0_s",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 86.5,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 206.75,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-02:14）",
+            "db_pitch_excerpt": "DR 15.9dB・抜き31.0%。昼の海辺目覚め→建築反復の孤独散策→雨夜のDJ儀式→白シーツ浄化→再び海辺へ裸足で戻る儀式的循環。"
+          },
+          {
+            "video_id": "201778",
+            "title": "Justice- D.A.N.C.E.",
+            "url": "https://vimeo.com/201778",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 187.43,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:00-00:54）",
+            "db_pitch_excerpt": "187秒・9.4 cuts/10s。Tシャツ1枚を統一キャンバスに歌詞フレーズを視覚ダジャレ＆ネオンタイポへ変換し続け冒頭回収コラージュで着地。"
+          },
+          {
+            "video_id": "162535509",
+            "title": "FITC Toronto 2016 Titles",
+            "url": "https://vimeo.com/162535509",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 94.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 175.08,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "無音0.4秒『計器ロックオン→物理風景スイッチ』二層対比型の実証参照（00:14-01:05）",
+            "db_pitch_excerpt": "175秒。CRT→8bit→16bit→格闘→3D→FPS→VRと映像と音楽フォーマットを時代進化軸で完全同期させたタイトルの金字塔。"
+          }
+        ]
+      },
+      {
+        "id": "HK-084",
+        "name": "Before/After 0秒並列スプリット即提示・逆算種明かし型（9:16縦型ショート最適化仕様）",
+        "english_name": "Zero-Second Split Before/After Reverse Dissection (4)",
+        "tagline": "結果を隠さず0秒目に素人版とプロ完成版を左右並列で見せ、差分の理由で最後まで引っ張る",
+        "summary": "もったいぶった前置きを全廃し、1フレーム目から左に『よくある60点AI出力』・右に『プロ基準v2完成形』を同一構図で並列提示。『たった3箇所の数値差だけでここまで変わる』という再現可能性でブックマーク保存を爆発させる。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "SNS視聴者は結論を焦らされると2秒で離脱する。逆に0秒目で圧倒的な視覚差（Before/After）を突きつけると、『何が違うのか？自分にも再現できるのか？』という具体的学習欲求へ即座に切り替わる。",
+        "premise_formula": "[0秒目の同一条件Before/After並列] → [差を生む3つの数値ルール解剖] → [統合フル再生カタルシス]",
+        "opening_0_2s_rule": "0.0秒から左右（または上下）50:50スプリットでBeforeとAfterを同時再生し、0.6秒以内に差分箇所へ1点だけバーミリオン矢印または枠を点灯させる。",
+        "curiosity_gap_question": "一見そっくりな素材なのに、なぜ右側だけ圧倒的にプロっぽく見えるのか？その具体的な3つの数値は何か？",
+        "shareable_oneliner_pattern": "「これ保存必須。素人っぽさの正体が感覚じゃなくて具体的なフレーム数で全部言語化されてる」",
+        "anti_ai_cliche_guard": "Before側をわざと汚く歪ませる不誠実な比較を禁止。同一素材・同一フォントでイージングや余白・スクリム数値だけを変えた誠実な比較にする。",
+        "recommended_structure_ids": [
+          "ST-014",
+          "ST-068",
+          "ST-075"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "動画編集・UIデザイン・DTM・イラストの品質壁に悩む実務者＆発注者層",
+          "target_emotion": "霧が晴れる納得感と即試したい衝動",
+          "emotion_before_after": "言語化できないモヤモヤ → 『ここを直せばよかったのか！』という確信と即ブクマ",
+          "primary_action": "bookmark_save",
+          "primary_action_label": "永久保存・チーム共有ブクマ",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後に永久保存・チーム共有ブクマを自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.2,
+          "split_ab_intro": true,
+          "strict_ab_geometry_match": true,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "1032202784",
+            "title": "Node Fest 2024",
+            "url": "https://vimeo.com/1032202784",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 109.97,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:22）",
+            "db_pitch_excerpt": "110秒。朝のチャット通知→脳内解放＆実験グリッド→R&D試行錯誤→夕方の納品完了へ、創作の1日をジャズ同期で物語化。"
+          },
+          {
+            "video_id": "861153826",
+            "title": "Playgrounds In Motion - 2023 Opening Titles",
+            "url": "https://vimeo.com/861153826",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 98.0,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-00:48）",
+            "db_pitch_excerpt": "98秒・DR 23.5dB・抜き45.7%。1本の線から森・砂漠・馬・高速JCT・虹色チューブへ変態し再び黒バック白線へ純化してロゴ着地。"
+          },
+          {
+            "video_id": "183009510",
+            "title": "MTV.OS - 16:9 - Horizontal Reel.",
+            "url": "https://vimeo.com/183009510",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 89.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 153.58,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "Before/After 0秒並列スプリット即提示・逆算種明かし型の実証参照（00:00-01:25）",
+            "db_pitch_excerpt": "153.6秒。テストカード起動→AI認識枠→絵文字スウォーム＆ASCII→ログオフ＆ターミナルクレジットでOSの1ライフサイクル完結。"
+          }
+        ]
+      },
+      {
+        "id": "HK-085",
+        "name": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型（9:16縦型ショート最適化仕様）",
+        "english_name": "Silent Vacuum Frame into Delayed Drop Detonation (4)",
+        "tagline": "いきなり大音量で始めず、0.8秒の『吸い込み静寂』を作ってから最初のビートを叩き込む",
+        "summary": "冒頭0.0〜0.8秒をあえて環境空気音（-48dBFS）と極小の予備動作（髪の浮き上がり・針の逆回転タメ）だけに絞り、0.8秒目で最初の重低音キックと大見出しタイポを1フレーム誤差ゼロで直撃させる高維持率MV/CMフック。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "タイムライン上の他動画が0秒目から騒がしく鳴る中、0.8秒の計算された『予備動作タメ（Anticipation）』が入ると視聴者の注意が画面中央へ吸い寄せられ、直後の1撃目の体感音圧が2倍以上に増幅される。",
+        "premise_formula": "[0.8秒の逆方向タメ予備動作＋空気層] → [f24ジャストの打点爆発＋タイポ出現] → [高速ビート推進]",
+        "opening_0_2s_rule": "0.0〜0.8sで主役またはカメラをわずかに引き（スケール100→96%）、0.80s（24f）でスケール127%ポップイン＋SE/Kickを±0f同期発火させる。",
+        "curiosity_gap_question": "この吸い込まれるような初撃の先に、どんなサビの景色が待っているのか？",
+        "shareable_oneliner_pattern": "「開始0.8秒のタメからの1発目の音ハメ気持ち良すぎて鳥肌立った」",
+        "anti_ai_cliche_guard": "0.8秒のタメを『ただの黒画面無音（-300dBFS）』にしないこと。必ず視覚の予備動作と-48dBFSの空間空気音を維持する。",
+        "recommended_structure_ids": [
+          "ST-004",
+          "ST-069",
+          "ST-078"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "MV・アニメOP・モーションリールを好む視聴層",
+          "target_emotion": "身体が跳ねるグルーヴ快感と高揚",
+          "emotion_before_after": "受動的なスクロール → 1発目の打点で心拍が同期し最後まで離脱不能になる",
+          "primary_action": "quote_rt_buzz",
+          "primary_action_label": "音ハメ快感の引用RT拡散",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後に音ハメ快感の引用RT拡散を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.85,
+          "anticipation_pre_roll_frames": 24,
+          "max_sync_error_frames": 1.0,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "Dso87EK2Cx0",
+            "title": "博報堂 新卒採用ムービー2026",
+            "url": "https://www.youtube.com/watch?v=Dso87EK2Cx0",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 83.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 130.1,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:48）",
+            "db_pitch_excerpt": "問題提起→思考の苦悶→課題発見→1分20秒の中盤タイトル『汗かいて、心を動かす。』で第2ロケットスタート→仲間への呼びかけの5幕採用マニフェスト。"
+          },
+          {
+            "video_id": "w8QgUN09cqk",
+            "title": "パーパスムービー2023「ONE PERSON ONE PURPOSE」",
+            "url": "https://www.youtube.com/watch?v=w8QgUN09cqk",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 215.6,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:46）",
+            "db_pitch_excerpt": "多様な社員の落ち着いた語りと瞳マクロの間に、黒地タイポカードの1〜2秒の『無言の余白』を挟んで言葉の重みを最大化。"
+          },
+          {
+            "video_id": "wK-p7wj1KZ4",
+            "title": "Purpose Movie「Culture」",
+            "url": "https://www.youtube.com/watch?v=wK-p7wj1KZ4",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 96.0,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 160.22,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "1拍目ジャスト無音キメ→0.8秒遅延ドロップ衝撃解放型の実証参照（00:00-00:40）",
+            "db_pitch_excerpt": "問い（黒と活字）→覚醒（CMY誕生）→歴史→7領域の現場実装→青空シルク解放→笑顔とロゴへ至る6楽章パーパスムービー。"
+          }
+        ]
+      },
+      {
+        "id": "HK-086",
+        "name": "『常識否定11文字コピー』＋即座の物理実演証拠フック型（9:16縦型ショート最適化仕様）",
+        "english_name": "11-Char Myth-Breaker Copy Backed by Instant Physical Proof (4)",
+        "tagline": "定説を覆す短い断言コピーと、その証拠となる実物挙動を1.5秒以内に同時提示する",
+        "summary": "抽象的な問題提起（『こんなお悩みありませんか？』）を禁止し、冒頭1.5秒で業界の思い込みを覆す11文字以内の断言コピーと、それを裏付ける実測波形・実物比較映像を同じフレーム内に突きつけて議論と購買検討を喚起する。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "言葉だけの挑発は釣り広告として嫌悪されるが、断言と同じ画面に『動かぬ実物証拠（実測メーター・比較挙動）』が映っていると、専門家の誠実な知見として強い信頼とリプライ議論を生む。",
+        "premise_formula": "[11文字以内の定説破壊コピー] ＋ [同一画面内の実測・実物証拠] → [3ステップの論理回収とオファー]",
+        "opening_0_2s_rule": "0.3秒以内に固定トラックマット7fスライドで11文字以内の主コピーを着地させ、背後または隣で証拠映像を同時に動かす。",
+        "curiosity_gap_question": "なぜ今まで常識だと思っていたやり方が間違いで、代替案はどう機能するのか？",
+        "shareable_oneliner_pattern": "「ずっと〇〇だと思い込んでたけど、この実測比較見たら一発で納得した…」",
+        "anti_ai_cliche_guard": "『衝撃の事実！』『誰も教えてくれない』といった情報商材臭い煽り枕詞を禁止し、具体的な対象名と数値で断言する。",
+        "recommended_structure_ids": [
+          "ST-018",
+          "ST-070",
+          "ST-082"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "専門スキルやプロダクト選定に関心の高い実務層・意思決定者層",
+          "target_emotion": "知的刺激と誰かに語りたくなる発見感",
+          "emotion_before_after": "既知感によるスルー → 『これは議論になるぞ』と自分の経験を添えて引用共有",
+          "primary_action": "reply_discussion",
+          "primary_action_label": "リプライ議論・引用見解表明",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後にリプライ議論・引用見解表明を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "max_hook_chars": 11,
+          "ban_clickbait_preambles": true,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "JGTLNXhkkkU",
+            "title": "パーソルグループ ブランドムービー 「将来の夢」篇",
+            "url": "https://www.youtube.com/watch?v=JGTLNXhkkkU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 176.03,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:44）",
+            "db_pitch_excerpt": "夢と現実の乖離→労働の摩耗への沈潜→企画・小売・家庭・宇宙へ広がる仕事連鎖→幼少期の自分との和解帰還の4幕構成。"
+          },
+          {
+            "video_id": "924892954",
+            "title": "ADK Recruit movie",
+            "url": "https://vimeo.com/924892954",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 84.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 13.53,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-00:05）",
+            "db_pitch_excerpt": "13.5秒の超短尺採用マニフェスト。絡み合う結び目（制約）→解放→軌道加速→『解けるヒト、飛べるヒト。』へ軽快に収束。"
+          },
+          {
+            "video_id": "_m8jRiOpcTA",
+            "title": "ドキュメンタリー  映画 / ドラマ / ショートフィルム   The True Story of the Iconic Tagline “Because I’m Worth It.” | The Final Copy of Ilon Specht",
+            "url": "https://www.youtube.com/watch?v=_m8jRiOpcTA",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S",
+            "calibrated_score": 93.5,
+            "overall_rating": "S",
+            "technique_rating": "A+",
+            "duration_sec": 1059.29,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "『常識否定11文字コピー』＋即座の物理実演証拠フック型の実証参照（00:00-09:15）",
+            "db_pitch_excerpt": "病床の現在地→1970年代反逆アーカイブ→歴史的コピー4語誕生→世界波及→家族の涙と最期の微笑みの4幕人物ドキュメンタリー。"
+          }
+        ]
+      },
+      {
+        "id": "HK-087",
+        "name": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型（9:16縦型ショート最適化仕様）",
+        "english_name": "Macro Tactile Sensory Trigger into Brand World (4)",
+        "tagline": "触覚と聴覚を同時に撫でるマクロ物質質感から始め、引きで全体像を明かす",
+        "summary": "CGっぽいツルツルした全景ではなく、紙の繊維・真鍮計器の刻印・ピアノハンマーのフェルト・雨粒の表面張力など『指先で触れられそうな極接写＋生フォーリー音』で0〜2秒を掴み、そこから一気に空間を引き開く高品位ブランドフック。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "AI生成動画が最も苦手とするのが『一貫した微細物質感と生フォーリー音の同期』。これを冒頭1秒で提示すると、脳が瞬時に『本物のクラフト作品だ』と格付けし、ブランドへの好意と購買意欲が跳ね上がる。",
+        "premise_formula": "[極接写の物質テクスチャ＋同期ミクロ接触音] → [カメラ引きによる全体造形開示] → [ブランド余韻着地]",
+        "opening_0_2s_rule": "画面の70%を単一素材の極接写ディテールと斜光リムライトで埋め、微細な接触SEを±1f以内で同期させてから2秒目に引き始める。",
+        "curiosity_gap_question": "この美しい質感のパーツは、全体としてどんなプロダクト／世界の姿をしているのか？",
+        "shareable_oneliner_pattern": "「冒頭1秒の質感と音だけで職人のこだわりが伝わってくる…」",
+        "anti_ai_cliche_guard": "プラスチックのような均一スペキュラーや過剰なデジタルシャープネスを避け、16bpcの柔らかなハイライトロールオフ（<=88 IRE）を守る。",
+        "recommended_structure_ids": [
+          "ST-001",
+          "ST-071",
+          "ST-085"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "品質や審美眼を重視する購買層・ブランドファン層",
+          "target_emotion": "所有欲をくすぐる物質的快感と信頼",
+          "emotion_before_after": "広告警戒モード → 質感への惚れ込みから『実物を見たい・欲しい』へ転換",
+          "primary_action": "purchase_or_cv",
+          "primary_action_label": "商品詳細遷移・指名購買検討",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後に商品詳細遷移・指名購買検討を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.6,
+          "macro_closeup_intro": true,
+          "highlight_rolloff_max_ire": 88.0,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "external-1vuy67w",
+            "title": "M-1グランプリ2022×ウルフルズ「暴れだす V」 - ニコニコ動画",
+            "url": "https://www.nicovideo.jp/watch/sm44476836",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 92.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 239.99,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-01:00）",
+            "db_pitch_excerpt": "大会宣伝を捨て『舞台袖で震える挑戦者』に焦点。02:30の『俺は、』黒間ブレイクを経て敗北の現実と黄金光背の爆発エールへ。"
+          },
+          {
+            "video_id": "J7uBf1gD6JY",
+            "title": "Colette: The French resistance fighter confronting fascism - Oscars 2021 Short Documentary Winner",
+            "url": "https://www.youtube.com/watch?v=J7uBf1gD6JY",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 87.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 1490.33,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-09:15）",
+            "db_pitch_excerpt": "出発前の助走→列車内の世代間対話→『語らない沈黙』を残した収容所対峙→再会の肖像。広いDRと抜き比率で格を決定づける。"
+          },
+          {
+            "video_id": "nfDcT3d61ds",
+            "title": "飛騨市PR動画「暮らし息づくこのまちに」",
+            "url": "https://www.youtube.com/watch?v=nfDcT3d61ds",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 85.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 460.64,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "極接写タクタイル質感（紙・金属・水滴・弦）五感直撃スタート型の実証参照（00:00-04:15）",
+            "db_pitch_excerpt": "実測抜き53.9%・DR 24.1dB。四季の生活音と静かな二重奏の蓄積から、終盤の古川祭・起こし太鼓の生音フォルテッシモへ解放。"
+          }
+        ]
+      },
+      {
+        "id": "HK-088",
+        "name": "日常の『言えなかった1行本音』静寂タイポ共感フック型（9:16縦型ショート最適化仕様）",
+        "english_name": "Unsaid Everyday Confession on Quiet Twilight Stage (4)",
+        "tagline": "誰もが心の中で思っていた小さな本音1行を、夕暮れの余白に静かに置く",
+        "summary": "派手なエフェクトで煽るのではなく、帰り道の歩道橋や屋上・夜のデスクなど『1人の時間』の情景に、誰もが抱えながら言葉にできなかった短い独白1行（16文字以内）を端正な明朝/ゴシックでそっと置き、深い共感シェアを呼び起こす。【主戦場：TikTok / YouTube Shorts / Reels】",
+        "core_mechanism": "SNSで最も強い『友達へのDM共有・共感リポスト』を生むのは大げさな感動話ではなく、『これ今の自分のことだ』と刺さる具体的で静かな情景と言葉の組み合わせである。",
+        "premise_formula": "[具体的な時間帯・場所の空気感（夕暮れ/深夜）] × [16文字以内の飾らない本音] → [サビでの視界開放と肯定]",
+        "opening_0_2s_rule": "余白65%以上の情景カット上で、風揺れまたは環境光の変化とともに0.4秒から1行コピーを静かに立ち上げる（過剰バウンス禁止）。",
+        "curiosity_gap_question": "この静かな独白の主人公は、30秒後にどんな気持ちの出口へ辿り着くのか？",
+        "shareable_oneliner_pattern": "「夜中にこれ流れてきてちょっと泣きそうになった。今の自分に刺さりすぎる」",
+        "anti_ai_cliche_guard": "『夢に向かって輝き続けよう』のようなAI特有の空虚なポジティブポエムを厳禁とし、具体的な時間帯・温度・手触りの語彙だけを使う。",
+        "recommended_structure_ids": [
+          "ST-066",
+          "ST-073",
+          "ST-088"
+        ],
+        "best_for": {
+          "media_formats": [
+            "TikTok / YouTube Shorts / Reels",
+            "Web CM",
+            "MV / プロモ"
+          ],
+          "genres": [
+            "mv",
+            "web-cm",
+            "branded-movie",
+            "motion-graphics"
+          ],
+          "viewer_effects": [
+            "初速維持",
+            "記憶定着",
+            "保存行動",
+            "没入感"
+          ]
+        },
+        "avoid_when": [
+          "0〜2秒に明確な視覚アンカーを置けない音声のみのラジオ型コンテンツ",
+          "前置きロゴを3秒以上強制表示しなければならない旧来型TV素材流用"
+        ],
+        "planning_principles": [
+          "原則1（0.5秒無音判読）：ミュート状態でもシルエットと構造線だけで異常・価値が伝わること",
+          "原則2（単一フック集中）：冒頭2秒に載せる情報・違和感は厳密に1つへ絞ること",
+          "原則3（終盤回収契約）：立てた疑問を62〜95%のドロップまたは着地で必ず視覚回収すること"
+        ],
+        "marketing_design": {
+          "target_audience": "仕事や創作・日常の節目にいる20〜40代SNS層・音楽/MVリスナー層",
+          "target_emotion": "静かな共鳴と心の解放感",
+          "emotion_before_after": "孤独なタイムライン閲覧 → 『自分の気持ちを代弁してくれた』と共感シェア",
+          "primary_action": "share_empathy",
+          "primary_action_label": "共感リポスト・友人DM共有",
+          "desired_action_detail": "TikTok / YouTube Shorts / Reelsにおいて視聴完了直後に共感リポスト・友人DM共有を自然誘発する。",
+          "x_sns_success_keys": [
+            "フェードイン0フレーム開幕でタイムライン上の静止画誤認を防ぐ",
+            "AI汎用モチーフ（紫ネオン・浮遊球体）を排し実測数値または生活温度アンカーを置く"
+          ]
+        },
+        "cbr_executable_spec": {
+          "opening_shock_within_sec": 0.5,
+          "min_breather_whitespace_pct": 65,
+          "max_hook_chars": 16,
+          "ban_rubber_bounce": true,
+          "format_focus": "TikTok / YouTube Shorts / Reels"
+        },
+        "evidence_videos": [
+          {
+            "video_id": "AYVf9xT7m5c",
+            "title": "鷹匠 ｜ Game Hawker",
+            "url": "https://www.youtube.com/watch?v=AYVf9xT7m5c",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A+",
+            "calibrated_score": 88.0,
+            "overall_rating": "A+",
+            "technique_rating": "A+",
+            "duration_sec": 1528.04,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-06:23）",
+            "db_pitch_excerpt": "未知の技の現場導入→自宅での痛切な人生告白（谷）→歴史・自然保護の使命へ視野拡張→夕闇の荒野へ放つ笑顔の4部構成。"
+          },
+          {
+            "video_id": "poYWNrf1dLU",
+            "title": "企業 / 商品VP / コンテスト作品  Web CM   Behind the Design of Powerbeats Pro 2 I Beats",
+            "url": "https://www.youtube.com/watch?v=poYWNrf1dLU",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "S-",
+            "calibrated_score": 91.0,
+            "overall_rating": "S-",
+            "technique_rating": "A+",
+            "duration_sec": 164.35,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-00:19）",
+            "db_pitch_excerpt": "CAD設計→01 Fit(1,500h)→02 Sound→03 Heart Rate→04 Endurance→4色完成と『どう作ったか』をそのまま信頼証明にした模範。"
+          },
+          {
+            "video_id": "1XxNXkOHKZw",
+            "title": "Apple Music. Made by Sound: Behind the new brand identity",
+            "url": "https://www.youtube.com/watch?v=1XxNXkOHKZw",
+            "calibration_status": "calibrated_verified",
+            "score_source": "calibrated",
+            "calibrated_rank": "A",
+            "calibrated_score": 82.0,
+            "overall_rating": "A",
+            "technique_rating": "A+",
+            "duration_sec": 78.34,
+            "duration_source": "db_scenes_max_end",
+            "hook_mechanism_note": "日常の『言えなかった1行本音』静寂タイポ共感フック型の実証参照（00:00-00:41）",
+            "db_pitch_excerpt": "水槽セットアップ→5色の光学・音響干渉実験→ノイズを削ぎ落とした白背景×黒音符アイコン誕生の3幕結晶化構成。"
+          }
         ]
       }
     ],
@@ -12842,31 +15965,231 @@
           "HK-012",
           "HK-014"
         ]
+      },
+      {
+        "id": "HK-AP-011",
+        "severity": "P0",
+        "name": "黒画面フェードイン1.5秒放置（SNS無音スクロール即死）",
+        "symptom": "冒頭0.0〜1.5秒が真っ黒な画面からのゆっくりしたフェードインで始まり、タイムライン上で停止画・読み込みエラーに見えて0.4秒でスルーされる。",
+        "why_it_fails": "SNS自動再生の勝負は最初の12〜18フレーム。黒フェードインは情報量ゼロの死に時間を作る最大の素人癖。",
+        "ai_slop_example": "『静かな導入』と称して1.5秒間黒画面から薄暗いロゴがじわっと出るオープニング。",
+        "executable_check_rule": "f0..f12の平均輝度が12未満かつ前景変化MAD<0.2の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-065",
+          "HK-067"
+        ]
+      },
+      {
+        "id": "HK-AP-012",
+        "severity": "P0",
+        "name": "『こんなお悩みありませんか？』昭和テンプレ疑問文スタート",
+        "symptom": "冒頭3秒を使って『動画制作でこんなお悩みありませんか？』と誰にでも当てはまる退屈な質問バナーを出し、広告と即バレしてスキップされる。",
+        "why_it_fails": "視聴者は広告の質問に答える義理がない。問いかけるのではなく『すでに答え・証拠が動いている画面』を0秒目に出すのが鉄則。",
+        "ai_slop_example": "頭を抱えるフリー素材人物＋『デザインが決まらない…とお悩みのあなたへ！』。",
+        "executable_check_rule": "冒頭テロップに『お悩みありませんか』『困っていませんか』『実は…』単独前置きが含まれる場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-066",
+          "HK-068"
+        ]
+      },
+      {
+        "id": "HK-AP-013",
+        "severity": "P0",
+        "name": "抽象サイバー球体・紫ネオン都市・回転ワイヤーフレーム地球のAIデモ開幕",
+        "symptom": "商材や楽曲の文脈と無関係な『暗闇に浮かぶ発光パーティクル球体や紫シアンのサイバー都市』で始まり、0.2秒で量産AI生成動画と見抜かれる。",
+        "why_it_fails": "生成AIが最も出しやすいデフォルトモチーフであり、人間の生活実感も新規性もゼロのため強い拒絶反応を招く。",
+        "ai_slop_example": "暗い宇宙空間で青いデジタル地球儀と意味不明なHUDリングが回っているイントロ。",
+        "executable_check_rule": "企画冒頭モチーフが抽象球体/汎用サイバー都市かつ現実アンカー要素が0件の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-001",
+          "HK-065",
+          "HK-069"
+        ]
+      },
+      {
+        "id": "HK-AP-014",
+        "severity": "P1",
+        "name": "無音再生で意味ゼロの『ナレーション頼み抽象風景』冒頭3秒",
+        "symptom": "音声をONにしてナレーションを聞かないと何の動画か全く分からない綺麗なだけの空撮や風景を冒頭3秒流し続け、無音視聴層の85%を落とす。",
+        "why_it_fails": "SNSの初期再生は大半がミュート。視覚シルエット変化と11文字以内の設計されたフック文字だけで0〜2秒に意味が立つ必要がある。",
+        "ai_slop_example": "ただのビルの空撮に音声だけで『私たちのミッションは…』と語り始める企業動画。",
+        "executable_check_rule": "0〜2秒区間に視覚的違和感/比較構造/簡潔フック文字のいずれも存在しない場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-065",
+          "HK-068"
+        ]
+      },
+      {
+        "id": "HK-AP-015",
+        "severity": "P1",
+        "name": "ロゴ単体3秒アニメ（誰も知らない自社ロゴの長い描き起こし開幕）",
+        "symptom": "本編が始まる前に、まだ視聴者が興味を持っていないロゴマークの3〜5秒アニメーションを延々と見せて離脱される。",
+        "why_it_fails": "ブランドロゴは価値を体験した最後（85〜100%地点）に出すから記憶に残る。冒頭ロゴ長回しは作り手の自己満足でしかない。",
+        "ai_slop_example": "冒頭0〜4秒が白い背景でのロゴ回転アニメーションだけで終わるWeb CM。",
+        "executable_check_rule": "0〜3秒区間の主役がロゴ単体のみ（本編価値提示なし）で2.0秒超続く場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-066",
+          "HK-069"
+        ]
+      },
+      {
+        "id": "HK-AP-016",
+        "severity": "P1",
+        "name": "3つの異常・3つの主張を0〜2秒に同時詰め込みする焦点分裂フック",
+        "symptom": "冒頭から『価格訴求＋機能一覧＋キャラ登場＋派手なグリッチ』を全部同時にぶつけ、結局何を見ればいいか分からず目が滑る。",
+        "why_it_fails": "人間の初期知覚は2秒間に『1つの明確な対比または1つの違和感』しか処理できない。",
+        "ai_slop_example": "画面四隅にバッジ4個と中央に3行大見出しと背景爆発エフェクトを0秒目に同時表示。",
+        "executable_check_rule": "0〜2秒内の独立テキストブロック数>2 または 高彩度アクセント箇所>2 の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-001",
+          "HK-065",
+          "HK-070"
+        ]
+      },
+      {
+        "id": "HK-AP-017",
+        "severity": "P0",
+        "name": "AIポエム独白（『未来が加速する』『可能性の扉』等の具体物ゼロコピー）",
+        "symptom": "具体名詞も数値も生活情景もない抽象美辞麗句だけを壮大なBGMに乗せ、中身が空っぽのAI生成プロモになる。",
+        "why_it_fails": "抽象語は脳内に映像を結ばないため記憶定着率がゼロに近い。",
+        "ai_slop_example": "『新たな時代の風と共鳴し、無限のクリエイティビティを解き放つ』。",
+        "executable_check_rule": "フックコピーに具体物名詞・時間帯・数値が0個で抽象熟語のみの場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-068",
+          "HK-070"
+        ]
+      },
+      {
+        "id": "HK-AP-018",
+        "severity": "P1",
+        "name": "情報商材風『衝撃！ヤバすぎる裏ワザ3選！』安売り煽りフック",
+        "symptom": "赤黄色の袋文字と感嘆符だらけの煽りワードで一瞬だけ目を引くが、ブランド品格と信頼を一瞬で破壊して逆効果になる。",
+        "why_it_fails": "短期的な釣りコピーは視聴後の嫌悪感とミュート・ブロックを生み、指名検索や長期ファン化を阻害する。",
+        "ai_slop_example": "『知らないと損する！？プロが隠してた神テクがヤバすぎたwww』。",
+        "executable_check_rule": "コピーに『ヤバすぎ』『知らないと損』『神テク』『！？』連打が含まれる品格案件でFAIL。",
+        "fix_recipe_ids": [
+          "HK-066",
+          "HK-068"
+        ]
+      },
+      {
+        "id": "HK-AP-019",
+        "severity": "P1",
+        "name": "冒頭の問い（Curiosity Gap）と終盤の回収が無関係な『釣りフック詐欺』",
+        "symptom": "冒頭で興味深い謎や比較を見せておきながら、後半でその答えを回収せずに一般的な商品紹介へ逃げて視聴者を失望させる。",
+        "why_it_fails": "フックは終盤のカタルシスからの逆算契約。未回収のフックは低評価コメントの温床になる。",
+        "ai_slop_example": "冒頭で『なぜこの音は割れないのか？』と問いかけ、答えを言わずに『今すぐ登録！』で終わる。",
+        "executable_check_rule": "curiosity_gap_questionに対応する回収ビートが構成後半（60〜95%）に存在しない場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-066",
+          "HK-067"
+        ]
+      },
+      {
+        "id": "HK-AP-020",
+        "severity": "P1",
+        "name": "ターゲット層を『全員（老若男女すべての人）』に設定する誰にも刺さらない企画",
+        "symptom": "嫌われるのを恐れてターゲットを曖昧に広げすぎ、結果として誰のタイムラインでも『自分事』として引っかからない。",
+        "why_it_fails": "強い拡散は『まさに今の自分に向けた動画だ』と感じた濃い初期コア層の熱量からしか始まらない。",
+        "ai_slop_example": "target_audience: 『音楽や映像が好きなすべての一般ユーザー』。",
+        "executable_check_rule": "target_audienceが具体的な行動文脈・課題を持たず20文字未満の汎用表現の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-068",
+          "HK-070"
+        ]
+      },
+      {
+        "id": "HK-AP-021",
+        "severity": "P1",
+        "name": "縦型9:16タイムラインへ16:9横長動画を上下黒帯のまま流す面積浪費",
+        "symptom": "スマホ縦画面のフィードに対して小さな横長映像を中央に貼るだけで済ませ、主役の表情も文字も豆粒になって素通りされる。",
+        "why_it_fails": "無音フィードでの視認面積が1/3以下に激減し、0.5秒での表情・質感フックが成立しない。",
+        "ai_slop_example": "16:9本編をトリミングも再レイアウトもせず上下を黒ベタやぼかし複製だけで埋めた手抜きショート。",
+        "executable_check_rule": "9:16配信枠で上下黒帯/無意味ぼかし帯が画面高の35%超を占める場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-067",
+          "HK-069"
+        ]
+      },
+      {
+        "id": "HK-AP-022",
+        "severity": "P1",
+        "name": "0〜2秒が完全静止1枚絵の紙芝居ズーム（パン＆スキャン）のみ",
+        "symptom": "1枚の静止画全体をゆっくり100%→105%に拡大するだけで2秒を使い、視差もパーツ稼働もなく『安っぽいスライドショー』と見切られる。",
+        "why_it_fails": "単一平面の遅い等速ズームは運動知覚の閾値を越えず、動画としての引力を持たない。",
+        "ai_slop_example": "1枚絵イラストにKen Burnsエフェクト（等速5%拡大）だけを掛けたMV冒頭。",
+        "executable_check_rule": "冒頭2秒が単一レイヤー等速スケール変化（<8%/s）のみでZ視差・パーツ揺れ0の場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-065",
+          "HK-067"
+        ]
+      },
+      {
+        "id": "HK-AP-023",
+        "severity": "P1",
+        "name": "シェアしたくなる『1行言語化フック（引用余白）』の欠如",
+        "symptom": "映像が綺麗にまとまりすぎてツッコミどころも一言で要約できるキャッチーな構造名もなく、視聴者が引用RTで何と書けばいいか迷って閉じられる。",
+        "why_it_fails": "SNS拡散には視聴者が自分の言葉として添えやすい『1行の驚きラベル』が必要。",
+        "ai_slop_example": "shareable_oneliner_patternが『すごい動画なので見てください』しか思いつかない企画。",
+        "executable_check_rule": "shareable_oneliner_patternに具体的な驚き対比語が含まれない場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-001",
+          "HK-066"
+        ]
+      },
+      {
+        "id": "HK-AP-024",
+        "severity": "P1",
+        "name": "冒頭0.5秒での高輝度白フラッシュ連発による夜間スマホ視聴者の離脱",
+        "symptom": "目立たせようとして0秒目から全画面真っ白（100 IRE）のストロボ点滅を連打し、暗い部屋で見ている視聴者が眩しさで即スクロール退避する。",
+        "why_it_fails": "視覚的驚きと網膜への不快刺激は別物。インパクトフラッシュは本編中盤以降の打点に2f限定で使うべき技術。",
+        "ai_slop_example": "開始0秒から白ベタ点滅を4回繰り返す眩しすぎるイントロ。",
+        "executable_check_rule": "0〜1.5秒区間に90 IRE超が画面50%を超えるフレームが3f以上存在する場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-067",
+          "HK-069"
+        ]
+      },
+      {
+        "id": "HK-AP-025",
+        "severity": "P1",
+        "name": "BGMイントロの『8小節待ち』を映像まで律儀に待ってしまう間延び開幕",
+        "symptom": "フル尺楽曲の静かな8小節イントロをそのまま使い、最初の15秒間たいした展開もないまま引っ張ってSNS視聴者の9割が離脱する。",
+        "why_it_fails": "30秒・15秒フォーマットでは2小節（3.75秒）以内に最初の展開ギアを入れないと維持率が崩壊する。",
+        "ai_slop_example": "30秒動画なのに最初の15秒ずっと同じイントロループと風景が続く構成。",
+        "executable_check_rule": "30秒以下の企画で最初の構成転換（Beat 1->2）が全体の25%（7.5秒）を超える場合にFAIL。",
+        "fix_recipe_ids": [
+          "HK-065",
+          "HK-067"
+        ]
       }
     ],
     "total_recipes": 64
   },
   "audit": {
-    "audited_at": "2026-12-25T09:47:41+09:00",
+    "audited_at": "2026-12-25T13:06:19+09:00",
     "ground_truth_source": "live_tidb",
     "status": "PASS",
-    "recipes_checked": 48,
-    "anti_patterns_checked": 10,
-    "evidence_entries_checked": 468,
-    "unique_evidence_videos_verified": 461,
+    "recipes_checked": 88,
+    "anti_patterns_checked": 25,
+    "evidence_entries_checked": 740,
+    "unique_evidence_videos_verified": 690,
     "calibration_breakdown": {
       "calibrated_verified": 275,
       "calibrated_unverified_genre": 71,
       "legacy_uncalibrated": 115
     },
     "action_breakdown": {
-      "bookmark_save": 13,
-      "purchase_or_cv": 11,
-      "quote_rt_buzz": 9,
-      "reply_discussion": 2,
-      "share_empathy": 13
+      "quote_rt_buzz": 15,
+      "bookmark_save": 25,
+      "purchase_or_cv": 16,
+      "reply_discussion": 7,
+      "share_empathy": 19,
+      "click_cv": 2,
+      "quote_rt": 3,
+      "empathy": 1
     },
-    "hook_recipes_sha256": "75ef89e8f0aacee6fb49ba9f27079f0ba6a5dfe0d3f81effe5ec7bac6e9fda2b",
+    "hook_recipes_sha256": "7d2c145f3efbe33ca66f7306b70422dc9ce135339f0cb7064bd5a69c2362cec5",
     "error_count": 0,
     "warning_count": 0,
     "errors": [],

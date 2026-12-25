@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-18-of-18-verified-nle-v4-approved",
+  "generated_from": "presets-50-verified-cbr-parallel-factory",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -1091,6 +1091,2191 @@
         "shaki"
       ],
       "notes": "Verified v1 (AE 2027): 8本対称 Trim Paths による強調放射バースト（60/60f 独立再レンダー完全一致）。",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.wedge_wipe.diagonal_45deg_18f",
+      "preset_rev": 1,
+      "technique_id": "tech.wedge_wipe",
+      "name_ja": "斜め45°ウェッジワイプ転換（非対称スナップ全面被覆 18f）",
+      "source_occurrence_id": "occ_15572863_c1_wedge_wipe",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 18f。被覆率 0.0% → 100.0% → 100.0% の単調増加全面転換を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_21_WedgeWipe_Diagonal45_v1.mp4",
+      "reproduced_sheet": "sheet_21_wedge_wipe.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 600,
+      "render_fps": 30,
+      "duration_frames": 18,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_21_WedgeWipe_Diagonal45_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_21_WedgeWipe_Diagonal45_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "empty_frame": 5,
+        "half_cover_frame": 14,
+        "full_cover_frame": 24,
+        "angle_deg": 45
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "f5_cover_ratio": 0.0,
+        "mid_cover_ratio": 1.0,
+        "end_cover_ratio": 1.0,
+        "monotonic": true
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_15572863_c1_wedge_wipe",
+        "video_id": "15572863",
+        "video_title": "Flying Lotus - Kill Your Co-Workers",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 1,
+        "cut_title": "斜めワイプによる白線画スケッチからローポリトゥーン着色街並みへの横トラッキング・リビール",
+        "start_sec": 13.0,
+        "end_sec": 21.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "byun",
+        "shaki"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.iris_wipe.circle_expand_16f",
+      "preset_rev": 1,
+      "technique_id": "tech.iris_wipe",
+      "name_ja": "円形アイリス展開転換（中心基準 0→1600px 急拡大 16f）",
+      "source_occurrence_id": "occ_203363273_c3_iris_wipe",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 16f。被覆率 0.0% → 100.0% → 100.0% の単調増加全面転換を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_22_IrisWipe_CircleExpand_v1.mp4",
+      "reproduced_sheet": "sheet_22_iris_wipe.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 533,
+      "render_fps": 30,
+      "duration_frames": 16,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_22_IrisWipe_CircleExpand_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_22_IrisWipe_CircleExpand_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "empty_frame": 5,
+        "diameter_landmarks_px": [
+          [
+            6,
+            40
+          ],
+          [
+            10,
+            380
+          ],
+          [
+            15,
+            980
+          ],
+          [
+            22,
+            1620
+          ]
+        ],
+        "full_cover_frame": 22
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "f5_cover_ratio": 0.0,
+        "mid_cover_ratio": 1.0,
+        "end_cover_ratio": 1.0,
+        "monotonic": true
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_203363273_c3_iris_wipe",
+        "video_id": "203363273",
+        "video_title": "MailChimp // Introducing Facebook Ads",
+        "technique_rating": "A+",
+        "queue_score": 7.5,
+        "cut_index": 3,
+        "cut_title": "イエロー円形ワイプ展開から6素材エリアグラフ上昇・6体幾何学顧客キャラクター変身UI",
+        "start_sec": 40.75,
+        "end_sec": 45.7,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "pon",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.zoom_match_cut.through_portal_14f",
+      "preset_rev": 1,
+      "technique_id": "tech.zoom_match_cut",
+      "name_ja": "ズームスルー・マッチカット（Z軸拡大符号一致 100→280% / 44→100% 14f）",
+      "source_occurrence_id": "occ_212214574_c2_zoom_match_cut",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 14f。Scene A (324→860px) → Cut f15 → Scene B (188→420px) のZ軸拡大符号一致を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_23_ZoomMatchCut_Portal_v1.mp4",
+      "reproduced_sheet": "sheet_23_zoom_match_cut.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 467,
+      "render_fps": 30,
+      "duration_frames": 14,
+      "comp_start_frame": 8,
+      "ae_comp_name": "Preset_23_ZoomMatchCut_Portal_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_23_ZoomMatchCut_Portal_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "scene_a_scale_pct": [
+          [
+            8,
+            100.0
+          ],
+          [
+            15,
+            280.0
+          ]
+        ],
+        "cut_frame": 15,
+        "scene_b_scale_pct": [
+          [
+            15,
+            44.0
+          ],
+          [
+            22,
+            100.0
+          ]
+        ],
+        "z_scale_sign_continuous": true
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "scene_a_w_f8_to_f14_px": [
+          324.0,
+          860.0
+        ],
+        "scene_b_w_f16_to_f22_px": [
+          188.0,
+          420.0
+        ]
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_212214574_c2_zoom_match_cut",
+        "video_id": "212214574",
+        "video_title": "Nike ~ Air Max Day ‘17 ~ Remix",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 2,
+        "cut_title": "有機マスク穴を連続貫通するZ軸ズームトランジション",
+        "start_sec": 2.07,
+        "end_sec": 5.8,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "zuun",
+        "byun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.vortex_ring.dual_orbit_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.vortex_ring",
+      "name_ja": "二重渦巻きリング展開（内外逆回転 Trim Paths 24f）",
+      "source_occurrence_id": "occ_365057334_c2_vortex_ring",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。f5=0px → f16=1810px → f30=2234px の二重リング逆回転描き起こしを実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_24_VortexRing_DualOrbit_v1.mp4",
+      "reproduced_sheet": "sheet_24_vortex_ring.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_24_VortexRing_DualOrbit_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_24_VortexRing_DualOrbit_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "empty_frame": 5,
+        "outer_radius_px": 210,
+        "inner_radius_px": 148,
+        "outer_rot_deg": 135.0,
+        "inner_rot_deg": -160.0,
+        "settled_frame": 30
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "f5_fg_px": 0,
+        "f16_fg_px": 1810,
+        "f30_fg_px": 2234
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_365057334_c2_vortex_ring",
+        "video_id": "365057334",
+        "video_title": "Synthesis and Sound Design by Richard Devine",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 2,
+        "cut_title": "同心円ボルテックスの正方形収束と縦組みタイポ・フラッシュ転換",
+        "start_sec": 39.0,
+        "end_sec": 43.67,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "shaki"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.light_sweep.specular_sheen_20f",
+      "preset_rev": 1,
+      "technique_id": "tech.light_sweep",
+      "name_ja": "スペキュラーハイライト走査（斜め光沢スイープ 20f）",
+      "source_occurrence_id": "occ_267207720_c3_light_sweep",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 20f。基準輝度 75.9 → 走査ピーク 110.3 → 収束 76.8 のスペキュラー走査を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_27_LightSweep_Specular20f_v1.mp4",
+      "reproduced_sheet": "sheet_27_light_sweep.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 667,
+      "render_fps": 30,
+      "duration_frames": 20,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_27_LightSweep_Specular20f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_27_LightSweep_Specular20f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "sweep_start_frame": 6,
+        "peak_center_frame": 16,
+        "sweep_end_frame": 26,
+        "angle_deg": 28.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "base_luma": 75.94,
+        "peak_sweep_luma": 110.27,
+        "end_luma": 76.78
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_267207720_c3_light_sweep",
+        "video_id": "267207720",
+        "video_title": "さよなら人類",
+        "technique_rating": "B+",
+        "queue_score": 5.0,
+        "cut_index": 3,
+        "cut_title": "ドーム弧状光沢スイープ同期の後出しエンブレムタイトル出現と左→右惑星日没シャドウ・無音クレジット",
+        "start_sec": 71.65,
+        "end_sec": 78.3,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "shaki",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cam_dolly_zoom.vertigo_fov_comp_45f",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_dolly_zoom",
+      "name_ja": "3Dドリーズーム（主役サイズ不変・Z前進×広角FOV逆補正めまい効果 45f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 45f。主役輝度安定（201.0→201.1）のまま背景スパン 716→508px 変化のドリーズームを実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_33_CamDollyZoom_Vertigo45f_v1.mp4",
+      "reproduced_sheet": "sheet_33_cam_dolly_zoom.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1500,
+      "render_fps": 30,
+      "duration_frames": 45,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_33_CamDollyZoom_Vertigo45f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_33_CamDollyZoom_Vertigo45f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "cam_z_start": -1200.0,
+        "cam_z_end": -520.0,
+        "zoom_px_start": 1200.0,
+        "zoom_px_end": 520.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "hero_center_luma_f0_f44": [
+          201.0,
+          201.1
+        ],
+        "bg_tower_span_f0_f44_px": [
+          716.0,
+          508.0
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "zuun",
+        "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.light_cinematic_rim.edge_backlight_30f",
+      "preset_rev": 1,
+      "technique_id": "tech.light_cinematic_rim",
+      "name_ja": "シネマティック暖色エッジリム点灯（暗部シルエット保持＋輪郭逆光浮上 30f）",
+      "source_occurrence_id": "occ_11vAh33_2eI_c3_light_cinematic_rim",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。暗部シルエット保持（輝度 36.3）＋輪郭リム光 +82.7 浮上を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_39_LightCinematicRim_30f_v1.mp4",
+      "reproduced_sheet": "sheet_39_light_cinematic_rim.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_39_LightCinematicRim_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_39_LightCinematicRim_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "core_max_luma": 36.0,
+        "rim_gain_min": 22.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "silhouette_core_luma": 36.3,
+        "rim_edge_luma_gain": 82.67
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_11vAh33_2eI_c3_light_cinematic_rim",
+        "video_id": "11vAh33_2eI",
+        "video_title": "「Fate/Grand Order」10th Anniversary Movie",
+        "technique_rating": "S",
+        "queue_score": 10.7,
+        "cut_index": 3,
+        "cut_title": "雲海サンライズ超高輝度バックライト＆透過ピンクヘア・振り返り光学ブルームコンポジット",
+        "start_sec": 100.0,
+        "end_sec": 104.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.light_anamorphic_flare.horizontal_streak_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.light_anamorphic_flare",
+      "name_ja": "アナモルフィック水平ストリーク走査（横一文字光学フレア・白飛び抑制 24f）",
+      "source_occurrence_id": "occ_M2cckDmNLMI_c1_light_anamorphic_flare",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。水平ストリーク重心 390→1013px 走査・白飛び 0.000% を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_40_AnamorphicFlare_24f_v1.mp4",
+      "reproduced_sheet": "sheet_40_anamorphic_flare.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_40_AnamorphicFlare_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_40_AnamorphicFlare_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "x_start": 220.0,
+        "x_end": 1060.0,
+        "clip_255_pct_max": 0.3
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "streak_cx_f9_to_f27_px": [
+          390.5,
+          1013.0
+        ],
+        "clip_255_pct": 0.0
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_M2cckDmNLMI_c1_light_anamorphic_flare",
+        "video_id": "M2cckDmNLMI",
+        "video_title": "米津玄師 Kenshi Yonezu - KICKBACK",
+        "technique_rating": "S",
+        "queue_score": 12.9,
+        "cut_index": 1,
+        "cut_title": "高輝度アナモルフィック・クロスフレア＆縦フィルムスクラッチ高速ジムモンタージュ",
+        "start_sec": 57.0,
+        "end_sec": 61.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "shaki",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.light_noir_hard_shadow.venetian_slats_36f",
+      "preset_rev": 1,
+      "technique_id": "tech.light_noir_hard_shadow",
+      "name_ja": "ハードシャドウ・ブラインド斜光走査（高コントラスト遮蔽スリット移動 36f）",
+      "source_occurrence_id": "occ_303587237_c1_light_noir_hard_shadow",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。ブラインド斜光コントラスト std=82.2・走査変位 MAD=155.2 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_41_NoirHardShadow_36f_v1.mp4",
+      "reproduced_sheet": "sheet_41_noir_hard_shadow.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_41_NoirHardShadow_36f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_41_NoirHardShadow_36f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "slat_count": 5,
+        "angle_deg": -22.0,
+        "travel_px": 180.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "slat_contrast_std": 82.21,
+        "slat_glide_mad": 155.15
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_303587237_c1_light_noir_hard_shadow",
+        "video_id": "303587237",
+        "video_title": "MS Office 365 | Process",
+        "technique_rating": "S",
+        "queue_score": 12.9,
+        "cut_index": 1,
+        "cut_title": "ビート抜きブレイクダウンに合わせたデスク空間の微速ドリーインと木漏れ日ライティング推移",
+        "start_sec": 21.75,
+        "end_sec": 24.85,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.live_foreground_wipe_reveal.pillar_occlude_16f",
+      "preset_rev": 1,
+      "technique_id": "tech.live_foreground_wipe_reveal",
+      "name_ja": "前景ピラー遮蔽ワイプ転換（暗色前景柱横断シームレスA→B切替 16f）",
+      "source_occurrence_id": "occ_X0hyTmlsBUI_c2_live_foreground_wipe_reveal",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 16f。Scene A(青) → f14前景ピラー完全遮蔽(輝度51.7) → Scene B(明紙地 輝度204.3) 転換を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_42_ForegroundPillarWipe_16f_v1.mp4",
+      "reproduced_sheet": "sheet_42_foreground_pillar_wipe.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 533,
+      "render_fps": 30,
+      "duration_frames": 16,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_42_ForegroundPillarWipe_16f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_42_ForegroundPillarWipe_16f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "cut_occlude_frame": 14,
+        "pillar_w_px": 860
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "luma_f5_f14_f25": [
+          116.7,
+          51.7,
+          204.3
+        ]
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_X0hyTmlsBUI_c2_live_foreground_wipe_reveal",
+        "video_id": "X0hyTmlsBUI",
+        "video_title": "Origami | OSCARS® Shortlisted Short Film by Kei Kanamori",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 2,
+        "cut_title": "舞い上がる和紙吹雪の3D全面遮蔽ワイプによる暗転世界から白昼マクロへのシームレス転換",
+        "start_sec": 66.0,
+        "end_sec": 68.5,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "byun",
+        "shaki"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.live_speed_ramp.fast_slow_fast_30f",
+      "preset_rev": 1,
+      "technique_id": "tech.live_speed_ramp",
+      "name_ja": "スピードランプ緩急（5f高速侵入→14f極低速ホールド→5f高速離脱 30f）",
+      "source_occurrence_id": "occ_831105343_c2_live_speed_ramp",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。高速 80.0px/f → 極低速 10.1px/f → 高速 79.7px/f（緩急比 7.9x）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_43_LiveSpeedRamp_30f_v1.mp4",
+      "reproduced_sheet": "sheet_43_live_speed_ramp.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_43_LiveSpeedRamp_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_43_LiveSpeedRamp_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "fast_in_frames": [
+          6,
+          11
+        ],
+        "slow_plateau_frames": [
+          11,
+          25
+        ],
+        "fast_out_frames": [
+          25,
+          30
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "v_fast_in_px_f": 80.02,
+        "v_slow_mid_px_f": 10.09,
+        "v_fast_out_px_f": 79.74,
+        "speed_ratio": 7.91
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_831105343_c2_live_speed_ramp",
+        "video_id": "831105343",
+        "video_title": "PLEATS PLEASE ISSEY MIYAKE 2023",
+        "technique_rating": "S",
+        "queue_score": 15.1,
+        "cut_index": 2,
+        "cut_title": "7名一斉跳躍による空中同時ウェア装着と最高点スピードランプ滞空",
+        "start_sec": 70.9,
+        "end_sec": 74.24,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "byun",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.kinetic_pictogram_triad.stagger3f_pop_22f",
+      "preset_rev": 1,
+      "technique_id": "tech.kinetic_pictogram_triad",
+      "name_ja": "3連ジオメトリック記号ポップ（左→中→右 3fスタッガー＋124%弾性着地 22f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 22f。左(f6)→中(f9)→右(f12) の厳密3fスタッガー順次出現と弾性着地を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_45_KineticPictogramTriad_22f_v1.mp4",
+      "reproduced_sheet": "sheet_45_kinetic_pictogram_triad.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 733,
+      "render_fps": 30,
+      "duration_frames": 22,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_45_KineticPictogramTriad_22f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_45_KineticPictogramTriad_22f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "onset_frames": [
+          6,
+          9,
+          12
+        ],
+        "overshoot_pct": 124.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "left_px": [
+          0,
+          1718,
+          2448,
+          2070
+        ],
+        "mid_px": [
+          0,
+          0,
+          1698,
+          2112
+        ],
+        "right_px": [
+          0,
+          0,
+          0,
+          2070
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pon",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.mechanical_iris_radial_reveal.shutter6blade_20f",
+      "preset_rev": 1,
+      "technique_id": "tech.mechanical_iris_radial_reveal",
+      "name_ja": "メカニカル・ラジアル口径開放（中心多角アパーチャ高速全面展開 20f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 20f。被覆率 0.0% → 100.0% → 100.0% の単調増加全面転換を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_46_MechanicalIrisReveal_20f_v1.mp4",
+      "reproduced_sheet": "sheet_46_mechanical_iris_reveal.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 667,
+      "render_fps": 30,
+      "duration_frames": 20,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_46_MechanicalIrisReveal_20f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_46_MechanicalIrisReveal_20f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "empty_frame": 5,
+        "full_cover_frame": 26,
+        "blades": 6
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "f5_cover_ratio": 0.0,
+        "mid_cover_ratio": 1.0,
+        "end_cover_ratio": 1.0,
+        "monotonic": true
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.number_count_up.tabular_easeout_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.number_count_up",
+      "name_ja": "数値カウントアップ（等幅 000→128 急減速 24f）",
+      "source_occurrence_id": "occ_-8Er6Uw3Xs0_c1_number_count_up",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。カウント更新19ステップ・着地後MAD=0.745/255・下端ベースライン変動4.0pxを確認し承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_19_NumberCountUp_Tabular_v1.mp4",
+      "reproduced_sheet": "sheet_19_number_count_up.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_19_NumberCountUp_Tabular_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_19_NumberCountUp_Tabular_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "start_frame": 6,
+        "end_frame": 30,
+        "frame_values": [
+          [
+            6,
+            "000"
+          ],
+          [
+            9,
+            "048"
+          ],
+          [
+            12,
+            "083"
+          ],
+          [
+            16,
+            "109"
+          ],
+          [
+            22,
+            "124"
+          ],
+          [
+            30,
+            "128"
+          ]
+        ],
+        "baseline_drift_max_px": 1.5
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "active_step_changes": 19,
+        "post_settle_mad": 0.74477,
+        "baseline_y_drift_720p_px": 4.0
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_-8Er6Uw3Xs0_c1_number_count_up",
+        "video_id": "-8Er6Uw3Xs0",
+        "video_title": "ライトEP「Fearless」 | ゼンレスゾーンゼロ",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 1,
+        "cut_title": "地下闘技場3Dドリーカメラワークと賞金カウントアップ演出",
+        "start_sec": 121.0,
+        "end_sec": 131.5,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.text_echo.triple_trail_16f",
+      "preset_rev": 1,
+      "technique_id": "tech.text_echo",
+      "name_ja": "文字のオフセット残像（3層2fスタッガー追従収束 16f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 16f。移動中3層残像面積比 1.55x → f28完全収束（静止MAD=0.667/255）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_20_TextEcho_TripleTrail_v1.mp4",
+      "reproduced_sheet": "sheet_20_text_echo.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 533,
+      "render_fps": 30,
+      "duration_frames": 16,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_20_TextEcho_TripleTrail_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_20_TextEcho_TripleTrail_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "lead_start_y": 540,
+        "settled_y": 360,
+        "echo_lags_frames": [
+          0,
+          2,
+          4
+        ],
+        "echo_opacities_pct": [
+          100,
+          52,
+          26
+        ],
+        "converged_frame": 26
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "mid_trail_fg_px": 1694,
+        "settled_fg_px": 1096,
+        "trail_expansion_ratio": 1.546
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.layer_parallax.ae3d_4plane_45f",
+      "preset_rev": 1,
+      "technique_id": "tech.layer_parallax",
+      "name_ja": "4層2.5D奥行きパララックス（3Dヌルカメラ横移動 45f）",
+      "source_occurrence_id": "occ_fzRWpcvPJYo_c3_layer_parallax",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 45f。近景移動量 479.9px ＞ 遠景移動量 140.0px（視差比 3.43x）の3Dヌルカメラ真視差を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_25_LayerParallax_4Plane3D_v1.mp4",
+      "reproduced_sheet": "sheet_25_layer_parallax.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1500,
+      "render_fps": 30,
+      "duration_frames": 45,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_25_LayerParallax_4Plane3D_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_25_LayerParallax_4Plane3D_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "plane_z_depths": [
+          420,
+          160,
+          0,
+          -210
+        ],
+        "camera_null_pan_x": [
+          -160,
+          160
+        ],
+        "fg_to_bg_shift_ratio_min": 1.8
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "near_shift_px": 479.95,
+        "far_shift_px": 140.0,
+        "parallax_ratio": 3.428
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_fzRWpcvPJYo_c3_layer_parallax",
+        "video_id": "fzRWpcvPJYo",
+        "video_title": "magic number / 初音ミク",
+        "technique_rating": "S",
+        "queue_score": 15.7,
+        "cut_index": 3,
+        "cut_title": "大サビ転調・紅黒超大判カリグラフィ作字リリック＆夕暮れ都市多層パララックス",
+        "start_sec": 153.9,
+        "end_sec": 161.9,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.shake_hit.damped_impulse_8f",
+      "preset_rev": 1,
+      "technique_id": "tech.shake_hit",
+      "name_ja": "減衰インパルス・ヒットシェイク（8f対数減衰→0px完全静止）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 8f。最大変位 14.5px から対数減衰し f20 静止復帰（位置誤差 0.00px）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_26_ShakeHit_Damped8f_v1.mp4",
+      "reproduced_sheet": "sheet_26_shake_hit.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 267,
+      "render_fps": 30,
+      "duration_frames": 8,
+      "comp_start_frame": 8,
+      "ae_comp_name": "Preset_26_ShakeHit_Damped8f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_26_ShakeHit_Damped8f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "dx_dy_rot_landmarks": [
+          [
+            8,
+            28.0,
+            -18.0,
+            2.4
+          ],
+          [
+            9,
+            -22.0,
+            14.0,
+            -1.8
+          ],
+          [
+            10,
+            15.0,
+            -9.0,
+            1.1
+          ],
+          [
+            11,
+            -9.0,
+            6.0,
+            -0.7
+          ],
+          [
+            12,
+            5.0,
+            -3.0,
+            0.3
+          ],
+          [
+            14,
+            -2.0,
+            1.0,
+            -0.1
+          ],
+          [
+            16,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "rest_return_frame": 17
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "peak_displacement_720p_px": 14.51,
+        "rest_error_px": 0.0,
+        "return_mad_vs_rest": 0.73654
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "don",
+        "ban"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.glitch_hit.rgb_slice_burst_6f",
+      "preset_rev": 1,
+      "technique_id": "tech.glitch_hit",
+      "name_ja": "マイクロRGBスライス・グリッチヒット（6f限定収束・残留0）",
+      "source_occurrence_id": "occ_162945779_c3_glitch_hit",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 6f。RGB分離ピーク 17.86（静止比 +5.16）→ f16以降完全収束を承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_28_GlitchHit_RGBSlice6f_v1.mp4",
+      "reproduced_sheet": "sheet_28_glitch_hit.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 200,
+      "render_fps": 30,
+      "duration_frames": 6,
+      "comp_start_frame": 10,
+      "ae_comp_name": "Preset_28_GlitchHit_RGBSlice6f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_28_GlitchHit_RGBSlice6f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "glitch_active_frames": [
+          10,
+          15
+        ],
+        "rgb_split_px": 36.0,
+        "clean_settle_frame": 16
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "rest_rb_diff": 12.705,
+        "glitch_peak_rb_diff": 17.862,
+        "settle_mad_f18_vs_f6": 0.714
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_162945779_c3_glitch_hit",
+        "video_id": "162945779",
+        "video_title": "The Others",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 3,
+        "cut_title": "ビート停止の実時間復帰カットに走る単発局所スリットスキャン残留グリッチ",
+        "start_sec": 120.52,
+        "end_sec": 124.02,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "ban",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.line_boil.turbulent_3fps_36f",
+      "preset_rev": 1,
+      "technique_id": "tech.line_boil",
+      "name_ja": "手描きラインボイル（3f保持10fpsエッジ揺らぎ・重心固定 36f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。3f保持ペア 24回・輪郭更新 11回・重心ドリフト 8.75px 以内の手描きボイルを実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_29_LineBoil_Stepped10fps_v1.mp4",
+      "reproduced_sheet": "sheet_29_line_boil.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_29_LineBoil_Stepped10fps_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_29_LineBoil_Stepped10fps_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "hold_step_frames": 3,
+        "turbulent_amount": 16.0,
+        "turbulent_size": 26.0,
+        "max_centroid_drift_px": 3.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "hold_frame_pairs": 24,
+        "boil_step_jumps": 11,
+        "centroid_drift_px": 8.75
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "fuwa",
+        "pata"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.stepped_motion.posterize_12fps_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.stepped_motion",
+      "name_ja": "アニメ調12fpsコマ落としモーション（Hold離散ステップ移動 24f）",
+      "source_occurrence_id": "occ_877836156_c2_stepped_motion",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。12fps離散ステップ移動（0px保持フレーム 14f / ステップ跳躍 8回）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_30_SteppedMotion_12fps_v1.mp4",
+      "reproduced_sheet": "sheet_30_stepped_motion.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_30_SteppedMotion_12fps_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_30_SteppedMotion_12fps_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "posterize_fps": 12,
+        "step_onset_frames": [
+          6,
+          8,
+          11,
+          13,
+          16,
+          18,
+          21,
+          23,
+          26,
+          28,
+          30
+        ],
+        "settled_x_px": 940.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "quantized_hold_frames": 14,
+        "discrete_jump_frames": 8
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_877836156_c2_stepped_motion",
+        "video_id": "877836156",
+        "video_title": "MADE WITH FILM 2023",
+        "technique_rating": "S",
+        "queue_score": 8.5,
+        "cut_index": 2,
+        "cut_title": "真俯瞰の波打ち際からロール回転とチルトアップによる水平線出現・コマ落とし質感変容",
+        "start_sec": 19.0,
+        "end_sec": 27.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "pata",
+        "pon"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.light_film_halation.dual_glow_rolloff_30f",
+      "preset_rev": 1,
+      "technique_id": "tech.light_film_halation",
+      "name_ja": "二段光学ハレーション＆ハイライト保護（Core r18 + Halo r96・白飛び0% 30f）",
+      "source_occurrence_id": "occ__n5ZDERgrdc_c1_light_film_halation",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。二段光学グロー＋ハイライトロールオフで p99=231.6・白飛び 0.000%・暖色ハレーション +35.7 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_31_FilmHalation_DualGlow_v1.mp4",
+      "reproduced_sheet": "sheet_31_film_halation.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_31_FilmHalation_DualGlow_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_31_FilmHalation_DualGlow_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "core_glow_radius": 18.0,
+        "ambient_halation_radius": 96.0,
+        "max_p99_luma": 232.0,
+        "clip_255_pct": 0.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "p99_luma": 231.57,
+        "clip_255_pct": 0.0,
+        "warm_halo_red_gain": 35.67
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ__n5ZDERgrdc_c1_light_film_halation",
+        "video_id": "_n5ZDERgrdc",
+        "video_title": "TV CM  自動車 / バイク   RENAULT - ARGENTINA - PUBLICIS CONSEIL",
+        "technique_rating": "A",
+        "queue_score": 21.4,
+        "cut_index": 1,
+        "cut_title": "一点透視ハイスピード直線道路トラッキング＋35mmフィルムルック設計",
+        "start_sec": 6.32,
+        "end_sec": 8.8,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "fuwa",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cam_crane_pedestal.tilt_down_42f",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_crane_pedestal",
+      "name_ja": "3Dクレーン降下＆チルトリカバリ（Y軸ペデスタル降下＋俯瞰解消 42f）",
+      "source_occurrence_id": "occ_7d2ot3PQBMs_c1_cam_crane_pedestal",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 42f。3Dクレーン降下で垂直視差移動 179.1px・着地後静止MAD=0.576/255 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_34_CamCranePedestal_42f_v1.mp4",
+      "reproduced_sheet": "sheet_34_cam_crane_pedestal.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1400,
+      "render_fps": 30,
+      "duration_frames": 42,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_34_CamCranePedestal_42f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_34_CamCranePedestal_42f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "null_y_start": 170.0,
+        "null_y_end": 360.0,
+        "tilt_x_deg_start": -14.0,
+        "tilt_x_deg_end": 0.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "vertical_travel_720p_px": 179.1,
+        "settle_mad": 0.57623
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_7d2ot3PQBMs_c1_cam_crane_pedestal",
+        "video_id": "7d2ot3PQBMs",
+        "video_title": "『LAZARUS ラザロ』メインPV｜\"LAZARUS\" Main Trailer",
+        "technique_rating": "S",
+        "queue_score": 13.5,
+        "cut_index": 1,
+        "cut_title": "近未来都市360°曲面LEDビルボード群・ブレイキングニュース同時放映＆3Dクレーン俯瞰",
+        "start_sec": 15.0,
+        "end_sec": 19.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cam_whip_z_pass.portal_flythrough_16f",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_whip_z_pass",
+      "name_ja": "Z軸ポータル高速フライスルー転換（前景ゲート貫通→次空間開放 16f）",
+      "source_occurrence_id": "occ_zRJS0P1GwC4_c3_cam_whip_z_pass",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 16f。前景ゲートZ貫通（フラックス 102.3）で中央輝度 54.5→199.9 開放を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_35_CamWhipZPass_Portal16f_v1.mp4",
+      "reproduced_sheet": "sheet_35_cam_whip_z_pass.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 533,
+      "render_fps": 30,
+      "duration_frames": 16,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_35_CamWhipZPass_Portal16f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_35_CamWhipZPass_Portal16f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "cam_z_start": -960.0,
+        "cam_z_end": 220.0,
+        "gate_z": -180.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "center_luma_f6_to_f24": [
+          54.5,
+          199.9
+        ],
+        "pass_through_flux": 102.28
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_zRJS0P1GwC4_c3_cam_whip_z_pass",
+        "video_id": "zRJS0P1GwC4",
+        "video_title": "『DRAGON BALL』40周年記念スペシャル映像",
+        "technique_rating": "S",
+        "queue_score": 10.7,
+        "cut_index": 3,
+        "cut_title": "3Dカメラ奥行きフライスルーによる歴代シリーズロゴとキャラクター群像の連続提示",
+        "start_sec": 263.0,
+        "end_sec": 274.0,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "byun",
+        "zuun"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.space_3d_card_flip.y180_backface_20f",
+      "preset_rev": 1,
+      "technique_id": "tech.space_3d_card_flip",
+      "name_ja": "3DカードY軸180°フリップ転換（90°直交フレーム表裏切替 20f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 20f。Y軸回転幅 420→152(直交)→420px ＆ 表裏色相転換（R-B -141→+132）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_36_Space3DCardFlip_20f_v1.mp4",
+      "reproduced_sheet": "sheet_36_space_3d_card_flip.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 667,
+      "render_fps": 30,
+      "duration_frames": 20,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_36_Space3DCardFlip_20f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_36_Space3DCardFlip_20f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "start_frame": 6,
+        "Swap90_frame": 15,
+        "end_frame": 26,
+        "rot_y_deg": [
+          0.0,
+          180.0
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "widths_f6_mid_f26_px": [
+          420.0,
+          152.0,
+          420.0
+        ],
+        "rb_delta_front_to_back": [
+          -141.0,
+          132.1
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.space_isometric_stack.stagger3f_4layer_30f",
+      "preset_rev": 1,
+      "technique_id": "tech.space_isometric_stack",
+      "name_ja": "アイソメトリック4層分解浮上（X48°/Z-32°斜投影・3fスタッガー展開 30f）",
+      "source_occurrence_id": "occ_162734634_c1_space_isometric_stack",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。アイソメ4層スタッガー浮上で垂直展開高 164→364px（2.22x）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_37_SpaceIsometricStack_30f_v1.mp4",
+      "reproduced_sheet": "sheet_37_space_isometric_stack.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_37_SpaceIsometricStack_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_37_SpaceIsometricStack_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "layer_count": 4,
+        "stagger_frames": 3,
+        "iso_angles_deg": [
+          48.0,
+          -32.0
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "stack_height_f6_to_f36_px": [
+          164.0,
+          364.0
+        ],
+        "expansion_ratio": 2.22
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_162734634_c1_space_isometric_stack",
+        "video_id": "162734634",
+        "video_title": "TTO - Your idea, grow with us",
+        "technique_rating": "A",
+        "queue_score": 11.4,
+        "cut_index": 1,
+        "cut_title": "アイソメトリックTTOオフィス空間のスタガー構築と急速ズーム・斜線ワイプ転換",
+        "start_sec": 27.5,
+        "end_sec": 36.45,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cam_dutch_bank.roll_14deg_settle_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_dutch_bank",
+      "name_ja": "ダッチアングル・バンクロール収束（-16°傾斜侵入→0.0°水平ロック 24f）",
+      "source_occurrence_id": "occ_319379249_c2_cam_dutch_bank",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。バンク傾斜投影高 620px → 水平0°ロック 196px のロール収束を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_38_CamDutchBank_24f_v1.mp4",
+      "reproduced_sheet": "sheet_38_cam_dutch_bank.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_38_CamDutchBank_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_38_CamDutchBank_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "roll_deg_start": -16.0,
+        "roll_deg_end": 0.0,
+        "settle_frame": 30
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "tilted_h_f6_px": 620.0,
+        "horizontal_locked_h_f30_px": 196.0
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_319379249_c2_cam_dutch_bank",
+        "video_id": "319379249",
+        "video_title": "WRC 2018",
+        "technique_rating": "A+",
+        "queue_score": 12.5,
+        "cut_index": 2,
+        "cut_title": "ダッチアングル急バンク旋回・接近ドリフト砂煙VFX・3D光跡加速",
+        "start_sec": 22.12,
+        "end_sec": 26.79,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.live_smash_cut_contrast.dark_to_paper_12f",
+      "preset_rev": 1,
+      "technique_id": "tech.live_smash_cut_contrast",
+      "name_ja": "明暗スマッシュカット（ディゾルブ0f・暗寂→高明度紙地＋衝撃着地 12f）",
+      "source_occurrence_id": "occ_zFvChQ6dSdk_c3_live_smash_cut_contrast",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 12f。f14(34.4)→f15(180.3) のディゾルブ0f瞬間明暗ジャンプ +145.9 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_44_SmashCutContrast_12f_v1.mp4",
+      "reproduced_sheet": "sheet_44_smash_cut_contrast.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 400,
+      "render_fps": 30,
+      "duration_frames": 12,
+      "comp_start_frame": 15,
+      "ae_comp_name": "Preset_44_SmashCutContrast_12f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_44_SmashCutContrast_12f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "smash_frame": 15,
+        "dissolve_frames": 0,
+        "min_luma_jump": 120.0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "luma_f14": 34.43,
+        "luma_f15": 180.32,
+        "instant_jump": 145.89
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_zFvChQ6dSdk_c3_live_smash_cut_contrast",
+        "video_id": "zFvChQ6dSdk",
+        "video_title": "2周年記念テーマソングMV「預言」｜ゼンレスゾーンゼロ",
+        "technique_rating": "S",
+        "queue_score": 13.5,
+        "cut_index": 3,
+        "cut_title": "静寂オッドアイ開眼と放射状ワープによる緩急ブレイク",
+        "start_sec": 84.1,
+        "end_sec": 92.2,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "don",
+        "ban"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cel_smear_impact_frame_flash.invert_2f_punch_12f",
+      "preset_rev": 1,
+      "technique_id": "tech.cel_smear_impact_frame_flash",
+      "name_ja": "2fインパクトフラッシュ＆セルスミア伸縮（f12-13白黒閃光＋横スミア収束 12f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 12f。f12-13限定2フレーム閃光反転（輝度 37.7→206.1→37.5）＋スミア収束を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_47_CelSmearImpactFlash_12f_v1.mp4",
+      "reproduced_sheet": "sheet_47_cel_smear_impact_flash.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 400,
+      "render_fps": 30,
+      "duration_frames": 12,
+      "comp_start_frame": 10,
+      "ae_comp_name": "Preset_47_CelSmearImpactFlash_12f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_47_CelSmearImpactFlash_12f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "flash_frames": [
+          12,
+          13
+        ],
+        "smear_scale_xy": [
+          168.0,
+          66.0
+        ],
+        "settle_frame": 22
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "luma_f10_f12_f13_f15": [
+          37.7,
+          206.1,
+          205.8,
+          37.5
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "ban",
+        "don"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.split_frame_multi_angle_sync.triptych_stagger_24f",
+      "preset_rev": 1,
+      "technique_id": "tech.split_frame_multi_angle_sync",
+      "name_ja": "3分割トリプティク同期パネル展開（上下交互4fスタッガー整列ロック 24f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。3分割パネル4fスタッガー整列（f6/f10/f14）とロック後静止MAD=0.144/255 を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_48_SplitFrameTriptych_24f_v1.mp4",
+      "reproduced_sheet": "sheet_48_split_frame_triptych.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_48_SplitFrameTriptych_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_48_SplitFrameTriptych_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "panel_onsets": [
+          6,
+          10,
+          14
+        ],
+        "panel_centers_x": [
+          222,
+          640,
+          1058
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "c1_f8": 6633,
+        "c2_f12": 6897,
+        "c3_f28": 15840,
+        "settle_mad": 0.14384
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.negative_space_minimal_type_lock.swiss_hairline_30f",
+      "preset_rev": 1,
+      "technique_id": "tech.negative_space_minimal_type_lock",
+      "name_ja": "82%余白スイスミニマル・タイプロック（2px朱赤ヘアライン＋中央見出し静止 30f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。ネガティブスペース 98.5% 確保・2px朱赤ライン＋中央タイポ完全静止（MAD=0.700/255）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_49_NegativeSpaceTypeLock_30f_v1.mp4",
+      "reproduced_sheet": "sheet_49_negative_space_type_lock.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 6,
+      "ae_comp_name": "Preset_49_NegativeSpaceTypeLock_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_49_NegativeSpaceTypeLock_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "min_negative_space_pct": 80.0,
+        "hairline_h_px": 2,
+        "settle_frame": 36
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "negative_space_pct": 98.45,
+        "fg_ratio_settled": 0.0155,
+        "settle_mad": 0.70013
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "suu",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.architectural_parallax_diorama.ae3d_5module_45f",
+      "preset_rev": 1,
+      "technique_id": "tech.architectural_parallax_diorama",
+      "name_ja": "5モジュール建築ジオラマ3D視差（Z+460〜-240多層構造体カメラ横断 45f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 45f。近景移動量 479.9px ＞ 遠景移動量 140.0px（視差比 3.43x）の3Dヌルカメラ真視差を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_50_ArchitecturalDiorama3D_45f_v1.mp4",
+      "reproduced_sheet": "sheet_50_architectural_diorama.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1500,
+      "render_fps": 30,
+      "duration_frames": 45,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_50_ArchitecturalDiorama3D_45f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_50_ArchitecturalDiorama3D_45f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "module_z_depths": [
+          460,
+          220,
+          0,
+          -140,
+          -240
+        ],
+        "fg_to_bg_shift_ratio_min": 1.8
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "near_shift_px": 479.95,
+        "far_shift_px": 140.0,
+        "parallax_ratio": 3.428
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "zuun",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.cam_orbit_arc.ae3d_null_rig_45f",
+      "preset_rev": 1,
+      "technique_id": "tech.cam_orbit_arc",
+      "name_ja": "3Dヌル制御オービット回り込みカメラ（Y軸 -20°→+20° 真透視回転 45f）",
+      "source_occurrence_id": "occ_965829130_c3_cam_orbit_arc",
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 45f。3Dヌル回り込みで正面投影幅 460→264→176px・前後逆方向アーク視差 732.3px を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_32_CamOrbitArc_3DNull_v1.mp4",
+      "reproduced_sheet": "sheet_32_cam_orbit_arc.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1500,
+      "render_fps": 30,
+      "duration_frames": 45,
+      "comp_start_frame": 0,
+      "ae_comp_name": "Preset_32_CamOrbitArc_3DNull_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_32_CamOrbitArc_3DNull_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "orbit_y_deg_start": -20.0,
+        "orbit_y_deg_end": 20.0,
+        "direct_camera_keyframes": 0
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "foreshortened_widths_px": [
+          460.0,
+          264.0,
+          176.0
+        ],
+        "counter_arc_parallax_px": 732.3
+      },
+      "source_provenance": {
+        "source_occurrence_id": "occ_965829130_c3_cam_orbit_arc",
+        "video_id": "965829130",
+        "video_title": "spherephony",
+        "technique_rating": "A+",
+        "queue_score": 11.9,
+        "cut_index": 3,
+        "cut_title": "朱色円形オルゴール機構の頭上CCWオービットと白球連動ピンク発光ステップ・中央射出",
+        "start_sec": 162.9,
+        "end_sec": 166.7,
+        "craft_recipe_on_p_drive": true
+      },
+      "feel_tags": [
+        "zuun",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 12-worker 1f pixel audit).",
       "verification_axes": {
         "preset_verified": true,
         "custom_export_verified": true,

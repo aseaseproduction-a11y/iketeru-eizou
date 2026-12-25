@@ -1,5 +1,5 @@
 {
-  "schema_version": "4.0",
+  "schema_version": "5.0",
   "updated_at": "2026-12-25",
   "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン83）",
   "ai_reading_protocol": {
@@ -329,140 +329,380 @@
       "pillar": "制作原則",
       "name": "非破壊・編集可能納品（Editable-First）",
       "rule": "指示なしの焼き込み生成AI動画・画像テロップ・音声1トラック合成を禁止。AE(.jsx/.aep)・Premiere(.xml)・Resolve(.py/.otio)・Blender(.py)・分離ステムで納品する。",
-      "linked_ap": "VM-AP-001"
+      "linked_ap": "VM-AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-001",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-002",
       "pillar": "検収原則",
       "name": "自己申告PASS禁止とedit_qc_audit実測監査",
       "rule": "書き出し後は必ずedit_qc_audit.pyと連続フレーム視覚検品を実行し、実測MP4・ステム・EDLの数値を根拠として添付する。",
-      "linked_ap": "VM-AP-002"
+      "linked_ap": "VM-AP-002",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-002",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-003",
       "pillar": "冒頭設計",
       "name": "最初の0〜3秒フック（課題・違和感・視覚衝撃）",
       "rule": "ロゴ出しや長回しイントロで冒頭3秒を消費せず、0.5〜2秒以内にターゲットの注意を掴む視覚または言語フックを提示する。",
-      "linked_ap": "VM-AP-003"
+      "linked_ap": "VM-AP-003",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-003",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-004",
       "pillar": "モーション",
       "name": "非対称イージング徹底（Whip-in 90/10・Snap-out 10/90）",
       "rule": "リニア等速や対称75/75・33/33の多用を禁止。加速と減速に明確な非対称カーブを与え、物理的なキレと重みを作る。",
-      "linked_ap": "VM-AP-004"
+      "linked_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-004",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-005",
       "pillar": "モーション",
       "name": "通過キー非ゼロ速度＆毎フレーム折れ線禁止",
       "rule": "連続モーションの中間キーで速度を0に落とさず、滑らかなベジェ速度グラフで勢いを通過させる。",
-      "linked_ap": "VM-AP-005"
+      "linked_ap": "VM-AP-005",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-005",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-006",
       "pillar": "モーション",
       "name": "1〜2fフォロースルー（ずらし）と選択的180°モーションブラー",
       "rule": "全要素を同フレームで一斉出現させず1〜2fの階層ディレイを設け、高速移動カットのみシャッター角180°ブラーを掛ける。",
-      "linked_ap": "VM-AP-006"
+      "linked_ap": "VM-AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-006",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-007",
       "pillar": "編集呼吸",
       "name": "ジェットカット＆語尾・無音の精密トリム",
       "rule": "インタビューや解説の無意味な間・フィラーを0.1〜0.2秒残して切り詰めつつ、語尾の息切れブツ切り（50ms未満）を防ぐ。",
-      "linked_ap": "VM-AP-007"
+      "linked_ap": "VM-AP-007",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-007",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-008",
       "pillar": "編集接続",
       "name": "アクションつなぎ＆L/Jカットの標準適用",
       "rule": "静止から静止のぶつ切りを避け、動きの途中でカットし、音声を映像より0.2〜0.5秒先行・後追いさせて自然な流れを作る。",
-      "linked_ap": "VM-AP-008"
+      "linked_ap": "VM-AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-008",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-009",
       "pillar": "テロップ",
       "name": "媒体別タイトルセーフエリア厳守（横16:9 / 縦9:16）",
       "rule": "横16:9は上6%・左右6%・下12%、縦9:16の3媒体共通は左6%〜右80%・上15%〜下72%の内側へ全テロップを収める。",
-      "linked_ap": "VM-AP-009"
+      "linked_ap": "VM-AP-009",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-009",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-010",
       "pillar": "テロップ",
       "name": "視認性スクリム＆1秒4文字＋最小0.8秒滞留",
       "rule": "背景ノイズ上の直置き文字を禁止し暗幕・帯でコントラスト4.5:1以上を確保。早すぎる瞬間消滅テロップをゼロにする。",
-      "linked_ap": "VM-AP-010"
+      "linked_ap": "VM-AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-010",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-011",
       "pillar": "音声規律",
       "name": "VO・BGM・SEの3トラック完全分離とラウドネス規格",
       "rule": "Web基準 -14〜-16 LUFS・True Peak <= -1.0 dBTPを守り、VO帯域に対してBGMを-15〜-20dBダッキングして明瞭度を保つ。",
-      "linked_ap": "VM-AP-011"
+      "linked_ap": "VM-AP-011",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-011",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-012",
       "pillar": "音声規律",
       "name": "BGMのビート・小節境界同期と末尾自然減衰",
       "rule": "カット点とテロップ出現をBGMの拍・小節へ±1〜2f以内で同期させ、末尾のぶつ切り切断を禁止する。",
-      "linked_ap": "VM-AP-012"
+      "linked_ap": "VM-AP-012",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-012",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-013",
       "pillar": "撮影基礎",
       "name": "180°シャッター角（1/2×fps）と露出・白飛び回避",
       "rule": "30fpsなら1/60s・24fpsなら1/48sを基準とし、肌ハイライト70 IRE・白飛びゼロを波形モニターで監視する。",
-      "linked_ap": "VM-AP-013"
+      "linked_ap": "VM-AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-013",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-014",
       "pillar": "撮影基礎",
       "name": "イマジナリーライン（180度ルール）と30度ルール",
       "rule": "対話・動作の視線方向を反転させず、同被写体のカット繋ぎはカメラ角度30度以上またはショットサイズを2段階変える。",
-      "linked_ap": "VM-AP-014"
+      "linked_ap": "VM-AP-014",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-014",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-015",
       "pillar": "色彩基礎",
       "name": "DaVinci Resolve 8ノード標準構造とカット間色合わせ",
       "rule": "色空間変換→一次露出→WB→コントラスト→肌トーン→ルック→ビネット→CST出力の順を崩さず、前後カットの肌色と黒レベルを揃える。",
-      "linked_ap": "VM-AP-015"
+      "linked_ap": "VM-AP-015",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-015",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-016",
       "pillar": "色彩基礎",
       "name": "肌トーンのベクトルスコープSkin Tone Line一致",
       "rule": "人物カットは必ずベクトルスコープのI軸（スキントーンライン）上に肌色を乗せ、緑かぶり・マゼンタ転び・白飛びを根絶する。",
-      "linked_ap": "VM-AP-016"
+      "linked_ap": "VM-AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-016",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-017",
       "pillar": "デザイン統合",
       "name": "DT-BASE-001〜026（色変え座標・行間・整列・余白）の映像厳守",
       "rule": "動画内テロップ・図解・エンドカードでも色変え別座標分割や枠密着を禁止し、デザイン基礎憲法26か条を100%遵守する。",
-      "linked_ap": "VM-AP-017"
+      "linked_ap": "VM-AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-017",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-018",
       "pillar": "3D/VFX",
       "name": "実写カメラ焦点距離・光源方向と3D合成の物理一致",
       "rule": "Blender等の3DCG合成時は実写プレートの焦点距離・センサーサイズ・主光源角・シャドウ色温度を一致させる。",
-      "linked_ap": "VM-AP-018"
+      "linked_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-018",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-019",
       "pillar": "進行管理",
       "name": "標準フォルダ構造（00〜05）と自動バージョン退避",
       "rule": "00_プロジェクト〜05_書き出しの統一ディレクトリと `_v1 / _v2` 命名を守り、上書き破壊を防止する。",
-      "linked_ap": "VM-AP-019"
+      "linked_ap": "VM-AP-019",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-019",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-BASE-020",
       "pillar": "PDCA原則",
       "name": "リバース解剖＆最低v1→v2視覚PDCAループ",
       "rule": "1fpsの粗い静止画確認だけで完結せず、連続フレーム検品と最低2ラウンドの視覚改善を通してプロ水準へ引き上げる。",
-      "linked_ap": "VM-AP-020"
+      "linked_ap": "VM-AP-020",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-BASE-020",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     }
   ],
   "pro_recipes": [
@@ -475,7 +715,20 @@
         "window": "0.0-1.5s",
         "kpi": "3s retention >= 75%"
       },
-      "paired_ap": "VM-AP-003"
+      "paired_ap": "VM-AP-003",
+      "cbr_executable_spec": {
+        "opening_shock_within_sec": 0.5,
+        "recipe_id": "VM-PRO-001",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-002",
@@ -486,7 +739,19 @@
         "copy_max": "14 chars",
         "duration": "2.0-3.0s"
       },
-      "paired_ap": "VM-AP-003"
+      "paired_ap": "VM-AP-003",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-002",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-003",
@@ -497,7 +762,19 @@
         "split": "50:50 vertical",
         "contrast": "desat vs vivid"
       },
-      "paired_ap": "VM-AP-022"
+      "paired_ap": "VM-AP-022",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-003",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-004",
@@ -508,7 +785,19 @@
         "ratio": "15 / 65 / 20%",
         "peak": "at 75-85%"
       },
-      "paired_ap": "VM-AP-022"
+      "paired_ap": "VM-AP-022",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-004",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-005",
@@ -519,7 +808,19 @@
         "total": "15.0s",
         "cuts": "8-12 cuts"
       },
-      "paired_ap": "VM-AP-053"
+      "paired_ap": "VM-AP-053",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-005",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-006",
@@ -530,7 +831,19 @@
         "total": "6.0s",
         "words_max": "18 chars"
       },
-      "paired_ap": "VM-AP-053"
+      "paired_ap": "VM-AP-053",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-006",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-007",
@@ -541,7 +854,19 @@
         "structure": "Hook-Conflict-Breakthrough",
         "broll_pct": "55%"
       },
-      "paired_ap": "VM-AP-026"
+      "paired_ap": "VM-AP-026",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-007",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-008",
@@ -552,7 +877,21 @@
         "sync": "beat_sheet.json",
         "asl_chorus": "0.6-1.2s"
       },
-      "paired_ap": "VM-AP-059"
+      "paired_ap": "VM-AP-059",
+      "cbr_executable_spec": {
+        "beat_locked_cuts": true,
+        "cut_lead_in_frames": 2,
+        "recipe_id": "VM-PRO-008",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-009",
@@ -563,7 +902,20 @@
         "mute_pass": "100%",
         "telop_density": "1 idea/cut"
       },
-      "paired_ap": "VM-AP-060"
+      "paired_ap": "VM-AP-060",
+      "cbr_executable_spec": {
+        "mute_first_telop": true,
+        "recipe_id": "VM-PRO-009",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-010",
@@ -574,7 +926,19 @@
         "max_chars": "13-18 chars",
         "focal_points": "1"
       },
-      "paired_ap": "VM-AP-031"
+      "paired_ap": "VM-AP-031",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-010",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-011",
@@ -585,7 +949,19 @@
         "aspect": "9:16 (1080x1920)",
         "hook_reorder": "true"
       },
-      "paired_ap": "VM-AP-028"
+      "paired_ap": "VM-AP-028",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-011",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-012",
@@ -596,7 +972,19 @@
         "proof_dur": "2.5-3.5s",
         "style": "Big Num + Unit"
       },
-      "paired_ap": "VM-AP-026"
+      "paired_ap": "VM-AP-026",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-012",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-013",
@@ -607,7 +995,19 @@
         "open_at": "0-5s",
         "payoff_at": "80-90%"
       },
-      "paired_ap": "VM-AP-022"
+      "paired_ap": "VM-AP-022",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-013",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-014",
@@ -618,7 +1018,19 @@
         "asl_range": "0.5s - 3.5s",
         "flat_slice": "FORBIDDEN"
       },
-      "paired_ap": "VM-AP-016"
+      "paired_ap": "VM-AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-014",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-015",
@@ -629,7 +1041,19 @@
         "lens": "24-35mm POV",
         "immersion": "high"
       },
-      "paired_ap": "VM-AP-003"
+      "paired_ap": "VM-AP-003",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-015",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-016",
@@ -640,7 +1064,19 @@
         "silence": "0.5-0.8s",
         "next": "Core Message"
       },
-      "paired_ap": "VM-AP-016"
+      "paired_ap": "VM-AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-016",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-017",
@@ -651,7 +1087,19 @@
         "stages": "3",
         "diagram": "editable SVG"
       },
-      "paired_ap": "VM-AP-031"
+      "paired_ap": "VM-AP-031",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-017",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-018",
@@ -662,7 +1110,19 @@
         "frames": "3 key frames",
         "fonts_max": "2"
       },
-      "paired_ap": "VM-AP-046"
+      "paired_ap": "VM-AP-046",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-018",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-019",
@@ -673,7 +1133,19 @@
         "cta_dur": "3.0-5.0s",
         "actions_max": "1"
       },
-      "paired_ap": "VM-AP-032"
+      "paired_ap": "VM-AP-032",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-019",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-020",
@@ -684,7 +1156,19 @@
         "kpi_map": "4 stages",
         "gate": "edit_qc_audit"
       },
-      "paired_ap": "VM-AP-002"
+      "paired_ap": "VM-AP-002",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-020",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-021",
@@ -695,7 +1179,23 @@
         "in_influence": "90-95%",
         "out_influence": "8-15%"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "whip_in_ease": [
+          92.0,
+          10.0
+        ],
+        "recipe_id": "VM-PRO-021",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-022",
@@ -706,7 +1206,19 @@
         "in_influence": "8-15%",
         "out_influence": "90-95%"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "snap_out_ease": [
+          10.0,
+          92.0
+        ],
+        "recipe_id": "VM-PRO-022",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-023",
@@ -717,7 +1229,20 @@
         "mid_vel": "> 0 px/s",
         "keys": "minimal bezier"
       },
-      "paired_ap": "VM-AP-005"
+      "paired_ap": "VM-AP-005",
+      "cbr_executable_spec": {
+        "through_key_min_velocity_pct": 18.0,
+        "recipe_id": "VM-PRO-023",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-024",
@@ -728,7 +1253,20 @@
         "delay_f": "1-2 frames",
         "order": "Base->Main->Sub"
       },
-      "paired_ap": "VM-AP-006"
+      "paired_ap": "VM-AP-006",
+      "cbr_executable_spec": {
+        "stagger_frames": 2,
+        "recipe_id": "VM-PRO-024",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-025",
@@ -739,7 +1277,21 @@
         "overshoot": "3-6%",
         "settle_f": "2-4 frames"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "overshoot_pct": 4.2,
+        "settle_frames": 4,
+        "recipe_id": "VM-PRO-025",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-026",
@@ -750,7 +1302,19 @@
         "pull_back": "5-10%",
         "dur_f": "2-3 frames"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-026",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-027",
@@ -761,7 +1325,19 @@
         "vector": "matched dir",
         "overlap_f": "4-6 frames"
       },
-      "paired_ap": "VM-AP-035"
+      "paired_ap": "VM-AP-035",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-027",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-028",
@@ -772,7 +1348,19 @@
         "shutter_deg": "180 deg",
         "samples": "16+"
       },
-      "paired_ap": "VM-AP-006"
+      "paired_ap": "VM-AP-006",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-028",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-029",
@@ -783,7 +1371,19 @@
         "mode": "Alpha Matte",
         "dur_f": "10-14 frames"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-029",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-030",
@@ -794,7 +1394,19 @@
         "method": "Single Text / tspan",
         "gap_bug": "0px"
       },
-      "paired_ap": "VM-AP-017"
+      "paired_ap": "VM-AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-030",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-031",
@@ -805,7 +1417,19 @@
         "pad_x": "24-32px",
         "pad_y": "12-16px"
       },
-      "paired_ap": "VM-AP-010"
+      "paired_ap": "VM-AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-031",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-032",
@@ -816,7 +1440,19 @@
         "safe_9_16": "x:6-80% y:15-72%",
         "safe_16_9": "T6 LR6 B12%"
       },
-      "paired_ap": "VM-AP-009"
+      "paired_ap": "VM-AP-009",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-032",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-033",
@@ -827,7 +1463,19 @@
         "sync": "+/- 1 frame",
         "emphasis": "1 word/beat"
       },
-      "paired_ap": "VM-AP-012"
+      "paired_ap": "VM-AP-012",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-033",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-034",
@@ -838,7 +1486,19 @@
         "hold_s": "3.5-5.0s",
         "stagger": "2 frames"
       },
-      "paired_ap": "VM-AP-055"
+      "paired_ap": "VM-AP-055",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-034",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-035",
@@ -849,7 +1509,19 @@
         "font_feat": "tabular-nums",
         "ease": "Ease Out 88%"
       },
-      "paired_ap": "VM-AP-017"
+      "paired_ap": "VM-AP-017",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-035",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-036",
@@ -860,7 +1532,19 @@
         "stroke_w": "2-4px",
         "cap": "round"
       },
-      "paired_ap": "VM-AP-004"
+      "paired_ap": "VM-AP-004",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-036",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-037",
@@ -871,7 +1555,19 @@
         "dur_f": "6-8 frames",
         "scale": "subtle"
       },
-      "paired_ap": "VM-AP-018"
+      "paired_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-037",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-038",
@@ -882,7 +1578,19 @@
         "axes": "1-2 max",
         "hold_end": "0.3s"
       },
-      "paired_ap": "VM-AP-034"
+      "paired_ap": "VM-AP-034",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-038",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-039",
@@ -893,7 +1601,19 @@
         "scrim": "rgba(0,0,0,0.72)",
         "contrast": ">= 4.5:1"
       },
-      "paired_ap": "VM-AP-010"
+      "paired_ap": "VM-AP-010",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-039",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-040",
@@ -904,7 +1624,19 @@
         "anim_s": "0.8-1.2s",
         "hold_s": ">= 1.5s"
       },
-      "paired_ap": "VM-AP-032"
+      "paired_ap": "VM-AP-032",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-040",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-041",
@@ -915,7 +1647,19 @@
         "lead_s": "0.25-0.50s",
         "fade_ms": "8ms"
       },
-      "paired_ap": "VM-AP-008"
+      "paired_ap": "VM-AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-041",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-042",
@@ -926,7 +1670,19 @@
         "trail_s": "0.3-1.0s",
         "use": "Reaction/B-roll"
       },
-      "paired_ap": "VM-AP-008"
+      "paired_ap": "VM-AP-008",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-042",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-043",
@@ -937,7 +1693,21 @@
         "cut_point": "mid-motion",
         "overlap": "2-4 frames"
       },
-      "paired_ap": "VM-AP-008"
+      "paired_ap": "VM-AP-008",
+      "cbr_executable_spec": {
+        "cut_on_action": true,
+        "vector_continuity": true,
+        "recipe_id": "VM-PRO-043",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-044",
@@ -948,7 +1718,19 @@
         "tail_ms": "100-150ms",
         "gap_ms": "150-250ms"
       },
-      "paired_ap": "VM-AP-007"
+      "paired_ap": "VM-AP-007",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-044",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-045",
@@ -959,7 +1741,19 @@
         "cycle": "Wide -> Med -> CU",
         "min_angle": ">= 30 deg"
       },
-      "paired_ap": "VM-AP-052"
+      "paired_ap": "VM-AP-052",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-045",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-046",
@@ -970,7 +1764,19 @@
         "dur_s": "1.5-3.0s",
         "relevance": "direct"
       },
-      "paired_ap": "VM-AP-047"
+      "paired_ap": "VM-AP-047",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-046",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-047",
@@ -981,7 +1787,19 @@
         "tolerance": "+/- 2 frames",
         "anchor": "Downbeat / Snare"
       },
-      "paired_ap": "VM-AP-012"
+      "paired_ap": "VM-AP-012",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-047",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-048",
@@ -992,7 +1810,19 @@
         "duck_db": "-15 to -20 dB",
         "rel_ms": "250ms"
       },
-      "paired_ap": "VM-AP-011"
+      "paired_ap": "VM-AP-011",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-048",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-049",
@@ -1003,7 +1833,19 @@
         "micro": "-20 dB",
         "impact": "-10 dB"
       },
-      "paired_ap": "VM-AP-025"
+      "paired_ap": "VM-AP-025",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-049",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-050",
@@ -1014,7 +1856,19 @@
         "xfade_ms": "3-10ms",
         "clicks": "0"
       },
-      "paired_ap": "VM-AP-050"
+      "paired_ap": "VM-AP-050",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-050",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-051",
@@ -1025,7 +1879,19 @@
         "level": "-45 to -50 dBFS",
         "hpf": "80Hz"
       },
-      "paired_ap": "VM-AP-051"
+      "paired_ap": "VM-AP-051",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-051",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-052",
@@ -1036,7 +1902,19 @@
         "hpf": "80Hz",
         "comp_gr": "3-5 dB"
       },
-      "paired_ap": "VM-AP-038"
+      "paired_ap": "VM-AP-038",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-052",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-053",
@@ -1047,7 +1925,19 @@
         "pan": "Center (Dual Mono)",
         "l_r_diff": "0.0 dB"
       },
-      "paired_ap": "VM-AP-049"
+      "paired_ap": "VM-AP-049",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-053",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-054",
@@ -1058,7 +1948,19 @@
         "splice": "Bar boundary",
         "end": "Natural cadence"
       },
-      "paired_ap": "VM-AP-012"
+      "paired_ap": "VM-AP-012",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-054",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-055",
@@ -1069,7 +1971,19 @@
         "lufs": "-14 to -16 LUFS",
         "tp": "<= -1.0 dBTP"
       },
-      "paired_ap": "VM-AP-011"
+      "paired_ap": "VM-AP-011",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-055",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-056",
@@ -1080,7 +1994,19 @@
         "fast": "300-500%",
         "slow": "40-50% (from 60fps)"
       },
-      "paired_ap": "VM-AP-029"
+      "paired_ap": "VM-AP-029",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-056",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-057",
@@ -1091,7 +2017,19 @@
         "dur_s": "0.3-0.5s",
         "count": "4-8 cuts"
       },
-      "paired_ap": "VM-AP-016"
+      "paired_ap": "VM-AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-057",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-058",
@@ -1102,7 +2040,19 @@
         "level": "-22 to -18 dB",
         "source": "Real Foley"
       },
-      "paired_ap": "VM-AP-025"
+      "paired_ap": "VM-AP-025",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-058",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-059",
@@ -1113,7 +2063,19 @@
         "black_frames": "0",
         "stray_1f": "0"
       },
-      "paired_ap": "VM-AP-048"
+      "paired_ap": "VM-AP-048",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-059",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-060",
@@ -1124,7 +2086,19 @@
         "tracks": "V1-V3 / A1-A3",
         "format": "OTIO / XMEML"
       },
-      "paired_ap": "VM-AP-001"
+      "paired_ap": "VM-AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-060",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-061",
@@ -1135,7 +2109,19 @@
         "angle": "45 deg side/up",
         "ratio": "2:1 - 4:1"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-061",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-062",
@@ -1146,7 +2132,19 @@
         "pos": "Back 135 deg",
         "temp": "Key +500K"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-062",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-063",
@@ -1157,7 +2155,19 @@
         "side": "Shadow side",
         "effect": "Depth +40%"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-063",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-064",
@@ -1168,7 +2178,19 @@
         "source": "Practical/Window",
         "consistency": "100%"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-064",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-065",
@@ -1179,7 +2201,19 @@
         "bg_dist": ">= 2.0m",
         "aperture": "F2.0 - F2.8"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-065",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-066",
@@ -1190,7 +2224,19 @@
         "eye_line": "Upper 33%",
         "lead_room": "60% gaze side"
       },
-      "paired_ap": "VM-AP-039"
+      "paired_ap": "VM-AP-039",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-066",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-067",
@@ -1201,7 +2247,19 @@
         "avoid": "Joints",
         "rule": "Mid-limb framing"
       },
-      "paired_ap": "VM-AP-039"
+      "paired_ap": "VM-AP-039",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-067",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-068",
@@ -1212,7 +2270,19 @@
         "axis": "180 deg lock",
         "cross": "Neutral cut only"
       },
-      "paired_ap": "VM-AP-036"
+      "paired_ap": "VM-AP-036",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-068",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-069",
@@ -1223,7 +2293,19 @@
         "min_angle": ">= 30 deg",
         "size_jump": "2 steps"
       },
-      "paired_ap": "VM-AP-037"
+      "paired_ap": "VM-AP-037",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-069",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-070",
@@ -1234,7 +2316,19 @@
         "interview": "50-85mm",
         "space": "24-35mm"
       },
-      "paired_ap": "VM-AP-039"
+      "paired_ap": "VM-AP-039",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-070",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-071",
@@ -1245,7 +2339,19 @@
         "shutter": "1 / (2 x fps)",
         "nd": "outdoor required"
       },
-      "paired_ap": "VM-AP-013"
+      "paired_ap": "VM-AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-071",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-072",
@@ -1256,7 +2362,19 @@
         "east_jp": "1/50, 1/100s",
         "west_jp": "1/60, 1/120s"
       },
-      "paired_ap": "VM-AP-054"
+      "paired_ap": "VM-AP-054",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-072",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-073",
@@ -1267,7 +2385,19 @@
         "fg_area": "10-15% edge",
         "blur": "shallow DOF"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-073",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-074",
@@ -1278,7 +2408,19 @@
         "speed": "slow & steady",
         "trigger": "Emotional peak"
       },
-      "paired_ap": "VM-AP-024"
+      "paired_ap": "VM-AP-024",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-074",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-075",
@@ -1289,7 +2431,19 @@
         "tilt": "0.0 deg",
         "post_fix": "<= 1.5 deg"
       },
-      "paired_ap": "VM-AP-044"
+      "paired_ap": "VM-AP-044",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-075",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-076",
@@ -1300,7 +2454,19 @@
         "skin_ire": "65-75 IRE",
         "clip": "0%"
       },
-      "paired_ap": "VM-AP-013"
+      "paired_ap": "VM-AP-013",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-076",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-077",
@@ -1311,7 +2477,19 @@
         "interview": "MF lock",
         "rack": "motivated"
       },
-      "paired_ap": "VM-AP-043"
+      "paired_ap": "VM-AP-043",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-077",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-078",
@@ -1322,7 +2500,19 @@
         "card": "18% Gray / Chart",
         "wb": "Kelvin locked"
       },
-      "paired_ap": "VM-AP-040"
+      "paired_ap": "VM-AP-040",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-078",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-079",
@@ -1333,7 +2523,19 @@
         "arc_deg": "15-35 deg",
         "subject": "center locked"
       },
-      "paired_ap": "VM-AP-042"
+      "paired_ap": "VM-AP-042",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-079",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-080",
@@ -1344,7 +2546,19 @@
         "preserve": "Face/Gaze/Lips",
         "light_match": "required"
       },
-      "paired_ap": "VM-AP-030"
+      "paired_ap": "VM-AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-080",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-081",
@@ -1355,7 +2569,19 @@
         "nodes": "8-node pipeline",
         "order": "Primary->Look"
       },
-      "paired_ap": "VM-AP-015"
+      "paired_ap": "VM-AP-015",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-081",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-082",
@@ -1366,7 +2592,19 @@
         "target": "I-axis Skin Line",
         "tolerance": "+/- 3 deg"
       },
-      "paired_ap": "VM-AP-016"
+      "paired_ap": "VM-AP-016",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-082",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-083",
@@ -1377,7 +2615,19 @@
         "blacks": "5-10 IRE",
         "whites": "85-95 IRE"
       },
-      "paired_ap": "VM-AP-040"
+      "paired_ap": "VM-AP-040",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-083",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-084",
@@ -1388,7 +2638,20 @@
         "rolloff": "85-98 IRE soft",
         "toe": "5-12 IRE"
       },
-      "paired_ap": "VM-AP-013"
+      "paired_ap": "VM-AP-013",
+      "cbr_executable_spec": {
+        "look_adjustment_layer": true,
+        "highlight_rolloff_max_ire": 88.0,
+        "bit_depth_bpc": 16,
+        "recipe_id": "VM-PRO-084",
+        "compiler_domain": "video",
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ]
+      }
     },
     {
       "id": "VM-PRO-085",
@@ -1399,7 +2662,19 @@
         "lut_mix": "25-50%",
         "skin_check": "after LUT"
       },
-      "paired_ap": "VM-AP-045"
+      "paired_ap": "VM-AP-045",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-085",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-086",
@@ -1410,7 +2685,19 @@
         "shadow_tint": "subtle cool",
         "mid_high": "natural warm"
       },
-      "paired_ap": "VM-AP-045"
+      "paired_ap": "VM-AP-045",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-086",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-087",
@@ -1421,7 +2708,19 @@
         "center": "+0.2 EV",
         "edge": "-0.3 EV soft"
       },
-      "paired_ap": "VM-AP-041"
+      "paired_ap": "VM-AP-041",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-087",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-088",
@@ -1432,7 +2731,19 @@
         "grain": "subtle 35mm",
         "banding": "0"
       },
-      "paired_ap": "VM-AP-057"
+      "paired_ap": "VM-AP-057",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-088",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-089",
@@ -1443,7 +2754,19 @@
         "space": "Rec.709 / Gamma 2.4",
         "tag": "1-1-1"
       },
-      "paired_ap": "VM-AP-033"
+      "paired_ap": "VM-AP-033",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-089",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-090",
@@ -1454,7 +2777,19 @@
         "engine": "Cycles / Eevee",
         "light_link": "enabled"
       },
-      "paired_ap": "VM-AP-018"
+      "paired_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-090",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-091",
@@ -1465,7 +2800,19 @@
         "bevel": "0.5-2mm",
         "roughness": "mapped variance"
       },
-      "paired_ap": "VM-AP-058"
+      "paired_ap": "VM-AP-058",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-091",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-092",
@@ -1476,7 +2823,19 @@
         "shadow_catcher": "enabled",
         "fov_match": "exact"
       },
-      "paired_ap": "VM-AP-018"
+      "paired_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-092",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-093",
@@ -1487,7 +2846,19 @@
         "layers": "3-4 RGBA",
         "overscan": "120%"
       },
-      "paired_ap": "VM-AP-019"
+      "paired_ap": "VM-AP-019",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-093",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-094",
@@ -1498,7 +2869,19 @@
         "wrap_px": "2-6px",
         "opacity": "12-25%"
       },
-      "paired_ap": "VM-AP-030"
+      "paired_ap": "VM-AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-094",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-095",
@@ -1509,7 +2892,19 @@
         "mattes": "Core + Edge",
         "despill": "luminance preserved"
       },
-      "paired_ap": "VM-AP-030"
+      "paired_ap": "VM-AP-030",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-095",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-096",
@@ -1520,7 +2915,19 @@
         "track": "Planar 4-pt",
         "reflection": "Screen blend 15%"
       },
-      "paired_ap": "VM-AP-018"
+      "paired_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-096",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-097",
@@ -1535,7 +2942,19 @@
         "typography_and_detail": "Pro fonts only (Morisawa MB101 / RodinBokutoh / Futura Std / DIN 1451 / Cascadia Mono) + multi-part silhouettes (PET bottles/cans/cartons/props) + 2D floor reflection & metallic glint planes",
         "reference_blueprint": "P:/マイドライブ/antigravity_hub/projects/iketeru_video_pro/yuma_saito_2d_cg_recipe.md"
       },
-      "paired_ap": "VM-AP-058"
+      "paired_ap": "VM-AP-058",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-097",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-098",
@@ -1546,7 +2965,19 @@
         "pass": "Mist / Depth",
         "dof": "post-adjustable"
       },
-      "paired_ap": "VM-AP-018"
+      "paired_ap": "VM-AP-018",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-098",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-099",
@@ -1557,7 +2988,19 @@
         "config": "JSON driven",
         "editable": "100%"
       },
-      "paired_ap": "VM-AP-001"
+      "paired_ap": "VM-AP-001",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-099",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-100",
@@ -1568,7 +3011,19 @@
         "bitrate": "18-25 Mbps",
         "audio": "AAC 320k 48kHz"
       },
-      "paired_ap": "VM-AP-057"
+      "paired_ap": "VM-AP-057",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-100",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-101",
@@ -1654,7 +3109,19 @@
         "c1_2100",
         "c1_12600",
         "c1_23040"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-101",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-102",
@@ -1732,7 +3199,19 @@
         "AN-N11",
         "AN-A09",
         "AN-D02"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-102",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-103",
@@ -1810,7 +3289,19 @@
       ],
       "practice_windows": [
         "c3_252"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-103",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-104",
@@ -1888,7 +3379,19 @@
       ],
       "practice_windows": [
         "c4_233"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-104",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-105",
@@ -1970,7 +3473,19 @@
       ],
       "practice_windows": [
         "c5_1650"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-105",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-106",
@@ -2049,7 +3564,19 @@
         "AN-A04",
         "AN-A12",
         "AN-D09"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-106",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-107",
@@ -2128,7 +3655,19 @@
       ],
       "practice_windows": [
         "c7_1601"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-107",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-108",
@@ -2215,7 +3754,19 @@
       "practice_windows": [
         "c8_1350",
         "c8_2850"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-108",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-109",
@@ -2294,7 +3845,19 @@
         "AN-A08",
         "AN-A11",
         "AN-N08"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-109",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-110",
@@ -2379,7 +3942,19 @@
       "practice_windows": [
         "c10_144",
         "c10_480"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-110",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-111",
@@ -2461,7 +4036,19 @@
       "practice_windows": [
         "c11_1439",
         "c11_1460"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-111",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-112",
@@ -2751,6 +4338,18 @@
             "beat_delta_ms": 63
           }
         ]
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-112",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -2998,7 +4597,19 @@
         "AN-N01",
         "AN-N02",
         "AN-N06"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-113",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-114",
@@ -3288,6 +4899,18 @@
             "beat_delta_ms": -140
           }
         ]
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-114",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -3582,6 +5205,18 @@
           "stop_exclusive": 536,
           "fps": 24
         }
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-115",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -3832,7 +5467,19 @@
         "AN-D04",
         "AN-N07",
         "AN-N10"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-116",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-117",
@@ -4451,6 +6098,18 @@
             ]
           ]
         }
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-117",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -4743,6 +6402,18 @@
             "beat_delta_ms": 63
           }
         ]
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-118",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -4990,7 +6661,19 @@
         "AN-N01",
         "AN-N02",
         "AN-N06"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-119",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-120",
@@ -5277,6 +6960,18 @@
             "beat_delta_ms": -140
           }
         ]
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-120",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -5568,6 +7263,18 @@
           "stop_exclusive": 536,
           "fps": 24
         }
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-121",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -5826,7 +7533,19 @@
         "AN-N10"
       ],
       "observation_limit": "画面内に見える範囲の変化だけでは、頭の回転量や奥行き方向の移動は確定できない。",
-      "application_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。"
+      "application_hypothesis": "振り向きに応用する場合は、顎と目が髪の付け根に対して移る中間画を別途設計する。",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-122",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-123",
@@ -6445,6 +8164,18 @@
             ]
           ]
         }
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-123",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
       }
     },
     {
@@ -6528,7 +8259,19 @@
       "related_recipes": [
         "VM-PRO-102",
         "IL-PRO-207"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-124",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-125",
@@ -6611,7 +8354,19 @@
       "related_recipes": [
         "VM-PRO-103",
         "IL-PRO-208"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-125",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-126",
@@ -6695,7 +8450,19 @@
         "VM-PRO-105",
         "IL-PRO-210",
         "DT-PRO-205"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-126",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-127",
@@ -6778,7 +8545,19 @@
       "related_recipes": [
         "VM-PRO-107",
         "IL-PRO-212"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-127",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-128",
@@ -6861,7 +8640,19 @@
       "related_recipes": [
         "VM-PRO-108",
         "IL-PRO-213"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-128",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-129",
@@ -6944,7 +8735,19 @@
       "related_recipes": [
         "VM-PRO-111",
         "IL-PRO-216"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-129",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
     },
     {
       "id": "VM-PRO-130",
@@ -7027,7 +8830,1550 @@
         "VM-PRO-104",
         "IL-PRO-209"
       ],
-      "paired_ap": "VM-AP-083"
+      "paired_ap": "VM-AP-083",
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-130",
+        "compiler_domain": "video",
+        "bit_depth_bpc": 16,
+        "cfr_fps": 30,
+        "target_lufs": -14.0,
+        "snap_out_ease": [
+          12.0,
+          90.0
+        ],
+        "highlight_rolloff_max_ire": 88.0
+      }
+    },
+    {
+      "id": "VM-PRO-131",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "実測7ランドマーク・オーバーシュートポップイン（f0:100→f2:127%→f6:93.5%→f14:100%）",
+      "core_principle": "2キーフレームの単純ベジェ近似ではなく、高評価実映像から1フレーム単位で抽出した7点スケール曲線（冒頭2f保持→+2fで127%ピーク→+6fで93.5%反動谷→+8fで101.3%微反動→+14f収束）をそのままキーフレーム出力してプロ特有の弾力を作る。",
+      "paired_ap": "VM-AP-084",
+      "parameters": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "参照": "00:15-00:34"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現"
+      },
+      "measured_from_video": {
+        "source_video_id": "iWzUxFQQAKY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:15-00:34",
+        "frame_sha256_16": "8f49b1ec4f6cd9f8",
+        "mean_luminance_0_255": 45.0,
+        "luma_contrast_stddev": 56.1,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#202020",
+          "#1F1F1F",
+          "#1E1E1E"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.overshoot_pop_in.standard_127",
+        "duration_frames": 15,
+        "recipe_id": "VM-PRO-131",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-132",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "固定基準線Alphaトラックマット7fテキストスライド（基準線下漏れ0px保証）",
+      "core_principle": "見出し文字をフェードインさせず、下端基準線を固定した不可視Alphaマットレイヤーの背後から7フレーム（IN 12 / OUT 92）で鋭くせり上がらせ、基準線より下への文字漏れを0pxに保つ。",
+      "paired_ap": "VM-AP-085",
+      "parameters": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "参照": "00:56-01:18"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)"
+      },
+      "measured_from_video": {
+        "source_video_id": "0kHO87Qqjpk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:56-01:18",
+        "frame_sha256_16": "4e33b7a0c81da557",
+        "mean_luminance_0_255": 111.8,
+        "luma_contrast_stddev": 50.2,
+        "mean_saturation_pct": 62.5,
+        "dominant_hex_top3": [
+          "#00D2EB",
+          "#343558",
+          "#6D93C2"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.text_mask_slide.fixed_matte_7f",
+        "duration_frames": 7,
+        "use_alpha_track_matte": true,
+        "recipe_id": "VM-PRO-132",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-133",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "字形幅不変Text Animatorトラッキング54f中央収縮（52→0・ストローク歪みゼロ）",
+      "core_principle": "レイヤーの横Scaleを伸ばすと文字の縦線だけが太く歪む（長体・平体違反）ため、必ずAEネイティブ `ADBE Text Tracking Amount` アニメーターで字間だけを52→0へ54フレームかけて滑らかに凝縮させる。",
+      "paired_ap": "VM-AP-086",
+      "parameters": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "参照": "00:10-00:35"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%"
+      },
+      "measured_from_video": {
+        "source_video_id": "5Duje_sZko8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:10-00:35",
+        "frame_sha256_16": "b9e9eb694072a0d2",
+        "mean_luminance_0_255": 86.4,
+        "luma_contrast_stddev": 51.3,
+        "mean_saturation_pct": 49.3,
+        "dominant_hex_top3": [
+          "#2E2725",
+          "#AB9F88",
+          "#68503C"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.tracking_spread.center_contract_54f",
+        "tracking_start": 52,
+        "tracking_end": 0,
+        "recipe_id": "VM-PRO-133",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-134",
+      "domain": "cinematography_lighting",
+      "category": "cinematography_lighting",
+      "name": "2段分離3Dカメラヌルリグ（Dolly/Orbit親ヌル ＋ Damped Shake子ヌル → 35mmカメラ）",
+      "core_principle": "カメラ本体への直接キー打ちを厳禁（MAP-013）とし、さらに『滑らかなドリー/オービット移動用の親3Dヌル』と『打点インパクト減衰シェイク用の子3Dヌル』を2段に分離してベジェ軌道の暴れを根絶する。",
+      "paired_ap": "VM-AP-087",
+      "parameters": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "参照": "02:39-03:02"
+      },
+      "recommended_craft_params": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰"
+      },
+      "measured_from_video": {
+        "source_video_id": "-23SgNWEAvM",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "02:39-03:02",
+        "frame_sha256_16": "9f175e3b652f8544",
+        "mean_luminance_0_255": 62.2,
+        "luma_contrast_stddev": 37.8,
+        "mean_saturation_pct": 77.5,
+        "dominant_hex_top3": [
+          "#680D17",
+          "#220708",
+          "#C62328"
+        ]
+      },
+      "cbr_executable_spec": {
+        "camera_null_rig_stages": 2,
+        "direct_camera_keys": 0,
+        "linked_motion_preset": "preset.cam_dolly_push.ae3d_35mm",
+        "recipe_id": "VM-PRO-134",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-135",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "最上位調整レイヤー二段光学ハレーション（Core r18 ＋ Warm Halo r96）＆88-IRE保護",
+      "core_principle": "単一の強いグローで画面を白飛びさせるのではなく、最上位Adjustment Layerに狭い芯グロー（threshold 204, radius 18, intensity 0.22）と広い環境ハレーション（threshold 196, radius 96, intensity 0.14）を2段重ねし16bpc色深度で90IRE未満に収める。",
+      "paired_ap": "VM-AP-088",
+      "parameters": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "参照": "01:56-02:26"
+      },
+      "recommended_craft_params": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)"
+      },
+      "measured_from_video": {
+        "source_video_id": "--41OGPMurU",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "01:56-02:26",
+        "frame_sha256_16": "ddac07df7e0c3e8b",
+        "mean_luminance_0_255": 51.9,
+        "luma_contrast_stddev": 87.3,
+        "mean_saturation_pct": 81.3,
+        "dominant_hex_top3": [
+          "#060100",
+          "#B9A172",
+          "#0C0100"
+        ]
+      },
+      "cbr_executable_spec": {
+        "bit_depth_bpc": 16,
+        "dual_glow_radii_px": [
+          18,
+          96
+        ],
+        "highlight_rolloff_max_ire": 88.0,
+        "recipe_id": "VM-PRO-135",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-136",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "1フレーム粒度マイクロトランジション8連ストリップ検収（f-3..f+8）",
+      "core_principle": "1秒1枚の粗いサムネ確認では絶対に見抜けない『カット境目の1フレーム黒抜け・オーバーレイ瞬断・静止フレーム残り』を潰すため、全カット境界とインパクト打点の前後 `f-3,-2,-1,0,+1,+2,+4,+8` を連続ストリップ画像化して検証する。",
+      "paired_ap": "VM-AP-089",
+      "parameters": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)",
+        "参照": "00:28-00:56"
+      },
+      "recommended_craft_params": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)"
+      },
+      "measured_from_video": {
+        "source_video_id": "09PfPoj8LAk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:28-00:56",
+        "frame_sha256_16": "25ebf11e2eccb487",
+        "mean_luminance_0_255": 197.7,
+        "luma_contrast_stddev": 31.0,
+        "mean_saturation_pct": 21.1,
+        "dominant_hex_top3": [
+          "#BEC1F0",
+          "#C6D0EE",
+          "#CDDBF7"
+        ]
+      },
+      "cbr_executable_spec": {
+        "micro_strip_offsets_f": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "min_boundary_motion_mad": 0.35,
+        "recipe_id": "VM-PRO-136",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-137",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "v3.4.3ロスレス分離FLAC直接聴取 × 音声トランジェント±2f同期テレメトリ",
+      "core_principle": "動画確認時に圧縮MP4の音声ストリームや推測だけで音ハメを判断せず、無正規化ロスレスFLACを分離抽出して実聴すると同時に、5msホップのオンセットフラックスピークと視覚カット/バッジの誤差（±2.0f以内）を実測する。",
+      "paired_ap": "VM-AP-090",
+      "parameters": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP",
+        "参照": "00:00-00:35"
+      },
+      "recommended_craft_params": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP"
+      },
+      "measured_from_video": {
+        "source_video_id": "_woNBiIyOKI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:35",
+        "frame_sha256_16": "130f8e9118821520",
+        "mean_luminance_0_255": 16.1,
+        "luma_contrast_stddev": 22.5,
+        "mean_saturation_pct": 26.2,
+        "dominant_hex_top3": [
+          "#0B0D10",
+          "#060609",
+          "#020203"
+        ]
+      },
+      "cbr_executable_spec": {
+        "max_sync_error_frames": 2.0,
+        "extract_lossless_flac": true,
+        "target_lufs": -14.0,
+        "recipe_id": "VM-PRO-137",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-138",
+      "domain": "planning_hook_structure",
+      "category": "planning_hook_structure",
+      "name": "無音0.5秒シルエット変化フック × 常時連続ヘッダー進捗ライン統合",
+      "core_principle": "SNS無音再生の最初の15フレーム以内に主役シルエットまたは計器針の明確な初動を見せつつ、カットを跨いで途切れない最上位ヘッダーと単調増加プログレスバー（2%→100%）で視聴維持の安心感を作る。",
+      "paired_ap": "VM-AP-091",
+      "parameters": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）",
+        "参照": "00:53-01:22"
+      },
+      "recommended_craft_params": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）"
+      },
+      "measured_from_video": {
+        "source_video_id": "EGlnTGheKJ0",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:53-01:22",
+        "frame_sha256_16": "00b4ef46ef6e1d59",
+        "mean_luminance_0_255": 4.6,
+        "luma_contrast_stddev": 1.8,
+        "mean_saturation_pct": 38.5,
+        "dominant_hex_top3": [
+          "#040508",
+          "#020203",
+          "#06070A"
+        ]
+      },
+      "cbr_executable_spec": {
+        "opening_shock_within_sec": 0.5,
+        "continuous_header_overlay": true,
+        "recipe_id": "VM-PRO-138",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-139",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "PCフルレンジAE中間AVI → BT.709 TVリミテッドレンジ明示変換エンコード",
+      "core_principle": "After EffectsレンダーキューのRGB出力をH.264 MP4へ変換する際、暗部潰れや白飛びシフト・オーバーレイ色ズレ（Q-OVL-02）を防ぐため `scale=in_range=pc:out_range=tv,format=yuv420p` と `bt709` 3タグを明示付与する。",
+      "paired_ap": "VM-AP-092",
+      "parameters": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps",
+        "参照": "00:02-00:04"
+      },
+      "recommended_craft_params": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps"
+      },
+      "measured_from_video": {
+        "source_video_id": "rZmUf_g_Yms",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:02-00:04",
+        "frame_sha256_16": "e0ab459dd4ad3ed5",
+        "mean_luminance_0_255": 73.7,
+        "luma_contrast_stddev": 65.5,
+        "mean_saturation_pct": 73.7,
+        "dominant_hex_top3": [
+          "#661109",
+          "#6F0D07",
+          "#560F08"
+        ]
+      },
+      "cbr_executable_spec": {
+        "explicit_pc_to_tv_bt709": true,
+        "cfr_fps": 30,
+        "recipe_id": "VM-PRO-139",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-140",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "AE実ビルド後Read-Back JSON自動照合（レイヤー種別・16bpc・分離音声トラック監査）",
+      "core_principle": "JSXを実行しただけで成功と思い込まず、保存直後の実 `.aep` メモリ上から全コンポ・全レイヤーの `kind (TextLayer/CameraLayer/NullLayer/AdjustmentLayer)`・`inPoint/outPoint`・`[BGM]/[SE]` 分離数をJSON書き出しして設計書と1対1照合する。",
+      "paired_ap": "VM-AP-093",
+      "parameters": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック",
+        "参照": "00:13-00:15"
+      },
+      "recommended_craft_params": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック"
+      },
+      "measured_from_video": {
+        "source_video_id": "ewxB-3Fm3Ds",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:13-00:15",
+        "frame_sha256_16": "d5a87d1dcf21e5da",
+        "mean_luminance_0_255": 205.5,
+        "luma_contrast_stddev": 46.0,
+        "mean_saturation_pct": 22.3,
+        "dominant_hex_top3": [
+          "#D6D7DE",
+          "#F6F522",
+          "#5F5E36"
+        ]
+      },
+      "cbr_executable_spec": {
+        "require_ae_readback_parity": true,
+        "bit_depth_bpc": 16,
+        "recipe_id": "VM-PRO-140",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-141",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "実測7ランドマーク・オーバーシュートポップイン（f0:100→f2:127%→f6:93.5%→f14:100%）（MV 30秒ハイブリッド構成）",
+      "core_principle": "2キーフレームの単純ベジェ近似ではなく、高評価実映像から1フレーム単位で抽出した7点スケール曲線（冒頭2f保持→+2fで127%ピーク→+6fで93.5%反動谷→+8fで101.3%微反動→+14f収束）をそのままキーフレーム出力してプロ特有の弾力を作る。",
+      "paired_ap": "VM-AP-094",
+      "parameters": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:19-00:52"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "HaPyX7kHdSk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:19-00:52",
+        "frame_sha256_16": "45410e404cdce2c6",
+        "mean_luminance_0_255": 155.1,
+        "luma_contrast_stddev": 56.6,
+        "mean_saturation_pct": 49.3,
+        "dominant_hex_top3": [
+          "#A39160",
+          "#6C543F",
+          "#ACBE4C"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.overshoot_pop_in.standard_127",
+        "duration_frames": 15,
+        "variant_idx": 2,
+        "recipe_id": "VM-PRO-141",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-142",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "固定基準線Alphaトラックマット7fテキストスライド（基準線下漏れ0px保証）（Web CM 15秒高維持率仕様）",
+      "core_principle": "見出し文字をフェードインさせず、下端基準線を固定した不可視Alphaマットレイヤーの背後から7フレーム（IN 12 / OUT 92）で鋭くせり上がらせ、基準線より下への文字漏れを0pxに保つ。",
+      "paired_ap": "VM-AP-095",
+      "parameters": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "00:23-00:48"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "kqj7b59D85Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:23-00:48",
+        "frame_sha256_16": "8a24b4d21884aaad",
+        "mean_luminance_0_255": 70.9,
+        "luma_contrast_stddev": 103.1,
+        "mean_saturation_pct": 6.0,
+        "dominant_hex_top3": [
+          "#000000",
+          "#FCC9DE",
+          "#E7E6EF"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.text_mask_slide.fixed_matte_7f",
+        "duration_frames": 7,
+        "use_alpha_track_matte": true,
+        "variant_idx": 3,
+        "recipe_id": "VM-PRO-142",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-143",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "字形幅不変Text Animatorトラッキング54f中央収縮（52→0・ストローク歪みゼロ）（ブランドムービー高品位ルック仕様）",
+      "core_principle": "レイヤーの横Scaleを伸ばすと文字の縦線だけが太く歪む（長体・平体違反）ため、必ずAEネイティブ `ADBE Text Tracking Amount` アニメーターで字間だけを52→0へ54フレームかけて滑らかに凝縮させる。",
+      "paired_ap": "VM-AP-096",
+      "parameters": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "00:59-01:28"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "M_ijFuoASt0",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:59-01:28",
+        "frame_sha256_16": "5f7a4498da1f3d16",
+        "mean_luminance_0_255": 75.1,
+        "luma_contrast_stddev": 58.1,
+        "mean_saturation_pct": 33.6,
+        "dominant_hex_top3": [
+          "#493E50",
+          "#AA8C92",
+          "#33293F"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.tracking_spread.center_contract_54f",
+        "tracking_start": 52,
+        "tracking_end": 0,
+        "variant_idx": 4,
+        "recipe_id": "VM-PRO-143",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-144",
+      "domain": "cinematography_lighting",
+      "category": "cinematography_lighting",
+      "name": "2段分離3Dカメラヌルリグ（Dolly/Orbit親ヌル ＋ Damped Shake子ヌル → 35mmカメラ）（ショート縦型リパーパス対応）",
+      "core_principle": "カメラ本体への直接キー打ちを厳禁（MAP-013）とし、さらに『滑らかなドリー/オービット移動用の親3Dヌル』と『打点インパクト減衰シェイク用の子3Dヌル』を2段に分離してベジェ軌道の暴れを根絶する。",
+      "paired_ap": "VM-AP-097",
+      "parameters": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:00-00:18"
+      },
+      "recommended_craft_params": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "S_jBXqUzm8U",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "frame_sha256_16": "641d17558224df70",
+        "mean_luminance_0_255": 108.8,
+        "luma_contrast_stddev": 64.1,
+        "mean_saturation_pct": 73.7,
+        "dominant_hex_top3": [
+          "#328FC4",
+          "#8ACBDF",
+          "#09314B"
+        ]
+      },
+      "cbr_executable_spec": {
+        "camera_null_rig_stages": 2,
+        "direct_camera_keys": 0,
+        "linked_motion_preset": "preset.cam_dolly_push.ae3d_35mm",
+        "variant_idx": 5,
+        "recipe_id": "VM-PRO-144",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-145",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "最上位調整レイヤー二段光学ハレーション（Core r18 ＋ Warm Halo r96）＆88-IRE保護（MV 30秒ハイブリッド構成）",
+      "core_principle": "単一の強いグローで画面を白飛びさせるのではなく、最上位Adjustment Layerに狭い芯グロー（threshold 204, radius 18, intensity 0.22）と広い環境ハレーション（threshold 196, radius 96, intensity 0.14）を2段重ねし16bpc色深度で90IRE未満に収める。",
+      "paired_ap": "VM-AP-098",
+      "parameters": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:19-00:44"
+      },
+      "recommended_craft_params": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "fzRWpcvPJYo",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:19-00:44",
+        "frame_sha256_16": "2be27507f99b42ea",
+        "mean_luminance_0_255": 154.0,
+        "luma_contrast_stddev": 88.7,
+        "mean_saturation_pct": 33.7,
+        "dominant_hex_top3": [
+          "#5750E7",
+          "#F3F0EE",
+          "#E2DDDE"
+        ]
+      },
+      "cbr_executable_spec": {
+        "bit_depth_bpc": 16,
+        "dual_glow_radii_px": [
+          18,
+          96
+        ],
+        "highlight_rolloff_max_ire": 88.0,
+        "variant_idx": 6,
+        "recipe_id": "VM-PRO-145",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-146",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "1フレーム粒度マイクロトランジション8連ストリップ検収（f-3..f+8）（Web CM 15秒高維持率仕様）",
+      "core_principle": "1秒1枚の粗いサムネ確認では絶対に見抜けない『カット境目の1フレーム黒抜け・オーバーレイ瞬断・静止フレーム残り』を潰すため、全カット境界とインパクト打点の前後 `f-3,-2,-1,0,+1,+2,+4,+8` を連続ストリップ画像化して検証する。",
+      "paired_ap": "VM-AP-099",
+      "parameters": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "00:00-00:22"
+      },
+      "recommended_craft_params": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "nAxSTbugJ_U",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:22",
+        "frame_sha256_16": "ea5611088038feaa",
+        "mean_luminance_0_255": 39.1,
+        "luma_contrast_stddev": 63.2,
+        "mean_saturation_pct": 41.1,
+        "dominant_hex_top3": [
+          "#000000",
+          "#A07344",
+          "#020001"
+        ]
+      },
+      "cbr_executable_spec": {
+        "micro_strip_offsets_f": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "min_boundary_motion_mad": 0.35,
+        "variant_idx": 7,
+        "recipe_id": "VM-PRO-146",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-147",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "v3.4.3ロスレス分離FLAC直接聴取 × 音声トランジェント±2f同期テレメトリ（ブランドムービー高品位ルック仕様）",
+      "core_principle": "動画確認時に圧縮MP4の音声ストリームや推測だけで音ハメを判断せず、無正規化ロスレスFLACを分離抽出して実聴すると同時に、5msホップのオンセットフラックスピークと視覚カット/バッジの誤差（±2.0f以内）を実測する。",
+      "paired_ap": "VM-AP-100",
+      "parameters": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "01:49-02:14"
+      },
+      "recommended_craft_params": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "vjZe8vyryfU",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 7,
+        "matched_mmss": "01:49-02:14",
+        "frame_sha256_16": "d447900ce927b8bf",
+        "mean_luminance_0_255": 159.0,
+        "luma_contrast_stddev": 86.8,
+        "mean_saturation_pct": 53.9,
+        "dominant_hex_top3": [
+          "#F2D93F",
+          "#090908",
+          "#F5DC3F"
+        ]
+      },
+      "cbr_executable_spec": {
+        "max_sync_error_frames": 2.0,
+        "extract_lossless_flac": true,
+        "target_lufs": -14.0,
+        "variant_idx": 8,
+        "recipe_id": "VM-PRO-147",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-148",
+      "domain": "planning_hook_structure",
+      "category": "planning_hook_structure",
+      "name": "無音0.5秒シルエット変化フック × 常時連続ヘッダー進捗ライン統合（ショート縦型リパーパス対応）",
+      "core_principle": "SNS無音再生の最初の15フレーム以内に主役シルエットまたは計器針の明確な初動を見せつつ、カットを跨いで途切れない最上位ヘッダーと単調増加プログレスバー（2%→100%）で視聴維持の安心感を作る。",
+      "paired_ap": "VM-AP-101",
+      "parameters": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:39-00:54"
+      },
+      "recommended_craft_params": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "viPseCyhyOI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:39-00:54",
+        "frame_sha256_16": "54ca7faed7169f56",
+        "mean_luminance_0_255": 65.1,
+        "luma_contrast_stddev": 62.0,
+        "mean_saturation_pct": 4.8,
+        "dominant_hex_top3": [
+          "#101010",
+          "#A39A98",
+          "#151515"
+        ],
+        "extracted_at_sec": 46.5
+      },
+      "cbr_executable_spec": {
+        "opening_shock_within_sec": 0.5,
+        "continuous_header_overlay": true,
+        "variant_idx": 9,
+        "recipe_id": "VM-PRO-148",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-149",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "PCフルレンジAE中間AVI → BT.709 TVリミテッドレンジ明示変換エンコード（MV 30秒ハイブリッド構成）",
+      "core_principle": "After EffectsレンダーキューのRGB出力をH.264 MP4へ変換する際、暗部潰れや白飛びシフト・オーバーレイ色ズレ（Q-OVL-02）を防ぐため `scale=in_range=pc:out_range=tv,format=yuv420p` と `bt709` 3タグを明示付与する。",
+      "paired_ap": "VM-AP-102",
+      "parameters": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:53-01:07"
+      },
+      "recommended_craft_params": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "A72K1QMRAlw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:53-01:07",
+        "frame_sha256_16": "22feb2f7e68c6c1f",
+        "mean_luminance_0_255": 174.8,
+        "luma_contrast_stddev": 72.7,
+        "mean_saturation_pct": 17.2,
+        "dominant_hex_top3": [
+          "#BAC8D1",
+          "#444646",
+          "#FCFDFD"
+        ]
+      },
+      "cbr_executable_spec": {
+        "explicit_pc_to_tv_bt709": true,
+        "cfr_fps": 30,
+        "variant_idx": 10,
+        "recipe_id": "VM-PRO-149",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-150",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "AE実ビルド後Read-Back JSON自動照合（レイヤー種別・16bpc・分離音声トラック監査）（Web CM 15秒高維持率仕様）",
+      "core_principle": "JSXを実行しただけで成功と思い込まず、保存直後の実 `.aep` メモリ上から全コンポ・全レイヤーの `kind (TextLayer/CameraLayer/NullLayer/AdjustmentLayer)`・`inPoint/outPoint`・`[BGM]/[SE]` 分離数をJSON書き出しして設計書と1対1照合する。",
+      "paired_ap": "VM-AP-103",
+      "parameters": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "00:56-01:05"
+      },
+      "recommended_craft_params": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "-nr56fLZ11o",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "00:56-01:05",
+        "frame_sha256_16": "444d97925b1bf74f",
+        "mean_luminance_0_255": 149.9,
+        "luma_contrast_stddev": 13.4,
+        "mean_saturation_pct": 2.8,
+        "dominant_hex_top3": [
+          "#9B999C",
+          "#9D9A9E",
+          "#9F9CA0"
+        ]
+      },
+      "cbr_executable_spec": {
+        "require_ae_readback_parity": true,
+        "bit_depth_bpc": 16,
+        "variant_idx": 11,
+        "recipe_id": "VM-PRO-150",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-151",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "実測7ランドマーク・オーバーシュートポップイン（f0:100→f2:127%→f6:93.5%→f14:100%）（ブランドムービー高品位ルック仕様）",
+      "core_principle": "2キーフレームの単純ベジェ近似ではなく、高評価実映像から1フレーム単位で抽出した7点スケール曲線（冒頭2f保持→+2fで127%ピーク→+6fで93.5%反動谷→+8fで101.3%微反動→+14f収束）をそのままキーフレーム出力してプロ特有の弾力を作る。",
+      "paired_ap": "VM-AP-104",
+      "parameters": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "00:00-00:18"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "e1xCOsgWG0M",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "extracted_at_sec": 9.0,
+        "frame_sha256_16": "2d3058cd4074202d",
+        "mean_luminance_0_255": 109.4,
+        "luma_contrast_stddev": 66.5,
+        "mean_saturation_pct": 65.8,
+        "dominant_hex_top3": [
+          "#DB0006",
+          "#D4C7B8",
+          "#7F4F51"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.overshoot_pop_in.standard_127",
+        "duration_frames": 15,
+        "variant_idx": 12,
+        "recipe_id": "VM-PRO-151",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-152",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "固定基準線Alphaトラックマット7fテキストスライド（基準線下漏れ0px保証）（ショート縦型リパーパス対応）",
+      "core_principle": "見出し文字をフェードインさせず、下端基準線を固定した不可視Alphaマットレイヤーの背後から7フレーム（IN 12 / OUT 92）で鋭くせり上がらせ、基準線より下への文字漏れを0pxに保つ。",
+      "paired_ap": "VM-AP-105",
+      "parameters": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:00-00:18"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "03IyS_9Dt0g",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:18",
+        "extracted_at_sec": 9.0,
+        "frame_sha256_16": "dfb13d2e86bf4d21",
+        "mean_luminance_0_255": 65.3,
+        "luma_contrast_stddev": 69.3,
+        "mean_saturation_pct": 42.5,
+        "dominant_hex_top3": [
+          "#19222C",
+          "#8C8F6C",
+          "#17222E"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.text_mask_slide.fixed_matte_7f",
+        "duration_frames": 7,
+        "use_alpha_track_matte": true,
+        "variant_idx": 13,
+        "recipe_id": "VM-PRO-152",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-153",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "字形幅不変Text Animatorトラッキング54f中央収縮（52→0・ストローク歪みゼロ）（MV 30秒ハイブリッド構成）",
+      "core_principle": "レイヤーの横Scaleを伸ばすと文字の縦線だけが太く歪む（長体・平体違反）ため、必ずAEネイティブ `ADBE Text Tracking Amount` アニメーターで字間だけを52→0へ54フレームかけて滑らかに凝縮させる。",
+      "paired_ap": "VM-AP-106",
+      "parameters": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:12-00:24"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "dcxhZTb_6zs",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:24",
+        "extracted_at_sec": 18.0,
+        "frame_sha256_16": "737f39fe68f7605a",
+        "mean_luminance_0_255": 121.2,
+        "luma_contrast_stddev": 100.2,
+        "mean_saturation_pct": 41.6,
+        "dominant_hex_top3": [
+          "#040905",
+          "#35422F",
+          "#F2F8F5"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.tracking_spread.center_contract_54f",
+        "tracking_start": 52,
+        "tracking_end": 0,
+        "variant_idx": 14,
+        "recipe_id": "VM-PRO-153",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-154",
+      "domain": "cinematography_lighting",
+      "category": "cinematography_lighting",
+      "name": "2段分離3Dカメラヌルリグ（Dolly/Orbit親ヌル ＋ Damped Shake子ヌル → 35mmカメラ）（Web CM 15秒高維持率仕様）",
+      "core_principle": "カメラ本体への直接キー打ちを厳禁（MAP-013）とし、さらに『滑らかなドリー/オービット移動用の親3Dヌル』と『打点インパクト減衰シェイク用の子3Dヌル』を2段に分離してベジェ軌道の暴れを根絶する。",
+      "paired_ap": "VM-AP-107",
+      "parameters": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "01:26-03:20"
+      },
+      "recommended_craft_params": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "9bXWWz5Tv_I",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "01:26-03:20",
+        "extracted_at_sec": 143.0,
+        "frame_sha256_16": "4efce487b035caff",
+        "mean_luminance_0_255": 4.7,
+        "luma_contrast_stddev": 14.2,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#030303",
+          "#020202",
+          "#040404"
+        ]
+      },
+      "cbr_executable_spec": {
+        "camera_null_rig_stages": 2,
+        "direct_camera_keys": 0,
+        "linked_motion_preset": "preset.cam_dolly_push.ae3d_35mm",
+        "variant_idx": 15,
+        "recipe_id": "VM-PRO-154",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-155",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "最上位調整レイヤー二段光学ハレーション（Core r18 ＋ Warm Halo r96）＆88-IRE保護（ブランドムービー高品位ルック仕様）",
+      "core_principle": "単一の強いグローで画面を白飛びさせるのではなく、最上位Adjustment Layerに狭い芯グロー（threshold 204, radius 18, intensity 0.22）と広い環境ハレーション（threshold 196, radius 96, intensity 0.14）を2段重ねし16bpc色深度で90IRE未満に収める。",
+      "paired_ap": "VM-AP-108",
+      "parameters": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "00:00-00:23"
+      },
+      "recommended_craft_params": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "Q35l5Xn-zIk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:23",
+        "extracted_at_sec": 11.5,
+        "frame_sha256_16": "241c3bd022254744",
+        "mean_luminance_0_255": 70.8,
+        "luma_contrast_stddev": 49.0,
+        "mean_saturation_pct": 79.1,
+        "dominant_hex_top3": [
+          "#540C69",
+          "#1F0346",
+          "#792282"
+        ]
+      },
+      "cbr_executable_spec": {
+        "bit_depth_bpc": 16,
+        "dual_glow_radii_px": [
+          18,
+          96
+        ],
+        "highlight_rolloff_max_ire": 88.0,
+        "variant_idx": 16,
+        "recipe_id": "VM-PRO-155",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-156",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "1フレーム粒度マイクロトランジション8連ストリップ検収（f-3..f+8）（ショート縦型リパーパス対応）",
+      "core_principle": "1秒1枚の粗いサムネ確認では絶対に見抜けない『カット境目の1フレーム黒抜け・オーバーレイ瞬断・静止フレーム残り』を潰すため、全カット境界とインパクト打点の前後 `f-3,-2,-1,0,+1,+2,+4,+8` を連続ストリップ画像化して検証する。",
+      "paired_ap": "VM-AP-109",
+      "parameters": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:24-00:36"
+      },
+      "recommended_craft_params": {
+        "抽出オフセット": "f-3, f-2, f-1, f0, f+1, f+2, f+4, f+8",
+        "検査対象": "全カット境界＋全バッジ/ドロップ打点",
+        "前後運動生存": "pre/post MAD > 0.35 (静止カット防止)",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "08TGBLLK8RE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:24-00:36",
+        "extracted_at_sec": 30.0,
+        "frame_sha256_16": "a0dfc93e2d709168",
+        "mean_luminance_0_255": 151.7,
+        "luma_contrast_stddev": 47.8,
+        "mean_saturation_pct": 0.1,
+        "dominant_hex_top3": [
+          "#939393",
+          "#ACACAC",
+          "#555555"
+        ]
+      },
+      "cbr_executable_spec": {
+        "micro_strip_offsets_f": [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "min_boundary_motion_mad": 0.35,
+        "variant_idx": 17,
+        "recipe_id": "VM-PRO-156",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-157",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "v3.4.3ロスレス分離FLAC直接聴取 × 音声トランジェント±2f同期テレメトリ（MV 30秒ハイブリッド構成）",
+      "core_principle": "動画確認時に圧縮MP4の音声ストリームや推測だけで音ハメを判断せず、無正規化ロスレスFLACを分離抽出して実聴すると同時に、5msホップのオンセットフラックスピークと視覚カット/バッジの誤差（±2.0f以内）を実測する。",
+      "paired_ap": "VM-AP-110",
+      "parameters": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "02:43-03:18"
+      },
+      "recommended_craft_params": {
+        "同期許容誤差": "±2.0 frames (±66.7ms @30fps)",
+        "音声分離": "無正規化ロスレスFLAC直接抽出",
+        "ラウドネス": "-14.0±1.0 LUFS / TP<=-1.0 dBTP",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "wSTbdqo-j74",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:43-03:18",
+        "extracted_at_sec": 180.5,
+        "frame_sha256_16": "9219e72061eca6d1",
+        "mean_luminance_0_255": 37.2,
+        "luma_contrast_stddev": 31.2,
+        "mean_saturation_pct": 73.6,
+        "dominant_hex_top3": [
+          "#564775",
+          "#130827",
+          "#040324"
+        ]
+      },
+      "cbr_executable_spec": {
+        "max_sync_error_frames": 2.0,
+        "extract_lossless_flac": true,
+        "target_lufs": -14.0,
+        "variant_idx": 18,
+        "recipe_id": "VM-PRO-157",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-158",
+      "domain": "planning_hook_structure",
+      "category": "planning_hook_structure",
+      "name": "無音0.5秒シルエット変化フック × 常時連続ヘッダー進捗ライン統合（Web CM 15秒高維持率仕様）",
+      "core_principle": "SNS無音再生の最初の15フレーム以内に主役シルエットまたは計器針の明確な初動を見せつつ、カットを跨いで途切れない最上位ヘッダーと単調増加プログレスバー（2%→100%）で視聴維持の安心感を作る。",
+      "paired_ap": "VM-AP-111",
+      "parameters": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "00:59-01:28"
+      },
+      "recommended_craft_params": {
+        "初動上限": "<= 0.5s (15f)",
+        "連続オーバーレイ": "全カット貫通（1f欠落も不可 Q-OVL-01）",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "G7_cFQrQNz8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:59-01:28",
+        "extracted_at_sec": 73.5,
+        "frame_sha256_16": "4da2e53fd428a3a8",
+        "mean_luminance_0_255": 221.1,
+        "luma_contrast_stddev": 44.0,
+        "mean_saturation_pct": 8.2,
+        "dominant_hex_top3": [
+          "#F1EBE3",
+          "#EDE7E0",
+          "#F3ECE4"
+        ]
+      },
+      "cbr_executable_spec": {
+        "opening_shock_within_sec": 0.5,
+        "continuous_header_overlay": true,
+        "variant_idx": 19,
+        "recipe_id": "VM-PRO-158",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-159",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "PCフルレンジAE中間AVI → BT.709 TVリミテッドレンジ明示変換エンコード（ブランドムービー高品位ルック仕様）",
+      "core_principle": "After EffectsレンダーキューのRGB出力をH.264 MP4へ変換する際、暗部潰れや白飛びシフト・オーバーレイ色ズレ（Q-OVL-02）を防ぐため `scale=in_range=pc:out_range=tv,format=yuv420p` と `bt709` 3タグを明示付与する。",
+      "paired_ap": "VM-AP-112",
+      "parameters": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "02:03-02:28"
+      },
+      "recommended_craft_params": {
+        "FFmpegフィルタ": "scale=in_range=pc:out_range=tv,format=yuv420p",
+        "色空間タグ": "bt709 / bt709 / bt709 + CFR 30fps",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "JwPSRO3GIsY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:03-02:28",
+        "extracted_at_sec": 135.5,
+        "frame_sha256_16": "44210a18527b75c9",
+        "mean_luminance_0_255": 94.7,
+        "luma_contrast_stddev": 64.6,
+        "mean_saturation_pct": 30.6,
+        "dominant_hex_top3": [
+          "#1B1721",
+          "#7D7575",
+          "#BABEB9"
+        ]
+      },
+      "cbr_executable_spec": {
+        "explicit_pc_to_tv_bt709": true,
+        "cfr_fps": 30,
+        "variant_idx": 20,
+        "recipe_id": "VM-PRO-159",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-160",
+      "domain": "editing_pacing_sound",
+      "category": "editing_pacing_sound",
+      "name": "AE実ビルド後Read-Back JSON自動照合（レイヤー種別・16bpc・分離音声トラック監査）（ショート縦型リパーパス対応）",
+      "core_principle": "JSXを実行しただけで成功と思い込まず、保存直後の実 `.aep` メモリ上から全コンポ・全レイヤーの `kind (TextLayer/CameraLayer/NullLayer/AdjustmentLayer)`・`inPoint/outPoint`・`[BGM]/[SE]` 分離数をJSON書き出しして設計書と1対1照合する。",
+      "paired_ap": "VM-AP-113",
+      "parameters": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:26-00:55"
+      },
+      "recommended_craft_params": {
+        "必須一致項目": "bitsPerChannel==16, TextLayer数, [BGM]==1, [SE]==イベント数",
+        "違反コード": "VM-AP-068 即ブロック",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "m8ErgDgVpZw",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:26-00:55",
+        "extracted_at_sec": 40.5,
+        "frame_sha256_16": "09f496eb12bc9ae9",
+        "mean_luminance_0_255": 105.4,
+        "luma_contrast_stddev": 45.7,
+        "mean_saturation_pct": 39.7,
+        "dominant_hex_top3": [
+          "#8D7460",
+          "#7C5A48",
+          "#392B25"
+        ]
+      },
+      "cbr_executable_spec": {
+        "require_ae_readback_parity": true,
+        "bit_depth_bpc": 16,
+        "variant_idx": 21,
+        "recipe_id": "VM-PRO-160",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-161",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "実測7ランドマーク・オーバーシュートポップイン（f0:100→f2:127%→f6:93.5%→f14:100%）（MV 30秒ハイブリッド構成）",
+      "core_principle": "2キーフレームの単純ベジェ近似ではなく、高評価実映像から1フレーム単位で抽出した7点スケール曲線（冒頭2f保持→+2fで127%ピーク→+6fで93.5%反動谷→+8fで101.3%微反動→+14f収束）をそのままキーフレーム出力してプロ特有の弾力を作る。",
+      "paired_ap": "VM-AP-114",
+      "parameters": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:01-00:02"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.overshoot_pop_in.standard_127",
+        "ランドマーク": "f0:100, f1:100, f2:127, f4:96, f6:93.5, f8:101.3, f14:100%",
+        "用途": "主役バッジ・強調カード出現",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "6sX_BfDnyrg",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:01-00:02",
+        "extracted_at_sec": 1.5,
+        "frame_sha256_16": "93d40e8f0e06879e",
+        "mean_luminance_0_255": 17.9,
+        "luma_contrast_stddev": 52.6,
+        "mean_saturation_pct": 8.4,
+        "dominant_hex_top3": [
+          "#000000",
+          "#BABEE2",
+          "#5B4578"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.overshoot_pop_in.standard_127",
+        "duration_frames": 15,
+        "variant_idx": 22,
+        "recipe_id": "VM-PRO-161",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-162",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "固定基準線Alphaトラックマット7fテキストスライド（基準線下漏れ0px保証）（Web CM 15秒高維持率仕様）",
+      "core_principle": "見出し文字をフェードインさせず、下端基準線を固定した不可視Alphaマットレイヤーの背後から7フレーム（IN 12 / OUT 92）で鋭くせり上がらせ、基準線より下への文字漏れを0pxに保つ。",
+      "paired_ap": "VM-AP-115",
+      "parameters": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "Web CM 15秒高維持率仕様",
+        "参照": "00:22-00:32"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.text_mask_slide.fixed_matte_7f",
+        "所要フレーム": "7f (@30fps = 233ms)",
+        "マット方式": "setTrackMatte(matte, TrackMatteType.ALPHA)",
+        "適用枠": "Web CM 15秒高維持率仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "_dj7WN8bWfg",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:22-00:32",
+        "extracted_at_sec": 27.0,
+        "frame_sha256_16": "706bec3039fe7f5d",
+        "mean_luminance_0_255": 111.1,
+        "luma_contrast_stddev": 88.7,
+        "mean_saturation_pct": 36.3,
+        "dominant_hex_top3": [
+          "#213D61",
+          "#00070D",
+          "#E0E4EE"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.text_mask_slide.fixed_matte_7f",
+        "duration_frames": 7,
+        "use_alpha_track_matte": true,
+        "variant_idx": 23,
+        "recipe_id": "VM-PRO-162",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-163",
+      "domain": "motion_typography",
+      "category": "motion_typography",
+      "name": "字形幅不変Text Animatorトラッキング54f中央収縮（52→0・ストローク歪みゼロ）（ブランドムービー高品位ルック仕様）",
+      "core_principle": "レイヤーの横Scaleを伸ばすと文字の縦線だけが太く歪む（長体・平体違反）ため、必ずAEネイティブ `ADBE Text Tracking Amount` アニメーターで字間だけを52→0へ54フレームかけて滑らかに凝縮させる。",
+      "paired_ap": "VM-AP-116",
+      "parameters": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "ブランドムービー高品位ルック仕様",
+        "参照": "00:38-00:48"
+      },
+      "recommended_craft_params": {
+        "基準プリセット": "preset.tracking_spread.center_contract_54f",
+        "Tracking推移": "52 -> 0 (54f, Ease [15, 88])",
+        "字形歪み": "0.0%",
+        "適用枠": "ブランドムービー高品位ルック仕様"
+      },
+      "measured_from_video": {
+        "source_video_id": "-i8LR9-WVps",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:38-00:48",
+        "extracted_at_sec": 43.0,
+        "frame_sha256_16": "cf93ac4568e38a93",
+        "mean_luminance_0_255": 23.3,
+        "luma_contrast_stddev": 20.4,
+        "mean_saturation_pct": 83.6,
+        "dominant_hex_top3": [
+          "#040919",
+          "#030912",
+          "#080E3E"
+        ]
+      },
+      "cbr_executable_spec": {
+        "linked_motion_preset": "preset.tracking_spread.center_contract_54f",
+        "tracking_start": 52,
+        "tracking_end": 0,
+        "variant_idx": 24,
+        "recipe_id": "VM-PRO-163",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-164",
+      "domain": "cinematography_lighting",
+      "category": "cinematography_lighting",
+      "name": "2段分離3Dカメラヌルリグ（Dolly/Orbit親ヌル ＋ Damped Shake子ヌル → 35mmカメラ）（ショート縦型リパーパス対応）",
+      "core_principle": "カメラ本体への直接キー打ちを厳禁（MAP-013）とし、さらに『滑らかなドリー/オービット移動用の親3Dヌル』と『打点インパクト減衰シェイク用の子3Dヌル』を2段に分離してベジェ軌道の暴れを根絶する。",
+      "paired_ap": "VM-AP-117",
+      "parameters": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "ショート縦型リパーパス対応",
+        "参照": "00:11-00:16"
+      },
+      "recommended_craft_params": {
+        "リグ階層": "CAM_CTRL_DOLLY_NULL -> CAM_SHAKE_NULL -> CAM_35mm",
+        "カメラ直キー": "0個",
+        "シェイク減衰": "8f対数減衰→0.0px完全復帰",
+        "適用枠": "ショート縦型リパーパス対応"
+      },
+      "measured_from_video": {
+        "source_video_id": "fX9NK-_YqlI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:11-00:16",
+        "extracted_at_sec": 13.5,
+        "frame_sha256_16": "d88130cb050e6360",
+        "mean_luminance_0_255": 124.9,
+        "luma_contrast_stddev": 73.1,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#6D6D6D",
+          "#262626",
+          "#9B9B9B"
+        ]
+      },
+      "cbr_executable_spec": {
+        "camera_null_rig_stages": 2,
+        "direct_camera_keys": 0,
+        "linked_motion_preset": "preset.cam_dolly_push.ae3d_35mm",
+        "variant_idx": 25,
+        "recipe_id": "VM-PRO-164",
+        "compiler_domain": "video"
+      }
+    },
+    {
+      "id": "VM-PRO-165",
+      "domain": "color_vfx_3d",
+      "category": "color_vfx_3d",
+      "name": "最上位調整レイヤー二段光学ハレーション（Core r18 ＋ Warm Halo r96）＆88-IRE保護（MV 30秒ハイブリッド構成）",
+      "core_principle": "単一の強いグローで画面を白飛びさせるのではなく、最上位Adjustment Layerに狭い芯グロー（threshold 204, radius 18, intensity 0.22）と広い環境ハレーション（threshold 196, radius 96, intensity 0.14）を2段重ねし16bpc色深度で90IRE未満に収める。",
+      "paired_ap": "VM-AP-118",
+      "parameters": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "MV 30秒ハイブリッド構成",
+        "参照": "00:01-00:02"
+      },
+      "recommended_craft_params": {
+        "色深度": "16bpc 必須",
+        "Core Glow": "ADBE Glo2 (thr=204, r=18, int=0.22)",
+        "Ambient Halo": "ADBE Glo2 (thr=196, r=96, int=0.14)",
+        "適用枠": "MV 30秒ハイブリッド構成"
+      },
+      "measured_from_video": {
+        "source_video_id": "jsEVOjI690Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:01-00:02",
+        "extracted_at_sec": 1.3,
+        "frame_sha256_16": "ad9a162b8a47a402",
+        "mean_luminance_0_255": 109.2,
+        "luma_contrast_stddev": 59.3,
+        "mean_saturation_pct": 19.5,
+        "dominant_hex_top3": [
+          "#AFCCE1",
+          "#414042",
+          "#5873B8"
+        ]
+      },
+      "cbr_executable_spec": {
+        "bit_depth_bpc": 16,
+        "dual_glow_radii_px": [
+          18,
+          96
+        ],
+        "highlight_rolloff_max_ire": 88.0,
+        "variant_idx": 26,
+        "recipe_id": "VM-PRO-165",
+        "compiler_domain": "video"
+      }
     }
   ],
   "anti_patterns": [
@@ -7821,6 +11167,302 @@
       "fix_recipe": "VM-PRO-130",
       "study": "odyk-gagame-visual-study-02",
       "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s"
+    },
+    {
+      "id": "VM-AP-084",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ",
+      "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ",
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+    },
+    {
+      "id": "VM-AP-085",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕",
+      "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕",
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+    },
+    {
+      "id": "VM-AP-086",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする",
+      "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする",
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+    },
+    {
+      "id": "VM-AP-087",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する",
+      "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する",
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+    },
+    {
+      "id": "VM-AP-088",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る",
+      "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る",
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+    },
+    {
+      "id": "VM-AP-089",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る",
+      "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る",
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+    },
+    {
+      "id": "VM-AP-090",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる",
+      "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる",
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+    },
+    {
+      "id": "VM-AP-091",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス",
+      "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス",
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+    },
+    {
+      "id": "VM-AP-092",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる",
+      "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる",
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+    },
+    {
+      "id": "VM-AP-093",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする",
+      "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする",
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+    },
+    {
+      "id": "VM-AP-094",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
+      "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+    },
+    {
+      "id": "VM-AP-095",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
+      "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+    },
+    {
+      "id": "VM-AP-096",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
+      "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+    },
+    {
+      "id": "VM-AP-097",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+      "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+    },
+    {
+      "id": "VM-AP-098",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+      "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+    },
+    {
+      "id": "VM-AP-099",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（Web CM 15秒高維持率仕様）",
+      "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（Web CM 15秒高維持率仕様）",
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+    },
+    {
+      "id": "VM-AP-100",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（ブランドムービー高品位ルック仕様）",
+      "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（ブランドムービー高品位ルック仕様）",
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+    },
+    {
+      "id": "VM-AP-101",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
+      "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+    },
+    {
+      "id": "VM-AP-102",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（MV 30秒ハイブリッド構成）",
+      "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（MV 30秒ハイブリッド構成）",
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+    },
+    {
+      "id": "VM-AP-103",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（Web CM 15秒高維持率仕様）",
+      "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（Web CM 15秒高維持率仕様）",
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+    },
+    {
+      "id": "VM-AP-104",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（ブランドムービー高品位ルック仕様）",
+      "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（ブランドムービー高品位ルック仕様）",
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+    },
+    {
+      "id": "VM-AP-105",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（ショート縦型リパーパス対応）",
+      "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（ショート縦型リパーパス対応）",
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+    },
+    {
+      "id": "VM-AP-106",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（MV 30秒ハイブリッド構成）",
+      "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（MV 30秒ハイブリッド構成）",
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+    },
+    {
+      "id": "VM-AP-107",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（Web CM 15秒高維持率仕様）",
+      "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（Web CM 15秒高維持率仕様）",
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+    },
+    {
+      "id": "VM-AP-108",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（ブランドムービー高品位ルック仕様）",
+      "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（ブランドムービー高品位ルック仕様）",
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+    },
+    {
+      "id": "VM-AP-109",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
+      "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+    },
+    {
+      "id": "VM-AP-110",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（MV 30秒ハイブリッド構成）",
+      "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（MV 30秒ハイブリッド構成）",
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+    },
+    {
+      "id": "VM-AP-111",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（Web CM 15秒高維持率仕様）",
+      "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（Web CM 15秒高維持率仕様）",
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+    },
+    {
+      "id": "VM-AP-112",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（ブランドムービー高品位ルック仕様）",
+      "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（ブランドムービー高品位ルック仕様）",
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+    },
+    {
+      "id": "VM-AP-113",
+      "category": "pipeline_tech",
+      "severity": "P1",
+      "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（ショート縦型リパーパス対応）",
+      "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（ショート縦型リパーパス対応）",
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+    },
+    {
+      "id": "VM-AP-114",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
+      "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+    },
+    {
+      "id": "VM-AP-115",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
+      "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+    },
+    {
+      "id": "VM-AP-116",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
+      "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+    },
+    {
+      "id": "VM-AP-117",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+      "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+    },
+    {
+      "id": "VM-AP-118",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+      "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+    },
+    {
+      "id": "VM-AP-119",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "After Effects ExtendScriptでの `app.suppressDialogs()` 誤呼び出しクラッシュ",
+      "symptom": "After Effects ExtendScriptでの `app.suppressDialogs()` 誤呼び出しクラッシュ",
+      "fix": "`if (app.beginSuppressDialogs) app.beginSuppressDialogs();` 〜 `app.endSuppressDialogs(false);` を使用する。"
+    },
+    {
+      "id": "VM-AP-120",
+      "category": "pipeline_tech",
+      "severity": "P0",
+      "title": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
+      "symptom": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
+      "fix": "Win32_Processで `-m` を含まないシングルトン `AfterFX.exe` を検出して送信し `aerender.exe` バッチ書き出しへ接続する。"
     }
   ],
   "artist3_reference": {
@@ -8914,5 +12556,6 @@
       }
     ],
     "timing_note": "拍差は既存の推定拍に対する符号付きミリ秒。歌詞・楽器・音節との意味上の同期や制作意図は未検証。"
-  }
+  },
+  "version": "5.0"
 }
