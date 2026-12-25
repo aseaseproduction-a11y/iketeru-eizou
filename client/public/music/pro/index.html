@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>音楽図鑑 v11.0（ビジュアル100図解＋試聴）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG95並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP95件。" />
-  <meta property="og:title" content="プロ水準音楽図鑑 v11.0｜ビジュアル100図解＋試聴" />
+  <title>音楽図鑑 v13.0（基礎20 / プロ203技法 / AP115件＋試聴）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見て聴いて分かる実作DAW図解＆PRO95↔NG並置比較＆Web Audio試聴。基礎20＋プロ203技法＋AP115件（Batch 10統合）。" />
+  <meta property="og:title" content="プロ水準音楽図鑑 v13.0｜プロ203技法・AP115件＋試聴" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/music/pro/" />
-  <meta property="og:description" content="見て聴いて分かる100実作DAW図解＆PRO95↔NG95並置比較＆Web Audio試聴。基礎20＋プロ100技法＋AP95件。" />
+  <meta property="og:description" content="基礎20＋プロ203技法＋AP115件。Batch 10実測Opus音声計測統合。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -155,9 +155,13 @@
     .gtCardChip { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 11px; color: #86efac; background: rgba(22,101,52,0.28); border: 1px solid rgba(134,239,172,0.35); border-radius: 4px; padding: 2px 7px; font-variant-numeric: tabular-nums; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     @media (max-width: 720px) { .gtSplit { grid-template-columns: 1fr; } }
     @media (max-width: 480px) { .gtGridStats { grid-template-columns: 1fr; } }
+  
+    /* DT-PRO-207 (Batch 10): 2px top scroll-progress hairline */
+    .ikScrollBar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #ff3b00; z-index: 60; pointer-events: none; transition: width 60ms linear; }
   </style>
 </head>
 <body>
+  <div class="ikScrollBar" id="ikScrollBar" aria-hidden="true"></div>
   <header class="ikHeader">
     <div class="ikBar"><a class="ikMark" href="/">IK</a><nav class="ikNav" aria-label="サイト間の移動"><a href="/">映像</a><a href="/video/pro/">映像プロ</a><a href="/motion">モーション</a><a href="/structure">構成図鑑</a><a href="/design/">デザイン</a><a href="/design/pro/">プロ技法</a><a href="/illust/pro/">イラスト</a><a href="/music/pro/" aria-current="page" class="on">音楽</a></nav><a href="/studio/" class="ikRoom">制作室</a></div>
   </header>
@@ -653,13 +657,13 @@
 
       document.getElementById('copyStage1Btn').addEventListener('click', async () => {
         const txt = [
-          '# 【Stage 1 毎回必須】基礎憲法20か条＋全60アンチパターン',
+          `# 【Stage 1 毎回必須】基礎憲法20か条＋全${antiList.length}アンチパターン`,
           ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
-          '', '# 絶対禁止アンチパターン（60件）',
+          '', `# 絶対禁止アンチパターン（${antiList.length}件）`,
           ...antiList.map(a => `- ${a.id} ${a.title}：${a.fix}`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast('Stage 1 基礎20＋全60 NGをコピーしました');
+        showToast(`Stage 1 基礎20＋全${antiList.length} NGをコピーしました`);
       });
       document.getElementById('copyPackBtn').addEventListener('click', async () => {
         const items = getFilteredPros();
@@ -672,6 +676,19 @@
       });
 
       renderPros(); renderNgs();
+    
+      // DT-PRO-207: live scroll-progress hairline
+      (function(){
+        const bar = document.getElementById('ikScrollBar');
+        if (!bar) return;
+        const upd = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0).toFixed(2) + '%';
+        };
+        window.addEventListener('scroll', upd, { passive: true });
+        window.addEventListener('resize', upd, { passive: true });
+        upd();
+      })();
     })();
   </script>
 </body>

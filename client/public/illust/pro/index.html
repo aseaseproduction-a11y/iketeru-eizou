@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>イラスト図鑑 v11.0（プロ186技法）｜イケてるクリエイティブ</title>
-  <meta name="description" content="基礎20項目・プロ186技法・失敗例106件。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
-  <meta property="og:title" content="プロ水準イラスト図鑑 v11.0｜プロ186技法" />
+  <title>イラスト図鑑 v13.0（基礎20 / プロ216技法 / NG131件）｜イケてるクリエイティブ</title>
+  <meta name="description" content="基礎20項目・プロ216技法・失敗例131件。Batch 10実映像計測統合。PRO95↔NG対比図解と観察・転用手順を参照できます。" />
+  <meta property="og:title" content="プロ水準イラスト図鑑 v13.0｜プロ216技法・NG131件" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/illust/pro/" />
-  <meta property="og:description" content="基礎20項目・プロ186技法・失敗例106件。11作品の作画と動きの索引から、観察・転用の手順・直し方を参照できます。" />
+  <meta property="og:description" content="基礎20項目・プロ216技法・失敗例131件。Batch 10実映像計測統合。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -164,9 +164,13 @@
     #drawing-study a span {color:var(--ink-72);font-size:13px;}
     #drawing-study a small {color:#91e8cd;font:12px var(--mono,monospace);}
     .modalDesc,.pPill {overflow-wrap:anywhere;white-space:normal;max-width:100%;}
-    </style>
+    
+    /* DT-PRO-207 (Batch 10): 2px top scroll-progress hairline */
+    .ikScrollBar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #ff3b00; z-index: 60; pointer-events: none; transition: width 60ms linear; }
+  </style>
 </head>
 <body>
+  <div class="ikScrollBar" id="ikScrollBar" aria-hidden="true"></div>
   <header class="ikHeader">
     <div class="ikBar"><a class="ikMark" href="/">IK</a><nav class="ikNav" aria-label="サイト間の移動"><a href="/">映像</a><a href="/video/pro/">映像プロ</a><a href="/motion">モーション</a><a href="/structure">構成図鑑</a><a href="/design/">デザイン</a><a href="/design/pro/">プロ技法</a><a href="/illust/pro/" aria-current="page" class="on">イラスト</a><a href="/music/pro/">音楽</a></nav><a href="/studio/" class="ikRoom">制作室</a></div>
   </header>
@@ -773,13 +777,13 @@
 
       document.getElementById('copyStage1Btn').addEventListener('click', async () => {
         const txt = [
-          '# 【Stage 1 毎回必須】基礎憲法20か条＋全106アンチパターン',
+          `# 【Stage 1 毎回必須】基礎憲法20か条＋全${antiList.length}アンチパターン`,
           ...atlas.foundation_rules.map(b => `- ${b.id}【${b.name}】${b.rule}`),
-          '', '# 絶対禁止アンチパターン（106件）',
+          '', `# 絶対禁止アンチパターン（${antiList.length}件）`,
           ...antiList.map(a => `- ${a.id} ${a.title}：${a.fix}`)
         ].join('\n');
         await navigator.clipboard.writeText(txt);
-        showToast('Stage 1 基礎20＋全106 NGをコピーしました');
+        showToast(`Stage 1 基礎20＋全${antiList.length} NGをコピーしました`);
       });
       document.getElementById('copyPackBtn').addEventListener('click', async () => {
         const items = getFilteredPros();
@@ -793,6 +797,19 @@
 
       renderPros(); renderNgs();
       drawingStudy.openRequested(openModal);
+    
+      // DT-PRO-207: live scroll-progress hairline
+      (function(){
+        const bar = document.getElementById('ikScrollBar');
+        if (!bar) return;
+        const upd = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0).toFixed(2) + '%';
+        };
+        window.addEventListener('scroll', upd, { passive: true });
+        window.addEventListener('resize', upd, { passive: true });
+        upd();
+      })();
     })();
   </script>
 </body>

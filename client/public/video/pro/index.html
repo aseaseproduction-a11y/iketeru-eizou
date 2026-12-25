@@ -146,9 +146,13 @@
     #drawing-study a span {color:var(--ink-72);font-size:13px;}
     #drawing-study a small {color:#91e8cd;font:12px var(--mono,monospace);}
     .modalDesc,.pPill {overflow-wrap:anywhere;white-space:normal;max-width:100%;}
-    </style>
+    
+    /* DT-PRO-207 (Batch 10): 2px top scroll-progress hairline */
+    .ikScrollBar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #ff3b00; z-index: 60; pointer-events: none; transition: width 60ms linear; }
+  </style>
 </head>
 <body>
+  <div class="ikScrollBar" id="ikScrollBar" aria-hidden="true"></div>
   <header class="ikHeader">
     <div class="ikBar"><a class="ikMark" href="/">IK</a><nav class="ikNav" aria-label="サイト間の移動"><a href="/">映像</a><a href="/video/pro/" aria-current="page" class="on">映像プロ</a><a href="/motion">モーション</a><a href="/structure">構成図鑑</a><a href="/design/">デザイン</a><a href="/design/pro/">プロ技法</a></nav><a href="/studio/" class="ikRoom">制作室</a></div>
   </header>
@@ -618,6 +622,19 @@
 
       renderPros(); renderNgs();
       drawingStudy.openRequested(openModal);
+    
+      // DT-PRO-207: live scroll-progress hairline
+      (function(){
+        const bar = document.getElementById('ikScrollBar');
+        if (!bar) return;
+        const upd = () => {
+          const h = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0).toFixed(2) + '%';
+        };
+        window.addEventListener('scroll', upd, { passive: true });
+        window.addEventListener('resize', upd, { passive: true });
+        upd();
+      })();
     })();
   </script>
 </body>
