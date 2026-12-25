@@ -29,8 +29,9 @@ export function buildAntiPatternPromptBlock(relatedTechIds?: string[]): string {
       )
     : MOTION_ANTI_PATTERNS.filter((i) => i.severity !== "P0");
   const selected = [...p0, ...matched];
+  const lastId = MOTION_ANTI_PATTERNS[MOTION_ANTI_PATTERNS.length - 1]?.id ?? "MAP-045";
   const lines = [
-    "### 絶対禁止モーション・アンチパターン（AI臭・素人NG ガード：MAP-001〜MAP-020）",
+    `### 絶対禁止モーション・アンチパターン（AI臭・素人NG ガード：MAP-001〜${lastId}）`,
     "※以下は『素人っぽさ』『AI生成臭』の主因となるため絶対に実行しないこと：",
   ];
   for (const item of selected) {
@@ -590,6 +591,11 @@ export default function MotionAntiPatterns({
     }
   };
 
+  const aiSlopCount = useMemo(() => MOTION_ANTI_PATTERNS.filter((i) => i.category === "ai_slop").length, []);
+  const amateurCount = useMemo(() => MOTION_ANTI_PATTERNS.filter((i) => i.category === "amateur").length, []);
+  const p0Count = useMemo(() => MOTION_ANTI_PATTERNS.filter((i) => i.severity === "P0").length, []);
+  const lastMapId = MOTION_ANTI_PATTERNS[MOTION_ANTI_PATTERNS.length - 1]?.id ?? "MAP-045";
+
   return (
     <section
       id="motion-anti-patterns"
@@ -600,14 +606,14 @@ export default function MotionAntiPatterns({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-500 text-white text-[10px] font-bold tracking-wider uppercase">
-              <ShieldAlert className="w-3 h-3" /> ANTI-PATTERNS v1.0
+              <ShieldAlert className="w-3 h-3" /> ANTI-PATTERNS v2.0
             </span>
-            <span className="text-[11px] font-mono text-rose-200/80">
-              MAP-001〜MAP-020（AI臭 10 ＋ 素人NG 10）
+            <span className="text-[11px] font-mono tabular-nums text-rose-200/80">
+              MAP-001〜{lastMapId}（AI臭 {aiSlopCount} ＋ 素人NG {amateurCount}）
             </span>
           </div>
           <h2 className="text-lg sm:text-xl font-bold text-white">
-            モーション図鑑アンチパターン集（素人っぽさ・AIっぽさを防ぐ 20 か条）
+            モーション図鑑アンチパターン集（素人っぽさ・AIっぽさを防ぐ {MOTION_ANTI_PATTERNS.length} か条）
           </h2>
           <p className="text-xs text-white/75 max-w-3xl leading-relaxed">
             「動きの安っぽさ」「AIデモ臭」を生む典型 NG を <strong>× NG 対 ✓ PRO のライブ比較</strong> で可視化しました。レシピトレイから AI 用プロンプト／JSON を出力する際にも自動注入されます。
@@ -630,18 +636,18 @@ export default function MotionAntiPatterns({
             className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold flex items-center gap-1.5 shadow"
           >
             {copiedAll ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-            {copiedAll ? "20か条をコピー完了" : "AI禁止ルール一括コピー"}
+            {copiedAll ? `${MOTION_ANTI_PATTERNS.length}か条をコピー完了` : "AI禁止ルール一括コピー"}
           </button>
         </div>
       </div>
 
       {/* Category tabs */}
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5 tabular-nums">
         {[
-          { id: "all" as const, label: `すべて (${MOTION_ANTI_PATTERNS.length})`, icon: <Sparkles className="w-3.5 h-3.5" /> },
-          { id: "ai_slop" as const, label: "AIっぽくなる NG (10)", icon: <Bot className="w-3.5 h-3.5" /> },
-          { id: "amateur" as const, label: "素人っぽくなる NG (10)", icon: <UserX className="w-3.5 h-3.5" /> },
-          { id: "p0" as const, label: "P0 絶対禁止 (10)", icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+          { id: "all" as const, label: `すべて (${MOTION_ANTI_PATTERNS.length})`, icon: <ShieldAlert className="w-3.5 h-3.5" /> },
+          { id: "ai_slop" as const, label: `AIっぽくなる NG (${aiSlopCount})`, icon: <Bot className="w-3.5 h-3.5" /> },
+          { id: "amateur" as const, label: `素人っぽくなる NG (${amateurCount})`, icon: <UserX className="w-3.5 h-3.5" /> },
+          { id: "p0" as const, label: `P0 絶対禁止 (${p0Count})`, icon: <ShieldAlert className="w-3.5 h-3.5" /> },
         ].map((tab) => (
           <button
             key={tab.id}

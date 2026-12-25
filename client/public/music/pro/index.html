@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>音楽図鑑 v13.0（基礎20 / プロ203技法 / AP115件＋試聴）｜イケてるクリエイティブ</title>
-  <meta name="description" content="見て聴いて分かる実作DAW図解＆PRO95↔NG並置比較＆Web Audio試聴。基礎20＋プロ203技法＋AP115件（Batch 10統合）。" />
-  <meta property="og:title" content="プロ水準音楽図鑑 v13.0｜プロ203技法・AP115件＋試聴" />
+  <title>音楽図鑑 v14.0（基礎20 / プロ243技法 / AP155件＋試聴）｜イケてるクリエイティブ</title>
+  <meta name="description" content="見て聴いて分かる実作DAW図解＆PRO95↔NG並置比較＆Web Audio試聴。基礎20＋プロ243技法＋AP155件（CBR実行仕様統合）。" />
+  <meta property="og:title" content="プロ水準音楽図鑑 v14.0｜プロ243技法・AP155件＋試聴" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://iketeru-eizou.vercel.app/music/pro/" />
-  <meta property="og:description" content="基礎20＋プロ203技法＋AP115件。Batch 10実測Opus音声計測統合。" />
+  <meta property="og:description" content="基礎20＋プロ243技法＋AP155件。全件CBR実行仕様統合。" />
   <link rel="icon" href="/design/icon.svg" type="image/svg+xml" />
   <style>
     :root {
@@ -158,7 +158,9 @@
   
     /* DT-PRO-207 (Batch 10): 2px top scroll-progress hairline */
     .ikScrollBar { position: fixed; top: 0; left: 0; height: 2px; width: 0%; background: #ff3b00; z-index: 60; pointer-events: none; transition: width 60ms linear; }
-  </style>
+    /* DT-PRO-228 tabular-nums */
+  .vBadge, .fTab, .stepChip, .kicker, .gtStat { font-variant-numeric: tabular-nums; }
+</style>
 </head>
 <body>
   <div class="ikScrollBar" id="ikScrollBar" aria-hidden="true"></div>
@@ -169,14 +171,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">MUSIC VISUAL ATLAS v13.0</div>
+        <div class="kicker">MUSIC VISUAL ATLAS v14.0 · CBR EXEC</div>
         <h1>プロ水準音楽図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解203から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解243から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> AP115回避</span>
+          <span class="stepChip"><b>3</b> AP155回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -187,15 +189,15 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">203</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">243</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">115</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">155</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
       <div class="filterBar">
         <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
-          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (203)</button>
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (243)</button>
         <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (42)</button>
         <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (40)</button>
         <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (41)</button>

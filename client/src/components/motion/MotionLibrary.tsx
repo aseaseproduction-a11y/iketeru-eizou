@@ -1,5 +1,5 @@
 import {Shelf,related,normalizeTerm} from "./PhaseShelf";
-import MotionAntiPatterns from "./MotionAntiPatterns";
+import MotionAntiPatterns, { MOTION_ANTI_PATTERNS } from "./MotionAntiPatterns";
 import { BATCH_STUDIES, BATCH_BY_TECH } from "./BatchStudyPanel";
 import {Studies,findStudies} from "./Studies";
 import { ImpactPreview } from "./MotionPreviewCanvas";
@@ -328,6 +328,11 @@ export default function MotionLibrary({
     []
   );
 
+  const verifiedPresetTotal = useMemo(
+    () => MOTION_CARDS.reduce((acc, c) => acc + c.presets.filter((p) => p.status === "Verified").length, 0),
+    []
+  );
+
   const templateReadyTotal = useMemo(
     () =>
       MOTION_CARDS.filter((c) => c.presets.some((p) => p.status === "Verified" && canExportCustomAeJsx(p))).length,
@@ -355,7 +360,9 @@ export default function MotionLibrary({
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11.5px] tabular-nums text-white/75">
               <span>全 <strong className="text-white">{MOTION_CARDS.length}</strong> 技法</span>
               <span className="text-white/25">/</span>
-              <span>AEテンプレ <strong className="text-emerald-300">{templateReadyTotal}</strong></span>
+              <span>実機検証プリセット <strong className="text-emerald-300">{verifiedPresetTotal}</strong></span>
+              <span className="text-white/25">/</span>
+              <span>AEテンプレ対応 <strong className="text-emerald-300">{templateReadyTotal}</strong> 技法</span>
               <span className="text-white/25">/</span>
               <span>実映像 <strong className="text-white">{verifiedOccTotal}</strong></span>
             </div>
@@ -401,7 +408,7 @@ export default function MotionLibrary({
               );
             })}
             <button type="button" data-phase-jump="" className="ml-auto rounded-lg border border-white/15 px-2.5 py-1.5 text-xs text-white/80 hover:text-white hover:bg-white/[0.06]" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("phase-cards")?.scrollIntoView({block:"center"}))}}>実務設定・複合演出 ↓</button>
-            <button type="button" data-map-jump="" className="rounded-lg border border-rose-400/35 bg-rose-500/[0.08] px-2.5 py-1.5 text-xs font-semibold text-rose-200 hover:bg-rose-500/20" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("motion-anti-patterns")?.scrollIntoView({block:"start"}))}}>NG 20か条 ↓</button>
+            <button type="button" data-map-jump="" className="rounded-lg border border-rose-400/35 bg-rose-500/[0.08] px-2.5 py-1.5 text-xs font-semibold tabular-nums text-rose-200 hover:bg-rose-500/20" onClick={()=>{setQuery("");requestAnimationFrame(()=>document.getElementById("motion-anti-patterns")?.scrollIntoView({block:"start"}))}}>NG {MOTION_ANTI_PATTERNS.length}か条 ↓</button>
           </div>
 
           <details className="rounded-lg border border-white/[0.08] bg-black/25 px-3 py-1.5 text-xs" data-series="passage">
@@ -441,13 +448,13 @@ export default function MotionLibrary({
             <button
               type="button"
               onClick={() => setOnlyTemplateReady((v) => !v)}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-bold tabular-nums border transition-colors ${
                 onlyTemplateReady
                   ? "bg-emerald-500/25 text-emerald-200 border-emerald-400/50"
                   : "bg-white/[0.04] text-muted-foreground border-white/10 hover:text-white"
               }`}
             >
-              AEテンプレあり
+              実機検証済AEプリセット ({verifiedPresetTotal})
             </button>
             <button
               type="button"

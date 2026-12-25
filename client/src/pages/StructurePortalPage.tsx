@@ -332,10 +332,8 @@ export default function StructurePortalPage() {
                 マクロ構成＆感情曲線図鑑
               </h1>
               {bundle && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                  AUDIT {bundle.audit.status} · 実測{" "}
-                  {bundle.audit.unique_evidence_videos_verified}本 /{" "}
-                  {bundle.audit.timestamps_checked}時点検証済
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold tabular-nums bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                  AUDIT {bundle.audit.status} · L1 {hookBundle?.catalog.recipes.length ?? 0}企画 / L2 {bundle.catalog.recipes.length}構成 · 実測 {bundle.audit.unique_evidence_videos_verified}本
                 </span>
               )}
             </div>
@@ -819,7 +817,7 @@ export default function StructurePortalPage() {
                           ))}
                         </ul>
                         <div className="flex flex-wrap gap-1.5">
-                          {activeRecipe.cross_domain_synergy.motion_roles.map(
+                          {(activeRecipe.cross_domain_synergy?.motion_roles ?? []).map(
                             (m) => (
                               <span
                                 key={m}
@@ -829,7 +827,7 @@ export default function StructurePortalPage() {
                               </span>
                             ),
                           )}
-                          {activeRecipe.cross_domain_synergy.music_recipes.map(
+                          {(activeRecipe.cross_domain_synergy?.music_recipes ?? []).map(
                             (m) => (
                               <span
                                 key={m}
@@ -839,7 +837,7 @@ export default function StructurePortalPage() {
                               </span>
                             ),
                           )}
-                          {activeRecipe.cross_domain_synergy.design_recipes.map(
+                          {(activeRecipe.cross_domain_synergy?.design_recipes ?? []).map(
                             (d) => (
                               <span
                                 key={d}
