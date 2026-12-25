@@ -351,10 +351,10 @@
 
     <div class="viewBar" role="tablist" aria-label="表示セクション切替">
       <div class="viewTabs">
-        <button class="vTab" role="tab" data-dview="pro" aria-selected="true" type="button">図解ギャラリー <span class="vc">186</span></button>
+        <button class="vTab" role="tab" data-dview="pro" aria-selected="true" type="button">図解ギャラリー <span class="vc" id="vcPro">226</span></button>
         <button class="vTab" role="tab" data-dview="base" aria-selected="false" type="button">基礎憲法 <span class="vc">26</span></button>
-        <button class="vTab" role="tab" data-dview="ap" aria-selected="false" type="button">NG大全 <span class="vc">208</span></button>
-        <button class="vTab" role="tab" data-dview="cases" aria-selected="false" type="button">実測事例 <span class="vc">231</span></button>
+        <button class="vTab" role="tab" data-dview="ap" aria-selected="false" type="button">NG大全 <span class="vc" id="vcAp">248</span></button>
+        <button class="vTab" role="tab" data-dview="cases" aria-selected="false" type="button">実測事例 <span class="vc" id="vcCases">291</span></button>
       </div>
       <button class="modeToggle" id="densityToggle" type="button">詳細リスト表示へ切替</button>
     </div>
@@ -391,18 +391,18 @@
     </div>
 
     <div class="secHead">
-      <h2 id="recipeHead">プロ差分レシピ（186件）</h2>
+      <h2 id="recipeHead">プロ差分レシピ（226件）</h2>
       <span class="secMeta" id="recipeCount">100件表示中</span>
     </div>
     <section class="recipeList" id="recipeList" aria-label="プロ差分レシピ一覧"></section>
 
     <div class="secHead">
-      <h2 id="apHead">アンチパターン大全（DAP-001 〜 208：AI生成臭・素人NG・プロ対比）</h2>
+      <h2 id="apHead">アンチパターン大全（DAP-001 〜 248：AI生成臭・素人NG・プロ対比）</h2>
       <span class="secMeta">Stage 1 共通絶対禁止25か条（AI臭10＋素人NG15）＋各技法ペア101件</span>
     </div>
     <div class="filterBar" style="margin-bottom:14px;">
       <div class="filterTabs" id="apFilterTabs" role="group" aria-label="アンチパターン種別フィルタ">
-        <button class="fTab" data-apfilter="all" aria-pressed="true" type="button">すべて <span class="cnt" id="apCntAll">208</span></button>
+        <button class="fTab" data-apfilter="all" aria-pressed="true" type="button">すべて <span class="cnt" id="apCntAll">248</span></button>
         <button class="fTab" data-apfilter="ai_slop" aria-pressed="false" type="button">🤖 AI生成臭 <span class="cnt" id="apCntAi">10</span></button>
         <button class="fTab" data-apfilter="amateur_ng" aria-pressed="false" type="button">⚠ 素人NG <span class="cnt" id="apCntAma">15</span></button>
         <button class="fTab" data-apfilter="paired_pro" aria-pressed="false" type="button">プロ対比 <span class="cnt" id="apCntPair">181</span></button>
@@ -962,6 +962,11 @@
         document.querySelectorAll('#filterTabs .fTab').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
         currentFilter = btn.dataset.filter;
         renderRecipes();
+      if (document.getElementById('vcPro')) document.getElementById('vcPro').textContent = String(data.pro_recipes.length);
+      if (document.getElementById('vcAp')) document.getElementById('vcAp').textContent = String(data.ai_anti_patterns.length);
+      if (document.getElementById('vcCases')) document.getElementById('vcCases').textContent = String(data.dissected_cases.length);
+      if (document.getElementById('recipeHead')) document.getElementById('recipeHead').textContent = `プロ差分レシピ（${data.pro_recipes.length}件）`;
+      if (document.getElementById('apHead')) document.getElementById('apHead').textContent = `アンチパターン大全（DAP-001 〜 ${data.ai_anti_patterns.length}：AI生成臭・素人NG・プロ対比）`;
       });
 
       document.getElementById('quickMatrix').addEventListener('click', e => {

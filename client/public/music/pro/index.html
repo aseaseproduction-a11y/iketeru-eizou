@@ -169,14 +169,14 @@
   <main>
     <div class="heroRow">
       <div>
-        <div class="kicker">MUSIC VISUAL ATLAS v11.0</div>
+        <div class="kicker">MUSIC VISUAL ATLAS v13.0</div>
         <h1>プロ水準音楽図鑑</h1>
         <div class="flowStrip" aria-label="3段階AI読込フロー">
           <span class="stepChip"><b>1</b> 基礎20か条</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>2</b> 図解170から2〜5技法</span>
+          <span class="stepChip"><b>2</b> 図解203から2〜5技法</span>
           <span class="stepArr">→</span>
-          <span class="stepChip"><b>3</b> NG95回避</span>
+          <span class="stepChip"><b>3</b> AP115回避</span>
         </div>
       </div>
       <div class="heroActs">
@@ -187,20 +187,20 @@
     </div>
 
     <div class="viewSwitch" role="tablist" aria-label="表示切替">
-      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">170</span></button>
+      <button class="vTab" role="tab" data-view="pro" aria-selected="true" type="button">図解ギャラリー <span class="vBadge" id="proCnt">203</span></button>
       <button class="vTab" role="tab" data-view="base" aria-selected="false" type="button">基礎憲法 <span class="vBadge" id="baseCnt">20</span></button>
-      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">95</span></button>
+      <button class="vTab" role="tab" data-view="ng" aria-selected="false" type="button">NG大全 <span class="vBadge" id="apCnt">115</span></button>
     </div>
 
     <section class="viewPanel" id="view-pro" role="tabpanel">
       <div class="filterBar">
         <div class="tabs" id="domainTabs" role="group" aria-label="領域フィルタ">
-          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (170)</button>
-        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (34)</button>
-        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (34)</button>
-        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (34)</button>
-        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (34)</button>
-        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (34)</button>
+          <button class="fTab" data-dom="all" aria-pressed="true" type="button">すべて (203)</button>
+        <button class="fTab" data-dom="arrangement_structure" aria-pressed="false" type="button">構成・展開 (42)</button>
+        <button class="fTab" data-dom="melody_harmony" aria-pressed="false" type="button">旋律・和声 (40)</button>
+        <button class="fTab" data-dom="rhythm_groove_bass" aria-pressed="false" type="button">リズム・ベース (41)</button>
+        <button class="fTab" data-dom="sound_design_synth" aria-pressed="false" type="button">音色・シンセ (40)</button>
+        <button class="fTab" data-dom="mix_master_space" aria-pressed="false" type="button">ミックス・空間 (40)</button>
         </div>
         <input class="searchInput" id="searchInput" type="search" placeholder="技法名・IDを検索..." aria-label="技法を検索" />
       </div>
@@ -214,10 +214,10 @@
     <section class="viewPanel" id="view-ng" role="tabpanel" hidden>
       <div class="filterBar">
         <div class="tabs" id="apTabs" role="group" aria-label="NG種別フィルタ">
-          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (95)</button>
-        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (36)</button>
-        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (46)</button>
-        <button class="fTab" data-ap="pipeline_daw" aria-pressed="false" type="button">検収/DAW (13)</button>
+          <button class="fTab" data-ap="all" aria-pressed="true" type="button">すべて (115)</button>
+        <button class="fTab" data-ap="ai_slop" aria-pressed="false" type="button">🤖 AI音楽臭 (45)</button>
+        <button class="fTab" data-ap="amateur_ng" aria-pressed="false" type="button">⚠ 素人DTM NG (56)</button>
+        <button class="fTab" data-ap="pipeline_daw" aria-pressed="false" type="button">検収/DAW (14)</button>
         </div>
       </div>
       <div class="ngGrid" id="apGrid"></div>
@@ -252,7 +252,7 @@
   </div>
 
   <footer>
-    <span>イケてる音楽図鑑 v11.0（基礎20 / 図解170＋試聴 / AP95）</span>
+    <span>イケてる音楽図鑑 v13.0（基礎20 / 図解203＋試聴 / AP115）</span>
     <span>カードをクリックすると <strong>PRO 95点 vs NG 60点</strong> の並置拡大比較が開きます</span>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
