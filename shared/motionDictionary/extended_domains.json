@@ -9191,6 +9191,462 @@
         "recipe_id": "tech.audio_cadence_2s_natural_ringout",
         "compiler_domain": "motion"
       }
+    },
+    {
+      "no": 166,
+      "id": "tech.isshin_dual_handle_impulse",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "イージング＆物理法則",
+      "name_ja": "双ハンドル非ゼロ初速インパルス（2fで80%突破＋0.075r微速ドリフト）",
+      "aliases": [
+        "イージング＆物理法則",
+        "双ハンドル非ゼロ初速インパルス（",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "開始2fで移動量の約80%を一気に抜け、残りフレームで0.075*rの極小ドリフトが生き続けること。",
+      "caution": "両端速度0の対称/片側ベジェ（KeyframeEase(0,86)）は3fで56%しか進まず硬さが出る（MAP-046）。",
+      "terms": [
+        "isshin dual handle impulse",
+        "双ハンドル非ゼロ初速インパルス（2fで80%突破＋0.075r微速ドリフト）",
+        "イージング＆物理法則",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.isshin_dual_handle_impulse",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.ease_impulse.isshin_dual_handle_80pct_2f",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 167,
+      "id": "tech.master_groove_bpm_null",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "音楽連動＆グルーヴ",
+      "name_ja": "Global_MasterGroove 拍同期シーン呼吸ヌル（シャッター位相-90°）",
+      "aliases": [
+        "音楽連動＆グルーヴ",
+        "Global_MasterGro",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "pon",
+        "zuun"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "個別図形の動きの背後に、拍ごとの心地よい引き込み→押し出しの全体呼吸があること。",
+      "caution": "shutterPhase=0 のままだとブラーが拍後ろへ遅れるため shutterAngle=180 / shutterPhase=-90 に設定する。",
+      "terms": [
+        "master groove bpm null",
+        "Global_MasterGroove 拍同期シーン呼吸ヌル（シャッター位相-90°）",
+        "音楽連動＆グルーヴ",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.master_groove_bpm_null",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.master_groove.bpm_breathing_null_152",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 168,
+      "id": "tech.flex_weight_bento_rig",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "図形＆計器UI",
+      "name_ja": "空間響図学フレックス比率ベントー伸縮（Weight正規化・ガター固定リグ）",
+      "aliases": [
+        "図形＆計器UI",
+        "空間響図学フレックス比率ベントー",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "shaki",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "主役セルが拡張しても外枠寸法とセル間ガター幅が完全一定のまま隣接セルが連動伸縮すること。",
+      "caution": "各セルの位置とスケールを個別手打ちキーフレームにするとガター幅が伸縮中に破綻する。",
+      "terms": [
+        "flex weight bento rig",
+        "空間響図学フレックス比率ベントー伸縮（Weight正規化・ガター固定リグ）",
+        "図形＆計器UI",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.flex_weight_bento_rig",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.layout_flex.dynamic_weight_bento_rig",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 169,
+      "id": "tech.wireframe_torus_inversion_cut",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "場面転換",
+      "name_ja": "多輪ワイヤーフレーム・トーラス＆白黒反転速度継承マッチカット",
+      "aliases": [
+        "場面転換",
+        "多輪ワイヤーフレーム・トーラス＆",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "ban",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "背景が紙地→墨黒へ1fで反転しても、トーラスの落下運動エネルギーが1本の連続体に見えること。",
+      "caution": "細線ワイヤーフレームにモーションブラーを掛けると滲んで立体網目が潰れるため motionBlur=false を厳守（MAP-048）。",
+      "terms": [
+        "wireframe torus inversion cut",
+        "多輪ワイヤーフレーム・トーラス＆白黒反転速度継承マッチカット",
+        "場面転換",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.wireframe_torus_inversion_cut",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.shape_torus.wireframe_32ring_inversion_cut",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 170,
+      "id": "tech.stipple_grain_wedge_wipe",
+      "domain": "light_look",
+      "definition_rev": 1,
+      "group": "場面転換",
+      "name_ja": "単色スティップル粒子グラデーション楔（くさび）ワイプ",
+      "aliases": [
+        "場面転換",
+        "単色スティップル粒子グラデーショ",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "zaza",
+        "byun"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "楔の斜辺エッジは鋭利なまま、内部の濃淡階調に単色版画グレインのざらつきがあること。",
+      "caution": "カラーノイズ（UseColorNoise=true）やガウスぼかしを混ぜると安っぽいビデオノイズになる。",
+      "terms": [
+        "stipple grain wedge wipe",
+        "単色スティップル粒子グラデーション楔（くさび）ワイプ",
+        "場面転換",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.stipple_grain_wedge_wipe",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.wipe_wedge.stipple_grain_geometric_7f",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 171,
+      "id": "tech.shape_subgroup_followthrough_drag",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "イージング＆物理法則",
+      "name_ja": "複合シェイプ内部+1f/+2f階層フォロースルー遅延＆細線ブラー選択除外",
+      "aliases": [
+        "イージング＆物理法則",
+        "複合シェイプ内部+1f/+2f階",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "byun",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "移動中のみパーツ間の空間的な伸び（追従差）が見え、着地ポーズでピタリと一体ロックすること。",
+      "caution": "レイヤーの outPoint まで後ろへずらすと次カットへゴミフレームが漏れるため out_frame-1 でクランプする。",
+      "terms": [
+        "shape subgroup followthrough drag",
+        "複合シェイプ内部+1f/+2f階層フォロースルー遅延＆細線ブラー選択除外",
+        "イージング＆物理法則",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.shape_subgroup_followthrough_drag",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.shape_followthrough.subgroup_1f_2f_drag",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 172,
+      "id": "tech.oversized_200pct_panoramic_slice",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "空間・多層パララックス",
+      "name_ja": "空間響図学200%大判パノラマ図面スライス＆直交+90°位相連動リグ",
+      "aliases": [
+        "空間・多層パララックス",
+        "空間響図学200%大判パノラマ図",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "suu",
+        "shaki"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "拡大ボケや3D端欠けが一切なく、大判図面の上をカミソリのように鋭い解像度で横断すること。",
+      "caution": "等倍プリコンポを親で150%以上スケール拡大するとベクターラスタライズ劣化が起きる。",
+      "terms": [
+        "oversized 200pct panoramic slice",
+        "空間響図学200%大判パノラマ図面スライス＆直交+90°位相連動リグ",
+        "空間・多層パララックス",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.oversized_200pct_panoramic_slice",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.precomp_architecture.oversized_200pct_ribbon_pan",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "no": 173,
+      "id": "tech.posterize12_risograph_edge",
+      "domain": "micro_fx",
+      "definition_rev": 1,
+      "group": "手描き・アニメ質感",
+      "name_ja": "12fpsリソグラフ版画エッジ×30fps滑走の二層時間軸（2エフェクト上限則）",
+      "aliases": [
+        "手描き・アニメ質感",
+        "12fpsリソグラフ版画エッジ×",
+        "いっしん",
+        "空間響図学"
+      ],
+      "feel_tags": [
+        "zaza",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.16,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 24,
+        "intensity": 96,
+        "fov_deg": 35
+      },
+      "look_for": "移動軌跡はカクつかず滑らかなまま、輪郭のインク滲みだけが12fpsのリズムで心地よく揺らぐこと。",
+      "caution": "コンポ全体に Posterize Time 調整レイヤーを掛けると高速パンまでカクついて気持ちよさが死ぬ。",
+      "terms": [
+        "posterize12 risograph edge",
+        "12fpsリソグラフ版画エッジ×30fps滑走の二層時間軸（2エフェクト上限則）",
+        "手描き・アニメ質感",
+        "isshin",
+        "pure_ae"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.posterize12_risograph_edge",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.texture_cadence.posterize12_risograph_edge",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90
+      }
     }
   ]
 }

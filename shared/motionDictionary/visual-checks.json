@@ -173,5 +173,61 @@
     "look_for": "動いている区間で保持と更新が繰り返される。",
     "caution": "元映像の連続フレームで確認。変換・再生時のコマ落ちは保留。",
     "extra_evidence": "consecutive_original_frames"
+  },
+  {
+    "technique_id": "tech.isshin_dual_handle_impulse",
+    "definition_rev": 1,
+    "look_for": "開始2fで移動量の約80%を一気に抜け、残りフレームで0.075*rの極小ドリフトが生き続けること。",
+    "caution": "両端速度0の対称/片側ベジェ（KeyframeEase(0,86)）は3fで56%しか進まず硬さが出る（MAP-046）。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.master_groove_bpm_null",
+    "definition_rev": 1,
+    "look_for": "個別図形の動きの背後に、拍ごとの心地よい引き込み→押し出しの全体呼吸があること。",
+    "caution": "shutterPhase=0 のままだとブラーが拍後ろへ遅れるため shutterAngle=180 / shutterPhase=-90 に設定する。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.flex_weight_bento_rig",
+    "definition_rev": 1,
+    "look_for": "主役セルが拡張しても外枠寸法とセル間ガター幅が完全一定のまま隣接セルが連動伸縮すること。",
+    "caution": "各セルの位置とスケールを個別手打ちキーフレームにするとガター幅が伸縮中に破綻する。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.wireframe_torus_inversion_cut",
+    "definition_rev": 1,
+    "look_for": "背景が紙地→墨黒へ1fで反転しても、トーラスの落下運動エネルギーが1本の連続体に見えること。",
+    "caution": "細線ワイヤーフレームにモーションブラーを掛けると滲んで立体網目が潰れるため motionBlur=false を厳守（MAP-048）。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.stipple_grain_wedge_wipe",
+    "definition_rev": 1,
+    "look_for": "楔の斜辺エッジは鋭利なまま、内部の濃淡階調に単色版画グレインのざらつきがあること。",
+    "caution": "カラーノイズ（UseColorNoise=true）やガウスぼかしを混ぜると安っぽいビデオノイズになる。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.shape_subgroup_followthrough_drag",
+    "definition_rev": 1,
+    "look_for": "移動中のみパーツ間の空間的な伸び（追従差）が見え、着地ポーズでピタリと一体ロックすること。",
+    "caution": "レイヤーの outPoint まで後ろへずらすと次カットへゴミフレームが漏れるため out_frame-1 でクランプする。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.oversized_200pct_panoramic_slice",
+    "definition_rev": 1,
+    "look_for": "拡大ボケや3D端欠けが一切なく、大判図面の上をカミソリのように鋭い解像度で横断すること。",
+    "caution": "等倍プリコンポを親で150%以上スケール拡大するとベクターラスタライズ劣化が起きる。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
+  },
+  {
+    "technique_id": "tech.posterize12_risograph_edge",
+    "definition_rev": 1,
+    "look_for": "移動軌跡はカクつかず滑らかなまま、輪郭のインク滲みだけが12fpsのリズムで心地よく揺らぐこと。",
+    "caution": "コンポ全体に Posterize Time 調整レイヤーを掛けると高速パンまでカクついて気持ちよさが死ぬ。",
+    "extra_evidence": "Verified via Pure-AE 5s Benchmark (FU6roy2JBns v4) & 空間響図学 AEP Dissection"
   }
 ]

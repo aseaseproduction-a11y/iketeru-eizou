@@ -810,6 +810,70 @@
       "study_proof": "CBR v1.0 1f-Landmark Audit",
       "source": "iketeru-production-standards / iketeru-edit-qc / CBR Telemetry",
       "demo_kind": "pro_guard"
+    },
+    {
+      "id": "MAP-046",
+      "category": "ai_slop",
+      "severity": "P0",
+      "title": "速度ゼロ両端ベジェ（KeyframeEase(0, 86)）による中庸56%初速の硬さ",
+      "threshold": "Snap-out / Whip-in なのに短ハンドル側の speed を 0 のままにして開始3f到達率が 50〜60% に留まる状態",
+      "symptom": "グラフ上は Influence 85% でも立ち上がりが鈍く、プロ作品特有の『2fでワープして余韻で漂う』快感が出ない。",
+      "pro_fix": "短ハンドル（Influence 8%）に非ゼロ初速 gain*avgRate を与え、長ハンドル（Influence 94%）に 0.075*avgRate の微速ドリフトを残して開始2fで移動量の80%を突破させる（tech.isshin_dual_handle_impulse）。",
+      "related_techs": [
+        "tech.isshin_dual_handle_impulse",
+        "tech.snap_slide"
+      ]
+    },
+    {
+      "id": "MAP-047",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "毎フレーム多点リニア折れ線キー焼き込み（Polyline Keyframe Baking）",
+      "threshold": "10〜15fの単純移動・拡大に対し5点以上の毎フレーム/隔フレーム座標キーを打って曲線をごまかす状態",
+      "symptom": "加速度（2階微分）がフレームごとにガタつき、ベジェ特有の滑らかな溜めと抜けが完全に失われる。",
+      "pro_fix": "中間折れ線キーを削除して 2〜4 点の極値キーのみに絞り、双ハンドル非対称ベジェ（94/8）で一気に抜く。",
+      "related_techs": [
+        "tech.isshin_dual_handle_impulse"
+      ]
+    },
+    {
+      "id": "MAP-048",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "極細ワイヤーフレーム・目盛り線への無差別モーションブラー適用（細線滲み潰れ）",
+      "threshold": "線幅 2.5px 以下の線・輪・弧や直径 12px 未満の点群にまで一律 motionBlur=true を適用する状態",
+      "symptom": "高速移動中に繊細な幾何学ワイヤーフレーム（トーラス・製図目盛り）が灰色の汚い靄（もや）に潰れる。",
+      "pro_fix": "面積を持つ塊シェイプ（楔・球・カード）のみ motionBlur=true（180°/-90°）とし、線・輪・弧・極小点は motionBlur=false で鮮鋭度を保つ（tech.shape_subgroup_followthrough_drag）。",
+      "related_techs": [
+        "tech.wireframe_torus_inversion_cut",
+        "tech.shape_subgroup_followthrough_drag"
+      ]
+    },
+    {
+      "id": "MAP-049",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "ソフト階調5%未満の純ベタ塗り平面チープ化（soft_gradation_pct < 5.0%）",
+      "threshold": "全画面が完全均一RGBベタ塗りのみで構成され、やわらかい光階調や粒子グラデーション領域が 5.0% 未満の状態",
+      "symptom": "PowerPoint や初期 Flash のような安っぽい平面感が出て、プロ映像の空気感・奥行きが消える（Pure-AE v4 実測 P1 検知）。",
+      "pro_fix": "背景のソフト光プール（大半径 Gaussian Blur 150px 楕円）や楔への ADBE Ramp + 単色 Noise（10〜15%）で soft_gradation_pct >= 5.5% を確保する。",
+      "related_techs": [
+        "tech.stipple_grain_wedge_wipe"
+      ]
+    },
+    {
+      "id": "MAP-050",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "1レイヤー3エフェクト以上の過剰重ね掛け（空間響図学 2-Effect 上限違反）",
+      "threshold": "単一レイヤーに Glow + Drop Shadow + Bevel + Curves + Noise など3個以上のエフェクトを無秩序に積む状態",
+      "symptom": "輪郭が濁りレンダリングが重くなるだけでなく、どこでルックを制御しているか破綻する（いっしん『空間響図学』実測：全513レイヤー中3エフェクト以上は 0件＝100%が0〜2個以内）。",
+      "pro_fix": "各レイヤーのエフェクトは最大2個以内（例：Ramp+Noise または Roughen Edges+Noise）に厳選し、全体トーンは最上位調整レイヤー1枚で統括する。",
+      "related_techs": [
+        "tech.posterize12_risograph_edge",
+        "tech.stipple_grain_wedge_wipe"
+      ]
     }
-  ]
+  ],
+  "total_count": 50
 }

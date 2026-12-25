@@ -311,17 +311,10 @@
   "stats": {
     "foundation_count": 20,
     "pro_recipes_count": 130,
-    "anti_patterns_count": 83,
-    "anti_pattern_categories": {
-      "pipeline_qc": 16,
-      "ai_slop": 24,
-      "amateur_ng": 29,
-      "キャラクター演出・検品ゲート": 8,
-      "合成・素材品質・検品ゲート": 1,
-      "人物演技・作画": 5
-    },
+    "anti_patterns_count": 124,
+    "anti_pattern_categories": 124,
     "domains_count": 5,
-    "total_anti_patterns": 83
+    "total_anti_patterns": 124
   },
   "foundation_rules": [
     {
@@ -10374,6 +10367,248 @@
         "recipe_id": "VM-PRO-165",
         "compiler_domain": "video"
       }
+    },
+    {
+      "id": "VM-PRO-166",
+      "domain": "motion_typography",
+      "title": "双ハンドル非ゼロ初速インパルス（2f=80%突破＋0.075r余韻ドリフト）",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。双ハンドル非ゼロ初速インパルス（2f=80%突破＋0.075r余韻ドリフト）により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "out_ease_speed_gain": 5.4,
+        "out_inf": 8,
+        "in_drift_ratio": 0.075,
+        "in_inf": 94
+      },
+      "paired_anti_pattern": "VM-AP-121",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.ease_impulse.isshin_dual_handle_80pct_2f"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-166",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.ease_impulse.isshin_dual_handle_80pct_2f",
+        "out_ease_speed_gain": 5.4,
+        "out_inf": 8,
+        "in_drift_ratio": 0.075,
+        "in_inf": 94
+      }
+    },
+    {
+      "id": "VM-PRO-167",
+      "domain": "editing_rhythm",
+      "title": "Global_MasterGroove 拍同期ヌル全体呼吸＆シャッター位相-90°",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。Global_MasterGroove 拍同期ヌル全体呼吸＆シャッター位相-90°により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "downbeat_amp": 1.7,
+        "rebound_delay_f": 3.3,
+        "shutter_phase_deg": -90
+      },
+      "paired_anti_pattern": "VM-AP-122",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.master_groove.bpm_breathing_null_152"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-167",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.master_groove.bpm_breathing_null_152",
+        "downbeat_amp": 1.7,
+        "rebound_delay_f": 3.3,
+        "shutter_phase_deg": -90
+      }
+    },
+    {
+      "id": "VM-PRO-168",
+      "domain": "motion_typography",
+      "title": "空間響図学フレックス比率ベントー伸縮（Weight正規化・ガター不変）",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。空間響図学フレックス比率ベントー伸縮（Weight正規化・ガター不変）により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "gutter_px": 20,
+        "weight_ratio_peak": 3.8
+      },
+      "paired_anti_pattern": "VM-AP-123",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.layout_flex.dynamic_weight_bento_rig"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-168",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.layout_flex.dynamic_weight_bento_rig",
+        "gutter_px": 20,
+        "weight_ratio_peak": 3.8
+      }
+    },
+    {
+      "id": "VM-PRO-169",
+      "domain": "editing_rhythm",
+      "title": "4f先行進入ワイヤーフレーム＆白黒反転・速度完全一致マッチカット",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。4f先行進入ワイヤーフレーム＆白黒反転・速度完全一致マッチカットにより AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "pre_spawn_frames": 4,
+        "join_velocity_error_px": 0.0
+      },
+      "paired_anti_pattern": "VM-AP-124",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.shape_torus.wireframe_32ring_inversion_cut"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-169",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.shape_torus.wireframe_32ring_inversion_cut",
+        "pre_spawn_frames": 4,
+        "join_velocity_error_px": 0.0
+      }
+    },
+    {
+      "id": "VM-PRO-170",
+      "domain": "color_3d_vfx",
+      "title": "単色スティップル粒子楔（ADBE Ramp + 単色Noise 14%）幾何学転換",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。単色スティップル粒子楔（ADBE Ramp + 単色Noise 14%）幾何学転換により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "monochrome_noise_pct": 14.0,
+        "soft_gradation_min_pct": 5.5
+      },
+      "paired_anti_pattern": "VM-AP-125",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.wipe_wedge.stipple_grain_geometric_7f"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-170",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.wipe_wedge.stipple_grain_geometric_7f",
+        "monochrome_noise_pct": 14.0,
+        "soft_gradation_min_pct": 5.5
+      }
+    },
+    {
+      "id": "VM-PRO-171",
+      "domain": "motion_typography",
+      "title": "複合シェイプ内部+1f/+2fフォロースルー遅延＆細線ブラー選択除外",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。複合シェイプ内部+1f/+2fフォロースルー遅延＆細線ブラー選択除外により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "subgroup_delays_f": [
+          0,
+          1,
+          2
+        ],
+        "wireframe_blur": false
+      },
+      "paired_anti_pattern": "VM-AP-124",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.shape_followthrough.subgroup_1f_2f_drag"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-171",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.shape_followthrough.subgroup_1f_2f_drag",
+        "subgroup_delays_f": [
+          0,
+          1,
+          2
+        ],
+        "wireframe_blur": false
+      }
+    },
+    {
+      "id": "VM-PRO-172",
+      "domain": "camera_lighting",
+      "title": "空間響図学200%〜390%大判パノラマ図面スライス（無3D解像劣化ゼロ）",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。空間響図学200%〜390%大判パノラマ図面スライス（無3D解像劣化ゼロ）により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "oversize_ratio": 2.0,
+        "three_d_layers": 0
+      },
+      "paired_anti_pattern": "VM-AP-123",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.precomp_architecture.oversized_200pct_ribbon_pan"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-172",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.precomp_architecture.oversized_200pct_ribbon_pan",
+        "oversize_ratio": 2.0,
+        "three_d_layers": 0
+      }
+    },
+    {
+      "id": "VM-PRO-173",
+      "domain": "color_3d_vfx",
+      "title": "12fps版画エッジ揺らぎ×30fps空間滑走の二層時間軸（2エフェクト上限則）",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。12fps版画エッジ揺らぎ×30fps空間滑走の二層時間軸（2エフェクト上限則）により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "texture_fps": 12,
+        "motion_fps": 30,
+        "max_effects_per_layer": 2
+      },
+      "paired_anti_pattern": "VM-AP-126",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.texture_cadence.posterize12_risograph_edge"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-173",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.texture_cadence.posterize12_risograph_edge",
+        "texture_fps": 12,
+        "motion_fps": 30,
+        "max_effects_per_layer": 2
+      }
+    },
+    {
+      "id": "VM-PRO-174",
+      "domain": "motion_typography",
+      "title": "単一マスターシェイプPath/Trim参照クローン（キーフレーム二重管理根絶）",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。単一マスターシェイプPath/Trim参照クローン（キーフレーム二重管理根絶）により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "single_source_path_bind": true
+      },
+      "paired_anti_pattern": "VM-AP-123",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.layout_flex.dynamic_weight_bento_rig"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-174",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.layout_flex.dynamic_weight_bento_rig",
+        "single_source_path_bind": true
+      }
+    },
+    {
+      "id": "VM-PRO-175",
+      "domain": "editing_rhythm",
+      "title": "posterizeTime(0)＋fromComp逆変換による静的レイアウト式10倍高速化",
+      "why_pro_95": "いっしん REEL 2023 Pure-AE 再現（FU6roy2JBns 10-15s v4）および Booth『空間響図学』AEP 実測解剖から抽出。posterizeTime(0)＋fromComp逆変換による静的レイアウト式10倍高速化により AI 特有の平板さ・硬さを物理的に解消する。",
+      "parameters": {
+        "static_expr_posterize_zero": true
+      },
+      "paired_anti_pattern": "VM-AP-126",
+      "measured_evidence": {
+        "source_video_id": "FU6roy2JBns",
+        "matched_mmss": "00:10-00:15",
+        "verified_preset": "preset.precomp_architecture.oversized_200pct_ribbon_pan"
+      },
+      "cbr_executable_spec": {
+        "recipe_id": "VM-PRO-175",
+        "compiler_domain": "video",
+        "verified_ae_preset_id": "preset.precomp_architecture.oversized_200pct_ribbon_pan",
+        "static_expr_posterize_zero": true
+      }
     }
   ],
   "anti_patterns": [
@@ -11463,6 +11698,52 @@
       "title": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
       "symptom": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
       "fix": "Win32_Processで `-m` を含まないシングルトン `AfterFX.exe` を検出して送信し `aerender.exe` バッチ書き出しへ接続する。"
+    },
+    {
+      "id": "VM-AP-121",
+      "category": "ai_slop_design",
+      "severity": "P0",
+      "title": "【AI臭】映像タイトル・チャプターでのダークネイビー×ゴールド配色＋細い水平区切り線の定型多用",
+      "symptom": "感動・シネマ・企業動画のタイトルや章扉で、濃紺背景（#0B0F19系）にゴールド文字と1〜2pxの細い横区切り線を自動配置し、実写映像の空気感と乖離したAIテンプレート／スライド感を生む（DAP-293/294連動）。",
+      "fix": "被写体・ブランド固有の色温度と光環境に沿った専用アートディレクション（明るいエディトリアル紙面・実写フルブリード・自然な明暗対比等）を設計し、装飾用の細い区切り線を全廃して余白とジャンプ率で組む。"
+    },
+    {
+      "id": "VM-AP-122",
+      "category": "ai_slop_design",
+      "severity": "P0",
+      "title": "【AI臭】映像上に角丸ダーク枠線KPIカード・均等丸角棒グラフを浮かせるSaaSスライド臭演出",
+      "symptom": "映像内の実績・数字紹介で、暗くした写真の上に角丸ダークボックス＋1〜2px細枠線＋中央揃えKPI数字の2〜3枚カードを浮かせ、映画／ドキュメンタリーではなくAI生成Webダッシュボードやパワポ資料に見せてしまう（DAP-295/302連動）。",
+      "fix": "カード枠・角丸・細ボーダーを全廃し、余白と大胆なエディトリアル組版（大数字＋静かな日本語コピー、または紙面ベースのスッキリした推移表現）で映像の流れと一体化させる。"
+    },
+    {
+      "id": "VM-AP-123",
+      "category": "ai_slop_design",
+      "severity": "P1",
+      "title": "【AI臭】無ノイズ均一デジタル面＆写真枠線ドロップシャドウによる作り物感・ペルソナ乖離",
+      "symptom": "グラフィック背景や写真額装が無ノイズの平坦デジタル面＋機械的グレー白枠＋ドロップシャドウのまま配置され、実写カットのフィルム質感や主人公の明るい世界観と浮く（DAP-297/298/300連動）。",
+      "fix": "グラフィック面にも微細なフィルムグレイン／紙肌粒子（1〜2%）を与え、写真はフルブリードまたは枠線・重い影を排したエディトリアル余白配置で実写トーンと統一する。"
+    },
+    {
+      "id": "VM-AP-124",
+      "category": "ai_slop_design",
+      "severity": "P1",
+      "title": "【AI臭】漢字5文字超の硬い塊＆社内DB・更新用メタ注釈の映像本編露出",
+      "symptom": "『ZAC・案件DB確認済』『※全社集計確定で更新可能』等の制作管理用メタ注釈や、漢字が5文字以上連なった硬いラベルを本編映像内に直接表示し、視聴者の感情移入を壊す（DAP-299連動）。",
+      "fix": "制作・集計の根拠や差し替え注釈は本編映像に出さず差し替えガイド／案件メモへ隔離し、映像内コピーはひらがなを交えた自然な日本語と簡潔な出典表記のみに絞る。"
+    },
+    {
+      "id": "VM-AP-125",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "soft_gradation_pct 5%未満のベタ塗り2Dチープ化＆明紙地ハイライト飽和",
+      "fix": "ソフト光プールまたは Ramp+単色Noise(10-15%) で階調面積 >=5.5% を確保し、最上位ビネットで >90IRE 張り付きを抑える。"
+    },
+    {
+      "id": "VM-AP-126",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "1レイヤー3エフェクト以上の過剰積層＆全体コマ落としによるパンのカクつき",
+      "fix": "1レイヤー最大2エフェクト以内（空間響図学513層実測100%準拠）とし、posterizeTime(12) は質感エフェクトのみに限定する。"
     }
   ],
   "artist3_reference": {
@@ -12557,5 +12838,5 @@
     ],
     "timing_note": "拍差は既存の推定拍に対する符号付きミリ秒。歌詞・楽器・音節との意味上の同期や制作意図は未検証。"
   },
-  "version": "5.0"
+  "version": "5.1"
 }

@@ -68,7 +68,18 @@
         "DAP-101",
         "DAP-102",
         "DAP-103",
-        "DAP-104"
+        "DAP-104",
+        "DAP-293",
+        "DAP-294",
+        "DAP-295",
+        "DAP-296",
+        "DAP-297",
+        "DAP-298",
+        "DAP-299",
+        "DAP-300",
+        "DAP-301",
+        "DAP-302",
+        "DAP-303"
       ]
     },
     "stage_2_purpose_routing": {
@@ -108,7 +119,8 @@
             "DT-PRO-197",
             "DT-PRO-208",
             "DT-PRO-211",
-            "DT-PRO-223"
+            "DT-PRO-223",
+            "DT-PRO-270"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -170,7 +182,8 @@
             "DT-PRO-207",
             "DT-PRO-213",
             "DT-PRO-221",
-            "DT-PRO-226"
+            "DT-PRO-226",
+            "DT-PRO-267"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -273,7 +286,8 @@
             "DT-PRO-206",
             "DT-PRO-210",
             "DT-PRO-220",
-            "DT-PRO-225"
+            "DT-PRO-225",
+            "DT-PRO-272"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -347,7 +361,9 @@
             "DT-PRO-204",
             "DT-PRO-209",
             "DT-PRO-212",
-            "DT-PRO-216"
+            "DT-PRO-216",
+            "DT-PRO-268",
+            "DT-PRO-269"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -440,7 +456,8 @@
             "DT-PRO-185",
             "DT-PRO-199",
             "DT-PRO-218",
-            "DT-PRO-219"
+            "DT-PRO-219",
+            "DT-PRO-271"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -14981,6 +14998,130 @@
         "recipe_id": "DT-PRO-266",
         "compiler_domain": "design"
       }
+    },
+    {
+      "id": "DT-PRO-267",
+      "domain": "ui_product",
+      "title": "空間響図学フレックス重み正規化ベントー（ガター固定・比率アコーディオン）",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。空間響図学フレックス重み正規化ベントー（ガター固定・比率アコーディオン）でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "gutter_px": 20,
+        "weight_sum_invariant": true
+      },
+      "paired_anti_pattern": "DAP-304",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-267",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "gutter_px": 20,
+        "weight_sum_invariant": true
+      }
+    },
+    {
+      "id": "DT-PRO-268",
+      "domain": "poster_graphic",
+      "title": "温かみ生成り紙地（#EDEBE3）×マゼンタ（#DA3369）×群青（#3D4992）リソグラフ三原色設計",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。温かみ生成り紙地（#EDEBE3）×マゼンタ（#DA3369）×群青（#3D4992）リソグラフ三原色設計でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "base_hex": "#EDEBE3",
+        "primary_hex": "#DA3369",
+        "accent_hex": "#3D4992",
+        "ink_hex": "#18181A"
+      },
+      "paired_anti_pattern": "DAP-305",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-268",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "base_hex": "#EDEBE3",
+        "primary_hex": "#DA3369",
+        "accent_hex": "#3D4992",
+        "ink_hex": "#18181A"
+      }
+    },
+    {
+      "id": "DT-PRO-269",
+      "domain": "poster_graphic",
+      "title": "96分割カラーバンド形状マスクによる多色ステップグラデーション造形",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。96分割カラーバンド形状マスクによる多色ステップグラデーション造形でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "band_subdivisions": 96,
+        "shape_mask_clip": true
+      },
+      "paired_anti_pattern": "DAP-305",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-269",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "band_subdivisions": 96,
+        "shape_mask_clip": true
+      }
+    },
+    {
+      "id": "DT-PRO-270",
+      "domain": "web_lp",
+      "title": "非文字ジオメトリック視覚句読点（C字弧・ブラケット・二分割球による視線誘導）",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。非文字ジオメトリック視覚句読点（C字弧・ブラケット・二分割球による視線誘導）でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "arc_stroke_px": 1.6,
+        "decorative_english_labels": 0
+      },
+      "paired_anti_pattern": "DAP-306",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-270",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "arc_stroke_px": 1.6,
+        "decorative_english_labels": 0
+      }
+    },
+    {
+      "id": "DT-PRO-271",
+      "domain": "slide_deck",
+      "title": "直交位相ロック図解（+90°/+180°機械連動ダイヤルと0.65px極細消失線グリッド）",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。直交位相ロック図解（+90°/+180°機械連動ダイヤルと0.65px極細消失線グリッド）でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "vanishing_hairline_px": 0.65,
+        "quadrature_deg": 90
+      },
+      "paired_anti_pattern": "DAP-306",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-271",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "vanishing_hairline_px": 0.65,
+        "quadrature_deg": 90
+      }
+    },
+    {
+      "id": "DT-PRO-272",
+      "domain": "banner",
+      "title": "高明度紙地でのソフト光プール5.5%確保＆周辺ロールオフ（白飛び・平面化同時防止）",
+      "category": "kinetic_swiss_architecture",
+      "why_pro_95": "いっしん REEL 2023 &『空間響図学』実測構造より抽出。高明度紙地でのソフト光プール5.5%確保＆周辺ロールオフ（白飛び・平面化同時防止）でデジタルベタ塗りのAI臭を排し印刷物級の造形密度を実現する。",
+      "parameters": {
+        "min_soft_gradation_pct": 5.5,
+        "max_ire100_pct": 0.5
+      },
+      "paired_anti_pattern": "DAP-307",
+      "cbr_executable_spec": {
+        "recipe_id": "DT-PRO-272",
+        "compiler_domain": "design",
+        "min_contrast_wcag": 7.0,
+        "max_horizontal_overflow_px": 0,
+        "min_soft_gradation_pct": 5.5,
+        "max_ire100_pct": 0.5
+      }
     }
   ],
   "ai_anti_patterns": [
@@ -17083,6 +17224,152 @@
       "anti_pattern_type": "amateur_ng",
       "symptom": "明度差のない高彩度の赤背景に緑文字（または青に赤文字）を直置きし、網膜上で境界がギラついて読めなくなる。",
       "fix_recipe": "DT-PRO-232"
+    },
+    {
+      "id": "DAP-293",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】ダークネイビー（#0B0F19系）×くすみゴールド（#D6B266系）の「偽ラグジュアリー」逃避配色",
+      "symptom": "『高級感・感動・信頼・シネマ』の抽象指示に対し、紫青グラデの裏返しとしてAIが自動選択しがちな濃紺×金配色。案件固有のブランド色や明るく温かい人柄・世界観を塗り潰し、一目でAIテンプレ／フィンテック風に見せてしまう。",
+      "fix": "AIにデフォルト配色を選ばせず、案件のブランドカラー・被写体の空気感・実写素材の光温度に根ざした専用パレット（温かみのあるオフホワイト紙面＋墨色インク＋ブランドアクセント1色等）を先に固定する。",
+      "fix_recipe": "DT-PRO-008",
+      "source_url": "https://shkumbinhsn.com/posts/ai-ui-styling-experiment/",
+      "study": "Shkumbin Hasani AI UI styling experiment (3 blind agents converging on Deep Navy & Gold) + Refero anti-ai-slop.md (#3 Dark Mode by Default) + Kole Jain (PDcQJOPby1k)"
+    },
+    {
+      "id": "DAP-294",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】見出しとサブタイトル間の細いアクセント水平区切り線（1〜2pxゴールド/シアン横ライン）",
+      "symptom": "余白や文字サイズ差（ジャンプ率）で階層を作る代わりに、主見出しと副題の間やセクション境目へ機械的に100〜160px×1〜2pxの細い色付き横罫線を挟むAI特有の絆創膏あしらい。",
+      "fix": "装飾目的の細い水平区切り線を全廃し、余白の大小（近接の原則）とサイズ・ウェイト・書体の明確なジャンプ率のみで情報階層を分離する。",
+      "fix_recipe": "DT-001",
+      "source_url": "https://note.com/yutaronia/n/nfbff9b83ce6d",
+      "study": "Yu Tanaka note (#6 見出し近傍の短い飾り線・カード上端色線) + Paralect (#1/#2 装飾ボーダー排除) + Qiita koheisato (余白で区切る)"
+    },
+    {
+      "id": "DAP-295",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】暗い背景／写真上に浮く「均等2〜4列の角丸ダークカード＋1〜2px細枠線＋中央揃えKPI数字」",
+      "symptom": "実績や数値を伝える場面で、角丸の濃紺／半透明ボックスに細い枠線（ゴールド/グレー/シアン）を付け、大数字を中央揃えで均等に並べるTailwind/SaaSダッシュボード・AIスライド丸出し構造。",
+      "fix": "角丸カード枠と細ボーダーを撤廃し、雑誌エディトリアル風のタイポグラフィ主役配置（フルブリード背景または紙面余白＋大きな数字とクリーンな対比）へ置き換える。",
+      "fix_recipe": "DT-PRO-012",
+      "source_url": "https://github.com/referodesign/refero_skill/blob/master/skills/refero-design/references/anti-ai-slop.md",
+      "study": "Refero anti-ai-slop.md (#2 Cards Everywhere) + Impeccable (impeccable.style/slop/) + Paralect (#2 Borders around every block) + Zenn take_devlab (LLM UI Smells) + Qiita koheisato"
+    },
+    {
+      "id": "DAP-296",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】情報優先順位ゼロの「全部同じ重さ」並列配置（1軍〜4軍の階調欠如）",
+      "symptom": "メイン訴求・補足・詳細・ブランド名すべてが均等サイズ・均等余白で並び、『何を一番伝えたいのか分からない（言ってるようで何も言っていない）』状態になるAIポン出し最大の原因。",
+      "fix": "デザイン着工前に全テキストを属性分類（1軍主訴求・2軍条件・3軍詳細・4軍補助）し、視線の一等地に1軍だけを圧倒的ジャンプ率で配置する。",
+      "fix_recipe": "DT-BASE-004",
+      "source_url": "https://www.youtube.com/watch?v=ZGgx-P2EOBc",
+      "study": "サナータナ満明のクリエイティブ塾『AIポンだしデザインをプロデザイナーが添削』(ZGgx-P2EOBc)"
+    },
+    {
+      "id": "DAP-297",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】無ノイズ・ツルツル・テカテカ高コントラストのプラスチック質感（光と粒子の欠如）",
+      "symptom": "デジタル生成そのままの均一ベタ塗り・無ノイズ面や、光源が不自然に強すぎるテカテカ画像が、実写写真や紙・フィルムの有機的質感と浮いて『作り物感（嫌悪感）』を生む。",
+      "fix": "過度なテカリ・彩度を抑えて光源方向を統一し、全体に微細な有機ノイズ／フィルムグレイン（1.0〜2.0%相当）や紙肌トーンを加えて手触りと実在感を与える。",
+      "fix_recipe": "DT-PRO-004",
+      "source_url": "https://www.youtube.com/watch?v=ZGgx-P2EOBc",
+      "study": "サナータナ満明のクリエイティブ塾『AIポンだしデザインをプロデザイナーが添削』(ZGgx-P2EOBc: 光源リライト＆ノイズ1.0〜1.5%)"
+    },
+    {
+      "id": "DAP-298",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】ペルソナ・世界観と乖離したジャンル違いトンマナ強制適用",
+      "symptom": "届けたい相手や主人公の空気感（洗練・温かさ・青春等）を無視し、AIが別ジャンルのテンプレ（スポーツ少年団風・冷たいテックSaaS風・高級ホテル風）をそのまま当ててしまう。",
+      "fix": "ペルソナが普段好む空間・色・媒体を具体定義し、その世界観に『自分事として居心地よい』と感じられる配色・書体・余白バランスを設計する。",
+      "fix_recipe": "DT-PRO-001",
+      "source_url": "https://www.youtube.com/watch?v=ZGgx-P2EOBc",
+      "study": "サナータナ満明のクリエイティブ塾 (ZGgx-P2EOBc) + Refero anti-ai-slop.md (#7 Reference Averaging)"
+    },
+    {
+      "id": "DAP-299",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】漢字5文字以上の連続塊（漢文状態）＆制作・DBメタ注釈の本編露出",
+      "symptom": "『無料体験受付中』『累計契約付加価値』のように漢字が5文字以上詰まった硬い塊や、『ZAC・案件DB確認済』『※全社集計確定で更新可能』といった制作・システム都合のメタ注釈をそのまま画面へベタ書きし、AI業務資料臭を出す。",
+      "fix": "漢字4文字超の塊はひらがな・助詞・スペース・改行で呼吸を作り、制作都合のメタ注釈やDB名は画面上から完全排除して制作メモ側へ退避する。",
+      "fix_recipe": "DT-BASE-005",
+      "source_url": "https://www.youtube.com/watch?v=ZGgx-P2EOBc",
+      "study": "サナータナ満明のクリエイティブ塾 (ZGgx-P2EOBc: 漢字5文字以上連続の漢文回避) + gwevans/deslop-ui (内部用語・不要サブ説明の排除)"
+    },
+    {
+      "id": "DAP-300",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】写真・色紙を均一グレー白枠＋ぼかしドロップシャドウで貼る「パワポ額装カード病」",
+      "symptom": "実写写真や手書き色紙などの主役素材に、画一的な薄い枠線と機械的なドロップシャドウを付けて暗い背景へ浮かせることで、映画や写真集の臨場感を失い『スライド貼り付け』に見せる。",
+      "fix": "写真は原則フルブリード（画面いっぱい）または枠線・濃い影を排した自然なエディトリアル余白配置で堂々と見せる。",
+      "fix_recipe": "DT-PRO-002",
+      "source_url": "https://www.paralect.com/blog/signs-of-ai-slop-in-design",
+      "study": "Paralect (#15 Same radius and shadow on everything) + Impeccable (Hard offset shadow) + Refero (#2 boxes with shadows) ※写真白枠は同根の映像実戦拡張"
+    },
+    {
+      "id": "DAP-301",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】事前ビジュアル3案比較なしの「いきなりコード／1発実装」アンカリング",
+      "symptom": "完成図のトンマナを静止画・スタイルフレームで複数方向比較せず、最初からコード（HTML/CSS/Python描画）で1案だけ組むと、コードで書きやすい箱・枠線・グラデの初期実装バイアスに縛られAIスロップから抜け出せない。",
+      "fix": "実装・本レンダリング前に、構造・配色・書体が根本的に異なるビジュアル方向性（スタイルフレーム）を画像で比較選定してから本構築へ進む。",
+      "fix_recipe": "DT-BASE-016",
+      "source_url": "https://www.youtube.com/watch?v=xIjU1go85Hc",
+      "study": "テックワールド×Base44 K (xIjU1go85Hc: 事前ビジュアル3案比較→コード→Figma微調整)"
+    },
+    {
+      "id": "DAP-302",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭】全画面同じ棒グラフ・角丸ピル・装飾アイコンで数値を並べる「Vibe Code ダッシュボード病」",
+      "symptom": "実績やデータ表現で、文脈を考えずに『均等幅の丸角棒グラフ』『同じKPIタイルの反復』『グラデ丸アイコン』『役割のない飾り枠』を量産し、テンプレート自動生成感丸出しになる。",
+      "fix": "数値の物語に最も響く1点の主役表現（ミニマルなエディトリアル年表、洗練された実測ライン、写真と一体化した大胆な数字など）へ絞り、役割のない箱・装飾を徹底削除する。",
+      "fix_recipe": "DT-PRO-019",
+      "source_url": "https://www.youtube.com/watch?v=PDcQJOPby1k",
+      "study": "Kole Jain『5 SaaS UI/UX mistakes that SCREAM you Vibe Code』(PDcQJOPby1k) + SmoothUI (smoothui.dev/blog/ai-design-slop)"
+    },
+    {
+      "id": "DAP-303",
+      "anti_pattern_type": "ai_slop",
+      "name": "【AI臭・第2世代】文脈無視の「クリーム背景×セリフ見出し×くすみオリーブ」思考停止テンプレート",
+      "symptom": "紫グラデや濃紺を避けようとするあまり、ブランドや製品文脈に関係なく『温かみのあるアイボリー紙面＋落ち着いたセリフ＋オリーブ/テラコッタ』を安全策として機械適用する第2世代AIスロップ。",
+      "fix": "紙面・セリフ・オリーブ配色は、出版・文化・写真集・人柄・公式ブランド色（緑系等）と明確に合致する案件にのみ意図的に採用し、テック/高密度ツール等ではその案件固有のシステムを組む。",
+      "fix_recipe": "DT-PRO-001",
+      "source_url": "https://github.com/referodesign/refero_skill/blob/master/skills/refero-design/references/anti-ai-slop.md",
+      "study": "Refero anti-ai-slop.md (#4 Calm Editorial Serif on Autopilot / #7 Reference Averaging)"
+    },
+    {
+      "id": "DAP-304",
+      "anti_pattern_type": "ai_slop",
+      "name": "可変ベントーでガター幅が伸縮時に歪む非正規化レイアウト",
+      "symptom": "可変ベントーでガター幅が伸縮時に歪む非正規化レイアウトにより画面の建築的規律とアナログ印刷品位が崩れる。",
+      "fix": "Flex重み正規化（usableW * w_i / sum(w)）でガターpxを完全固定する。",
+      "fix_recipe": "DT-PRO-267",
+      "study": "Isshin Pure-AE Benchmark & 空間響図学 Architecture Dissection"
+    },
+    {
+      "id": "DAP-305",
+      "anti_pattern_type": "ai_slop",
+      "name": "純白 #FFFFFF ベタ背景×原色ネオン直置きによるデジタルチープ化",
+      "symptom": "純白 #FFFFFF ベタ背景×原色ネオン直置きによるデジタルチープ化により画面の建築的規律とアナログ印刷品位が崩れる。",
+      "fix": "生成り紙地（#EDEBE3）＋墨黒（#18181A）＋単色粒子で印刷物の落ち着きを作る。",
+      "fix_recipe": "DT-PRO-268",
+      "study": "Isshin Pure-AE Benchmark & 空間響図学 Architecture Dissection"
+    },
+    {
+      "id": "DAP-306",
+      "anti_pattern_type": "ai_slop",
+      "name": "意味のない英語飾りラベル散布（幾何学アーク・視覚句読点の欠如）",
+      "symptom": "意味のない英語飾りラベル散布（幾何学アーク・視覚句読点の欠如）により画面の建築的規律とアナログ印刷品位が崩れる。",
+      "fix": "無意味な英単語を消し、0.7px極細弧・ブラケット・分割円の運動で視線を導く。",
+      "fix_recipe": "DT-PRO-270",
+      "study": "Isshin Pure-AE Benchmark & 空間響図学 Architecture Dissection"
+    },
+    {
+      "id": "DAP-307",
+      "anti_pattern_type": "ai_slop",
+      "name": "高明度背景への加算発光重ねによる >90IRE 全面飽和と階調喪失",
+      "symptom": "高明度背景への加算発光重ねによる >90IRE 全面飽和と階調喪失により画面の建築的規律とアナログ印刷品位が崩れる。",
+      "fix": "加算重複をやめ、ソフト光プール5.5%＋周辺ロールオフで階調を守る。",
+      "fix_recipe": "DT-PRO-272",
+      "study": "Isshin Pure-AE Benchmark & 空間響図学 Architecture Dissection"
     }
   ],
   "dissected_cases": [
@@ -32173,5 +32460,5 @@
       }
     }
   ],
-  "version": "20.0"
+  "version": "20.1"
 }
