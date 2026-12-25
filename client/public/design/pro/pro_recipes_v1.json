@@ -1,5 +1,5 @@
 {
-  "schema_version": "17.0",
+  "schema_version": "18.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
@@ -102,7 +102,10 @@
             "DT-PRO-159",
             "DT-PRO-163",
             "DT-PRO-174",
-            "DT-PRO-175"
+            "DT-PRO-175",
+            "DT-PRO-187",
+            "DT-PRO-193",
+            "DT-PRO-197"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -157,7 +160,10 @@
             "DT-PRO-150",
             "DT-PRO-155",
             "DT-PRO-164",
-            "DT-PRO-176"
+            "DT-PRO-176",
+            "DT-PRO-181",
+            "DT-PRO-189",
+            "DT-PRO-195"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -204,7 +210,9 @@
             "DT-PRO-154",
             "DT-PRO-165",
             "DT-PRO-168",
-            "DT-PRO-178"
+            "DT-PRO-178",
+            "DT-PRO-186",
+            "DT-PRO-198"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -246,6 +254,9 @@
             "DT-PRO-148",
             "DT-PRO-152",
             "DT-PRO-169",
+            "DT-PRO-190",
+            "DT-PRO-194",
+            "DT-PRO-200",
             "DT-PRO-201",
             "DT-PRO-203",
             "DT-PRO-205",
@@ -316,10 +327,11 @@
             "DT-PRO-170",
             "DT-PRO-172",
             "DT-PRO-179",
+            "DT-PRO-183",
+            "DT-PRO-188",
+            "DT-PRO-192",
             "DT-PRO-202",
-            "DT-PRO-204",
-            "DT-PRO-205",
-            "DT-PRO-206"
+            "DT-PRO-204"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -369,7 +381,10 @@
             "DT-PRO-162",
             "DT-PRO-171",
             "DT-PRO-173",
-            "DT-PRO-177"
+            "DT-PRO-177",
+            "DT-PRO-184",
+            "DT-PRO-191",
+            "DT-PRO-196"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -402,7 +417,10 @@
             "DT-PRO-139",
             "DT-PRO-140",
             "DT-PRO-167",
-            "DT-PRO-180"
+            "DT-PRO-180",
+            "DT-PRO-182",
+            "DT-PRO-185",
+            "DT-PRO-199"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -7056,6 +7074,756 @@
       }
     },
     {
+      "id": "DT-PRO-181",
+      "name": "罫線を共有する現在地表示",
+      "category": "ui_product",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-209",
+      "evidence_cases": [
+        "PRO-VID-B9-01"
+      ],
+      "core_principle": "上下の情報を一本の基準線で分け、選択中の項目だけ線を太くする。見出しと切替操作の左端を揃える。",
+      "parameters": {
+        "layout": "通常1px・選択3px・離隔6px"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "bKA-ePajnTY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "00:27-00:34",
+        "extracted_at_sec": 32.08,
+        "frame_sha256_16": "41819fded1998699",
+        "mean_luminance_0_255": 188.7,
+        "luma_contrast_stddev": 64.6,
+        "mean_saturation_pct": 18.9,
+        "dominant_hex_top3": [
+          "#EAEAEA",
+          "#D9E5EC",
+          "#8794A6"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "通常1px・選択3px・離隔6px"
+      }
+    },
+    {
+      "id": "DT-PRO-182",
+      "name": "桁と単位の二段階読解",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-210",
+      "evidence_cases": [
+        "PRO-VID-B9-02"
+      ],
+      "core_principle": "金額の整数部で視線を止め、単位の天を一段下げる。比較対象は下辺で整列させる。",
+      "parameters": {
+        "layout": "数字と単位の比3対1"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "-5fhRq5PV2o",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 7,
+        "matched_mmss": "01:48-02:02",
+        "extracted_at_sec": 120.08,
+        "frame_sha256_16": "f421eaf0f37404e9",
+        "mean_luminance_0_255": 195.2,
+        "luma_contrast_stddev": 38.7,
+        "mean_saturation_pct": 74.0,
+        "dominant_hex_top3": [
+          "#FED341",
+          "#987632",
+          "#F9D750"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "数字と単位の比3対1"
+      }
+    },
+    {
+      "id": "DT-PRO-183",
+      "name": "横帯で編む人物列",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-211",
+      "evidence_cases": [
+        "PRO-VID-B9-03"
+      ],
+      "core_principle": "白黒写真を高さの異なる帯に切り、細い一段だけ朱色にする。隣の帯と視線の位置をずらす。",
+      "parameters": {
+        "layout": "帯高比2対1対3"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "6D4REZZtOOk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:54-01:12",
+        "extracted_at_sec": 59.17,
+        "frame_sha256_16": "5781847751023c2b",
+        "mean_luminance_0_255": 81.0,
+        "luma_contrast_stddev": 54.8,
+        "mean_saturation_pct": 49.9,
+        "dominant_hex_top3": [
+          "#7D0301",
+          "#9A9A9A",
+          "#5E5A5A"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "帯高比2対1対3"
+      }
+    },
+    {
+      "id": "DT-PRO-184",
+      "name": "暗部に残す一筆の稜線",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-212",
+      "evidence_cases": [
+        "PRO-VID-B9-04",
+        "PRO-VID-B9-21"
+      ],
+      "core_principle": "黒い面の輪郭を一辺だけ光でなぞり、残りを地に沈める。印刷では部分ニスで置き換える。",
+      "parameters": {
+        "layout": "光の幅は短辺の1.5%"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "XPm7zy-X_fI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:36-00:48",
+        "extracted_at_sec": 40.0,
+        "frame_sha256_16": "c515eec6b994f751",
+        "mean_luminance_0_255": 13.1,
+        "luma_contrast_stddev": 39.5,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#040404",
+          "#030303",
+          "#262626"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "光の幅は短辺の1.5%"
+      }
+    },
+    {
+      "id": "DT-PRO-185",
+      "name": "寸法を物差しにした余白",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-213",
+      "evidence_cases": [
+        "PRO-VID-B9-05",
+        "PRO-VID-B9-25"
+      ],
+      "core_principle": "微小な対象は拡大率を偽らず、引出線で数値を外へ出す。比率が違う場合は模式図と記す。",
+      "parameters": {
+        "layout": "対象幅18%・補助線0.75pt"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "UL3vG3oOfm0",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:58-01:15",
+        "extracted_at_sec": 67.94,
+        "frame_sha256_16": "cab988d41e5c9bd1",
+        "mean_luminance_0_255": 94.6,
+        "luma_contrast_stddev": 18.1,
+        "mean_saturation_pct": 0.5,
+        "dominant_hex_top3": [
+          "#606060",
+          "#555556",
+          "#6A6A6A"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "対象幅18%・補助線0.75pt"
+      }
+    },
+    {
+      "id": "DT-PRO-186",
+      "name": "横顔の先に抜く白いくさび",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-214",
+      "evidence_cases": [
+        "PRO-VID-B9-06",
+        "PRO-VID-B9-26"
+      ],
+      "core_principle": "視線の向きに合わせて白地を切り開き、短い返答を置く。後頭部側で余分な画面を切る。",
+      "parameters": {
+        "layout": "余白幅38%・返答6字以内"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "Gwgo9GS4mVM",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:04-00:09",
+        "extracted_at_sec": 8.75,
+        "frame_sha256_16": "1a8634c6fa704478",
+        "mean_luminance_0_255": 207.9,
+        "luma_contrast_stddev": 66.8,
+        "mean_saturation_pct": 36.3,
+        "dominant_hex_top3": [
+          "#FFFEEE",
+          "#FDF23B",
+          "#B38B57"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "余白幅38%・返答6字以内"
+      }
+    },
+    {
+      "id": "DT-PRO-187",
+      "name": "写真の端で案内する章番号",
+      "category": "web_lp",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-215",
+      "evidence_cases": [
+        "PRO-VID-B9-07"
+      ],
+      "core_principle": "作業写真の中心は手を加えず、画面端の図形と番号で事業の切替を知らせる。",
+      "parameters": {
+        "layout": "写真占有率78%・章番号2桁"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "84SWZ_mGmRs",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:25-00:58",
+        "extracted_at_sec": 39.58,
+        "frame_sha256_16": "75e7c74d40ba6bc4",
+        "mean_luminance_0_255": 120.4,
+        "luma_contrast_stddev": 75.7,
+        "mean_saturation_pct": 30.0,
+        "dominant_hex_top3": [
+          "#36342E",
+          "#D1E0E9",
+          "#8F9FA5"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "写真占有率78%・章番号2桁"
+      }
+    },
+    {
+      "id": "DT-PRO-188",
+      "name": "空を挟んだ上下反転街区",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-216",
+      "evidence_cases": [
+        "PRO-VID-B9-08",
+        "PRO-VID-B9-27"
+      ],
+      "core_principle": "上辺から建物を下げ、下辺の街との間に不規則な空を残す。空の一番広い箇所に題を置く。",
+      "parameters": {
+        "layout": "負形の最小幅24%"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "FlqDBh8QjZk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:12-00:24",
+        "extracted_at_sec": 22.5,
+        "frame_sha256_16": "15e49f4055d7143a",
+        "mean_luminance_0_255": 84.5,
+        "luma_contrast_stddev": 49.8,
+        "mean_saturation_pct": 72.0,
+        "dominant_hex_top3": [
+          "#5B1F13",
+          "#8B3D24",
+          "#D88F5A"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "負形の最小幅24%"
+      }
+    },
+    {
+      "id": "DT-PRO-189",
+      "name": "指が離れた先の操作ラベル",
+      "category": "ui_product",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-217",
+      "evidence_cases": [
+        "PRO-VID-B9-09"
+      ],
+      "core_principle": "操作する指の反対側に動詞を固定する。押下中も結果と対象が同時に見える位置を選ぶ。",
+      "parameters": {
+        "layout": "操作域44px以上・上方余白12px"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "J_cq-kleKY8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 4,
+        "matched_mmss": "00:48-01:12",
+        "extracted_at_sec": 54.0,
+        "frame_sha256_16": "2d52cdf70c59fc7e",
+        "mean_luminance_0_255": 213.1,
+        "luma_contrast_stddev": 59.4,
+        "mean_saturation_pct": 7.6,
+        "dominant_hex_top3": [
+          "#F0F0F0",
+          "#ABA282",
+          "#DCEEE3"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "操作域44px以上・上方余白12px"
+      }
+    },
+    {
+      "id": "DT-PRO-190",
+      "name": "星間に置く一行の題",
+      "category": "banner",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-218",
+      "evidence_cases": [
+        "PRO-VID-B9-10"
+      ],
+      "core_principle": "暗部の星を小さく散らし、文字の周囲だけ密度を落とす。主文を一行にして点と濁点の混同を防ぐ。",
+      "parameters": {
+        "layout": "文字周囲1emは無装飾"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "iGClOo-v87Y",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:52-01:08",
+        "extracted_at_sec": 67.83,
+        "frame_sha256_16": "e93d62e3cd56be10",
+        "mean_luminance_0_255": 2.8,
+        "luma_contrast_stddev": 17.5,
+        "mean_saturation_pct": 0.2,
+        "dominant_hex_top3": [
+          "#000000",
+          "#020000",
+          "#0A0A0A"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "文字周囲1emは無装飾"
+      }
+    },
+    {
+      "id": "DT-PRO-191",
+      "name": "折り目の起点に据える製品",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-219",
+      "evidence_cases": [
+        "PRO-VID-B9-11"
+      ],
+      "core_principle": "扇状の面を下端から開き、収束点に製品を重ねる。布の明部は製品の外へ向ける。",
+      "parameters": {
+        "layout": "扇角110度・起点は高さ78%"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "zdUc4AqZKmY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "00:40-00:48",
+        "extracted_at_sec": 45.0,
+        "frame_sha256_16": "18847742e069020d",
+        "mean_luminance_0_255": 114.4,
+        "luma_contrast_stddev": 44.0,
+        "mean_saturation_pct": 62.4,
+        "dominant_hex_top3": [
+          "#923127",
+          "#C5674E",
+          "#F19482"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "扇角110度・起点は高さ78%"
+      }
+    },
+    {
+      "id": "DT-PRO-192",
+      "name": "紙色を第三のインクにする",
+      "category": "poster_graphic",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-220",
+      "evidence_cases": [
+        "PRO-VID-B9-12",
+        "PRO-VID-B9-23"
+      ],
+      "core_principle": "濃紺を線、朱を反応の強いコマだけに使う。ハイライトは紙の地色を抜いて作る。",
+      "parameters": {
+        "layout": "朱の面積12%以下"
+      },
+      "transferable_domains": [
+        "poster_graphic",
+        "web_lp"
+      ],
+      "measured_from_video": {
+        "source_video_id": "Z418YylmJ0M",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:25-01:02",
+        "extracted_at_sec": 45.83,
+        "frame_sha256_16": "45d5ecdcab5acfaf",
+        "mean_luminance_0_255": 138.4,
+        "luma_contrast_stddev": 74.1,
+        "mean_saturation_pct": 28.5,
+        "dominant_hex_top3": [
+          "#354A60",
+          "#ECE7DF",
+          "#B4B4B5"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "朱の面積12%以下"
+      }
+    },
+    {
+      "id": "DT-PRO-193",
+      "name": "手元の実写に添える短い注釈",
+      "category": "web_lp",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-221",
+      "evidence_cases": [
+        "PRO-VID-B9-13",
+        "PRO-VID-B9-24"
+      ],
+      "core_principle": "書き込みの終点から離れた余白に説明を置く。一本の線で該当箇所まで戻れるようにする。",
+      "parameters": {
+        "layout": "注釈は2行・線は1本"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "i47RggTEuPQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "00:19-00:23",
+        "extracted_at_sec": 22.5,
+        "frame_sha256_16": "1fc5809b6993c399",
+        "mean_luminance_0_255": 205.0,
+        "luma_contrast_stddev": 35.3,
+        "mean_saturation_pct": 15.1,
+        "dominant_hex_top3": [
+          "#E7E2E2",
+          "#BEACA9",
+          "#F0EAE9"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "注釈は2行・線は1本"
+      }
+    },
+    {
+      "id": "DT-PRO-194",
+      "name": "地平線の上に浮く巨大な弧",
+      "category": "banner",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-222",
+      "evidence_cases": [
+        "PRO-VID-B9-14",
+        "PRO-VID-B9-22"
+      ],
+      "core_principle": "円全体を見せず両側で切り、地表の小さな点と比較させる。弧の内側を見出しに使う。",
+      "parameters": {
+        "layout": "円直径は幅の1.2倍"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "zFvChQ6dSdk",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "01:15-01:55",
+        "extracted_at_sec": 82.25,
+        "frame_sha256_16": "eabd0c56558b37ec",
+        "mean_luminance_0_255": 64.4,
+        "luma_contrast_stddev": 55.0,
+        "mean_saturation_pct": 53.1,
+        "dominant_hex_top3": [
+          "#0E1724",
+          "#30436E",
+          "#8095BE"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "円直径は幅の1.2倍"
+      }
+    },
+    {
+      "id": "DT-PRO-195",
+      "name": "同一縮尺の選択棚",
+      "category": "ui_product",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-223",
+      "evidence_cases": [
+        "PRO-VID-B9-15",
+        "PRO-VID-B9-30"
+      ],
+      "core_principle": "機器を正投影で並べ、長辺の比率と共通の中心線で違いを比較できるようにする。",
+      "parameters": {
+        "layout": "列間24px・縮尺固定"
+      },
+      "transferable_domains": [
+        "ui_product",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "bWdZOwFI6Qg",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:32-00:52",
+        "extracted_at_sec": 50.83,
+        "frame_sha256_16": "14cb0d8b9b076436",
+        "mean_luminance_0_255": 210.0,
+        "luma_contrast_stddev": 45.8,
+        "mean_saturation_pct": 4.6,
+        "dominant_hex_top3": [
+          "#DDE1E7",
+          "#626366",
+          "#E2E5EA"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "列間24px・縮尺固定"
+      }
+    },
+    {
+      "id": "DT-PRO-196",
+      "name": "曲面に沿わせる斜めの文字帯",
+      "category": "packaging_brand",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-224",
+      "evidence_cases": [
+        "PRO-VID-B9-16"
+      ],
+      "core_principle": "缶の肩に合わせて文字の基準線を弓形にする。小さな水滴は字の外側に寄せる。",
+      "parameters": {
+        "layout": "傾斜8度以内・最細線1.2pt"
+      },
+      "transferable_domains": [
+        "packaging_brand",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "0ScUM-7ivK4",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "00:12-00:14",
+        "extracted_at_sec": 13.37,
+        "frame_sha256_16": "62f396f1d08793a4",
+        "mean_luminance_0_255": 155.6,
+        "luma_contrast_stddev": 74.9,
+        "mean_saturation_pct": 35.4,
+        "dominant_hex_top3": [
+          "#3A6D5A",
+          "#D0D4D0",
+          "#E3E3E2"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "傾斜8度以内・最細線1.2pt"
+      }
+    },
+    {
+      "id": "DT-PRO-197",
+      "name": "反射を余白に変える写真裁ち",
+      "category": "web_lp",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-225",
+      "evidence_cases": [
+        "PRO-VID-B9-17",
+        "PRO-VID-B9-28"
+      ],
+      "core_principle": "水辺の垂直線を左右に残し、揺らぎの少ない水面を短い見出し用に空ける。",
+      "parameters": {
+        "layout": "左右の幹を各15%以内"
+      },
+      "transferable_domains": [
+        "web_lp",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "lR2gNpgl-G8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:08-00:16",
+        "extracted_at_sec": 15.75,
+        "frame_sha256_16": "7c5fa21926596d16",
+        "mean_luminance_0_255": 85.8,
+        "luma_contrast_stddev": 72.4,
+        "mean_saturation_pct": 27.5,
+        "dominant_hex_top3": [
+          "#161312",
+          "#95735A",
+          "#D2AE8A"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "左右の幹を各15%以内"
+      }
+    },
+    {
+      "id": "DT-PRO-198",
+      "name": "白い輪郭で分ける赤い背景",
+      "category": "youtube_thumbnail",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-226",
+      "evidence_cases": [
+        "PRO-VID-B9-18",
+        "PRO-VID-B9-29"
+      ],
+      "core_principle": "赤い背景と暗い顔の間に細い明部を挟み、目元に最も強い明暗差を残す。",
+      "parameters": {
+        "layout": "明部は輪郭長の35%"
+      },
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "5yb2N3pnztU",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "01:02-01:12",
+        "extracted_at_sec": 67.5,
+        "frame_sha256_16": "071119383b546712",
+        "mean_luminance_0_255": 96.5,
+        "luma_contrast_stddev": 72.1,
+        "mean_saturation_pct": 48.9,
+        "dominant_hex_top3": [
+          "#381415",
+          "#E5B1A3",
+          "#BD6C58"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "明部は輪郭長の35%"
+      }
+    },
+    {
+      "id": "DT-PRO-199",
+      "name": "対称配置で読む設備数",
+      "category": "slide_deck",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-227",
+      "evidence_cases": [
+        "PRO-VID-B9-19"
+      ],
+      "core_principle": "左右の機器を対に並べ、中央奥の数値を読んでから実数を数え直せる構成にする。",
+      "parameters": {
+        "layout": "左右各6点・中央は数だけ"
+      },
+      "transferable_domains": [
+        "slide_deck",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "f6alUgGjMao",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:24",
+        "extracted_at_sec": 20.0,
+        "frame_sha256_16": "ee4d967aa89cefa8",
+        "mean_luminance_0_255": 189.8,
+        "luma_contrast_stddev": 45.9,
+        "mean_saturation_pct": 9.8,
+        "dominant_hex_top3": [
+          "#CBD1D5",
+          "#909CA9",
+          "#EFF1F2"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "左右各6点・中央は数だけ"
+      }
+    },
+    {
+      "id": "DT-PRO-200",
+      "name": "奥行きの先に置く行き先",
+      "category": "banner",
+      "score_lift_hypothesis": "縮小時の第一注視点と読順を比較する（効果未実測）",
+      "paired_anti_pattern": "DAP-228",
+      "evidence_cases": [
+        "PRO-VID-B9-20"
+      ],
+      "core_principle": "道路の両端を画面下から収束させ、消失点のすぐ上に目的地を置く。車体と文字に間隔を作る。",
+      "parameters": {
+        "layout": "消失点は高さ40%"
+      },
+      "transferable_domains": [
+        "banner",
+        "poster_graphic"
+      ],
+      "measured_from_video": {
+        "source_video_id": "DMaHC9MlXps",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 7,
+        "matched_mmss": "00:23-00:27",
+        "extracted_at_sec": 23.5,
+        "frame_sha256_16": "5eb8b2fa084bdfdc",
+        "mean_luminance_0_255": 127.4,
+        "luma_contrast_stddev": 72.4,
+        "mean_saturation_pct": 29.2,
+        "dominant_hex_top3": [
+          "#A7A9A9",
+          "#3D4841",
+          "#D3C9C6"
+        ]
+      },
+      "recommended_craft_params": {
+        "layout": "消失点は高さ40%"
+      }
+    },
+    {
       "id": "DT-PRO-201",
       "name": "表情を残す斜めの割り込み帯",
       "core_principle": "口元を隠す帯が目線を残し、次の列が顔を覆うことで中断を伝える。",
@@ -9175,6 +9943,146 @@
       "fix": "大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
       "study": "odyk-gagame-visual-study-02",
       "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s"
+    },
+    {
+      "id": "DAP-209",
+      "name": "全項目を同じ強さで囲み、選択が色だけに依存する",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全項目を同じ強さで囲み、選択が色だけに依存する。",
+      "fix_recipe": "DT-PRO-181"
+    },
+    {
+      "id": "DAP-210",
+      "name": "単位の方が目立ち、桁を読み違える",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "単位の方が目立ち、桁を読み違える。",
+      "fix_recipe": "DT-PRO-182"
+    },
+    {
+      "id": "DAP-211",
+      "name": "全段の目線が重なり顔を見失う",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全段の目線が重なり顔を見失う。",
+      "fix_recipe": "DT-PRO-183"
+    },
+    {
+      "id": "DAP-212",
+      "name": "輪郭を一周させて平板なアイコンにする",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "輪郭を一周させて平板なアイコンにする。",
+      "fix_recipe": "DT-PRO-184"
+    },
+    {
+      "id": "DAP-213",
+      "name": "数値が対象に重なり実寸の根拠が読めない",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "数値が対象に重なり実寸の根拠が読めない。",
+      "fix_recipe": "DT-PRO-185"
+    },
+    {
+      "id": "DAP-214",
+      "name": "視線の背後にコピーを置いて画面外へ誘導する",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "視線の背後にコピーを置いて画面外へ誘導する。",
+      "fix_recipe": "DT-PRO-186"
+    },
+    {
+      "id": "DAP-215",
+      "name": "写真の中央を見出しで塞ぎ作業が分からない",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "写真の中央を見出しで塞ぎ作業が分からない。",
+      "fix_recipe": "DT-PRO-187"
+    },
+    {
+      "id": "DAP-216",
+      "name": "反転した景色の中に文字まで逆さに入れる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "反転した景色の中に文字まで逆さに入れる。",
+      "fix_recipe": "DT-PRO-188"
+    },
+    {
+      "id": "DAP-217",
+      "name": "押す瞬間に指で動詞が隠れる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "押す瞬間に指で動詞が隠れる。",
+      "fix_recipe": "DT-PRO-189"
+    },
+    {
+      "id": "DAP-218",
+      "name": "句読点と星が区別できない",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "句読点と星が区別できない。",
+      "fix_recipe": "DT-PRO-190"
+    },
+    {
+      "id": "DAP-219",
+      "name": "放射の頂点が製品の隣に外れる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "放射の頂点が製品の隣に外れる。",
+      "fix_recipe": "DT-PRO-191"
+    },
+    {
+      "id": "DAP-220",
+      "name": "全コマに同じ赤を足して山場が消える",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全コマに同じ赤を足して山場が消える。",
+      "fix_recipe": "DT-PRO-192"
+    },
+    {
+      "id": "DAP-221",
+      "name": "説明で記入例を覆う",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "説明で記入例を覆う。",
+      "fix_recipe": "DT-PRO-193"
+    },
+    {
+      "id": "DAP-222",
+      "name": "円を収めすぎて巨大さが消える",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "円を収めすぎて巨大さが消える。",
+      "fix_recipe": "DT-PRO-194"
+    },
+    {
+      "id": "DAP-223",
+      "name": "異なる大きさの製品を全て同じ枠いっぱいに拡大する",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "異なる大きさの製品を全て同じ枠いっぱいに拡大する。",
+      "fix_recipe": "DT-PRO-195"
+    },
+    {
+      "id": "DAP-224",
+      "name": "結露の白が文字の縦画を分断する",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "結露の白が文字の縦画を分断する。",
+      "fix_recipe": "DT-PRO-196"
+    },
+    {
+      "id": "DAP-225",
+      "name": "枝の密集と見出しが重なり文字の輪郭がほどける",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "枝の密集と見出しが重なり文字の輪郭がほどける。",
+      "fix_recipe": "DT-PRO-197"
+    },
+    {
+      "id": "DAP-226",
+      "name": "全身を白く縁取り表情より外周が勝つ",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全身を白く縁取り表情より外周が勝つ。",
+      "fix_recipe": "DT-PRO-198"
+    },
+    {
+      "id": "DAP-227",
+      "name": "装飾の点を混ぜて台数を誤認させる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "装飾の点を混ぜて台数を誤認させる。",
+      "fix_recipe": "DT-PRO-199"
+    },
+    {
+      "id": "DAP-228",
+      "name": "目的地を路面に重ね、白線が文字に見える",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "目的地を路面に重ね、白線が文字に見える。",
+      "fix_recipe": "DT-PRO-200"
     }
   ],
   "dissected_cases": [
@@ -20679,6 +21587,1506 @@
         "color_light_surface": "画面全体の色の上位3群　#0C0411、#F9F9F9、#270516",
         "micro_craft_details": "装飾文字の表示を切り替えても瞳の形と目の中の光が変わらず、日時や価格が読めるか。 大きな払いは髪の外へ移す。瞳と重なる装飾文字の線だけを消し、目の中の十字の光は残す。必ず読ませる情報は人物に隠れない別行へ置く。",
         "why_ai_fails_to_reproduce": "飾り文字の抜き部分へ顔の細部を押し込み、目と字画が競う"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-01",
+      "title": "青い罫線で仕切る学習風景",
+      "url": "https://www.youtube.com/watch?v=bKA-ePajnTY",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "ui_product",
+      "png_sha256_16": "41819fded1998699",
+      "extracted_recipe_ids": [
+        "DT-PRO-181"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "bKA-ePajnTY",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 188.7,
+        "luma_contrast_stddev": 64.6,
+        "mean_saturation_pct": 18.9,
+        "dominant_hex_top3": [
+          "#EAEAEA",
+          "#D9E5EC",
+          "#8794A6"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:27-00:34",
+        "scene_frame_sha256_16": "41819fded1998699",
+        "scene_frame_luma_0_255": 188.7,
+        "scene_frame_contrast_stddev": 64.6,
+        "scene_frame_saturation_pct": 18.9,
+        "scene_frame_dominant_hex_top3": [
+          "#EAEAEA",
+          "#D9E5EC",
+          "#8794A6"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -8.5,
+        "audio_crest_db": 13.38
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "青い罫線で仕切る学習風景",
+        "typography_architecture": "応用案・罫線を共有する現在地表示",
+        "grid_and_tension": "shot #5 @ 32.08s｜上下の情報を一本の基準線で分け、選択中の項目だけ線を太くする。見出しと切替操作の左端を揃える",
+        "color_light_surface": "#EAEAEA / #D9E5EC / #8794A6（彩度18.9%）",
+        "micro_craft_details": "制作目安・通常1px・選択3px・離隔6px",
+        "why_ai_fails_to_reproduce": "全項目を同じ強さで囲み、選択が色だけに依存する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-02",
+      "title": "黄色い地に目標額を大きく置く",
+      "url": "https://www.youtube.com/watch?v=-5fhRq5PV2o",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "f421eaf0f37404e9",
+      "extracted_recipe_ids": [
+        "DT-PRO-182"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "-5fhRq5PV2o",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 195.2,
+        "luma_contrast_stddev": 38.7,
+        "mean_saturation_pct": 74.0,
+        "dominant_hex_top3": [
+          "#FED341",
+          "#987632",
+          "#F9D750"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "01:48-02:02",
+        "scene_frame_sha256_16": "f421eaf0f37404e9",
+        "scene_frame_luma_0_255": 195.2,
+        "scene_frame_contrast_stddev": 38.7,
+        "scene_frame_saturation_pct": 74.0,
+        "scene_frame_dominant_hex_top3": [
+          "#FED341",
+          "#987632",
+          "#F9D750"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -18.4,
+        "audio_crest_db": 21.47
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "黄色い地に目標額を大きく置く",
+        "typography_architecture": "応用案・桁と単位の二段階読解",
+        "grid_and_tension": "shot #7 @ 120.08s｜金額の整数部で視線を止め、単位の天を一段下げる。比較対象は下辺で整列させる",
+        "color_light_surface": "#FED341 / #987632 / #F9D750（彩度74.0%）",
+        "micro_craft_details": "制作目安・数字と単位の比3対1",
+        "why_ai_fails_to_reproduce": "単位の方が目立ち、桁を読み違える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-03",
+      "title": "赤い帯と白黒の人物の交錯",
+      "url": "https://www.youtube.com/watch?v=6D4REZZtOOk",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "5781847751023c2b",
+      "extracted_recipe_ids": [
+        "DT-PRO-183"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "6D4REZZtOOk",
+        "calibrated_rank": "A+",
+        "calibrated_score": 86.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 81.0,
+        "luma_contrast_stddev": 54.8,
+        "mean_saturation_pct": 49.9,
+        "dominant_hex_top3": [
+          "#7D0301",
+          "#9A9A9A",
+          "#5E5A5A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "00:54-01:12",
+        "scene_frame_sha256_16": "5781847751023c2b",
+        "scene_frame_luma_0_255": 81.0,
+        "scene_frame_contrast_stddev": 54.8,
+        "scene_frame_saturation_pct": 49.9,
+        "scene_frame_dominant_hex_top3": [
+          "#7D0301",
+          "#9A9A9A",
+          "#5E5A5A"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -8.6,
+        "audio_crest_db": 13.25
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "赤い帯と白黒の人物の交錯",
+        "typography_architecture": "応用案・横帯で編む人物列",
+        "grid_and_tension": "shot #4 @ 59.17s｜白黒写真を高さの異なる帯に切り、細い一段だけ朱色にする。隣の帯と視線の位置をずらす",
+        "color_light_surface": "#7D0301 / #9A9A9A / #5E5A5A（彩度49.9%）",
+        "micro_craft_details": "制作目安・帯高比2対1対3",
+        "why_ai_fails_to_reproduce": "全段の目線が重なり顔を見失う"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-04",
+      "title": "輪郭光を残した車体の切り出し",
+      "url": "https://www.youtube.com/watch?v=XPm7zy-X_fI",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "c515eec6b994f751",
+      "extracted_recipe_ids": [
+        "DT-PRO-184"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "XPm7zy-X_fI",
+        "calibrated_rank": "A+",
+        "calibrated_score": 89.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 13.1,
+        "luma_contrast_stddev": 39.5,
+        "mean_saturation_pct": 0.0,
+        "dominant_hex_top3": [
+          "#040404",
+          "#030303",
+          "#262626"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "00:36-00:48",
+        "scene_frame_sha256_16": "c515eec6b994f751",
+        "scene_frame_luma_0_255": 13.1,
+        "scene_frame_contrast_stddev": 39.5,
+        "scene_frame_saturation_pct": 0.0,
+        "scene_frame_dominant_hex_top3": [
+          "#040404",
+          "#030303",
+          "#262626"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -14.6,
+        "audio_crest_db": 16.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "輪郭光を残した車体の切り出し",
+        "typography_architecture": "応用案・暗部に残す一筆の稜線",
+        "grid_and_tension": "shot #4 @ 40.0s｜黒い面の輪郭を一辺だけ光でなぞり、残りを地に沈める。印刷では部分ニスで置き換える",
+        "color_light_surface": "#040404 / #030303 / #262626（彩度0.0%）",
+        "micro_craft_details": "制作目安・光の幅は短辺の1.5%",
+        "why_ai_fails_to_reproduce": "輪郭を一周させて平板なアイコンにする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-05",
+      "title": "寸法表記と微小な四角の対比",
+      "url": "https://www.youtube.com/watch?v=UL3vG3oOfm0",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "cab988d41e5c9bd1",
+      "extracted_recipe_ids": [
+        "DT-PRO-185"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "UL3vG3oOfm0",
+        "calibrated_rank": "B",
+        "calibrated_score": 71.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 94.6,
+        "luma_contrast_stddev": 18.1,
+        "mean_saturation_pct": 0.5,
+        "dominant_hex_top3": [
+          "#606060",
+          "#555556",
+          "#6A6A6A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:58-01:15",
+        "scene_frame_sha256_16": "cab988d41e5c9bd1",
+        "scene_frame_luma_0_255": 94.6,
+        "scene_frame_contrast_stddev": 18.1,
+        "scene_frame_saturation_pct": 0.5,
+        "scene_frame_dominant_hex_top3": [
+          "#606060",
+          "#555556",
+          "#6A6A6A"
+        ],
+        "audio_measured_bpm": 107.7,
+        "audio_integrated_lufs": -14.0,
+        "audio_crest_db": 15.91
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "寸法表記と微小な四角の対比",
+        "typography_architecture": "応用案・寸法を物差しにした余白",
+        "grid_and_tension": "shot #3 @ 67.94s｜微小な対象は拡大率を偽らず、引出線で数値を外へ出す。比率が違う場合は模式図と記す",
+        "color_light_surface": "#606060 / #555556 / #6A6A6A（彩度0.5%）",
+        "micro_craft_details": "制作目安・対象幅18%・補助線0.75pt",
+        "why_ai_fails_to_reproduce": "数値が対象に重なり実寸の根拠が読めない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-06",
+      "title": "黄色の横顔と白い吹き出し",
+      "url": "https://www.youtube.com/watch?v=Gwgo9GS4mVM",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "1a8634c6fa704478",
+      "extracted_recipe_ids": [
+        "DT-PRO-186"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Gwgo9GS4mVM",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 207.9,
+        "luma_contrast_stddev": 66.8,
+        "mean_saturation_pct": 36.3,
+        "dominant_hex_top3": [
+          "#FFFEEE",
+          "#FDF23B",
+          "#B38B57"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:04-00:09",
+        "scene_frame_sha256_16": "1a8634c6fa704478",
+        "scene_frame_luma_0_255": 207.9,
+        "scene_frame_contrast_stddev": 66.8,
+        "scene_frame_saturation_pct": 36.3,
+        "scene_frame_dominant_hex_top3": [
+          "#FFFEEE",
+          "#FDF23B",
+          "#B38B57"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -8.3,
+        "audio_crest_db": 12.64
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "黄色の横顔と白い吹き出し",
+        "typography_architecture": "応用案・横顔の先に抜く白いくさび",
+        "grid_and_tension": "shot #2 @ 8.75s｜視線の向きに合わせて白地を切り開き、短い返答を置く。後頭部側で余分な画面を切る",
+        "color_light_surface": "#FFFEEE / #FDF23B / #B38B57（彩度36.3%）",
+        "micro_craft_details": "制作目安・余白幅38%・返答6字以内",
+        "why_ai_fails_to_reproduce": "視線の背後にコピーを置いて画面外へ誘導する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-07",
+      "title": "建設現場を囲う図形の縁",
+      "url": "https://www.youtube.com/watch?v=84SWZ_mGmRs",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "web_lp",
+      "png_sha256_16": "75e7c74d40ba6bc4",
+      "extracted_recipe_ids": [
+        "DT-PRO-187"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "84SWZ_mGmRs",
+        "calibrated_rank": "B+",
+        "calibrated_score": 76.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 120.4,
+        "luma_contrast_stddev": 75.7,
+        "mean_saturation_pct": 30.0,
+        "dominant_hex_top3": [
+          "#36342E",
+          "#D1E0E9",
+          "#8F9FA5"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:25-00:58",
+        "scene_frame_sha256_16": "75e7c74d40ba6bc4",
+        "scene_frame_luma_0_255": 120.4,
+        "scene_frame_contrast_stddev": 75.7,
+        "scene_frame_saturation_pct": 30.0,
+        "scene_frame_dominant_hex_top3": [
+          "#36342E",
+          "#D1E0E9",
+          "#8F9FA5"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -17.2,
+        "audio_crest_db": 17.55
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "建設現場を囲う図形の縁",
+        "typography_architecture": "応用案・写真の端で案内する章番号",
+        "grid_and_tension": "shot #2 @ 39.58s｜作業写真の中心は手を加えず、画面端の図形と番号で事業の切替を知らせる",
+        "color_light_surface": "#36342E / #D1E0E9 / #8F9FA5（彩度30.0%）",
+        "micro_craft_details": "制作目安・写真占有率78%・章番号2桁",
+        "why_ai_fails_to_reproduce": "写真の中央を見出しで塞ぎ作業が分からない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-08",
+      "title": "俯瞰の街区を逆さに読む",
+      "url": "https://www.youtube.com/watch?v=FlqDBh8QjZk",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "15e49f4055d7143a",
+      "extracted_recipe_ids": [
+        "DT-PRO-188"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "FlqDBh8QjZk",
+        "calibrated_rank": "A-",
+        "calibrated_score": 81.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 84.5,
+        "luma_contrast_stddev": 49.8,
+        "mean_saturation_pct": 72.0,
+        "dominant_hex_top3": [
+          "#5B1F13",
+          "#8B3D24",
+          "#D88F5A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:12-00:24",
+        "scene_frame_sha256_16": "15e49f4055d7143a",
+        "scene_frame_luma_0_255": 84.5,
+        "scene_frame_contrast_stddev": 49.8,
+        "scene_frame_saturation_pct": 72.0,
+        "scene_frame_dominant_hex_top3": [
+          "#5B1F13",
+          "#8B3D24",
+          "#D88F5A"
+        ],
+        "audio_measured_bpm": 103.4,
+        "audio_integrated_lufs": -3.4,
+        "audio_crest_db": 9.97
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "俯瞰の街区を逆さに読む",
+        "typography_architecture": "応用案・空を挟んだ上下反転街区",
+        "grid_and_tension": "shot #2 @ 22.5s｜上辺から建物を下げ、下辺の街との間に不規則な空を残す。空の一番広い箇所に題を置く",
+        "color_light_surface": "#5B1F13 / #8B3D24 / #D88F5A（彩度72.0%）",
+        "micro_craft_details": "制作目安・負形の最小幅24%",
+        "why_ai_fails_to_reproduce": "反転した景色の中に文字まで逆さに入れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-09",
+      "title": "共有操作を指先で示す画面",
+      "url": "https://www.youtube.com/watch?v=J_cq-kleKY8",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "ui_product",
+      "png_sha256_16": "2d52cdf70c59fc7e",
+      "extracted_recipe_ids": [
+        "DT-PRO-189"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "J_cq-kleKY8",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 213.1,
+        "luma_contrast_stddev": 59.4,
+        "mean_saturation_pct": 7.6,
+        "dominant_hex_top3": [
+          "#F0F0F0",
+          "#ABA282",
+          "#DCEEE3"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 4,
+        "scene_frame_mmss": "00:48-01:12",
+        "scene_frame_sha256_16": "2d52cdf70c59fc7e",
+        "scene_frame_luma_0_255": 213.1,
+        "scene_frame_contrast_stddev": 59.4,
+        "scene_frame_saturation_pct": 7.6,
+        "scene_frame_dominant_hex_top3": [
+          "#F0F0F0",
+          "#ABA282",
+          "#DCEEE3"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -14.6,
+        "audio_crest_db": 17.98
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "共有操作を指先で示す画面",
+        "typography_architecture": "応用案・指が離れた先の操作ラベル",
+        "grid_and_tension": "shot #4 @ 54.0s｜操作する指の反対側に動詞を固定する。押下中も結果と対象が同時に見える位置を選ぶ",
+        "color_light_surface": "#F0F0F0 / #ABA282 / #DCEEE3（彩度7.6%）",
+        "micro_craft_details": "制作目安・操作域44px以上・上方余白12px",
+        "why_ai_fails_to_reproduce": "押す瞬間に指で動詞が隠れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-10",
+      "title": "星の余白にほどける題字",
+      "url": "https://www.youtube.com/watch?v=iGClOo-v87Y",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "banner",
+      "png_sha256_16": "e93d62e3cd56be10",
+      "extracted_recipe_ids": [
+        "DT-PRO-190"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "iGClOo-v87Y",
+        "calibrated_rank": "A-",
+        "calibrated_score": 79.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 2.8,
+        "luma_contrast_stddev": 17.5,
+        "mean_saturation_pct": 0.2,
+        "dominant_hex_top3": [
+          "#000000",
+          "#020000",
+          "#0A0A0A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:52-01:08",
+        "scene_frame_sha256_16": "e93d62e3cd56be10",
+        "scene_frame_luma_0_255": 2.8,
+        "scene_frame_contrast_stddev": 17.5,
+        "scene_frame_saturation_pct": 0.2,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#020000",
+          "#0A0A0A"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -20.0,
+        "audio_crest_db": 20.68
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "星の余白にほどける題字",
+        "typography_architecture": "応用案・星間に置く一行の題",
+        "grid_and_tension": "shot #3 @ 67.83s｜暗部の星を小さく散らし、文字の周囲だけ密度を落とす。主文を一行にして点と濁点の混同を防ぐ",
+        "color_light_surface": "#000000 / #020000 / #0A0A0A（彩度0.2%）",
+        "micro_craft_details": "制作目安・文字周囲1emは無装飾",
+        "why_ai_fails_to_reproduce": "句読点と星が区別できない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-11",
+      "title": "車体から扇状に広がる朱色の布",
+      "url": "https://www.youtube.com/watch?v=zdUc4AqZKmY",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "18847742e069020d",
+      "extracted_recipe_ids": [
+        "DT-PRO-191"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "zdUc4AqZKmY",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 114.4,
+        "luma_contrast_stddev": 44.0,
+        "mean_saturation_pct": 62.4,
+        "dominant_hex_top3": [
+          "#923127",
+          "#C5674E",
+          "#F19482"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "00:40-00:48",
+        "scene_frame_sha256_16": "18847742e069020d",
+        "scene_frame_luma_0_255": 114.4,
+        "scene_frame_contrast_stddev": 44.0,
+        "scene_frame_saturation_pct": 62.4,
+        "scene_frame_dominant_hex_top3": [
+          "#923127",
+          "#C5674E",
+          "#F19482"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -14.0,
+        "audio_crest_db": 16.06
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "車体から扇状に広がる朱色の布",
+        "typography_architecture": "応用案・折り目の起点に据える製品",
+        "grid_and_tension": "shot #6 @ 45.0s｜扇状の面を下端から開き、収束点に製品を重ねる。布の明部は製品の外へ向ける",
+        "color_light_surface": "#923127 / #C5674E / #F19482（彩度62.4%）",
+        "micro_craft_details": "制作目安・扇角110度・起点は高さ78%",
+        "why_ai_fails_to_reproduce": "放射の頂点が製品の隣に外れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-12",
+      "title": "生成りの紙と青い漫画の小窓",
+      "url": "https://www.youtube.com/watch?v=Z418YylmJ0M",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "45d5ecdcab5acfaf",
+      "extracted_recipe_ids": [
+        "DT-PRO-192"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Z418YylmJ0M",
+        "calibrated_rank": "A",
+        "calibrated_score": 82.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 138.4,
+        "luma_contrast_stddev": 74.1,
+        "mean_saturation_pct": 28.5,
+        "dominant_hex_top3": [
+          "#354A60",
+          "#ECE7DF",
+          "#B4B4B5"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:25-01:02",
+        "scene_frame_sha256_16": "45d5ecdcab5acfaf",
+        "scene_frame_luma_0_255": 138.4,
+        "scene_frame_contrast_stddev": 74.1,
+        "scene_frame_saturation_pct": 28.5,
+        "scene_frame_dominant_hex_top3": [
+          "#354A60",
+          "#ECE7DF",
+          "#B4B4B5"
+        ],
+        "audio_measured_bpm": 99.4,
+        "audio_integrated_lufs": -6.7,
+        "audio_crest_db": 11.75
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "生成りの紙と青い漫画の小窓",
+        "typography_architecture": "応用案・紙色を第三のインクにする",
+        "grid_and_tension": "shot #2 @ 45.83s｜濃紺を線、朱を反応の強いコマだけに使う。ハイライトは紙の地色を抜いて作る",
+        "color_light_surface": "#354A60 / #ECE7DF / #B4B4B5（彩度28.5%）",
+        "micro_craft_details": "制作目安・朱の面積12%以下",
+        "why_ai_fails_to_reproduce": "全コマに同じ赤を足して山場が消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-13",
+      "title": "手元を避けた注釈の配置",
+      "url": "https://www.youtube.com/watch?v=i47RggTEuPQ",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "web_lp",
+      "png_sha256_16": "1fc5809b6993c399",
+      "extracted_recipe_ids": [
+        "DT-PRO-193"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "i47RggTEuPQ",
+        "calibrated_rank": "B",
+        "calibrated_score": 71.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 205.0,
+        "luma_contrast_stddev": 35.3,
+        "mean_saturation_pct": 15.1,
+        "dominant_hex_top3": [
+          "#E7E2E2",
+          "#BEACA9",
+          "#F0EAE9"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "00:19-00:23",
+        "scene_frame_sha256_16": "1fc5809b6993c399",
+        "scene_frame_luma_0_255": 205.0,
+        "scene_frame_contrast_stddev": 35.3,
+        "scene_frame_saturation_pct": 15.1,
+        "scene_frame_dominant_hex_top3": [
+          "#E7E2E2",
+          "#BEACA9",
+          "#F0EAE9"
+        ],
+        "audio_measured_bpm": 92.3,
+        "audio_integrated_lufs": -18.4,
+        "audio_crest_db": 21.71
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "手元を避けた注釈の配置",
+        "typography_architecture": "応用案・手元の実写に添える短い注釈",
+        "grid_and_tension": "shot #6 @ 22.5s｜書き込みの終点から離れた余白に説明を置く。一本の線で該当箇所まで戻れるようにする",
+        "color_light_surface": "#E7E2E2 / #BEACA9 / #F0EAE9（彩度15.1%）",
+        "micro_craft_details": "制作目安・注釈は2行・線は1本",
+        "why_ai_fails_to_reproduce": "説明で記入例を覆う"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-14",
+      "title": "月の縁と地平線の二重弧",
+      "url": "https://www.youtube.com/watch?v=zFvChQ6dSdk",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "banner",
+      "png_sha256_16": "eabd0c56558b37ec",
+      "extracted_recipe_ids": [
+        "DT-PRO-194"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "zFvChQ6dSdk",
+        "calibrated_rank": "A+",
+        "calibrated_score": 88.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 64.4,
+        "luma_contrast_stddev": 55.0,
+        "mean_saturation_pct": 53.1,
+        "dominant_hex_top3": [
+          "#0E1724",
+          "#30436E",
+          "#8095BE"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "01:15-01:55",
+        "scene_frame_sha256_16": "eabd0c56558b37ec",
+        "scene_frame_luma_0_255": 64.4,
+        "scene_frame_contrast_stddev": 55.0,
+        "scene_frame_saturation_pct": 53.1,
+        "scene_frame_dominant_hex_top3": [
+          "#0E1724",
+          "#30436E",
+          "#8095BE"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -11.3,
+        "audio_crest_db": 15.75
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "月の縁と地平線の二重弧",
+        "typography_architecture": "応用案・地平線の上に浮く巨大な弧",
+        "grid_and_tension": "shot #3 @ 82.25s｜円全体を見せず両側で切り、地表の小さな点と比較させる。弧の内側を見出しに使う",
+        "color_light_surface": "#0E1724 / #30436E / #8095BE（彩度53.1%）",
+        "micro_craft_details": "制作目安・円直径は幅の1.2倍",
+        "why_ai_fails_to_reproduce": "円を収めすぎて巨大さが消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-15",
+      "title": "複数の端末を同じ平面で比較",
+      "url": "https://www.youtube.com/watch?v=bWdZOwFI6Qg",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "ui_product",
+      "png_sha256_16": "14cb0d8b9b076436",
+      "extracted_recipe_ids": [
+        "DT-PRO-195"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "bWdZOwFI6Qg",
+        "calibrated_rank": "B",
+        "calibrated_score": 68.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 210.0,
+        "luma_contrast_stddev": 45.8,
+        "mean_saturation_pct": 4.6,
+        "dominant_hex_top3": [
+          "#DDE1E7",
+          "#626366",
+          "#E2E5EA"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:32-00:52",
+        "scene_frame_sha256_16": "14cb0d8b9b076436",
+        "scene_frame_luma_0_255": 210.0,
+        "scene_frame_contrast_stddev": 45.8,
+        "scene_frame_saturation_pct": 4.6,
+        "scene_frame_dominant_hex_top3": [
+          "#DDE1E7",
+          "#626366",
+          "#E2E5EA"
+        ],
+        "audio_measured_bpm": 103.4,
+        "audio_integrated_lufs": -16.6,
+        "audio_crest_db": 18.0
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "複数の端末を同じ平面で比較",
+        "typography_architecture": "応用案・同一縮尺の選択棚",
+        "grid_and_tension": "shot #2 @ 50.83s｜機器を正投影で並べ、長辺の比率と共通の中心線で違いを比較できるようにする",
+        "color_light_surface": "#DDE1E7 / #626366 / #E2E5EA（彩度4.6%）",
+        "micro_craft_details": "制作目安・列間24px・縮尺固定",
+        "why_ai_fails_to_reproduce": "異なる大きさの製品を全て同じ枠いっぱいに拡大する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-16",
+      "title": "缶表面の曲率と水滴の接写",
+      "url": "https://www.youtube.com/watch?v=0ScUM-7ivK4",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "62f396f1d08793a4",
+      "extracted_recipe_ids": [
+        "DT-PRO-196"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "0ScUM-7ivK4",
+        "calibrated_rank": "B-",
+        "calibrated_score": 64.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 155.6,
+        "luma_contrast_stddev": 74.9,
+        "mean_saturation_pct": 35.4,
+        "dominant_hex_top3": [
+          "#3A6D5A",
+          "#D0D4D0",
+          "#E3E3E2"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:12-00:14",
+        "scene_frame_sha256_16": "62f396f1d08793a4",
+        "scene_frame_luma_0_255": 155.6,
+        "scene_frame_contrast_stddev": 74.9,
+        "scene_frame_saturation_pct": 35.4,
+        "scene_frame_dominant_hex_top3": [
+          "#3A6D5A",
+          "#D0D4D0",
+          "#E3E3E2"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -12.6,
+        "audio_crest_db": 14.92
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "缶表面の曲率と水滴の接写",
+        "typography_architecture": "応用案・曲面に沿わせる斜めの文字帯",
+        "grid_and_tension": "shot #5 @ 13.37s｜缶の肩に合わせて文字の基準線を弓形にする。小さな水滴は字の外側に寄せる",
+        "color_light_surface": "#3A6D5A / #D0D4D0 / #E3E3E2（彩度35.4%）",
+        "micro_craft_details": "制作目安・傾斜8度以内・最細線1.2pt",
+        "why_ai_fails_to_reproduce": "結露の白が文字の縦画を分断する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-17",
+      "title": "逆光の湖面と木の反射",
+      "url": "https://www.youtube.com/watch?v=lR2gNpgl-G8",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "web_lp",
+      "png_sha256_16": "7c5fa21926596d16",
+      "extracted_recipe_ids": [
+        "DT-PRO-197"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "lR2gNpgl-G8",
+        "calibrated_rank": "B+",
+        "calibrated_score": 73.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 85.8,
+        "luma_contrast_stddev": 72.4,
+        "mean_saturation_pct": 27.5,
+        "dominant_hex_top3": [
+          "#161312",
+          "#95735A",
+          "#D2AE8A"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:08-00:16",
+        "scene_frame_sha256_16": "7c5fa21926596d16",
+        "scene_frame_luma_0_255": 85.8,
+        "scene_frame_contrast_stddev": 72.4,
+        "scene_frame_saturation_pct": 27.5,
+        "scene_frame_dominant_hex_top3": [
+          "#161312",
+          "#95735A",
+          "#D2AE8A"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -17.1,
+        "audio_crest_db": 19.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "逆光の湖面と木の反射",
+        "typography_architecture": "応用案・反射を余白に変える写真裁ち",
+        "grid_and_tension": "shot #2 @ 15.75s｜水辺の垂直線を左右に残し、揺らぎの少ない水面を短い見出し用に空ける",
+        "color_light_surface": "#161312 / #95735A / #D2AE8A（彩度27.5%）",
+        "micro_craft_details": "制作目安・左右の幹を各15%以内",
+        "why_ai_fails_to_reproduce": "枝の密集と見出しが重なり文字の輪郭がほどける"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-18",
+      "title": "赤い逆光と白髪の明度差",
+      "url": "https://www.youtube.com/watch?v=5yb2N3pnztU",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "071119383b546712",
+      "extracted_recipe_ids": [
+        "DT-PRO-198"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "5yb2N3pnztU",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 96.5,
+        "luma_contrast_stddev": 72.1,
+        "mean_saturation_pct": 48.9,
+        "dominant_hex_top3": [
+          "#381415",
+          "#E5B1A3",
+          "#BD6C58"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "01:02-01:12",
+        "scene_frame_sha256_16": "071119383b546712",
+        "scene_frame_luma_0_255": 96.5,
+        "scene_frame_contrast_stddev": 72.1,
+        "scene_frame_saturation_pct": 48.9,
+        "scene_frame_dominant_hex_top3": [
+          "#381415",
+          "#E5B1A3",
+          "#BD6C58"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -7.5,
+        "audio_crest_db": 11.7
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "赤い逆光と白髪の明度差",
+        "typography_architecture": "応用案・白い輪郭で分ける赤い背景",
+        "grid_and_tension": "shot #6 @ 67.5s｜赤い背景と暗い顔の間に細い明部を挟み、目元に最も強い明暗差を残す",
+        "color_light_surface": "#381415 / #E5B1A3 / #BD6C58（彩度48.9%）",
+        "micro_craft_details": "制作目安・明部は輪郭長の35%",
+        "why_ai_fails_to_reproduce": "全身を白く縁取り表情より外周が勝つ"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-19",
+      "title": "スピーカーを左右に並べた室内図",
+      "url": "https://www.youtube.com/watch?v=f6alUgGjMao",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "ee4d967aa89cefa8",
+      "extracted_recipe_ids": [
+        "DT-PRO-199"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "f6alUgGjMao",
+        "calibrated_rank": "B",
+        "calibrated_score": 69.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 189.8,
+        "luma_contrast_stddev": 45.9,
+        "mean_saturation_pct": 9.8,
+        "dominant_hex_top3": [
+          "#CBD1D5",
+          "#909CA9",
+          "#EFF1F2"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:24",
+        "scene_frame_sha256_16": "ee4d967aa89cefa8",
+        "scene_frame_luma_0_255": 189.8,
+        "scene_frame_contrast_stddev": 45.9,
+        "scene_frame_saturation_pct": 9.8,
+        "scene_frame_dominant_hex_top3": [
+          "#CBD1D5",
+          "#909CA9",
+          "#EFF1F2"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -14.4,
+        "audio_crest_db": 17.77
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "スピーカーを左右に並べた室内図",
+        "typography_architecture": "応用案・対称配置で読む設備数",
+        "grid_and_tension": "shot #1 @ 20.0s｜左右の機器を対に並べ、中央奥の数値を読んでから実数を数え直せる構成にする",
+        "color_light_surface": "#CBD1D5 / #909CA9 / #EFF1F2（彩度9.8%）",
+        "micro_craft_details": "制作目安・左右各6点・中央は数だけ",
+        "why_ai_fails_to_reproduce": "装飾の点を混ぜて台数を誤認させる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-20",
+      "title": "道路の奥行きと車の追走視点",
+      "url": "https://www.youtube.com/watch?v=DMaHC9MlXps",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "banner",
+      "png_sha256_16": "5eb8b2fa084bdfdc",
+      "extracted_recipe_ids": [
+        "DT-PRO-200"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "DMaHC9MlXps",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 127.4,
+        "luma_contrast_stddev": 72.4,
+        "mean_saturation_pct": 29.2,
+        "dominant_hex_top3": [
+          "#A7A9A9",
+          "#3D4841",
+          "#D3C9C6"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "00:23-00:27",
+        "scene_frame_sha256_16": "5eb8b2fa084bdfdc",
+        "scene_frame_luma_0_255": 127.4,
+        "scene_frame_contrast_stddev": 72.4,
+        "scene_frame_saturation_pct": 29.2,
+        "scene_frame_dominant_hex_top3": [
+          "#A7A9A9",
+          "#3D4841",
+          "#D3C9C6"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -15.8,
+        "audio_crest_db": 18.26
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "道路の奥行きと車の追走視点",
+        "typography_architecture": "応用案・奥行きの先に置く行き先",
+        "grid_and_tension": "shot #7 @ 23.5s｜道路の両端を画面下から収束させ、消失点のすぐ上に目的地を置く。車体と文字に間隔を作る",
+        "color_light_surface": "#A7A9A9 / #3D4841 / #D3C9C6（彩度29.2%）",
+        "micro_craft_details": "制作目安・消失点は高さ40%",
+        "why_ai_fails_to_reproduce": "目的地を路面に重ね、白線が文字に見える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-21",
+      "title": "暗い車尾を横断する赤い灯火",
+      "url": "https://www.youtube.com/watch?v=sG_ifd5hnHI",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "66b382abc3cb3129",
+      "extracted_recipe_ids": [
+        "DT-PRO-184"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "sG_ifd5hnHI",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 27.4,
+        "luma_contrast_stddev": 26.4,
+        "mean_saturation_pct": 27.1,
+        "dominant_hex_top3": [
+          "#151719",
+          "#0E0B0D",
+          "#204654"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:21-00:25",
+        "scene_frame_sha256_16": "66b382abc3cb3129",
+        "scene_frame_luma_0_255": 27.4,
+        "scene_frame_contrast_stddev": 26.4,
+        "scene_frame_saturation_pct": 27.1,
+        "scene_frame_dominant_hex_top3": [
+          "#151719",
+          "#0E0B0D",
+          "#204654"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -11.8,
+        "audio_crest_db": 16.36
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗い車尾を横断する赤い灯火",
+        "typography_architecture": "応用案・暗部に残す一筆の稜線",
+        "grid_and_tension": "shot #5 @ 23.92s｜黒い面の輪郭を一辺だけ光でなぞり、残りを地に沈める。印刷では部分ニスで置き換える",
+        "color_light_surface": "#151719 / #0E0B0D / #204654（彩度27.1%）",
+        "micro_craft_details": "制作目安・光の幅は短辺の1.5%",
+        "why_ai_fails_to_reproduce": "輪郭を一周させて平板なアイコンにする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-22",
+      "title": "心形の光で中央に集める視線",
+      "url": "https://www.youtube.com/watch?v=bxVTrX8TjrU",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "banner",
+      "png_sha256_16": "3e4ebf11cfb0df00",
+      "extracted_recipe_ids": [
+        "DT-PRO-194"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "bxVTrX8TjrU",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 46.9,
+        "luma_contrast_stddev": 40.8,
+        "mean_saturation_pct": 79.4,
+        "dominant_hex_top3": [
+          "#370421",
+          "#5A1440",
+          "#8E3F72"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-01:40",
+        "scene_frame_sha256_16": "3e4ebf11cfb0df00",
+        "scene_frame_luma_0_255": 46.9,
+        "scene_frame_contrast_stddev": 40.8,
+        "scene_frame_saturation_pct": 79.4,
+        "scene_frame_dominant_hex_top3": [
+          "#370421",
+          "#5A1440",
+          "#8E3F72"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -6.7,
+        "audio_crest_db": 10.71
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "心形の光で中央に集める視線",
+        "typography_architecture": "応用案・地平線の上に浮く巨大な弧",
+        "grid_and_tension": "shot #1 @ 83.33s｜円全体を見せず両側で切り、地表の小さな点と比較させる。弧の内側を見出しに使う",
+        "color_light_surface": "#370421 / #5A1440 / #8E3F72（彩度79.4%）",
+        "micro_craft_details": "制作目安・円直径は幅の1.2倍",
+        "why_ai_fails_to_reproduce": "円を収めすぎて巨大さが消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-23",
+      "title": "赤と青の線画を分けるノート罫",
+      "url": "https://www.youtube.com/watch?v=cUvp3ERw-Kg",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "40c34139957c1614",
+      "extracted_recipe_ids": [
+        "DT-PRO-192"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "cUvp3ERw-Kg",
+        "calibrated_rank": "A-",
+        "calibrated_score": 78.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 184.6,
+        "luma_contrast_stddev": 77.2,
+        "mean_saturation_pct": 17.9,
+        "dominant_hex_top3": [
+          "#8B6D87",
+          "#FFFDFD",
+          "#F0F1F5"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "01:02-01:16",
+        "scene_frame_sha256_16": "40c34139957c1614",
+        "scene_frame_luma_0_255": 184.6,
+        "scene_frame_contrast_stddev": 77.2,
+        "scene_frame_saturation_pct": 17.9,
+        "scene_frame_dominant_hex_top3": [
+          "#8B6D87",
+          "#FFFDFD",
+          "#F0F1F5"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -14.2,
+        "audio_crest_db": 17.66
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "赤と青の線画を分けるノート罫",
+        "typography_architecture": "応用案・紙色を第三のインクにする",
+        "grid_and_tension": "shot #6 @ 64.0s｜濃紺を線、朱を反応の強いコマだけに使う。ハイライトは紙の地色を抜いて作る",
+        "color_light_surface": "#8B6D87 / #FFFDFD / #F0F1F5（彩度17.9%）",
+        "micro_craft_details": "制作目安・朱の面積12%以下",
+        "why_ai_fails_to_reproduce": "全コマに同じ赤を足して山場が消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-24",
+      "title": "木漏れ日の歩道と人物の横位置",
+      "url": "https://www.youtube.com/watch?v=Y_I_NOHVwzI",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "web_lp",
+      "png_sha256_16": "f21d4b02c14e92b5",
+      "extracted_recipe_ids": [
+        "DT-PRO-193"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Y_I_NOHVwzI",
+        "calibrated_rank": "A",
+        "calibrated_score": 84.0,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 117.6,
+        "luma_contrast_stddev": 49.5,
+        "mean_saturation_pct": 31.7,
+        "dominant_hex_top3": [
+          "#405552",
+          "#657E73",
+          "#A8C6A3"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:18-00:55",
+        "scene_frame_sha256_16": "f21d4b02c14e92b5",
+        "scene_frame_luma_0_255": 117.6,
+        "scene_frame_contrast_stddev": 49.5,
+        "scene_frame_saturation_pct": 31.7,
+        "scene_frame_dominant_hex_top3": [
+          "#405552",
+          "#657E73",
+          "#A8C6A3"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -15.2,
+        "audio_crest_db": 15.3
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "木漏れ日の歩道と人物の横位置",
+        "typography_architecture": "応用案・手元の実写に添える短い注釈",
+        "grid_and_tension": "shot #2 @ 51.24s｜書き込みの終点から離れた余白に説明を置く。一本の線で該当箇所まで戻れるようにする",
+        "color_light_surface": "#405552 / #657E73 / #A8C6A3（彩度31.7%）",
+        "micro_craft_details": "制作目安・注釈は2行・線は1本",
+        "why_ai_fails_to_reproduce": "説明で記入例を覆う"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-25",
+      "title": "斜面の稜線と小屋の大きさ",
+      "url": "https://www.youtube.com/watch?v=58-kBdaXKxY",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "361fced784f94391",
+      "extracted_recipe_ids": [
+        "DT-PRO-185"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "58-kBdaXKxY",
+        "calibrated_rank": "B-",
+        "calibrated_score": 65.5,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 127.8,
+        "luma_contrast_stddev": 66.9,
+        "mean_saturation_pct": 26.7,
+        "dominant_hex_top3": [
+          "#464C49",
+          "#7096AF",
+          "#CEDFF3"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:17-00:39",
+        "scene_frame_sha256_16": "361fced784f94391",
+        "scene_frame_luma_0_255": 127.8,
+        "scene_frame_contrast_stddev": 66.9,
+        "scene_frame_saturation_pct": 26.7,
+        "scene_frame_dominant_hex_top3": [
+          "#464C49",
+          "#7096AF",
+          "#CEDFF3"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -18.0,
+        "audio_crest_db": 16.63
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "斜面の稜線と小屋の大きさ",
+        "typography_architecture": "応用案・寸法を物差しにした余白",
+        "grid_and_tension": "shot #2 @ 29.58s｜微小な対象は拡大率を偽らず、引出線で数値を外へ出す。比率が違う場合は模式図と記す",
+        "color_light_surface": "#464C49 / #7096AF / #CEDFF3（彩度26.7%）",
+        "micro_craft_details": "制作目安・対象幅18%・補助線0.75pt",
+        "why_ai_fails_to_reproduce": "数値が対象に重なり実寸の根拠が読めない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-26",
+      "title": "氷の白を残した靴刃の寄り",
+      "url": "https://www.youtube.com/watch?v=zJtsfgrJiWE",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "85db6888db4d7761",
+      "extracted_recipe_ids": [
+        "DT-PRO-186"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "zJtsfgrJiWE",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 176.1,
+        "luma_contrast_stddev": 72.9,
+        "mean_saturation_pct": 19.3,
+        "dominant_hex_top3": [
+          "#6F798B",
+          "#E2DFD6",
+          "#F1F0E7"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:50-01:45",
+        "scene_frame_sha256_16": "85db6888db4d7761",
+        "scene_frame_luma_0_255": 176.1,
+        "scene_frame_contrast_stddev": 72.9,
+        "scene_frame_saturation_pct": 19.3,
+        "scene_frame_dominant_hex_top3": [
+          "#6F798B",
+          "#E2DFD6",
+          "#F1F0E7"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -15.9,
+        "audio_crest_db": 13.06
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "氷の白を残した靴刃の寄り",
+        "typography_architecture": "応用案・横顔の先に抜く白いくさび",
+        "grid_and_tension": "shot #2 @ 70.42s｜視線の向きに合わせて白地を切り開き、短い返答を置く。後頭部側で余分な画面を切る",
+        "color_light_surface": "#6F798B / #E2DFD6 / #F1F0E7（彩度19.3%）",
+        "micro_craft_details": "制作目安・余白幅38%・返答6字以内",
+        "why_ai_fails_to_reproduce": "視線の背後にコピーを置いて画面外へ誘導する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-27",
+      "title": "赤い螺旋と金属の縁取り",
+      "url": "https://www.youtube.com/watch?v=cFhiaRoBCZE",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "a0bc7928d3b102c1",
+      "extracted_recipe_ids": [
+        "DT-PRO-188"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "cFhiaRoBCZE",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 62.1,
+        "luma_contrast_stddev": 57.2,
+        "mean_saturation_pct": 41.6,
+        "dominant_hex_top3": [
+          "#330B0D",
+          "#6B2E2F",
+          "#998673"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:08",
+        "scene_frame_sha256_16": "a0bc7928d3b102c1",
+        "scene_frame_luma_0_255": 62.1,
+        "scene_frame_contrast_stddev": 57.2,
+        "scene_frame_saturation_pct": 41.6,
+        "scene_frame_dominant_hex_top3": [
+          "#330B0D",
+          "#6B2E2F",
+          "#998673"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -17.2,
+        "audio_crest_db": 21.64
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "赤い螺旋と金属の縁取り",
+        "typography_architecture": "応用案・空を挟んだ上下反転街区",
+        "grid_and_tension": "shot #1 @ 5.17s｜上辺から建物を下げ、下辺の街との間に不規則な空を残す。空の一番広い箇所に題を置く",
+        "color_light_surface": "#330B0D / #6B2E2F / #998673（彩度41.6%）",
+        "micro_craft_details": "制作目安・負形の最小幅24%",
+        "why_ai_fails_to_reproduce": "反転した景色の中に文字まで逆さに入れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-28",
+      "title": "逆さの靴と雲をつなぐ水面",
+      "url": "https://www.youtube.com/watch?v=NulD2h1_3-E",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "web_lp",
+      "png_sha256_16": "3e8e5808e0f054a3",
+      "extracted_recipe_ids": [
+        "DT-PRO-197"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "NulD2h1_3-E",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 113.8,
+        "luma_contrast_stddev": 58.8,
+        "mean_saturation_pct": 36.4,
+        "dominant_hex_top3": [
+          "#394253",
+          "#8A858E",
+          "#D2B5AB"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "00:22-00:26",
+        "scene_frame_sha256_16": "3e8e5808e0f054a3",
+        "scene_frame_luma_0_255": 113.8,
+        "scene_frame_contrast_stddev": 58.8,
+        "scene_frame_saturation_pct": 36.4,
+        "scene_frame_dominant_hex_top3": [
+          "#394253",
+          "#8A858E",
+          "#D2B5AB"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -15.4,
+        "audio_crest_db": 16.48
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "逆さの靴と雲をつなぐ水面",
+        "typography_architecture": "応用案・反射を余白に変える写真裁ち",
+        "grid_and_tension": "shot #7 @ 22.5s｜水辺の垂直線を左右に残し、揺らぎの少ない水面を短い見出し用に空ける",
+        "color_light_surface": "#394253 / #8A858E / #D2B5AB（彩度36.4%）",
+        "micro_craft_details": "制作目安・左右の幹を各15%以内",
+        "why_ai_fails_to_reproduce": "枝の密集と見出しが重なり文字の輪郭がほどける"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-29",
+      "title": "青い逆光が分ける演奏者の輪郭",
+      "url": "https://www.youtube.com/watch?v=QE9KoUaJFy8",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "9909d412077c1325",
+      "extracted_recipe_ids": [
+        "DT-PRO-198"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "QE9KoUaJFy8",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 39.3,
+        "luma_contrast_stddev": 38.4,
+        "mean_saturation_pct": 85.6,
+        "dominant_hex_top3": [
+          "#04093B",
+          "#141D6F",
+          "#255DD1"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "00:28-00:33",
+        "scene_frame_sha256_16": "9909d412077c1325",
+        "scene_frame_luma_0_255": 39.3,
+        "scene_frame_contrast_stddev": 38.4,
+        "scene_frame_saturation_pct": 85.6,
+        "scene_frame_dominant_hex_top3": [
+          "#04093B",
+          "#141D6F",
+          "#255DD1"
+        ],
+        "audio_measured_bpm": 95.7,
+        "audio_integrated_lufs": -8.7,
+        "audio_crest_db": 13.11
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "青い逆光が分ける演奏者の輪郭",
+        "typography_architecture": "応用案・白い輪郭で分ける赤い背景",
+        "grid_and_tension": "shot #7 @ 31.0s｜赤い背景と暗い顔の間に細い明部を挟み、目元に最も強い明暗差を残す",
+        "color_light_surface": "#04093B / #141D6F / #255DD1（彩度85.6%）",
+        "micro_craft_details": "制作目安・明部は輪郭長の35%",
+        "why_ai_fails_to_reproduce": "全身を白く縁取り表情より外周が勝つ"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B9-30",
+      "title": "食卓を囲む人形と透ける魂",
+      "url": "https://www.youtube.com/watch?v=XyWNofguUnA",
+      "source_gallery": "Batch 9 / YouTube",
+      "domain_category": "ui_product",
+      "png_sha256_16": "8040017dff2354c5",
+      "extracted_recipe_ids": [
+        "DT-PRO-195"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "XyWNofguUnA",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 109.2,
+        "luma_contrast_stddev": 41.3,
+        "mean_saturation_pct": 36.6,
+        "dominant_hex_top3": [
+          "#867562",
+          "#5C4837",
+          "#B09F85"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "01:00-01:14",
+        "scene_frame_sha256_16": "8040017dff2354c5",
+        "scene_frame_luma_0_255": 109.2,
+        "scene_frame_contrast_stddev": 41.3,
+        "scene_frame_saturation_pct": 36.6,
+        "scene_frame_dominant_hex_top3": [
+          "#867562",
+          "#5C4837",
+          "#B09F85"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -14.0,
+        "audio_crest_db": 16.17
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "食卓を囲む人形と透ける魂",
+        "typography_architecture": "応用案・同一縮尺の選択棚",
+        "grid_and_tension": "shot #5 @ 69.0s｜機器を正投影で並べ、長辺の比率と共通の中心線で違いを比較できるようにする",
+        "color_light_surface": "#867562 / #5C4837 / #B09F85（彩度36.6%）",
+        "micro_craft_details": "制作目安・列間24px・縮尺固定",
+        "why_ai_fails_to_reproduce": "異なる大きさの製品を全て同じ枠いっぱいに拡大する"
       }
     }
   ],
