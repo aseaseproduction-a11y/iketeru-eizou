@@ -1,16 +1,264 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-25T08:58:21+09:00",
+  "updated_at": "2026-12-25T09:47:48+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 5,
-  "matched_canonical_ap_count": 5,
+  "total_promoted_ng_cases": 7,
+  "matched_canonical_ap_count": 7,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-25",
+      "video_id": "CY9Zy4ov6-Y",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "@DEOTOONS en 3D ?  #blender #blendergameengine #animation",
+      "url": "https://www.youtube.com/watch?v=CY9Zy4ov6-Y",
+      "ai_rating": "C+",
+      "ai_score": 58,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-059",
+          "ap_name": "【素人NG】白背景・黒背景の両方で確認していない透過アイコン/ロゴ",
+          "severity": "medium",
+          "match_score": 9.0,
+          "matched_terms": [
+            "白背景",
+            "確認",
+            "透過",
+            "視認性"
+          ]
+        },
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 6.0,
+          "matched_terms": [
+            "グラデーション",
+            "放射状",
+            "グラフ"
+          ]
+        },
+        {
+          "ap_id": "NG-062",
+          "ap_name": "4色ミニマルイラストへの不要グラデーション混入",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "不要",
+            "グラデーション",
+            "混入"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、実写の生活感ある素の環境、縦長に無造作にトリミングされたBlender作業画面、00:28-00:29と00:33-00:34に残存する別ウィンドウの瞬間フラッシュ、手のモデリング省略、フランス語字幕の複数誤記、ライティングや背景美術を施さないグレー背景のTポーズお披露目、統一感のないカラー設計、終盤ミームカットの急激な音圧上昇など、映像作品としての画作り・編集精度・仕上げ品質には個人投稿の未整理な課題が多く残るため、厳格基準に基づき個人投稿・画作りや編集に難ありの水準として採点した。 / 参考になるポイントは、冒頭2秒以内で「何をしたか（2Dキャラを3D化した）」を人物の言葉と集中線オーバーレイで即提示し、さらに「なぜこのバージョンを選んだか」という選定理由を00:04-00:15に置いて作業映像への興味を繋ぐShorts向け構成法である。一方、現場での明確な改善点・注意点は以下の通りである。第一に、00:28-00:29や00:33-00:34に見られる画面録画中の別ウィンドウ瞬間映り込みは、視聴者に手抜きや粗雑な印象を与えるため書き出し前にフレーム単位で削除すべきである。",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "マイク越しに話す実写バストショットから、00:00.5付近で放射状集中線とともにDeotoonsの2Dキャラ全身イラストが画面中央に出現する"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "3Dのベッドに横たわる別キャラクター（Choss）の映像から、上下ぼかし背景付きの2Dキャラアップへ切り替わる"
+        },
+        {
+          "timestamp": "00:05",
+          "visualEvent": "DeotoonsのYouTube動画一覧画面をスクロール後、9年前投稿を示す表記を赤丸で囲んでズーム拡大する"
+        },
+        {
+          "timestamp": "00:13",
+          "visualEvent": "肩をすくめる2Dキャラの上に「pourquoi je me suis reveillé aveugle」のサムネイルカードが重なって表示される"
+        },
+        {
+          "timestamp": "00:25",
+          "visualEvent": "Blenderのウェイトペイント画面（青〜赤のヒートマップとボーン表示）が早回しで映り、00:28および00:33付近で別ウィンドウが一瞬映り込む"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:アニメーション",
+        "kw:作画",
+        "kw:2Dアニメ",
+        "kw:キャラクターデザイン"
+      ],
+      "measured_metrics": {
+        "duration_sec": 40.73,
+        "cut_count": 44,
+        "avg_cut_sec": 0.93,
+        "mean_volume_db": -20.9,
+        "max_volume_db": -2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-25",
+      "video_id": "mEdMEhP2WWg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Tell wishes you a very happy holidays #blender #animation",
+      "url": "https://www.youtube.com/watch?v=mEdMEhP2WWg",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-048",
+          "ap_name": "【AIイラスト臭】全員同じカメラ距離・正面バストアップの単調連作",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "正面",
+            "バストアップ"
+          ]
+        },
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 5.3,
+          "matched_terms": [
+            "グロー",
+            "グラフ",
+            "半透明"
+          ]
+        },
+        {
+          "ap_id": "NG-039",
+          "ap_name": "【素人NG】主役が画面外を向いて視線が逃げる（リードスペース逆配置）",
+          "severity": "medium",
+          "match_score": 5.3,
+          "matched_terms": [
+            "画面外",
+            "視線",
+            "視聴者"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、全編固定カメラで構図変化がなく、中盤リロード動作（00:26-00:31）の肝心な手元がフレーム下端外へ見切れている点、上下のグレー帯および画面中央下部の大きな透かし文字が被写体に常時被って画の完成度を下げている点、企画と音響が既存音源の流用に留まっている点から、商用プロ水準（73点以上）には届かない評価とした。 / 参考になるポイントは、既存音声に3Dキャラクターの身体演技を当て込む際、単なるリップシンクや単純反復にせず、中盤に「片手演奏しながら別作業（リロード）をする」という物理的ストーリー動作を織り込んだ点と、最後の2秒間をあえて無音にして視線を顔（サングラス外し＋ウィンク）へ誘導した緩急の設計である。実制作への応用・改善点としては以下の3点が挙げられる。第一に、00:26-00:31のリロードのように画面下端で動作が切れる場合は、構図を最初から少し引くか、リロード時のみカメラをわずかにパンダウン・ズームアウトさせるとアク",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "上下半透明帯と透かし入り1:1バストアップ固定構図で、Tell輝が左手でトランペットのバルブを押さえ、1発目の銃声に合わせて右手の拳銃スライドが後退し薬莢が右上へ排出される"
+        },
+        {
+          "timestamp": "00:06",
+          "visualEvent": "銃口からオレンジ色のマズルフラッシュが大きく発光し、サングラスの縁や髪・手袋に照り返し光が乗ると同時に銃身が上へ跳ね上がる"
+        },
+        {
+          "timestamp": "00:16",
+          "visualEvent": "00:15と00:16の2フレーム帯で連続マズルフラッシュとリコイル反動が高速に同期し、左手のトランペット運指も途切れず継続する"
+        },
+        {
+          "timestamp": "00:28",
+          "visualEvent": "右腕を画面右下へ引いて腰元で拳銃のリロード動作を行う（上体が右へ傾く一方、手元の大半は画面下端外に見切れる）"
+        },
+        {
+          "timestamp": "00:32",
+          "visualEvent": "リロードを終えた右腕を再び前方へ構え直し、一瞬の静寂の間に合わせて次の連続射撃の体勢を整える"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:アニメーション",
+        "kw:キャラクターデザイン"
+      ],
+      "measured_metrics": {
+        "duration_sec": 40.63,
+        "cut_count": 1,
+        "avg_cut_sec": 40.63,
+        "mean_volume_db": -23.4,
+        "max_volume_db": -9.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-24",
       "video_id": "D0ZD7g5sU0Q",
@@ -243,8 +491,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:水彩"
       ],
       "measured_metrics": {
@@ -367,9 +615,9 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
+        "expression:アニメーション",
         "expression:イラスト",
         "expression:実写+アニメーション",
-        "expression:アニメーション",
         "kw:線画",
         "kw:2Dアニメ"
       ],
@@ -485,8 +733,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:背景美術",
         "kw:キャラクターデザイン"
       ],

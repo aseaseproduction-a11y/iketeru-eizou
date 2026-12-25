@@ -1,16 +1,136 @@
 {
   "schema_version": "daily_music_antipatterns_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-25T08:58:21+09:00",
+  "updated_at": "2026-12-25T09:47:48+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 4,
-  "matched_canonical_ap_count": 4,
+  "total_promoted_ng_cases": 5,
+  "matched_canonical_ap_count": 5,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-25",
+      "video_id": "mEdMEhP2WWg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Tell wishes you a very happy holidays #blender #animation",
+      "url": "https://www.youtube.com/watch?v=mEdMEhP2WWg",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "パート"
+          ]
+        },
+        {
+          "ap_id": "AP-034",
+          "ap_name": "パッド常時ベタ鳴りによる無音コントラスト消滅",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "常時",
+            "無音"
+          ]
+        },
+        {
+          "ap_id": "AP-045",
+          "ap_name": "コード進行の無計画なルート跳躍（ベースライン破綻）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "進行",
+            "破綻"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、全編固定カメラで構図変化がなく、中盤リロード動作（00:26-00:31）の肝心な手元がフレーム下端外へ見切れている点、上下のグレー帯および画面中央下部の大きな透かし文字が被写体に常時被って画の完成度を下げている点、企画と音響が既存音源の流用に留まっている点から、商用プロ水準（73点以上）には届かない評価とした。 / 参考になるポイントは、既存音声に3Dキャラクターの身体演技を当て込む際、単なるリップシンクや単純反復にせず、中盤に「片手演奏しながら別作業（リロード）をする」という物理的ストーリー動作を織り込んだ点と、最後の2秒間をあえて無音にして視線を顔（サングラス外し＋ウィンク）へ誘導した緩急の設計である。実制作への応用・改善点としては以下の3点が挙げられる。第一に、00:26-00:31のリロードのように画面下端で動作が切れる場合は、構図を最初から少し引くか、リロード時のみカメラをわずかにパンダウン・ズームアウトさせるとアク",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "上下半透明帯と透かし入り1:1バストアップ固定構図で、Tell輝が左手でトランペットのバルブを押さえ、1発目の銃声に合わせて右手の拳銃スライドが後退し薬莢が右上へ排出される"
+        },
+        {
+          "timestamp": "00:06",
+          "visualEvent": "銃口からオレンジ色のマズルフラッシュが大きく発光し、サングラスの縁や髪・手袋に照り返し光が乗ると同時に銃身が上へ跳ね上がる"
+        },
+        {
+          "timestamp": "00:16",
+          "visualEvent": "00:15と00:16の2フレーム帯で連続マズルフラッシュとリコイル反動が高速に同期し、左手のトランペット運指も途切れず継続する"
+        },
+        {
+          "timestamp": "00:28",
+          "visualEvent": "右腕を画面右下へ引いて腰元で拳銃のリロード動作を行う（上体が右へ傾く一方、手元の大半は画面下端外に見切れる）"
+        },
+        {
+          "timestamp": "00:32",
+          "visualEvent": "リロードを終えた右腕を再び前方へ構え直し、一瞬の静寂の間に合わせて次の連続射撃の体勢を整える"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ブレイク",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 40.63,
+        "cut_count": 1,
+        "avg_cut_sec": 40.63,
+        "mean_volume_db": -23.4,
+        "max_volume_db": -9.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
     {
       "date": "2026-12-24",
       "video_id": "09pxn-0cuIE",

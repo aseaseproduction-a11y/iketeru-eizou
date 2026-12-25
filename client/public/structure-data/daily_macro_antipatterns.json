@@ -1,16 +1,390 @@
 {
   "schema_version": "daily_macro_antipatterns_v1",
   "atlas_domain": "macro",
-  "updated_at": "2026-12-25T08:58:21+09:00",
+  "updated_at": "2026-12-25T09:47:48+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 8,
-  "matched_canonical_ap_count": 8,
+  "total_promoted_ng_cases": 11,
+  "matched_canonical_ap_count": 11,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-25",
+      "video_id": "LStHZctXvpw",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "INMU KINGを観た中国人が何を考えているかについてお話します。",
+      "url": "https://www.youtube.com/watch?v=LStHZctXvpw",
+      "ai_rating": "D",
+      "ai_score": 28,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "ST-AP-012",
+          "ap_name": "世界観崩壊トーン断絶＆末尾静止停滞（未設計アウトロ）",
+          "severity": "P1",
+          "match_score": 9.1,
+          "matched_terms": [
+            "アウトロ",
+            "世界観",
+            "トーク",
+            "エンドカード",
+            "ピーク"
+          ]
+        },
+        {
+          "ap_id": "ST-AP-014",
+          "ap_name": "顔出し語りっぱなし（Bロール欠如）＆無音Bロール断絶",
+          "severity": "P0",
+          "match_score": 9.1,
+          "matched_terms": [
+            "ロール",
+            "無音",
+            "バストアップ",
+            "視聴維持率",
+            "audio"
+          ]
+        },
+        {
+          "ap_id": "ST-AP-004",
+          "ap_name": "冒頭3秒の前提説明・前置き放置（フック不在）",
+          "severity": "P1",
+          "match_score": 6.1,
+          "matched_terms": [
+            "冒頭",
+            "フェードイン",
+            "時系列",
+            "視覚的"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 5,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "個人チャンネルにおける時事・カルチャー雑談の一人語り動画であり、映像演出・撮影設計・編集・音響仕上げの観点から厳格に評価すると、白壁を背にした固定カメラの完全ワンカット長回し（00:01-11:26）に最小限のアウトロ（11:27-11:34）を繋いだ撮って出しに近い構成である。本編中に構図変化・ライティング設計・カラー調整・テロップ・図解・Bロール・カット整理がなく、10:11の話題確認の間や鼻すすり・咳払い（00:21等）も未処理のまま残されている。さらに唯一の編集カット点である11:27のエンドカードは「お願いします！」の緑字テキストが左右画面端へ大きく見切れており、フィニッシュの検品も不十分である。360p・12fps・モノ / 本動画は「情報や見解をノーカットの肉声で素早く発信する」個人トーク形式の典型例であり、商用映像や視聴維持を重視する解説動画として設計・改善する場合は以下の4点が明確な改善ポイントとなる。 1. 固定画角のフレーミング適正化: カメラ高さを目線レベルまで上げ、頭上余白（ヘッドルーム）を削減するとともに、壁面から1〜1.5m離れて撮影することで壁の影落ちと",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "白い壁を背に黒縁メガネ・ベージュシャツ・青ネックストラップ姿の話者が正面バストアップ（ややローアングル気味の固定画角）で語り始める。"
+        },
+        {
+          "timestamp": "00:25",
+          "visualEvent": "話者が両手を前に出してジェスチャーをしながら正面カメラへ向かって語り続ける固定ショット。"
+        },
+        {
+          "timestamp": "07:52",
+          "visualEvent": "話者が左手で軽く鼻・口元に触れつつ前を向き直す動き。背後の白壁と固定構図は変化なし。"
+        },
+        {
+          "timestamp": "10:11",
+          "visualEvent": "話者が話題を確認するため右斜め下へ視線を外し、続いて10:16頃に左手で後頭部を掻く仕草を挟む（無編集でそのまま収録）。"
+        },
+        {
+          "timestamp": "11:27",
+          "visualEvent": "実測scdetカット点で話者映像から白背景に緑色太字ゴシックで「お願いします！」と書かれた静止画へ切り替わるが、文字の左右端が画面枠外へ見切れている。"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 693.67,
+        "cut_count": 2,
+        "avg_cut_sec": 346.84,
+        "mean_volume_db": -27,
+        "max_volume_db": -1.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-25",
+      "video_id": "CY9Zy4ov6-Y",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "@DEOTOONS en 3D ?  #blender #blendergameengine #animation",
+      "url": "https://www.youtube.com/watch?v=CY9Zy4ov6-Y",
+      "ai_rating": "C+",
+      "ai_score": 58,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "HK-AP-003",
+          "ap_name": "共有したくなる一言（引用RTフック）不在",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "共有",
+            "引用",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "HK-AP-009",
+          "ap_name": "ターゲット層・インサイト不在（『全員向け＝誰にも刺さらない』）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ターゲット",
+            "タイムライン",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "ST-AP-018",
+          "ap_name": "【AIっぽさ】全編スローモーション＆無目的ドローン浮遊カメラ",
+          "severity": "P0",
+          "match_score": 5.4,
+          "matched_terms": [
+            "全編",
+            "フィックス",
+            "ハードカット",
+            "意図的"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、実写の生活感ある素の環境、縦長に無造作にトリミングされたBlender作業画面、00:28-00:29と00:33-00:34に残存する別ウィンドウの瞬間フラッシュ、手のモデリング省略、フランス語字幕の複数誤記、ライティングや背景美術を施さないグレー背景のTポーズお披露目、統一感のないカラー設計、終盤ミームカットの急激な音圧上昇など、映像作品としての画作り・編集精度・仕上げ品質には個人投稿の未整理な課題が多く残るため、厳格基準に基づき個人投稿・画作りや編集に難ありの水準として採点した。 / 参考になるポイントは、冒頭2秒以内で「何をしたか（2Dキャラを3D化した）」を人物の言葉と集中線オーバーレイで即提示し、さらに「なぜこのバージョンを選んだか」という選定理由を00:04-00:15に置いて作業映像への興味を繋ぐShorts向け構成法である。一方、現場での明確な改善点・注意点は以下の通りである。第一に、00:28-00:29や00:33-00:34に見られる画面録画中の別ウィンドウ瞬間映り込みは、視聴者に手抜きや粗雑な印象を与えるため書き出し前にフレーム単位で削除すべきである。",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "マイク越しに話す実写バストショットから、00:00.5付近で放射状集中線とともにDeotoonsの2Dキャラ全身イラストが画面中央に出現する"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "3Dのベッドに横たわる別キャラクター（Choss）の映像から、上下ぼかし背景付きの2Dキャラアップへ切り替わる"
+        },
+        {
+          "timestamp": "00:05",
+          "visualEvent": "DeotoonsのYouTube動画一覧画面をスクロール後、9年前投稿を示す表記を赤丸で囲んでズーム拡大する"
+        },
+        {
+          "timestamp": "00:13",
+          "visualEvent": "肩をすくめる2Dキャラの上に「pourquoi je me suis reveillé aveugle」のサムネイルカードが重なって表示される"
+        },
+        {
+          "timestamp": "00:25",
+          "visualEvent": "Blenderのウェイトペイント画面（青〜赤のヒートマップとボーン表示）が早回しで映り、00:28および00:33付近で別ウィンドウが一瞬映り込む"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 40.73,
+        "cut_count": 44,
+        "avg_cut_sec": 0.93,
+        "mean_volume_db": -20.9,
+        "max_volume_db": -2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-25",
+      "video_id": "mEdMEhP2WWg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Tell wishes you a very happy holidays #blender #animation",
+      "url": "https://www.youtube.com/watch?v=mEdMEhP2WWg",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "HK-AP-009",
+          "ap_name": "ターゲット層・インサイト不在（『全員向け＝誰にも刺さらない』）",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ターゲット",
+            "タイムライン",
+            "ユーザー",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "ST-AP-014",
+          "ap_name": "顔出し語りっぱなし（Bロール欠如）＆無音Bロール断絶",
+          "severity": "P0",
+          "match_score": 6.1,
+          "matched_terms": [
+            "無音",
+            "バストアップ",
+            "説得力",
+            "audio"
+          ]
+        },
+        {
+          "ap_id": "ST-AP-003",
+          "ap_name": "無音・フォーリーSE不在による運動エネルギー喪失",
+          "severity": "P0",
+          "match_score": 5.3,
+          "matched_terms": [
+            "無音",
+            "DCG",
+            "説得力"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、全編固定カメラで構図変化がなく、中盤リロード動作（00:26-00:31）の肝心な手元がフレーム下端外へ見切れている点、上下のグレー帯および画面中央下部の大きな透かし文字が被写体に常時被って画の完成度を下げている点、企画と音響が既存音源の流用に留まっている点から、商用プロ水準（73点以上）には届かない評価とした。 / 参考になるポイントは、既存音声に3Dキャラクターの身体演技を当て込む際、単なるリップシンクや単純反復にせず、中盤に「片手演奏しながら別作業（リロード）をする」という物理的ストーリー動作を織り込んだ点と、最後の2秒間をあえて無音にして視線を顔（サングラス外し＋ウィンク）へ誘導した緩急の設計である。実制作への応用・改善点としては以下の3点が挙げられる。第一に、00:26-00:31のリロードのように画面下端で動作が切れる場合は、構図を最初から少し引くか、リロード時のみカメラをわずかにパンダウン・ズームアウトさせるとアク",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "上下半透明帯と透かし入り1:1バストアップ固定構図で、Tell輝が左手でトランペットのバルブを押さえ、1発目の銃声に合わせて右手の拳銃スライドが後退し薬莢が右上へ排出される"
+        },
+        {
+          "timestamp": "00:06",
+          "visualEvent": "銃口からオレンジ色のマズルフラッシュが大きく発光し、サングラスの縁や髪・手袋に照り返し光が乗ると同時に銃身が上へ跳ね上がる"
+        },
+        {
+          "timestamp": "00:16",
+          "visualEvent": "00:15と00:16の2フレーム帯で連続マズルフラッシュとリコイル反動が高速に同期し、左手のトランペット運指も途切れず継続する"
+        },
+        {
+          "timestamp": "00:28",
+          "visualEvent": "右腕を画面右下へ引いて腰元で拳銃のリロード動作を行う（上体が右へ傾く一方、手元の大半は画面下端外に見切れる）"
+        },
+        {
+          "timestamp": "00:32",
+          "visualEvent": "リロードを終えた右腕を再び前方へ構え直し、一瞬の静寂の間に合わせて次の連続射撃の体勢を整える"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 40.63,
+        "cut_count": 1,
+        "avg_cut_sec": 40.63,
+        "mean_volume_db": -23.4,
+        "max_volume_db": -9.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-24",
       "video_id": "D0ZD7g5sU0Q",

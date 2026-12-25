@@ -1,16 +1,141 @@
 {
   "schema_version": "daily_design_antipatterns_v1",
   "atlas_domain": "design",
-  "updated_at": "2026-12-25T08:58:21+09:00",
+  "updated_at": "2026-12-25T09:47:48+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 8,
-  "matched_canonical_ap_count": 8,
+  "total_promoted_ng_cases": 9,
+  "matched_canonical_ap_count": 9,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-25",
+      "video_id": "LStHZctXvpw",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "INMU KINGを観た中国人が何を考えているかについてお話します。",
+      "url": "https://www.youtube.com/watch?v=LStHZctXvpw",
+      "ai_rating": "D",
+      "ai_score": 28,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-040",
+          "ap_name": "『白背景＋薄いグレー写真＋控えめ見出し』の熱量ゼロ採用ページ病",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "白背景",
+            "グレー",
+            "見出",
+            "カルチャー"
+          ]
+        },
+        {
+          "ap_id": "DAP-022",
+          "ap_name": "『見た目だけ整えて実装・校正・中間幅・画像軽量化を落とす』片手落ち仕上げ",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "実装",
+            "仕上"
+          ]
+        },
+        {
+          "ap_id": "DAP-185",
+          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "フラット",
+            "素材",
+            "説明"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 5,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 5,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "個人チャンネルにおける時事・カルチャー雑談の一人語り動画であり、映像演出・撮影設計・編集・音響仕上げの観点から厳格に評価すると、白壁を背にした固定カメラの完全ワンカット長回し（00:01-11:26）に最小限のアウトロ（11:27-11:34）を繋いだ撮って出しに近い構成である。本編中に構図変化・ライティング設計・カラー調整・テロップ・図解・Bロール・カット整理がなく、10:11の話題確認の間や鼻すすり・咳払い（00:21等）も未処理のまま残されている。さらに唯一の編集カット点である11:27のエンドカードは「お願いします！」の緑字テキストが左右画面端へ大きく見切れており、フィニッシュの検品も不十分である。360p・12fps・モノ / 本動画は「情報や見解をノーカットの肉声で素早く発信する」個人トーク形式の典型例であり、商用映像や視聴維持を重視する解説動画として設計・改善する場合は以下の4点が明確な改善ポイントとなる。 1. 固定画角のフレーミング適正化: カメラ高さを目線レベルまで上げ、頭上余白（ヘッドルーム）を削減するとともに、壁面から1〜1.5m離れて撮影することで壁の影落ちと",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "白い壁を背に黒縁メガネ・ベージュシャツ・青ネックストラップ姿の話者が正面バストアップ（ややローアングル気味の固定画角）で語り始める。"
+        },
+        {
+          "timestamp": "00:25",
+          "visualEvent": "話者が両手を前に出してジェスチャーをしながら正面カメラへ向かって語り続ける固定ショット。"
+        },
+        {
+          "timestamp": "07:52",
+          "visualEvent": "話者が左手で軽く鼻・口元に触れつつ前を向き直す動き。背後の白壁と固定構図は変化なし。"
+        },
+        {
+          "timestamp": "10:11",
+          "visualEvent": "話者が話題を確認するため右斜め下へ視線を外し、続いて10:16頃に左手で後頭部を掻く仕草を挟む（無編集でそのまま収録）。"
+        },
+        {
+          "timestamp": "11:27",
+          "visualEvent": "実測scdetカット点で話者映像から白背景に緑色太字ゴシックで「お願いします！」と書かれた静止画へ切り替わるが、文字の左右端が画面枠外へ見切れている。"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:モーショングラフィックス",
+        "kw:エンドカード"
+      ],
+      "measured_metrics": {
+        "duration_sec": 693.67,
+        "cut_count": 2,
+        "avg_cut_sec": 346.84,
+        "mean_volume_db": -27,
+        "max_volume_db": -1.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-24",
       "video_id": "D0ZD7g5sU0Q",
