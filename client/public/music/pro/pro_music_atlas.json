@@ -8106,7 +8106,16 @@
       "severity": "P0",
       "title": "ブレイク無音ポケット崩壊＆引き算欠如",
       "symptom": "ブレイク区間でも全パートが鳴り続け、ドロップの爆発落差が消える。",
-      "fix": "ブレイク2小節でキック・サブを抜きRMSを-4〜-6dB下げ、直前拍は-48dBFS極薄アンビエンス＋吸い込みFXで繋ぐ。"
+      "fix": "ブレイク2小節でキック・サブを抜きRMSを-4〜-6dB下げ、直前拍は-48dBFS極薄アンビエンス＋吸い込みFXで繋ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-001",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-002",
@@ -8114,7 +8123,16 @@
       "severity": "P0",
       "title": "無機能半音クラッシュ旋律",
       "symptom": "コード構成音と無関係な半音衝突が主旋律に混ざり、不快な外れ音になる。",
-      "fix": "緊張感は背後のコードテンション（m11/maj9/#11）に任せ、主旋律は歌える音階で芯を作る。"
+      "fix": "緊張感は背後のコードテンション（m11/maj9/#11）に任せ、主旋律は歌える音階で芯を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-002",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-003",
@@ -8122,7 +8140,16 @@
       "severity": "P0",
       "title": "複数音コードへの強歪み・ビットクラッシュ",
       "symptom": "和音にディストーションを掛けて相互変調歪み（ブザー濁り）が発生する。",
-      "fix": "歪みは単音ベース・単音リード限定にし、コードはクリーンなオープンボイシングで鳴らす。"
+      "fix": "歪みは単音ベース・単音リード限定にし、コードはクリーンなオープンボイシングで鳴らす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-003",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-004",
@@ -8130,7 +8157,16 @@
       "severity": "P0",
       "title": "シンセInit素波形の壁化",
       "symptom": "フィルター全開のデフォルトノコギリ波が連続発音し、安っぽい壁になる。",
-      "fix": "検証済みプリセットとDecay 48〜130ms/Sustain 0の減衰設計で無音の隙間を作る。"
+      "fix": "検証済みプリセットとDecay 48〜130ms/Sustain 0の減衰設計で無音の隙間を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-004",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-005",
@@ -8138,7 +8174,16 @@
       "severity": "P0",
       "title": "リード稼働率詰め込み＆高音玩具化",
       "symptom": "休符ゼロで高音域（F5以上）を連打し、聴き疲れとチープさが出る。",
-      "fix": "リード稼働率35〜40%以下・休符60%以上・基本最高音E5上限を守る。"
+      "fix": "リード稼働率35〜40%以下・休符60%以上・基本最高音E5上限を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-005",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-006",
@@ -8146,7 +8191,16 @@
       "severity": "P0",
       "title": "全員会議（常時フル鳴り）アレンジ",
       "symptom": "ドロップ頭1拍目から全楽器が同時に鳴り、キックの衝撃とグルーヴが埋もれる。",
-      "fix": "1拍目はキック＋サブ＋インパクトのみとし、上物は16分裏拍からホケット進入させる。"
+      "fix": "1拍目はキック＋サブ＋インパクトのみとし、上物は16分裏拍からホケット進入させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-006",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-007",
@@ -8154,7 +8208,16 @@
       "severity": "P1",
       "title": "ビルドのパルス停止＆ドロップ後半失速",
       "symptom": "サビ直前で刻みが止まり、またはドロップ後半で不用意にハーフタイム失速する。",
-      "fix": "HPF上昇（80→450Hz）と16分刻み密度で推進力を保ち、後半はカウンター要素を加えて加速する。"
+      "fix": "HPF上昇（80→450Hz）と16分刻み密度で推進力を保ち、後半はカウンター要素を加えて加速する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-007",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-008",
@@ -8162,7 +8225,16 @@
       "severity": "P0",
       "title": "アウトロ0.0ギロチン切断＆純合成ノイズFoley",
       "symptom": "最終音が0msでブツ切りになり、効果音も安っぽいホワイトノイズ合成になる。",
-      "fix": "最終発音後1.8〜2.5秒の自然Ring-out（末尾-55dBFS以下）と実録Foley WAVを使う。"
+      "fix": "最終発音後1.8〜2.5秒の自然Ring-out（末尾-55dBFS以下）と実録Foley WAVを使う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-008",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-009",
@@ -8170,7 +8242,16 @@
       "severity": "P0",
       "title": "数値＆音量カーブだけ満点・楽曲30点の罠",
       "symptom": "LUFSや相関だけ整えてもメロディ・和声・音色・展開がスカスカのまま提出される。",
-      "fix": "5軸100点ルーブリック（合計80点以上・全軸14点以上）で実聴評価を通す。"
+      "fix": "5軸100点ルーブリック（合計80点以上・全軸14点以上）で実聴評価を通す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-009",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-010",
@@ -8178,7 +8259,16 @@
       "severity": "P0",
       "title": "素朴なサイン波・三角波メインのチープ音源構成",
       "symptom": "主要パートの大半を単一オシレーターの数式音色で済ませ、市販曲比で極端に薄い。",
-      "fix": "アコースティック楽器・マルチサンプル・検証済みシンセ・アナログ空間の多層ハイブリッドを組む。"
+      "fix": "アコースティック楽器・マルチサンプル・検証済みシンセ・アナログ空間の多層ハイブリッドを組む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-010",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-011",
@@ -8186,7 +8276,16 @@
       "severity": "P0",
       "title": "読み上げ系ボット歌唱採用＆LLM数値手打ち作曲",
       "symptom": "無表情な棒読み歌唱やPython配列のゼロから手打ちで素人MIDI感が出る。",
-      "fix": "ラフ種選定＋MIDI骨格抽出＋100%ローカル高品質音源での編集可能再構築を徹底する。"
+      "fix": "ラフ種選定＋MIDI骨格抽出＋100%ローカル高品質音源での編集可能再構築を徹底する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-011",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-012",
@@ -8194,7 +8293,16 @@
       "severity": "P0",
       "title": "ツギハギ採譜によるビート崩壊・不協和音",
       "symptom": "別ソースから抜き出したリード・ベース・ドラムが拍と和声で噛み合わない。",
-      "fix": "単一グリッド・単一和声表から全パートを揃え、5秒以上のキック不在と低域半音衝突を0件にする。"
+      "fix": "単一グリッド・単一和声表から全パートを揃え、5秒以上のキック不在と低域半音衝突を0件にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-012",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-013",
@@ -8202,7 +8310,16 @@
       "severity": "P0",
       "title": "伴奏高域張り付き・サブロー肥大・デジタル無音・コムフィルタ",
       "symptom": "伴奏がE5以上に張り付き、サブローが中域を飲み込み、Matchering並列ブレンドで位相が崩れる。",
-      "fix": "伴奏平均MIDI 54〜66・Sub-Mid <= +3.0dB・-48dBFS空間維持・単一最小位相EQを厳守する。"
+      "fix": "伴奏平均MIDI 54〜66・Sub-Mid <= +3.0dB・-48dBFS空間維持・単一最小位相EQを厳守する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-013",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-014",
@@ -8210,7 +8327,16 @@
       "severity": "P0",
       "title": "ベロシティ固定100・グリッド100%棒打ちMIDI",
       "symptom": "全ノートが均一な強さと機械的なジャスト発音で、生命感とグルーヴがゼロになる。",
-      "fix": "強拍/弱拍に±18〜25のベロシティ曲線、裏拍ゴースト-14dB、±4〜12msの人間揺らぎを入れる。"
+      "fix": "強拍/弱拍に±18〜25のベロシティ曲線、裏拍ゴースト-14dB、±4〜12msの人間揺らぎを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-014",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-015",
@@ -8218,7 +8344,16 @@
       "severity": "P0",
       "title": "8周コピペ循環コード（展開ゼロのループ地獄）",
       "symptom": "イントロからアウトロまで同一4小節進行が変化なく回り続け、AI生成BGM臭が漂う。",
-      "fix": "A-B-A'-Cで代理コード・分数ベース・転調を切り替え、4小節ごとに必ず変化点を入れる。"
+      "fix": "A-B-A'-Cで代理コード・分数ベース・転調を切り替え、4小節ごとに必ず変化点を入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-015",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-016",
@@ -8226,7 +8361,16 @@
       "severity": "P0",
       "title": "リードのモールス信号化（均一短音連打）",
       "symptom": "全音符が50ms前後の同じ長さで点滅し、フレーズの抑揚と歌心が消える。",
-      "fix": "短音7割＋保持音（180〜250ms）3割＋スラー/レガート接続で言葉のような呼吸を作る。"
+      "fix": "短音7割＋保持音（180〜250ms）3割＋スラー/レガート接続で言葉のような呼吸を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-016",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-017",
@@ -8234,7 +8378,16 @@
       "severity": "P1",
       "title": "AI定型「IV-V-IIIm-VIm」無装飾ベタ弾き",
       "symptom": "王道進行をルート＋3度＋5度の基本形だけでベタ弾きし、既視感と安っぽさが出る。",
-      "fix": "転回形（滑らかなトップノート連結）、add9/sus4、一瞬のIII7やbIIm7の毒を差し込む。"
+      "fix": "転回形（滑らかなトップノート連結）、add9/sus4、一瞬のIII7やbIIm7の毒を差し込む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-017",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-018",
@@ -8242,7 +8395,16 @@
       "severity": "P1",
       "title": "マシンガン・スネアロール（一定ピッチ・一定音量連打）",
       "symptom": "ビルドアップの連打が同じサンプルの機械連打になり、高揚感ではなく不快感を生む。",
-      "fix": "ラウンドロビン／微ピッチ上昇／HPF→LPF開きスイープ／ベロシティ指数カーブを組み合わせる。"
+      "fix": "ラウンドロビン／微ピッチ上昇／HPF→LPF開きスイープ／ベロシティ指数カーブを組み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-018",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-019",
@@ -8250,7 +8412,16 @@
       "severity": "P1",
       "title": "無意味なランダム・アルペジオ垂れ流し",
       "symptom": "コード構成音を機械的に上下させ続けるだけで、主旋律と干渉し音楽的意図がない。",
-      "fix": "アルペジオは特定セクション限定の帯域ポケットに収め、メロディ休符と噛み合わせる。"
+      "fix": "アルペジオは特定セクション限定の帯域ポケットに収め、メロディ休符と噛み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-019",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-020",
@@ -8258,7 +8429,16 @@
       "severity": "P1",
       "title": "AI生成特有の金属的ハイハット位相シュワシュワ感",
       "symptom": "高域8〜14kHzが拡散ノイズ化し、チリチリしたAI生成臭（金属アーティファクト）が出る。",
-      "fix": "ローカル実録ハイハットワンショットをタイトなエンベロープと適切なディエッサーで鳴らす。"
+      "fix": "ローカル実録ハイハットワンショットをタイトなエンベロープと適切なディエッサーで鳴らす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-020",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-021",
@@ -8266,7 +8446,16 @@
       "severity": "P1",
       "title": "フレーズ境界を無視した機械的クオンタイズ",
       "symptom": "シンコペーションやアウフタクト（弱起）がすべて拍頭に丸められ、跳ね感が死ぬ。",
-      "fix": "16分前ノリ・シャッフル率52〜58%・弱起リードを意図的に設計し、一律クオンタイズしない。"
+      "fix": "16分前ノリ・シャッフル率52〜58%・弱起リードを意図的に設計し、一律クオンタイズしない。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-021",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-022",
@@ -8274,7 +8463,16 @@
       "severity": "P1",
       "title": "エンディングなき突然のフェードアウト逃げ",
       "symptom": "終止形を作れずフェードアウトで誤魔化し、BGMテンプレ感が出る。",
-      "fix": "明示的なトニック終止スタブ・リタルダンド・余韻コード＋1.8〜2.5s自然減衰で着地させる。"
+      "fix": "明示的なトニック終止スタブ・リタルダンド・余韻コード＋1.8〜2.5s自然減衰で着地させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-022",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-023",
@@ -8282,7 +8480,16 @@
       "severity": "P1",
       "title": "セクション境目のトランジション皆無（直結カット）",
       "symptom": "AメロからBメロ、サビへ何の予告もなく切り替わり、継ぎ接ぎに聴こえる。",
-      "fix": "2拍〜1小節のドラムフィル、リバーススウェル、カットアウト、フィルター開閉で橋を架ける。"
+      "fix": "2拍〜1小節のドラムフィル、リバーススウェル、カットアウト、フィルター開閉で橋を架ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-023",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-024",
@@ -8290,7 +8497,16 @@
       "severity": "P1",
       "title": "全帯域均等ピンクノイズ型AIミックス（主役不在）",
       "symptom": "全楽器が同じ距離・同じ音量で鳴り、何を聴けばいいか焦点が定まらない。",
-      "fix": "主役（ボーカル/リード）を最前面中央に据え、伴奏を-3〜-6dBと左右・奥行きで階層化する。"
+      "fix": "主役（ボーカル/リード）を最前面中央に据え、伴奏を-3〜-6dBと左右・奥行きで階層化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-024",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-025",
@@ -8298,7 +8514,16 @@
       "severity": "P1",
       "title": "不自然なピッチ量子化（ロボットケロケロ誤爆）",
       "symptom": "意図しない箇所で過度なハードチューンが掛かり、表現ではなくエラーに聴こえる。",
-      "fix": "自然なアタック遅延（20〜40ms）とビブラート保持、意図的なグリッチ箇所の明確分離を行う。"
+      "fix": "自然なアタック遅延（20〜40ms）とビブラート保持、意図的なグリッチ箇所の明確分離を行う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-025",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-026",
@@ -8306,7 +8531,16 @@
       "severity": "P1",
       "title": "キックHPF過剰カット（100〜160Hz切り）による腰砕け",
       "symptom": "キックの胴鳴り（50〜80Hz）まで削ってしまい、ペチペチした軽い打音になる。",
-      "fix": "キックHPFは30〜35Hzに留め、55〜75Hzの基音と2〜4kHzのアタッククリックを両立させる。"
+      "fix": "キックHPFは30〜35Hzに留め、55〜75Hzの基音と2〜4kHzのアタッククリックを両立させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-026",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-027",
@@ -8314,7 +8548,16 @@
       "severity": "P1",
       "title": "不要低域の放置（全トラックHPF未設定）",
       "symptom": "パッド・ボーカル・リバーブの100Hz以下が積み上がり、ミックス全体がモコモコ曇る。",
-      "fix": "非低音トラックへ100〜150Hzの滑らかなHPFを入れ、低域をキックとベース専用に空ける。"
+      "fix": "非低音トラックへ100〜150Hzの滑らかなHPFを入れ、低域をキックとベース専用に空ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-027",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-028",
@@ -8322,7 +8565,16 @@
       "severity": "P1",
       "title": "過度リミッティングによる海苔波形（Crest < 6dB）",
       "symptom": "音圧稼ぎでトランジェントが全滅し、サビに入っても迫力が増えない。",
-      "fix": "各バスで1〜2dBずつ段階制御し、Chorus Crest >= 8.5dBとトランジェントの抜けを守る。"
+      "fix": "各バスで1〜2dBずつ段階制御し、Chorus Crest >= 8.5dBとトランジェントの抜けを守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-028",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-029",
@@ -8330,7 +8582,16 @@
       "severity": "P1",
       "title": "インターサンプルピーク無視の0.0dBFS天井張り付き",
       "symptom": "WAVでは割れなくてもMP3/AAC変換時にクリップノイズが発生する。",
-      "fix": "4倍オーバーサンプリングTrue Peakリミッターで-1.0 dBTP上限を厳守する。"
+      "fix": "4倍オーバーサンプリングTrue Peakリミッターで-1.0 dBTP上限を厳守する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-029",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-030",
@@ -8338,7 +8599,16 @@
       "severity": "P1",
       "title": "低域ステレオワイド化によるモノラル消失",
       "symptom": "サブベースやキックにコーラスやHaas効果を掛け、モノラル再生で低音が消える。",
-      "fix": "120Hz以下はM/S EQまたはモノメーカーで完全モノラル化し、広がりは250Hz以上に限定する。"
+      "fix": "120Hz以下はM/S EQまたはモノメーカーで完全モノラル化し、広がりは250Hz以上に限定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-030",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-031",
@@ -8346,7 +8616,16 @@
       "severity": "P1",
       "title": "2〜4小節ごとの耳のご褒美（Ear Candy）欠如",
       "symptom": "サビ8小節やAメロ8小節が完全に同一パターンの繰り返しで退屈する。",
-      "fix": "2〜4小節ごとにベースグライド、合いの手プラック、ピッチベンド、小フィルを配置する。"
+      "fix": "2〜4小節ごとにベースグライド、合いの手プラック、ピッチベンド、小フィルを配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-031",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-032",
@@ -8354,7 +8633,16 @@
       "severity": "P1",
       "title": "音階外ランダムノイズFXの無秩序散布",
       "symptom": "曲のキーと無関係なライザーやインパクトが鳴り、和声的な気持ちよさを壊す。",
-      "fix": "ライザー・サブドロップ・ベルFXも必ず楽曲のトニックまたは5度にチューニングする。"
+      "fix": "ライザー・サブドロップ・ベルFXも必ず楽曲のトニックまたは5度にチューニングする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-032",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-033",
@@ -8362,7 +8650,16 @@
       "severity": "P1",
       "title": "単調な4つ打ちオンリーのグルーヴ貧困",
       "symptom": "全セクションで同じ4つ打ちキックが鳴り続け、跳ね感や緩急が生まれない。",
-      "fix": "Aメロのハーフタイム/抜き、Bメロのシンコペーション、サビのゴーストキックで推進力を変える。"
+      "fix": "Aメロのハーフタイム/抜き、Bメロのシンコペーション、サビのゴーストキックで推進力を変える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-033",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-034",
@@ -8370,7 +8667,16 @@
       "severity": "P1",
       "title": "パッド常時ベタ鳴りによる無音コントラスト消滅",
       "symptom": "持続パッドが全小節を埋め尽くし、リズムのキレと抜けが曇る。",
-      "fix": "パッドはサイドチェインまたはゲートで呼吸させ、キメや休符で完全に止める。"
+      "fix": "パッドはサイドチェインまたはゲートで呼吸させ、キメや休符で完全に止める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-034",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-035",
@@ -8378,7 +8684,16 @@
       "severity": "P1",
       "title": "メロディとコードトップノートの無計画な重複・衝突",
       "symptom": "伴奏の最上音が主旋律をなぞったり半音でぶつかり、主役の輪郭がボケる。",
-      "fix": "伴奏トップノートは主旋律より長3度以上下げるか、反進行で立体的な対位法を作る。"
+      "fix": "伴奏トップノートは主旋律より長3度以上下げるか、反進行で立体的な対位法を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-035",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-036",
@@ -8386,7 +8701,16 @@
       "severity": "P0",
       "title": "キックとベースの50〜100Hz正面衝突",
       "symptom": "キックとサブベースが同じ帯域で同時に鳴り、低域がボワボワ濁って音圧も上がらない。",
-      "fix": "キックの基音帯域（例:60Hz）をベース側で-3dB動的ダッキングし、発音タイミングも噛み合わせる。"
+      "fix": "キックの基音帯域（例:60Hz）をベース側で-3dB動的ダッキングし、発音タイミングも噛み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-036",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-037",
@@ -8394,7 +8718,16 @@
       "severity": "P0",
       "title": "リバーブ掛けすぎ風呂場ミックス（奥行き崩壊）",
       "symptom": "全トラックに長いリバーブを直挿しし、輪郭が溶けて遠くで鳴っている印象になる。",
-      "fix": "プリディレイ20〜40ms・HPF 250Hz/LPF 6kHzのセンドリバーブを使い、手前ドライ音を残す。"
+      "fix": "プリディレイ20〜40ms・HPF 250Hz/LPF 6kHzのセンドリバーブを使い、手前ドライ音を残す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-037",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-038",
@@ -8402,7 +8735,16 @@
       "severity": "P0",
       "title": "中低域200〜400Hzの泥沼堆積（Muddy Mix）",
       "symptom": "ピアノ・ギター・パッド・ボーカルの下部が重なり、こもった素人録音感になる。",
-      "fix": "250〜350Hzを各補助トラックで-2〜-4dB整理し、主役の温かみだけを残す。"
+      "fix": "250〜350Hzを各補助トラックで-2〜-4dB整理し、主役の温かみだけを残す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-038",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-039",
@@ -8410,7 +8752,16 @@
       "severity": "P0",
       "title": "高域2〜5kHzの耳に刺さるキンキン攻撃音",
       "symptom": "シンセリードやスネア、歪みギターの3kHz付近が突出し、大音量で聴けない。",
-      "fix": "ダイナミックEQで2.5〜4.5kHzの耳障りなピークだけを抑え、艶は8〜12kHzのエアで作る。"
+      "fix": "ダイナミックEQで2.5〜4.5kHzの耳障りなピークだけを抑え、艶は8〜12kHzのエアで作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-039",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-040",
@@ -8418,7 +8769,16 @@
       "severity": "P1",
       "title": "パンニング中央渋滞（全楽器センター団子）",
       "symptom": "ドラム・ベース・ピアノ・ギター・リードが全て中央に重なり、ステレオ感がない。",
-      "fix": "センターはキック・ベース・スネア・主役に絞り、伴奏・パーカス・ハモリをL/Rへ明確に配置する。"
+      "fix": "センターはキック・ベース・スネア・主役に絞り、伴奏・パーカス・ハモリをL/Rへ明確に配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-040",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-041",
@@ -8426,7 +8786,16 @@
       "severity": "P1",
       "title": "ドラムの音色時代感・質感バラバラ病",
       "symptom": "生録風スネアに808チープハットと硬いEDMキックを混ぜ、キットとしての一体感がない。",
-      "fix": "ドラムバスにグルーコンプ（GR 2〜3dB）と共通ショートルーム（Wet 6〜10%）を薄く通す。"
+      "fix": "ドラムバスにグルーコンプ（GR 2〜3dB）と共通ショートルーム（Wet 6〜10%）を薄く通す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-041",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-042",
@@ -8434,7 +8803,16 @@
       "severity": "P1",
       "title": "スネアのアタック潰れ（コンプ最速アタック誤用）",
       "symptom": "スネアにAttack 0.1msのコンプを掛けてしまい、スナップ感が消えて引っ込む。",
-      "fix": "ドラムコンプはAttack 15〜30msで頭を通し、Release 60〜120msで胴鳴りを持ち上げる。"
+      "fix": "ドラムコンプはAttack 15〜30msで頭を通し、Release 60〜120msで胴鳴りを持ち上げる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-042",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-043",
@@ -8442,7 +8820,16 @@
       "severity": "P1",
       "title": "サビよりAメロの方がうるさい逆転ダイナミクス",
       "symptom": "Aメロで音量を出しすぎて、サビに入っても盛り上がり・開放感がゼロになる。",
-      "fix": "Aメロはサビ比-2〜-3 LUFS・ステレオ幅狭めに抑え、サビ突入時に音量と横幅を同時に開く。"
+      "fix": "Aメロはサビ比-2〜-3 LUFS・ステレオ幅狭めに抑え、サビ突入時に音量と横幅を同時に開く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-043",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-044",
@@ -8450,7 +8837,16 @@
       "severity": "P1",
       "title": "イントロ長すぎ（15秒以上フック不在）",
       "symptom": "現代の再生環境で冒頭数秒に聴きどころがなく、本編前に離脱される。",
-      "fix": "0〜4秒以内に象徴的モチーフ・リフ・リズムフックを提示し、8〜16秒で主展開へ入れる。"
+      "fix": "0〜4秒以内に象徴的モチーフ・リフ・リズムフックを提示し、8〜16秒で主展開へ入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-044",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-045",
@@ -8458,7 +8854,16 @@
       "severity": "P1",
       "title": "コード進行の無計画なルート跳躍（ベースライン破綻）",
       "symptom": "ベースが1オクターブ以上無秩序に飛び回り、推進力と安定感が失われる。",
-      "fix": "ベースは基本5度圏・順次進行・経過音で滑らかに繋ぎ、オクターブ跳躍は意図的アクセントに限定する。"
+      "fix": "ベースは基本5度圏・順次進行・経過音で滑らかに繋ぎ、オクターブ跳躍は意図的アクセントに限定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-045",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-046",
@@ -8466,7 +8871,16 @@
       "severity": "P1",
       "title": "ボーカル/主役リードの帯域マスキング放置",
       "symptom": "コードシンセやギターが1〜3kHzで主役と真正面から被り、旋律が聞き取れない。",
-      "fix": "伴奏バスの1〜3kHzを主役サイドチェインの動的EQで-2〜-3.5dBだけ自動ダッキングする。"
+      "fix": "伴奏バスの1〜3kHzを主役サイドチェインの動的EQで-2〜-3.5dBだけ自動ダッキングする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-046",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-047",
@@ -8474,7 +8888,16 @@
       "severity": "P1",
       "title": "ベース音域の下がりすぎ（B0/30Hz以下沈没）",
       "symptom": "ベースが30Hz以下の可聴限界へ落ち、スピーカーで音程が判別できなくなる。",
-      "fix": "ベース基音はE1(41Hz)〜G2(98Hz)のスイートスポットに収め、必要なら上オクターブ倍音を足す。"
+      "fix": "ベース基音はE1(41Hz)〜G2(98Hz)のスイートスポットに収め、必要なら上オクターブ倍音を足す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-047",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-048",
@@ -8482,7 +8905,16 @@
       "severity": "P1",
       "title": "ディレイのフィードバック暴走＆リズム非同期",
       "symptom": "ディレイが曲のテンポと合わず、次のフレーズに被って濁る。",
-      "fix": "BPM同期（1/8または付点1/8）＋HPF 400Hz/LPF 3kHz＋主役発音時ダッキングを適用する。"
+      "fix": "BPM同期（1/8または付点1/8）＋HPF 400Hz/LPF 3kHz＋主役発音時ダッキングを適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-048",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-049",
@@ -8490,7 +8922,16 @@
       "severity": "P1",
       "title": "不自然なオクターブ重ね（全帯域同音量ダブル）",
       "symptom": "オクターブ上を主旋律と同じ音量で重ね、キンキンした二重音になってしまう。",
-      "fix": "オクターブ重ねは主旋律より-6〜-10dB下げ、ハイカットまたは左右微パンで質感補強に徹する。"
+      "fix": "オクターブ重ねは主旋律より-6〜-10dB下げ、ハイカットまたは左右微パンで質感補強に徹する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-049",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-050",
@@ -8498,7 +8939,16 @@
       "severity": "P1",
       "title": "ハイハットの16分同音量ベタ打ち（ミシン音化）",
       "symptom": "全16分音符が同じベロシティと長さで鳴り、無機質なミシン音になる。",
-      "fix": "強-弱-中-弱のアクセント曲線とオープン/クローズのチョーク交互配置でノリを作る。"
+      "fix": "強-弱-中-弱のアクセント曲線とオープン/クローズのチョーク交互配置でノリを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-050",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-051",
@@ -8506,7 +8956,16 @@
       "severity": "P1",
       "title": "トランジション無配慮の転調（事故転調）",
       "symptom": "共通音もドミナント準備もなく突然キーが変わり、ミス演奏に聴こえる。",
-      "fix": "ピボットコード、V7/新キー、半音上昇のブレイクキメで期待感を作ってから転調する。"
+      "fix": "ピボットコード、V7/新キー、半音上昇のブレイクキメで期待感を作ってから転調する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-051",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-052",
@@ -8514,7 +8973,16 @@
       "severity": "P1",
       "title": "ドラムフィルの拍ズレ・過密詰め込み",
       "symptom": "1小節すべてをタム連打で埋め尽くし、次の小節頭のインパクトが薄れる。",
-      "fix": "フィルは最終2〜4拍に凝縮し、最終16分の小休符（吸い込み）で頭拍の着弾を際立たせる。"
+      "fix": "フィルは最終2〜4拍に凝縮し、最終16分の小休符（吸い込み）で頭拍の着弾を際立たせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-052",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-053",
@@ -8522,7 +8990,16 @@
       "severity": "P1",
       "title": "ボーカル・リードのサ行歯擦音（6〜9kHz）放置",
       "symptom": "「サ・シ・ツ」や高域アタックが刺さり、聴き心地が大幅に悪化する。",
-      "fix": "6〜9kHz帯にディエッサー（GR 3〜5dB）を掛け、明るさを保ちつつ刺さりだけ取る。"
+      "fix": "6〜9kHz帯にディエッサー（GR 3〜5dB）を掛け、明るさを保ちつつ刺さりだけ取る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-053",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-054",
@@ -8530,7 +9007,16 @@
       "severity": "P1",
       "title": "ステレオ片寄り（L/Rバランス崩壊）",
       "symptom": "ギターやエレピを片側だけに寄せて対向楽器がなく、片耳だけ重くなる。",
-      "fix": "L30に配置した中域楽器にはR30へ対向要素（パーカス/別コード/ディレイ返り）を置き左右均衡を保つ。"
+      "fix": "L30に配置した中域楽器にはR30へ対向要素（パーカス/別コード/ディレイ返り）を置き左右均衡を保つ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-054",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-055",
@@ -8538,7 +9024,16 @@
       "severity": "P1",
       "title": "映像編集と噛み合わない曖昧な拍境界・テンポ揺れ",
       "symptom": "MVやCMの音ハメ時にキメの位置が定まらず、映像と音がズレて見える。",
-      "fix": "映像用途はBPMグリッドとbeat_sheet.jsonを厳密同期し、カット点になるキメを明確に設計する。"
+      "fix": "映像用途はBPMグリッドとbeat_sheet.jsonを厳密同期し、カット点になるキメを明確に設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-055",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-056",
@@ -8546,7 +9041,16 @@
       "severity": "P1",
       "title": "音色選びの時代遅れGM音源感",
       "symptom": "チープなブラスやGMストリングスを単体で鳴らし、デモ音源っぽさが出る。",
-      "fix": "現代的シンセ・生録マルチサンプル・ショート空間・サチュレーションで質感を統合する。"
+      "fix": "現代的シンセ・生録マルチサンプル・ショート空間・サチュレーションで質感を統合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-056",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-057",
@@ -8554,7 +9058,16 @@
       "severity": "P1",
       "title": "サチュレーション過多による高域ジャリジャリ崩壊",
       "symptom": "全トラックに強い歪みを足し続け、解像度と透明感が失われる。",
-      "fix": "サチュレーションは用途別の帯域（ベース中域・ドラム胴鳴り等）にパラレルで10〜25%混ぜる。"
+      "fix": "サチュレーションは用途別の帯域（ベース中域・ドラム胴鳴り等）にパラレルで10〜25%混ぜる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-057",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-058",
@@ -8562,7 +9075,16 @@
       "severity": "P1",
       "title": "サブベースと中域ベースの役割未分離",
       "symptom": "1台のシンセでサブと歪みアタックを同時処理し、低域の芯が揺れる。",
-      "fix": "100Hz以下はクリーンなモノ・サイン/三角サブ、100Hz以上は倍音豊かなミッドベースに2層分離する。"
+      "fix": "100Hz以下はクリーンなモノ・サイン/三角サブ、100Hz以上は倍音豊かなミッドベースに2層分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-058",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-059",
@@ -8570,7 +9092,16 @@
       "severity": "P1",
       "title": "フレーズ終わりの息継ぎ・着地音未設計",
       "symptom": "メロディが中途半端な音で途切れ、カタルシスが得られない。",
-      "fix": "フレーズ末はトニック・3度・5度・9度へ明確に着地し、直後に短いコール＆レスポンスを置く。"
+      "fix": "フレーズ末はトニック・3度・5度・9度へ明確に着地し、直後に短いコール＆レスポンスを置く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-059",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-060",
@@ -8578,7 +9109,16 @@
       "severity": "P1",
       "title": "参照曲（リファレンス）未比較の独りよがりミックス",
       "symptom": "自分の耳の慣れだけで完結し、市販プロ曲と並べた瞬間に音圧・帯域差が露呈する。",
-      "fix": "同ラウドネスに揃えたプロ基準曲とA/B切替比較し、低域量・中域密度・高域エアを補正する。"
+      "fix": "同ラウドネスに揃えたプロ基準曲とA/B切替比較し、低域量・中域密度・高域エアを補正する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-060",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-061",
@@ -8586,7 +9126,16 @@
       "severity": "P1",
       "title": "映像ライトパルス・カット点と非同期のEDMドロップ",
       "symptom": "照明やフラッシュが光る瞬間とキック・サブ着弾が50ms以上ズレて快感が半減する。",
-      "fix": "beat_sheetの16分グリッド±10ms以内で映像パルスとサブ着弾を完全同期する。"
+      "fix": "beat_sheetの16分グリッド±10ms以内で映像パルスとサブ着弾を完全同期する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-061",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-062",
@@ -8594,7 +9143,16 @@
       "severity": "P1",
       "title": "実録機械・スポーツFoleyと音楽BPMの無関係混載",
       "symptom": "エンジン音や工場打撃音がBGMのテンポとぶつかり、単なる騒音になってしまう。",
-      "fix": "Foleyワンショットを楽曲BPMの8分/16分へスライス整列しパーカッション層へ統合する。"
+      "fix": "Foleyワンショットを楽曲BPMの8分/16分へスライス整列しパーカッション層へ統合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-062",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-063",
@@ -8602,7 +9160,16 @@
       "severity": "P1",
       "title": "縦スマホ→横ワイド転換時のステレオ幅固定放置",
       "symptom": "映像が90度回転して大画面へ解放されるのに、音がモノラル狭いままでスケール感が出ない。",
-      "fix": "転換前は幅25%/HPF300Hzへ絞り、解放瞬間にフルレンジ・幅100%へ同時開放する。"
+      "fix": "転換前は幅25%/HPF300Hzへ絞り、解放瞬間にフルレンジ・幅100%へ同時開放する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-063",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-064",
@@ -8610,7 +9177,16 @@
       "severity": "P1",
       "title": "ギャップ転換CMでのなだらかフェード逃げ（緊張消失）",
       "symptom": "ほのぼの日常から不穏な異界へ反転する場面をクロスフェードでぼかし衝撃が消える。",
-      "fix": "0.3〜0.5秒の鋭いストップ＋低域サブドローン一撃で情緒を一瞬で裏返す。"
+      "fix": "0.3〜0.5秒の鋭いストップ＋低域サブドローン一撃で情緒を一瞬で裏返す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-064",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-065",
@@ -8618,7 +9194,16 @@
       "severity": "P1",
       "title": "静謐ブランドCMでのBGM常時鳴らしすぎ（余白殺し）",
       "symptom": "木漏れ日や語りの静けさが主役の30秒CMでBGMを鳴らし続けて品格を壊す。",
-      "fix": "環境音・語り優先でBGMは-22dB以下または後半12秒のみ極薄パッドで添える。"
+      "fix": "環境音・語り優先でBGMは-22dB以下または後半12秒のみ極薄パッドで添える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-065",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-066",
@@ -8626,7 +9211,16 @@
       "severity": "P1",
       "title": "BPM段階加速曲での不自然なタイムストレッチ劣化",
       "symptom": "テンポアップ時にオーディオを引き伸ばして金属ノイズとトランジェント崩れが起きる。",
-      "fix": "BPMオートメーションは必ずMIDIテンポマップ駆動で再レンダリングする。"
+      "fix": "BPMオートメーションは必ずMIDIテンポマップ駆動で再レンダリングする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-066",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-067",
@@ -8634,7 +9228,16 @@
       "severity": "P1",
       "title": "ブレイクコア高速刻みでのサブベース濁り衝突",
       "symptom": "180〜220BPMの高速アーメンブレイク下に長いサブを鳴らし続けて低域が団子になる。",
-      "fix": "ブレイクコアのキック/スネア連打時はサブを80ms以下のタイト減衰＋HPF 35Hzで切る。"
+      "fix": "ブレイクコアのキック/スネア連打時はサブを80ms以下のタイト減衰＋HPF 35Hzで切る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-067",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-068",
@@ -8642,7 +9245,16 @@
       "severity": "P1",
       "title": "ライブセッション風ミックスでの過度クオンタイズ",
       "symptom": "有機的な生演奏ライブ感を出したいのに100%グリッド補正して命が消える。",
-      "fix": "生演奏ライブループは±8〜16msの人間揺らぎと自然な部屋残響を保持する。"
+      "fix": "生演奏ライブループは±8〜16msの人間揺らぎと自然な部屋残響を保持する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-068",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-069",
@@ -8650,7 +9262,16 @@
       "severity": "P1",
       "title": "重低音サイバーDJ系での中高域（1-4kHz）空洞化",
       "symptom": "サブとハイハットだけ大きくして中域リード・ボーカルが引っ込み迫力が消える。",
-      "fix": "Chorus Sub-Mid <= +3.0dBを守り、中域ベース倍音とボーカルの芯を最前面に置く。"
+      "fix": "Chorus Sub-Mid <= +3.0dBを守り、中域ベース倍音とボーカルの芯を最前面に置く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-069",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-070",
@@ -8658,7 +9279,16 @@
       "severity": "P1",
       "title": "スタジアム/大空間ライブ演出での無制御ロングリバーブ",
       "symptom": "大規模会場感を狙って全トラックへ4秒リバーブを掛け、ビートの輪郭が全滅する。",
-      "fix": "キックとベースはドライ維持し、拍手・空間アンビエンスと高域スネアのみ大空間へ送る。"
+      "fix": "キックとベースはドライ維持し、拍手・空間アンビエンスと高域スネアのみ大空間へ送る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-070",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-071",
@@ -8666,7 +9296,16 @@
       "severity": "P1",
       "title": "チップチューン矩形波の無フィルタ高域耳刺さり",
       "symptom": "8bit/16bit矩形波をLPF無しで生楽器の上へ大音量で重ね、3〜6kHzが耳に痛く浮く。",
-      "fix": "チップチューン層はLPF 8〜10kHz＋3.5kHzを-2.5dB整え、バンド帯域へ馴染ませる。"
+      "fix": "チップチューン層はLPF 8〜10kHz＋3.5kHzを-2.5dB整え、バンド帯域へ馴染ませる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-071",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-072",
@@ -8674,7 +9313,16 @@
       "severity": "P1",
       "title": "高速音ゲー曲での全小節フル連打による疲労・緩急喪失",
       "symptom": "高BPMで休符もブレイクもなく音符を敷き詰め、難関ボス曲のスリルではなく騒音になる。",
-      "fix": "WARNING帯やキメ直前に0.5〜1拍の完全無音ブレイクを置き落差を作る。"
+      "fix": "WARNING帯やキメ直前に0.5〜1拍の完全無音ブレイクを置き落差を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-072",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-073",
@@ -8682,7 +9330,16 @@
       "severity": "P1",
       "title": "ゴシック鐘・チェンバロ・ストリングスの中高域共鳴渋滞",
       "symptom": "倍音豊富なクラシカル楽器を同じ2〜4kHz帯へ同時配置し、ボーカルが完全に埋もれる。",
-      "fix": "ボーカル帯域2.5kHzをダイナミックEQで空け、鐘は空間アクセントに限定する。"
+      "fix": "ボーカル帯域2.5kHzをダイナミックEQで空け、鐘は空間アクセントに限定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-073",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-074",
@@ -8690,7 +9347,16 @@
       "severity": "P1",
       "title": "引き算バイラル曲での無音部ノイズ・リズムよれ",
       "symptom": "音数を削ぎ落としたアレンジなのにキックとベースの位相・タイミングが甘くグルーヴが死ぬ。",
-      "fix": "音数が少ないほどトランジェント精度と-48dBFS空間クリーン度を厳格に管理する。"
+      "fix": "音数が少ないほどトランジェント精度と-48dBFS空間クリーン度を厳格に管理する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-074",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-075",
@@ -8698,7 +9364,16 @@
       "severity": "P1",
       "title": "B2B精密CMでの安易なシンセBGM過多による物理音かき消し",
       "symptom": "せっかくの研削音や現場フォーリーの迫力を凡庸なコーポレートBGMで潰してしまう。",
-      "fix": "物理フォーリー主役時はBGMをサイドチェイン/空間抜きで-12dB以下へ退かせる。"
+      "fix": "物理フォーリー主役時はBGMをサイドチェイン/空間抜きで-12dB以下へ退かせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-075",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-076",
@@ -8706,7 +9381,16 @@
       "severity": "P1",
       "title": "90秒アニメOPでのサビ前盛り上がり不足・均等平坦構成",
       "symptom": "TVサイズ90秒の中でA・B・サビの音圧差がなく、タイトルロゴとサビ爆発が噛み合わない。",
-      "fix": "90秒OPは導入抑制→サビ前抜き→サビ最大音圧の落差を明確に作る。"
+      "fix": "90秒OPは導入抑制→サビ前抜き→サビ最大音圧の落差を明確に作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-076",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-077",
@@ -8714,7 +9398,16 @@
       "severity": "P1",
       "title": "ギターロック・バンド系での打ち込みベロシティ完全固定",
       "symptom": "青春ギターロックなのにハイハットとギターカッティングが強弱ゼロでロボット演奏になる。",
-      "fix": "表拍100/裏拍72〜82のヒューマンベロシティと微細タイミング揺らぎを必ず入れる。"
+      "fix": "表拍100/裏拍72〜82のヒューマンベロシティと微細タイミング揺らぎを必ず入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-077",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-078",
@@ -8722,7 +9415,16 @@
       "severity": "P1",
       "title": "和風ハードコアでの和楽器高域とハードキック歪みの衝突",
       "symptom": "尺八・琴・三味線の3〜5kHz倍音とハードコアキックのクリップ高域がぶつかり耳が痛い。",
-      "fix": "和楽器は4kHz帯を整理してステレオ配置し、ハードキックはセンター単体へ絞る。"
+      "fix": "和楽器は4kHz帯を整理してステレオ配置し、ハードキックはセンター単体へ絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-078",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-079",
@@ -8730,7 +9432,16 @@
       "severity": "P1",
       "title": "3人マイクリレー・ラップ曲での声量・EQ質感バラつき",
       "symptom": "メンバー切替ごとにボーカルの近さや低域の厚みが変わり、1曲の統一感が壊れる。",
-      "fix": "全員共通のボーカルバスコンプと基準LUFS揃えを行い、パンと質感差分だけで個性を出す。"
+      "fix": "全員共通のボーカルバスコンプと基準LUFS揃えを行い、パンと質感差分だけで個性を出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-079",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-080",
@@ -8738,7 +9449,16 @@
       "severity": "P1",
       "title": "静謐アート・実験作品での過剰コンプ＆無音空間潰し",
       "symptom": "ミニマルなアコースティック・弦・パンパイプ楽曲を過圧縮し、繊細な呼吸と余白を破壊する。",
-      "fix": "アート・実験系はCrest >= 12 dB・実測基準-14 LUFS前後で自然ダイナミクスを守る。"
+      "fix": "アート・実験系はCrest >= 12 dB・実測基準-14 LUFS前後で自然ダイナミクスを守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-080",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-081",
@@ -8746,7 +9466,16 @@
       "severity": "P1",
       "title": "5秒ブランドアイデントでの長い立ち上がり＆濁り和音",
       "symptom": "5秒しかないのに2秒かけてフェードインし、記憶に残る象徴和音が鳴る前に終わってしまう。",
-      "fix": "0.1秒で透き通る象徴アタックを鳴らし、純粋な残響テールで3.5秒かけて余韻を刻む。"
+      "fix": "0.1秒で透き通る象徴アタックを鳴らし、純粋な残響テールで3.5秒かけて余韻を刻む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-081",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-082",
@@ -8754,7 +9483,16 @@
       "severity": "P1",
       "title": "映画本予告・トレーラーでのテンプレ・ブラーム音連打",
       "symptom": "意味もなく重い低音ブラス（BWAAAM）を2秒おきに連打し、量産AIトレーラー臭くなる。",
-      "fix": "無音の間と1拍の鋭いパーカス/環境音ヒットで緊張を作り、ブラームは転換点1回に絞る。"
+      "fix": "無音の間と1拍の鋭いパーカス/環境音ヒットで緊張を作り、ブラームは転換点1回に絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-082",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-083",
@@ -8762,7 +9500,16 @@
       "severity": "P1",
       "title": "エレクトロ・スウィング/ライブ録音でのブラス・ドラム位相崩れ",
       "symptom": "生ブラスと電子ビートのタイミングと帯域が衝突し、高揚感ではなく煩雑な騒音になる。",
-      "fix": "キック・スネアのトランジェントを整理し、ブラスは300Hz以下HPF＋ステレオ分離する。"
+      "fix": "キック・スネアのトランジェントを整理し、ブラスは300Hz以下HPF＋ステレオ分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-083",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-084",
@@ -8770,7 +9517,16 @@
       "severity": "P1",
       "title": "和風工芸コンセプト映像での過剰シンセ盛りによる静謐破壊",
       "symptom": "焚き火・波・鉄の響きが主役なのに派手なEDMシンセを重ねて神聖な品格を壊す。",
-      "fix": "実測-15 LUFS前後の深いダイナミクスで環境音と和打楽器・低域ドローンだけに絞る。"
+      "fix": "実測-15 LUFS前後の深いダイナミクスで環境音と和打楽器・低域ドローンだけに絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-084",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-085",
@@ -8778,7 +9534,16 @@
       "severity": "P1",
       "title": "15秒アタックモーションでの拍ズレSE＆終端ぶつ切り",
       "symptom": "UI破裂やカット転換とSEが数フレームズレ、最後に音がギロチン切断されて安っぽくなる。",
-      "fix": "破裂フレーム±0fへ鋭いトランジェントSEを同期し、末尾0.5秒は綺麗な減衰テールで締める。"
+      "fix": "破裂フレーム±0fへ鋭いトランジェントSEを同期し、末尾0.5秒は綺麗な減衰テールで締める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-085",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-086",
@@ -8786,7 +9551,16 @@
       "severity": "P1",
       "title": "ワンカット映像向け楽曲での単調ループ放置＆転調不在",
       "symptom": "3分以上ワンカットが続くのにセクション変化も音数抜きもなく、途中で視聴者が飽きる。",
-      "fix": "壁解放・空間転換のタイミングへ明確なブレイクと転調・楽器追加を同期配置する。"
+      "fix": "壁解放・空間転換のタイミングへ明確なブレイクと転調・楽器追加を同期配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-086",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-087",
@@ -8794,7 +9568,16 @@
       "severity": "P1",
       "title": "ジェネラティブAV音響での無計画ノイズ連打＆低域飽和",
       "symptom": "クリックや粒状ノイズを常時鳴らし続けて低域と衝突させ、知性ではなく耳障りになる。",
-      "fix": "静寂ノイズフロアを深く取り、高域マイクロクリックと純粋サブベースを帯域完全分離する。"
+      "fix": "静寂ノイズフロアを深く取り、高域マイクロクリックと純粋サブベースを帯域完全分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-087",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-088",
@@ -8802,7 +9585,16 @@
       "severity": "P1",
       "title": "フォーリー主役CMでのBGM過大ミックスによる触覚音殺し",
       "symptom": "工具音・紙音・施工音の心地よいASMR触覚を派手なBGMが完全にマスキングしてしまう。",
-      "fix": "触覚フォーリーをセンター手前へ据え、BGMは-18 LUFS以下で支える空間設計にする。"
+      "fix": "触覚フォーリーをセンター手前へ据え、BGMは-18 LUFS以下で支える空間設計にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-088",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-089",
@@ -8810,7 +9602,16 @@
       "severity": "P1",
       "title": "ビバップ・ビッグバンド系OPでのブラス・コンガ位相濁り",
       "symptom": "生管楽器とパーカッションのトランジェントが潰れてキレのない団子サウンドになる。",
-      "fix": "打楽器アタックをドライに立て、ブラス隊はパンニングと中低域整理で鋭い立ち上がりを保つ。"
+      "fix": "打楽器アタックをドライに立て、ブラス隊はパンニングと中低域整理で鋭い立ち上がりを保つ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-089",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-090",
@@ -8818,7 +9619,16 @@
       "severity": "P1",
       "title": "ヒップホップ・ミニマルビートでの過剰上モノ詰め込み",
       "symptom": "808とタイトなピアノ反復が核なのにパッドやシンセを盛りすぎて空間の緊張感を殺す。",
-      "fix": "音数を3〜4要素へ極限削減し、1音ごとのクレストと無音ポケットで迫力を出す。"
+      "fix": "音数を3〜4要素へ極限削減し、1音ごとのクレストと無音ポケットで迫力を出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-090",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-091",
@@ -8826,7 +9636,16 @@
       "severity": "P1",
       "title": "企業ブランデッドCMでの過剰音圧張り付き（-7 LUFS常時飽和）",
       "symptom": "情緒ある手描き点灯や合唱CMなのにEDM並みにコンプ潰しをして温もりと涙腺の余白を壊す。",
-      "fix": "放送・ブランド基準の-15〜-20 LUFSと広いクレストファクターを保ち、終盤点灯で自然に開く。"
+      "fix": "放送・ブランド基準の-15〜-20 LUFSと広いクレストファクターを保ち、終盤点灯で自然に開く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-091",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-092",
@@ -8834,7 +9653,16 @@
       "severity": "P1",
       "title": "15〜30秒TV-CMでの主題不在＆尻切れフェードアウト",
       "symptom": "短い尺なのにダラダラ前奏を引き、決めロゴの瞬間に音が曖昧に消えて記憶に残らない。",
-      "fix": "開始1秒で象徴音色・リズムを提示し、28秒目のロゴ着地へ明確なキメ和音＋0.5秒余韻を置く。"
+      "fix": "開始1秒で象徴音色・リズムを提示し、28秒目のロゴ着地へ明確なキメ和音＋0.5秒余韻を置く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-092",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-093",
@@ -8842,7 +9670,16 @@
       "severity": "P1",
       "title": "書道・和モダン映像への安易な琴ループ＆EDMキック雑合体",
       "symptom": "流体墨の繊細な物理質感にテンプレ和風ループを貼り付け、安価な観光動画に劣化する。",
-      "fix": "墨の摩擦フォーリーと深い和太鼓低域・静寂の間合いだけで高貴な音像を組む。"
+      "fix": "墨の摩擦フォーリーと深い和太鼓低域・静寂の間合いだけで高貴な音像を組む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-093",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-094",
@@ -8850,7 +9687,16 @@
       "severity": "P1",
       "title": "テック製品AR機能CMでの耳障りな高域ビープ音連打",
       "symptom": "位置誘導やLED発光のSEに鋭すぎるサイン波ビープを多用し、視聴者が不快に感じる。",
-      "fix": "柔らかなマリンバ・木琴系クリックと温かみのある倍音チャイムで心地よいUIフィードバックにする。"
+      "fix": "柔らかなマリンバ・木琴系クリックと温かみのある倍音チャイムで心地よいUIフィードバックにする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-094",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-095",
@@ -8858,7 +9704,16 @@
       "severity": "P1",
       "title": "合唱・オーケストラ爆発PVでの帯域団子＆サブ低域濁り",
       "symptom": "聖歌隊コーラスと重低音打楽器の中低域（200〜400Hz）が衝突して迫力ではなく濁りになる。",
-      "fix": "合唱の250Hz以下を整理し、サブ打楽器はモノラル集中させて荘厳な縦の抜けを確保する。"
+      "fix": "合唱の250Hz以下を整理し、サブ打楽器はモノラル集中させて荘厳な縦の抜けを確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-095",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-096",
@@ -8866,7 +9721,16 @@
       "severity": "P1",
       "title": "全休止が残響で埋まる",
       "symptom": "全休止が残響で埋まる。",
-      "fix": "次の発音直前で残響を短くする。"
+      "fix": "次の発音直前で残響を短くする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-096",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-097",
@@ -8874,7 +9738,16 @@
       "severity": "P1",
       "title": "展開の最初から全音域を使い切る",
       "symptom": "展開の最初から全音域を使い切る。",
-      "fix": "高い声部を最後の一段まで残す。"
+      "fix": "高い声部を最後の一段まで残す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-097",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-098",
@@ -8882,7 +9755,16 @@
       "severity": "P1",
       "title": "反復が毎回同じ音数になる",
       "symptom": "反復が毎回同じ音数になる。",
-      "fix": "切替前の一音を間引く。"
+      "fix": "切替前の一音を間引く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-098",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-099",
@@ -8890,7 +9772,16 @@
       "severity": "P1",
       "title": "上下声部が同方向に密集する",
       "symptom": "上下声部が同方向に密集する。",
-      "fix": "主旋律の上行に下声の反行を試す。"
+      "fix": "主旋律の上行に下声の反行を試す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-099",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-100",
@@ -8898,7 +9789,16 @@
       "severity": "P1",
       "title": "場面ごとに和音を全交換する",
       "symptom": "場面ごとに和音を全交換する。",
-      "fix": "境界で一音を共有する。"
+      "fix": "境界で一音を共有する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-100",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-101",
@@ -8906,7 +9806,16 @@
       "severity": "P1",
       "title": "全声部が同時に解決する",
       "symptom": "全声部が同時に解決する。",
-      "fix": "低音だけ一拍遅らせる。"
+      "fix": "低音だけ一拍遅らせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-101",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-102",
@@ -8914,7 +9823,16 @@
       "severity": "P1",
       "title": "弱起がキックに隠れる",
       "symptom": "弱起がキックに隠れる。",
-      "fix": "低域を減らしてアタックの時刻を離す。"
+      "fix": "低域を減らしてアタックの時刻を離す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-102",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-103",
@@ -8922,7 +9840,16 @@
       "severity": "P1",
       "title": "加速の度にテンポを変更する",
       "symptom": "加速の度にテンポを変更する。",
-      "fix": "テンポ固定で刻みの細かさを変える。"
+      "fix": "テンポ固定で刻みの細かさを変える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-103",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-104",
@@ -8930,7 +9857,16 @@
       "severity": "P1",
       "title": "短い合図の尾が返答を覆う",
       "symptom": "短い合図の尾が返答を覆う。",
-      "fix": "次の発音手前で減衰させる。"
+      "fix": "次の発音手前で減衰させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-104",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-105",
@@ -8938,7 +9874,16 @@
       "severity": "P1",
       "title": "金属と水の立ち上がりが融合する",
       "symptom": "金属と水の立ち上がりが融合する。",
-      "fix": "冒頭を十数ミリ秒離して聴き比べる。"
+      "fix": "冒頭を十数ミリ秒離して聴き比べる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-105",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-106",
@@ -8946,7 +9891,16 @@
       "severity": "P1",
       "title": "抜きゼロの平坦ループ突入",
       "symptom": "サビ直前に空間を作らず同じ音圧のまま突入しカタルシスが出ない。",
-      "fix": "直前1〜2拍の全楽器ミュートと吸い込みスイープを入れる。"
+      "fix": "直前1〜2拍の全楽器ミュートと吸い込みスイープを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-106",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-107",
@@ -8954,7 +9908,16 @@
       "severity": "P1",
       "title": "全編全員会議フル鳴りアレンジ",
       "symptom": "Aメロからサビまで全パートが鳴り続け展開差が消える。",
-      "fix": "セクションごとに帯域を3段階で積層する。"
+      "fix": "セクションごとに帯域を3段階で積層する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-107",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-108",
@@ -8962,7 +9925,16 @@
       "severity": "P1",
       "title": "終端ギロチン切断（ブツ切り終了）",
       "symptom": "リバーブ尾を残さず波形を強制カットして不自然に終わる。",
-      "fix": "末尾1.8〜2.4秒の自然減衰テールを確保する。"
+      "fix": "末尾1.8〜2.4秒の自然減衰テールを確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-108",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-109",
@@ -8970,7 +9942,16 @@
       "severity": "P1",
       "title": "リード詰め込み過密（稼働率75%超）",
       "symptom": "休符のないメロディ連打で聴き疲れと素人感が出る。",
-      "fix": "発音稼働率を40%以下へ絞りホケット応答を作る。"
+      "fix": "発音稼働率を40%以下へ絞りホケット応答を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-109",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-110",
@@ -8978,7 +9959,16 @@
       "severity": "P1",
       "title": "ベース根音と上声ボイシングの無秩序衝突",
       "symptom": "低音域で密集和音がぶつかり濁る。",
-      "fix": "低域を単音ペダルまたはオクターブへ整理する。"
+      "fix": "低域を単音ペダルまたはオクターブへ整理する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-110",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-111",
@@ -8986,7 +9976,16 @@
       "severity": "P1",
       "title": "準備なし強引転調の違和感断絶",
       "symptom": "共通音や導音なしで唐突にキーが飛び曲の一体感が壊れる。",
-      "fix": "転調直前に共通ピボット音1音を配置する。"
+      "fix": "転調直前に共通ピボット音1音を配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-111",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-112",
@@ -8994,7 +9993,16 @@
       "severity": "P1",
       "title": "全打点同一ベロシティの機械打ち込み",
       "symptom": "ドラム強弱が均一でノリと人間味が死ぬ。",
-      "fix": "ゴーストノート(-14dB)と微細スウィングを入れる。"
+      "fix": "ゴーストノート(-14dB)と微細スウィングを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-112",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-113",
@@ -9002,7 +10010,16 @@
       "severity": "P1",
       "title": "キック×サブベース低域飽和潰れ",
       "symptom": "20–90Hzでキックとベースが同時衝突し全体が歪む。",
-      "fix": "45msダッキングと30Hzハイパスで分離する。"
+      "fix": "45msダッキングと30Hzハイパスで分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-113",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-114",
@@ -9010,7 +10027,16 @@
       "severity": "P1",
       "title": "映像カット境界と無関係なリズム進行",
       "symptom": "映像の転換点と音楽の拍・フィルが噛み合わずバラバラに見える。",
-      "fix": "16分音符先打ちでカット境界へ同期させる。"
+      "fix": "16分音符先打ちでカット境界へ同期させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-114",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-115",
@@ -9018,7 +10044,16 @@
       "severity": "P1",
       "title": "純合成プラ質感の単調シンセ音色",
       "symptom": "Init波形に近い単層シンセだけで鳴らし安っぽくなる。",
-      "fix": "3層構造＋生録フォーリー(-18dB)を重ねる。"
+      "fix": "3層構造＋生録フォーリー(-18dB)を重ねる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-115",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-116",
@@ -9026,7 +10061,16 @@
       "severity": "P0",
       "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる",
       "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる",
-      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-116",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-117",
@@ -9034,7 +10078,16 @@
       "severity": "P0",
       "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み",
       "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み",
-      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-117",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-118",
@@ -9042,7 +10095,16 @@
       "severity": "P0",
       "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る",
       "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る",
-      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-118",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-119",
@@ -9050,7 +10112,16 @@
       "severity": "P0",
       "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）",
       "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）",
-      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-119",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-120",
@@ -9058,7 +10129,16 @@
       "severity": "P0",
       "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード",
       "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード",
-      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-120",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-121",
@@ -9066,7 +10146,16 @@
       "severity": "P0",
       "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
       "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
-      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-121",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-122",
@@ -9074,7 +10163,16 @@
       "severity": "P0",
       "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる",
       "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる",
-      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-122",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-123",
@@ -9082,7 +10180,16 @@
       "severity": "P0",
       "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
       "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
-      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-123",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-124",
@@ -9090,7 +10197,16 @@
       "severity": "P0",
       "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない",
       "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない",
-      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-124",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-125",
@@ -9098,7 +10214,16 @@
       "severity": "P0",
       "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする",
       "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする",
-      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-125",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-126",
@@ -9106,7 +10231,16 @@
       "severity": "P1",
       "title": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する",
       "symptom": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する",
-      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。"
+      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-126",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-127",
@@ -9114,7 +10248,16 @@
       "severity": "P1",
       "title": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる",
       "symptom": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる",
-      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。"
+      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-127",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-128",
@@ -9122,7 +10265,16 @@
       "severity": "P1",
       "title": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する",
       "symptom": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する",
-      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。"
+      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-128",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-129",
@@ -9130,7 +10282,16 @@
       "severity": "P1",
       "title": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い",
       "symptom": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い",
-      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。"
+      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-129",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-130",
@@ -9138,7 +10299,16 @@
       "severity": "P1",
       "title": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく",
       "symptom": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく",
-      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。"
+      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-130",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-131",
@@ -9146,7 +10316,16 @@
       "severity": "P1",
       "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
       "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
-      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-131",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-132",
@@ -9154,7 +10333,16 @@
       "severity": "P1",
       "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
       "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
-      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-132",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-133",
@@ -9162,7 +10350,16 @@
       "severity": "P1",
       "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
       "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
-      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-133",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-134",
@@ -9170,7 +10367,16 @@
       "severity": "P1",
       "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
       "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
-      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-134",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-135",
@@ -9178,7 +10384,16 @@
       "severity": "P1",
       "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
       "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
-      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-135",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-136",
@@ -9186,7 +10401,16 @@
       "severity": "P1",
       "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
       "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
-      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-136",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-137",
@@ -9194,7 +10418,16 @@
       "severity": "P1",
       "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
       "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
-      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-137",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-138",
@@ -9202,7 +10435,16 @@
       "severity": "P1",
       "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
       "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
-      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-138",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-139",
@@ -9210,7 +10452,16 @@
       "severity": "P1",
       "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
       "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
-      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-139",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-140",
@@ -9218,7 +10469,16 @@
       "severity": "P1",
       "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
       "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
-      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-140",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-141",
@@ -9226,7 +10486,16 @@
       "severity": "P1",
       "title": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する（150BPM 高密度ボカロポップ応用）",
       "symptom": "IVm6に変わった瞬間にメロディや上物が長6度（Bナチュラル）のまま鳴って半音衝突する（150BPM 高密度ボカロポップ応用）",
-      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。"
+      "fix": "コード進行のピッチクラス集合へメロディと上物を自動スナップさせb6度で綺麗に解決する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-141",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-142",
@@ -9234,7 +10503,16 @@
       "severity": "P1",
       "title": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる（15秒Web CM 高速展開仕様）",
       "symptom": "サビ前のスネア連打が全部最大音量でマシンガンのようにダダダダと鳴り耳障りになる（15秒Web CM 高速展開仕様）",
-      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。"
+      "fix": "0.48から0.94への段階クレッシェンドと包絡シェーピングで自然な吸い込み加速にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-142",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-143",
@@ -9242,7 +10520,16 @@
       "severity": "P1",
       "title": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する（128BPM エディトリアルMV標準）",
       "symptom": "毎回AIがその場で書いたSCコードがコンパイル失敗するか素のSinOscビープ音に退化する（128BPM エディトリアルMV標準）",
-      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。"
+      "fix": "音源定義（.scd）は検証済み固定バンクへ分離し設計書からはノートイベントのみを渡す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-143",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-144",
@@ -9250,7 +10537,16 @@
       "severity": "P1",
       "title": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い（150BPM 高密度ボカロポップ応用）",
       "symptom": "音楽と映像を別々に目分量で作った結果カット切替がビートから4〜7フレーム遅れて気持ち悪い（150BPM 高密度ボカロポップ応用）",
-      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。"
+      "fix": "音楽ビルド時に beat_sheet.json を自動出力し映像カット境界をその秒数から直接コンパイルする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-144",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-145",
@@ -9258,7 +10554,16 @@
       "severity": "P1",
       "title": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく（15秒Web CM 高速展開仕様）",
       "symptom": "サステインペダル踏みっぱなしでコードが変わっても前の和音が濁って残り低域がボワつく（15秒Web CM 高速展開仕様）",
-      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。"
+      "fix": "コード変更ごとにCC64ペダルを踏み直し135Hz以下と420Hzの箱鳴りを整理する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-145",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-146",
@@ -9266,7 +10571,16 @@
       "severity": "P1",
       "title": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
       "symptom": "最終コード着地後もドラムループが惰性で鳴り続けGate 5残響ゲート（<1.5s）で即不合格になる（128BPM エディトリアルMV標準）",
-      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。"
+      "fix": "最終カデンツ拍を超える全MIDI/ドラムオンセットをコンパイラで自動遮断し2秒の自然減衰尾を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-146",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-147",
@@ -9274,7 +10588,16 @@
       "severity": "P1",
       "title": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
       "symptom": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
-      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。"
+      "fix": "表拍アンカーを固定したまま16分裏拍に54.5%スウィングと微細ゴーストスネアを付与する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-147",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-148",
@@ -9282,7 +10605,16 @@
       "severity": "P1",
       "title": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
       "symptom": "LLM手打ち和音がC5〜C6の高音域へ暴走し主旋律と半音クラッシュしてキンキンに濁る（15秒Web CM 高速展開仕様）",
-      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。"
+      "fix": "必ずCP-SATボイシングソルバーを通し伴奏重心をMIDI 56〜64へ拘束・不協和衝突を自動解消する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-148",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-149",
@@ -9290,7 +10622,16 @@
       "severity": "P1",
       "title": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
       "symptom": "サビ頭から終わりまで1秒の息継ぎもなく主旋律が連打され聴き手が酸欠になる（稼働率60%超）（128BPM エディトリアルMV標準）",
-      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。"
+      "fix": "2小節ごとに必ずブレス休符を設け、空いた窓へ伴奏楽器の合いの手フィルを噛み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-149",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-150",
@@ -9298,7 +10639,16 @@
       "severity": "P1",
       "title": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
       "symptom": "単層ノコギリ波やMassive X Init音が棒ピッチのまま鳴る90年代着メロ風リード（150BPM 高密度ボカロポップ応用）",
-      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。"
+      "fix": "アタック層＋ボディ層＋微デチューン空間層の3層複合にしフレーズ頭へ25msピッチスクープを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-150",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-151",
@@ -9306,7 +10656,16 @@
       "severity": "P1",
       "title": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
       "symptom": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
-      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。"
+      "fix": "楽器ノートのみ8msフェードで閉じ、-48dBFSの自然なルーム残響とリバース吸い込みで空間を繋ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-151",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-152",
@@ -9314,7 +10673,16 @@
       "severity": "P1",
       "title": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
       "symptom": "サビでコード楽器と主旋律が2〜3kHzで正面衝突しリードを上げるほどミックス全体が割れる（128BPM エディトリアルMV標準）",
-      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。"
+      "fix": "リード包絡をサイドチェインにして伴奏側の2.5kHzだけを-3.2dBダイナミックEQダックする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-152",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-153",
@@ -9322,7 +10690,16 @@
       "severity": "P1",
       "title": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
       "symptom": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
-      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。"
+      "fix": "95Hz以下を完全モノラル純サブ層に分離しキック包絡で34%サイドチェイン退避させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-153",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-154",
@@ -9330,7 +10707,16 @@
       "severity": "P1",
       "title": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
       "symptom": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない（15秒Web CM 高速展開仕様）",
-      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。"
+      "fix": "イントロの高域ロールオフとAメロ-3.2dB引き算でサビに明確な帯域・音圧ジャンプを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-154",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "AP-155",
@@ -9338,7 +10724,16 @@
       "severity": "P1",
       "title": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
       "symptom": "音圧マキシマイザーで潰した-7 LUFSのBGMにそのままSEを足して映像MP4が0 dBTP超えで音割れする（128BPM エディトリアルMV標準）",
-      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。"
+      "fix": "音楽マスターはCrest>=9dBを残し映像合成時にSE込みで-14.0 LUFS / -1.2 dBTPへ反復校正する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "AP-155",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     }
   ],
   "version": "14.0"

@@ -1,16 +1,235 @@
 {
   "schema_version": "daily_video_antipatterns_v1",
   "atlas_domain": "video",
-  "updated_at": "2026-12-25T09:47:48+09:00",
+  "updated_at": "2026-12-26T08:20:50+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 11,
-  "matched_canonical_ap_count": 11,
+  "total_promoted_ng_cases": 13,
+  "matched_canonical_ap_count": 13,
   "novel_ng_observation_count": 0,
-  "rejected_at_promotion_count": 0,
+  "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-26",
+      "video_id": "uQ-7Ar150ZY",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "LEGO-サカナクション 新宝島〜レゴでサカナクションの新宝島を再現してみた！SAKANACTION(cover)コマ撮り",
+      "url": "https://www.youtube.com/watch?v=uQ-7Ar150ZY",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-109",
+          "ap_name": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "fps",
+            "確認",
+            "静止",
+            "ショート"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-133",
+          "ap_name": "Blender Filmic/AgXのままセルアニメ出力して肌と原色が灰色に濁る＆1枚絵直グロー白飛び",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "出力",
+            "原色",
+            "灰色",
+            "白飛"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-032",
+          "ap_name": "ロゴ・エンドカードの唐突なフェード終了（CTA不在）",
+          "severity": "P1",
+          "match_score": 8.3,
+          "matched_terms": [
+            "エンドカード",
+            "唐突",
+            "フェード",
+            "視聴者"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "【強み】00:03の3.05秒無音明けと同時に点灯する明快なフック、5色の階段花道とブロック文字による一貫したステージ設計、2番サビの小部屋6種カットインと02:22の4分割合成、さらに02:35-02:50で壁パネルを手前に倒して演奏ステージへ変える物理ギミックなど、コマ撮りとブロック造形の特性を活かした演出計画が優れている。00:22-01:33や02:50-03:35の拍同期も心地よい。【減点・改善箇所】一方、ワイド画で背景ベースプレート中央上部に強い白飛びスポット反射や縦継ぎ目が見え、04:18-04:45では暗部が潰れて表情が判別しにくい点が画作りの完成度を損ねている（ディフューズした2灯照明と露出固定で視認性が大きく改善 / 応用価値が高い第1のポイントは「1つの大型セットパーツの物理的再利用（02:35-02:50）」である。白幾何学模様を描いたパネルを壁看板として搬入し、そのまま手前へ倒してバンド演奏用の高床ステージへ転換するアイデアは、低予算のミニチュア撮影やアナログMVにおける場面転換の優れた参考になる。 第2のポイントは「前景キャラクターを額縁に使った奥行き演出（",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "暗転していたレゴ製ステージの照明が一斉に点灯し、赤い「新宝島」のブロック文字と5色の階段上に後ろ向きの5人組が浮かび上がる。"
+        },
+        {
+          "timestamp": "00:22",
+          "visualEvent": "5色の階段花道で、10体以上のカラフルなダンサーミニフィグが一斉に手前へ向かって行進し始める。"
+        },
+        {
+          "timestamp": "01:22",
+          "visualEvent": "5人のバンドメンバーが横向き・正面向きのターンを挟みながら、一斉に片足を上げる同期ダンスをコマ撮りで披露する。"
+        },
+        {
+          "timestamp": "02:22",
+          "visualEvent": "画面が4分割され、四隅にバンドメンバー4人、中央にリュックと黒い剣を構えた探検家ミニフィグが斜めに合成表示される。"
+        },
+        {
+          "timestamp": "02:35",
+          "visualEvent": "白い斜線模様の黒灰色大型パネルが舞台袖から運び込まれ、02:48-02:50にかけて手前へ倒されて演奏用ステージへと変形する。"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 316.79,
+        "cut_count": 183,
+        "avg_cut_sec": 1.73,
+        "mean_volume_db": -12.2,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-26",
+      "video_id": "BaWrJajJRjA",
+      "platform": "youtube",
+      "region": "global",
+      "source_pipeline": "daily_viral",
+      "title": "Apple Christmas Ad | 3D Motion Graphics",
+      "url": "https://www.youtube.com/watch?v=BaWrJajJRjA",
+      "ai_rating": "B",
+      "ai_score": 69,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-104",
+          "ap_name": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（ブランドムービー高品位ルック仕様）",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "イーズ",
+            "拡大",
+            "出現",
+            "ポップ",
+            "仕様"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-020",
+          "ap_name": "トランジション見本市（全カット別エフェクト乱用）",
+          "severity": "P1",
+          "match_score": 9.1,
+          "matched_terms": [
+            "トランジション",
+            "エフェクト",
+            "ワイプ",
+            "キューブ",
+            "ズーム"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-034",
+          "ap_name": "1カット内の複数カメラモーション衝突（ズーム＋パン＋回転同時）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "複数",
+            "衝突",
+            "ズーム"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "intentAchievement",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、商用・プロリファレンス水準に照らすと仕上げの検品不足とCG精度の粗さが明確に露呈している。具体的には00:07でAirPods Proの映像に対して「iPad Pro / Ultimate iPad experience」のカードが表示される重大な取り違え、00:08の「designfor」スペース抜け、00:09-00:10の「My, M4 Pro or M4 Max Chip」誤記、クリスマス設定でありながらロック画面の日付が「Apr 1」・気温「88°F」のまま冒頭と00:13で使い回されている点、「We, gotchu」の不要なカンマや00:11.000の僅かな残像、紙袋の取っ手造形や一部オブジェクトとカードの重なり / - 参考にすべき点: 1. 00:00-00:03の「日常的なデバイス操作（Siri呼び出し）から3Dアイデア空間へカメラを突入させる」導入フックは、IT・アプリ・サービス紹介動画の冒頭2秒離脱防止にそのまま流用できる。 2. 00:09の前景オブジェクト（ニット球）の通過に重ねたオクルージョンワイプは、ハードカットを避けつつテンポよく次製品へ切り替え",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "手持ちiPhoneのロック画面（Apr 1 / 9:41表示）の周囲から絵文字と文字タイルが飛び出し、画面上部に「hey Siri...」の文字が形成される"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "カメラがiPhone上端を抜けて放射状の白い発光空間へダイブし、周囲のカード群の中で中央UIに「Christmas present ideas...」と入力される"
+        },
+        {
+          "timestamp": "00:07",
+          "visualEvent": "赤と緑のリボン付きギフトボックス2個が合体してAirPods Pro 2台が出現するが、右上のUIカードには「iPad Pro / Ultimate iPad experience」と表示される"
+        },
+        {
+          "timestamp": "00:08",
+          "visualEvent": "シルバー・オレンジ・ディープブルーのiPhone 17 Pro 3台が背面を見せて回転展開し、左下に「Innovative designfor ultimate life」と記されたカードが出る"
+        },
+        {
+          "timestamp": "00:10",
+          "visualEvent": "緑のニット球が前面を横切るワイプの後、MacBook Pro 14\" 2台が浮遊し、右上に「My, M4 Pro or M4 Max Chip」と書かれたカードが画面角と一部重なって表示される"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 17.25,
+        "cut_count": 2,
+        "avg_cut_sec": 8.63,
+        "mean_volume_db": -13.3,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-25",
       "video_id": "LStHZctXvpw",

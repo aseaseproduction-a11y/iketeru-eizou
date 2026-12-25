@@ -1,6 +1,6 @@
 {
   "schema_version": "5.0",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン83）",
   "ai_reading_protocol": {
     "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
@@ -385,11 +385,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 205,
-    "anti_patterns_count": 142,
+    "pro_recipes_count": 208,
+    "anti_patterns_count": 155,
     "anti_pattern_categories": 124,
     "domains_count": 5,
-    "total_anti_patterns": 142
+    "total_anti_patterns": 155
   },
   "foundation_rules": [
     {
@@ -11928,6 +11928,103 @@
         "constant_power_crossfades": 156,
         "s_log3_lc709_grade": true
       }
+    },
+    {
+      "id": "VM-PRO-206",
+      "domain": "motion_vfx_compositing",
+      "name": "プリマルチプライド光学ブルーム統合（細線・集中線・スピード線の商用光沢化）",
+      "title": "プリマルチプライド光学ブルーム統合（細線・集中線・スピード線の商用光沢化）",
+      "core_principle": "2D/3Dハイブリッドのスピード線・放射集中線・渦巻きスポークを素の硬い1pxポリゴンで合成せず、cv.LINE_AA描画後にプリマルチプライドRGBAガウシアンブルーム（sigma=1.6-2.8, gain=0.28-0.62）を重畳することでジャギーとデジタル硬質感を排除し、放送商用レベルの光学エネルギーとSSIM改善を同時達成する。",
+      "why_pro_95": "実制作PDCA（392913695再構築 pass5→pass8）で、S16集中線SSIM 0.2082→0.2779（+0.0697）・S08 SSIM 0.4895→0.5365・S09 SSIM 0.2998→0.3439・全体下位5% SSIM 0.1149→0.1655（+44%）を実測改善。",
+      "credit_scope": "実制作PDCA実測検証（Smash it 900f Blender 5.3 + CBR stage.py pass5→pass8）",
+      "parameters": {
+        "trigger_condition": "高コントラスト背景上に細線スピード線・集中線・放射スポークをプロシージャル描画するカット",
+        "target_frames": "F148-181 (S04), F340-370 (S08), F371-410 (S09), F411-450 (S10), F606-678 (S16)",
+        "sigma_px": [
+          1.6,
+          2.8
+        ],
+        "gain": [
+          0.28,
+          0.62
+        ],
+        "antialias": "cv.LINE_AA at 2x supersampling + premultiplied alpha downsample",
+        "before_after_measured": "S16 SSIM 0.2082->0.2779 (MAE 49.30->41.84), S08 SSIM 0.4895->0.5365, Bottom-5% SSIM 0.1149->0.1655",
+        "applicable_when": "暗い・中明度の青/紺背景上の高輝度スピード線・集中線・ロゴ光条",
+        "forbidden_when": "白背景上の黒文字・極小テロップ本体（可読性低下・白飛び要因になるためレイヤー分離必須）",
+        "audit_result": "全900f機械計測で改善確認（独立白紙検収では別途造形・質感差により総合未合格）"
+      },
+      "paired_ap": "VM-AP-143",
+      "paired_anti_pattern": "VM-AP-143",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "function": "bloom(im, sigma=2.2, gain=0.45)",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-PRO-207",
+      "domain": "motion_vfx_compositing",
+      "name": "分離シルエット多段スタンプ残像（ラケット・高速物体のステップ残像と前景本体分離）",
+      "title": "分離シルエット多段スタンプ残像（ラケット・高速物体のステップ残像と前景本体分離）",
+      "core_principle": "高速スイングするラケット等の多重残像を生成する際、本体と同じ縁取り・木柄パーツをそのまま複製すると縞模様（キャンディケイン破綻）になる。残像専用キャンバスに単色暖色シルエットを3〜4段ステップ配置＋軽微ブラー（sigma=1.2）で合成した後に、全前景本体を最上位へ一括描画する2パス分離設計を採る。",
+      "why_pro_95": "pass5の赤白縞アコーディオン残像（S12 SSIM=0.4665, MAE=38.07）から、pass7/pass8でS12 SSIM=0.5002（+0.0337）・MAE=34.98（-3.09）・運動相関0.865→0.878へ実測改善。",
+      "credit_scope": "実制作PDCA実測検証（Smash it S12 F481-505 pass5→pass8）",
+      "parameters": {
+        "trigger_condition": "複数の高速移動物体が対向・交差するカットでのステップ残像／スミア表現",
+        "target_frames": "F481-505 (S12_dual_rackets_echo)",
+        "echo_steps": 4,
+        "echo_blur_sigma": 1.2,
+        "echo_palette_rgb": [
+          [
+            196,
+            62,
+            28
+          ],
+          [
+            224,
+            116,
+            84
+          ]
+        ],
+        "before_after_measured": "S12 SSIM 0.4665->0.5002, RGB MAE 38.07->34.98, MCorr 0.865->0.878",
+        "applicable_when": "スポーツ・アクション系の高速スイング・多重露光風モーション演出",
+        "forbidden_when": "実写フォトリアルな光学モーションブラーが求められるカット（Cyclesシャッターブラーを使用）",
+        "audit_result": "全900f実測で改善確認（pass6→pass7→pass8で連続改善）"
+      },
+      "paired_ap": "VM-AP-144",
+      "paired_anti_pattern": "VM-AP-144",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "function": "squeeze() two-pass echo canvas -> hero overlay",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-PRO-208",
+      "domain": "motion_vfx_compositing",
+      "name": "時間コヒーレント固定シード・スポーク回転制御（プロシージャル渦・集中線のストロボ＆フリッカー根絶）",
+      "title": "時間コヒーレント固定シード・スポーク回転制御（プロシージャル渦・集中線のストロボ＆フリッカー根絶）",
+      "core_principle": "周期的スポーク群やスピード線群をフレーム番号シード（random.Random(F)）で毎フレーム再抽選したり、1フレーム角速度がスポーク間隔の半分付近（エイリアシング帯）に入ると、視覚的ストロボとフレーム間輝度差の暴走を引き起こす。固定シード＋連続時間位相駆動＋エイリアシング回避角速度（<=1.4deg/f）を厳守する。",
+      "why_pro_95": "pass6で発生したS04時間ストロボ（cand_motion 54.7 vs ref 15.3、全体運動相関0.9012へ低下）とS16 F661-678ランダムフリッカー（cand_motion 24.7 vs ref 0.30）をpass7/8で根絶し、全体運動相関を0.9012→0.9206へ回復、S04 SSIM 0.2582→0.2924・S16 MCorr 0.675→0.733へ改善。",
+      "credit_scope": "実制作PDCA実測検証（Smash it S04 F148-181 & S16 F661-678 pass6→pass8）",
+      "parameters": {
+        "trigger_condition": "多数の放射スポーク・スピード線・パーティクルをフレーム単位でプロシージャル生成する全シーン",
+        "target_frames": "F148-181 (S04), F661-678 (S16)",
+        "spoke_deg_per_frame_max": 1.35,
+        "deterministic_fixed_seed": true,
+        "before_after_measured": "S04 cand_motion 54.7->24.1, overall motion_corr 0.9012->0.9206, S16 MCorr 0.675->0.733",
+        "applicable_when": "全プロシージャル2D/3Dアニメーション・Geometry Nodes・コード映像",
+        "forbidden_when": "意図的な1〜2fグリッチやフィルムグレイン（グレインは振幅<=1.5に制限）",
+        "audit_result": "全900f実測で時間コヒーレンス回復とSSIM向上を確認"
+      },
+      "paired_ap": "VM-AP-145",
+      "paired_anti_pattern": "VM-AP-145",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "function": "swirl() coherent spoke_rot + breakshot() fixed-seed R6",
+        "editable_first": true
+      }
     }
   ],
   "anti_patterns": [
@@ -11937,7 +12034,16 @@
       "severity": "P0",
       "title": "焼き込み生成AI動画・画像テロップ・1トラック音声納品",
       "symptom": "後から文字修正もBGM調整もできず、クライアント修正で全作り直しになる。",
-      "fix": "編集可能プロジェクト（.jsx/.xml/.otio/.py）＋ネイティブテキスト＋分離音声ステムで納品する。"
+      "fix": "編集可能プロジェクト（.jsx/.xml/.otio/.py）＋ネイティブテキスト＋分離音声ステムで納品する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-001",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-002",
@@ -11945,7 +12051,16 @@
       "severity": "P0",
       "title": "edit_qc_audit未実施の自己申告PASS",
       "symptom": "黒フレーム・無音穴・白飛び・音割れを見逃したまま提出してしまう。",
-      "fix": "書き出し後に必ずedit_qc_audit.pyとコンタクトシート視覚検品を実行し数値を添付する。"
+      "fix": "書き出し後に必ずedit_qc_audit.pyとコンタクトシート視覚検品を実行し数値を添付する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-002",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-003",
@@ -11953,7 +12068,16 @@
       "severity": "P0",
       "title": "冒頭3秒フック不在（ロゴ長回し・導入ダラダラ）",
       "symptom": "SNS・YouTubeで最初の3秒以内に視聴者の過半数が離脱する。",
-      "fix": "0〜2秒以内に結論・違和感・最強ビジュアルを提示し、ロゴは末尾または0.8秒内に収める。"
+      "fix": "0〜2秒以内に結論・違和感・最強ビジュアルを提示し、ロゴは末尾または0.8秒内に収める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-003",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-004",
@@ -11961,7 +12085,16 @@
       "severity": "P0",
       "title": "リニア等速・対称イージングの棒動きモーション",
       "symptom": "パワポ風の安っぽい動きになり、プロモーション映像の質感が出ない。",
-      "fix": "Whip-in（90/10）やSnap-out（10/90）の非対称イージングへ統一する。"
+      "fix": "Whip-in（90/10）やSnap-out（10/90）の非対称イージングへ統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-004",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-005",
@@ -11969,7 +12102,16 @@
       "severity": "P1",
       "title": "中間キー速度ゼロ停止＆毎フレーム折れ線キー",
       "symptom": "連続移動が不自然にカクつき、後からタイミング修正もできなくなる。",
-      "fix": "中間キーをロービング/非ゼロ速度ベジェで繋ぎ、最小限のキーフレーム数で制御する。"
+      "fix": "中間キーをロービング/非ゼロ速度ベジェで繋ぎ、最小限のキーフレーム数で制御する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-005",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-006",
@@ -11977,7 +12119,16 @@
       "severity": "P1",
       "title": "全要素同時出現（ずらしゼロ）＆ブラー未設定",
       "symptom": "画面が一斉にペタッと切り替わり、視線誘導とスピード感が失われる。",
-      "fix": "主→副→補足の順で1〜2fのフォロースルーを設け、高速移動に180°モーションブラーを適用する。"
+      "fix": "主→副→補足の順で1〜2fのフォロースルーを設け、高速移動に180°モーションブラーを適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-006",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-007",
@@ -11985,7 +12136,16 @@
       "severity": "P0",
       "title": "語尾ブツ切りカット＆無音放置ダレ",
       "symptom": "話し終わる前に音が切れて不快になるか、逆に長い無音でテンポが死ぬ。",
-      "fix": "語尾余韻100〜150msを残し、不要な間は0.15〜0.25秒に詰める。"
+      "fix": "語尾余韻100〜150msを残し、不要な間は0.15〜0.25秒に詰める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-007",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-008",
@@ -11993,7 +12153,16 @@
       "severity": "P1",
       "title": "静止→静止のぶつ切り編集（L/Jカット不在）",
       "symptom": "シーン転換が紙芝居のように硬く、視聴者の没入感が毎回切れる。",
-      "fix": "音声を0.3秒先行させるJカットと、動きの途中で繋ぐアクションカットを標準化する。"
+      "fix": "音声を0.3秒先行させるJカットと、動きの途中で繋ぐアクションカットを標準化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-008",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-009",
@@ -12001,7 +12170,16 @@
       "severity": "P0",
       "title": "媒体UI被り（セーフエリア逸脱テロップ）",
       "symptom": "Shorts/Reels/TikTokの右アイコンや下部キャプションに文字が隠れて読めない。",
-      "fix": "横16:9・縦9:16（3媒体共通：左6〜右80%×上15〜下72%）のセーフガイド内に厳格配置する。"
+      "fix": "横16:9・縦9:16（3媒体共通：左6〜右80%×上15〜下72%）のセーフガイド内に厳格配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-009",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-010",
@@ -12009,7 +12187,16 @@
       "severity": "P0",
       "title": "一瞬で消える早すぎテロップ＆低コントラスト直置き",
       "symptom": "読み切る前に文字が消える、または明るい背景に白文字が溶けて判読不能になる。",
-      "fix": "1秒4文字目安＋最小滞留0.8秒、暗幕スクリム/座布団でコントラスト4.5:1以上を機械強制する。"
+      "fix": "1秒4文字目安＋最小滞留0.8秒、暗幕スクリム/座布団でコントラスト4.5:1以上を機械強制する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-010",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-011",
@@ -12017,7 +12204,16 @@
       "severity": "P0",
       "title": "BGM爆音によるナレーション埋没＆ラウドネス逸脱",
       "symptom": "声とBGMが喧嘩して話が入ってこない、または媒体間で音量が極端にバラつく。",
-      "fix": "VO -14〜-16 LUFS基準、BGMはVO下-15〜-20dBダッキング、True Peak <= -1.0 dBTPを厳守する。"
+      "fix": "VO -14〜-16 LUFS基準、BGMはVO下-15〜-20dBダッキング、True Peak <= -1.0 dBTPを厳守する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-011",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-012",
@@ -12025,7 +12221,16 @@
       "severity": "P1",
       "title": "BGM拍無視カット＆末尾ギロチン切断",
       "symptom": "音のリズムと映像の切り替えがチグハグで、ラストもブツ切りで終わる。",
-      "fix": "beat_sheetで拍・小節へ±2f以内で同期し、終端は自然残響または1.5秒フェードで着地する。"
+      "fix": "beat_sheetで拍・小節へ±2f以内で同期し、終端は自然残響または1.5秒フェードで着地する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-012",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-013",
@@ -12033,7 +12238,16 @@
       "severity": "P0",
       "title": "ハイライト白飛び・黒潰れ＆シャッター角破綻",
       "symptom": "顔や背景が白く飛んでディテールが消え、動きがパラパラまたはブレすぎになる。",
-      "fix": "波形モニターで0〜100 IRE内へ収め、180°シャッター則（1/2×fps）を守る。"
+      "fix": "波形モニターで0〜100 IRE内へ収め、180°シャッター則（1/2×fps）を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-013",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-014",
@@ -12041,7 +12255,16 @@
       "severity": "P0",
       "title": "AI動画特有の脈絡ないモーフィング＆物理崩壊",
       "symptom": "手・文字・背景がフレームごとに溶けて変形し、一目でAI生成とバレる。",
-      "fix": "AI素材は2〜3秒以内の短尺インサートや静止画2.5D分離に限定し、文字・人物は実写/ベクターで作る。"
+      "fix": "AI素材は2〜3秒以内の短尺インサートや静止画2.5D分離に限定し、文字・人物は実写/ベクターで作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-014",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-015",
@@ -12049,7 +12272,16 @@
       "severity": "P0",
       "title": "AIデモ臭（抽象ネオン球・意味のないパーティクル乱舞）",
       "symptom": "メッセージと無関係なサイバー粒子や光球が延々回り、何の映像か伝わらない。",
-      "fix": "1カット1メッセージの企画フック（HK-*）から逆算し、意味のない装飾エフェクトを全廃する。"
+      "fix": "1カット1メッセージの企画フック（HK-*）から逆算し、意味のない装飾エフェクトを全廃する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-015",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-016",
@@ -12057,7 +12289,16 @@
       "severity": "P0",
       "title": "全カット均等尺（機械的3.0秒スライス）",
       "symptom": "全カットが同じ長さで切り替わり、感情の緩急とクライマックスが消滅する。",
-      "fix": "導入1.5s→説明3〜4s→サビ0.5〜1.2s連打→余韻2.5sとカット尺に意図的なリズム曲線を作る。"
+      "fix": "導入1.5s→説明3〜4s→サビ0.5〜1.2s連打→余韻2.5sとカット尺に意図的なリズム曲線を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-016",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-017",
@@ -12065,7 +12306,16 @@
       "severity": "P0",
       "title": "色変え文字の別座標分割による空白穴（AIコード動画病）",
       "symptom": "Remotion/Canvas/AE自動生成で1行内の色変え文字を推測X座標で置き、不自然な隙間が空く。",
-      "fix": "単一リッチテキスト・inline <span>・SVG <tspan>・実測グリフ幅で連結する（DT-BASE-001）。"
+      "fix": "単一リッチテキスト・inline <span>・SVG <tspan>・実測グリフ幅で連結する（DT-BASE-001）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-017",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-018",
@@ -12073,7 +12323,16 @@
       "severity": "P1",
       "title": "無根拠な星・波線・飾り英語の画面散布",
       "symptom": "余白を恐れて画面四隅に意味のない図形や飾り英語を散らし、視線が散漫になる。",
-      "fix": "情報階層に不要な装飾を削り、余白とタイポグラフィの対比で品格を作る（DT-BASE-014）。"
+      "fix": "情報階層に不要な装飾を削り、余白とタイポグラフィの対比で品格を作る（DT-BASE-014）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-018",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-019",
@@ -12081,7 +12340,16 @@
       "severity": "P1",
       "title": "AI自動生成の単調ケン・バーンズ（全静止画1.0→1.1等速ズーム）",
       "symptom": "全写真が同じ速度でじわっと寄るだけで、スライドショー感とAI臭が出る。",
-      "fix": "被写体と背景を2.5Dレイヤー分離し、非対称イージングのプッシュインや視差カメラワークを与える。"
+      "fix": "被写体と背景を2.5Dレイヤー分離し、非対称イージングのプッシュインや視差カメラワークを与える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-019",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-020",
@@ -12089,7 +12357,16 @@
       "severity": "P1",
       "title": "トランジション見本市（全カット別エフェクト乱用）",
       "symptom": "ワイプ・キューブ・ズーム・グリッチを毎カット変えて安っぽいテンプレ感が出る。",
-      "fix": "基本はハードカット85%＋作品ルールに沿った統一トランジション1〜2種に絞る。"
+      "fix": "基本はハードカット85%＋作品ルールに沿った統一トランジション1〜2種に絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-020",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-021",
@@ -12097,7 +12374,16 @@
       "severity": "P1",
       "title": "全画面ネオン・グロー過多（暗背景×発光シアン/マゼンタ）",
       "symptom": "AI動画テンプレ特有のギラついた発光に頼り、ブランド信頼感が落ちる。",
-      "fix": "ブランド色2〜3色（70:25:5）と抑制されたエッジライト・紙/フィルム質感で品格を出す。"
+      "fix": "ブランド色2〜3色（70:25:5）と抑制されたエッジライト・紙/フィルム質感で品格を出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-021",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-022",
@@ -12105,7 +12391,16 @@
       "severity": "P1",
       "title": "感情曲線フラット（問題提起→解決の起伏ゼロ）",
       "symptom": "最初から最後まで同じテンションで機能紹介が続き、視聴後に何も残らない。",
-      "fix": "Layer 2構成（ST-*）に基づき、違和感→共感→転換点→カタルシス→CTAの感情曲線を設計する。"
+      "fix": "Layer 2構成（ST-*）に基づき、違和感→共感→転換点→カタルシス→CTAの感情曲線を設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-022",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-023",
@@ -12113,7 +12408,16 @@
       "severity": "P1",
       "title": "AIナレーション抑揚フラット＆専門用語棒読み",
       "symptom": "合成音声が平坦に流れ、重要なキーワードや間が全く際立たない。",
-      "fix": "重要語の前に0.25sのタメを置き、イントネーション・スピード・音高を手動微調整する。"
+      "fix": "重要語の前に0.25sのタメを置き、イントネーション・スピード・音高を手動微調整する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-023",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-024",
@@ -12121,7 +12425,16 @@
       "severity": "P1",
       "title": "3Dカメラの無意味な360度ぐるぐる回転",
       "symptom": "カメラが理由なく空間を旋回し続け、視聴者が酔い主役を見失う。",
-      "fix": "カメラ移動は「寄り＝強調」「引き＝状況開示」「横移動＝時間経過」の動機に限定する。"
+      "fix": "カメラ移動は「寄り＝強調」「引き＝状況開示」「横移動＝時間経過」の動機に限定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-024",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-025",
@@ -12129,7 +12442,16 @@
       "severity": "P1",
       "title": "テンプレSE（毎回同じウーッシュ音）の機械連打",
       "symptom": "全テロップ出現に同じ派手なWhooshを鳴らし、うるさく素人/AIテンプレ臭くなる。",
-      "fix": "SEは強弱3段（マイクロクリック・中スウィッシュ・大インパクト）を使い分け-18〜-12dBに抑える。"
+      "fix": "SEは強弱3段（マイクロクリック・中スウィッシュ・大インパクト）を使い分け-18〜-12dBに抑える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-025",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-026",
@@ -12137,7 +12459,16 @@
       "severity": "P1",
       "title": "映像と無関係なストックB-rollの羅列（握手・笑顔・地球儀）",
       "symptom": "言葉と映像が表面的な連想ゲームになり、リアリティと説得力が消える。",
-      "fix": "具体的な現場・手元・プロダクト画面・実測グラフなど固有性の高い映像で語る。"
+      "fix": "具体的な現場・手元・プロダクト画面・実測グラフなど固有性の高い映像で語る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-026",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-027",
@@ -12145,7 +12476,16 @@
       "severity": "P1",
       "title": "文字と被写体の衝突（顔・目にテロップ被り）",
       "symptom": "自動配置テロップが人物の顎や目、製品ロゴに重なってしまう。",
-      "fix": "人物・主役とのクリアランス最低32〜48px（1080p基準）を機械確保する（DT-BASE-009）。"
+      "fix": "人物・主役とのクリアランス最低32〜48px（1080p基準）を機械確保する（DT-BASE-009）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-027",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-028",
@@ -12153,7 +12493,16 @@
       "severity": "P1",
       "title": "横16:9の単純中央クロップによる9:16縦動画化",
       "symptom": "両端の人物やテロップが見切れ、縦画面特有の没入感がゼロになる。",
-      "fix": "縦9:16専用にリフレーム・上下2分割レイアウト・セーフエリア再設計を行う。"
+      "fix": "縦9:16専用にリフレーム・上下2分割レイアウト・セーフエリア再設計を行う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-028",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-029",
@@ -12161,7 +12510,16 @@
       "severity": "P1",
       "title": "フレームレート混在によるジャダー（24/30/60fps無計画混載）",
       "symptom": "異なるfps素材をそのまま並べて動きがガクガク引っかかる。",
-      "fix": "シーケンス基準fps（24または30fps）を統一し、スローは60fps撮影の40%/50%整数比で扱う。"
+      "fix": "シーケンス基準fps（24または30fps）を統一し、スローは60fps撮影の40%/50%整数比で扱う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-029",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-030",
@@ -12169,7 +12527,16 @@
       "severity": "P1",
       "title": "AI背景差し替えのエッジちらつき＆ライティング不一致",
       "symptom": "人物の輪郭にハロや緑縁が残り、背景の光方向と顔の影が逆を向く。",
-      "fix": "ID-V2Vリライトまたはライトラップ＋エッジフェザー＋影色温度一致で物理統合する。"
+      "fix": "ID-V2Vリライトまたはライトラップ＋エッジフェザー＋影色温度一致で物理統合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-030",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-031",
@@ -12177,7 +12544,16 @@
       "severity": "P1",
       "title": "過剰なデータカード・UIモックの同時詰め込み",
       "symptom": "1画面にグラフ3個＋テキスト50文字を同時に出し、2秒で何も読めない。",
-      "fix": "1カット1情報（最大13〜18文字・主グラフ1点）へ削減し、視線を1点に誘導する。"
+      "fix": "1カット1情報（最大13〜18文字・主グラフ1点）へ削減し、視線を1点に誘導する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-031",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-032",
@@ -12185,7 +12561,16 @@
       "severity": "P1",
       "title": "ロゴ・エンドカードの唐突なフェード終了（CTA不在）",
       "symptom": "映像が終わった後に視聴者が何をすべきか分からず機会損失する。",
-      "fix": "最終3〜5秒で明確なCTA＋余韻音＋ブランドロゴをセーフエリア内で静かに定着させる。"
+      "fix": "最終3〜5秒で明確なCTA＋余韻音＋ブランドロゴをセーフエリア内で静かに定着させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-032",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-033",
@@ -12193,7 +12578,16 @@
       "severity": "P1",
       "title": "色空間・ガンマタグ誤設定（Rec.709 / sRGB / QuickTime色ズレ）",
       "symptom": "書き出し後に映像が白っぽく眠くなる、または異常に彩度が濃くなる。",
-      "fix": "Rec.709-A / Color Primaries 1-1-1タグを統一し、書き出しMP4をブラウザとプレイヤーで実測確認する。"
+      "fix": "Rec.709-A / Color Primaries 1-1-1タグを統一し、書き出しMP4をブラウザとプレイヤーで実測確認する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-033",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-034",
@@ -12201,7 +12595,16 @@
       "severity": "P1",
       "title": "1カット内の複数カメラモーション衝突（ズーム＋パン＋回転同時）",
       "symptom": "動きが喧嘩して素人/AIデモっぽくなり、主役が定まらない。",
-      "fix": "1カットにつき主カメラ軸は1〜2軸までに制限し、終点に静止ホールド（0.3s）を作る。"
+      "fix": "1カットにつき主カメラ軸は1〜2軸までに制限し、終点に静止ホールド（0.3s）を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-034",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-035",
@@ -12209,7 +12612,16 @@
       "severity": "P1",
       "title": "カット前後での動きの勢い断絶（方向逆転ジャンプ）",
       "symptom": "左→右へ高速パンした直後に右→左へ逆流し、視覚的な酔いを起こす。",
-      "fix": "カット境界の運動ベクトル方向を一致させ、慣性マッチカットで滑らかに繋ぐ。"
+      "fix": "カット境界の運動ベクトル方向を一致させ、慣性マッチカットで滑らかに繋ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-035",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-036",
@@ -12217,7 +12629,16 @@
       "severity": "P0",
       "title": "イマジナリーライン越え（視線方向の反転事故）",
       "symptom": "対話シーンで2人が同じ方向を向いてしまい、空間関係が崩壊する。",
-      "fix": "180度ルールを守り、軸を跨ぐときはニュートラルショットやカメラ移動で明示的に越える。"
+      "fix": "180度ルールを守り、軸を跨ぐときはニュートラルショットやカメラ移動で明示的に越える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-036",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-037",
@@ -12225,7 +12646,16 @@
       "severity": "P0",
       "title": "ジャンプカット事故（30度未満・同サイズ繋ぎ）",
       "symptom": "意図のない同画角繋ぎで画面がガクッと飛び、編集ミスに見える。",
-      "fix": "角度30度以上変えるか、バストアップ⇔クローズアップ等サイズを2段階変える（意図的ジェットカット時はインサート併用）。"
+      "fix": "角度30度以上変えるか、バストアップ⇔クローズアップ等サイズを2段階変える（意図的ジェットカット時はインサート併用）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-037",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-038",
@@ -12233,7 +12663,16 @@
       "severity": "P0",
       "title": "反響・エアコンノイズ放置の素人収音",
       "symptom": "風呂場のような部屋鳴りやサーッという空調音が残り、映像全体が安っぽくなる。",
-      "fix": "ピンマイク/ショットガン近接収録＋HPF 80Hz＋自然なDe-reverb/De-noise（過剰ロボット化禁止）で整音する。"
+      "fix": "ピンマイク/ショットガン近接収録＋HPF 80Hz＋自然なDe-reverb/De-noise（過剰ロボット化禁止）で整音する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-038",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-039",
@@ -12241,7 +12680,16 @@
       "severity": "P0",
       "title": "人物の頭上余白（ヘッドルーム）過大・首切りフレーミング",
       "symptom": "人物が画面下に沈みすぎたり、顎や関節で切れて不安定に見える。",
-      "fix": "三分割法の上線に目の高さを合わせ、関節（首・手首・膝）を避けてフレーミングする。"
+      "fix": "三分割法の上線に目の高さを合わせ、関節（首・手首・膝）を避けてフレーミングする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-039",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-040",
@@ -12249,7 +12697,16 @@
       "severity": "P0",
       "title": "カット間の明るさ・ホワイトバランス暴れ",
       "symptom": "カットが切り替わるたびに画面が青くなったり黄色くなったりして素人感が出る。",
-      "fix": "一次補正で全カットの露出（IRE）とグレーバランス・肌色ラインを統一してからルックを乗せる。"
+      "fix": "一次補正で全カットの露出（IRE）とグレーバランス・肌色ラインを統一してからルックを乗せる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-040",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-041",
@@ -12257,7 +12714,16 @@
       "severity": "P1",
       "title": "白壁ベタ付けフラット照明（立体感ゼロ）",
       "symptom": "被写体を白い壁のすぐ前に置いて正面光だけで撮り、証明写真のような平面画になる。",
-      "fix": "被写体を壁から2m以上離し、斜め45°キーライト＋逆光リムライト＋背景ボケで奥行きを作る。"
+      "fix": "被写体を壁から2m以上離し、斜め45°キーライト＋逆光リムライト＋背景ボケで奥行きを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-041",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-042",
@@ -12265,7 +12731,16 @@
       "severity": "P1",
       "title": "手ブレ・マイクロジッター放置",
       "symptom": "三脚なしの手持ち撮影で細かな震えが続き、視聴者が疲れる。",
-      "fix": "三脚・ジンバル・適切なワープスタビライザー（クロップ5%以内）で安定させる。"
+      "fix": "三脚・ジンバル・適切なワープスタビライザー（クロップ5%以内）で安定させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-042",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-043",
@@ -12273,7 +12748,16 @@
       "severity": "P1",
       "title": "ピント迷い（AFハンチング）＆背景ピント抜け",
       "symptom": "話している人物から背景へAFが抜けてボケるカットをそのまま使ってしまう。",
-      "fix": "インタビューはMF固定または瞳AFロック、ピント外れフレームはB-rollインサートで即カバーする。"
+      "fix": "インタビューはMF固定または瞳AFロック、ピント外れフレームはB-rollインサートで即カバーする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-043",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-044",
@@ -12281,7 +12765,16 @@
       "severity": "P1",
       "title": "水平傾き（ダッチアングル誤爆）",
       "symptom": "意図がないのに地平線や建築の垂直線が1〜3度傾いて落ち着かない。",
-      "fix": "グリッド水準器と編集時の0.5〜2°回転補正で垂直・水平をビシッと揃える。"
+      "fix": "グリッド水準器と編集時の0.5〜2°回転補正で垂直・水平をビシッと揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-044",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-045",
@@ -12289,7 +12782,16 @@
       "severity": "P1",
       "title": "過剰彩度＆シャドウ青すぎのやりすぎLUTポン乗せ",
       "symptom": "派手なLUTを100%そのまま乗せて肌がオレンジ焼け・暗部が潰れる。",
-      "fix": "一次補正後にLUT強度を25〜50%へ抑え、肌トーンと黒レベルをスコープで再調整する。"
+      "fix": "一次補正後にLUT強度を25〜50%へ抑え、肌トーンと黒レベルをスコープで再調整する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-045",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-046",
@@ -12297,7 +12799,16 @@
       "severity": "P1",
       "title": "テロップ書体・色・装飾のカットごとバラバラ病",
       "symptom": "場面ごとにフォントや縁取り幅が変わり、素人YouTuber風の雑多な印象になる。",
-      "fix": "書体は1〜2種、テロップ階層（通常・強調・補足）をスタイルプリセットで全編固定する。"
+      "fix": "書体は1〜2種、テロップ階層（通常・強調・補足）をスタイルプリセットで全編固定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-046",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-047",
@@ -12305,7 +12816,16 @@
       "severity": "P1",
       "title": "インサート（B-roll）の意味不明な長尺・文脈不一致",
       "symptom": "話している内容と無関係な風景を5秒以上流し、話の筋が見失われる。",
-      "fix": "インサートは発言キーワードを補強する具体画を1.5〜3.0秒でテンポよく差し込む。"
+      "fix": "インサートは発言キーワードを補強する具体画を1.5〜3.0秒でテンポよく差し込む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-047",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-048",
@@ -12313,7 +12833,16 @@
       "severity": "P1",
       "title": "黒フレーム1f混入・クリップ端ゴミフレーム残存",
       "symptom": "カットの隙間に1フレームだけ黒画面や別カットの切れ端がフラッシュする。",
-      "fix": "タイムライン全ギャップ検査と書き出し後のフレーム単位検品で1fゴミを根絶する。"
+      "fix": "タイムライン全ギャップ検査と書き出し後のフレーム単位検品で1fゴミを根絶する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-048",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-049",
@@ -12321,7 +12850,16 @@
       "severity": "P1",
       "title": "ステレオ片耳収音（モノラル素材Lチャンネルのみ）",
       "symptom": "インタビュー音声が左耳からしか聴こえず、致命的な視聴不快感になる。",
-      "fix": "マイク収録モノラル音声は必ずデュアルモノ（センター定位）へ変換しL/R均等化する。"
+      "fix": "マイク収録モノラル音声は必ずデュアルモノ（センター定位）へ変換しL/R均等化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-049",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-050",
@@ -12329,7 +12867,16 @@
       "severity": "P1",
       "title": "クロスフェードなしの音声クリップ繋ぎ（プチノイズ）",
       "symptom": "カット境界で波形がゼロクロスせず、毎カット「ブツッ」とクリック音が鳴る。",
-      "fix": "全音声カット点へ3〜10msのコンスタントパワークロスフェードを標準適用する。"
+      "fix": "全音声カット点へ3〜10msのコンスタントパワークロスフェードを標準適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-050",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-051",
@@ -12337,7 +12884,16 @@
       "severity": "P1",
       "title": "環境音（ルームトーン）欠落による不自然な無音穴",
       "symptom": "ノイズ除去やカット間に完全無音が入り、耳が詰まった違和感が出る。",
-      "fix": "撮影現場のルームトーンを-45〜-50dBFSで床敷きし、音声の連続性を保つ。"
+      "fix": "撮影現場のルームトーンを-45〜-50dBFSで床敷きし、音声の連続性を保つ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-051",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-052",
@@ -12345,7 +12901,16 @@
       "severity": "P1",
       "title": "単調な同一ショットサイズ連続（ずっとバストアップ）",
       "symptom": "最初から最後まで同じ画角が続き、視覚的変化がなく30秒で飽きられる。",
-      "fix": "ワイド（状況）→ミディアム（話者）→クローズアップ（感情・手元）の3サイズを交互に組む。"
+      "fix": "ワイド（状況）→ミディアム（話者）→クローズアップ（感情・手元）の3サイズを交互に組む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-052",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-053",
@@ -12353,7 +12918,16 @@
       "severity": "P1",
       "title": "説明過多の1カット長回し（情報過負荷）",
       "symptom": "1つの画面に説明を詰め込みすぎて、視聴者が要点を記憶できない。",
-      "fix": "1セクション1主張に分割し、見出しテロップ→具体例→まとめの3拍子で進める。"
+      "fix": "1セクション1主張に分割し、見出しテロップ→具体例→まとめの3拍子で進める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-053",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-054",
@@ -12361,7 +12935,16 @@
       "severity": "P1",
       "title": "フリッカー（LED/蛍光灯の縞模様点滅）放置",
       "symptom": "電源周波数とシャッター速度が合わず画面に横縞が走ったまま編集する。",
-      "fix": "東日本1/50・1/100s、西日本1/60・1/120sで撮影し、既存素材はデフリッカー処理を行う。"
+      "fix": "東日本1/50・1/100s、西日本1/60・1/120sで撮影し、既存素材はデフリッカー処理を行う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-054",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-055",
@@ -12369,7 +12952,16 @@
       "severity": "P1",
       "title": "ローワーサード（肩書帯）の居座りすぎ・出し直し忘れ",
       "symptom": "話者が切り替わっても前の肩書が残る、または30秒間ずっと出っぱなしになる。",
-      "fix": "肩書帯は話者登場後0.5sで出し3.5〜5.0sで綺麗に退場させ、再登場時は短く出す。"
+      "fix": "肩書帯は話者登場後0.5sで出し3.5〜5.0sで綺麗に退場させ、再登場時は短く出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-055",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-056",
@@ -12377,7 +12969,16 @@
       "severity": "P1",
       "title": "エンドロール・著作権表記の可読性崩壊（小さすぎ＆速すぎ）",
       "symptom": "クレジットや注釈が12px未満または超高速スクロールで全く読めない。",
-      "fix": "1080p基準で注釈最小24px以上・コントラスト4.5:1以上・十分な滞留時間を確保する。"
+      "fix": "1080p基準で注釈最小24px以上・コントラスト4.5:1以上・十分な滞留時間を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-056",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-057",
@@ -12385,7 +12986,16 @@
       "severity": "P1",
       "title": "書き出しビットレート不足による暗部ブロックノイズ",
       "symptom": "暗いシネマティックシーンが圧縮でモザイク状に崩壊する。",
-      "fix": "1080p配信マスターはH.264/HEVC 15〜25Mbps（2-passまたはCRF 16〜18）＋極薄フィルムグレインでバンディングを防ぐ。"
+      "fix": "1080p配信マスターはH.264/HEVC 15〜25Mbps（2-passまたはCRF 16〜18）＋極薄フィルムグレインでバンディングを防ぐ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-057",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-058",
@@ -12393,7 +13003,16 @@
       "severity": "P1",
       "title": "3Dモデルのプラスチック質感（ラフネス均一・ベベル無し）",
       "symptom": "CGオブジェクトの角がカミソリのように鋭く、反射も均一で嘘っぽく見える。",
-      "fix": "エッジベベル＋ラフネスマップの微揺らぎ＋アンビエントオクルージョンで物理実在感を出す。"
+      "fix": "エッジベベル＋ラフネスマップの微揺らぎ＋アンビエントオクルージョンで物理実在感を出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-058",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-059",
@@ -12401,7 +13020,16 @@
       "severity": "P1",
       "title": "音楽のジャンル・テンポと映像カット尺のミスマッチ",
       "symptom": "しっとりしたバラードに0.4秒連打カットを乗せるなど、音と画の情緒が衝突する。",
-      "fix": "BGMのBPMとエネルギー曲線に合わせてカット平均尺（ASL）とモーション速度を設計する。"
+      "fix": "BGMのBPMとエネルギー曲線に合わせてカット平均尺（ASL）とモーション速度を設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-059",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-060",
@@ -12409,7 +13037,16 @@
       "severity": "P1",
       "title": "スマホ実機・無音再生（ミュート視聴）の未検証",
       "symptom": "SNSフィードの無音自動再生でテロップもフックも伝わらず素通りされる。",
-      "fix": "無音状態でも冒頭3秒と要点テロップだけで内容が100%伝わることを実機サイズで確認する。"
+      "fix": "無音状態でも冒頭3秒と要点テロップだけで内容が100%伝わることを実機サイズで確認する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-060",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-061",
@@ -12417,7 +13054,16 @@
       "severity": "P0",
       "title": "空間・文脈から遊離した主役の貼り付け配置（接地・必然性の不在）",
       "symptom": "背景空間や楽曲の文脈と無関係に、バラバラの静止画や素材を脈絡なく並べて拡縮・移動しているだけに見え、主役がそこに存在する必然性が感じられない。",
-      "fix": "主役（人物・キャラ・商品等）は背景空間との物理的・物語的接点（接地・共通パース・光源/影の一致・連続した振る舞い）を設計したうえで配置し、脈絡のない静止画の貼り付け移動だけで済ませない。"
+      "fix": "主役（人物・キャラ・商品等）は背景空間との物理的・物語的接点（接地・共通パース・光源/影の一致・連続した振る舞い）を設計したうえで配置し、脈絡のない静止画の貼り付け移動だけで済ませない。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-061",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-062",
@@ -12425,7 +13071,16 @@
       "severity": "P1",
       "title": "小振幅・高周波の往復振動による不自然な物理表現",
       "symptom": "浮遊・風揺れ・無重力などを表現しようとして小刻みな往復サイン波を与え、狙った物理現象ではなく「ただプルプル震えている」チープな動きになる。",
-      "fix": "安易なその場往復振動を避け、対象の質量・重力・慣性・発生源（どこから生まれどこへ流れるか）に沿った大きな移動軌道と自然な回転・緩急で物理挙動を設計する。"
+      "fix": "安易なその場往復振動を避け、対象の質量・重力・慣性・発生源（どこから生まれどこへ流れるか）に沿った大きな移動軌道と自然な回転・緩急で物理挙動を設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-062",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-063",
@@ -12433,7 +13088,16 @@
       "severity": "P0",
       "title": "実音声と未照合の文字・演出タイミング配置",
       "symptom": "仮テキストや機械的な等間隔タイミングだけで歌詞・字幕・演出を配置し、実際の歌唱や発話の内容・開始位置とズレて強い違和感を生む。",
-      "fix": "歌唱・ナレーション・SEに連動する文字や演出は、必ず実音声の波形・発音タイミングを実測したうえで、実際の内容および発音開始位置と精密に同期させる。"
+      "fix": "歌唱・ナレーション・SEに連動する文字や演出は、必ず実音声の波形・発音タイミングを実測したうえで、実際の内容および発音開始位置と精密に同期させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-063",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-064",
@@ -12441,7 +13105,16 @@
       "severity": "P0",
       "title": "楽曲のリズム構造を無視した機械的均等編集（グルーヴ喪失）",
       "symptom": "楽曲が持つアクセントやうねり（裏拍・溜め・ブレイク等）を無視して機械的な均等尺・均一な動きで組み、音のノリと映像が分離してしまう。",
-      "fix": "実音源のリズム構造（強拍・弱拍・裏拍・ブレイク）を解析し、音の手前の予備動作（タメ）→アクセントでの着地/切替→余韻という身体的な緩急でカット割りとモーションを設計する。"
+      "fix": "実音源のリズム構造（強拍・弱拍・裏拍・ブレイク）を解析し、音の手前の予備動作（タメ）→アクセントでの着地/切替→余韻という身体的な緩急でカット割りとモーションを設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-064",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-065",
@@ -12449,7 +13122,16 @@
       "severity": "P1",
       "title": "画風・表情・書体・描画端の事前検証不足によるAI臭・破綻混入",
       "symptom": "汎用生成のテンプレ顔や画一的な表情、事務用フォントの流用、文字化け（豆腐文字）、不要な枠線や画面端の歪み破綻が残ったまま本制作へ進んでしまう。",
-      "fix": "案件に合う画風（画風特徴と表情バリエーションを分離）とプロ書体を事前に少量比較・グリフ確認し、FX境界やレンズ歪み端を含めて書き出し前に実物検品する。"
+      "fix": "案件に合う画風（画風特徴と表情バリエーションを分離）とプロ書体を事前に少量比較・グリフ確認し、FX境界やレンズ歪み端を含めて書き出し前に実物検品する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-065",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-066",
@@ -12457,7 +13139,16 @@
       "severity": "P1",
       "title": "切り抜き素材の辺見切れ・焼き込み落ち影の浮遊放置",
       "symptom": "切り抜き素材の四辺に指先・靴先・小物がぶつかって途切れたまま画面内側へ配置される、または足元の落ち影が素材へ焼き込まれたまま空中で一緒に浮遊する。",
-      "fix": "切り抜き素材は四辺境界の非透明画素を機械検査して見切れを排除し、床の落ち影は素材本体から分離して空間の接地面側（独立レイヤー）で描画する。"
+      "fix": "切り抜き素材は四辺境界の非透明画素を機械検査して見切れを排除し、床の落ち影は素材本体から分離して空間の接地面側（独立レイヤー）で描画する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-066",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-067",
@@ -12465,7 +13156,16 @@
       "severity": "P1",
       "title": "時刻表示・音連動のフレーム参照基準不整合（時計逆行・前景背景ズレ）",
       "symptom": "画面上のタイムコードやカウンターで秒とフレームの繰上がりがズレて逆行する、または背景と前景が別々の時刻基準で音解析データを参照し連動が崩れる。",
-      "fix": "タイムコード表示・モーション・音連動の参照先はすべて単一の通算フレーム番号から一括算出し、単調増加および前景・背景の参照時刻一致を機械検証する。"
+      "fix": "タイムコード表示・モーション・音連動の参照先はすべて単一の通算フレーム番号から一括算出し、単調増加および前景・背景の参照時刻一致を機械検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-067",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-068",
@@ -12473,7 +13173,16 @@
       "severity": "P1",
       "title": "編集データと完成動画の仕様乖離・未キー化・無保存終了リスク",
       "symptom": "付属の編集スクリプトと完成動画の配置・カット内容が食い違う、3Dシーンに編集可能なキーフレーム（Action）が残っていない、またはスクリプトが未保存プロジェクトを無確認で閉じる。",
-      "fix": "編集データ（AE/Blender/XML等）は完成動画と同一仕様に完全同期させ、動きは編集可能なキーフレームとして保存し、自動化スクリプトには既存プロジェクトの無保存破棄を防ぐ安全ガードを入れる。"
+      "fix": "編集データ（AE/Blender/XML等）は完成動画と同一仕様に完全同期させ、動きは編集可能なキーフレームとして保存し、自動化スクリプトには既存プロジェクトの無保存破棄を防ぐ安全ガードを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-068",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-069",
@@ -12481,7 +13190,16 @@
       "severity": "P1",
       "title": "主役の顔・目への文字重なり＆セーフエリア逸脱・ID誤引用",
       "symptom": "テロップや装飾帯が人物の目元に被る、必須ラベルがタイトルセーフ外へはみ出す、また検収・制作レポートで図鑑IDの実内容を確認せず誤引用する。",
-      "fix": "主役の顔・目領域と文字配置を分離（必要時は主役の背面へ配置）して全重要情報を安全域内へ収め、引用する図鑑・NGのIDは正本JSONの実定義と照合してから記載する。"
+      "fix": "主役の顔・目領域と文字配置を分離（必要時は主役の背面へ配置）して全重要情報を安全域内へ収め、引用する図鑑・NGのIDは正本JSONの実定義と照合してから記載する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-069",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-070",
@@ -12490,7 +13208,16 @@
       "severity": "P1",
       "symptom": "瞬き・口パク・フラッシュ・切替FXなど特定フレームでのみ発動する手続き的描画が、顔や画面上で位置ズレ・二重化破綻を起こしているが、通常カット代表静止画の抽出タイミングとズレて検品をすり抜ける。",
       "root_cause": "髪や輪郭を含む概算バウンディングボックスから目・口位置を推測して幾何図形を上書きし、かつ『発動中の実フレーム』を1枚も検品シートに含めなかったこと。",
-      "fix": "①顔パーツへの推測座標による幾何図形上書きを禁止し、専用差分レイヤーまたは実ピクセルマスクで制御する。②周期・条件発動する演出は、必ず『発動フレーム本体＋前後1f』を自動抽出して目視検品シートに含める。"
+      "fix": "①顔パーツへの推測座標による幾何図形上書きを禁止し、専用差分レイヤーまたは実ピクセルマスクで制御する。②周期・条件発動する演出は、必ず『発動フレーム本体＋前後1f』を自動抽出して目視検品シートに含める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-070",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-071",
@@ -12499,7 +13226,16 @@
       "severity": "P1",
       "symptom": "キャラクターや前景素材の衣服・肌の内部が誤って透明化され、背景の棚・文字・光が被写体の胴体や腕を貫通して見えてしまう。",
       "root_cause": "被写体のハイライトや影色（白服の水色影など）と色相が近い背景に対してグローバル色距離で内部領域まで透過処理を行い、さらに灰白チェッカー盤上でのみ目視確認したため白服の透過穴を影と誤認したこと。",
-      "fix": "①背景抜きは外周フラッドフィルを基本とし、被写体色と被らない高対比背景（または専用マット抽出モデル）を使う。②透過素材の検品では四辺チェックに加え、必ず『高彩度マゼンタ(#FF00FF)背景合成の目視』と『閉輪郭内部の透過穴(interior_hole_px)自動検出』を実施する。"
+      "fix": "①背景抜きは外周フラッドフィルを基本とし、被写体色と被らない高対比背景（または専用マット抽出モデル）を使う。②透過素材の検品では四辺チェックに加え、必ず『高彩度マゼンタ(#FF00FF)背景合成の目視』と『閉輪郭内部の透過穴(interior_hole_px)自動検出』を実施する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-071",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-072",
@@ -12511,7 +13247,16 @@
       "fix": "肘の向きと袖で囲う顔の幅を先に合わせ、目の開閉と画角を別工程で調整する。",
       "fix_recipe": "VM-PRO-124",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s"
+      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-072",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-073",
@@ -12523,7 +13268,16 @@
       "fix": "頭頂と顎下の見える比率を描き替える。胸の中心線と両袖を前後の姿勢に残す。",
       "fix_recipe": "VM-PRO-125",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s"
+      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-073",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-074",
@@ -12535,7 +13289,16 @@
       "fix": "中間に背面を置き、支柱より手前を横切る輪郭を背もたれに渡す。足は座面と別に軌道を取る。",
       "fix_recipe": "VM-PRO-126",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s"
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-074",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-075",
@@ -12547,7 +13310,16 @@
       "fix": "周囲の登場を口の変化より先にずらす。最も沈む絵で指先と目の間を開け、戻る途中でも視線が通るようにする。",
       "fix_recipe": "VM-PRO-127",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s"
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-075",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-076",
@@ -12559,7 +13331,16 @@
       "fix": "幅を変えない試作で底と甲だけを交互に描く。読みやすくなったら横移動を戻す。",
       "fix_recipe": "VM-PRO-128",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s"
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-076",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-077",
@@ -12577,6 +13358,15 @@
         "origin": "VM-PRO-129",
         "applies_to": "ACT-03",
         "scope": "別作品からの類推。参照元は映像正本のVM-PRO-129。"
+      },
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-077",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
       }
     },
     {
@@ -12604,7 +13394,16 @@
       "derived_from_windows": [
         "ACT-01",
         "ACT-07"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-078",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-079",
@@ -12629,7 +13428,16 @@
       "derived_from_windows": [
         "ACT-02",
         "ACT-10"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-079",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-080",
@@ -12656,7 +13464,16 @@
       "derived_from_windows": [
         "ACT-04",
         "ACT-08"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-080",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-081",
@@ -12683,7 +13500,16 @@
       "derived_from_windows": [
         "ACT-05",
         "ACT-11"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-081",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-082",
@@ -12708,7 +13534,16 @@
       "derived_from_windows": [
         "ACT-06",
         "ACT-12"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-082",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-083",
@@ -12720,7 +13555,16 @@
       "fix": "先に合流後の顔の大きさと手の位置を直す。ひとつ前の袖を手前に戻し、その重なりを保てる位置から顔を出す。列全体を一枚の絵として動かすのは避ける。",
       "fix_recipe": "VM-PRO-130",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s"
+      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-083",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-084",
@@ -12728,7 +13572,16 @@
       "severity": "P0",
       "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ",
       "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ",
-      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-084",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-085",
@@ -12736,7 +13589,16 @@
       "severity": "P0",
       "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕",
       "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕",
-      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-085",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-086",
@@ -12744,7 +13606,16 @@
       "severity": "P0",
       "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする",
       "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする",
-      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-086",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-087",
@@ -12752,7 +13623,16 @@
       "severity": "P0",
       "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する",
       "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する",
-      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-087",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-088",
@@ -12760,7 +13640,16 @@
       "severity": "P0",
       "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る",
       "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る",
-      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-088",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-089",
@@ -12768,7 +13657,16 @@
       "severity": "P0",
       "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る",
       "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る",
-      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-089",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-090",
@@ -12776,7 +13674,16 @@
       "severity": "P0",
       "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる",
       "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる",
-      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-090",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-091",
@@ -12784,7 +13691,16 @@
       "severity": "P0",
       "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス",
       "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス",
-      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-091",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-092",
@@ -12792,7 +13708,16 @@
       "severity": "P0",
       "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる",
       "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる",
-      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-092",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-093",
@@ -12800,7 +13725,16 @@
       "severity": "P0",
       "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする",
       "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする",
-      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-093",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-094",
@@ -12808,7 +13742,16 @@
       "severity": "P1",
       "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
       "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
-      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-094",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-095",
@@ -12816,7 +13759,16 @@
       "severity": "P1",
       "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
       "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
-      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-095",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-096",
@@ -12824,7 +13776,16 @@
       "severity": "P1",
       "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
       "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
-      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-096",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-097",
@@ -12832,7 +13793,16 @@
       "severity": "P1",
       "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
       "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
-      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-097",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-098",
@@ -12840,7 +13810,16 @@
       "severity": "P1",
       "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
       "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
-      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-098",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-099",
@@ -12848,7 +13827,16 @@
       "severity": "P1",
       "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（Web CM 15秒高維持率仕様）",
       "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（Web CM 15秒高維持率仕様）",
-      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-099",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-100",
@@ -12856,7 +13844,16 @@
       "severity": "P1",
       "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（ブランドムービー高品位ルック仕様）",
       "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（ブランドムービー高品位ルック仕様）",
-      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-100",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-101",
@@ -12864,7 +13861,16 @@
       "severity": "P1",
       "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
       "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
-      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-101",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-102",
@@ -12872,7 +13878,16 @@
       "severity": "P1",
       "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（MV 30秒ハイブリッド構成）",
       "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（MV 30秒ハイブリッド構成）",
-      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-102",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-103",
@@ -12880,7 +13895,16 @@
       "severity": "P1",
       "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（Web CM 15秒高維持率仕様）",
       "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（Web CM 15秒高維持率仕様）",
-      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-103",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-104",
@@ -12888,7 +13912,16 @@
       "severity": "P1",
       "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（ブランドムービー高品位ルック仕様）",
       "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（ブランドムービー高品位ルック仕様）",
-      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-104",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-105",
@@ -12896,7 +13929,16 @@
       "severity": "P1",
       "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（ショート縦型リパーパス対応）",
       "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（ショート縦型リパーパス対応）",
-      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-105",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-106",
@@ -12904,7 +13946,16 @@
       "severity": "P1",
       "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（MV 30秒ハイブリッド構成）",
       "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（MV 30秒ハイブリッド構成）",
-      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-106",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-107",
@@ -12912,7 +13963,16 @@
       "severity": "P1",
       "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（Web CM 15秒高維持率仕様）",
       "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（Web CM 15秒高維持率仕様）",
-      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-107",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-108",
@@ -12920,7 +13980,16 @@
       "severity": "P1",
       "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（ブランドムービー高品位ルック仕様）",
       "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（ブランドムービー高品位ルック仕様）",
-      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-108",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-109",
@@ -12928,7 +13997,16 @@
       "severity": "P1",
       "title": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
       "symptom": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
-      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。"
+      "fix": "必ずカット境界の1フレーム単位ストリップ（f-3..f+8）を生成して慣性接続と瞬断ゼロを検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-109",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-110",
@@ -12936,7 +14014,16 @@
       "severity": "P1",
       "title": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（MV 30秒ハイブリッド構成）",
       "symptom": "波形や実音を聴かずに秒数計算だけでSEを置きアタックピークが映像インパクトと5フレームズレる（MV 30秒ハイブリッド構成）",
-      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。"
+      "fix": "分離FLACのオンセットピーク実測と直接聴取で全カット・SEの同期誤差を±2f以内に追い込む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-110",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-111",
@@ -12944,7 +14031,16 @@
       "severity": "P1",
       "title": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（Web CM 15秒高維持率仕様）",
       "symptom": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（Web CM 15秒高維持率仕様）",
-      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。"
+      "fix": "常時表示オーバーレイはサブコンポ内ではなくメインコンポ最上位に単一連続レイヤーとして配置する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-111",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-112",
@@ -12952,7 +14048,16 @@
       "severity": "P1",
       "title": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（ブランドムービー高品位ルック仕様）",
       "symptom": "色域フラグ未指定でMP4化してプレイヤーごとに黒浮きや白飛び・色味変化が起きる（ブランドムービー高品位ルック仕様）",
-      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。"
+      "fix": "必ず pc->tv レンジ変換と bt709 カラースペース3フラグ・固定CFRを明示してエンコードする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-112",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-113",
@@ -12960,7 +14065,16 @@
       "severity": "P1",
       "title": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（ショート縦型リパーパス対応）",
       "symptom": "JSXの途中でエラー落ちしてテロップやSEが欠落しているのに気づかず完パケ扱いする（ショート縦型リパーパス対応）",
-      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。"
+      "fix": "必ずAE内部から ae_layers_readback.json を書き出し設計書の期待レイヤー数と機械照合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-113",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-114",
@@ -12968,7 +14082,16 @@
       "severity": "P1",
       "title": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
       "symptom": "0%→100%の2点リニア/弱イーズ拡大だけで出現する生気のない図形ポップ（MV 30秒ハイブリッド構成）",
-      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。"
+      "fix": "実測7ランドマーク曲線（127%ピーク→93.5%反動→101.3%微反動→100%）を適用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-114",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-115",
@@ -12976,7 +14099,16 @@
       "severity": "P1",
       "title": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
       "symptom": "全テロップが毎回ふわっと不透明度0→100で出る眠いスライドショー字幕（Web CM 15秒高維持率仕様）",
-      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。"
+      "fix": "固定基準線Alphaトラックマットから7フレーム急減速で文字をせり上がらせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-115",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-116",
@@ -12984,7 +14116,16 @@
       "severity": "P1",
       "title": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
       "symptom": "文字レイヤー自体の横Scaleを180%→100%に縮めて文字が横に潰れたり伸びたりする（ブランドムービー高品位ルック仕様）",
-      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。"
+      "fix": "TransformのScaleではなくText AnimatorのTracking Amountで字形を保ったまま字間を収束させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-116",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-117",
@@ -12992,7 +14133,16 @@
       "severity": "P1",
       "title": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
       "symptom": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
-      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。"
+      "fix": "移動/回転用の親3Dヌルと衝撃シェイク用の子3Dヌルを分離しカメラを末端に親子付けする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-117",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-118",
@@ -13000,7 +14150,16 @@
       "severity": "P1",
       "title": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
       "symptom": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
-      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。"
+      "fix": "プロジェクトを16bpcに設定し高閾値・低強度の二段光学グローで暗部コントラストと90IRE上限を守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-118",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-119",
@@ -13008,7 +14167,16 @@
       "severity": "P0",
       "title": "After Effects ExtendScriptでの `app.suppressDialogs()` 誤呼び出しクラッシュ",
       "symptom": "After Effects ExtendScriptでの `app.suppressDialogs()` 誤呼び出しクラッシュ",
-      "fix": "`if (app.beginSuppressDialogs) app.beginSuppressDialogs();` 〜 `app.endSuppressDialogs(false);` を使用する。"
+      "fix": "`if (app.beginSuppressDialogs) app.beginSuppressDialogs();` 〜 `app.endSuppressDialogs(false);` を使用する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-119",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-120",
@@ -13016,7 +14184,16 @@
       "severity": "P0",
       "title": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
       "symptom": "マルチインスタンス `-m` 起動中AEへの `-r` CLI送信デッドロック",
-      "fix": "Win32_Processで `-m` を含まないシングルトン `AfterFX.exe` を検出して送信し `aerender.exe` バッチ書き出しへ接続する。"
+      "fix": "Win32_Processで `-m` を含まないシングルトン `AfterFX.exe` を検出して送信し `aerender.exe` バッチ書き出しへ接続する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-120",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-121",
@@ -13024,7 +14201,16 @@
       "severity": "P0",
       "title": "【AI臭】映像タイトル・チャプターでのダークネイビー×ゴールド配色＋細い水平区切り線の定型多用",
       "symptom": "感動・シネマ・企業動画のタイトルや章扉で、濃紺背景（#0B0F19系）にゴールド文字と1〜2pxの細い横区切り線を自動配置し、実写映像の空気感と乖離したAIテンプレート／スライド感を生む（DAP-293/294連動）。",
-      "fix": "被写体・ブランド固有の色温度と光環境に沿った専用アートディレクション（明るいエディトリアル紙面・実写フルブリード・自然な明暗対比等）を設計し、装飾用の細い区切り線を全廃して余白とジャンプ率で組む。"
+      "fix": "被写体・ブランド固有の色温度と光環境に沿った専用アートディレクション（明るいエディトリアル紙面・実写フルブリード・自然な明暗対比等）を設計し、装飾用の細い区切り線を全廃して余白とジャンプ率で組む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-121",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-122",
@@ -13032,7 +14218,16 @@
       "severity": "P0",
       "title": "【AI臭】映像上に角丸ダーク枠線KPIカード・均等丸角棒グラフを浮かせるSaaSスライド臭演出",
       "symptom": "映像内の実績・数字紹介で、暗くした写真の上に角丸ダークボックス＋1〜2px細枠線＋中央揃えKPI数字の2〜3枚カードを浮かせ、映画／ドキュメンタリーではなくAI生成Webダッシュボードやパワポ資料に見せてしまう（DAP-295/302連動）。",
-      "fix": "カード枠・角丸・細ボーダーを全廃し、余白と大胆なエディトリアル組版（大数字＋静かな日本語コピー、または紙面ベースのスッキリした推移表現）で映像の流れと一体化させる。"
+      "fix": "カード枠・角丸・細ボーダーを全廃し、余白と大胆なエディトリアル組版（大数字＋静かな日本語コピー、または紙面ベースのスッキリした推移表現）で映像の流れと一体化させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-122",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-123",
@@ -13040,7 +14235,16 @@
       "severity": "P1",
       "title": "【AI臭】無ノイズ均一デジタル面＆写真枠線ドロップシャドウによる作り物感・ペルソナ乖離",
       "symptom": "グラフィック背景や写真額装が無ノイズの平坦デジタル面＋機械的グレー白枠＋ドロップシャドウのまま配置され、実写カットのフィルム質感や主人公の明るい世界観と浮く（DAP-297/298/300連動）。",
-      "fix": "グラフィック面にも微細なフィルムグレイン／紙肌粒子（1〜2%）を与え、写真はフルブリードまたは枠線・重い影を排したエディトリアル余白配置で実写トーンと統一する。"
+      "fix": "グラフィック面にも微細なフィルムグレイン／紙肌粒子（1〜2%）を与え、写真はフルブリードまたは枠線・重い影を排したエディトリアル余白配置で実写トーンと統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-123",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-124",
@@ -13048,7 +14252,16 @@
       "severity": "P1",
       "title": "【AI臭】漢字5文字超の硬い塊＆社内DB・更新用メタ注釈の映像本編露出",
       "symptom": "『ZAC・案件DB確認済』『※全社集計確定で更新可能』等の制作管理用メタ注釈や、漢字が5文字以上連なった硬いラベルを本編映像内に直接表示し、視聴者の感情移入を壊す（DAP-299連動）。",
-      "fix": "制作・集計の根拠や差し替え注釈は本編映像に出さず差し替えガイド／案件メモへ隔離し、映像内コピーはひらがなを交えた自然な日本語と簡潔な出典表記のみに絞る。"
+      "fix": "制作・集計の根拠や差し替え注釈は本編映像に出さず差し替えガイド／案件メモへ隔離し、映像内コピーはひらがなを交えた自然な日本語と簡潔な出典表記のみに絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-124",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-125",
@@ -13056,7 +14269,16 @@
       "severity": "P1",
       "title": "soft_gradation_pct 5%未満のベタ塗り2Dチープ化＆明紙地ハイライト飽和",
       "fix": "ソフト光プールまたは Ramp+単色Noise(10-15%) で階調面積 >=5.5% を確保し、最上位ビネットで >90IRE 張り付きを抑える。",
-      "symptom": "soft_gradation_pct 5%未満のベタ塗り2Dチープ化＆明紙地ハイライト飽和により商業映像としての品位と視認性が損なわれる。"
+      "symptom": "soft_gradation_pct 5%未満のベタ塗り2Dチープ化＆明紙地ハイライト飽和により商業映像としての品位と視認性が損なわれる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-125",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-126",
@@ -13064,7 +14286,16 @@
       "severity": "P1",
       "title": "1レイヤー3エフェクト以上の過剰積層＆全体コマ落としによるパンのカクつき",
       "fix": "1レイヤー最大2エフェクト以内（空間響図学513層実測100%準拠）とし、posterizeTime(12) は質感エフェクトのみに限定する。",
-      "symptom": "1レイヤー3エフェクト以上の過剰積層＆全体コマ落としによるパンのカクつきにより商業映像としての品位と視認性が損なわれる。"
+      "symptom": "1レイヤー3エフェクト以上の過剰積層＆全体コマ落としによるパンのカクつきにより商業映像としての品位と視認性が損なわれる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-126",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-127",
@@ -13072,7 +14303,16 @@
       "severity": "P1",
       "title": "200枚超のリリック層への同一式ハードコード複製＆Positionキー直接ずらし事故",
       "symptom": "数百レイヤーの式修正が不可能になりイージング軌道が壊れる。",
-      "fix": "Exp ヌルのマーカーコメント eval() バスへ集約し、位置微調整は ADBE Geometry2 オフセットで行う。"
+      "fix": "Exp ヌルのマーカーコメント eval() バスへ集約し、位置微調整は ADBE Geometry2 オフセットで行う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-127",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-128",
@@ -13080,7 +14320,16 @@
       "severity": "P1",
       "title": "BPM拍同期ポーズでの全レイヤー個別キーフレーム手打ち（Ctrl_beat分離の欠如）",
       "symptom": "拍タイミング微調整のたびに全パーツのキー打ち直しが発生し同期がズレる。",
-      "fix": "各層はポーズA/Bの2キーのみとし、Ctrl_beat(0-100%) スライダーと valueAtTime(time-0.1) で一括駆動する。"
+      "fix": "各層はポーズA/Bの2キーのみとし、Ctrl_beat(0-100%) スライダーと valueAtTime(time-0.1) で一括駆動する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-128",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-129",
@@ -13088,7 +14337,16 @@
       "severity": "P1",
       "title": "最上位Posterize Time調整レイヤー一括適用による3Dカメラパン・スクロールのガタつき",
       "symptom": "カメラ移動まで12fpsに落ちて画面全体がストロボ状にカクつく。",
-      "fix": "コンポとカメラは24/30fps滑走を維持し、キャラ属性のみ valueAtTime(Math.floor(time*12)/12) で個別量子化する。"
+      "fix": "コンポとカメラは24/30fps滑走を維持し、キャラ属性のみ valueAtTime(Math.floor(time*12)/12) で個別量子化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-129",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-130",
@@ -13096,7 +14354,16 @@
       "severity": "P1",
       "title": "進入速度無視の固定バウンス＆不透明度フェード表情切替（二重目事故）＆無クランプ顔リグ",
       "symptom": "小移動でも大袈裟に跳ね、表情切替途中で目が二重に透け、振り向きで目鼻が輪郭から外れる。",
-      "fix": "velocityAtTime 減衰弾性＋Checkbox 0/100%排他切替＋clamp(pov,-30,30) 3比率視差を使う。"
+      "fix": "velocityAtTime 減衰弾性＋Checkbox 0/100%排他切替＋clamp(pov,-30,30) 3比率視差を使う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-130",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-131",
@@ -13104,7 +14371,16 @@
       "severity": "P1",
       "title": "高周波wiggle直結によるリボン痙攣＆中間折れ線キーによる初速不足",
       "symptom": "布や髪の波がフレームごとに折れ曲がり、スナップ移動がモタつく。",
-      "fix": "[100, 2.4] 極限減速ベジェと連続微分可能な1Dパーリン noise(time*20)*70 を使う。"
+      "fix": "[100, 2.4] 極限減速ベジェと連続微分可能な1Dパーリン noise(time*20)*70 を使う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-131",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-132",
@@ -13112,7 +14388,16 @@
       "severity": "P1",
       "title": "多層背景での手塗り個別フォグ不統一＆重い3D流体による2D水面の過剰コスト",
       "symptom": "照明変更時に奥行きフォグの色がバラバラに破綻しレンダリングが停滞する。",
-      "fix": "レイヤー番号 No × CC Toner Blend 式で空気遠近を一元制御し、水面は純2Dコースティクス鎖で軽量生成する。"
+      "fix": "レイヤー番号 No × CC Toner Blend 式で空気遠近を一元制御し、水面は純2Dコースティクス鎖で軽量生成する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-132",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-133",
@@ -13120,7 +14405,16 @@
       "severity": "P1",
       "title": "Blender Filmic/AgXのままセルアニメ出力して肌と原色が灰色に濁る＆1枚絵直グロー白飛び",
       "symptom": "セルアニメの鮮やかな色設計がくすみ、ハイライト加算で輪郭線が消える。",
-      "fix": "Blenderセルルックは Standard 色管理＋閾値0.564二値影＋10〜11 AOVマルチパス分離でAE撮影へ渡す。"
+      "fix": "Blenderセルルックは Standard 色管理＋閾値0.564二値影＋10〜11 AOVマルチパス分離でAE撮影へ渡す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-133",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-134",
@@ -13128,7 +14422,16 @@
       "severity": "P1",
       "title": "SF/HUDバーグラフの全バー連続サイン波伸縮（スクリーンセーバー風AI臭）",
       "symptom": "計器としての緊張感やデジタル計測リアリティが皆無になる。",
-      "fix": "MapRange(Stepped, Steps=4.0) で4段階離散レベルへ量子化し、高速オパシティフリッカーを添える。"
+      "fix": "MapRange(Stepped, Steps=4.0) で4段階離散レベルへ量子化し、高速オパシティフリッカーを添える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-134",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-135",
@@ -13136,7 +14439,16 @@
       "severity": "P1",
       "title": "無クランプ余弦定理IKによる腕伸びきり時のNaNレイヤー消滅事故",
       "symptom": "ターゲットがボーン長合計を超えた瞬間に手足が画面から消える。",
-      "fix": "距離 b と Math.acos() 引数の双方に厳密な clamp() を入れ、超過分はオートストレッチへ逃がす。"
+      "fix": "距離 b と Math.acos() 引数の双方に厳密な clamp() を入れ、超過分はオートストレッチへ逃がす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-135",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-136",
@@ -13144,7 +14456,16 @@
       "severity": "P1",
       "title": "斜線・ドット・万華鏡背景の数百レイヤー手動複製によるプレビュー不能＆対称軸隙間",
       "symptom": "コンポが重すぎて再生できず中心軸に1pxの割れが出る。",
-      "fix": "単一平面＋Venetian Blinds / CC Ball Action および直交2段 ADBE Mirror＋Holdキーで軽量構築する。"
+      "fix": "単一平面＋Venetian Blinds / CC Ball Action および直交2段 ADBE Mirror＋Holdキーで軽量構築する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-136",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-137",
@@ -13152,7 +14473,16 @@
       "severity": "P1",
       "title": "打点インパクトに低周波wiggle(3,40)を使って酔うような船酔い揺れになる事故",
       "symptom": "キレのある打撃感が出ずカメラ酔いだけが残る。",
-      "fix": "衝撃打点は wiggle(100, 2〜5) の超高周波・極小振幅を3〜4フレームだけ発火させてピタ止めする。"
+      "fix": "衝撃打点は wiggle(100, 2〜5) の超高周波・極小振幅を3〜4フレームだけ発火させてピタ止めする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-137",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-138",
@@ -13160,7 +14490,16 @@
       "severity": "P1",
       "title": "固定幅テロップ座布団の横スケール引き伸ばし歪み＆音声カット点の無クロスフェードプチノイズ",
       "symptom": "角丸が潰れて文字がはみ出し、発話カット点ごとにプチッとクリックノイズが鳴る。",
-      "fix": "座布団は sourceRectAtTime 自動追従にし、全発話カット点に Constant Power（2〜4f）を入れる。"
+      "fix": "座布団は sourceRectAtTime 自動追従にし、全発話カット点に Constant Power（2〜4f）を入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-138",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-139",
@@ -13168,7 +14507,16 @@
       "severity": "P1",
       "title": "Smoothness=100%の曖昧な文字シャッフル＆左上アンカー放置の3D文字大回り崩壊",
       "symptom": "文字確定がボヤけ、3D回転文字が元のカーニング位置へ戻らない。",
-      "fix": "Smoothness=0＋Randomize Order を使い、3D文字分解時は文字重心アンカー＋3×3回転行列再投影を行う。"
+      "fix": "Smoothness=0＋Randomize Order を使い、3D文字分解時は文字重心アンカー＋3×3回転行列再投影を行う。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-139",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-140",
@@ -13176,7 +14524,16 @@
       "severity": "P1",
       "title": "Trim Start/End同時等速リニア移動による寸胴ローディングバー化",
       "symptom": "流線リボンの伸びと抜けが無く機械的で安っぽい線移動になる。",
-      "fix": "Trim End先行→6f遅れTrim Start追従の非対称イーズと先端接線テーパー減衰を組み合わせる。"
+      "fix": "Trim End先行→6f遅れTrim Start追従の非対称イーズと先端接線テーパー減衰を組み合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-140",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-141",
@@ -13184,7 +14541,16 @@
       "severity": "P1",
       "title": "海外テンプレ無調整流用による1レイヤー30〜55エフェクト積層＆常時白飛びフラッシュ",
       "symptom": "色飽和とレンダリング破綻を起こし主役が常時ギラつきに埋もれる。",
-      "fix": "1層2〜3FX以内の引き算を守り、アクセントは4フレーム限定調整層、常時ルックは-0.35EV楕円ビネットに絞る。"
+      "fix": "1層2〜3FX以内の引き算を守り、アクセントは4フレーム限定調整層、常時ルックは-0.35EV楕円ビネットに絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-141",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "VM-AP-142",
@@ -13192,7 +14558,185 @@
       "severity": "P1",
       "title": "3D背景と2Dキャラの照明・パース不一致（1灯ベタ照明で3D小物が浮く書き割り合成）",
       "symptom": "3D背景の上に2Dイラストを貼っただけの違和感が出る。",
-      "fix": "3D側も ShaderToRGB 二値セル材質＋4灯リム照明に統一し、カメラ焦点距離と空気遠近フォグを一致させる。"
+      "fix": "3D側も ShaderToRGB 二値セル材質＋4灯リム照明に統一し、カメラ焦点距離と空気遠近フォグを一致させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "VM-AP-142",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-143",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "硬質1pxポリゴン直描きスピード線＆行ロール簡易グリッチ（バーコード破損ノイズ化）",
+      "symptom": "LINE_AAや光学ブルームなしの細線・放射線が激しくジャギーを発生させ、テキスト導入時の np.roll 行ずらしが行単位のバーコード破損ノイズに見える（F411-413, F606-675）。",
+      "fix": "全ベクター描画に cv.LINE_AA＋プリマルチプライドブルームを適用し、テキスト導入は行ロールではなく水平方向ガウシアンモーションブラー（cv.GaussianBlur(t,(kb,1))）へ置換する（VM-PRO-206）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "preset_ref": "VM-AP-143",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-144",
+      "category": "amateur_ng",
+      "severity": "P0",
+      "title": "本体リム付きループ複製による縞模様残像（キャンディケイン／アコーディオン破綻）",
+      "symptom": "明るい木枠・リムを持つオブジェクトをそのまま等間隔複製して残像を作ると、赤白の縞模様が並んだ不自然な筒状・バネ状アーティファクトになり、さらに複数物体ループ内でブラー合成すると先の物体へ上書き被りが起きる（F481-505）。",
+      "fix": "全物体の残像を専用キャンバスへ縁取りなしのシルエットで描画→一括軽微ブラー→合成→全本体を最上位へ描画する2パス分離構成にする（VM-PRO-207）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "preset_ref": "VM-AP-144",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-145",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "フレーム依存ランダム再抽選＆スポーク半位相角速度による時間ストロボ暴走",
+      "symptom": "毎フレーム random.Random(F) で線や破片の位置を再抽選したり、放射スポークの角速度がスポーク間隔の約半分に一致すると、実時間再生で激しい点滅フリッカーが発生し運動量相関が急落する（F162-179, F661-678）。",
+      "fix": "オブジェクト生成シードはシーン固定とし、位置・角度のみ連続時間関数で駆動し、スポーク角速度はナイキスト限界（間隔の1/3以下）に制限する（VM-PRO-208）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.stage",
+        "preset_ref": "VM-AP-145",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-146",
+      "category": "nle_automation_ng",
+      "severity": "P1",
+      "title": "AE ExtendScript setTemporalEaseAtKey の PropertyValueType 次元数不一致による実行時クラッシュ",
+      "symptom": "Node.js 構文検査（node --check）は通るものの、配列値の長さ（例：Position [x,y] の長さ2や Scale [sx,sy] の長さ2）をそのまま KeyframeEase 配列長に流用すると、After Effects 実機で Spatial プロパティ（要配列長1）および 3D AVLayer Scale（要配列長3）に対して例外停止する。",
+      "fix": "必ず prop.propertyValueType を判別し、ThreeD は長さ3、TwoD は長さ2、TwoD_SPATIAL / ThreeD_SPATIAL / OneD は長さ1の KeyframeEase 配列を生成する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.ae_jsx",
+        "preset_ref": "VM-AP-146",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-147",
+      "category": "nle_automation_ng",
+      "severity": "P1",
+      "title": "MP4・AE JSX・Premiere XML 間のBGMダッキング幅＆ランプ不整合",
+      "symptom": "書き出しMP4と分離ステムではVO裏BGMを -19 dB 減衰させているのに、納品Premiere XMLのA2クリップが -10 dB のハードカット固定のままで、NLE再書き出し時に発話がBGMへ埋もれ切替がブツ切りになる。",
+      "fix": "MP4・AE JSX・Premiere XML の3出力すべてで同一の減衰量（例：-18〜-19 dB、-25 dB ターゲット）と 0.45〜0.55s（15f）フェードランプキーフレームを統一出力する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.nle_sync",
+        "preset_ref": "VM-AP-147",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-148",
+      "category": "audio_mix_ng",
+      "severity": "P1",
+      "title": "単発ピーク上限（max_peak）と全区間RMS正規化によるVOクリップ間音量段差（5〜7 dB差）",
+      "symptom": "破裂音や単発トランジェントを含む静かなVOクリップに対し、無音区間込みの全区間RMS正規化＋ハードピーク上限を適用すると、単発ピークでクリップ全体が -6 dB 絞られ、隣接カット切替時に +7 dB の突発音量ジャンプが生じる。",
+      "fix": "20msアクティブ発話フレーム（>-35 dBFS）基準でアクティブRMSを揃えたうえ、穏やかなソフトニーリミッタ（knee 0.58 / ceiling 0.78）でトランジェントのみ丸め、全VOクリップ間の音量段差を ±2 dB 以内へ収束させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.audio",
+        "preset_ref": "VM-AP-148",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-149",
+      "category": "audio_mix_ng",
+      "severity": "P1",
+      "title": "日本語ドキュメンタリー発話への過剰ノイズゲート・Demucs金属残響・適応NR（tn=1）高域段差",
+      "symptom": "環境音低減のために強いノイズゲート（-24 dB）・Demucsボーカル分離の過剰ブレンド・8kHz急峻LPF・適応ノイズトラッキング（afftdn tn=1）を使うと、語尾の途切れ、フェーズ感のある金属的残響、高域こもり、同一クリップ内での急な帯域変化（+14 dB）が発生する。",
+      "fix": "日本語発話には固定・穏やかな広帯域NR（afftdn nr=6〜10, lowpass=15000）＋自然な放送コンプ＋十分なBGMダッキング（-18〜-19 dB）を用い、頭尻は 0.14〜0.32s の滑らかフェードで処理して必ず実聴確認する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.audio",
+        "preset_ref": "VM-AP-149",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-150",
+      "category": "color_optics_ng",
+      "severity": "P1",
+      "title": "光学ソフトフォーカス原版への過度な再グレーディング・空間デノイズ固執（Lカット回避漏れ）",
+      "symptom": "撮影時点でピントがわずかに甘いインタビュー原版に対し、空間デノイズやシャープネス・明るさオフセット（eq=brightness）を重ね続けると、黒浮き・ワックス状の肌潰れ・マゼンタ色転びが悪化し他カットとの画質乖離が解決しない。",
+      "fix": "原版の光学鮮鋭度（Sobel/Laplacian）が他カット比で著しく低い場合、無理に顔カットを使い続けず、ドキュメンタリー定石のLカット（合格済み肉声VO＋関連する高精細4K Bロール/写真）へ演出転換し情緒と画質を両立させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.editorial",
+        "preset_ref": "VM-AP-150",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-151",
+      "category": "asset_hygiene_ng",
+      "severity": "P1",
+      "title": "文字化け・リネーム別名による同一素材重複の見逃し（ファイル名ベース重複検査の盲点）",
+      "symptom": "ファイル名比較のみで重複チェックを行うと、別フォルダや文字化けリネーム済みの同一バイナリ画像が別カットへ重複採用され、構成の単調化やNLEリンク文字化けを招く。",
+      "fix": "ビルド前プリフライトで全使用素材の SHA-256 ハッシュ重複と文字化けパス（U+FFFD / 化け文字）を機械検査し、意図的再利用（ボケ下地等）以外の重複をゼロ強制する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.preflight",
+        "preset_ref": "VM-AP-151",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-152",
+      "category": "motion_geometry_ng",
+      "severity": "P1",
+      "title": "warpAffine BORDER_REFLECT_101 によるパン開始時の画面端鏡面折り返し",
+      "symptom": "静止画Ken Burnsでズーム倍率 z=1.0 から pan_x != 0 の横パンを開始すると、ソース境界外参照により画面端に不自然な鏡面折り返し帯が出現する。",
+      "fix": "最小ズーム倍率を min_z = 1.0 + abs(pan_x) * 1.15 + 0.015 でオーバースキャン確保し、参照中心座標 (cx, cy) を画像内へ数学的にクランプして端反射を0px化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.motion",
+        "preset_ref": "VM-AP-152",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-153",
+      "category": "typography_layout_ng",
+      "severity": "P1",
+      "title": "スプリット組版の右端文字見切れ＆前景顔・口元への字幕直撃",
+      "symptom": "左右見開き組版で右列開始位置（x=0.50W）に20文字超を置くと右端がフレーム外へ見切れ、また前景人物の顔が下端に迫る集合写真へフルブリード字幕を置くと笑顔の口元を横断遮蔽する。",
+      "fix": "見開きテキストは開始位置 0.48W 以下・1行16文字以内（右余白 ≥96px の90%タイトルセーフ内）に収め、下端に顔が迫る写真はギャラリー枠（framed）へ収容して下余白へ字幕を逃がす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.telop",
+        "preset_ref": "VM-AP-153",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-154",
+      "category": "nle_automation_ng",
+      "severity": "P1",
+      "title": "Windows版AEにおけるmacOS用フォントPS名ハードコード＆削除済企画の死蔵コード残存",
+      "symptom": "AE JSXに macOS 専用 PostScript 名（YuMin-Demibold / YuGo-Bold）を固定書きすると Windows 版 AE で全テロップがフォールバック化けし、またクライアント指示で削除した数値スライドや仮枠の分岐がスクリプト内に死蔵残存して監査不整合を起こす。",
+      "fix": "$.os 判別で Windows は C:\\Windows\\Fonts OpenType nameID=6 実在名（YuMincho-Demibold / YuGothic-Bold / YuGothic-Medium）へ切替え、削除済み企画のコード・コメントはJSX/XML/レポートから完全撤去する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.ae_jsx",
+        "preset_ref": "VM-AP-154",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-155",
+      "category": "editorial_qa_ng",
+      "severity": "P1",
+      "title": "クロスディゾルブ中字幕二重衝突＆再グレーディング後のタイムコードズレ未聴取",
+      "symptom": "写真分岐のみディゾルブ前後パディング（in_pad/out_pad）を入れ動画分岐へ入れ忘れるとカット境目で新旧字幕が二重衝突し、また長尺原版から再グレーディングした動画の尺基準変更を未確認のまま使うと質問者の声や別フレーズが混入する。",
+      "fix": "全カット分岐（写真・動画・見開き）で in_pad/out_pad の字幕フェード分離を共通実装し、再グレーディング・トリム変更後は必ず該当VOの頭尻を実聴・波形確認してオンセット同期を検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.compilers.editorial",
+        "preset_ref": "VM-AP-155",
+        "editable_first": true
+      }
     }
   ],
   "artist3_reference": {

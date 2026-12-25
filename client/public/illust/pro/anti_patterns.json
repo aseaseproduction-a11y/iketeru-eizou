@@ -16,7 +16,16 @@
         "site_path": "assets/ng/ng001_shaded_face_grid.webp",
         "source_path": "I:\\SD_Forge\\webui\\outputs\\exp_2026-11-26_refine\\exp2_shaded_face_grid.png"
       },
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-001",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-002",
@@ -32,7 +41,16 @@
         "site_path": "assets/ng/ng002_black_shadows_grid.webp",
         "source_path": "I:\\SD_Forge\\webui\\outputs\\exp_2026-11-26_refine\\exp4_p1_black_shadows_grid.png"
       },
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-002",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-003",
@@ -48,7 +66,16 @@
         "site_path": "assets/ng/ng003_neg_retro_grid.webp",
         "source_path": "I:\\SD_Forge\\webui\\outputs\\exp_2026-11-26_refine\\exp1_neg_retro_grid.png"
       },
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-003",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-004",
@@ -60,7 +87,16 @@
       "fix": "coral red は禁止。赤系は red または muted red に置き換える。",
       "auto_detectable": true,
       "evidence_image": null,
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-004",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-005",
@@ -72,7 +108,16 @@
       "fix": "全生成画像の PNG Info で sd_model_name と sd_model_hash（例: bfb90f1f83）を強制アサートし、不一致なら即破棄＋クリーン再起動。verify_illust_delivery.py で自動ブロック済み。",
       "auto_detectable": true,
       "evidence_image": null,
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-005",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-006",
@@ -88,7 +133,16 @@
         "site_path": "assets/ng/ng006_hand_sheet.webp",
         "source_path": "I:\\SD_Forge\\webui\\outputs\\exp_2026-11-26_konomi_push\\hand_crops\\sheet_1.png"
       },
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-006",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-007",
@@ -100,7 +154,16 @@
       "fix": "必ず layer_manifest.json＋階層化 SVG (<g id=...>) または真の RGBA 透過 PNG 一式で出力し、文字は別レイヤー/JSON へ分離。verify_illust_delivery.py 第 6 層で機械ブロック済み。",
       "auto_detectable": true,
       "evidence_image": null,
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-007",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-008",
@@ -112,7 +175,16 @@
       "fix": "全 RGBA レイヤーを共通キャンバス寸法で統一（bbox 明示時除く）し、可動部の重なり領域に 15〜40px 以上の塗り足しを含める。寸法ズレは第 6 層で機械ブロック、塗り足し/白フチは qc_layers_sheet.png で目視監査。",
       "auto_detectable": true,
       "evidence_image": null,
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-008",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-009",
@@ -124,7 +196,16 @@
       "fix": "原則として明ベース（オフホワイト・紙地・ウォームグレー・ソリッド白）をデフォルトにする。黒基調は『夜間シーン・シネマティック演出・明確なブランド指定』がある場合に限定する。",
       "auto_detectable": false,
       "evidence_image": null,
-      "category": "ai_slop"
+      "category": "ai_slop",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-009",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-010",
@@ -136,7 +217,16 @@
       "fix": "塗りはソリッド（単色ベタ塗り）を基本とする。グラデーションは本当に意図がある 1 箇所（同系色の微細な明度差）までに厳格制限し、意味のない背景ラジアルグローや発光ボーダーを禁止する。",
       "auto_detectable": false,
       "evidence_image": null,
-      "category": "ai_slop"
+      "category": "ai_slop",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-010",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-011",
@@ -148,7 +238,16 @@
       "fix": "印刷物・エディトリアル図解を基準にし、色は3色以内（ベース＋主色＋アクセント1色）へ統制。装飾パーツを削ぎ落とし、タイポグラフィのジャンプ率・明確な余白・データと1対1対応する図形だけで構造を語る。",
       "auto_detectable": false,
       "evidence_image": null,
-      "category": "ai_slop"
+      "category": "ai_slop",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-011",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-012",
@@ -160,7 +259,16 @@
       "fix": "用途に応じて明確な造形ルール（2段階フラット塗り・細ペン線画・リソグラフ/紙印刷感・スイスモダン・幾何学ベクター等）を明示し、中庸でツルッとした平均値表現を禁止する。",
       "auto_detectable": false,
       "evidence_image": null,
-      "category": "ai_slop"
+      "category": "ai_slop",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-012",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-013",
@@ -172,7 +280,16 @@
       "fix": "コード描画（SVG/Canvas）は infographic_diagram・motion_graphic・brand_icon_ui のみに限定する。人物キャラ（editorial_anime）や絵画調背景（background_world）は必ず image_gen（IL-009 で実績のある劇場アニメ品質パイプライン）または ローカル SD WebUI Forge + LoRA で高クオリティなベースイラストを生成したうえで、画質を損なわない実用的レイヤー構成（5〜8層程度）へ真の RGBA 透過分離する。",
       "auto_detectable": false,
       "evidence_image": null,
-      "category": "pipeline_tech"
+      "category": "pipeline_tech",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-013",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-014",
@@ -184,7 +301,16 @@
       "root_cause": "画材・エッジ設計を指定せず生成AIの平均値（セミリアル均質塗り）に任せている。",
       "fix": "2段階フラット塗り・ハードエッジ影・リソグラフ/水彩紙目など具体的なエッジ＆画材ルールを指定する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-014",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-015",
@@ -196,7 +322,16 @@
       "root_cause": "低解像度生成または顔領域ピクセル不足のまま高精細アップスケール・ADetailer検品を省略。",
       "fix": "顔クロップ200%拡大検品を必須化し、左右の瞳孔位置・光点方向（同一光源）を一致させる。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-015",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-016",
@@ -208,7 +343,16 @@
       "root_cause": "構造の明示がない複雑な衣装プロンプトによる生成AIの形状ハルシネーション。",
       "fix": "衣装パーツは機能的に成立する簡潔な構成へ絞り、不自然な装飾ノイズはレタッチまたは設計段階で削る。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-016",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-017",
@@ -220,7 +364,16 @@
       "root_cause": "背景パース（アイレベル・透視図法）を固定せず画像生成AI任せにしている。",
       "fix": "背景美術はアイレベルと消失点（1点/2点/3点透視）を明示し、建築直線が歪んだ素材は即不採用・修正する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-017",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-018",
@@ -232,7 +385,16 @@
       "root_cause": "モデル固有のデフォルト顔（best quality等のみ）に依存し、表情筋・視線・眉・口の演技指示がない。",
       "fix": "眉の角度・半目・口角の非対称・アホ毛・視線方向など具体的な演技指示（taste_axes #4等）を明記する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-018",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-019",
@@ -244,7 +406,16 @@
       "root_cause": "ドラマチックに見せようとしてプロンプトに glowing particles / bokeh / lens flare を安易に追加。",
       "fix": "光粒子や花びらは明確な演出理由があるカットのみに限定し、映像用は必ず別レイヤー分離する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-019",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-020",
@@ -256,7 +427,16 @@
       "root_cause": "文字除去指示（no text / clean signage）や後処理リタッチを省いている。",
       "fix": "背景の看板・表紙は完全無地または幾何記号で生成し、必要な文字は必ず別レイヤー（ベクター/テキスト）で後から載せる。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-020",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-021",
@@ -268,7 +448,16 @@
       "root_cause": "AIが『flat vector illustration』で学習平均値のテック挿絵を自動出力する。",
       "fix": "等幅ストローク図解・エディトリアル線画・リソグラフ・幾何モジュラー等、明確なアートディレクションを指定する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-021",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-022",
@@ -280,7 +469,16 @@
       "root_cause": "cinematic lighting / bloom / lens flare の過剰効きによるシャドウ浮き。",
       "fix": "リムライトは輪郭の20〜30%に細く鋭く入れ、黒締まりと明度階層（前景/中景/背景）を崩さない。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-022",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-023",
@@ -292,7 +490,16 @@
       "root_cause": "環境光（空の青・反射光）を考慮せず黒乗算で影を落としている。",
       "fix": "影は『色相を寒色/暖色へシフト＋彩度をわずかに維持』した色付き影（例：青灰 #5C6F82・紫灰）で設計する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-023",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-024",
@@ -304,7 +511,16 @@
       "root_cause": "固定シート（キャラ設定三面図・固定HEX・固定LoRA/seed管理）なしで単発生成している。",
       "fix": "キャラ設定シート（配色HEX・パーツ一覧）を正本化し、全カットで目視クロスチェックする。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-024",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-025",
@@ -316,7 +532,16 @@
       "root_cause": "グリッド座標計算と文字幅見積もり（日本語1文字≒1em）をせずにハードコード配置している。",
       "fix": "8pxグリッド基準＋最低16px余白＋Playwright実レンダリングの目視＆BBox衝突チェックを必須化する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-025",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-026",
@@ -328,7 +553,16 @@
       "root_cause": "正面べったりポーズや手足の重なりを整理せず描き進めている。",
       "fix": "制作初期に100%黒シルエット確認を行い、手足・頭・小道具の外形輪郭が明確に抜けるポーズへ調整する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-026",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-027",
@@ -340,7 +574,16 @@
       "root_cause": "色相の違いだけで分けようとし、明度（Value）の3段階分離（暗・中・明）を設計していない。",
       "fix": "必ずグレースケール検品を行い、主役と直下背景の明度差を最低30%以上（コントラスト比3:1〜4.5:1+）確保する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-027",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-028",
@@ -352,7 +595,16 @@
       "root_cause": "主役と背景ライン・フレーム端の重なり位置を点検していない。",
       "fix": "『明確に離す（クリアランス確保）』か『大胆に重ねて断ち切る』の二択を徹底し、ギリギリ接触（タンジェント）を全廃する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-028",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-029",
@@ -364,7 +616,16 @@
       "root_cause": "静止画の人体を左右均等の直立ポーズで置いてしまっている。",
       "fix": "肩と腰の傾きを逆にするコントラポスト、または明確なC/S字アクションラインを1本通して躍動感を与える。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-029",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-030",
@@ -376,7 +637,16 @@
       "root_cause": "画面全体の主光源（1点）＋環境光を決めずにパーツ単位で影を塗っている。",
       "fix": "主光源ベクトルを1方向へ統一し、足元・接地部には必ず濃い接地影（AO）を入れて地面に定着させる。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-030",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-031",
@@ -388,7 +658,16 @@
       "root_cause": "面積比（低彩度ベース70%：中彩度25%：高彩度アクセント5%）の統制が抜けている。",
       "fix": "画面の70%以上を低〜中彩度で抑え、高彩度は視線誘導したい焦点（顔周辺・主役小物）5〜15%に集中させる。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-031",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-032",
@@ -400,7 +679,16 @@
       "root_cause": "手前＝太く・奥＝細く、影側＝太く・光側＝細くという線の強弱設計が欠けている。",
       "fix": "輪郭外周・影側・近景を太く、内部ディテール・光側・遠景を細くする線幅強弱（1.5〜2.5倍差）を徹底する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-032",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-033",
@@ -412,7 +700,16 @@
       "root_cause": "ショットサイズ（バストアップ/ウエスト/ニー/フル）の正しいカットラインを守っていない。",
       "fix": "トリミングは関節を避け、上腕中間・腰・太もも中間・すね中間など『関節と関節の間』で切る。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-033",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-034",
@@ -424,7 +721,16 @@
       "root_cause": "距離に応じた明度上昇・彩度低下・コントラスト低下・細部省略を行っていない。",
       "fix": "遠景ほど背景空色に近づけてコントラストと彩度を落とし、近景ほど濃く鮮明にして3層（前景・中景・背景）を分離する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-034",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-035",
@@ -436,7 +742,16 @@
       "root_cause": "焦点（フォーカルポイント）と周辺（ディテール省略領域）の『疎と密』を設計していない。",
       "fix": "視線を止めたい焦点1点に高密度ディテールと高コントラストを集め、周辺60%は意識的に『疎』にして抜く。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-035",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-036",
@@ -448,7 +763,16 @@
       "root_cause": "背景と人物で共通のアイレベル（地平線高さ）を設定していない。",
       "fix": "全レイヤー共通のアイレベル1本を引き、その高さを基準に人物の目線・肩・足元の透視を統一する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-036",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-037",
@@ -460,7 +784,16 @@
       "root_cause": "シワが発生する構造（肩・肘・腰の引っ張り支点と重力落下）を理解せず装飾的に線を描いている。",
       "fix": "シワは引っ張り支点から放射状に必要最小限（主シワ2〜4本）だけ描き、張り面は大きく面で残す。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-037",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-038",
@@ -472,7 +805,16 @@
       "root_cause": "イラスト単体で構図を決め、乗せるテロップ・プラットフォームUIの占有領域を空けていない。",
       "fix": "DT-BASE-008の媒体別セーフエリアを事前ガイドに敷き、主役とテロップ領域を明確に棲み分ける。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-038",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-039",
@@ -484,7 +826,16 @@
       "root_cause": "視線・進行方向の先に広い空間（リードスペース）を取る基本構図が逆になっている。",
       "fix": "人物の視線・顔の向きの先に広い余白（リードスペース）を確保し、視線を画面内・テロップ側へ誘導する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-039",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-040",
@@ -496,7 +847,16 @@
       "root_cause": "デザインシステム（統一グリッド・線幅トークン・角丸トークン）を決めずに個別描画している。",
       "fix": "SVG/アイコン一式は『グリッド24/32px・線幅固定（例:2px）・角丸固定・等角30°固定』のトークンで統一する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-040",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-041",
@@ -508,7 +868,16 @@
       "root_cause": "配色ルール（メイン＋サブ＋アクセント＝3〜4色以内）と感情トーン設定を省略している。",
       "fix": "イラスト1枚・シリーズ全体で基調3〜4色＋無彩色へ統制し、色相ではなく明度と面積比で階層を作る。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-041",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-042",
@@ -520,7 +889,16 @@
       "root_cause": "『100%拡大（ディテール・手・線破綻）』と『20%縮小（シルエット・明度構成）』の両極確認を省いている。",
       "fix": "必ず『縮小20%（構図・明度確認）』と『拡大200%（顔・手・エッジ・塗り足し確認）』の2段階検品を行う。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-042",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-043",
@@ -532,7 +910,16 @@
       "root_cause": "背景の環境光（アンビエント色）をキャラの影色・リムライトへ乗せる色馴染ませ工程を省略している。",
       "fix": "背景キーカラーをキャラの影色（乗算15〜30%）とリムライトに必ず反映し、同一空間の光で統合する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-043",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-044",
@@ -544,7 +931,16 @@
       "root_cause": "遠景モブを具体描写させてAIが低解像度顔破綻を起こしている。",
       "fix": "背景モブは意図的な単色シルエット・後ろ姿・ボケ層へ抽象化し、顔ディテールを描かない。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-044",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-045",
@@ -556,7 +952,16 @@
       "root_cause": "輪郭線のコントラスト不足とプロンプトの要素過密。",
       "fix": "キャラ外周に明確なエッジ差・リムライトまたは色面分離を入れ、パーツ境界をクリーンに保つ。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-045",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-046",
@@ -568,7 +973,16 @@
       "root_cause": "intricate details / highly detailed 等の呪文によるノイズ過剰生成。",
       "fix": "『疎と密』を守り、ディテールは焦点20%に集中させ、不要な装飾ノイズ呪文を削る。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-046",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-047",
@@ -580,7 +994,16 @@
       "root_cause": "細長い硬質人工物の生成AI特有のトポロジー破綻。",
       "fix": "楽器・眼鏡・小道具は別SVG/3Dガイドまたは拡大200%検品＋手修正を必須とする。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-047",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-048",
@@ -592,7 +1015,16 @@
       "root_cause": "ショットサイズ（超寄り/引き/俯瞰/煽り）を指定せず生成AI任せにしている。",
       "fix": "カットごとに引き・中・寄り・煽り・俯瞰を明確に設計し、カメラ距離のリズムを作る。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-048",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-049",
@@ -604,7 +1036,16 @@
       "root_cause": "統一ストロークの専用SVGパス設計を省略している。",
       "fix": "全アイコンを同一24/32pxグリッド・等幅2pxストロークのベクターパスで統一設計する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-049",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-050",
@@ -616,7 +1057,16 @@
       "root_cause": "AI特有のオーバーサチュレーション（高彩度偏り）。",
       "fix": "肌と影の彩度を抑え、全体の70%を落ち着いたトーンで統制する（IL-BASE-003）。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-050",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-051",
@@ -628,7 +1078,16 @@
       "root_cause": "文字分離原則（IL-BASE-017）を破って1発生成しようとしている。",
       "fix": "画像生成時は完全文字なし（no text）で出力し、文字・ロゴは必ずベクター/テキスト層で合成する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-051",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-052",
@@ -640,7 +1099,16 @@
       "root_cause": "グリッド・水平ガイドを表示せずに背景を描いている。",
       "fix": "水平線は完全に0°で水平を保つか、演出意図がある場合は15〜25°以上明確に傾ける。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-052",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-053",
@@ -652,7 +1120,16 @@
       "root_cause": "三分割法・黄金比・非対称バランスの設計を行っていない。",
       "fix": "日の丸は明確な象徴演出のみに限定し、基本は三分割交点＋反対側ネガティブスペースで組む。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-053",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-054",
@@ -664,7 +1141,16 @@
       "root_cause": "主役に最高コントラストを集める階層管理をしていない。",
       "fix": "最高明度差は必ず主役の顔・焦点1点に限定し、背景のコントラスト幅を30〜50%圧縮する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-054",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-055",
@@ -676,7 +1162,16 @@
       "root_cause": "情報の流れ（左→右 または 上→下 の単一方向）を整理せずに全部繋いでいる。",
       "fix": "図解の主軸は左→右または上→下の1方向へ統一し、交差線をゼロにする。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-055",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-056",
@@ -688,7 +1183,16 @@
       "root_cause": "目分量で図形を描き、データ値から座標を算出していない。",
       "fix": "数値図解は実データから正確な高さ・角度・面積比を数式計算して描画する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-056",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-057",
@@ -700,7 +1204,16 @@
       "root_cause": "カメラワーク分の115〜120%オーバーサイズ余白を確保していない。",
       "fix": "映像用背景レイヤーは必ず115〜120%サイズで設計し、カメラ移動マージンを保証する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-057",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-058",
@@ -712,7 +1225,16 @@
       "root_cause": "関節中心（肩・肘・首元・根元）の円形オーバーラップ塗り足しを設計していない。",
       "fix": "可動パーツの根元は関節円を覆う20px以上の丸み塗り足し＋layer_manifest.jsonにアンカー座標を明記する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-058",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-059",
@@ -724,7 +1246,16 @@
       "root_cause": "単一背景色でしか視認性テストを行っていない。",
       "fix": "透過パーツ・アイコンは白地(#FFF)・黒地(#0B0C0F)・中間灰(#808080)の3背景で必ず検品する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-059",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-060",
@@ -736,7 +1267,16 @@
       "root_cause": "主役（第1焦点）：脇役（第2焦点）：背景の面積・明度序列を決めていない。",
       "fix": "1画面1主役を徹底し、第1焦点の面積または明度差を他要素の2倍以上に明確化する。",
       "auto_detectable": false,
-      "evidence_image": null
+      "evidence_image": null,
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-060",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-061",
@@ -744,7 +1284,16 @@
       "severity": "P1",
       "title": "魚眼・覗き穴構図での平面丸トリミング誤魔化し",
       "symptom": "単に画像を丸く切り抜いただけでレンズの樽型歪みと遠近誇張がなく、没入感が出ない。",
-      "fix": "中央の顔パーツを130%誇張し周辺背景を強く湾曲させてレンズ物理歪みを描く。"
+      "fix": "中央の顔パーツを130%誇張し周辺背景を強く湾曲させてレンズ物理歪みを描く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-061",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-062",
@@ -752,7 +1301,16 @@
       "severity": "P1",
       "title": "4色ミニマルイラストへの不要グラデーション混入",
       "symptom": "白地×線画×アクセント2色の潔さを壊し、中途半端なぼかし影を足してAI塗り臭くなる。",
-      "fix": "ベタ塗り＋フラット線画＋1色アクセントの厳格な色数ロックを守る。"
+      "fix": "ベタ塗り＋フラット線画＋1色アクセントの厳格な色数ロックを守る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-062",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-063",
@@ -760,7 +1318,16 @@
       "severity": "P1",
       "title": "9:16縦フレームでの横絵トリミング流用",
       "symptom": "縦構図専用の視線誘導（上下の抜け・人物2人の対角配置）を組まず窮屈に見える。",
-      "fix": "縦9:16専用に空・水面・建築の垂直余白を設計し上下動線で魅せる。"
+      "fix": "縦9:16専用に空・水面・建築の垂直余白を設計し上下動線で魅せる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-063",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-064",
@@ -768,7 +1335,16 @@
       "severity": "P1",
       "title": "1-bitディザ・網点・木炭質感のAI自動フィルタ劣化",
       "symptom": "均一ノイズを画面全体にベタ掛けし、主役の顔や輪郭まで汚れて視認性が落ちる。",
-      "fix": "主役顔面の明度抜けを保ったまま、影と背景のみに網点・木炭タッチを集中させる。"
+      "fix": "主役顔面の明度抜けを保ったまま、影と背景のみに網点・木炭タッチを集中させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-064",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-065",
@@ -776,7 +1352,16 @@
       "severity": "P1",
       "title": "手描きカットアウト／鉛筆タッチでのレイヤー厚みの不統一",
       "symptom": "紙の質感や線幅がパーツごとにバラバラで、合成の継ぎ目が浮いて見える。",
-      "fix": "全パーツを同一の紙テクスチャ・線幅レンジ・共通ドロップシャドウ距離で統合する。"
+      "fix": "全パーツを同一の紙テクスチャ・線幅レンジ・共通ドロップシャドウ距離で統合する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-065",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-066",
@@ -784,7 +1369,16 @@
       "severity": "P1",
       "title": "高速色転換アニメでのシルエット輪郭崩壊",
       "symptom": "背景色とキャラ色の明度差を測らず色面転換し、主役の形が一瞬見失われる。",
-      "fix": "全色転換パターンでグレースケール明度差40%以上を維持する。"
+      "fix": "全色転換パターンでグレースケール明度差40%以上を維持する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-066",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-067",
@@ -792,7 +1386,16 @@
       "severity": "P1",
       "title": "2D手描きとローポリ3DCGのシェーディング不整合",
       "symptom": "2Dキャラと3D背景の影色・輪郭線幅が噛み合わず別素材貼り付けに見える。",
-      "fix": "影色温度とアウトライン太さ（1.5〜2.5px）を共通ルールで統一する。"
+      "fix": "影色温度とアウトライン太さ（1.5〜2.5px）を共通ルールで統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-067",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-068",
@@ -800,7 +1403,16 @@
       "severity": "P1",
       "title": "レトロGUI・CRTイラストでの画素ピッチ不一致",
       "symptom": "ドット絵・ベクターUI・高解像度キャラの解像度が混在して雑多に見える。",
-      "fix": "画面内のピクセルグリッド基準と線幅階層を2段階以内に統制する。"
+      "fix": "画面内のピクセルグリッド基準と線幅階層を2段階以内に統制する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-068",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-069",
@@ -808,7 +1420,16 @@
       "severity": "P1",
       "title": "結晶プリズム・発光表現の白飛びベタ塗り",
       "symptom": "屈折ハイライトを強めすぎて主役輪郭と階調が真っ白に飛んでしまう。",
-      "fix": "暗色背景アンカー上でエッジ屈折のみ高輝度にし内部階調を残す。"
+      "fix": "暗色背景アンカー上でエッジ屈折のみ高輝度にし内部階調を残す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-069",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-070",
@@ -816,7 +1437,16 @@
       "severity": "P1",
       "title": "紙片コラージュ・ミクストメディアでの光源方向矛盾",
       "symptom": "切り抜きパーツごとに影の落ちる方向が異なり不自然な偽物感が出る。",
-      "fix": "全コラージュパーツのドロップシャドウ角度を単一光源（例135°）へ統一する。"
+      "fix": "全コラージュパーツのドロップシャドウ角度を単一光源（例135°）へ統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-070",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-071",
@@ -824,7 +1454,16 @@
       "severity": "P1",
       "title": "実写背景への2Dキャラ接地影なし・色温度不一致貼り付け",
       "symptom": "実写の太陽方向や木漏れ日を無視して2Dキャラを乗せ、切り抜きシールが浮いて見える。",
-      "fix": "環境光の色温度と接地影・木漏れ日マスクを実写プレートへ完全一致させる。"
+      "fix": "環境光の色温度と接地影・木漏れ日マスクを実写プレートへ完全一致させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-071",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-072",
@@ -832,7 +1471,16 @@
       "severity": "P1",
       "title": "ドット絵×高解像度ベクターの非整数ピクセル混在破綻",
       "symptom": "16bitゲーム風パーツを中途半端な倍率で拡大し、ドットが滲んで素人感が出る。",
-      "fix": "ドット絵レイヤーは整数倍ニアレスト拡大で統一し、別解像度と階層分離する。"
+      "fix": "ドット絵レイヤーは整数倍ニアレスト拡大で統一し、別解像度と階層分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-072",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-073",
@@ -840,7 +1488,16 @@
       "severity": "P1",
       "title": "四隅装飾額縁と主役顔・見出しのタンジェント接触",
       "symptom": "華美な装飾フレームを画面端へ詰めすぎてキャラや文字と縁が刺さり合う。",
-      "fix": "額縁内寸に6%以上の呼吸マージンを設け、主役と完全分離する。"
+      "fix": "額縁内寸に6%以上の呼吸マージンを設け、主役と完全分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-073",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-074",
@@ -848,7 +1505,16 @@
       "severity": "P1",
       "title": "マーブリング・流体背景と主役の輪郭溶け合い",
       "symptom": "極彩色の背景流体に細線キャラを直接描き、シルエットが判別できなくなる。",
-      "fix": "流体上の主役は純黒木版シルエットまたは明度差50%以上の硬質アウトラインで切る。"
+      "fix": "流体上の主役は純黒木版シルエットまたは明度差50%以上の硬質アウトラインで切る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-074",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-075",
@@ -856,7 +1522,16 @@
       "severity": "P1",
       "title": "2.5Dパララックス分離レイヤーの塗り足し不足による隙間割れ",
       "symptom": "横ドリーやカメラ移動時にキャラ・柱の裏側が欠けて背景に黒い穴が空く。",
-      "fix": "稼働パーツ背面は必ず15〜40px以上の塗り足し（オクルージョン補完）を描く。"
+      "fix": "稼働パーツ背面は必ず15〜40px以上の塗り足し（オクルージョン補完）を描く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-075",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-076",
@@ -864,7 +1539,16 @@
       "severity": "P1",
       "title": "表情差分パーツのベース位置ズレ・線幅不一致",
       "symptom": "単一ポーズMVで目・口差分を切り替えた瞬間に輪郭がガタつき素人くさくなる。",
-      "fix": "ベース顔レイヤーを完全固定し、目・口パーツを同一線幅・同一アンカーで差し替える。"
+      "fix": "ベース顔レイヤーを完全固定し、目・口パーツを同一線幅・同一アンカーで差し替える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-076",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-077",
@@ -872,7 +1556,16 @@
       "severity": "P1",
       "title": "半透明素材・結晶表現の内部構造なし単色ベタ塗り",
       "symptom": "アクリルや宝石を描いたつもりが透過減衰も屈折ハイライトも無く曇った不透明塊になる。",
-      "fix": "背面光の色移り（SSS）とエッジ高輝度ハイライトの2層で透過感を表現する。"
+      "fix": "背面光の色移り（SSS）とエッジ高輝度ハイライトの2層で透過感を表現する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-077",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-078",
@@ -880,7 +1573,16 @@
       "severity": "P1",
       "title": "ハーフトーン網点の過密モアレ＆スマホ縮小潰れ",
       "symptom": "細かい網点トーンを全面へ敷き詰めて縮小表示でモアレ縞と泥濁りが発生する。",
-      "fix": "網点ピッチを大きく明快にし、蛍光色×純黒の2値高コントラストで切る。"
+      "fix": "網点ピッチを大きく明快にし、蛍光色×純黒の2値高コントラストで切る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-078",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-079",
@@ -888,7 +1590,16 @@
       "severity": "P1",
       "title": "多重露光残像レイヤーの不透明度均一による主役埋没",
       "symptom": "残像をすべて同じ透明度で重ねてしまい、現在フレームの主役がどこにいるか分からなくなる。",
-      "fix": "最新フレーム100%→過去フレームへ指数減衰（75/50/30/15%）で明確な階調を作る。"
+      "fix": "最新フレーム100%→過去フレームへ指数減衰（75/50/30/15%）で明確な階調を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-079",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-080",
@@ -896,7 +1607,16 @@
       "severity": "P1",
       "title": "実写郊外風景×2D融合での黒レベル浮き＆エッジ切り抜き白フチ",
       "symptom": "実写の神社や河川敷に2Dキャラを乗せた際、暗部黒レベルと光回り込みが合わず浮き上がる。",
-      "fix": "実写の黒レベルへキャラ暗部を一致させ、逆光時はエッジへ1〜3pxのライトラップを掛ける。"
+      "fix": "実写の黒レベルへキャラ暗部を一致させ、逆光時はエッジへ1〜3pxのライトラップを掛ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-080",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-081",
@@ -904,7 +1624,16 @@
       "severity": "P1",
       "title": "異美術様式ミックス時のキャラ視線・頭身軸の空中分解",
       "symptom": "3DCGと2Dとアメコミ風を並べる際、主役の顔位置と運動ベクトルがズレて散漫になる。",
-      "fix": "スタイル切替の前後で目線座標とアクション方向を10%以内で完全一致させる。"
+      "fix": "スタイル切替の前後で目線座標とアクション方向を10%以内で完全一致させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-081",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-082",
@@ -912,7 +1641,16 @@
       "severity": "P1",
       "title": "モノクロ漫画原画への全面蛍光ベタ塗りによる筆致殺し",
       "symptom": "白黒原画の上へ不透明ネオンを塗り潰し、原画本来の線の凄みと余白を消してしまう。",
-      "fix": "ネオン重畳は2色以内・加算/スクリーン分離レイヤーで原画の黒線を100%活かす。"
+      "fix": "ネオン重畳は2色以内・加算/スクリーン分離レイヤーで原画の黒線を100%活かす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-082",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-083",
@@ -920,7 +1658,16 @@
       "severity": "P1",
       "title": "中央ポータル額縁の遠近パース破綻＆背景との明度同化",
       "symptom": "不動の赤い格子窓と背景の彩度・明度が近すぎて、手前枠と奥世界の層分離が潰れる。",
-      "fix": "前景ポータル枠を高コントラスト単色へロックし、背景側は明度・彩度を1段落とす。"
+      "fix": "前景ポータル枠を高コントラスト単色へロックし、背景側は明度・彩度を1段落とす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-083",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-084",
@@ -928,7 +1675,16 @@
       "severity": "P1",
       "title": "無菌SF空間での過剰ディテール描き込みによる焦点消失",
       "symptom": "白銀サーバー室やワイヤー空間へ意味のないノイズ線を詰め込み主役義体が埋もれる。",
-      "fix": "70%以上のクリーンな大面余白を確保し、精密メカ描写は主役焦点1か所へ集中させる。"
+      "fix": "70%以上のクリーンな大面余白を確保し、精密メカ描写は主役焦点1か所へ集中させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-084",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-085",
@@ -936,7 +1692,16 @@
       "severity": "P1",
       "title": "エディトリアル2D説明イラストでの原色チープ配色＆線幅不統一",
       "symptom": "サービス説明用2Dイラストを原色とバラバラの線幅で描き、安価な無料素材集に見える。",
-      "fix": "くすみマスタード×ダスティピンク等3色＋均一線幅2pxで洗練エディトリアルへ統一する。"
+      "fix": "くすみマスタード×ダスティピンク等3色＋均一線幅2pxで洗練エディトリアルへ統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-085",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-086",
@@ -944,7 +1709,16 @@
       "severity": "P1",
       "title": "コマ撮り・模型風イラストでの均一プラ質感＆影欠落",
       "symptom": "手触りが命のモチーフをフラット塗りだけで処理し、接地影も質感ノイズもなく浮く。",
-      "fix": "接地アンビエント影＋微細紙目・木目テクスチャを別レイヤーで乗せて実在感を作る。"
+      "fix": "接地アンビエント影＋微細紙目・木目テクスチャを別レイヤーで乗せて実在感を作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-086",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-087",
@@ -952,7 +1726,16 @@
       "severity": "P1",
       "title": "点群・幾何アートでの無秩序ノイズ散布＆蛍光レインボー濁り",
       "symptom": "数学的規則なしに点を散らし過剰発光を掛けて、安っぽいAIサイバー背景に劣化する。",
-      "fix": "格子・収束点1か所を決め、白黒2トーン＋アクセント1色以内で極細線密度を設計する。"
+      "fix": "格子・収束点1か所を決め、白黒2トーン＋アクセント1色以内で極細線密度を設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-087",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-088",
@@ -960,7 +1743,16 @@
       "severity": "P1",
       "title": "着衣・立体文字イラストでの布シワ・環境光無視の平面貼り",
       "symptom": "人物や建築のパースを無視して文字を正面ベタ貼りし、素人合成コラージュに見える。",
-      "fix": "文字を3Dパースまたは衣服メッシュへ変形追従させ、環境色と陰影を同一レイヤーで馴染ませる。"
+      "fix": "文字を3Dパースまたは衣服メッシュへ変形追従させ、環境色と陰影を同一レイヤーで馴染ませる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-088",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-089",
@@ -968,7 +1760,16 @@
       "severity": "P1",
       "title": "スプリット配色アニメイラストでの補色ハレーション＆輪郭潰れ",
       "symptom": "青×黄や赤×緑の境界でキャラ輪郭が明度衝突し、目が痛く主役シルエットが読めない。",
-      "fix": "背景2色の明度を1段分離し、キャラ外周へ黒または白の明快なエッジ境界を確保する。"
+      "fix": "背景2色の明度を1段分離し、キャラ外周へ黒または白の明快なエッジ境界を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-089",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-090",
@@ -976,7 +1777,16 @@
       "severity": "P1",
       "title": "額縁・窓奥行きイラストでの前景と背景の明度同化",
       "symptom": "回転楕円窓やネオン夜景の前景・遠景が同じコントラストで潰れ、奥行き階層が消える。",
-      "fix": "前景フレームを明快な単色・太線でロックし、遠景レイヤーは大気霞でコントラストを落とす。"
+      "fix": "前景フレームを明快な単色・太線でロックし、遠景レイヤーは大気霞でコントラストを落とす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-090",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-091",
@@ -984,7 +1794,16 @@
       "severity": "P1",
       "title": "純白書道・墨飛沫イラストでの灰色濁り＆余白潰れ",
       "symptom": "純白空間へ薄いグラデ背景を敷いて墨のキレを殺し、書道特有の潔い黒白対比が失われる。",
-      "fix": "背景を完全な純白または高明度和紙色へロックし、墨の主線と飛沫を純黒コントラストで際立たせる。"
+      "fix": "背景を完全な純白または高明度和紙色へロックし、墨の主線と飛沫を純黒コントラストで際立たせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-091",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-092",
@@ -992,7 +1811,16 @@
       "severity": "P1",
       "title": "箱庭ジオラマイラストでの遠近感崩壊＆光源バラバラ",
       "symptom": "ミニチュア小物ごとに光の向きとピントボケが矛盾し、AI合成コラージュ臭が強く出る。",
-      "fix": "単一トップキーライトと手前・奥の明確な被写界深度ぼかし階層で空間を1つへ統一する。"
+      "fix": "単一トップキーライトと手前・奥の明確な被写界深度ぼかし階層で空間を1つへ統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-092",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-093",
@@ -1000,7 +1828,16 @@
       "severity": "P1",
       "title": "線画ホラー・漫画PVイラストへの過剰多色グラデーション",
       "symptom": "白黒ペンの緻密な緊張感の上へレインボーや曖昧な影色を塗り、線の鋭さが鈍る。",
-      "fix": "モノクロ原画層を最優先に保ち、アクセントは鮮やかな黄や赤の単色1色のみへ厳格制限する。"
+      "fix": "モノクロ原画層を最優先に保ち、アクセントは鮮やかな黄や赤の単色1色のみへ厳格制限する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-093",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-094",
@@ -1008,7 +1845,16 @@
       "severity": "P1",
       "title": "グリッド・黄金比図解でのズレた補助線と読めない装飾文字",
       "symptom": "格好つけの補助線が要素の端と噛み合っておらず、ただの飾りノイズに見えてしまう。",
-      "fix": "すべてのカード・螺旋・数値ラベルを厳密な座標グリッドへスナップさせ必然性を担保する。"
+      "fix": "すべてのカード・螺旋・数値ラベルを厳密な座標グリッドへスナップさせ必然性を担保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-094",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-095",
@@ -1016,7 +1862,16 @@
       "severity": "P1",
       "title": "フレーム内フレーム（UI枠・眼鏡反射）の主役被り・焦点分散",
       "symptom": "カメラUI記号や反射描写が主役の目・ロゴに重なり、何を最も見せたいのか分からなくなる。",
-      "fix": "フレーム枠は四隅へ退避させ、中央の瞳・紅富士・ロゴ周囲には十分なクリアスペースを空ける。"
+      "fix": "フレーム枠は四隅へ退避させ、中央の瞳・紅富士・ロゴ周囲には十分なクリアスペースを空ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-095",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-096",
@@ -1027,7 +1882,16 @@
       "fix": "手の外形を先に抜き、髪束を半本分ずらす。素材の緑は配色見本から外す。",
       "fix_recipe": "IL-PRO-206",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=Pr4vYv5rohQ&t=343s"
+      "source_url": "https://www.youtube.com/watch?v=Pr4vYv5rohQ&t=343s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-096",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-097",
@@ -1038,7 +1902,16 @@
       "fix": "前髪の下に肌の細い隙間を戻し、瞼の太さを前髪の内線より一段強くする。",
       "fix_recipe": "IL-PRO-207",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s"
+      "source_url": "https://www.youtube.com/watch?v=viChXQFBbfg&t=65s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-097",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-098",
@@ -1049,7 +1922,16 @@
       "fix": "毛束の谷の白線を消し、外周を細くする。強い光を頬に返る毛先に絞る。",
       "fix_recipe": "IL-PRO-208",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s"
+      "source_url": "https://www.youtube.com/watch?v=18kElfuFTco&t=31s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-098",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-099",
@@ -1060,7 +1942,16 @@
       "fix": "頭頂の外形と瞳の記号を別方向に振る。後列の顔に前列の飾りを接線で重ねない。",
       "fix_recipe": "IL-PRO-209",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s"
+      "source_url": "https://www.youtube.com/watch?v=eTplxWaAD8o&t=44s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-099",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-100",
@@ -1071,7 +1962,16 @@
       "fix": "背景全体の情報を減らす前に、鼻先の後ろだけ線のない面へ変える。",
       "fix_recipe": "IL-PRO-210",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s"
+      "source_url": "https://www.youtube.com/watch?v=yfrBPWDTCpE&t=41s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-100",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-101",
@@ -1082,7 +1982,16 @@
       "fix": "目の中の光の数を減らし、輪郭の直後にだけ暗い余白を取る。",
       "fix_recipe": "IL-PRO-211",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s"
+      "source_url": "https://www.youtube.com/watch?v=OWDcn7hl16A&t=151s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-101",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-102",
@@ -1093,7 +2002,16 @@
       "fix": "手首から先を回し、目と指の間に袖色を通す。指の輪郭を細かく描き込むのは最後。",
       "fix_recipe": "IL-PRO-212",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s"
+      "source_url": "https://www.youtube.com/watch?v=SNM7Rl8F1QU&t=47s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-102",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-103",
@@ -1104,7 +2022,16 @@
       "fix": "靴が通る範囲の床の細い斜線を減らし、淡い影は残す。帽子の面積を保ち、奥の線は黒から褐色に寄せる。",
       "fix_recipe": "IL-PRO-213",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s"
+      "source_url": "https://www.youtube.com/watch?v=byAfC5yW_hw&t=89s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-103",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-104",
@@ -1115,7 +2042,16 @@
       "fix": "眉頭と口の角だけを通常顔から変え、頭部の外形は元に戻す。",
       "fix_recipe": "IL-PRO-214",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=M65e5t4XWTc&t=96s"
+      "source_url": "https://www.youtube.com/watch?v=M65e5t4XWTc&t=96s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-104",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-105",
@@ -1126,7 +2062,16 @@
       "fix": "重なる場所の奥の明線を消し、目のすぐ近くの光量を下げる。",
       "fix_recipe": "IL-PRO-215",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=Ci_zad39Uhw&t=98s"
+      "source_url": "https://www.youtube.com/watch?v=Ci_zad39Uhw&t=98s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-105",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-106",
@@ -1137,7 +2082,16 @@
       "fix": "袖と髪が重なる部分の境界線を戻し、袖と髪の明るさに差をつける。紙吹雪は境から外す。重なりを削って隙間を作る必要はない。",
       "fix_recipe": "IL-PRO-216",
       "study": "odyk-gagame-visual-study-02",
-      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s"
+      "source_url": "https://www.youtube.com/watch?v=J5tRnYiHifE&t=54s",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-106",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-107",
@@ -1160,7 +2114,16 @@
         "半目",
         "指",
         "瞬き"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-107",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-108",
@@ -1181,7 +2144,16 @@
         "半目",
         "閉眼",
         "袖口"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-108",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-109",
@@ -1202,7 +2174,16 @@
         "縮小",
         "見分けにくい",
         "群像"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-109",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-110",
@@ -1224,7 +2205,16 @@
         "見分け",
         "画風",
         "固定"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-110",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-111",
@@ -1246,7 +2236,16 @@
         "肘",
         "袖口",
         "重なり"
-      ]
+      ],
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-111",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-112",
@@ -1254,7 +2253,16 @@
       "severity": "P1",
       "title": "背景の細部が主役の輪郭を削る",
       "symptom": "背景の細部が主役の輪郭を削る。",
-      "fix": "縮小して消せる線を遠景から減らす。"
+      "fix": "縮小して消せる線を遠景から減らす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-112",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-113",
@@ -1262,7 +2270,16 @@
       "severity": "P1",
       "title": "髪の線や装飾が視線を切る",
       "symptom": "髪の線や装飾が視線を切る。",
-      "fix": "瞳の反射を先に置き、その周囲を保護する。"
+      "fix": "瞳の反射を先に置き、その周囲を保護する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-113",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-114",
@@ -1270,7 +2287,16 @@
       "severity": "P1",
       "title": "下絵と本線が同じ濃さで重なる",
       "symptom": "下絵と本線が同じ濃さで重なる。",
-      "fix": "本線を一色に絞り、補助色は細く描く。"
+      "fix": "本線を一色に絞り、補助色は細く描く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-114",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-115",
@@ -1278,7 +2304,16 @@
       "severity": "P1",
       "title": "反転後に光源も反転している",
       "symptom": "反転後に光源も反転している。",
-      "fix": "光源だけを画面座標で固定する。"
+      "fix": "光源だけを画面座標で固定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-115",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-116",
@@ -1286,7 +2321,16 @@
       "severity": "P1",
       "title": "反射が実像の単純な複製に見える",
       "symptom": "反射が実像の単純な複製に見える。",
-      "fix": "水際で長い線を分断する。"
+      "fix": "水際で長い線を分断する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-116",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-117",
@@ -1294,7 +2338,16 @@
       "severity": "P1",
       "title": "接地位置に波紋がない",
       "symptom": "接地位置に波紋がない。",
-      "fix": "接触点の輪郭だけを崩す。"
+      "fix": "接触点の輪郭だけを崩す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-117",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-118",
@@ -1302,7 +2355,16 @@
       "severity": "P1",
       "title": "寸法線が製品の輪郭より太い",
       "symptom": "寸法線が製品の輪郭より太い。",
-      "fix": "補助線は主線の半分に落とす。"
+      "fix": "補助線は主線の半分に落とす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-118",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-119",
@@ -1310,7 +2372,16 @@
       "severity": "P1",
       "title": "手書きの上から注釈が覆う",
       "symptom": "手書きの上から注釈が覆う。",
-      "fix": "外側の余白に注釈を移す。"
+      "fix": "外側の余白に注釈を移す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-119",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-120",
@@ -1318,7 +2389,16 @@
       "severity": "P1",
       "title": "左右の個数と遠近が揃わない",
       "symptom": "左右の個数と遠近が揃わない。",
-      "fix": "消失点へ向かう対角線で位置を検算する。"
+      "fix": "消失点へ向かう対角線で位置を検算する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-120",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-121",
@@ -1326,7 +2406,16 @@
       "severity": "P1",
       "title": "回転する弧の切れ目が一列になる",
       "symptom": "回転する弧の切れ目が一列になる。",
-      "fix": "隣の弧の位相をずらす。"
+      "fix": "隣の弧の位相をずらす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-121",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-122",
@@ -1334,7 +2423,16 @@
       "severity": "P1",
       "title": "逆光で顔面が泥色に沈み輪郭が消失する",
       "symptom": "主光源と環境反射の設計がなく顔と背景が同明度で溶ける。",
-      "fix": "顔面明度を2段に整理しリム光1条で分離する。"
+      "fix": "顔面明度を2段に整理しリム光1条で分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-122",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-123",
@@ -1342,7 +2440,16 @@
       "severity": "P1",
       "title": "棒立ち重心ゼロの硬直シルエット",
       "symptom": "アクションラインがなく全関節が垂直平行に並ぶ。",
-      "fix": "頭から足先へ1本のC/S字アクションラインを通す。"
+      "fix": "頭から足先へ1本のC/S字アクションラインを通す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-123",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-124",
@@ -1350,7 +2457,16 @@
       "severity": "P1",
       "title": "全パーツ最大彩度の視線飽和配色",
       "symptom": "画面全体が高彩度で主役のアクセントが埋没する。",
-      "fix": "背景85%を低彩度へ落とし強調色を1点へ絞る。"
+      "fix": "背景85%を低彩度へ落とし強調色を1点へ絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-124",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-125",
@@ -1358,7 +2474,16 @@
       "severity": "P1",
       "title": "空気遠近ゼロの遠景ベタ黒輪郭",
       "symptom": "遠くの背景まで手前と同じ線幅・濃さで描き奥行きが潰れる。",
-      "fix": "遠景ほどコントラストと彩度を50%以上落とす。"
+      "fix": "遠景ほどコントラストと彩度を50%以上落とす。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-125",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-126",
@@ -1366,7 +2491,16 @@
       "severity": "P1",
       "title": "人物と背景のアイレベル不整合",
       "symptom": "背景消失点と人物の俯瞰・煽り角度が矛盾して浮く。",
-      "fix": "共通水平線1本を先に引いて全要素を合わせる。"
+      "fix": "共通水平線1本を先に引いて全要素を合わせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-126",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-127",
@@ -1374,7 +2508,16 @@
       "severity": "P1",
       "title": "無方向フラット照明の平坦シェーディング",
       "symptom": "主光源の方向が曖昧で立体感と時間帯が伝わらない。",
-      "fix": "斜光1方向と色付き影を明快に定義する。"
+      "fix": "斜光1方向と色付き影を明快に定義する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-127",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-128",
@@ -1382,7 +2525,16 @@
       "severity": "P1",
       "title": "線幅均一による図解の迷路化",
       "symptom": "主線と補助線が同じ太さで情報の優先順位が読めない。",
-      "fix": "主線2.5px・補助線0.8pxの3倍差を設ける。"
+      "fix": "主線2.5px・補助線0.8pxの3倍差を設ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-128",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-129",
@@ -1390,7 +2542,16 @@
       "severity": "P1",
       "title": "7色乱用の信号機インフォグラフィック",
       "symptom": "色相を増やしすぎてグループ関係が崩壊する。",
-      "fix": "3色ルール＋明度差で階層化する。"
+      "fix": "3色ルール＋明度差で階層化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-129",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-130",
@@ -1398,7 +2559,16 @@
       "severity": "P1",
       "title": "塗り足しゼロ切り抜きによる稼働時の白裂け",
       "symptom": "パーツ重なり部分の背後補完がなく動かすと穴が空く。",
-      "fix": "稼働接合部へ24〜36pxのオクルージョン塗り足しを入れる。"
+      "fix": "稼働接合部へ24〜36pxのオクルージョン塗り足しを入れる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-130",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-131",
@@ -1406,7 +2576,16 @@
       "severity": "P1",
       "title": "異テイスト造形言語の無秩序混在",
       "symptom": "フラット図形・3D艶・手描き線が1枚に混ざり世界観が崩れる。",
-      "fix": "3プリミティブと統一線種ルールへ絞る。"
+      "fix": "3プリミティブと統一線種ルールへ絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-131",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-132",
@@ -1414,7 +2593,16 @@
       "severity": "P0",
       "title": "半透過毛先への一律alpha=255強制による黒フチ海苔塊化",
       "symptom": "半透過毛先への一律alpha=255強制による黒フチ海苔塊化により映像合成や拡大カットで品質が破綻する。",
-      "fix": "既存RGBAのアンチエイリアス領域を触らず、深部コア（>52px）のみ不透明化する。"
+      "fix": "既存RGBAのアンチエイリアス領域を触らず、深部コア（>52px）のみ不透明化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-132",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-133",
@@ -1422,7 +2610,16 @@
       "severity": "P0",
       "title": "原画時点でRGB=255ベタ白の空を描きAEグロー合成で画面30%が白飛び爆発",
       "symptom": "原画時点でRGB=255ベタ白の空を描きAEグロー合成で画面30%が白飛び爆発により映像合成や拡大カットで品質が破綻する。",
-      "fix": "イラスト背景段階で最大RGBを212以下にロールオフ設計しAE側の光学加算余白を残す。"
+      "fix": "イラスト背景段階で最大RGBを212以下にロールオフ設計しAE側の光学加算余白を残す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-133",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-134",
@@ -1430,7 +2627,16 @@
       "severity": "P0",
       "title": "エアブラシ多段ボカシ塗りと黒乗算影による泥人形AIイラスト臭",
       "symptom": "エアブラシ多段ボカシ塗りと黒乗算影による泥人形AIイラスト臭により映像合成や拡大カットで品質が破綻する。",
-      "fix": "中途半端なグラデ塗りをやめ、境界が明快な2段階セル塗りと青灰色の色付き影に統一する。"
+      "fix": "中途半端なグラデ塗りをやめ、境界が明快な2段階セル塗りと青灰色の色付き影に統一する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-134",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-135",
@@ -1438,7 +2644,16 @@
       "severity": "P0",
       "title": "根本の塗り足し無しで髪だけ切り抜き3度揺らした瞬間に頭部が裂けて背景が見える",
       "symptom": "根本の塗り足し無しで髪だけ切り抜き3度揺らした瞬間に頭部が裂けて背景が見えるにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "回転アンカー裏側へ最低28〜36pxの重なり塗り足しを描き足してからレイヤー分離する。"
+      "fix": "回転アンカー裏側へ最低28〜36pxの重なり塗り足しを描き足してからレイヤー分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-135",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-136",
@@ -1446,7 +2661,16 @@
       "severity": "P0",
       "title": "1枚背景の上にキャラを貼っただけでカメラが動くと書き割り板に見える空間破綻",
       "symptom": "1枚背景の上にキャラを貼っただけでカメラが動くと書き割り板に見える空間破綻により映像合成や拡大カットで品質が破綻する。",
-      "fix": "背景を最低3層＋キャラ手前の近景1層（手すり・前景ボケ）へ分離して主役を空間で挟む。"
+      "fix": "背景を最低3層＋キャラ手前の近景1層（手すり・前景ボケ）へ分離して主役を空間で挟む。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-136",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-137",
@@ -1454,7 +2678,16 @@
       "severity": "P0",
       "title": "全部の窓がネオンピンクとシアンに光る国籍不明のAIサイバーパンク背景",
       "symptom": "全部の窓がネオンピンクとシアンに光る国籍不明のAIサイバーパンク背景により映像合成や拡大カットで品質が破綻する。",
-      "fix": "実用光源を電球色（#E28743）の数箇所に絞り、建物の大半は静かな夕暮れ群青影に沈める。"
+      "fix": "実用光源を電球色（#E28743）の数箇所に絞り、建物の大半は静かな夕暮れ群青影に沈める。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-137",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-138",
@@ -1462,7 +2695,16 @@
       "severity": "P0",
       "title": "SVGの中にベース64の1枚絵PNGを `<image>` タグで埋め込む偽ベクター納品",
       "symptom": "SVGの中にベース64の1枚絵PNGを `<image>` タグで埋め込む偽ベクター納品により映像合成や拡大カットで品質が破綻する。",
-      "fix": "全図形を純粋な `<rect>/<circle>/<line>/<polygon>/<path>` プリミティブと `<g id>` で記述する。"
+      "fix": "全図形を純粋な `<rect>/<circle>/<line>/<polygon>/<path>` プリミティブと `<g id>` で記述する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-138",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-139",
@@ -1470,7 +2712,16 @@
       "severity": "P0",
       "title": "回転中心がズレた1枚リング画像が偏心してガタガタ回る素人HUD",
       "symptom": "回転中心がズレた1枚リング画像が偏心してガタガタ回る素人HUDにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "全リングを同一キャンバス中心（960, 540）基準の独立レイヤーとして生成し逆回転噛み合わせを作る。"
+      "fix": "全リングを同一キャンバス中心（960, 540）基準の独立レイヤーとして生成し逆回転噛み合わせを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-139",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-140",
@@ -1478,7 +2729,16 @@
       "severity": "P0",
       "title": "全バーにネオン発光と虹色グラデーションを掛けた一昔前のイコライザー素材感",
       "symptom": "全バーにネオン発光と虹色グラデーションを掛けた一昔前のイコライザー素材感により映像合成や拡大カットで品質が破綻する。",
-      "fix": "発光とグラデを全廃し、オフホワイト/スレート単色矩形の精密な時間差モーションだけで魅せる。"
+      "fix": "発光とグラデを全廃し、オフホワイト/スレート単色矩形の精密な時間差モーションだけで魅せる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-140",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-141",
@@ -1486,7 +2746,16 @@
       "severity": "P0",
       "title": "拡大したアイコンだけ線が極太になり縮小アイコンは線が消えかかる線幅不整合",
       "symptom": "拡大したアイコンだけ線が極太になり縮小アイコンは線が消えかかる線幅不整合により映像合成や拡大カットで品質が破綻する。",
-      "fix": "拡大率に合わせてストローク幅を逆補正するかシェイプパス側でサイズ展開して線幅を揃える。"
+      "fix": "拡大率に合わせてストローク幅を逆補正するかシェイプパス側でサイズ展開して線幅を揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-141",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-142",
@@ -1494,7 +2763,16 @@
       "severity": "P0",
       "title": "原画でアホ毛や指先がキャンバス上端・右端でスパッと切れており揺らすと断面が露出する",
       "symptom": "原画でアホ毛や指先がキャンバス上端・右端でスパッと切れており揺らすと断面が露出するにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "キャラ原画は必ず上・左・右に24px以上の透明余白を確保して全身または腰上シルエットを完結させる。"
+      "fix": "キャラ原画は必ず上・左・右に24px以上の透明余白を確保して全身または腰上シルエットを完結させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-142",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-143",
@@ -1502,7 +2780,16 @@
       "severity": "P0",
       "title": "キャラPNGの足元に黒影が焼き込まれておりカメラや体が動くと影が空中を滑る",
       "symptom": "キャラPNGの足元に黒影が焼き込まれておりカメラや体が動くと影が空中を滑るにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "接地影は必ず別PNGレイヤー（ground_contact_shadow）へ分離し地面プレーンへ固定する。"
+      "fix": "接地影は必ず別PNGレイヤー（ground_contact_shadow）へ分離し地面プレーンへ固定する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-143",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-144",
@@ -1510,7 +2797,16 @@
       "severity": "P1",
       "title": "引き画面では綺麗に見えたのにアップカットで指の融合や瞳の歪みが露呈する",
       "symptom": "引き画面では綺麗に見えたのにアップカットで指の融合や瞳の歪みが露呈するにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "必ず200%拡大検品クロップ（hand_crops/）を生成してアップ耐性を検証してから映像へ渡す。"
+      "fix": "必ず200%拡大検品クロップ（hand_crops/）を生成してアップ耐性を検証してから映像へ渡す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-144",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-145",
@@ -1518,7 +2814,16 @@
       "severity": "P1",
       "title": "5km先の遠景の山やビルまで手前と同じ#000000ベタ黒影で塗って距離感が消滅する",
       "symptom": "5km先の遠景の山やビルまで手前と同じ#000000ベタ黒影で塗って距離感が消滅するにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "遠景レイヤーほど黒レベルを空のスレート色へ持ち上げコントラスト幅を半分以下に絞る。"
+      "fix": "遠景レイヤーほど黒レベルを空のスレート色へ持ち上げコントラスト幅を半分以下に絞る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-145",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-146",
@@ -1526,7 +2831,16 @@
       "severity": "P1",
       "title": "赤と緑の同じ太さの線だけで正誤を示しモノクロ化やスマホ縮小で判別不能になる",
       "symptom": "赤と緑の同じ太さの線だけで正誤を示しモノクロ化やスマホ縮小で判別不能になるにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "色だけでなく『太実線＋塗り丸』対『細破線＋中抜き四角』のように形状で二重符号化する。"
+      "fix": "色だけでなく『太実線＋塗り丸』対『細破線＋中抜き四角』のように形状で二重符号化する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-146",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-147",
@@ -1534,7 +2848,16 @@
       "severity": "P1",
       "title": "バラバラなトリミング寸法のPNGだけをフォルダに投げ込みAE側で位置合わせが崩壊する",
       "symptom": "バラバラなトリミング寸法のPNGだけをフォルダに投げ込みAE側で位置合わせが崩壊するにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "全パーツを同一1920x1080キャンバス座標で書き出し layer_manifest.json にアンカーとZ順を明記する。"
+      "fix": "全パーツを同一1920x1080キャンバス座標で書き出し layer_manifest.json にアンカーとZ順を明記する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-147",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-148",
@@ -1542,7 +2865,16 @@
       "severity": "P1",
       "title": "あらゆる箱・バー・タグに中途半端な角丸12px〜16pxが付いた眠いAI生成ダッシュボード絵",
       "symptom": "あらゆる箱・バー・タグに中途半端な角丸12px〜16pxが付いた眠いAI生成ダッシュボード絵により映像合成や拡大カットで品質が破綻する。",
-      "fix": "直線構造物は角丸0pxで鋭く切り、主役ダイヤルだけを真円にして明確な造形コントラストを作る。"
+      "fix": "直線構造物は角丸0pxで鋭く切り、主役ダイヤルだけを真円にして明確な造形コントラストを作る。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-148",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-149",
@@ -1550,7 +2882,16 @@
       "severity": "P1",
       "title": "暗い夜空に暗い黒髪をリム光なしで置いて頭部のシルエットが背景に溶けて欠損する",
       "symptom": "暗い夜空に暗い黒髪をリム光なしで置いて頭部のシルエットが背景に溶けて欠損するにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "光源側の髪エッジに鋭い暖色リム光を走らせて背景との明度差を強制確保する。"
+      "fix": "光源側の髪エッジに鋭い暖色リム光を走らせて背景との明度差を強制確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-149",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-150",
@@ -1558,7 +2899,16 @@
       "severity": "P1",
       "title": "顔のど真ん中や暗い夜空に白っぽい丸ボケを浮かべて汚れ・レンズ曇りに見える失敗",
       "symptom": "顔のど真ん中や暗い夜空に白っぽい丸ボケを浮かべて汚れ・レンズ曇りに見える失敗により映像合成や拡大カットで品質が破綻する。",
-      "fix": "玉ボケは必ず光源整合する下部/周縁のみに置き、顔セーフボックスと暗空中央から完全退避させる。"
+      "fix": "玉ボケは必ず光源整合する下部/周縁のみに置き、顔セーフボックスと暗空中央から完全退避させる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-150",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-151",
@@ -1566,7 +2916,16 @@
       "severity": "P1",
       "title": "暗い背景でしか確認せず本番で明るい背景を敷いた瞬間にキャラの白目や襟が透けて大事故になる",
       "symptom": "暗い背景でしか確認せず本番で明るい背景を敷いた瞬間にキャラの白目や襟が透けて大事故になるにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "必ず `#FF00FF` マゼンタ背景合成QC画像を自動生成して内部貫通穴0pxを検証する。"
+      "fix": "必ず `#FF00FF` マゼンタ背景合成QC画像を自動生成して内部貫通穴0pxを検証する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-151",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-152",
@@ -1574,7 +2933,16 @@
       "severity": "P1",
       "title": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目",
       "symptom": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目により映像合成や拡大カットで品質が破綻する。",
-      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。"
+      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-152",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-153",
@@ -1582,7 +2950,16 @@
       "severity": "P1",
       "title": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く",
       "symptom": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付くにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。"
+      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-153",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-154",
@@ -1590,7 +2967,16 @@
       "severity": "P1",
       "title": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす",
       "symptom": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こすにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。"
+      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-154",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-155",
@@ -1598,7 +2984,16 @@
       "severity": "P1",
       "title": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない",
       "symptom": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていないにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。"
+      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-155",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-156",
@@ -1606,7 +3001,16 @@
       "severity": "P1",
       "title": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える",
       "symptom": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消えるにより映像合成や拡大カットで品質が破綻する。",
-      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。"
+      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-156",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-157",
@@ -1614,7 +3018,16 @@
       "severity": "P1",
       "title": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
       "symptom": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。"
+      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-157",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-158",
@@ -1622,7 +3035,16 @@
       "severity": "P1",
       "title": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（MVサビ高コントラスト応用）",
       "symptom": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（MVサビ高コントラスト応用）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。"
+      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-158",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-159",
@@ -1630,7 +3052,16 @@
       "severity": "P1",
       "title": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（MVサビ高コントラスト応用）",
       "symptom": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（MVサビ高コントラスト応用）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。"
+      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-159",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-160",
@@ -1638,7 +3069,16 @@
       "severity": "P1",
       "title": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（MVサビ高コントラスト応用）",
       "symptom": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（MVサビ高コントラスト応用）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。"
+      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-160",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-161",
@@ -1646,7 +3086,16 @@
       "severity": "P1",
       "title": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）",
       "symptom": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。"
+      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-161",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-162",
@@ -1654,7 +3103,16 @@
       "severity": "P1",
       "title": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（Web CM 15秒高速視認仕様）",
       "symptom": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（Web CM 15秒高速視認仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。"
+      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-162",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-163",
@@ -1662,7 +3120,16 @@
       "severity": "P1",
       "title": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（Web CM 15秒高速視認仕様）",
       "symptom": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（Web CM 15秒高速視認仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。"
+      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-163",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-164",
@@ -1670,7 +3137,16 @@
       "severity": "P1",
       "title": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（Web CM 15秒高速視認仕様）",
       "symptom": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（Web CM 15秒高速視認仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。"
+      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-164",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-165",
@@ -1678,7 +3154,16 @@
       "severity": "P1",
       "title": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（Web CM 15秒高速視認仕様）",
       "symptom": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（Web CM 15秒高速視認仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。"
+      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-165",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-166",
@@ -1686,7 +3171,16 @@
       "severity": "P1",
       "title": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（Web CM 15秒高速視認仕様）",
       "symptom": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（Web CM 15秒高速視認仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。"
+      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-166",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-167",
@@ -1694,7 +3188,16 @@
       "severity": "P1",
       "title": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（2.5Dカメラ大移動耐性仕様）",
       "symptom": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（2.5Dカメラ大移動耐性仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。"
+      "fix": "瞳孔の正円・楕円整合と左右同方向光源のキャッチライト位置を200%拡大で揃える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-167",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-168",
@@ -1702,7 +3205,16 @@
       "severity": "P1",
       "title": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（2.5Dカメラ大移動耐性仕様）",
       "symptom": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（2.5Dカメラ大移動耐性仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。"
+      "fix": "細線レイヤーは黒マット乗算を避けストレートアルファ＋alpha<4ノイズ除去で書き出す。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-168",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-169",
@@ -1710,7 +3222,16 @@
       "severity": "P1",
       "title": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（2.5Dカメラ大移動耐性仕様）",
       "symptom": "100本の均一な細線目盛りを並べて縮小動画でモアレ縞とチラつきを起こす（2.5Dカメラ大移動耐性仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。"
+      "fix": "目盛り本数を36〜48本へ絞り、主目盛りと副目盛りの線幅・長さに明確な周期差を付ける。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-169",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-170",
@@ -1718,7 +3239,16 @@
       "severity": "P1",
       "title": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（2.5Dカメラ大移動耐性仕様）",
       "symptom": "画面ど真ん中に情報を隙間なく描き込み後からテロップを置く場所が1ミリも残っていない（2.5Dカメラ大移動耐性仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。"
+      "fix": "最初から映像テロップが入る安全領域を空けた非対称構図でイラストパーツを設計する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-170",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-171",
@@ -1726,7 +3256,16 @@
       "severity": "P1",
       "title": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（2.5Dカメラ大移動耐性仕様）",
       "symptom": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（2.5Dカメラ大移動耐性仕様）により映像合成や拡大カットで品質が破綻する。",
-      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。"
+      "fix": "1080p基準で線幅2.5px以上・半径18px以上の圧縮耐性あるジオメトリ寸法にする。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-171",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-172",
@@ -1735,7 +3274,16 @@
       "severity": "P1",
       "title": "稼働すべき幾何学パーツ（針・外輪・分割球）の単一パス結合焼き込み",
       "symptom": "稼働すべき幾何学パーツ（針・外輪・分割球）の単一パス結合焼き込みによりMotion-Ready稼働時に品質が破綻する。",
-      "fix": "回転・遅延させる最小単位ごとに独立 <g id='...'> / ShapeGroup へ分離する。"
+      "fix": "回転・遅延させる最小単位ごとに独立 <g id='...'> / ShapeGroup へ分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-172",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-173",
@@ -1744,7 +3292,16 @@
       "severity": "P1",
       "title": "立体ワイヤーフレームをラスター画像で貼り付けて拡大時にジャギーが出る設計",
       "symptom": "立体ワイヤーフレームをラスター画像で貼り付けて拡大時にジャギーが出る設計によりMotion-Ready稼働時に品質が破綻する。",
-      "fix": "回転楕円群の純ベクターストローク（線幅 0.9〜1.8px）で構成し無限解像度を保つ。"
+      "fix": "回転楕円群の純ベクターストローク（線幅 0.9〜1.8px）で構成し無限解像度を保つ。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-173",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-174",
@@ -1753,7 +3310,16 @@
       "severity": "P1",
       "title": "RGBカラーノイズによる汚い粒子感（版画スティップルの失敗）",
       "symptom": "RGBカラーノイズによる汚い粒子感（版画スティップルの失敗）によりMotion-Ready稼働時に品質が破綻する。",
-      "fix": "必ず単色グレイン（Monochrome Noise 10-15%）と生成り紙地を組み合わせて版画調に整える。"
+      "fix": "必ず単色グレイン（Monochrome Noise 10-15%）と生成り紙地を組み合わせて版画調に整える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-174",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-175",
@@ -1762,7 +3328,16 @@
       "severity": "P1",
       "title": "等倍1920pxぴったりで図面を切り、横パンや呼吸ズームで即座に端が欠ける設計",
       "symptom": "等倍1920pxぴったりで図面を切り、横パンや呼吸ズームで即座に端が欠ける設計によりMotion-Ready稼働時に品質が破綻する。",
-      "fix": "横断・呼吸ヌル用に200%大判ボードまたは十分なオクルージョン余白を確保する。"
+      "fix": "横断・呼吸ヌル用に200%大判ボードまたは十分なオクルージョン余白を確保する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-175",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-176",
@@ -1771,7 +3346,16 @@
       "severity": "P1",
       "title": "キャラ外接ギリギリ切り抜きによるパペット変形端欠け＆ベース顔への目口焼き込み",
       "symptom": "キャラ外接ギリギリ切り抜きによるパペット変形端欠け＆ベース顔への目口焼き込みによりAE/Blenderでの2.5D演技・撮影コンポジット時に致命的破綻が起きる。",
-      "fix": "4000x4000等の特大余白キャンバスを確保し、ベース顔は必ず『のっぺらぼう（目口なし）』＋表情A〜H別レイヤーで納品する。"
+      "fix": "4000x4000等の特大余白キャンバスを確保し、ベース顔は必ず『のっぺらぼう（目口なし）』＋表情A〜H別レイヤーで納品する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-176",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-177",
@@ -1780,7 +3364,16 @@
       "severity": "P1",
       "title": "線画・ベース色・1影・2影・ハイライトを1枚に結合して撮影時に色トレスやリム光調整が効かない原画",
       "symptom": "線画・ベース色・1影・2影・ハイライトを1枚に結合して撮影時に色トレスやリム光調整が効かない原画によりAE/Blenderでの2.5D演技・撮影コンポジット時に致命的破綻が起きる。",
-      "fix": "Line / Line_Face / col_Base / col_SH1 / col_SH2 / col_HI を独立RGBAレイヤーとして分離出力する。"
+      "fix": "Line / Line_Face / col_Base / col_SH1 / col_SH2 / col_HI を独立RGBAレイヤーとして分離出力する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-177",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-178",
@@ -1789,7 +3382,16 @@
       "severity": "P1",
       "title": "2.5D振り向きリグで顔輪郭の裏にある後ろ髪・首元の塗り足しが無く、±30px移動で透明穴が開く原画",
       "symptom": "2.5D振り向きリグで顔輪郭の裏にある後ろ髪・首元の塗り足しが無く、±30px移動で透明穴が開く原画によりAE/Blenderでの2.5D演技・撮影コンポジット時に致命的破綻が起きる。",
-      "fix": "手前パーツに隠れる後頭部・首・背景奥行き層に +64〜80px の不透明塗り足し（Bleed）を必ず描く。"
+      "fix": "手前パーツに隠れる後頭部・首・背景奥行き層に +64〜80px の不透明塗り足し（Bleed）を必ず描く。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-178",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-179",
@@ -1798,7 +3400,16 @@
       "severity": "P1",
       "title": "発光エフェクト・煙・ホログラムHUDにまでキャラ用の黒い輪郭線（Outline/Freestyle）が乗ってしまう事故",
       "symptom": "発光エフェクト・煙・ホログラムHUDにまでキャラ用の黒い輪郭線（Outline/Freestyle）が乗ってしまう事故によりAE/Blenderでの2.5D演技・撮影コンポジット時に致命的破綻が起きる。",
-      "fix": "発光・煙・HUDパーツは NoOutline_FX グループへ完全分離し、黒ストローク対象から除外する。"
+      "fix": "発光・煙・HUDパーツは NoOutline_FX グループへ完全分離し、黒ストローク対象から除外する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-179",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-180",
@@ -1807,7 +3418,16 @@
       "severity": "P1",
       "title": "超解像前の甘い線画と塗りを1層統合したまま拡大し、キャラ名や注釈テキストまでラスタ画像へ焼き込むPSD事故",
       "symptom": "超解像前の甘い線画と塗りを1層統合したまま拡大し、キャラ名や注釈テキストまでラスタ画像へ焼き込むPSD事故によりマルチメディア展開・アニメーション曲げ・暗所合成で破綻する。",
-      "fix": "彩色ベース(通常)と繊細主線(乗算)を分離し、テキストは必ず別ベクター層またはJSX注入に分離する。"
+      "fix": "彩色ベース(通常)と繊細主線(乗算)を分離し、テキストは必ず別ベクター層またはJSX注入に分離する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-180",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-181",
@@ -1816,7 +3436,16 @@
       "severity": "P1",
       "title": "複数人物・背景・お客様の声吹き出しを1枚に結合し、Web/紙レイアウト変更時に人物配置換えが不可能な72dpi低解像度原画",
       "symptom": "複数人物・背景・お客様の声吹き出しを1枚に結合し、Web/紙レイアウト変更時に人物配置換えが不可能な72dpi低解像度原画によりマルチメディア展開・アニメーション曲げ・暗所合成で破綻する。",
-      "fix": "A4 300dpi(3508×2480)以上で人物ごと・背景・装飾を18グループ等のPass-Through階層へ分離納品する。"
+      "fix": "A4 300dpi(3508×2480)以上で人物ごと・背景・装飾を18グループ等のPass-Through階層へ分離納品する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-181",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-182",
@@ -1825,7 +3454,16 @@
       "severity": "P1",
       "title": "2ボーンIK関節の肘・膝を直線スパッと切断して曲げた瞬間にV字の欠け穴が開く＆3D空間配置で床の接地影が無い浮遊キャラ",
       "symptom": "2ボーンIK関節の肘・膝を直線スパッと切断して曲げた瞬間にV字の欠け穴が開く＆3D空間配置で床の接地影が無い浮遊キャラによりマルチメディア展開・アニメーション曲げ・暗所合成で破綻する。",
-      "fix": "関節切断部は回転中心を包む半円キャップ塗り足し(+36px)を描き、3D舞台配置時は独立コンタクトシャドウ層を添える。"
+      "fix": "関節切断部は回転中心を包む半円キャップ塗り足し(+36px)を描き、3D舞台配置時は独立コンタクトシャドウ層を添える。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-182",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     },
     {
       "id": "NG-183",
@@ -1834,7 +3472,16 @@
       "severity": "P1",
       "title": "均一ツルツルなCG単色面によるミニチュア玩具感＆暗背景に黒髪が溶けてシルエットが消えるリム光欠如",
       "symptom": "均一ツルツルなCG単色面によるミニチュア玩具感＆暗背景に黒髪が溶けてシルエットが消えるリム光欠如によりマルチメディア展開・アニメーション曲げ・暗所合成で破綻する。",
-      "fix": "MapRange×Noiseによる微細エッジ風化を加え、暗背景カットでは左右＋背面の3方向リムハイライト層で輪郭を浮かせる。"
+      "fix": "MapRange×Noiseによる微細エッジ風化を加え、暗背景カットでは左右＋背面の3方向リムハイライト層で輪郭を浮かせる。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.video_compiler",
+        "preset_ref": "NG-183",
+        "easing_in_out": [
+          92.0,
+          10.0
+        ],
+        "editable_first": true
+      }
     }
   ]
 }
