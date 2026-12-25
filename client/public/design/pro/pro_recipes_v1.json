@@ -1,5 +1,5 @@
 {
-  "schema_version": "18.0",
+  "schema_version": "19.0",
   "dataset": "ikede_pro_dissection_v4_1_with_foundation",
   "manifest_ref": "cohort_v1_manifest.json",
   "created_at": "2026-12-22",
@@ -105,7 +105,10 @@
             "DT-PRO-175",
             "DT-PRO-187",
             "DT-PRO-193",
-            "DT-PRO-197"
+            "DT-PRO-197",
+            "DT-PRO-208",
+            "DT-PRO-211",
+            "DT-PRO-223"
           ],
           "anti_pattern_ids": [
             "DAP-001",
@@ -163,7 +166,11 @@
             "DT-PRO-176",
             "DT-PRO-181",
             "DT-PRO-189",
-            "DT-PRO-195"
+            "DT-PRO-195",
+            "DT-PRO-207",
+            "DT-PRO-213",
+            "DT-PRO-221",
+            "DT-PRO-226"
           ],
           "anti_pattern_ids": [
             "DAP-009",
@@ -212,7 +219,10 @@
             "DT-PRO-168",
             "DT-PRO-178",
             "DT-PRO-186",
-            "DT-PRO-198"
+            "DT-PRO-198",
+            "DT-PRO-214",
+            "DT-PRO-215",
+            "DT-PRO-224"
           ],
           "anti_pattern_ids": [
             "DAP-011",
@@ -260,7 +270,10 @@
             "DT-PRO-201",
             "DT-PRO-203",
             "DT-PRO-205",
-            "DT-PRO-206"
+            "DT-PRO-206",
+            "DT-PRO-210",
+            "DT-PRO-220",
+            "DT-PRO-225"
           ],
           "anti_pattern_ids": [
             "DAP-013",
@@ -331,7 +344,10 @@
             "DT-PRO-188",
             "DT-PRO-192",
             "DT-PRO-202",
-            "DT-PRO-204"
+            "DT-PRO-204",
+            "DT-PRO-209",
+            "DT-PRO-212",
+            "DT-PRO-216"
           ],
           "anti_pattern_ids": [
             "DAP-015",
@@ -384,7 +400,9 @@
             "DT-PRO-177",
             "DT-PRO-184",
             "DT-PRO-191",
-            "DT-PRO-196"
+            "DT-PRO-196",
+            "DT-PRO-217",
+            "DT-PRO-222"
           ],
           "anti_pattern_ids": [
             "DAP-020",
@@ -420,7 +438,9 @@
             "DT-PRO-180",
             "DT-PRO-182",
             "DT-PRO-185",
-            "DT-PRO-199"
+            "DT-PRO-199",
+            "DT-PRO-218",
+            "DT-PRO-219"
           ],
           "anti_pattern_ids": [
             "DAP-019",
@@ -8429,6 +8449,1066 @@
         "VM-PRO-106",
         "IL-PRO-211"
       ]
+    },
+    {
+      "id": "DT-PRO-207",
+      "category": "ui_product",
+      "name": "上部1pxスクロール進行ヘアライン＆ドメイン固定バー",
+      "core_principle": "画面最上端の1px進行バーと等幅件数テレメトリを同一軸へ収め、長尺一覧でも現在地と進捗を視線移動ゼロで伝える。",
+      "paired_anti_pattern": "DAP-229",
+      "transferable_domains": [
+        "ui_product",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "M-Eyhjkepy0",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 8,
+          "matched_mmss": "02:55-03:18",
+          "extracted_at_sec": 186.5,
+          "frame_sha256_16": "13916f78ac0e5cd0",
+          "mean_luminance_0_255": 142.1,
+          "luma_contrast_stddev": 42.5,
+          "mean_saturation_pct": 42.5,
+          "dominant_hex_top3": [
+            "#1D5D95",
+            "#8EA8C3",
+            "#A3B5CC"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "top_bar_px: 1px / accent: #ff3b00",
+          "source_vid": "M-Eyhjkepy0"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "M-Eyhjkepy0",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "02:55-03:18",
+        "extracted_at_sec": 186.5,
+        "frame_sha256_16": "13916f78ac0e5cd0",
+        "mean_luminance_0_255": 142.1,
+        "luma_contrast_stddev": 42.5,
+        "mean_saturation_pct": 42.5,
+        "dominant_hex_top3": [
+          "#1D5D95",
+          "#8EA8C3",
+          "#A3B5CC"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "top_bar_px: 1px / accent: #ff3b00"
+      }
+    },
+    {
+      "id": "DT-PRO-208",
+      "category": "web_lp",
+      "name": "水平リボン帯タイポ×余白55%スイス階層",
+      "core_principle": "横1本のリボン帯を基準線に見出しと注記を上下分離し、装飾ボックスなしで情報階層を成立させる。",
+      "paired_anti_pattern": "DAP-230",
+      "transferable_domains": [
+        "web_lp",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "NkRkuI0ZgX0",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 3,
+          "matched_mmss": "00:44-01:05",
+          "extracted_at_sec": 54.5,
+          "frame_sha256_16": "0618b29fbf2cd1e1",
+          "mean_luminance_0_255": 68.8,
+          "luma_contrast_stddev": 59.8,
+          "mean_saturation_pct": 27.8,
+          "dominant_hex_top3": [
+            "#0E191A",
+            "#0E1211",
+            "#404944"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "ribbon_h: 2px / whitespace: 55%+",
+          "source_vid": "NkRkuI0ZgX0"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "NkRkuI0ZgX0",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:44-01:05",
+        "extracted_at_sec": 54.5,
+        "frame_sha256_16": "0618b29fbf2cd1e1",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 59.8,
+        "mean_saturation_pct": 27.8,
+        "dominant_hex_top3": [
+          "#0E191A",
+          "#0E1211",
+          "#404944"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "ribbon_h: 2px / whitespace: 55%+"
+      }
+    },
+    {
+      "id": "DT-PRO-209",
+      "category": "poster_graphic",
+      "name": "極接写エッジ光沢×暗幕70%プロダクト構図",
+      "core_principle": "画面70%を無彩暗幕で沈め、製品稜線1条のハイライトだけで高価格帯の緊張感を作る。",
+      "paired_anti_pattern": "DAP-231",
+      "transferable_domains": [
+        "poster_graphic",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "1nZS1G_dQkQ",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 8,
+          "matched_mmss": "01:29-01:40",
+          "extracted_at_sec": 94.5,
+          "frame_sha256_16": "f62bf41afa4e5f8c",
+          "mean_luminance_0_255": 7.6,
+          "luma_contrast_stddev": 19.0,
+          "mean_saturation_pct": 70.2,
+          "dominant_hex_top3": [
+            "#030205",
+            "#030207",
+            "#03020B"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "dark_ratio: 70% / key_rim: 1 edge",
+          "source_vid": "1nZS1G_dQkQ"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "1nZS1G_dQkQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "01:29-01:40",
+        "extracted_at_sec": 94.5,
+        "frame_sha256_16": "f62bf41afa4e5f8c",
+        "mean_luminance_0_255": 7.6,
+        "luma_contrast_stddev": 19.0,
+        "mean_saturation_pct": 70.2,
+        "dominant_hex_top3": [
+          "#030205",
+          "#030207",
+          "#03020B"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "dark_ratio: 70% / key_rim: 1 edge"
+      }
+    },
+    {
+      "id": "DT-PRO-210",
+      "category": "banner",
+      "name": "同心円シルエット・アンカー集中構図",
+      "core_principle": "中央または三分割交点の円形シルエットを核に配置し、コピーを円弧の外側余白へ逃がす。",
+      "paired_anti_pattern": "DAP-232",
+      "transferable_domains": [
+        "banner",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "i4XmH13A7lI",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 8,
+          "matched_mmss": "03:32-03:59",
+          "extracted_at_sec": 225.5,
+          "frame_sha256_16": "b1edd6088e9ba328",
+          "mean_luminance_0_255": 20.7,
+          "luma_contrast_stddev": 32.5,
+          "mean_saturation_pct": 0.4,
+          "dominant_hex_top3": [
+            "#040404",
+            "#000000",
+            "#242424"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "anchor_gap: >=16px / max_elements: 3",
+          "source_vid": "i4XmH13A7lI"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "i4XmH13A7lI",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "03:32-03:59",
+        "extracted_at_sec": 225.5,
+        "frame_sha256_16": "b1edd6088e9ba328",
+        "mean_luminance_0_255": 20.7,
+        "luma_contrast_stddev": 32.5,
+        "mean_saturation_pct": 0.4,
+        "dominant_hex_top3": [
+          "#040404",
+          "#000000",
+          "#242424"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "anchor_gap: >=16px / max_elements: 3"
+      }
+    },
+    {
+      "id": "DT-PRO-211",
+      "category": "web_lp",
+      "name": "60:40非対称スプリット同時対比レイアウト",
+      "core_principle": "左60%に主ビジュアル・右40%に構造化コピーと1本CTAを分離し、視線往復を最小化する。",
+      "paired_anti_pattern": "DAP-233",
+      "transferable_domains": [
+        "web_lp",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "OHAjc-ayhus",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 6,
+          "matched_mmss": "02:35-03:00",
+          "extracted_at_sec": 167.5,
+          "frame_sha256_16": "7c674e2066885b01",
+          "mean_luminance_0_255": 79.7,
+          "luma_contrast_stddev": 65.4,
+          "mean_saturation_pct": 46.9,
+          "dominant_hex_top3": [
+            "#0B0906",
+            "#6D5839",
+            "#413320"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "split_ratio: 60:40 / cta_count: 1",
+          "source_vid": "OHAjc-ayhus"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "OHAjc-ayhus",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "02:35-03:00",
+        "extracted_at_sec": 167.5,
+        "frame_sha256_16": "7c674e2066885b01",
+        "mean_luminance_0_255": 79.7,
+        "luma_contrast_stddev": 65.4,
+        "mean_saturation_pct": 46.9,
+        "dominant_hex_top3": [
+          "#0B0906",
+          "#6D5839",
+          "#413320"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "split_ratio: 60:40 / cta_count: 1"
+      }
+    },
+    {
+      "id": "DT-PRO-212",
+      "category": "poster_graphic",
+      "name": "紙繊維マット地×切り絵2色コントラスト",
+      "core_principle": "純白#FFFFFFを避けた紙色マット地へ、高彩度1色＋濃墨の2色だけで強い造形インパクトを出す。",
+      "paired_anti_pattern": "DAP-234",
+      "transferable_domains": [
+        "poster_graphic",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "3d_kACCKFRc",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 5,
+          "matched_mmss": "01:20-01:40",
+          "extracted_at_sec": 90.0,
+          "frame_sha256_16": "5ec7e5baaa248c18",
+          "mean_luminance_0_255": 186.2,
+          "luma_contrast_stddev": 74.4,
+          "mean_saturation_pct": 7.8,
+          "dominant_hex_top3": [
+            "#E0DED9",
+            "#F6F4EA",
+            "#594441"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "base: warm_paper / ink_colors: 2",
+          "source_vid": "3d_kACCKFRc"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "3d_kACCKFRc",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "01:20-01:40",
+        "extracted_at_sec": 90.0,
+        "frame_sha256_16": "5ec7e5baaa248c18",
+        "mean_luminance_0_255": 186.2,
+        "luma_contrast_stddev": 74.4,
+        "mean_saturation_pct": 7.8,
+        "dominant_hex_top3": [
+          "#E0DED9",
+          "#F6F4EA",
+          "#594441"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "base: warm_paper / ink_colors: 2"
+      }
+    },
+    {
+      "id": "DT-PRO-213",
+      "category": "ui_product",
+      "name": "角丸ゼロ1pxワイヤーHUDテレメトリ枠",
+      "core_principle": "工業計器風の1px直線枠とtabular-nums数値で、信頼性と計測根拠を一目で伝えるUI表現。",
+      "paired_anti_pattern": "DAP-235",
+      "transferable_domains": [
+        "ui_product",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "G59XstT19K8",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 8,
+          "matched_mmss": "04:16-04:41",
+          "extracted_at_sec": 268.5,
+          "frame_sha256_16": "7b2a0269dfa63ca8",
+          "mean_luminance_0_255": 122.1,
+          "luma_contrast_stddev": 109.9,
+          "mean_saturation_pct": 17.7,
+          "dominant_hex_top3": [
+            "#FCFCFC",
+            "#332121",
+            "#060403"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "radius: 0-2px / border: 1px hairline",
+          "source_vid": "G59XstT19K8"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "G59XstT19K8",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "04:16-04:41",
+        "extracted_at_sec": 268.5,
+        "frame_sha256_16": "7b2a0269dfa63ca8",
+        "mean_luminance_0_255": 122.1,
+        "luma_contrast_stddev": 109.9,
+        "mean_saturation_pct": 17.7,
+        "dominant_hex_top3": [
+          "#FCFCFC",
+          "#332121",
+          "#060403"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "radius: 0-2px / border: 1px hairline"
+      }
+    },
+    {
+      "id": "DT-PRO-214",
+      "category": "youtube_thumbnail",
+      "name": "1フレーム白黒反転衝撃サムネ設計",
+      "core_principle": "背景を極端な高コントラスト2値へ落とし、主文字3〜5字だけを赤または黄の1点で抜き出す。",
+      "paired_anti_pattern": "DAP-236",
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "iX2ejdQt674",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 2,
+          "matched_mmss": "00:05-00:11",
+          "extracted_at_sec": 8.0,
+          "frame_sha256_16": "a2c3cf031279c0dc",
+          "mean_luminance_0_255": 142.2,
+          "luma_contrast_stddev": 68.7,
+          "mean_saturation_pct": 20.2,
+          "dominant_hex_top3": [
+            "#2F3032",
+            "#B0A186",
+            "#7F7564"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "max_chars: 5 / contrast: >=10:1",
+          "source_vid": "iX2ejdQt674"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "iX2ejdQt674",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 2,
+        "matched_mmss": "00:05-00:11",
+        "extracted_at_sec": 8.0,
+        "frame_sha256_16": "a2c3cf031279c0dc",
+        "mean_luminance_0_255": 142.2,
+        "luma_contrast_stddev": 68.7,
+        "mean_saturation_pct": 20.2,
+        "dominant_hex_top3": [
+          "#2F3032",
+          "#B0A186",
+          "#7F7564"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "max_chars: 5 / contrast: >=10:1"
+      }
+    },
+    {
+      "id": "DT-PRO-215",
+      "category": "youtube_thumbnail",
+      "name": "斜め対角スピード軸×視線誘導サムネ",
+      "core_principle": "画面対角15〜25度の強い運動線へ被写体を載せ、進行方向の空き余白へ主見出しを置く。",
+      "paired_anti_pattern": "DAP-237",
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "UFQEttrn6CQ",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 5,
+          "matched_mmss": "02:03-02:32",
+          "extracted_at_sec": 137.5,
+          "frame_sha256_16": "3f5a892c08f37e5b",
+          "mean_luminance_0_255": 28.1,
+          "luma_contrast_stddev": 31.5,
+          "mean_saturation_pct": 37.3,
+          "dominant_hex_top3": [
+            "#080809",
+            "#0F0D0B",
+            "#0E1717"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "diag_angle: 18deg / copy_zone: opposite",
+          "source_vid": "UFQEttrn6CQ"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "UFQEttrn6CQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "02:03-02:32",
+        "extracted_at_sec": 137.5,
+        "frame_sha256_16": "3f5a892c08f37e5b",
+        "mean_luminance_0_255": 28.1,
+        "luma_contrast_stddev": 31.5,
+        "mean_saturation_pct": 37.3,
+        "dominant_hex_top3": [
+          "#080809",
+          "#0F0D0B",
+          "#0E1717"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "diag_angle: 18deg / copy_zone: opposite"
+      }
+    },
+    {
+      "id": "DT-PRO-216",
+      "category": "poster_graphic",
+      "name": "ネガティブスペース65%×一点タイポロック",
+      "core_principle": "画面65%以上の均質な余白を守り、詰めた字間の見出し1塊だけで美術館ポスター級の佇まいを作る。",
+      "paired_anti_pattern": "DAP-238",
+      "transferable_domains": [
+        "poster_graphic",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "rO-SpNpWxkE",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 7,
+          "matched_mmss": "02:22-02:44",
+          "extracted_at_sec": 153.0,
+          "frame_sha256_16": "6174421addfdbe86",
+          "mean_luminance_0_255": 25.5,
+          "luma_contrast_stddev": 38.0,
+          "mean_saturation_pct": 8.6,
+          "dominant_hex_top3": [
+            "#080807",
+            "#010101",
+            "#11110F"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "void_ratio: 65%+ / tracking: -0.04em",
+          "source_vid": "rO-SpNpWxkE"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "rO-SpNpWxkE",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 7,
+        "matched_mmss": "02:22-02:44",
+        "extracted_at_sec": 153.0,
+        "frame_sha256_16": "6174421addfdbe86",
+        "mean_luminance_0_255": 25.5,
+        "luma_contrast_stddev": 38.0,
+        "mean_saturation_pct": 8.6,
+        "dominant_hex_top3": [
+          "#080807",
+          "#010101",
+          "#11110F"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "void_ratio: 65%+ / tracking: -0.04em"
+      }
+    },
+    {
+      "id": "DT-PRO-217",
+      "category": "packaging_brand",
+      "name": "建築3層レイヤー奥行きパッケージ提示",
+      "core_principle": "前景・主製品・遠景の明度差3段で自然な立体奥行きを作り、ドロップシャドウ依存から脱却する。",
+      "paired_anti_pattern": "DAP-239",
+      "transferable_domains": [
+        "packaging_brand",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "uScdhQ-dA8E",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 6,
+          "matched_mmss": "03:09-03:47",
+          "extracted_at_sec": 208.0,
+          "frame_sha256_16": "790b98492f8daf78",
+          "mean_luminance_0_255": 131.4,
+          "luma_contrast_stddev": 62.7,
+          "mean_saturation_pct": 53.8,
+          "dominant_hex_top3": [
+            "#4F3926",
+            "#C78E63",
+            "#EFE3C1"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "depth_layers: 3 / shadow_opacity: <=0.12",
+          "source_vid": "uScdhQ-dA8E"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "uScdhQ-dA8E",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "03:09-03:47",
+        "extracted_at_sec": 208.0,
+        "frame_sha256_16": "790b98492f8daf78",
+        "mean_luminance_0_255": 131.4,
+        "luma_contrast_stddev": 62.7,
+        "mean_saturation_pct": 53.8,
+        "dominant_hex_top3": [
+          "#4F3926",
+          "#C78E63",
+          "#EFE3C1"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "depth_layers: 3 / shadow_opacity: <=0.12"
+      }
+    },
+    {
+      "id": "DT-PRO-218",
+      "category": "slide_deck",
+      "name": "根拠数値72pt単独主役＋1行要約スライド",
+      "core_principle": "1スライド1数値を極大サイズで主役に据え、補足説明を24pt以上の1行だけへ削ぎ落とす。",
+      "paired_anti_pattern": "DAP-240",
+      "transferable_domains": [
+        "slide_deck",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "Mkbo5HbFCSs",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 1,
+          "matched_mmss": "00:00-00:10",
+          "extracted_at_sec": 5.0,
+          "frame_sha256_16": "ba56ad0445e9cb0d",
+          "mean_luminance_0_255": 71.6,
+          "luma_contrast_stddev": 47.5,
+          "mean_saturation_pct": 50.8,
+          "dominant_hex_top3": [
+            "#1B100B",
+            "#714C38",
+            "#956E56"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "hero_num: 72pt+ / body_min: 24pt",
+          "source_vid": "Mkbo5HbFCSs"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "Mkbo5HbFCSs",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:10",
+        "extracted_at_sec": 5.0,
+        "frame_sha256_16": "ba56ad0445e9cb0d",
+        "mean_luminance_0_255": 71.6,
+        "luma_contrast_stddev": 47.5,
+        "mean_saturation_pct": 50.8,
+        "dominant_hex_top3": [
+          "#1B100B",
+          "#714C38",
+          "#956E56"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "hero_num: 72pt+ / body_min: 24pt"
+      }
+    },
+    {
+      "id": "DT-PRO-219",
+      "category": "slide_deck",
+      "name": "静と動の2枚組ペーシング展開スライド",
+      "core_principle": "高密度な図解スライドの直後に全面単色＋一言の転換スライドを挟み、聴衆の認知負荷をリセットする。",
+      "paired_anti_pattern": "DAP-241",
+      "transferable_domains": [
+        "slide_deck",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "aHVogxvuwXQ",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 3,
+          "matched_mmss": "00:55-01:22",
+          "extracted_at_sec": 68.5,
+          "frame_sha256_16": "7262e623cad3b6ed",
+          "mean_luminance_0_255": 132.1,
+          "luma_contrast_stddev": 59.7,
+          "mean_saturation_pct": 36.7,
+          "dominant_hex_top3": [
+            "#393638",
+            "#D1DAAA",
+            "#D4A1A4"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "break_interval: every 3-4 slides",
+          "source_vid": "aHVogxvuwXQ"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "aHVogxvuwXQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:55-01:22",
+        "extracted_at_sec": 68.5,
+        "frame_sha256_16": "7262e623cad3b6ed",
+        "mean_luminance_0_255": 132.1,
+        "luma_contrast_stddev": 59.7,
+        "mean_saturation_pct": 36.7,
+        "dominant_hex_top3": [
+          "#393638",
+          "#D1DAAA",
+          "#D4A1A4"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "break_interval: every 3-4 slides"
+      }
+    },
+    {
+      "id": "DT-PRO-220",
+      "category": "banner",
+      "name": "2ゾーン明確分離（上部ロゴ帯20%×下部主訴求80%）",
+      "core_principle": "上部20%の清潔なブランド帯と下部80%の強いビジュアル訴求を境界線1本で分離する。",
+      "paired_anti_pattern": "DAP-242",
+      "transferable_domains": [
+        "banner",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "l3Mufe5jY60",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 6,
+          "matched_mmss": "03:10-03:52",
+          "extracted_at_sec": 211.0,
+          "frame_sha256_16": "332a7658389529d3",
+          "mean_luminance_0_255": 60.3,
+          "luma_contrast_stddev": 44.9,
+          "mean_saturation_pct": 24.7,
+          "dominant_hex_top3": [
+            "#0A0D0E",
+            "#576163",
+            "#262B2C"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "logo_band: 20% / hero_zone: 80%",
+          "source_vid": "l3Mufe5jY60"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "l3Mufe5jY60",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 6,
+        "matched_mmss": "03:10-03:52",
+        "extracted_at_sec": 211.0,
+        "frame_sha256_16": "332a7658389529d3",
+        "mean_luminance_0_255": 60.3,
+        "luma_contrast_stddev": 44.9,
+        "mean_saturation_pct": 24.7,
+        "dominant_hex_top3": [
+          "#0A0D0E",
+          "#576163",
+          "#262B2C"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "logo_band: 20% / hero_zone: 80%"
+      }
+    },
+    {
+      "id": "DT-PRO-221",
+      "category": "ui_product",
+      "name": "インライン直接ラベル付きグラフ（凡例廃止）",
+      "core_principle": "グラフ凡例を別枠に置かず、折れ線・棒の終端へ直接シリーズ名を配置して視線往復をゼロにする。",
+      "paired_anti_pattern": "DAP-243",
+      "transferable_domains": [
+        "ui_product",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "qi2jcC2XIcY",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 3,
+          "matched_mmss": "01:04-01:36",
+          "extracted_at_sec": 80.0,
+          "frame_sha256_16": "38a1c9f0bc3efcf6",
+          "mean_luminance_0_255": 82.6,
+          "luma_contrast_stddev": 37.5,
+          "mean_saturation_pct": 39.2,
+          "dominant_hex_top3": [
+            "#6C6957",
+            "#2C3D3A",
+            "#8E863C"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "legend: inline_direct / line_w: 2.5px",
+          "source_vid": "qi2jcC2XIcY"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "qi2jcC2XIcY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "01:04-01:36",
+        "extracted_at_sec": 80.0,
+        "frame_sha256_16": "38a1c9f0bc3efcf6",
+        "mean_luminance_0_255": 82.6,
+        "luma_contrast_stddev": 37.5,
+        "mean_saturation_pct": 39.2,
+        "dominant_hex_top3": [
+          "#6C6957",
+          "#2C3D3A",
+          "#8E863C"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "legend: inline_direct / line_w: 2.5px"
+      }
+    },
+    {
+      "id": "DT-PRO-222",
+      "category": "packaging_brand",
+      "name": "等倍正投影プロダクト比較グリッド",
+      "core_principle": "複数商品を実寸比そのままの正投影グリッドへ並べ、サイズ感と造形の差異を誠実に伝える。",
+      "paired_anti_pattern": "DAP-244",
+      "transferable_domains": [
+        "packaging_brand",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "N4Jv5H3_yAo",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 5,
+          "matched_mmss": "00:56-01:10",
+          "extracted_at_sec": 63.0,
+          "frame_sha256_16": "29ae38112f21fca7",
+          "mean_luminance_0_255": 12.9,
+          "luma_contrast_stddev": 22.0,
+          "mean_saturation_pct": 57.9,
+          "dominant_hex_top3": [
+            "#000000",
+            "#10019D",
+            "#000002"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "scale_lock: true / col_gap: 24px",
+          "source_vid": "N4Jv5H3_yAo"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "N4Jv5H3_yAo",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 5,
+        "matched_mmss": "00:56-01:10",
+        "extracted_at_sec": 63.0,
+        "frame_sha256_16": "29ae38112f21fca7",
+        "mean_luminance_0_255": 12.9,
+        "luma_contrast_stddev": 22.0,
+        "mean_saturation_pct": 57.9,
+        "dominant_hex_top3": [
+          "#000000",
+          "#10019D",
+          "#000002"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "scale_lock: true / col_gap: 24px"
+      }
+    },
+    {
+      "id": "DT-PRO-223",
+      "category": "web_lp",
+      "name": "主操作1点塗り×副操作ヘアライン枠階層",
+      "core_principle": "最重要CTA1個だけを塗りつぶし高コントラストにし、副次操作は枠線のみへ退かせる。",
+      "paired_anti_pattern": "DAP-245",
+      "transferable_domains": [
+        "web_lp",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "KZglCBOS3wo",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 1,
+          "matched_mmss": "00:00-00:25",
+          "extracted_at_sec": 12.5,
+          "frame_sha256_16": "dd237f5b233d48a9",
+          "mean_luminance_0_255": 20.7,
+          "luma_contrast_stddev": 6.2,
+          "mean_saturation_pct": 21.0,
+          "dominant_hex_top3": [
+            "#131115",
+            "#16151A",
+            "#19181F"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "primary_fill: 1 / secondary: outline",
+          "source_vid": "KZglCBOS3wo"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "KZglCBOS3wo",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 1,
+        "matched_mmss": "00:00-00:25",
+        "extracted_at_sec": 12.5,
+        "frame_sha256_16": "dd237f5b233d48a9",
+        "mean_luminance_0_255": 20.7,
+        "luma_contrast_stddev": 6.2,
+        "mean_saturation_pct": 21.0,
+        "dominant_hex_top3": [
+          "#131115",
+          "#16151A",
+          "#19181F"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "primary_fill: 1 / secondary: outline"
+      }
+    },
+    {
+      "id": "DT-PRO-224",
+      "category": "youtube_thumbnail",
+      "name": "人物目線ベクトル直結コピー配置",
+      "core_principle": "人物の視線または指差しの延長線上に主コピーを置き、人間の視線追従本能をそのまま誘導に使う。",
+      "paired_anti_pattern": "DAP-246",
+      "transferable_domains": [
+        "youtube_thumbnail",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "2I25AFSBm2g",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 3,
+          "matched_mmss": "01:25-02:00",
+          "extracted_at_sec": 102.5,
+          "frame_sha256_16": "2074e13783d92c44",
+          "mean_luminance_0_255": 151.8,
+          "luma_contrast_stddev": 69.3,
+          "mean_saturation_pct": 26.6,
+          "dominant_hex_top3": [
+            "#D1ECF5",
+            "#70846F",
+            "#354D4E"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "gaze_align: direct / safe_margin: 8%",
+          "source_vid": "2I25AFSBm2g"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "2I25AFSBm2g",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "01:25-02:00",
+        "extracted_at_sec": 102.5,
+        "frame_sha256_16": "2074e13783d92c44",
+        "mean_luminance_0_255": 151.8,
+        "luma_contrast_stddev": 69.3,
+        "mean_saturation_pct": 26.6,
+        "dominant_hex_top3": [
+          "#D1ECF5",
+          "#70846F",
+          "#354D4E"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "gaze_align: direct / safe_margin: 8%"
+      }
+    },
+    {
+      "id": "DT-PRO-225",
+      "category": "banner",
+      "name": "商品同色ステージ×補色1撃アクセント",
+      "core_principle": "背景面を商品と同系トーンで馴染ませ、CTAまたは核心ワード1箇所だけ補色で刺す。",
+      "paired_anti_pattern": "DAP-247",
+      "transferable_domains": [
+        "banner",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "W3e7HKPLKgQ",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 3,
+          "matched_mmss": "00:52-01:18",
+          "extracted_at_sec": 65.0,
+          "frame_sha256_16": "07156d54fef5b26e",
+          "mean_luminance_0_255": 32.0,
+          "luma_contrast_stddev": 42.7,
+          "mean_saturation_pct": 52.0,
+          "dominant_hex_top3": [
+            "#060608",
+            "#091828",
+            "#040C14"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "stage_harmony: 85% / complement: 1 spot",
+          "source_vid": "W3e7HKPLKgQ"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "W3e7HKPLKgQ",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 3,
+        "matched_mmss": "00:52-01:18",
+        "extracted_at_sec": 65.0,
+        "frame_sha256_16": "07156d54fef5b26e",
+        "mean_luminance_0_255": 32.0,
+        "luma_contrast_stddev": 42.7,
+        "mean_saturation_pct": 52.0,
+        "dominant_hex_top3": [
+          "#060608",
+          "#091828",
+          "#040C14"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "stage_harmony: 85% / complement: 1 spot"
+      }
+    },
+    {
+      "id": "DT-PRO-226",
+      "category": "ui_product",
+      "name": "ゼロ装飾・等幅アーカイブメタデータ行",
+      "core_principle": "作品番号・尺・実測値を等幅フォント1行の静かなヘッダへ揃え、主ビジュアルの邪魔をしない。",
+      "paired_anti_pattern": "DAP-248",
+      "transferable_domains": [
+        "ui_product",
+        "video_telop",
+        "editorial"
+      ],
+      "parameters": {
+        "measured_from_video": {
+          "source_video_id": "staQ0DR6oaY",
+          "measurement_status": "measured_real_in_video_frame",
+          "matched_shot_index": 8,
+          "matched_mmss": "03:37-04:10",
+          "extracted_at_sec": 233.5,
+          "frame_sha256_16": "8a08f69bc6f8b439",
+          "mean_luminance_0_255": 139.0,
+          "luma_contrast_stddev": 23.6,
+          "mean_saturation_pct": 41.4,
+          "dominant_hex_top3": [
+            "#BD6481",
+            "#9C556B",
+            "#C0768B"
+          ]
+        },
+        "recommended_proposal": {
+          "craft_spec": "meta_font: tabular-nums / pills: 0",
+          "source_vid": "staQ0DR6oaY"
+        }
+      },
+      "measured_from_video": {
+        "source_video_id": "staQ0DR6oaY",
+        "measurement_status": "measured_real_in_video_frame",
+        "matched_shot_index": 8,
+        "matched_mmss": "03:37-04:10",
+        "extracted_at_sec": 233.5,
+        "frame_sha256_16": "8a08f69bc6f8b439",
+        "mean_luminance_0_255": 139.0,
+        "luma_contrast_stddev": 23.6,
+        "mean_saturation_pct": 41.4,
+        "dominant_hex_top3": [
+          "#BD6481",
+          "#9C556B",
+          "#C0768B"
+        ]
+      },
+      "recommended_craft_params": {
+        "craft_spec": "meta_font: tabular-nums / pills: 0"
+      }
     }
   ],
   "ai_anti_patterns": [
@@ -10083,6 +11163,146 @@
       "anti_pattern_type": "paired_pro",
       "symptom": "目的地を路面に重ね、白線が文字に見える。",
       "fix_recipe": "DT-PRO-200"
+    },
+    {
+      "id": "DAP-229",
+      "name": "スクロール位置が分からずページ上部へ何度も往復させてしまう",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "スクロール位置が分からずページ上部へ何度も往復させてしまう。",
+      "fix_recipe": "DT-PRO-207"
+    },
+    {
+      "id": "DAP-230",
+      "name": "情報を全て角丸カードで囲み画面が枠線だらけになる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "情報を全て角丸カードで囲み画面が枠線だらけになる。",
+      "fix_recipe": "DT-PRO-208"
+    },
+    {
+      "id": "DAP-231",
+      "name": "製品全体を均一ライトで照らし平面的なカタログ写真にする",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "製品全体を均一ライトで照らし平面的なカタログ写真にする。",
+      "fix_recipe": "DT-PRO-209"
+    },
+    {
+      "id": "DAP-232",
+      "name": "見出し文字を主役の円形輪郭へ重ねて視認性を壊す",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "見出し文字を主役の円形輪郭へ重ねて視認性を壊す。",
+      "fix_recipe": "DT-PRO-210"
+    },
+    {
+      "id": "DAP-233",
+      "name": "50:50均等分割で両側が競合し主役が消える",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "50:50均等分割で両側が競合し主役が消える。",
+      "fix_recipe": "DT-PRO-211"
+    },
+    {
+      "id": "DAP-234",
+      "name": "純白背景に5色以上のレインボー装飾を載せて安っぽくする",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "純白背景に5色以上のレインボー装飾を載せて安っぽくする。",
+      "fix_recipe": "DT-PRO-212"
+    },
+    {
+      "id": "DAP-235",
+      "name": "ぼかしグローと丸っこい装飾バッジで数値の信頼感を損なう",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "ぼかしグローと丸っこい装飾バッジで数値の信頼感を損なう。",
+      "fix_recipe": "DT-PRO-213"
+    },
+    {
+      "id": "DAP-236",
+      "name": "背景写真と文字の明度差が低くスマホ縮小で潰れる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景写真と文字の明度差が低くスマホ縮小で潰れる。",
+      "fix_recipe": "DT-PRO-214"
+    },
+    {
+      "id": "DAP-237",
+      "name": "中央ベタ置き静止構図でクリック動機の動きが出ない",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "中央ベタ置き静止構図でクリック動機の動きが出ない。",
+      "fix_recipe": "DT-PRO-215"
+    },
+    {
+      "id": "DAP-238",
+      "name": "余白を怖がって小要素や装飾アイコンで隙間を埋め尽くす",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "余白を怖がって小要素や装飾アイコンで隙間を埋め尽くす。",
+      "fix_recipe": "DT-PRO-216"
+    },
+    {
+      "id": "DAP-239",
+      "name": "濃い黒ドロップシャドウで浮かせて合成感を出す",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "濃い黒ドロップシャドウで浮かせて合成感を出す。",
+      "fix_recipe": "DT-PRO-217"
+    },
+    {
+      "id": "DAP-240",
+      "name": "スライド全面に箇条書きと小表を詰め込んで読ませない",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "スライド全面に箇条書きと小表を詰め込んで読ませない。",
+      "fix_recipe": "DT-PRO-218"
+    },
+    {
+      "id": "DAP-241",
+      "name": "全ページ同じ箇条書きテンプレで単調に流し続ける",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "全ページ同じ箇条書きテンプレで単調に流し続ける。",
+      "fix_recipe": "DT-PRO-219"
+    },
+    {
+      "id": "DAP-242",
+      "name": "ロゴとキャッチコピーとCTAを中央へ団子状に混在させる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "ロゴとキャッチコピーとCTAを中央へ団子状に混在させる。",
+      "fix_recipe": "DT-PRO-220"
+    },
+    {
+      "id": "DAP-243",
+      "name": "上部に小さな色点凡例を並べて線との対応を迷わせる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "上部に小さな色点凡例を並べて線との対応を迷わせる。",
+      "fix_recipe": "DT-PRO-221"
+    },
+    {
+      "id": "DAP-244",
+      "name": "大小異なる商品を全て枠いっぱいに拡大して縮尺を歪める",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "大小異なる商品を全て枠いっぱいに拡大して縮尺を歪める。",
+      "fix_recipe": "DT-PRO-222"
+    },
+    {
+      "id": "DAP-245",
+      "name": "2つ以上のボタンを同じ強さの塗りにして迷わせる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "2つ以上のボタンを同じ強さの塗りにして迷わせる。",
+      "fix_recipe": "DT-PRO-223"
+    },
+    {
+      "id": "DAP-246",
+      "name": "人物の視線と逆側へ文字を置き注意が分断される",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "人物の視線と逆側へ文字を置き注意が分断される。",
+      "fix_recipe": "DT-PRO-224"
+    },
+    {
+      "id": "DAP-247",
+      "name": "背景と商品と文字が互いに無関係な原色で喧嘩する",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "背景と商品と文字が互いに無関係な原色で喧嘩する。",
+      "fix_recipe": "DT-PRO-225"
+    },
+    {
+      "id": "DAP-248",
+      "name": "カラフルな丸ピルタグを5個以上並べて主役より目立たせる",
+      "anti_pattern_type": "paired_pro",
+      "symptom": "カラフルな丸ピルタグを5個以上並べて主役より目立たせる。",
+      "fix_recipe": "DT-PRO-226"
     }
   ],
   "dissected_cases": [
@@ -23087,6 +24307,1506 @@
         "color_light_surface": "#867562 / #5C4837 / #B09F85（彩度36.6%）",
         "micro_craft_details": "制作目安・列間24px・縮尺固定",
         "why_ai_fails_to_reproduce": "異なる大きさの製品を全て同じ枠いっぱいに拡大する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-01",
+      "title": "暗黒広大余白と中央ロゴ一点固定（白・ロゴ / M-Eyhjkepy0）",
+      "url": "https://www.youtube.com/watch?v=M-Eyhjkepy0",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "13916f78ac0e5cd0",
+      "extracted_recipe_ids": [
+        "DT-PRO-207"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "M-Eyhjkepy0",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 142.1,
+        "luma_contrast_stddev": 42.5,
+        "mean_saturation_pct": 42.5,
+        "dominant_hex_top3": [
+          "#1D5D95",
+          "#8EA8C3",
+          "#A3B5CC"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "02:55-03:18",
+        "scene_frame_sha256_16": "13916f78ac0e5cd0",
+        "scene_frame_luma_0_255": 142.1,
+        "scene_frame_contrast_stddev": 42.5,
+        "scene_frame_saturation_pct": 42.5,
+        "scene_frame_dominant_hex_top3": [
+          "#1D5D95",
+          "#8EA8C3",
+          "#A3B5CC"
+        ],
+        "audio_measured_bpm": 89.1,
+        "audio_integrated_lufs": -8.8,
+        "audio_crest_db": 11.94
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗黒広大余白と中央ロゴ一点固定（白・ロゴ / M-Eyhjkepy0）（上部1pxスクロール進行ヘアライン＆ドメイン固定バー）",
+        "typography_architecture": "DT-PRO-207準拠：画面最上端の1px進行バーと等幅件数テレメトリを同一軸へ収め、長尺一覧でも現在地と進捗を視線移動ゼロで伝える。",
+        "grid_and_tension": "shot#8 @186.5s｜実測輝度 142.1/255・標準偏差 42.5",
+        "color_light_surface": "主要3色 #1D5D95 / #8EA8C3 / #A3B5CC（彩度 42.5%）",
+        "micro_craft_details": "推奨目安：top_bar_px: 1px / accent: #ff3b00",
+        "why_ai_fails_to_reproduce": "スクロール位置が分からずページ上部へ何度も往復させてしまう"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-02",
+      "title": "暗黒広大余白と中央ロゴ一点固定（白・黒 / NkRkuI0ZgX0）",
+      "url": "https://www.youtube.com/watch?v=NkRkuI0ZgX0",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "0618b29fbf2cd1e1",
+      "extracted_recipe_ids": [
+        "DT-PRO-208"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "NkRkuI0ZgX0",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 68.8,
+        "luma_contrast_stddev": 59.8,
+        "mean_saturation_pct": 27.8,
+        "dominant_hex_top3": [
+          "#0E191A",
+          "#0E1211",
+          "#404944"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:44-01:05",
+        "scene_frame_sha256_16": "0618b29fbf2cd1e1",
+        "scene_frame_luma_0_255": 68.8,
+        "scene_frame_contrast_stddev": 59.8,
+        "scene_frame_saturation_pct": 27.8,
+        "scene_frame_dominant_hex_top3": [
+          "#0E191A",
+          "#0E1211",
+          "#404944"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -8.1,
+        "audio_crest_db": 10.15
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗黒広大余白と中央ロゴ一点固定（白・黒 / NkRkuI0ZgX0）（水平リボン帯タイポ×余白55%スイス階層）",
+        "typography_architecture": "DT-PRO-208準拠：横1本のリボン帯を基準線に見出しと注記を上下分離し、装飾ボックスなしで情報階層を成立させる。",
+        "grid_and_tension": "shot#3 @54.5s｜実測輝度 68.8/255・標準偏差 59.8",
+        "color_light_surface": "主要3色 #0E191A / #0E1211 / #404944（彩度 27.8%）",
+        "micro_craft_details": "推奨目安：ribbon_h: 2px / whitespace: 55%+",
+        "why_ai_fails_to_reproduce": "情報を全て角丸カードで囲み画面が枠線だらけになる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-03",
+      "title": "暗黒広大余白と中央ロゴ一点固定（文字・ロゴ / 1nZS1G_dQkQ）",
+      "url": "https://www.youtube.com/watch?v=1nZS1G_dQkQ",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "f62bf41afa4e5f8c",
+      "extracted_recipe_ids": [
+        "DT-PRO-209"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "1nZS1G_dQkQ",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 7.6,
+        "luma_contrast_stddev": 19.0,
+        "mean_saturation_pct": 70.2,
+        "dominant_hex_top3": [
+          "#030205",
+          "#030207",
+          "#03020B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "01:29-01:40",
+        "scene_frame_sha256_16": "f62bf41afa4e5f8c",
+        "scene_frame_luma_0_255": 7.6,
+        "scene_frame_contrast_stddev": 19.0,
+        "scene_frame_saturation_pct": 70.2,
+        "scene_frame_dominant_hex_top3": [
+          "#030205",
+          "#030207",
+          "#03020B"
+        ],
+        "audio_measured_bpm": 103.4,
+        "audio_integrated_lufs": -9.0,
+        "audio_crest_db": 13.49
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗黒広大余白と中央ロゴ一点固定（文字・ロゴ / 1nZS1G_dQkQ）（極接写エッジ光沢×暗幕70%プロダクト構図）",
+        "typography_architecture": "DT-PRO-209準拠：画面70%を無彩暗幕で沈め、製品稜線1条のハイライトだけで高価格帯の緊張感を作る。",
+        "grid_and_tension": "shot#8 @94.5s｜実測輝度 7.6/255・標準偏差 19.0",
+        "color_light_surface": "主要3色 #030205 / #030207 / #03020B（彩度 70.2%）",
+        "micro_craft_details": "推奨目安：dark_ratio: 70% / key_rim: 1 edge",
+        "why_ai_fails_to_reproduce": "製品全体を均一ライトで照らし平面的なカタログ写真にする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-04",
+      "title": "暗黒広大余白と中央ロゴ一点固定（白・文字 / i4XmH13A7lI）",
+      "url": "https://www.youtube.com/watch?v=i4XmH13A7lI",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "banner",
+      "png_sha256_16": "b1edd6088e9ba328",
+      "extracted_recipe_ids": [
+        "DT-PRO-210"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "i4XmH13A7lI",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 20.7,
+        "luma_contrast_stddev": 32.5,
+        "mean_saturation_pct": 0.4,
+        "dominant_hex_top3": [
+          "#040404",
+          "#000000",
+          "#242424"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "03:32-03:59",
+        "scene_frame_sha256_16": "b1edd6088e9ba328",
+        "scene_frame_luma_0_255": 20.7,
+        "scene_frame_contrast_stddev": 32.5,
+        "scene_frame_saturation_pct": 0.4,
+        "scene_frame_dominant_hex_top3": [
+          "#040404",
+          "#000000",
+          "#242424"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -7.9,
+        "audio_crest_db": 10.56
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "暗黒広大余白と中央ロゴ一点固定（白・文字 / i4XmH13A7lI）（同心円シルエット・アンカー集中構図）",
+        "typography_architecture": "DT-PRO-210準拠：中央または三分割交点の円形シルエットを核に配置し、コピーを円弧の外側余白へ逃がす。",
+        "grid_and_tension": "shot#8 @225.5s｜実測輝度 20.7/255・標準偏差 32.5",
+        "color_light_surface": "主要3色 #040404 / #000000 / #242424（彩度 0.4%）",
+        "micro_craft_details": "推奨目安：anchor_gap: >=16px / max_elements: 3",
+        "why_ai_fails_to_reproduce": "見出し文字を主役の円形輪郭へ重ねて視認性を壊す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-05",
+      "title": "多分割グリッド反復と静止対比（分割・マルチ / OHAjc-ayhus）",
+      "url": "https://www.youtube.com/watch?v=OHAjc-ayhus",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "7c674e2066885b01",
+      "extracted_recipe_ids": [
+        "DT-PRO-211"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "OHAjc-ayhus",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 79.7,
+        "luma_contrast_stddev": 65.4,
+        "mean_saturation_pct": 46.9,
+        "dominant_hex_top3": [
+          "#0B0906",
+          "#6D5839",
+          "#413320"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:35-03:00",
+        "scene_frame_sha256_16": "7c674e2066885b01",
+        "scene_frame_luma_0_255": 79.7,
+        "scene_frame_contrast_stddev": 65.4,
+        "scene_frame_saturation_pct": 46.9,
+        "scene_frame_dominant_hex_top3": [
+          "#0B0906",
+          "#6D5839",
+          "#413320"
+        ],
+        "audio_measured_bpm": 83.4,
+        "audio_integrated_lufs": -7.8,
+        "audio_crest_db": 10.28
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "多分割グリッド反復と静止対比（分割・マルチ / OHAjc-ayhus）（60:40非対称スプリット同時対比レイアウト）",
+        "typography_architecture": "DT-PRO-211準拠：左60%に主ビジュアル・右40%に構造化コピーと1本CTAを分離し、視線往復を最小化する。",
+        "grid_and_tension": "shot#6 @167.5s｜実測輝度 79.7/255・標準偏差 65.4",
+        "color_light_surface": "主要3色 #0B0906 / #6D5839 / #413320（彩度 46.9%）",
+        "micro_craft_details": "推奨目安：split_ratio: 60:40 / cta_count: 1",
+        "why_ai_fails_to_reproduce": "50:50均等分割で両側が競合し主役が消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-06",
+      "title": "多分割グリッド反復と静止対比（グリッド・並 / 3d_kACCKFRc）",
+      "url": "https://www.youtube.com/watch?v=3d_kACCKFRc",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "5ec7e5baaa248c18",
+      "extracted_recipe_ids": [
+        "DT-PRO-212"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "3d_kACCKFRc",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 186.2,
+        "luma_contrast_stddev": 74.4,
+        "mean_saturation_pct": 7.8,
+        "dominant_hex_top3": [
+          "#E0DED9",
+          "#F6F4EA",
+          "#594441"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "01:20-01:40",
+        "scene_frame_sha256_16": "5ec7e5baaa248c18",
+        "scene_frame_luma_0_255": 186.2,
+        "scene_frame_contrast_stddev": 74.4,
+        "scene_frame_saturation_pct": 7.8,
+        "scene_frame_dominant_hex_top3": [
+          "#E0DED9",
+          "#F6F4EA",
+          "#594441"
+        ],
+        "audio_measured_bpm": 89.1,
+        "audio_integrated_lufs": -6.4,
+        "audio_crest_db": 8.87
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "多分割グリッド反復と静止対比（グリッド・並 / 3d_kACCKFRc）（紙繊維マット地×切り絵2色コントラスト）",
+        "typography_architecture": "DT-PRO-212準拠：純白#FFFFFFを避けた紙色マット地へ、高彩度1色＋濃墨の2色だけで強い造形インパクトを出す。",
+        "grid_and_tension": "shot#5 @90.0s｜実測輝度 186.2/255・標準偏差 74.4",
+        "color_light_surface": "主要3色 #E0DED9 / #F6F4EA / #594441（彩度 7.8%）",
+        "micro_craft_details": "推奨目安：base: warm_paper / ink_colors: 2",
+        "why_ai_fails_to_reproduce": "純白背景に5色以上のレインボー装飾を載せて安っぽくする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-07",
+      "title": "多分割グリッド反復と静止対比（画面・並 / G59XstT19K8）",
+      "url": "https://www.youtube.com/watch?v=G59XstT19K8",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "7b2a0269dfa63ca8",
+      "extracted_recipe_ids": [
+        "DT-PRO-213"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "G59XstT19K8",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 122.1,
+        "luma_contrast_stddev": 109.9,
+        "mean_saturation_pct": 17.7,
+        "dominant_hex_top3": [
+          "#FCFCFC",
+          "#332121",
+          "#060403"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "04:16-04:41",
+        "scene_frame_sha256_16": "7b2a0269dfa63ca8",
+        "scene_frame_luma_0_255": 122.1,
+        "scene_frame_contrast_stddev": 109.9,
+        "scene_frame_saturation_pct": 17.7,
+        "scene_frame_dominant_hex_top3": [
+          "#FCFCFC",
+          "#332121",
+          "#060403"
+        ],
+        "audio_measured_bpm": 152.0,
+        "audio_integrated_lufs": -5.6,
+        "audio_crest_db": 9.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "多分割グリッド反復と静止対比（画面・並 / G59XstT19K8）（角丸ゼロ1pxワイヤーHUDテレメトリ枠）",
+        "typography_architecture": "DT-PRO-213準拠：工業計器風の1px直線枠とtabular-nums数値で、信頼性と計測根拠を一目で伝えるUI表現。",
+        "grid_and_tension": "shot#8 @268.5s｜実測輝度 122.1/255・標準偏差 109.9",
+        "color_light_surface": "主要3色 #FCFCFC / #332121 / #060403（彩度 17.7%）",
+        "micro_craft_details": "推奨目安：radius: 0-2px / border: 1px hairline",
+        "why_ai_fails_to_reproduce": "ぼかしグローと丸っこい装飾バッジで数値の信頼感を損なう"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-08",
+      "title": "帯ライン横断と多層リビール構成（タイムライン・流 / iX2ejdQt674）",
+      "url": "https://www.youtube.com/watch?v=iX2ejdQt674",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "a2c3cf031279c0dc",
+      "extracted_recipe_ids": [
+        "DT-PRO-214"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "iX2ejdQt674",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 142.2,
+        "luma_contrast_stddev": 68.7,
+        "mean_saturation_pct": 20.2,
+        "dominant_hex_top3": [
+          "#2F3032",
+          "#B0A186",
+          "#7F7564"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:05-00:11",
+        "scene_frame_sha256_16": "a2c3cf031279c0dc",
+        "scene_frame_luma_0_255": 142.2,
+        "scene_frame_contrast_stddev": 68.7,
+        "scene_frame_saturation_pct": 20.2,
+        "scene_frame_dominant_hex_top3": [
+          "#2F3032",
+          "#B0A186",
+          "#7F7564"
+        ],
+        "audio_measured_bpm": 92.3,
+        "audio_integrated_lufs": -21.2,
+        "audio_crest_db": 26.27
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "帯ライン横断と多層リビール構成（タイムライン・流 / iX2ejdQt674）（1フレーム白黒反転衝撃サムネ設計）",
+        "typography_architecture": "DT-PRO-214準拠：背景を極端な高コントラスト2値へ落とし、主文字3〜5字だけを赤または黄の1点で抜き出す。",
+        "grid_and_tension": "shot#2 @8.0s｜実測輝度 142.2/255・標準偏差 68.7",
+        "color_light_surface": "主要3色 #2F3032 / #B0A186 / #7F7564（彩度 20.2%）",
+        "micro_craft_details": "推奨目安：max_chars: 5 / contrast: >=10:1",
+        "why_ai_fails_to_reproduce": "背景写真と文字の明度差が低くスマホ縮小で潰れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-09",
+      "title": "帯ライン横断と多層リビール構成（横・流 / UFQEttrn6CQ）",
+      "url": "https://www.youtube.com/watch?v=UFQEttrn6CQ",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "3f5a892c08f37e5b",
+      "extracted_recipe_ids": [
+        "DT-PRO-215"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "UFQEttrn6CQ",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 28.1,
+        "luma_contrast_stddev": 31.5,
+        "mean_saturation_pct": 37.3,
+        "dominant_hex_top3": [
+          "#080809",
+          "#0F0D0B",
+          "#0E1717"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "02:03-02:32",
+        "scene_frame_sha256_16": "3f5a892c08f37e5b",
+        "scene_frame_luma_0_255": 28.1,
+        "scene_frame_contrast_stddev": 31.5,
+        "scene_frame_saturation_pct": 37.3,
+        "scene_frame_dominant_hex_top3": [
+          "#080809",
+          "#0F0D0B",
+          "#0E1717"
+        ],
+        "audio_measured_bpm": 103.4,
+        "audio_integrated_lufs": -8.7,
+        "audio_crest_db": 11.72
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "帯ライン横断と多層リビール構成（横・流 / UFQEttrn6CQ）（斜め対角スピード軸×視線誘導サムネ）",
+        "typography_architecture": "DT-PRO-215準拠：画面対角15〜25度の強い運動線へ被写体を載せ、進行方向の空き余白へ主見出しを置く。",
+        "grid_and_tension": "shot#5 @137.5s｜実測輝度 28.1/255・標準偏差 31.5",
+        "color_light_surface": "主要3色 #080809 / #0F0D0B / #0E1717（彩度 37.3%）",
+        "micro_craft_details": "推奨目安：diag_angle: 18deg / copy_zone: opposite",
+        "why_ai_fails_to_reproduce": "中央ベタ置き静止構図でクリック動機の動きが出ない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-10",
+      "title": "帯ライン横断と多層リビール構成（横・流 / rO-SpNpWxkE）",
+      "url": "https://www.youtube.com/watch?v=rO-SpNpWxkE",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "6174421addfdbe86",
+      "extracted_recipe_ids": [
+        "DT-PRO-216"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "rO-SpNpWxkE",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 25.5,
+        "luma_contrast_stddev": 38.0,
+        "mean_saturation_pct": 8.6,
+        "dominant_hex_top3": [
+          "#080807",
+          "#010101",
+          "#11110F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "02:22-02:44",
+        "scene_frame_sha256_16": "6174421addfdbe86",
+        "scene_frame_luma_0_255": 25.5,
+        "scene_frame_contrast_stddev": 38.0,
+        "scene_frame_saturation_pct": 8.6,
+        "scene_frame_dominant_hex_top3": [
+          "#080807",
+          "#010101",
+          "#11110F"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -9.4,
+        "audio_crest_db": 10.26
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "帯ライン横断と多層リビール構成（横・流 / rO-SpNpWxkE）（ネガティブスペース65%×一点タイポロック）",
+        "typography_architecture": "DT-PRO-216準拠：画面65%以上の均質な余白を守り、詰めた字間の見出し1塊だけで美術館ポスター級の佇まいを作る。",
+        "grid_and_tension": "shot#7 @153.0s｜実測輝度 25.5/255・標準偏差 38.0",
+        "color_light_surface": "主要3色 #080807 / #010101 / #11110F（彩度 8.6%）",
+        "micro_craft_details": "推奨目安：void_ratio: 65%+ / tracking: -0.04em",
+        "why_ai_fails_to_reproduce": "余白を怖がって小要素や装飾アイコンで隙間を埋め尽くす"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-11",
+      "title": "帯ライン横断と多層リビール構成（帯・横 / uScdhQ-dA8E）",
+      "url": "https://www.youtube.com/watch?v=uScdhQ-dA8E",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "790b98492f8daf78",
+      "extracted_recipe_ids": [
+        "DT-PRO-217"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "uScdhQ-dA8E",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 131.4,
+        "luma_contrast_stddev": 62.7,
+        "mean_saturation_pct": 53.8,
+        "dominant_hex_top3": [
+          "#4F3926",
+          "#C78E63",
+          "#EFE3C1"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "03:09-03:47",
+        "scene_frame_sha256_16": "790b98492f8daf78",
+        "scene_frame_luma_0_255": 131.4,
+        "scene_frame_contrast_stddev": 62.7,
+        "scene_frame_saturation_pct": 53.8,
+        "scene_frame_dominant_hex_top3": [
+          "#4F3926",
+          "#C78E63",
+          "#EFE3C1"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -10.6,
+        "audio_crest_db": 11.36
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "帯ライン横断と多層リビール構成（帯・横 / uScdhQ-dA8E）（建築3層レイヤー奥行きパッケージ提示）",
+        "typography_architecture": "DT-PRO-217準拠：前景・主製品・遠景の明度差3段で自然な立体奥行きを作り、ドロップシャドウ依存から脱却する。",
+        "grid_and_tension": "shot#6 @208.0s｜実測輝度 131.4/255・標準偏差 62.7",
+        "color_light_surface": "主要3色 #4F3926 / #C78E63 / #EFE3C1（彩度 53.8%）",
+        "micro_craft_details": "推奨目安：depth_layers: 3 / shadow_opacity: <=0.12",
+        "why_ai_fails_to_reproduce": "濃い黒ドロップシャドウで浮かせて合成感を出す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-12",
+      "title": "立体ジオラマ空間と多層奥行き構図（空間・部屋 / Mkbo5HbFCSs）",
+      "url": "https://www.youtube.com/watch?v=Mkbo5HbFCSs",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "ba56ad0445e9cb0d",
+      "extracted_recipe_ids": [
+        "DT-PRO-218"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "Mkbo5HbFCSs",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 71.6,
+        "luma_contrast_stddev": 47.5,
+        "mean_saturation_pct": 50.8,
+        "dominant_hex_top3": [
+          "#1B100B",
+          "#714C38",
+          "#956E56"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:10",
+        "scene_frame_sha256_16": "ba56ad0445e9cb0d",
+        "scene_frame_luma_0_255": 71.6,
+        "scene_frame_contrast_stddev": 47.5,
+        "scene_frame_saturation_pct": 50.8,
+        "scene_frame_dominant_hex_top3": [
+          "#1B100B",
+          "#714C38",
+          "#956E56"
+        ],
+        "audio_measured_bpm": 129.2,
+        "audio_integrated_lufs": -19.7,
+        "audio_crest_db": 9.68
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "立体ジオラマ空間と多層奥行き構図（空間・部屋 / Mkbo5HbFCSs）（根拠数値72pt単独主役＋1行要約スライド）",
+        "typography_architecture": "DT-PRO-218準拠：1スライド1数値を極大サイズで主役に据え、補足説明を24pt以上の1行だけへ削ぎ落とす。",
+        "grid_and_tension": "shot#1 @5.0s｜実測輝度 71.6/255・標準偏差 47.5",
+        "color_light_surface": "主要3色 #1B100B / #714C38 / #956E56（彩度 50.8%）",
+        "micro_craft_details": "推奨目安：hero_num: 72pt+ / body_min: 24pt",
+        "why_ai_fails_to_reproduce": "スライド全面に箇条書きと小表を詰め込んで読ませない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-13",
+      "title": "立体ジオラマ空間と多層奥行き構図（俯瞰・部屋 / aHVogxvuwXQ）",
+      "url": "https://www.youtube.com/watch?v=aHVogxvuwXQ",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "slide_deck",
+      "png_sha256_16": "7262e623cad3b6ed",
+      "extracted_recipe_ids": [
+        "DT-PRO-219"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "aHVogxvuwXQ",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 132.1,
+        "luma_contrast_stddev": 59.7,
+        "mean_saturation_pct": 36.7,
+        "dominant_hex_top3": [
+          "#393638",
+          "#D1DAAA",
+          "#D4A1A4"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:55-01:22",
+        "scene_frame_sha256_16": "7262e623cad3b6ed",
+        "scene_frame_luma_0_255": 132.1,
+        "scene_frame_contrast_stddev": 59.7,
+        "scene_frame_saturation_pct": 36.7,
+        "scene_frame_dominant_hex_top3": [
+          "#393638",
+          "#D1DAAA",
+          "#D4A1A4"
+        ],
+        "audio_measured_bpm": 92.3,
+        "audio_integrated_lufs": -4.9,
+        "audio_crest_db": 9.32
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "立体ジオラマ空間と多層奥行き構図（俯瞰・部屋 / aHVogxvuwXQ）（静と動の2枚組ペーシング展開スライド）",
+        "typography_architecture": "DT-PRO-219準拠：高密度な図解スライドの直後に全面単色＋一言の転換スライドを挟み、聴衆の認知負荷をリセットする。",
+        "grid_and_tension": "shot#3 @68.5s｜実測輝度 132.1/255・標準偏差 59.7",
+        "color_light_surface": "主要3色 #393638 / #D1DAAA / #D4A1A4（彩度 36.7%）",
+        "micro_craft_details": "推奨目安：break_interval: every 3-4 slides",
+        "why_ai_fails_to_reproduce": "全ページ同じ箇条書きテンプレで単調に流し続ける"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-14",
+      "title": "立体ジオラマ空間と多層奥行き構図（空間・部屋 / l3Mufe5jY60）",
+      "url": "https://www.youtube.com/watch?v=l3Mufe5jY60",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "banner",
+      "png_sha256_16": "332a7658389529d3",
+      "extracted_recipe_ids": [
+        "DT-PRO-220"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "l3Mufe5jY60",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 60.3,
+        "luma_contrast_stddev": 44.9,
+        "mean_saturation_pct": 24.7,
+        "dominant_hex_top3": [
+          "#0A0D0E",
+          "#576163",
+          "#262B2C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "03:10-03:52",
+        "scene_frame_sha256_16": "332a7658389529d3",
+        "scene_frame_luma_0_255": 60.3,
+        "scene_frame_contrast_stddev": 44.9,
+        "scene_frame_saturation_pct": 24.7,
+        "scene_frame_dominant_hex_top3": [
+          "#0A0D0E",
+          "#576163",
+          "#262B2C"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -9.1,
+        "audio_crest_db": 12.47
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "立体ジオラマ空間と多層奥行き構図（空間・部屋 / l3Mufe5jY60）（2ゾーン明確分離（上部ロゴ帯20%×下部主訴求80%））",
+        "typography_architecture": "DT-PRO-220準拠：上部20%の清潔なブランド帯と下部80%の強いビジュアル訴求を境界線1本で分離する。",
+        "grid_and_tension": "shot#6 @211.0s｜実測輝度 60.3/255・標準偏差 44.9",
+        "color_light_surface": "主要3色 #0A0D0E / #576163 / #262B2C（彩度 24.7%）",
+        "micro_craft_details": "推奨目安：logo_band: 20% / hero_zone: 80%",
+        "why_ai_fails_to_reproduce": "ロゴとキャッチコピーとCTAを中央へ団子状に混在させる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-15",
+      "title": "立体ジオラマ空間と多層奥行き構図（3D・空間 / qi2jcC2XIcY）",
+      "url": "https://www.youtube.com/watch?v=qi2jcC2XIcY",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "38a1c9f0bc3efcf6",
+      "extracted_recipe_ids": [
+        "DT-PRO-221"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "qi2jcC2XIcY",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 82.6,
+        "luma_contrast_stddev": 37.5,
+        "mean_saturation_pct": 39.2,
+        "dominant_hex_top3": [
+          "#6C6957",
+          "#2C3D3A",
+          "#8E863C"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "01:04-01:36",
+        "scene_frame_sha256_16": "38a1c9f0bc3efcf6",
+        "scene_frame_luma_0_255": 82.6,
+        "scene_frame_contrast_stddev": 37.5,
+        "scene_frame_saturation_pct": 39.2,
+        "scene_frame_dominant_hex_top3": [
+          "#6C6957",
+          "#2C3D3A",
+          "#8E863C"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -6.9,
+        "audio_crest_db": 10.74
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "立体ジオラマ空間と多層奥行き構図（3D・空間 / qi2jcC2XIcY）（インライン直接ラベル付きグラフ（凡例廃止））",
+        "typography_architecture": "DT-PRO-221準拠：グラフ凡例を別枠に置かず、折れ線・棒の終端へ直接シリーズ名を配置して視線往復をゼロにする。",
+        "grid_and_tension": "shot#3 @80.0s｜実測輝度 82.6/255・標準偏差 37.5",
+        "color_light_surface": "主要3色 #6C6957 / #2C3D3A / #8E863C（彩度 39.2%）",
+        "micro_craft_details": "推奨目安：legend: inline_direct / line_w: 2.5px",
+        "why_ai_fails_to_reproduce": "上部に小さな色点凡例を並べて線との対応を迷わせる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-16",
+      "title": "ワイヤーフレームHUDと等幅データ重畳（データ・ワイヤー / N4Jv5H3_yAo）",
+      "url": "https://www.youtube.com/watch?v=N4Jv5H3_yAo",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "packaging_brand",
+      "png_sha256_16": "29ae38112f21fca7",
+      "extracted_recipe_ids": [
+        "DT-PRO-222"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "N4Jv5H3_yAo",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 12.9,
+        "luma_contrast_stddev": 22.0,
+        "mean_saturation_pct": 57.9,
+        "dominant_hex_top3": [
+          "#000000",
+          "#10019D",
+          "#000002"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "00:56-01:10",
+        "scene_frame_sha256_16": "29ae38112f21fca7",
+        "scene_frame_luma_0_255": 12.9,
+        "scene_frame_contrast_stddev": 22.0,
+        "scene_frame_saturation_pct": 57.9,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#10019D",
+          "#000002"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -21.5,
+        "audio_crest_db": 17.12
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ワイヤーフレームHUDと等幅データ重畳（データ・ワイヤー / N4Jv5H3_yAo）（等倍正投影プロダクト比較グリッド）",
+        "typography_architecture": "DT-PRO-222準拠：複数商品を実寸比そのままの正投影グリッドへ並べ、サイズ感と造形の差異を誠実に伝える。",
+        "grid_and_tension": "shot#5 @63.0s｜実測輝度 12.9/255・標準偏差 22.0",
+        "color_light_surface": "主要3色 #000000 / #10019D / #000002（彩度 57.9%）",
+        "micro_craft_details": "推奨目安：scale_lock: true / col_gap: 24px",
+        "why_ai_fails_to_reproduce": "大小異なる商品を全て枠いっぱいに拡大して縮尺を歪める"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-17",
+      "title": "ワイヤーフレームHUDと等幅データ重畳（デジタル・グリッチ / KZglCBOS3wo）",
+      "url": "https://www.youtube.com/watch?v=KZglCBOS3wo",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "dd237f5b233d48a9",
+      "extracted_recipe_ids": [
+        "DT-PRO-223"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "KZglCBOS3wo",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 20.7,
+        "luma_contrast_stddev": 6.2,
+        "mean_saturation_pct": 21.0,
+        "dominant_hex_top3": [
+          "#131115",
+          "#16151A",
+          "#19181F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:25",
+        "scene_frame_sha256_16": "dd237f5b233d48a9",
+        "scene_frame_luma_0_255": 20.7,
+        "scene_frame_contrast_stddev": 6.2,
+        "scene_frame_saturation_pct": 21.0,
+        "scene_frame_dominant_hex_top3": [
+          "#131115",
+          "#16151A",
+          "#19181F"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -13.6,
+        "audio_crest_db": 14.72
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ワイヤーフレームHUDと等幅データ重畳（デジタル・グリッチ / KZglCBOS3wo）（主操作1点塗り×副操作ヘアライン枠階層）",
+        "typography_architecture": "DT-PRO-223準拠：最重要CTA1個だけを塗りつぶし高コントラストにし、副次操作は枠線のみへ退かせる。",
+        "grid_and_tension": "shot#1 @12.5s｜実測輝度 20.7/255・標準偏差 6.2",
+        "color_light_surface": "主要3色 #131115 / #16151A / #19181F（彩度 21.0%）",
+        "micro_craft_details": "推奨目安：primary_fill: 1 / secondary: outline",
+        "why_ai_fails_to_reproduce": "2つ以上のボタンを同じ強さの塗りにして迷わせる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-18",
+      "title": "ワイヤーフレームHUDと等幅データ重畳（光・ネオン / 2I25AFSBm2g）",
+      "url": "https://www.youtube.com/watch?v=2I25AFSBm2g",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "2074e13783d92c44",
+      "extracted_recipe_ids": [
+        "DT-PRO-224"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "2I25AFSBm2g",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 151.8,
+        "luma_contrast_stddev": 69.3,
+        "mean_saturation_pct": 26.6,
+        "dominant_hex_top3": [
+          "#D1ECF5",
+          "#70846F",
+          "#354D4E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "01:25-02:00",
+        "scene_frame_sha256_16": "2074e13783d92c44",
+        "scene_frame_luma_0_255": 151.8,
+        "scene_frame_contrast_stddev": 69.3,
+        "scene_frame_saturation_pct": 26.6,
+        "scene_frame_dominant_hex_top3": [
+          "#D1ECF5",
+          "#70846F",
+          "#354D4E"
+        ],
+        "audio_measured_bpm": 136.0,
+        "audio_integrated_lufs": -11.2,
+        "audio_crest_db": 12.29
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ワイヤーフレームHUDと等幅データ重畳（光・ネオン / 2I25AFSBm2g）（人物目線ベクトル直結コピー配置）",
+        "typography_architecture": "DT-PRO-224準拠：人物の視線または指差しの延長線上に主コピーを置き、人間の視線追従本能をそのまま誘導に使う。",
+        "grid_and_tension": "shot#3 @102.5s｜実測輝度 151.8/255・標準偏差 69.3",
+        "color_light_surface": "主要3色 #D1ECF5 / #70846F / #354D4E（彩度 26.6%）",
+        "micro_craft_details": "推奨目安：gaze_align: direct / safe_margin: 8%",
+        "why_ai_fails_to_reproduce": "人物の視線と逆側へ文字を置き注意が分断される"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-19",
+      "title": "ワイヤーフレームHUDと等幅データ重畳（光・ネオン / W3e7HKPLKgQ）",
+      "url": "https://www.youtube.com/watch?v=W3e7HKPLKgQ",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "banner",
+      "png_sha256_16": "07156d54fef5b26e",
+      "extracted_recipe_ids": [
+        "DT-PRO-225"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "W3e7HKPLKgQ",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 32.0,
+        "luma_contrast_stddev": 42.7,
+        "mean_saturation_pct": 52.0,
+        "dominant_hex_top3": [
+          "#060608",
+          "#091828",
+          "#040C14"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 3,
+        "scene_frame_mmss": "00:52-01:18",
+        "scene_frame_sha256_16": "07156d54fef5b26e",
+        "scene_frame_luma_0_255": 32.0,
+        "scene_frame_contrast_stddev": 42.7,
+        "scene_frame_saturation_pct": 52.0,
+        "scene_frame_dominant_hex_top3": [
+          "#060608",
+          "#091828",
+          "#040C14"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -8.6,
+        "audio_crest_db": 9.15
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "ワイヤーフレームHUDと等幅データ重畳（光・ネオン / W3e7HKPLKgQ）（商品同色ステージ×補色1撃アクセント）",
+        "typography_architecture": "DT-PRO-225準拠：背景面を商品と同系トーンで馴染ませ、CTAまたは核心ワード1箇所だけ補色で刺す。",
+        "grid_and_tension": "shot#3 @65.0s｜実測輝度 32.0/255・標準偏差 42.7",
+        "color_light_surface": "主要3色 #060608 / #091828 / #040C14（彩度 52.0%）",
+        "micro_craft_details": "推奨目安：stage_harmony: 85% / complement: 1 spot",
+        "why_ai_fails_to_reproduce": "背景と商品と文字が互いに無関係な原色で喧嘩する"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-20",
+      "title": "高コントラスト閃光と作画インパクト（爆発・線 / staQ0DR6oaY）",
+      "url": "https://www.youtube.com/watch?v=staQ0DR6oaY",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "8a08f69bc6f8b439",
+      "extracted_recipe_ids": [
+        "DT-PRO-226"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "staQ0DR6oaY",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 139.0,
+        "luma_contrast_stddev": 23.6,
+        "mean_saturation_pct": 41.4,
+        "dominant_hex_top3": [
+          "#BD6481",
+          "#9C556B",
+          "#C0768B"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 8,
+        "scene_frame_mmss": "03:37-04:10",
+        "scene_frame_sha256_16": "8a08f69bc6f8b439",
+        "scene_frame_luma_0_255": 139.0,
+        "scene_frame_contrast_stddev": 23.6,
+        "scene_frame_saturation_pct": 41.4,
+        "scene_frame_dominant_hex_top3": [
+          "#BD6481",
+          "#9C556B",
+          "#C0768B"
+        ],
+        "audio_measured_bpm": 143.6,
+        "audio_integrated_lufs": -9.7,
+        "audio_crest_db": 13.94
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "高コントラスト閃光と作画インパクト（爆発・線 / staQ0DR6oaY）（ゼロ装飾・等幅アーカイブメタデータ行）",
+        "typography_architecture": "DT-PRO-226準拠：作品番号・尺・実測値を等幅フォント1行の静かなヘッダへ揃え、主ビジュアルの邪魔をしない。",
+        "grid_and_tension": "shot#8 @233.5s｜実測輝度 139.0/255・標準偏差 23.6",
+        "color_light_surface": "主要3色 #BD6481 / #9C556B / #C0768B（彩度 41.4%）",
+        "micro_craft_details": "推奨目安：meta_font: tabular-nums / pills: 0",
+        "why_ai_fails_to_reproduce": "カラフルな丸ピルタグを5個以上並べて主役より目立たせる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-21",
+      "title": "高コントラスト閃光と作画インパクト（閃光・フラッシュ / ZtpIDJB79fg）",
+      "url": "https://www.youtube.com/watch?v=ZtpIDJB79fg",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "b11a3057dae240b1",
+      "extracted_recipe_ids": [
+        "DT-PRO-207"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "ZtpIDJB79fg",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 63.9,
+        "luma_contrast_stddev": 44.4,
+        "mean_saturation_pct": 70.9,
+        "dominant_hex_top3": [
+          "#085531",
+          "#152123",
+          "#0F5B37"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "01:00-01:12",
+        "scene_frame_sha256_16": "b11a3057dae240b1",
+        "scene_frame_luma_0_255": 63.9,
+        "scene_frame_contrast_stddev": 44.4,
+        "scene_frame_saturation_pct": 70.9,
+        "scene_frame_dominant_hex_top3": [
+          "#085531",
+          "#152123",
+          "#0F5B37"
+        ],
+        "audio_measured_bpm": 95.7,
+        "audio_integrated_lufs": -17.4,
+        "audio_crest_db": 16.24
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "高コントラスト閃光と作画インパクト（閃光・フラッシュ / ZtpIDJB79fg）（上部1pxスクロール進行ヘアライン＆ドメイン固定バー）",
+        "typography_architecture": "DT-PRO-207準拠：画面最上端の1px進行バーと等幅件数テレメトリを同一軸へ収め、長尺一覧でも現在地と進捗を視線移動ゼロで伝える。",
+        "grid_and_tension": "shot#6 @66.0s｜実測輝度 63.9/255・標準偏差 44.4",
+        "color_light_surface": "主要3色 #085531 / #152123 / #0F5B37（彩度 70.9%）",
+        "micro_craft_details": "推奨目安：top_bar_px: 1px / accent: #ff3b00",
+        "why_ai_fails_to_reproduce": "スクロール位置が分からずページ上部へ何度も往復させてしまう"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-22",
+      "title": "高コントラスト閃光と作画インパクト（閃光・フラッシュ / dLxPIOxgkM0）",
+      "url": "https://www.youtube.com/watch?v=dLxPIOxgkM0",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "60a7a96f953e7823",
+      "extracted_recipe_ids": [
+        "DT-PRO-208"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "dLxPIOxgkM0",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 69.1,
+        "luma_contrast_stddev": 65.8,
+        "mean_saturation_pct": 33.1,
+        "dominant_hex_top3": [
+          "#060608",
+          "#2F1E1D",
+          "#3B3D3E"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "02:31-02:57",
+        "scene_frame_sha256_16": "60a7a96f953e7823",
+        "scene_frame_luma_0_255": 69.1,
+        "scene_frame_contrast_stddev": 65.8,
+        "scene_frame_saturation_pct": 33.1,
+        "scene_frame_dominant_hex_top3": [
+          "#060608",
+          "#2F1E1D",
+          "#3B3D3E"
+        ],
+        "audio_measured_bpm": 95.7,
+        "audio_integrated_lufs": -10.7,
+        "audio_crest_db": 14.96
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "高コントラスト閃光と作画インパクト（閃光・フラッシュ / dLxPIOxgkM0）（水平リボン帯タイポ×余白55%スイス階層）",
+        "typography_architecture": "DT-PRO-208準拠：横1本のリボン帯を基準線に見出しと注記を上下分離し、装飾ボックスなしで情報階層を成立させる。",
+        "grid_and_tension": "shot#7 @164.0s｜実測輝度 69.1/255・標準偏差 65.8",
+        "color_light_surface": "主要3色 #060608 / #2F1E1D / #3B3D3E（彩度 33.1%）",
+        "micro_craft_details": "推奨目安：ribbon_h: 2px / whitespace: 55%+",
+        "why_ai_fails_to_reproduce": "情報を全て角丸カードで囲み画面が枠線だらけになる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-23",
+      "title": "高コントラスト閃光と作画インパクト（爆発・衝撃 / iQNM-GFEWAs）",
+      "url": "https://www.youtube.com/watch?v=iQNM-GFEWAs",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "7d68efab9ee98612",
+      "extracted_recipe_ids": [
+        "DT-PRO-209"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "iQNM-GFEWAs",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 46.7,
+        "luma_contrast_stddev": 28.2,
+        "mean_saturation_pct": 36.3,
+        "dominant_hex_top3": [
+          "#0E0E18",
+          "#232131",
+          "#3C3B52"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 1,
+        "scene_frame_mmss": "00:00-00:19",
+        "scene_frame_sha256_16": "7d68efab9ee98612",
+        "scene_frame_luma_0_255": 46.7,
+        "scene_frame_contrast_stddev": 28.2,
+        "scene_frame_saturation_pct": 36.3,
+        "scene_frame_dominant_hex_top3": [
+          "#0E0E18",
+          "#232131",
+          "#3C3B52"
+        ],
+        "audio_measured_bpm": 161.5,
+        "audio_integrated_lufs": -5.4,
+        "audio_crest_db": 10.64
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "高コントラスト閃光と作画インパクト（爆発・衝撃 / iQNM-GFEWAs）（極接写エッジ光沢×暗幕70%プロダクト構図）",
+        "typography_architecture": "DT-PRO-209準拠：画面70%を無彩暗幕で沈め、製品稜線1条のハイライトだけで高価格帯の緊張感を作る。",
+        "grid_and_tension": "shot#1 @9.5s｜実測輝度 46.7/255・標準偏差 28.2",
+        "color_light_surface": "主要3色 #0E0E18 / #232131 / #3C3B52（彩度 36.3%）",
+        "micro_craft_details": "推奨目安：dark_ratio: 70% / key_rim: 1 edge",
+        "why_ai_fails_to_reproduce": "製品全体を均一ライトで照らし平面的なカタログ写真にする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-24",
+      "title": "同心円シルエット膨張と形状転換（円・丸 / 5zj3aHgLFQE）",
+      "url": "https://www.youtube.com/watch?v=5zj3aHgLFQE",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "banner",
+      "png_sha256_16": "cb443c47f60e3e54",
+      "extracted_recipe_ids": [
+        "DT-PRO-210"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "5zj3aHgLFQE",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 134.3,
+        "luma_contrast_stddev": 95.3,
+        "mean_saturation_pct": 8.9,
+        "dominant_hex_top3": [
+          "#3C4241",
+          "#252D2C",
+          "#F8FAF7"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 5,
+        "scene_frame_mmss": "01:53-02:18",
+        "scene_frame_sha256_16": "cb443c47f60e3e54",
+        "scene_frame_luma_0_255": 134.3,
+        "scene_frame_contrast_stddev": 95.3,
+        "scene_frame_saturation_pct": 8.9,
+        "scene_frame_dominant_hex_top3": [
+          "#3C4241",
+          "#252D2C",
+          "#F8FAF7"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -10.7,
+        "audio_crest_db": 14.55
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "同心円シルエット膨張と形状転換（円・丸 / 5zj3aHgLFQE）（同心円シルエット・アンカー集中構図）",
+        "typography_architecture": "DT-PRO-210準拠：中央または三分割交点の円形シルエットを核に配置し、コピーを円弧の外側余白へ逃がす。",
+        "grid_and_tension": "shot#5 @125.5s｜実測輝度 134.3/255・標準偏差 95.3",
+        "color_light_surface": "主要3色 #3C4241 / #252D2C / #F8FAF7（彩度 8.9%）",
+        "micro_craft_details": "推奨目安：anchor_gap: >=16px / max_elements: 3",
+        "why_ai_fails_to_reproduce": "見出し文字を主役の円形輪郭へ重ねて視認性を壊す"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-25",
+      "title": "同心円シルエット膨張と形状転換（円・丸 / PYyj9HkrWbA）",
+      "url": "https://www.youtube.com/watch?v=PYyj9HkrWbA",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "web_lp",
+      "png_sha256_16": "7afc5b54dfec7bdf",
+      "extracted_recipe_ids": [
+        "DT-PRO-211"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "PYyj9HkrWbA",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 238.7,
+        "luma_contrast_stddev": 30.1,
+        "mean_saturation_pct": 3.5,
+        "dominant_hex_top3": [
+          "#F9F9F9",
+          "#F9F9F8",
+          "#DDE3E0"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 2,
+        "scene_frame_mmss": "00:19-00:38",
+        "scene_frame_sha256_16": "7afc5b54dfec7bdf",
+        "scene_frame_luma_0_255": 238.7,
+        "scene_frame_contrast_stddev": 30.1,
+        "scene_frame_saturation_pct": 3.5,
+        "scene_frame_dominant_hex_top3": [
+          "#F9F9F9",
+          "#F9F9F8",
+          "#DDE3E0"
+        ],
+        "audio_measured_bpm": 89.1,
+        "audio_integrated_lufs": -6.3,
+        "audio_crest_db": 9.85
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "同心円シルエット膨張と形状転換（円・丸 / PYyj9HkrWbA）（60:40非対称スプリット同時対比レイアウト）",
+        "typography_architecture": "DT-PRO-211準拠：左60%に主ビジュアル・右40%に構造化コピーと1本CTAを分離し、視線往復を最小化する。",
+        "grid_and_tension": "shot#2 @28.5s｜実測輝度 238.7/255・標準偏差 30.1",
+        "color_light_surface": "主要3色 #F9F9F9 / #F9F9F8 / #DDE3E0（彩度 3.5%）",
+        "micro_craft_details": "推奨目安：split_ratio: 60:40 / cta_count: 1",
+        "why_ai_fails_to_reproduce": "50:50均等分割で両側が競合し主役が消える"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-26",
+      "title": "同心円シルエット膨張と形状転換（円・丸 / zhgFR2L2reE）",
+      "url": "https://www.youtube.com/watch?v=zhgFR2L2reE",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "19622ae9142dacea",
+      "extracted_recipe_ids": [
+        "DT-PRO-212"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "zhgFR2L2reE",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 15.6,
+        "luma_contrast_stddev": 33.7,
+        "mean_saturation_pct": 21.0,
+        "dominant_hex_top3": [
+          "#000000",
+          "#21285F",
+          "#030000"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:00-02:24",
+        "scene_frame_sha256_16": "19622ae9142dacea",
+        "scene_frame_luma_0_255": 15.6,
+        "scene_frame_contrast_stddev": 33.7,
+        "scene_frame_saturation_pct": 21.0,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#21285F",
+          "#030000"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -9.1,
+        "audio_crest_db": 11.19
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "同心円シルエット膨張と形状転換（円・丸 / zhgFR2L2reE）（紙繊維マット地×切り絵2色コントラスト）",
+        "typography_architecture": "DT-PRO-212準拠：純白#FFFFFFを避けた紙色マット地へ、高彩度1色＋濃墨の2色だけで強い造形インパクトを出す。",
+        "grid_and_tension": "shot#6 @132.0s｜実測輝度 15.6/255・標準偏差 33.7",
+        "color_light_surface": "主要3色 #000000 / #21285F / #030000（彩度 21.0%）",
+        "micro_craft_details": "推奨目安：base: warm_paper / ink_colors: 2",
+        "why_ai_fails_to_reproduce": "純白背景に5色以上のレインボー装飾を載せて安っぽくする"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-27",
+      "title": "同心円シルエット膨張と形状転換（繋・シームレス / HffHAUk7Um0）",
+      "url": "https://www.youtube.com/watch?v=HffHAUk7Um0",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "ui_product",
+      "png_sha256_16": "e80c6c67e6cbbff6",
+      "extracted_recipe_ids": [
+        "DT-PRO-213"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "HffHAUk7Um0",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 19.9,
+        "luma_contrast_stddev": 53.8,
+        "mean_saturation_pct": 11.0,
+        "dominant_hex_top3": [
+          "#000000",
+          "#ECB906",
+          "#101010"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:00-02:24",
+        "scene_frame_sha256_16": "e80c6c67e6cbbff6",
+        "scene_frame_luma_0_255": 19.9,
+        "scene_frame_contrast_stddev": 53.8,
+        "scene_frame_saturation_pct": 11.0,
+        "scene_frame_dominant_hex_top3": [
+          "#000000",
+          "#ECB906",
+          "#101010"
+        ],
+        "audio_measured_bpm": 99.4,
+        "audio_integrated_lufs": -7.8,
+        "audio_crest_db": 9.46
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "同心円シルエット膨張と形状転換（繋・シームレス / HffHAUk7Um0）（角丸ゼロ1pxワイヤーHUDテレメトリ枠）",
+        "typography_architecture": "DT-PRO-213準拠：工業計器風の1px直線枠とtabular-nums数値で、信頼性と計測根拠を一目で伝えるUI表現。",
+        "grid_and_tension": "shot#6 @132.0s｜実測輝度 19.9/255・標準偏差 53.8",
+        "color_light_surface": "主要3色 #000000 / #ECB906 / #101010（彩度 11.0%）",
+        "micro_craft_details": "推奨目安：radius: 0-2px / border: 1px hairline",
+        "why_ai_fails_to_reproduce": "ぼかしグローと丸っこい装飾バッジで数値の信頼感を損なう"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-28",
+      "title": "極接写マクロ焦点と逆光輪郭演出（接写・マクロ / d0jg9hNHqn8）",
+      "url": "https://www.youtube.com/watch?v=d0jg9hNHqn8",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "e86465e2c959db52",
+      "extracted_recipe_ids": [
+        "DT-PRO-214"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "d0jg9hNHqn8",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 59.5,
+        "luma_contrast_stddev": 47.9,
+        "mean_saturation_pct": 28.6,
+        "dominant_hex_top3": [
+          "#111319",
+          "#202123",
+          "#6B5F4F"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 7,
+        "scene_frame_mmss": "01:08-01:20",
+        "scene_frame_sha256_16": "e86465e2c959db52",
+        "scene_frame_luma_0_255": 59.5,
+        "scene_frame_contrast_stddev": 47.9,
+        "scene_frame_saturation_pct": 28.6,
+        "scene_frame_dominant_hex_top3": [
+          "#111319",
+          "#202123",
+          "#6B5F4F"
+        ],
+        "audio_measured_bpm": 123.0,
+        "audio_integrated_lufs": -22.1,
+        "audio_crest_db": 14.37
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "極接写マクロ焦点と逆光輪郭演出（接写・マクロ / d0jg9hNHqn8）（1フレーム白黒反転衝撃サムネ設計）",
+        "typography_architecture": "DT-PRO-214準拠：背景を極端な高コントラスト2値へ落とし、主文字3〜5字だけを赤または黄の1点で抜き出す。",
+        "grid_and_tension": "shot#7 @74.0s｜実測輝度 59.5/255・標準偏差 47.9",
+        "color_light_surface": "主要3色 #111319 / #202123 / #6B5F4F（彩度 28.6%）",
+        "micro_craft_details": "推奨目安：max_chars: 5 / contrast: >=10:1",
+        "why_ai_fails_to_reproduce": "背景写真と文字の明度差が低くスマホ縮小で潰れる"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-29",
+      "title": "極接写マクロ焦点と逆光輪郭演出（接写・シルエット / iO4YnxDHnig）",
+      "url": "https://www.youtube.com/watch?v=iO4YnxDHnig",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "youtube_thumbnail",
+      "png_sha256_16": "d6f230d2c5863ff0",
+      "extracted_recipe_ids": [
+        "DT-PRO-215"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "iO4YnxDHnig",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 82.0,
+        "luma_contrast_stddev": 57.6,
+        "mean_saturation_pct": 19.2,
+        "dominant_hex_top3": [
+          "#15171E",
+          "#2F3036",
+          "#484B52"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:00-02:15",
+        "scene_frame_sha256_16": "d6f230d2c5863ff0",
+        "scene_frame_luma_0_255": 82.0,
+        "scene_frame_contrast_stddev": 57.6,
+        "scene_frame_saturation_pct": 19.2,
+        "scene_frame_dominant_hex_top3": [
+          "#15171E",
+          "#2F3036",
+          "#484B52"
+        ],
+        "audio_measured_bpm": 117.5,
+        "audio_integrated_lufs": -10.8,
+        "audio_crest_db": 14.41
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "極接写マクロ焦点と逆光輪郭演出（接写・シルエット / iO4YnxDHnig）（斜め対角スピード軸×視線誘導サムネ）",
+        "typography_architecture": "DT-PRO-215準拠：画面対角15〜25度の強い運動線へ被写体を載せ、進行方向の空き余白へ主見出しを置く。",
+        "grid_and_tension": "shot#6 @127.5s｜実測輝度 82.0/255・標準偏差 57.6",
+        "color_light_surface": "主要3色 #15171E / #2F3036 / #484B52（彩度 19.2%）",
+        "micro_craft_details": "推奨目安：diag_angle: 18deg / copy_zone: opposite",
+        "why_ai_fails_to_reproduce": "中央ベタ置き静止構図でクリック動機の動きが出ない"
+      }
+    },
+    {
+      "case_id": "PRO-VID-B10-30",
+      "title": "極接写マクロ焦点と逆光輪郭演出（回転・シルエット / VyvhvlYvRnc）",
+      "url": "https://www.youtube.com/watch?v=VyvhvlYvRnc",
+      "source_gallery": "Batch 10 / YouTube (S/S-/A+ Ground-Truth)",
+      "domain_category": "poster_graphic",
+      "png_sha256_16": "a0835206342a0767",
+      "extracted_recipe_ids": [
+        "DT-PRO-216"
+      ],
+      "measured_telemetry": {
+        "source_video_id": "VyvhvlYvRnc",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "thumb_size": "640x360",
+        "mean_luminance_0_255": 29.6,
+        "luma_contrast_stddev": 16.9,
+        "mean_saturation_pct": 39.7,
+        "dominant_hex_top3": [
+          "#130A0E",
+          "#20181C",
+          "#201015"
+        ],
+        "h1_px": null,
+        "body_px": null,
+        "jump_ratio": null,
+        "scene_frame_shot_index": 6,
+        "scene_frame_mmss": "02:16-02:55",
+        "scene_frame_sha256_16": "a0835206342a0767",
+        "scene_frame_luma_0_255": 29.6,
+        "scene_frame_contrast_stddev": 16.9,
+        "scene_frame_saturation_pct": 39.7,
+        "scene_frame_dominant_hex_top3": [
+          "#130A0E",
+          "#20181C",
+          "#201015"
+        ],
+        "audio_measured_bpm": 89.1,
+        "audio_integrated_lufs": -8.0,
+        "audio_crest_db": 10.86
+      },
+      "six_axis_dissection": {
+        "first_0_5s_hook": "極接写マクロ焦点と逆光輪郭演出（回転・シルエット / VyvhvlYvRnc）（ネガティブスペース65%×一点タイポロック）",
+        "typography_architecture": "DT-PRO-216準拠：画面65%以上の均質な余白を守り、詰めた字間の見出し1塊だけで美術館ポスター級の佇まいを作る。",
+        "grid_and_tension": "shot#6 @155.5s｜実測輝度 29.6/255・標準偏差 16.9",
+        "color_light_surface": "主要3色 #130A0E / #20181C / #201015（彩度 39.7%）",
+        "micro_craft_details": "推奨目安：void_ratio: 65%+ / tracking: -0.04em",
+        "why_ai_fails_to_reproduce": "余白を怖がって小要素や装飾アイコンで隙間を埋め尽くす"
       }
     }
   ],

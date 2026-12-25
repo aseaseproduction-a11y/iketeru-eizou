@@ -1,5 +1,5 @@
 {
-  "schema_version": "12.0",
+  "schema_version": "13.0",
   "updated_at": "2026-12-23",
   "project": "プロ水準音楽図鑑（基礎20 / プロ172 / アンチパターン95）",
   "copyright_policy": {
@@ -135,7 +135,7 @@
       "routes": {
         "arrangement_structure": {
           "label": "構成・展開・ブレイク（36技法）",
-          "count": 39,
+          "count": 42,
           "recipe_ids": [
             "MU-PRO-001",
             "MU-PRO-002",
@@ -174,13 +174,16 @@
             "MU-PRO-171",
             "MU-PRO-172",
             "MU-PRO-173",
+            "MU-PRO-186",
+            "MU-PRO-187",
+            "MU-PRO-188",
             "MU-PRO-202",
             "MU-PRO-203"
           ]
         },
         "melody_harmony": {
           "label": "メロディ・和声・毒スパイス（20技法）",
-          "count": 37,
+          "count": 40,
           "recipe_ids": [
             "MU-PRO-021",
             "MU-PRO-022",
@@ -218,12 +221,15 @@
             "MU-PRO-164",
             "MU-PRO-174",
             "MU-PRO-175",
-            "MU-PRO-176"
+            "MU-PRO-176",
+            "MU-PRO-189",
+            "MU-PRO-190",
+            "MU-PRO-191"
           ]
         },
         "rhythm_groove_bass": {
           "label": "リズム・グルーヴ・ベース（35技法）",
-          "count": 38,
+          "count": 41,
           "recipe_ids": [
             "MU-PRO-041",
             "MU-PRO-042",
@@ -262,12 +268,15 @@
             "MU-PRO-177",
             "MU-PRO-178",
             "MU-PRO-179",
+            "MU-PRO-192",
+            "MU-PRO-193",
+            "MU-PRO-194",
             "MU-PRO-201"
           ]
         },
         "sound_design_synth": {
           "label": "音色設計・シンセ・レイヤー（20技法）",
-          "count": 37,
+          "count": 40,
           "recipe_ids": [
             "MU-PRO-061",
             "MU-PRO-062",
@@ -305,12 +314,15 @@
             "MU-PRO-168",
             "MU-PRO-180",
             "MU-PRO-181",
-            "MU-PRO-182"
+            "MU-PRO-182",
+            "MU-PRO-195",
+            "MU-PRO-196",
+            "MU-PRO-197"
           ]
         },
         "mix_master_space": {
           "label": "ミックス・空間・マスタリング（20技法）",
-          "count": 37,
+          "count": 40,
           "recipe_ids": [
             "MU-PRO-081",
             "MU-PRO-082",
@@ -348,7 +360,10 @@
             "MU-PRO-170",
             "MU-PRO-183",
             "MU-PRO-184",
-            "MU-PRO-185"
+            "MU-PRO-185",
+            "MU-PRO-198",
+            "MU-PRO-199",
+            "MU-PRO-200"
           ]
         }
       }
@@ -4292,6 +4307,621 @@
       }
     },
     {
+      "id": "MU-PRO-186",
+      "domain": "arrangement_structure",
+      "name": "サビ直前2拍全楽器ミュート＋逆再生スイープ着弾",
+      "core_principle": "ドロップ直前2拍で全伴奏を抜き、単一の逆再生吸い込み音だけでサビ頭1拍目の衝撃を最大化する。",
+      "parameters": {
+        "source_vid": "3d_kACCKFRc",
+        "craft": "break_beats: 2 / pre_drop_lufs_dip: -10dB"
+      },
+      "paired_ap": "AP-106",
+      "measured_from_video": {
+        "source_video_id": "3d_kACCKFRc",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 156.7,
+        "integrated_lufs": -6.4,
+        "lra_lu": 3.1,
+        "true_peak_dbtp": 2.2,
+        "crest_factor_db": 8.87,
+        "measured_bpm": 89.1,
+        "measured_dynamic_range_db": 9.48,
+        "measured_breather_pct": 10.0,
+        "audio_energy_10bin": [
+          84,
+          89,
+          88,
+          75,
+          100,
+          92,
+          87,
+          70,
+          100,
+          82
+        ],
+        "sub_to_mid_db": 16.3,
+        "spectral_centroid_hz": 2116.0
+      },
+      "recommended_craft_params": {
+        "craft": "break_beats: 2 / pre_drop_lufs_dip: -10dB"
+      }
+    },
+    {
+      "id": "MU-PRO-187",
+      "domain": "arrangement_structure",
+      "name": "3段階ステム積層（A単音→Bリズム→サビ全層）",
+      "core_principle": "セクションごとに帯域を1層ずつ増やし、Aメロとサビで明確なダイナミクス段差（+3.5dB以上）を作る。",
+      "parameters": {
+        "source_vid": "G59XstT19K8",
+        "craft": "rms_delta_verse_to_chorus: +3.5dB"
+      },
+      "paired_ap": "AP-107",
+      "measured_from_video": {
+        "source_video_id": "G59XstT19K8",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 280.88,
+        "integrated_lufs": -5.6,
+        "lra_lu": 4.0,
+        "true_peak_dbtp": 1.8,
+        "crest_factor_db": 9.29,
+        "measured_bpm": 152.0,
+        "measured_dynamic_range_db": 4.5,
+        "measured_breather_pct": 4.7,
+        "audio_energy_10bin": [
+          76,
+          77,
+          93,
+          72,
+          91,
+          97,
+          93,
+          100,
+          98,
+          58
+        ],
+        "sub_to_mid_db": 9.2,
+        "spectral_centroid_hz": 2500.8
+      },
+      "recommended_craft_params": {
+        "craft": "rms_delta_verse_to_chorus: +3.5dB"
+      }
+    },
+    {
+      "id": "MU-PRO-188",
+      "domain": "arrangement_structure",
+      "name": "終端1.8〜2.4秒自然残響テール設計",
+      "core_principle": "最終拍でブツ切りせず、リバーブ・ディレイ尾が-55dBFS以下まで減衰する余韻尺を確保する。",
+      "parameters": {
+        "source_vid": "iX2ejdQt674",
+        "craft": "tail_sec: 2.0s / tail_end_dbfs: <=-55"
+      },
+      "paired_ap": "AP-108",
+      "measured_from_video": {
+        "source_video_id": "iX2ejdQt674",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 66.42,
+        "integrated_lufs": -21.2,
+        "lra_lu": 13.0,
+        "true_peak_dbtp": -0.6,
+        "crest_factor_db": 26.27,
+        "measured_bpm": 92.3,
+        "measured_dynamic_range_db": 40.56,
+        "measured_breather_pct": 89.3,
+        "audio_energy_10bin": [
+          22,
+          91,
+          100,
+          20,
+          73,
+          99,
+          80,
+          65,
+          76,
+          62
+        ],
+        "sub_to_mid_db": -3.5,
+        "spectral_centroid_hz": 2347.5
+      },
+      "recommended_craft_params": {
+        "craft": "tail_sec: 2.0s / tail_end_dbfs: <=-55"
+      }
+    },
+    {
+      "id": "MU-PRO-189",
+      "domain": "melody_harmony",
+      "name": "主旋律40%休符ルール×伴奏ホケット応答",
+      "core_principle": "リードの発音稼働率を40%以下へ抑え、空いた休符の隙間へシンセ・ベースが交互応答する。",
+      "parameters": {
+        "source_vid": "UFQEttrn6CQ",
+        "craft": "lead_duty_pct: <=40% / hocket: enabled"
+      },
+      "paired_ap": "AP-109",
+      "measured_from_video": {
+        "source_video_id": "UFQEttrn6CQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 292.72,
+        "integrated_lufs": -8.7,
+        "lra_lu": 5.1,
+        "true_peak_dbtp": 1.8,
+        "crest_factor_db": 11.72,
+        "measured_bpm": 103.4,
+        "measured_dynamic_range_db": 10.87,
+        "measured_breather_pct": 16.4,
+        "audio_energy_10bin": [
+          76,
+          93,
+          98,
+          79,
+          93,
+          100,
+          60,
+          82,
+          99,
+          6
+        ],
+        "sub_to_mid_db": 13.6,
+        "spectral_centroid_hz": 2377.3
+      },
+      "recommended_craft_params": {
+        "craft": "lead_duty_pct: <=40% / hocket: enabled"
+      }
+    },
+    {
+      "id": "MU-PRO-190",
+      "domain": "melody_harmony",
+      "name": "ペダルポイント低音固定×上声コード色彩移動",
+      "core_principle": "ベース単音を4小節固定しながら上声ボイシングだけ動かし、映像の緊張感と統一感を両立する。",
+      "parameters": {
+        "source_vid": "rO-SpNpWxkE",
+        "craft": "pedal_bars: 4 / upper_voicing: 3-note"
+      },
+      "paired_ap": "AP-110",
+      "measured_from_video": {
+        "source_video_id": "rO-SpNpWxkE",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 183.22,
+        "integrated_lufs": -9.4,
+        "lra_lu": 16.2,
+        "true_peak_dbtp": 1.4,
+        "crest_factor_db": 10.26,
+        "measured_bpm": 123.0,
+        "measured_dynamic_range_db": 23.65,
+        "measured_breather_pct": 52.1,
+        "audio_energy_10bin": [
+          9,
+          37,
+          100,
+          99,
+          99,
+          91,
+          63,
+          94,
+          25,
+          11
+        ],
+        "sub_to_mid_db": 22.8,
+        "spectral_centroid_hz": 2558.1
+      },
+      "recommended_craft_params": {
+        "craft": "pedal_bars: 4 / upper_voicing: 3-note"
+      }
+    },
+    {
+      "id": "MU-PRO-191",
+      "domain": "melody_harmony",
+      "name": "転調前ピボット共通音1音アンカー",
+      "core_principle": "サビや大サビで転調する際、前後キーに共通する1音を保続音として残し違和感を消す。",
+      "parameters": {
+        "source_vid": "uScdhQ-dA8E",
+        "craft": "pivot_tones: 1 / shift_semitones: +2"
+      },
+      "paired_ap": "AP-111",
+      "measured_from_video": {
+        "source_video_id": "uScdhQ-dA8E",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 302.48,
+        "integrated_lufs": -10.6,
+        "lra_lu": 3.5,
+        "true_peak_dbtp": -1.6,
+        "crest_factor_db": 11.36,
+        "measured_bpm": 117.5,
+        "measured_dynamic_range_db": 3.64,
+        "measured_breather_pct": 2.6,
+        "audio_energy_10bin": [
+          77,
+          84,
+          88,
+          98,
+          88,
+          98,
+          92,
+          92,
+          100,
+          99
+        ],
+        "sub_to_mid_db": 11.9,
+        "spectral_centroid_hz": 2777.4
+      },
+      "recommended_craft_params": {
+        "craft": "pivot_tones: 1 / shift_semitones: +2"
+      }
+    },
+    {
+      "id": "MU-PRO-192",
+      "domain": "rhythm_groove_bass",
+      "name": "16分ゴーストスネア（-14dB）微細グルーヴ推進",
+      "core_principle": "主スネアの裏へ極小ベロシティのゴーストノートを挟み、BPMを上げずに疾走感を生む。",
+      "parameters": {
+        "source_vid": "Mkbo5HbFCSs",
+        "craft": "ghost_vel_ratio: 0.28 / swing_pct: 54"
+      },
+      "paired_ap": "AP-112",
+      "measured_from_video": {
+        "source_video_id": "Mkbo5HbFCSs",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 90.1,
+        "integrated_lufs": -19.7,
+        "lra_lu": 4.4,
+        "true_peak_dbtp": -10.9,
+        "crest_factor_db": 9.68,
+        "measured_bpm": 129.2,
+        "measured_dynamic_range_db": 8.33,
+        "measured_breather_pct": 6.0,
+        "audio_energy_10bin": [
+          59,
+          66,
+          66,
+          76,
+          80,
+          100,
+          99,
+          99,
+          91,
+          76
+        ],
+        "sub_to_mid_db": 19.3,
+        "spectral_centroid_hz": 2059.2
+      },
+      "recommended_craft_params": {
+        "craft": "ghost_vel_ratio: 0.28 / swing_pct: 54"
+      }
+    },
+    {
+      "id": "MU-PRO-193",
+      "domain": "rhythm_groove_bass",
+      "name": "キックとサブベースの20–90Hz位相・ダッキング分離",
+      "core_principle": "キック打点から45msだけサブベースをダッキングし、低域の濁りとヘッドルーム潰れを防ぐ。",
+      "parameters": {
+        "source_vid": "aHVogxvuwXQ",
+        "craft": "sidechain_release_ms: 45 / sub_hp_hz: 30"
+      },
+      "paired_ap": "AP-113",
+      "measured_from_video": {
+        "source_video_id": "aHVogxvuwXQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 264.34,
+        "integrated_lufs": -4.9,
+        "lra_lu": 7.0,
+        "true_peak_dbtp": 2.3,
+        "crest_factor_db": 9.32,
+        "measured_bpm": 92.3,
+        "measured_dynamic_range_db": 5.78,
+        "measured_breather_pct": 5.7,
+        "audio_energy_10bin": [
+          37,
+          86,
+          79,
+          100,
+          98,
+          86,
+          98,
+          99,
+          95,
+          61
+        ],
+        "sub_to_mid_db": 12.9,
+        "spectral_centroid_hz": 3061.9
+      },
+      "recommended_craft_params": {
+        "craft": "sidechain_release_ms: 45 / sub_hp_hz: 30"
+      }
+    },
+    {
+      "id": "MU-PRO-194",
+      "domain": "rhythm_groove_bass",
+      "name": "映像カット境界シンクロ・シンコペーション先打ち",
+      "core_principle": "重要カットの16分音符1個前へフィルやベース先打ちを置き、映像転換のキレを倍増させる。",
+      "parameters": {
+        "source_vid": "l3Mufe5jY60",
+        "craft": "anticipation_grid: 1/16"
+      },
+      "paired_ap": "AP-114",
+      "measured_from_video": {
+        "source_video_id": "l3Mufe5jY60",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 316.7,
+        "integrated_lufs": -9.1,
+        "lra_lu": 5.9,
+        "true_peak_dbtp": 1.3,
+        "crest_factor_db": 12.47,
+        "measured_bpm": 136.0,
+        "measured_dynamic_range_db": 8.12,
+        "measured_breather_pct": 13.4,
+        "audio_energy_10bin": [
+          45,
+          62,
+          62,
+          89,
+          78,
+          82,
+          100,
+          79,
+          80,
+          18
+        ],
+        "sub_to_mid_db": 12.4,
+        "spectral_centroid_hz": 2435.8
+      },
+      "recommended_craft_params": {
+        "craft": "anticipation_grid: 1/16"
+      }
+    },
+    {
+      "id": "MU-PRO-195",
+      "domain": "sound_design_synth",
+      "name": "生録フォーリー微細レイヤー（-18dB）有機質感付与",
+      "core_principle": "デジタルシンセのアタックへ紙・金属・息遣いの実録音ノイズを薄く重ね、AI合成臭を消す。",
+      "parameters": {
+        "source_vid": "qi2jcC2XIcY",
+        "craft": "foley_layer_db: -18 / attack_ms: 4"
+      },
+      "paired_ap": "AP-115",
+      "measured_from_video": {
+        "source_video_id": "qi2jcC2XIcY",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 256.26,
+        "integrated_lufs": -6.9,
+        "lra_lu": 5.3,
+        "true_peak_dbtp": 1.6,
+        "crest_factor_db": 10.74,
+        "measured_bpm": 136.0,
+        "measured_dynamic_range_db": 5.5,
+        "measured_breather_pct": 9.8,
+        "audio_energy_10bin": [
+          23,
+          60,
+          86,
+          97,
+          100,
+          87,
+          98,
+          91,
+          88,
+          62
+        ],
+        "sub_to_mid_db": 8.9,
+        "spectral_centroid_hz": 2378.4
+      },
+      "recommended_craft_params": {
+        "craft": "foley_layer_db: -18 / attack_ms: 4"
+      }
+    },
+    {
+      "id": "MU-PRO-196",
+      "domain": "sound_design_synth",
+      "name": "3層オシレータ＋ローパス時間開閉プラック",
+      "core_principle": "サブ・ボディ・エアの3層を役割分担させ、フィルターエンベロープ減衰120msで輪郭を立てる。",
+      "parameters": {
+        "source_vid": "N4Jv5H3_yAo",
+        "craft": "lpf_decay_ms: 120 / layers: 3"
+      },
+      "paired_ap": "AP-106",
+      "measured_from_video": {
+        "source_video_id": "N4Jv5H3_yAo",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 111.44,
+        "integrated_lufs": -21.5,
+        "lra_lu": 2.6,
+        "true_peak_dbtp": -6.0,
+        "crest_factor_db": 17.12,
+        "measured_bpm": 117.5,
+        "measured_dynamic_range_db": 8.54,
+        "measured_breather_pct": 22.4,
+        "audio_energy_10bin": [
+          96,
+          88,
+          92,
+          90,
+          79,
+          78,
+          83,
+          74,
+          100,
+          64
+        ],
+        "sub_to_mid_db": 15.3,
+        "spectral_centroid_hz": 2153.5
+      },
+      "recommended_craft_params": {
+        "craft": "lpf_decay_ms: 120 / layers: 3"
+      }
+    },
+    {
+      "id": "MU-PRO-197",
+      "domain": "sound_design_synth",
+      "name": "ステレオ幅モノラル低域（<120Hz）＋広域サイド分離",
+      "core_principle": "120Hz以下を完全モノラルへ畳み、2kHz以上のパッド・残響だけ左右へ広げて定位を締める。",
+      "parameters": {
+        "source_vid": "KZglCBOS3wo",
+        "craft": "mono_below_hz: 120 / high_width_pct: 125"
+      },
+      "paired_ap": "AP-109",
+      "measured_from_video": {
+        "source_video_id": "KZglCBOS3wo",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 192.24,
+        "integrated_lufs": -13.6,
+        "lra_lu": 8.5,
+        "true_peak_dbtp": 1.4,
+        "crest_factor_db": 14.72,
+        "measured_bpm": 143.6,
+        "measured_dynamic_range_db": 12.97,
+        "measured_breather_pct": 30.3,
+        "audio_energy_10bin": [
+          25,
+          54,
+          53,
+          97,
+          100,
+          44,
+          57,
+          83,
+          81,
+          29
+        ],
+        "sub_to_mid_db": 19.6,
+        "spectral_centroid_hz": 2087.6
+      },
+      "recommended_craft_params": {
+        "craft": "mono_below_hz: 120 / high_width_pct: 125"
+      }
+    },
+    {
+      "id": "MU-PRO-198",
+      "domain": "mix_master_space",
+      "name": "中域250–600Hzマッド帯域2.5dB動的カット",
+      "core_principle": "伴奏の250–600Hzの濁りをダイナミックEQで抑え、セリフやリードの抜けを物理確保する。",
+      "parameters": {
+        "source_vid": "2I25AFSBm2g",
+        "craft": "mud_cut_hz: 320 / cut_db: -2.5"
+      },
+      "paired_ap": "AP-113",
+      "measured_from_video": {
+        "source_video_id": "2I25AFSBm2g",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 315.42,
+        "integrated_lufs": -11.2,
+        "lra_lu": 6.5,
+        "true_peak_dbtp": -1.7,
+        "crest_factor_db": 12.29,
+        "measured_bpm": 136.0,
+        "measured_dynamic_range_db": 7.5,
+        "measured_breather_pct": 8.2,
+        "audio_energy_10bin": [
+          38,
+          63,
+          81,
+          77,
+          70,
+          100,
+          87,
+          99,
+          94,
+          51
+        ],
+        "sub_to_mid_db": 5.3,
+        "spectral_centroid_hz": 2660.0
+      },
+      "recommended_craft_params": {
+        "craft": "mud_cut_hz: 320 / cut_db: -2.5"
+      }
+    },
+    {
+      "id": "MU-PRO-199",
+      "domain": "mix_master_space",
+      "name": "Crest Factor >= 8.5dB & True Peak <= -1.0dBTP 安全マスタリング",
+      "core_principle": "過度なリミッター潰しを禁止し、ピーク余白とダイナミックレンジを保ったまま音量感を作る。",
+      "parameters": {
+        "source_vid": "W3e7HKPLKgQ",
+        "craft": "target_crest_db: >=8.5 / tp_ceiling: -1.0dBTP"
+      },
+      "paired_ap": "AP-108",
+      "measured_from_video": {
+        "source_video_id": "W3e7HKPLKgQ",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 206.98,
+        "integrated_lufs": -8.6,
+        "lra_lu": 2.9,
+        "true_peak_dbtp": 2.6,
+        "crest_factor_db": 9.15,
+        "measured_bpm": 161.5,
+        "measured_dynamic_range_db": 8.01,
+        "measured_breather_pct": 11.8,
+        "audio_energy_10bin": [
+          60,
+          99,
+          98,
+          75,
+          93,
+          99,
+          100,
+          71,
+          85,
+          26
+        ],
+        "sub_to_mid_db": 21.9,
+        "spectral_centroid_hz": 2517.6
+      },
+      "recommended_craft_params": {
+        "craft": "target_crest_db: >=8.5 / tp_ceiling: -1.0dBTP"
+      }
+    },
+    {
+      "id": "MU-PRO-200",
+      "domain": "mix_master_space",
+      "name": "ナレーション帯域1.5–3.5kHzサイドチェイン微細ダッキング",
+      "core_principle": "声が入った瞬間だけBGMの中高域を-2.5〜-3.5dB自動で譲り、音量を下げすぎずに明瞭度を保つ。",
+      "parameters": {
+        "source_vid": "staQ0DR6oaY",
+        "craft": "duck_band_hz: 1500-3500 / duck_db: -3.0"
+      },
+      "paired_ap": "AP-115",
+      "measured_from_video": {
+        "source_video_id": "staQ0DR6oaY",
+        "measurement_status": "measured_real_youtube_audio",
+        "audio_format": "webm",
+        "duration_sec": 250.02,
+        "integrated_lufs": -9.7,
+        "lra_lu": 4.9,
+        "true_peak_dbtp": 1.6,
+        "crest_factor_db": 13.94,
+        "measured_bpm": 143.6,
+        "measured_dynamic_range_db": 6.04,
+        "measured_breather_pct": 9.3,
+        "audio_energy_10bin": [
+          67,
+          76,
+          84,
+          60,
+          80,
+          85,
+          74,
+          92,
+          100,
+          40
+        ],
+        "sub_to_mid_db": 15.6,
+        "spectral_centroid_hz": 3099.5
+      },
+      "recommended_craft_params": {
+        "craft": "duck_band_hz: 1500-3500 / duck_db: -3.0"
+      }
+    },
+    {
       "id": "MU-PRO-201",
       "name": "声の応酬を足音に引き継ぐ",
       "core_principle": "語りの交替を先に聞かせ、歌から器楽に移るときに硬い足音へ主役を渡す。",
@@ -5261,6 +5891,86 @@
       "title": "金属と水の立ち上がりが融合する",
       "symptom": "金属と水の立ち上がりが融合する。",
       "fix": "冒頭を十数ミリ秒離して聴き比べる。"
+    },
+    {
+      "id": "AP-106",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "抜きゼロの平坦ループ突入",
+      "symptom": "サビ直前に空間を作らず同じ音圧のまま突入しカタルシスが出ない。",
+      "fix": "直前1〜2拍の全楽器ミュートと吸い込みスイープを入れる。"
+    },
+    {
+      "id": "AP-107",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "全編全員会議フル鳴りアレンジ",
+      "symptom": "Aメロからサビまで全パートが鳴り続け展開差が消える。",
+      "fix": "セクションごとに帯域を3段階で積層する。"
+    },
+    {
+      "id": "AP-108",
+      "category": "pipeline_ng",
+      "severity": "P1",
+      "title": "終端ギロチン切断（ブツ切り終了）",
+      "symptom": "リバーブ尾を残さず波形を強制カットして不自然に終わる。",
+      "fix": "末尾1.8〜2.4秒の自然減衰テールを確保する。"
+    },
+    {
+      "id": "AP-109",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "リード詰め込み過密（稼働率75%超）",
+      "symptom": "休符のないメロディ連打で聴き疲れと素人感が出る。",
+      "fix": "発音稼働率を40%以下へ絞りホケット応答を作る。"
+    },
+    {
+      "id": "AP-110",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "ベース根音と上声ボイシングの無秩序衝突",
+      "symptom": "低音域で密集和音がぶつかり濁る。",
+      "fix": "低域を単音ペダルまたはオクターブへ整理する。"
+    },
+    {
+      "id": "AP-111",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "準備なし強引転調の違和感断絶",
+      "symptom": "共通音や導音なしで唐突にキーが飛び曲の一体感が壊れる。",
+      "fix": "転調直前に共通ピボット音1音を配置する。"
+    },
+    {
+      "id": "AP-112",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "全打点同一ベロシティの機械打ち込み",
+      "symptom": "ドラム強弱が均一でノリと人間味が死ぬ。",
+      "fix": "ゴーストノート(-14dB)と微細スウィングを入れる。"
+    },
+    {
+      "id": "AP-113",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "キック×サブベース低域飽和潰れ",
+      "symptom": "20–90Hzでキックとベースが同時衝突し全体が歪む。",
+      "fix": "45msダッキングと30Hzハイパスで分離する。"
+    },
+    {
+      "id": "AP-114",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "映像カット境界と無関係なリズム進行",
+      "symptom": "映像の転換点と音楽の拍・フィルが噛み合わずバラバラに見える。",
+      "fix": "16分音符先打ちでカット境界へ同期させる。"
+    },
+    {
+      "id": "AP-115",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "純合成プラ質感の単調シンセ音色",
+      "symptom": "Init波形に近い単層シンセだけで鳴らし安っぽくなる。",
+      "fix": "3層構造＋生録フォーリー(-18dB)を重ねる。"
     }
   ]
 }
