@@ -10103,6 +10103,462 @@
         "shutter_phase_deg": -90,
         "source_provenance_group": "Coloso"
       }
+    },
+    {
+      "no": 182,
+      "id": "tech.purepure_2bone_ik_followthrough",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "キャラ演技＆リグ",
+      "name_ja": "2ボーン余弦定理IK/FK解析関節＆親連鎖遅延フォロースルー（PurePure 245層実測式）",
+      "aliases": [
+        "キャラ演技＆リグ",
+        "とら・PurePure",
+        "2ボーン余弦定理IK/FK解析関節＆"
+      ],
+      "feel_tags": [
+        "pon",
+        "fuwa"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "ターゲットヌル移動だけで肘・膝関節が自然な円弧で屈伸し、末端パーツが0.06s遅れてしなやかに収束すること。",
+      "caution": "clamp(-1,1) 無しで Math.acos() を呼ぶとターゲットが腕長を超えた瞬間に NaN エラーでレイヤーが消失する（MAP-057）。",
+      "terms": [
+        "purepure 2bone ik followthrough",
+        "2ボーン余弦定理IK/FK解析関節＆親連鎖遅延フォロースルー（PurePure 245層実測式）",
+        "とら・PurePure",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.purepure_2bone_ik_followthrough",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.ik_rig.purepure_law_of_cosines_2bone",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "とら・PurePure"
+      }
+    },
+    {
+      "no": 183,
+      "id": "tech.tora_venetian_ball_proc_matrix",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "図形＆計器UI",
+      "name_ja": "Venetian Blinds×CC Ball Action 軽量プロシージャル幾何学背景マトリクス（とら1,020層実測式）",
+      "aliases": [
+        "図形＆計器UI",
+        "とら・PurePure",
+        "Venetian Blinds×CC"
+      ],
+      "feel_tags": [
+        "shaki",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "ベクター斜線グリッドが対向角度（±35°）でシャープに開閉し、4K拡大でもボケやレンダリング詰まりが起きないこと。",
+      "caution": "斜線やドット背景のために数百枚の個別シェイプレイヤーを複製するとコンポ評価が極端に重くなる（MAP-058）。",
+      "terms": [
+        "tora venetian ball proc matrix",
+        "Venetian Blinds×CC Ball Action 軽量プロシージャル幾何学背景マトリクス（とら1,020層実測式）",
+        "とら・PurePure",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.tora_venetian_ball_proc_matrix",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.proc_bg.tora_venetian_stripes_matrix",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "とら・PurePure"
+      }
+    },
+    {
+      "no": 184,
+      "id": "tech.aepresent_mirror_hold_kaleidoscope",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "トランジション＆空間転換",
+      "name_ja": "ADBE Mirror直交万華鏡シンメトリ×Holdキーフレーム瞬間幾何学カット（特典AEP 355層実測式）",
+      "aliases": [
+        "トランジション＆空間転換",
+        "とら・PurePure",
+        "ADBE Mirror直交万華鏡シン"
+      ],
+      "feel_tags": [
+        "pita",
+        "shaki"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "中間のダレた移動が一切無く、拍頭ごとに左右上下完全対称の幾何学紋様がパチパチと小気味よく切り替わること。",
+      "caution": "4象限すべてを別レイヤー手作業で並べると1pxのズレで中心軸に隙間や二重線が発生する（MAP-058）。",
+      "terms": [
+        "aepresent mirror hold kaleidoscope",
+        "ADBE Mirror直交万華鏡シンメトリ×Holdキーフレーム瞬間幾何学カット（特典AEP 355層実測式）",
+        "とら・PurePure",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.aepresent_mirror_hold_kaleidoscope",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.kaleido_step.aepresent_mirror_hold_cut",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "とら・PurePure"
+      }
+    },
+    {
+      "no": 185,
+      "id": "tech.newspicks_sourcerect_cascading_plate",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "タイポグラフィ＆歌詞出現",
+      "name_ja": "sourceRectAtTime自動伸縮スクリム座布団＆index-1カスケード多層枠（報道エディトリアル実測式）",
+      "aliases": [
+        "タイポグラフィ＆歌詞出現",
+        "商業実戦・報道UI",
+        "sourceRectAtTime自動"
+      ],
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "短文から長文へ切り替わっても上下左右パディングが1pxも狂わず、座布団が文字領域を正確に包み込むこと。",
+      "caution": "テロップ座布団を固定幅マスクや手動スケールで作ると、文字修正のたびに端欠けや不均等余白が発生する（MAP-059）。",
+      "terms": [
+        "newspicks sourcerect cascading plate",
+        "sourceRectAtTime自動伸縮スクリム座布団＆index-1カスケード多層枠（報道エディトリアル実測式）",
+        "商業実戦・報道UI",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.newspicks_sourcerect_cascading_plate",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.editorial_plate.newspicks_sourcerect_autosize",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "商業実戦・報道UI"
+      }
+    },
+    {
+      "no": 186,
+      "id": "tech.text_shuffle_smooth0_range_decoder",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "タイポグラフィ＆歌詞出現",
+      "name_ja": "Smoothness=0・Character Offset高速ランダム文字デコード出現（TextShuffleMotion実測式）",
+      "aliases": [
+        "タイポグラフィ＆歌詞出現",
+        "商業実戦・報道UI",
+        "Smoothness=0・Chara"
+      ],
+      "feel_tags": [
+        "zaza",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "半端な中間ブレンド無しで1文字ずつキレよくランダム文字から本テキストへ確定し、最終フレームでピタリと静止すること。",
+      "caution": "Smoothness=100%（初期値）のまま Character Offset を使うと隣接文字が中途半端に揺れ続けて読字性が崩れる（MAP-060）。",
+      "terms": [
+        "text shuffle smooth0 range decoder",
+        "Smoothness=0・Character Offset高速ランダム文字デコード出現（TextShuffleMotion実測式）",
+        "商業実戦・報道UI",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.text_shuffle_smooth0_range_decoder",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.text_decoder.shuffle_smooth0_range_in",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "商業実戦・報道UI"
+      }
+    },
+    {
+      "no": 187,
+      "id": "tech.baramoji_euler_3d_glyph_decompose",
+      "domain": "3d_spatial",
+      "definition_rev": 1,
+      "group": "タイポグラフィ＆歌詞出現",
+      "name_ja": "3×3オイラー回転行列・文字個別重心アンカー再投影3Dスタッガー（Baramoji実測式）",
+      "aliases": [
+        "タイポグラフィ＆歌詞出現",
+        "商業実戦・報道UI",
+        "3×3オイラー回転行列・文字個別重心"
+      ],
+      "feel_tags": [
+        "pata",
+        "pita"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "各文字が自分の中心軸で綺麗に3Dスピンしながら、着地後は分解前の元テキストと1pxのズレもなく整列すること。",
+      "caution": "アンカーを文字重心へ移さず3D Y軸回転させると、文字が大きな円弧を描いて画面外へ吹き飛びカーニングも崩れる（MAP-060）。",
+      "terms": [
+        "baramoji euler 3d glyph decompose",
+        "3×3オイラー回転行列・文字個別重心アンカー再投影3Dスタッガー（Baramoji実測式）",
+        "商業実戦・報道UI",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.baramoji_euler_3d_glyph_decompose",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.glyph_3d.baramoji_euler_3d_glyph_stagger",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "商業実戦・報道UI"
+      }
+    },
+    {
+      "no": 188,
+      "id": "tech.trimpack_bezier_tangent_taper_ribbon",
+      "domain": "2d_motion",
+      "definition_rev": 1,
+      "group": "手描き・アニメ質感",
+      "name_ja": "ベジェ接線先端テーパー減衰＆Start/End時間差掃引リボン軌道（trim-pack / MAX実測式）",
+      "aliases": [
+        "手描き・アニメ質感",
+        "商業実戦・報道UI",
+        "ベジェ接線先端テーパー減衰＆Star"
+      ],
+      "feel_tags": [
+        "byun",
+        "suu"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "線が伸びながら尻尾が追いかけ、中間で最大長に達したあと先端へ向かってスッと吸い込まれるように消えること。",
+      "caution": "Trim Start と Trim End を同じタイミングで線形移動させると、一定の短い棒が等速移動するだけの単調な見た目になる（MAP-061）。",
+      "terms": [
+        "trimpack bezier tangent taper ribbon",
+        "ベジェ接線先端テーパー減衰＆Start/End時間差掃引リボン軌道（trim-pack / MAX実測式）",
+        "商業実戦・報道UI",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.trimpack_bezier_tangent_taper_ribbon",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.taper_stroke.trimpack_tangent_decay_ribbon",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "商業実戦・報道UI"
+      }
+    },
+    {
+      "no": 189,
+      "id": "tech.subtractive_look_4frame_impact_adj",
+      "domain": "micro_fx",
+      "definition_rev": 1,
+      "group": "光学・フィルム仕上げ",
+      "name_ja": "4フレーム限定インパクト調整層＆引き算光学ビネット統合仕上げ（実戦アセットキット式）",
+      "aliases": [
+        "光学・フィルム仕上げ",
+        "商業実戦・報道UI",
+        "4フレーム限定インパクト調整層＆引き"
+      ],
+      "feel_tags": [
+        "shaki",
+        "zuun"
+      ],
+      "tray_roles": [
+        "IN"
+      ],
+      "first_ten": false,
+      "software": [
+        "After Effects"
+      ],
+      "primitives": [
+        "prim.position",
+        "prim.scale",
+        "prim.rotation"
+      ],
+      "speed_curve": [
+        0.08,
+        0.94,
+        0.14,
+        1.0
+      ],
+      "lab_defaults": {
+        "duration_f": 28,
+        "intensity": 92,
+        "fov_deg": 35
+      },
+      "look_for": "打点の4フレーム（0.13秒）だけ鋭い光学アクセントが走り、通常時は穏やかな周辺減光で中央被写体へ視線が集まること。",
+      "caution": "1レイヤーに常時10〜55個ものエフェクト（過剰グロー・常時色収差・強ドロップシャドウ）を重ねると画面が濁りレンダリングも破綻する（MAP-062）。",
+      "terms": [
+        "subtractive look 4frame impact adj",
+        "4フレーム限定インパクト調整層＆引き算光学ビネット統合仕上げ（実戦アセットキット式）",
+        "商業実戦・報道UI",
+        "corpus_dissection"
+      ],
+      "cbr_executable_spec": {
+        "recipe_id": "tech.subtractive_look_4frame_impact_adj",
+        "compiler_domain": "motion",
+        "verified_ae_preset_id": "preset.look_finish.subtractive_vignette_4f_accent",
+        "subtractive_max_effects_per_layer": 2,
+        "shutter_angle_deg": 180,
+        "shutter_phase_deg": -90,
+        "source_provenance_group": "商業実戦・報道UI"
+      }
     }
   ]
 }

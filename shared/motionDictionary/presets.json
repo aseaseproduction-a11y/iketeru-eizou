@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "generated_from": "presets-66-verified-cbr-parallel-factory",
+  "generated_from": "presets-74-verified-cbr-parallel-factory",
   "presets": [
     {
       "preset_id": "preset.overshoot_pop_in.standard_127",
@@ -4200,6 +4200,456 @@
       "feel_tags": [
         "pon",
         "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.ik_rig.purepure_law_of_cosines_2bone",
+      "preset_rev": 1,
+      "technique_id": "tech.purepure_2bone_ik_followthrough",
+      "name_ja": "PurePure式 2ボーン余弦定理IK関節＆親連鎖遅延フォロースルー（36f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 36f。2ボーン余弦定理IK関節屈伸（変位 168px）＋親連鎖遅延フォロースルー収束（MAD=0.686）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_67_PurePure2BoneIkFollowthrough_36f_v1.mp4",
+      "reproduced_sheet": "sheet_67_purepure_2bone_ik_followthrough.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1200,
+      "render_fps": 30,
+      "duration_frames": 36,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_67_PurePure2BoneIkFollowthrough_36f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_67_PurePure2BoneIkFollowthrough_36f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "upper_len_px": 180,
+        "lower_len_px": 170,
+        "follow_delay_sec": 0.08,
+        "max_effects": 2
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "ik_arc_disp_px": 168.1,
+        "followthrough_return_px": 111.9,
+        "settle_mad": 0.6863
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pon",
+        "fuwa"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.proc_bg.tora_venetian_stripes_matrix",
+      "preset_rev": 1,
+      "technique_id": "tech.tora_venetian_ball_proc_matrix",
+      "name_ja": "とら（Tora）式 Venetian Blinds斜線マトリクス軽量プロシージャル背景（30f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 30f。Venetian Blinds斜線マトリクス展開（コントラスト std 25.9→56.0・被覆率 48.2%）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_68_ToraVenetianStripesMatrix_30f_v1.mp4",
+      "reproduced_sheet": "sheet_68_tora_venetian_stripes_matrix.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 1000,
+      "render_fps": 30,
+      "duration_frames": 30,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_68_ToraVenetianStripesMatrix_30f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_68_ToraVenetianStripesMatrix_30f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "direction_deg": 35,
+        "strip_width_px": 46,
+        "max_effects_per_layer": 2
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "luma_std_f4": 25.93,
+        "stripe_std_f18": 55.99,
+        "settled_cov_f26": 0.482
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.kaleido_step.aepresent_mirror_hold_cut",
+      "preset_rev": 1,
+      "technique_id": "tech.aepresent_mirror_hold_kaleidoscope",
+      "name_ja": "特典AEP式 ADBE Mirror万華鏡対称展開×Holdステップ幾何学切替（24f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。ADBE Mirror万華鏡対称（左右誤差 0.96）× Holdステップ切替（保持 19f / 瞬間転換 3回）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_69_AePresentMirrorHoldKaleido_24f_v1.mp4",
+      "reproduced_sheet": "sheet_69_aepresent_mirror_hold_kaleido.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_69_AePresentMirrorHoldKaleido_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_69_AePresentMirrorHoldKaleido_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "hold_frames": [
+          4,
+          10,
+          16,
+          22
+        ],
+        "mirror_axes": [
+          0,
+          90
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "mirror_symmetry_mad": 0.961,
+        "hold_frames": 19,
+        "step_jumps": 3
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pita",
+        "shaki"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.editorial_plate.newspicks_sourcerect_autosize",
+      "preset_rev": 1,
+      "technique_id": "tech.newspicks_sourcerect_cascading_plate",
+      "name_ja": "報道エディトリアル式 sourceRectAtTime自動追従座布団＆アクセントバー（28f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 28f。sourceRectAtTime文字量連動で座布団幅 312px→936px（3.00x）自動追従を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_70_NewspicksSourceRectPlate_28f_v1.mp4",
+      "reproduced_sheet": "sheet_70_newspicks_sourcerect_plate.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 933,
+      "render_fps": 30,
+      "duration_frames": 28,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_70_NewspicksSourceRectPlate_28f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_70_NewspicksSourceRectPlate_28f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "phase1_frame": 6,
+        "phase2_expand_frame": 18,
+        "padding_px": [
+          36,
+          22
+        ]
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "short_text_plate_w_px": 312.0,
+        "expanded_text_plate_w_px": 936.0,
+        "settle_mad": 0.6951
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.text_decoder.shuffle_smooth0_range_in",
+      "preset_rev": 1,
+      "technique_id": "tech.text_shuffle_smooth0_range_decoder",
+      "name_ja": "TextShuffleMotion式 Smoothness=0・Character Offset高速文字デコード（28f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 28f。Smoothness=0文字オフセット高速デコード（更新 20f）→ f30ピタ止め確定（MAD=0.684）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_71_TextShuffleSmooth0Decoder_28f_v1.mp4",
+      "reproduced_sheet": "sheet_71_text_shuffle_smooth0_decoder.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 933,
+      "render_fps": 30,
+      "duration_frames": 28,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_71_TextShuffleSmooth0Decoder_28f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_71_TextShuffleSmooth0Decoder_28f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "character_offset": 24,
+        "smoothness": 0,
+        "settle_frame": 28
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "decode_active_frames": 20,
+        "settled_glyph_px": 1267,
+        "settle_mad": 0.6842
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "zaza",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.glyph_3d.baramoji_euler_matrix_stagger",
+      "preset_rev": 1,
+      "technique_id": "tech.baramoji_euler_3d_glyph_decompose",
+      "name_ja": "Baramoji式 3x3回転行列・文字重心アンカー分離3Dスタッガー着地（28f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 28f。文字重心アンカー独立3D回転スタッガー（f9左 822px / 右 0px → f26全文字整列 1600px）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_72_BaramojiEuler3DGlyphStagger_28f_v1.mp4",
+      "reproduced_sheet": "sheet_72_baramoji_euler_3d_glyph_stagger.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 933,
+      "render_fps": 30,
+      "duration_frames": 28,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_72_BaramojiEuler3DGlyphStagger_28f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_72_BaramojiEuler3DGlyphStagger_28f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "glyph_count": 5,
+        "char_stagger_frames": 2,
+        "settle_frame": 28
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "left_f9_px": 822,
+        "right_f9_px": 0,
+        "right_f26_px": 1600,
+        "settle_mad": 0.6527
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "pata",
+        "pita"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.taper_stroke.trimpack_tangent_decay_ribbon",
+      "preset_rev": 1,
+      "technique_id": "tech.trimpack_bezier_tangent_taper_ribbon",
+      "name_ja": "trim-pack式 パス先端減衰テーパー＆分段リニア掃引ストローク（28f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 28f。先端テーパー掃引ストローク（f5=0px → ピークf16=971px → 抜去f32=0px）の流線通過を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_73_TrimpackTangentTaperRibbon_28f_v1.mp4",
+      "reproduced_sheet": "sheet_73_trimpack_tangent_taper_ribbon.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 933,
+      "render_fps": 30,
+      "duration_frames": 28,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_73_TrimpackTangentTaperRibbon_28f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_73_TrimpackTangentTaperRibbon_28f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "start_frame": 5,
+        "peak_sweep_frame": 16,
+        "vanish_frame": 29
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "fg_px_f5": 0,
+        "fg_px_peak_f16": 971,
+        "fg_px_tail_f32": 0
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "byun",
+        "suu"
+      ],
+      "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
+      "verification_axes": {
+        "preset_verified": true,
+        "custom_export_verified": true,
+        "asset_swap_verified": true,
+        "editability_verified": true,
+        "production_verified": true
+      }
+    },
+    {
+      "preset_id": "preset.look_finish.subtractive_vignette_4f_accent",
+      "preset_rev": 1,
+      "technique_id": "tech.subtractive_look_4frame_impact_adj",
+      "name_ja": "実戦キット式 4フレーム瞬間調整アクセント＆引き算光学ビネット統合（24f）",
+      "source_occurrence_id": null,
+      "source_review_id": "cbr_parallel_factory_20261225",
+      "status": "Verified",
+      "verified_at": "2026-12-25",
+      "verification_summary": "30fps / 24f。4フレーム限定インパクト調整層（輝度 73.1→105.7→73.1）＆光学ビネット周辺減光（中央 152.3 ＞ 四隅 45.6）を実測承認。",
+      "reproduced_aep": "preset_factory_batch_v2.aep",
+      "reproduced_mp4": "/motion-presets/Preset_74_SubtractiveLook4FrameAccent_24f_v1.mp4",
+      "reproduced_sheet": "sheet_74_subtractive_look_4frame_accent.png",
+      "reference_fps": 30,
+      "reference_duration_ms": 800,
+      "render_fps": 30,
+      "duration_frames": 24,
+      "comp_start_frame": 4,
+      "ae_comp_name": "Preset_74_SubtractiveLook4FrameAccent_24f_v1",
+      "implementations": [
+        {
+          "target": "after_effects_jsx",
+          "status": "Verified",
+          "verified_at": "2026-12-25",
+          "script_path": "cbr/preset_factory.py",
+          "reproduced_mp4": "/motion-presets/Preset_74_SubtractiveLook4FrameAccent_24f_v1.mp4",
+          "requires_plugins": []
+        }
+      ],
+      "timing_landmarks": {
+        "accent_start_frame": 10,
+        "accent_duration_frames": 4,
+        "vignette_ev": -0.35
+      },
+      "verification_metrics": {
+        "decoded_frames": 60,
+        "luma_f8_f11_f16": [
+          73.1,
+          105.7,
+          73.1
+        ],
+        "center_vs_corner_vignette": [
+          152.3,
+          45.6
+        ]
+      },
+      "source_provenance": null,
+      "feel_tags": [
+        "shaki",
+        "zuun"
       ],
       "notes": "Verified via CBR Parallel Preset Factory (AE 2027 16bpc + 14-worker 1f pixel audit).",
       "verification_axes": {

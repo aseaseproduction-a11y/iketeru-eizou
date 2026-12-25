@@ -285,5 +285,61 @@
     "look_for": "連続グラデには出せない4段階離散ステップの計器バー反応と、時間軸スリットスキャン特有の有機的歪みが両立すること。",
     "caution": "SF/HUDバーグラフを滑らかなサイン波0〜100%連続伸縮だけで動かすとイコライザー玩具のようなAI臭が出る（MAP-056）。",
     "extra_evidence": "Verified via Coloso AEP Deep Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.purepure_2bone_ik_followthrough",
+    "definition_rev": 1,
+    "look_for": "ターゲットヌル移動だけで肘・膝関節が自然な円弧で屈伸し、末端パーツが0.06s遅れてしなやかに収束すること。",
+    "caution": "clamp(-1,1) 無しで Math.acos() を呼ぶとターゲットが腕長を超えた瞬間に NaN エラーでレイヤーが消失する（MAP-057）。",
+    "extra_evidence": "Verified via とら・PurePure Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.tora_venetian_ball_proc_matrix",
+    "definition_rev": 1,
+    "look_for": "ベクター斜線グリッドが対向角度（±35°）でシャープに開閉し、4K拡大でもボケやレンダリング詰まりが起きないこと。",
+    "caution": "斜線やドット背景のために数百枚の個別シェイプレイヤーを複製するとコンポ評価が極端に重くなる（MAP-058）。",
+    "extra_evidence": "Verified via とら・PurePure Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.aepresent_mirror_hold_kaleidoscope",
+    "definition_rev": 1,
+    "look_for": "中間のダレた移動が一切無く、拍頭ごとに左右上下完全対称の幾何学紋様がパチパチと小気味よく切り替わること。",
+    "caution": "4象限すべてを別レイヤー手作業で並べると1pxのズレで中心軸に隙間や二重線が発生する（MAP-058）。",
+    "extra_evidence": "Verified via とら・PurePure Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.newspicks_sourcerect_cascading_plate",
+    "definition_rev": 1,
+    "look_for": "短文から長文へ切り替わっても上下左右パディングが1pxも狂わず、座布団が文字領域を正確に包み込むこと。",
+    "caution": "テロップ座布団を固定幅マスクや手動スケールで作ると、文字修正のたびに端欠けや不均等余白が発生する（MAP-059）。",
+    "extra_evidence": "Verified via 商業実戦・報道UI Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.text_shuffle_smooth0_range_decoder",
+    "definition_rev": 1,
+    "look_for": "半端な中間ブレンド無しで1文字ずつキレよくランダム文字から本テキストへ確定し、最終フレームでピタリと静止すること。",
+    "caution": "Smoothness=100%（初期値）のまま Character Offset を使うと隣接文字が中途半端に揺れ続けて読字性が崩れる（MAP-060）。",
+    "extra_evidence": "Verified via 商業実戦・報道UI Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.baramoji_euler_3d_glyph_decompose",
+    "definition_rev": 1,
+    "look_for": "各文字が自分の中心軸で綺麗に3Dスピンしながら、着地後は分解前の元テキストと1pxのズレもなく整列すること。",
+    "caution": "アンカーを文字重心へ移さず3D Y軸回転させると、文字が大きな円弧を描いて画面外へ吹き飛びカーニングも崩れる（MAP-060）。",
+    "extra_evidence": "Verified via 商業実戦・報道UI Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.trimpack_bezier_tangent_taper_ribbon",
+    "definition_rev": 1,
+    "look_for": "線が伸びながら尻尾が追いかけ、中間で最大長に達したあと先端へ向かってスッと吸い込まれるように消えること。",
+    "caution": "Trim Start と Trim End を同じタイミングで線形移動させると、一定の短い棒が等速移動するだけの単調な見た目になる（MAP-061）。",
+    "extra_evidence": "Verified via 商業実戦・報道UI Corpus Dissection & AE 16bpc Preset Factory"
+  },
+  {
+    "technique_id": "tech.subtractive_look_4frame_impact_adj",
+    "definition_rev": 1,
+    "look_for": "打点の4フレーム（0.13秒）だけ鋭い光学アクセントが走り、通常時は穏やかな周辺減光で中央被写体へ視線が集まること。",
+    "caution": "1レイヤーに常時10〜55個ものエフェクト（過剰グロー・常時色収差・強ドロップシャドウ）を重ねると画面が濁りレンダリングも破綻する（MAP-062）。",
+    "extra_evidence": "Verified via 商業実戦・報道UI Corpus Dissection & AE 16bpc Preset Factory"
   }
 ]

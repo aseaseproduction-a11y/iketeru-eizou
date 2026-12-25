@@ -948,7 +948,81 @@
         "tech.coloso_clamped_pov_headturn_rig",
         "tech.coloso_slitscan_stepped4_hud"
       ]
+    },
+    {
+      "id": "MAP-057",
+      "category": "amateur",
+      "severity": "P0",
+      "title": "無クランプMath.acos()による2ボーンIK関節のNaN消失事故",
+      "threshold": "IKターゲット距離 b が上腕長+前腕長 (a+c) を1pxでも超えた際に clamp(-1,1) が無く Math.acos() が NaN を返す状態",
+      "symptom": "腕や脚を伸ばしきった瞬間にエクスプレッションエラーが発生し、キャラクターの手足レイヤーがフレームから消滅する。",
+      "pro_fix": "距離 b を clamp(length(D), minB, a+c-2) で制限したうえで Math.acos(clamp(val, -1, 1)) の二重クランプを必ず入れる（tech.purepure_2bone_ik_followthrough）。",
+      "related_techs": [
+        "tech.purepure_2bone_ik_followthrough"
+      ]
+    },
+    {
+      "id": "MAP-058",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "背景斜線・万華鏡パターンの数百シェイプ手動複製による重負荷＆中心軸ズレ",
+      "threshold": "斜線グリッドや4象限対称パターンを1本ずつシェイプレイヤー複製で並べ、中心対称軸に隙間やプレビュー遅延が起きる状態",
+      "symptom": "コンポが重くて再生できず、対称中心に1〜2pxの継ぎ目ノイズが出る（とら氏1,020層99.5% 2FX以内設計の対極）。",
+      "pro_fix": "斜線・ドット格子は単一ソリッド＋ADBE Venetian Blinds / CC Ball Action で生成し、対称展開は直交2段 ADBE Mirror を使う（tech.tora_venetian_ball_proc_matrix, tech.aepresent_mirror_hold_kaleidoscope）。",
+      "related_techs": [
+        "tech.tora_venetian_ball_proc_matrix",
+        "tech.aepresent_mirror_hold_kaleidoscope"
+      ]
+    },
+    {
+      "id": "MAP-059",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "固定幅テロップ座布団の手動スケール伸縮による角丸歪み＆文字端はみ出し",
+      "threshold": "テキスト変更のたびに背景シェイプの transform.scale[0] を手動で横引き伸ばしして角丸半径が潰れたり文字が座布団からはみ出す状態",
+      "symptom": "角丸や縁取りの縦横比が歪んで安っぽいテロップになり、修正作業で全カット座布団の手直しが発生する。",
+      "pro_fix": "シェイプ長方形サイズへ sourceRectAtTime(time,false) + [padX, padY] を結び、複数枠は layer(index-1).text.sourceText で連動させる（tech.newspicks_sourcerect_cascading_plate）。",
+      "related_techs": [
+        "tech.newspicks_sourcerect_cascading_plate"
+      ]
+    },
+    {
+      "id": "MAP-060",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "Text Smoothness=100%放置のぼやけた文字シャッフル＆原点アンカー放置の3D文字吹き飛び",
+      "threshold": "Character Offset デコードで Smoothness=100% のままにし、3D分解文字のアンカーをコンポ左上に残して回転させる状態",
+      "symptom": "文字確定境界が曖昧に揺れ続け、3D文字スピン時に文字がその場で回らず大回りしてカーニングが崩壊する。",
+      "pro_fix": "シャッフルは Levels Min/Max Ease=0（Smoothness=0）にし、文字分解時は sourceRectAtTime 重心アンカー＋3×3回転行列補正を行う（tech.text_shuffle_smooth0_range_decoder, tech.baramoji_euler_3d_glyph_decompose）。",
+      "related_techs": [
+        "tech.text_shuffle_smooth0_range_decoder",
+        "tech.baramoji_euler_3d_glyph_decompose"
+      ]
+    },
+    {
+      "id": "MAP-061",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "Trim Start/End等速平行移動だけの寸胴ワーム線（時間差伸縮と先端テーパーの欠如）",
+      "threshold": "パスアニメーションで Trim Start と Trim End が最初から一定幅のまま等速リニア移動し、線端も角張った寸胴のままの状態",
+      "symptom": "流線モーショングラフィックス特有の伸びやかな加速感が消え、単調なローディングバーのように見える。",
+      "pro_fix": "Trim End 先行→6f遅れて Trim Start 追従の非対称イーズを組み、両端は接線減衰テーパーまたはラウンドキャップで抜く（tech.trimpack_bezier_tangent_taper_ribbon）。",
+      "related_techs": [
+        "tech.trimpack_bezier_tangent_taper_ribbon"
+      ]
+    },
+    {
+      "id": "MAP-062",
+      "category": "amateur",
+      "severity": "P1",
+      "title": "市販テンプレ流用時の1レイヤー30〜55エフェクト過剰積層＆常時フラッシュ疲れ",
+      "threshold": "1つのレイヤーに Drop Shadow / Glow / Color Balance 等を数十個重ね、インパクト演出を15フレーム以上ダラダラ残す状態",
+      "symptom": "色飽和・エッジ破綻・極端なレンダリング遅延を招き、画面全体が常にギラついて主役が埋もれる（一部海外テンプレ55FX積層の反面教師）。",
+      "pro_fix": "各層2エフェクト以内の引き算原則を守り、打点アクセントは4フレーム限定調整レイヤー、全体統一は-0.35EV楕円ビネットで行う（tech.subtractive_look_4frame_impact_adj）。",
+      "related_techs": [
+        "tech.subtractive_look_4frame_impact_adj"
+      ]
     }
   ],
-  "total_count": 56
+  "total_count": 62
 }
