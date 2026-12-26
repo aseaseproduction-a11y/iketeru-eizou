@@ -1,16 +1,142 @@
 {
   "schema_version": "daily_design_antipatterns_v1",
   "atlas_domain": "design",
-  "updated_at": "2026-12-26T10:57:38+09:00",
+  "updated_at": "2026-12-27T06:22:09+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 15,
-  "matched_canonical_ap_count": 15,
+  "total_promoted_ng_cases": 16,
+  "matched_canonical_ap_count": 16,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-27",
+      "video_id": "PXJf2vMZxlg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【好きな隙間】MVの世界をマイクラで立体化してみた！！【Minecraft／2.5D】",
+      "url": "https://www.youtube.com/watch?v=PXJf2vMZxlg",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-316",
+          "ap_name": "縦型9:16ショート動画で下部キャプションや右側いいねボタン裏にテロップが隠れるプラットフォームUI衝突事故",
+          "severity": "",
+          "match_score": 12.0,
+          "matched_terms": [
+            "縦型",
+            "ショート",
+            "下部",
+            "右側"
+          ]
+        },
+        {
+          "ap_id": "DAP-157",
+          "ap_name": "解像度不揃いのドット枠＋読めない過剰ゲームHUD",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ドット",
+            "ゲーム",
+            "HUD"
+          ]
+        },
+        {
+          "ap_id": "DAP-214",
+          "ap_name": "視線の背後にコピーを置いて画面外へ誘導する",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "視線",
+            "背後"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、原曲・原画アニメーションをベースとした再現作品である点に加え、00:03以降も全編でホットバーUIが残り00:06-00:13には右手に持ったブロックが右下角に映り込む点、00:18-00:21のトンネル飛行でのブロック貫通や手動飛行特有のカメラ揺れ、画面上下約4割を占める黒帯＋静的タイトル枠、左右側壁の美術密度の乏しさ、冒頭フックでのゲームSE不在が映像としての完成度を下げているため厳格に減点した。 / 応用価値が高いポイントは2点ある。第一に、冒頭00:00-00:03の「1ピースを埋める作業POVから引きで全体像を見せる」イントロ構造で、メイキング感と完成披露のギャップを3秒以内に提示する手法は縦型SNS案件のフック設計にそのまま転用できる。第二に、00:11-00:13の「あえて真横から見せて薄っぺらさ（2.5Dの構造）をネタとして見せる」カメラ演出は、制作上の制約やレイヤー構造をポジティブな見せ場に変える好例である。一方、実制作での注意点・改善点としては、1）導入のPOVカットを終えた00:03以降はゲーム",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:03",
+          "visualEvent": "クロスヘアと下部ホットバーを表示した主観視点でブロック壁の隙間を埋め、00:02後半の設置直後にカメラが急速に引いて走るキャラクターの巨大造形と黄金色のフィルム枠背景が出現する"
+        },
+        {
+          "timestamp": "00:06-00:11",
+          "visualEvent": "フィルム枠スクリーンがスクロールし、手前のキャラクター造形が跳躍・疾走・着地ポーズへ約1秒刻みで切り替わる。背景から手前に立体歌詞ブロックが浮かび、右下にプレイヤーの手持ちブロックが映り込む"
+        },
+        {
+          "timestamp": "00:11-00:14",
+          "visualEvent": "カメラが空間左側から背面側へ大きく回り込み、キャラクター造形が厚み1〜2ブロック分の極薄板であることが露出。周囲の部屋壁は無装飾の単調な格子ブロック面として映る"
+        },
+        {
+          "timestamp": "00:14-00:18",
+          "visualEvent": "キャラクターの跳躍後、カメラが金ブロックと発光ブロックで組まれた立体文字「風に」「風の」へ急接近し、斜め下から文字の厚みとブルームを捉える"
+        },
+        {
+          "timestamp": "00:18-00:21",
+          "visualEvent": "カメラが背景スクリーン壁面を突き抜け、金ブロック・ハニカムブロック・グロウストーン等で構成された黄金色の立体空間内を近接高速飛行して再び表側へ抜ける"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:モーショングラフィックス"
+      ],
+      "measured_metrics": {
+        "duration_sec": 23.68,
+        "cut_count": 11,
+        "avg_cut_sec": 2.15,
+        "mean_volume_db": -10.6,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-26",
       "video_id": "l0fZXUKipko",

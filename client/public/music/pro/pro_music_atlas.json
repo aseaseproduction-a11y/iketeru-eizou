@@ -1,6 +1,6 @@
 {
   "schema_version": "14.0",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-26",
   "project": "プロ水準音楽図鑑（基礎20 / プロ172 / アンチパターン95）",
   "copyright_policy": {
     "external_audio_in_repo": false,
@@ -375,16 +375,16 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 173,
-    "anti_patterns_count": 95,
+    "pro_recipes_count": 247,
+    "anti_patterns_count": 159,
     "anti_pattern_categories": {
       "ai_slop": 36,
       "amateur_ng": 46,
       "pipeline_daw": 13
     },
     "domains_count": 5,
-    "pro_recipe_count": 243,
-    "anti_pattern_count": 155
+    "pro_recipe_count": 247,
+    "anti_pattern_count": 159
   },
   "foundation_rules": [
     {
@@ -8097,6 +8097,161 @@
         "recipe_id": "MU-PRO-243",
         "compiler_domain": "music"
       }
+    },
+    {
+      "id": "MU-PRO-244",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "伴奏ステムのドラム基準ヘッドルーム階層設計（Keys -6.2dB / Guitar -9.5dB / Synth -9.1dB / FX -16.1dB — ボカロ公式ステム24曲実測標準）",
+      "core_principle": "サビでドラムを0dBアンカーとし、コード鍵盤を-7.6〜-3.6dB（中央値-6.2dB）、ギターを-13.2〜-5.1dB（中央値-9.5dB）、シンセを-11.1〜-6.7dB（中央値-9.1dB）、FXを-16dB前後へ階層配置することで、未マスタリングバスCrest 15.0〜16.6dB（中央値15.5dB）とパンチを保持する。CBR再現検証（v1→v2）でもpiano_target_lufs=-23.0 / guitar_target_lufs=-26.5適用で伴奏過大を解消しプロIQR内へ収束。",
+      "paired_ap": "AP-156",
+      "parameters": {
+        "Keys対ドラムRMS": "-7.6〜-3.6 dB (中央値 -6.18 dB)",
+        "Guitar対ドラムRMS": "-13.2〜-5.1 dB (中央値 -9.48 dB)",
+        "Synth対ドラムRMS": "-11.1〜-6.7 dB (中央値 -9.08 dB)",
+        "FX対ドラムRMS": "-16.05 dB (中央値)",
+        "未マスタリングCrest目標": "15.0〜16.6 dB (中央値 15.48 dB)"
+      },
+      "recommended_craft_params": {
+        "piano_target_lufs": -23.0,
+        "guitar_target_lufs": -25.0,
+        "ep_target_lufs": -26.5,
+        "brass_target_lufs": -25.0
+      },
+      "measured_from_corpus": {
+        "corpus_id": "vocacolle_2027_winter_official_stems_24",
+        "sample_size": 24,
+        "measurement_status": "measured_official_stem_corpus_and_cbr_repro_verified"
+      },
+      "cbr_executable_spec": {
+        "piano_target_lufs": -23.0,
+        "guitar_target_lufs": -25.0,
+        "ep_target_lufs": -26.5,
+        "brass_target_lufs": -25.0,
+        "recipe_id": "MU-PRO-244",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-245",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "広帯域-5.6dB下でも抜ける「2k–6kHz存在感ポケット（+3.05dB）」分離設計（ボカロ公式ステム24曲実測標準）",
+      "core_principle": "主旋律／ボーカルの広帯域RMSがオケ比-6.8〜-3.0dB（中央値-5.6dB）低くても明瞭に抜けるのは、オケ側2k–6kHzを-12.2dB相対へ抑え主旋律側を+1.0〜+5.0dB（中央値+3.05dB）突出させているため。EP・ギターだけでなくピアノにも3kHz帯ダイナミックダッキング（-5.5dB）を掛けることで、CBR実測でも-2.22dB→+2.01dB（+4.23dB改善）を確認。",
+      "paired_ap": "AP-157",
+      "parameters": {
+        "主旋律対オケ広帯域RMS": "-6.75〜-2.95 dB (中央値 -5.59 dB)",
+        "主旋律対オケ2k-6kHz差": "+0.94〜+4.96 dB (中央値 +3.05 dB)",
+        "伴奏ダイナミックダッキング": "3000 Hz / -5.5 dB (EP・Guitar・Piano全適用)"
+      },
+      "recommended_craft_params": {
+        "lead_target_lufs": -15.5,
+        "lead_duck_hz": 3000.0,
+        "lead_duck_db": -5.5,
+        "duck_piano_for_lead": true
+      },
+      "measured_from_corpus": {
+        "corpus_id": "vocacolle_2027_winter_official_stems_24",
+        "sample_size": 19,
+        "measurement_status": "measured_official_stem_corpus_and_cbr_repro_verified"
+      },
+      "cbr_executable_spec": {
+        "lead_target_lufs": -15.5,
+        "lead_duck_hz": 3000.0,
+        "lead_duck_db": -5.5,
+        "duck_piano_for_lead": true,
+        "recipe_id": "MU-PRO-245",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-246",
+      "domain": "mix_master_space",
+      "category": "mix_master_space",
+      "name": "低域モノラル収束（<180Hz S/M <= 0.14、ベース0.01）× 上域ワイド展開（>220Hz S/M 0.54〜0.76）の4.6倍ステレオ・ファネル設計",
+      "core_principle": "公式ステム24曲実測でベースの180Hz以下Side/Mid中央値は0.01（IQR 0.00〜0.08）、オケ全体180Hz以下は0.14である一方、220Hz超は0.62〜0.65（IQR 0.52〜0.76）と上域が低域の約4.6倍（最大17.5倍）広がる漏斗（ファネル）構造を形成する。低域をモノラルへ締め上域を広く保つことでスマホ再生とヘッドホン立体感を両立する。",
+      "paired_ap": "AP-158",
+      "parameters": {
+        "Bass <180Hz Side/Mid": "0.00〜0.08 (中央値 0.01)",
+        "Inst <180Hz Side/Mid": "0.10〜0.21 (中央値 0.14)",
+        "Inst >220Hz Side/Mid": "0.52〜0.76 (中央値 0.62〜0.65)",
+        "上下帯域ステレオ比": "約 4.6x (中央値)"
+      },
+      "recommended_craft_params": {
+        "bass_low_lt180_sm_max": 0.08,
+        "inst_low_lt180_sm_max": 0.21,
+        "inst_upper_gt220_sm_range": [
+          0.52,
+          0.76
+        ]
+      },
+      "measured_from_corpus": {
+        "corpus_id": "vocacolle_2027_winter_official_stems_24",
+        "sample_size": 24,
+        "measurement_status": "measured_official_stem_corpus_and_cbr_repro_verified"
+      },
+      "cbr_executable_spec": {
+        "bass_low_lt180_sm_max": 0.08,
+        "inst_upper_gt220_sm_min": 0.52,
+        "recipe_id": "MU-PRO-246",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-247",
+      "domain": "melody_harmony",
+      "category": "melody_harmony",
+      "name": "サビ稼働率上限（<=42%）とレガート連結率（>=72%）を両立する「2小節非対称コール＆レスポンス（50% / 31%）」フレージング",
+      "core_principle": "サビ稼働率上限（<=42%）を満たすために全小節を均等な2音＋1秒休符へ縮めると1小節ごとにぶつ切れになり独立検収で不合格になる。Call小節（50%密度・4音連続レガート、音間<=75ms）とResponse小節（31%密度・余白と着地）を2小節対で組むことで、平均稼働率~40%を守りながらレガート連結率72%以上と記憶に残るフック展開を両立する。",
+      "paired_ap": "AP-159",
+      "parameters": {
+        "Call小節密度": "約50% (4音連続レガート、音間<=75ms)",
+        "Response小節密度": "約31% (2音応答＋呼吸余白)",
+        "サビ平均稼働率": "<= 42% (目安 38〜41%)",
+        "レガート連結率目標": ">= 72%"
+      },
+      "recommended_craft_params": {
+        "chorus_phrase_cycle_bars": 2,
+        "call_bar_duty_pct": 50,
+        "response_bar_duty_pct": 31,
+        "min_legato_transition_pct": 72
+      },
+      "measured_from_corpus": {
+        "corpus_id": "vocacolle2027_repro_study_codex_blind_pdca",
+        "sample_size": 1,
+        "measurement_status": "codex_blind_audit_p1_remediation_verified"
+      },
+      "cbr_executable_spec": {
+        "lead_max_duty": 0.41,
+        "min_legato_transition_pct": 72.0,
+        "recipe_id": "MU-PRO-247",
+        "compiler_domain": "music"
+      }
+    },
+    {
+      "id": "MU-PRO-248",
+      "name": "Vocaloid-Pop / Electro-Rock Polyphonic Power-Chord & De-Harshed OTT Lead Chain",
+      "category": "sound_design_and_mix",
+      "genre_tags": [
+        "vocaloid_pop",
+        "electro_rock",
+        "j_rock",
+        "anime_op"
+      ],
+      "summary": "When synthesizing distorted rock power chords and bright modern synth leads with VST3 synths + multiband OTT, verify polyphonic preset voices (never monophonic bass/lead patches for 3-note chords), blend a warm mid-body layer into the lead, apply 3.5-4.2kHz de-harsh notch + 8.5-9.0kHz LPF, keep OTT depth gentle (0.10-0.18), and audit both solo stems and master by direct ear.",
+      "empirical_basis": "Direct ear A/B PDCA (v3->v4->v5) against 24 official Vocaloid stem packs: replacing mono synth presets with polyphonic L/R double-tracked sawtooth power chords + 4.4kHz cab LPF and de-harshing lead (-4.2dB@3.8kHz, lead_target_lufs=-19.0) eliminated hi_mid+air=34.1% harshness warning (down to 12.3%) and brought lead_vs_inst_rms to -4.27dB (pro IQR -6.75..-2.95dB).",
+      "cbr_executable_spec": {
+        "preset_binding": "vocaloid_electro_rock_deharsh_v5",
+        "lead_target_lufs": -19.0,
+        "lead_deharsh_hz": 3800.0,
+        "lead_deharsh_db": -4.2,
+        "lead_lpf_hz": 8800.0,
+        "lead_ott_depth": 0.1,
+        "guitar_polyphony_min": 3,
+        "guitar_cab_lpf_hz": 4400.0,
+        "guitar_target_lufs": -22.5,
+        "max_master_hi_mid_plus_air_pct": 28.0
+      }
     }
   ],
   "anti_patterns": [
@@ -10734,6 +10889,67 @@
         ],
         "editable_first": true
       }
+    },
+    {
+      "id": "AP-156",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "伴奏ステム（ピアノ・ギター・パッド）をドラムと同等音量（-0.1dB前後）で並べてドラムの芯と未マスタリングCrest（<14dB）が潰れる",
+      "symptom": "機械LUFS監査は合格しても、伴奏がドラム比0dB付近に居座ることでトランジェントと立体感が失われ、プロ公式ステム24曲中央値（Keys -6.2dB / Guitar -9.5dB）から+6〜+9dB過大になる。",
+      "fix": "ドラムを0dBアンカーに固定し、Keysを-6dB前後・Guitarを-8〜-10dB・Synthを-9dB前後へ下げて未マスタリングCrest 15dB帯と空間階層を確保する（MU-PRO-244）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.music_compiler",
+        "preset_ref": "AP-156",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "AP-157",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "伴奏の2k–6kHz帯域が主旋律より強く（主旋律比-2dB以下）、機械LUFS合格でもサビの主旋律が埋没する",
+      "symptom": "ギターやピアノの2k–6kHz存在感帯が主旋律を覆い、プロ公式ステム24曲中央値（主旋律+3.05dB優勢）と逆転して歌・リードの輪郭が曇る。",
+      "fix": "EP・ギターに加えてピアノにも3kHz付近のダイナミックダッキング（-5.5dB）を掛け、主旋律の2k–6kHz存在感を伴奏比+1.0〜+5.0dBへ確保する（MU-PRO-245）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.music_compiler",
+        "preset_ref": "AP-157",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "AP-158",
+      "category": "amateur_ng",
+      "severity": "P1",
+      "title": "低域180Hz以下にステレオ広がりが漏洩（S/M > 0.25）または上域220Hz超が狭く、締まりと広がりが両立しない",
+      "symptom": "プロ公式ステム24曲の4.6倍ステレオ・ファネル（低域S/M 0.14・ベース0.01 vs 上域S/M 0.65）に反し、低域の位相干渉や上域の平面感が発生する。",
+      "fix": "ベース180Hz以下をS/M<=0.08へモノラル収束させ、上域220Hz超の伴奏・リバーブをS/M 0.52〜0.76へ広げる（MU-PRO-246）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.music_compiler",
+        "preset_ref": "AP-158",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "AP-159",
+      "category": "ai_slop",
+      "severity": "P1",
+      "title": "サビ稼働率上限（<=42%）を機械的に守るため全小節を同一の「2音＋1秒休符」へ均等分割し、フック展開とレガート連結率（<55%）が崩壊する",
+      "symptom": "バリデータの稼働率チェックは通るが、小節境界ごとに1秒超の休符でリセットされ、独立ブラインド検収で「単調・断片的」としてP1不合格になる。",
+      "fix": "2小節単位の非対称コール＆レスポンス（Call小節50%・4音レガート連結＋Response小節31%余白）を組み、平均稼働率<=42%とレガート連結率>=72%を両立する（MU-PRO-247）。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.music_compiler",
+        "preset_ref": "AP-159",
+        "editable_first": true
+      }
+    },
+    {
+      "id": "AP-160",
+      "name": "Mono-Preset Power-Chord Collapse & Stacked OTT/EQ Upper-Band Harshness (Audio-Blind False PASS)",
+      "severity": "P1",
+      "category": "sound_design_and_qc",
+      "symptom": "Feeding 3-note rock power chords into a monophonic synth preset collapses chords into a single-note synth horn; stacking bright synth presets + positive 3k/7kHz EQ boosts + aggressive OTT (>0.25) triggers hi_mid+air > 28% ear-piercing fatigue. Audio-blind CLI verifiers miss both timbre flaws.",
+      "fix": "Verify preset polyphony (>=3 voices) via solo stem audition before double-tracking; never stack bright OTT (>0.20) on top of positive 3k-7kHz boosts without a 3.8kHz de-harsh cut and <9kHz LPF; never accept audio-blind CLI scores without direct ear audition of master + solo lead/guitar stems.",
+      "paired_recipe_id": "MU-PRO-248"
     }
   ],
   "version": "14.0"

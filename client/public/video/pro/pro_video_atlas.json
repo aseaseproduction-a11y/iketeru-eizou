@@ -385,11 +385,11 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 208,
-    "anti_patterns_count": 155,
+    "pro_recipes_count": 210,
+    "anti_patterns_count": 158,
     "anti_pattern_categories": 124,
     "domains_count": 5,
-    "total_anti_patterns": 155
+    "total_anti_patterns": 158
   },
   "foundation_rules": [
     {
@@ -12025,6 +12025,56 @@
         "function": "swirl() coherent spoke_rot + breakshot() fixed-seed R6",
         "editable_first": true
       }
+    },
+    {
+      "id": "VM-PRO-209",
+      "domain": "motion_typography",
+      "name": "カット内ビート連動・多層形態連鎖モーション（Intra-Cut Beat-Driven Morph & Chain）",
+      "title": "カット内ビート連動・多層形態連鎖モーション（Intra-Cut Beat-Driven Morph & Chain）",
+      "core_principle": "カット境界の切替だけで音ハメを終わらせず、カット内部（0.5〜2.5s）において4〜12フレーム周期の細かい楽器アタック（ギターカッティング・裏拍スネア・ハイハット）ごとに、シェイプのTrim Paths・パス変形・トラックマット窓内スライド・背景パターン切替を多段連鎖させ、カット内の定常運動エネルギー（median MAD >= 6.0）を維持する。",
+      "why_pro_95": "トッププロ映像とAI/素人紙芝居の最大ギャップはカット境界ではなく「カット内部の生きた運動密度（median MAD 約4.8倍差）」にある。2点間スライドを排し、音符単位で図形が連鎖反応することで、視聴者の体感グルーヴが劇的に跳ね上がる。",
+      "credit_scope": "universal_motion_graphics_principle",
+      "parameters": {
+        "intra_cut_trigger_interval_frames": "4-12f @ 24fps",
+        "target_median_mad_24fps": ">= 6.0 (active sections)",
+        "motion_primitives": [
+          "trim_paths",
+          "path_morph",
+          "track_matte_window",
+          "step_pattern_switch"
+        ],
+        "stagger_frames": "1-3f chain"
+      },
+      "paired_ap": "VM-AP-156",
+      "paired_anti_pattern": "VM-AP-156",
+      "cbr_executable_spec": {
+        "domain": "video",
+        "requires_shape_layers": true,
+        "requires_intra_cut_beat_keyframes": true,
+        "min_active_median_mad": 5.0
+      }
+    },
+    {
+      "id": "VM-PRO-210",
+      "domain": "planning_hook_structure",
+      "name": "最大ドロップ逆張り「静のタイトル・ロックアップ」（Drop-Inverse Stillness Lockup）",
+      "title": "最大ドロップ逆張り「静のタイトル・ロックアップ」（Drop-Inverse Stillness Lockup）",
+      "core_principle": "楽曲最大のサブベース・ドロップ瞬間に画面を激しく揺らして爆発させるのではなく、直前までの高密度モーション（MAD 15〜40）から一転して、ドロップ着地と同時にタイトル・主メッセージを画面中央へ極限静止（MAD < 0.7）でロックアップし、周辺のごく微細な装飾帯だけをビートに反応させる逆張り緩急設計。",
+      "why_pro_95": "「音がデカい＝画面を激しく揺らす」という単線的発想を超え、重厚なビート×極限の視覚静止という対比を作ることで、ブランド名や作品タイトルが脳裏に強く焼き付き、直後のアウトロ再加速のカタルシスも倍増する。",
+      "credit_scope": "universal_structure_principle",
+      "parameters": {
+        "pre_drop_mad": ">= 12.0",
+        "lockup_duration_sec": "1.5-2.5s",
+        "lockup_target_mad": "0.25-0.80",
+        "micro_accent_area_pct": "<= 12%"
+      },
+      "paired_ap": "VM-AP-157",
+      "paired_anti_pattern": "VM-AP-157",
+      "cbr_executable_spec": {
+        "domain": "video",
+        "narrative_role": "title_lockup",
+        "max_lockup_mad": 1.0
+      }
     }
   ],
   "anti_patterns": [
@@ -14736,6 +14786,42 @@
         "compiler": "cbr.compilers.editorial",
         "preset_ref": "VM-AP-155",
         "editable_first": true
+      }
+    },
+    {
+      "id": "VM-AP-156",
+      "category": "motion_typography",
+      "severity": "P1",
+      "title": "カット境界偏重の「紙芝居モーション」（Cut-Boundary-Only Slideshow）",
+      "symptom": "カット切替の1フレームだけ色や構図が大きく変わるが、カット内部（0.6〜2.7秒間）は2点間補間の超スロー移動（median MAD < 2.0）に陥り、ギターカッティングや細かいドラムアタックに一切呼応せず退屈な紙芝居に見える。",
+      "fix": "カット内部に4〜12f刻みの多段ビートキーフレーム・Trim Paths・トラックマット窓内展開・連鎖モーションを実装し、アクティブ区間の定常運動密度（median MAD >= 6.0）を確保する。",
+      "cbr_executable_spec": {
+        "check_type": "intra_cut_mad_floor",
+        "min_active_median_mad": 4.0
+      }
+    },
+    {
+      "id": "VM-AP-157",
+      "category": "planning_hook_structure",
+      "severity": "P1",
+      "title": "サムネイル1枚絵への固執・パーツON/OFF使い回し（Single-Key-Visual Recycling Trap）",
+      "symptom": "サムネイルやキービジュアル1枚を全編のマスター画面と誤認し、同じパーツのON/OFF・拡大縮小・背景色反転だけで全尺を回してしまい、場面転換・形態変化・余白地色と高彩度ギアの緩急が消失する。",
+      "fix": "サムネイルは「配色・造形文法・質感の標本（1通過シーン）」として扱い、同一パレット・線画文法を貫きつつシーンごとに幾何学の構図システム（点→放射→計器→縦軸→横連鎖→パッチワーク→静のタイトル→無限トンネル等）を大胆に転換する。",
+      "cbr_executable_spec": {
+        "check_type": "scene_grammar_diversity",
+        "max_same_layout_ratio": 0.35
+      }
+    },
+    {
+      "id": "VM-AP-158",
+      "category": "motion_typography",
+      "severity": "P1",
+      "title": "固定ラスタPNG配置による設計書vs実物の動作乖離（Static Plate vs Dynamic Intent Gap）",
+      "symptom": "設計書では「針が降りる」「リフに合わせて跳ねる」「変形して収束する」と宣言しながら、実際は固定ラスタPNGの2点間スライド/スケールのみで出力し、パス変形・Trim Paths・パーツ連鎖・印刷粒子質感が実物で一切発動していない。",
+      "fix": "幾何学モーショングラフィックスではAEネイティブShape Layer・Trim Paths・多段キーフレーム・トラックマット・粒子ルックを用い、設計書の動詞が連続フレームとMAD実測で実際に発動していることを3点照合する。",
+      "cbr_executable_spec": {
+        "check_type": "intent_to_output_parity",
+        "require_native_shapes_for_mg": true
       }
     }
   ],

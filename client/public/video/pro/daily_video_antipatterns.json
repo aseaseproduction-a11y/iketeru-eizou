@@ -1,16 +1,270 @@
 {
   "schema_version": "daily_video_antipatterns_v1",
   "atlas_domain": "video",
-  "updated_at": "2026-12-26T10:57:38+09:00",
+  "updated_at": "2026-12-27T06:22:09+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 17,
-  "matched_canonical_ap_count": 17,
+  "total_promoted_ng_cases": 19,
+  "matched_canonical_ap_count": 19,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-27",
+      "video_id": "dwsTO9u8W-8",
+      "platform": "youtube",
+      "region": "global",
+      "source_pipeline": "daily_viral",
+      "title": "👽 FIRST CONTACT | They Came From the Stars (Sci-Fi Short Film Scene) 🛸✨",
+      "url": "https://www.youtube.com/watch?v=dwsTO9u8W-8",
+      "ai_rating": "C+",
+      "ai_score": 57,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-101",
+          "ap_name": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "上部",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-109",
+          "ap_name": "1fps書き出し確認だけで『問題なし』と報告し実動画のカット境目に2フレームの黒穴や静止が残る（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "fps",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-003",
+          "ap_name": "冒頭3秒フック不在（ロゴ長回し・導入ダラダラ）",
+          "severity": "P0",
+          "match_score": 6.9,
+          "matched_terms": [
+            "冒頭",
+            "不在",
+            "YouTube",
+            "秒以内",
+            "視聴者"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "intentAchievement",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "540x960・29.97fps・35.09秒の本編全編（00:00-00:35）を映像・音声ともに実視聴し、metrics.json実測値（平均 -30.1 dB・最大 -7.5 dB・無音区間0・scdet検出15カット/平均2.34秒）と照合して採点した。00:00-00:03の衝撃的な転倒とリボルバー落下の導入、00:05-00:13の頬を伝う粘液クローズアップと近接呼吸・ウェット系Foley・低音ドローンの持続による緊張設計（soundAndMix 14、cinematographyAndArt 13）は一定の訴求力を持つ。しかし、SNS向け再編集で付加された上部黒帯の番号テロップ（Xeno、1. saliva、2. Sh / 応用ポイント: 00:05-00:13のように、モンスターの全身を最初から見せず「粘液の滴下音と頬を伝う液体」＋「フレーム端にわずかに覗く顎」だけで脅威を体感させるクローズアップ演出と、セリフを排した息遣い中心の音響設計は短尺ホラーで非常に有効。 改善点/注意点: 1) 上部黒帯の番号付きラベル（特に「3. see」「4. rare animal」等の",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "女性が画面左からの衝撃で地面に叩きつけられ、腰背面のジーンズに挿された銀色リボルバーが一瞬見えた後、砂利の上に銃が転がり落ちる。上部黒帯に「Xeno」の表記。"
+        },
+        {
+          "timestamp": "00:08",
+          "visualEvent": "砂に頬を押し当てた女性の横顔クローズアップ。耳や頬、唇の上へ透明な唾液が幾筋も垂れ落ち、上部ラベルが「1. saliva」に切り替わる。00:11以降は頭上から黒い生物の顎と歯列がフレームインする。"
+        },
+        {
+          "timestamp": "00:16",
+          "visualEvent": "上部ラベル「2. Shock」の下、オリーブ色のTシャツ肩口に唾液が飛び散り、背景ボケの中に生物の開いた顎と歯が迫った後、女性が驚愕の表情で体を反転させて後退する。"
+        },
+        {
+          "timestamp": "00:25",
+          "visualEvent": "上部ラベル「3. see」の下、月と樹木のプリントTシャツを着た女性が地面に座り込み、膝を抱えて目を見開いたまま前方の存在を凝視する。"
+        },
+        {
+          "timestamp": "00:32",
+          "visualEvent": "上部ラベル「4. rare animal」の下、暗く濡れた凹凸のある生物の頭部表面を横へパンして漆黒の単眼を映し出す。続く00:34で上下黒帯とラベルが突然消え、縦画面いっぱいの女性正面クローズアップで唐突に終わる。"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 35.09,
+        "cut_count": 15,
+        "avg_cut_sec": 2.34,
+        "mean_volume_db": -30.1,
+        "max_volume_db": -7.5,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "PXJf2vMZxlg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【好きな隙間】MVの世界をマイクラで立体化してみた！！【Minecraft／2.5D】",
+      "url": "https://www.youtube.com/watch?v=PXJf2vMZxlg",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-032",
+          "ap_name": "ロゴ・エンドカードの唐突なフェード終了（CTA不在）",
+          "severity": "P1",
+          "match_score": 11.3,
+          "matched_terms": [
+            "唐突",
+            "フェード",
+            "終了",
+            "不在",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-097",
+          "ap_name": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "移動",
+            "混在",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-117",
+          "ap_name": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "移動",
+            "混在",
+            "ショート",
+            "縦型"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、原曲・原画アニメーションをベースとした再現作品である点に加え、00:03以降も全編でホットバーUIが残り00:06-00:13には右手に持ったブロックが右下角に映り込む点、00:18-00:21のトンネル飛行でのブロック貫通や手動飛行特有のカメラ揺れ、画面上下約4割を占める黒帯＋静的タイトル枠、左右側壁の美術密度の乏しさ、冒頭フックでのゲームSE不在が映像としての完成度を下げているため厳格に減点した。 / 応用価値が高いポイントは2点ある。第一に、冒頭00:00-00:03の「1ピースを埋める作業POVから引きで全体像を見せる」イントロ構造で、メイキング感と完成披露のギャップを3秒以内に提示する手法は縦型SNS案件のフック設計にそのまま転用できる。第二に、00:11-00:13の「あえて真横から見せて薄っぺらさ（2.5Dの構造）をネタとして見せる」カメラ演出は、制作上の制約やレイヤー構造をポジティブな見せ場に変える好例である。一方、実制作での注意点・改善点としては、1）導入のPOVカットを終えた00:03以降はゲーム",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:03",
+          "visualEvent": "クロスヘアと下部ホットバーを表示した主観視点でブロック壁の隙間を埋め、00:02後半の設置直後にカメラが急速に引いて走るキャラクターの巨大造形と黄金色のフィルム枠背景が出現する"
+        },
+        {
+          "timestamp": "00:06-00:11",
+          "visualEvent": "フィルム枠スクリーンがスクロールし、手前のキャラクター造形が跳躍・疾走・着地ポーズへ約1秒刻みで切り替わる。背景から手前に立体歌詞ブロックが浮かび、右下にプレイヤーの手持ちブロックが映り込む"
+        },
+        {
+          "timestamp": "00:11-00:14",
+          "visualEvent": "カメラが空間左側から背面側へ大きく回り込み、キャラクター造形が厚み1〜2ブロック分の極薄板であることが露出。周囲の部屋壁は無装飾の単調な格子ブロック面として映る"
+        },
+        {
+          "timestamp": "00:14-00:18",
+          "visualEvent": "キャラクターの跳躍後、カメラが金ブロックと発光ブロックで組まれた立体文字「風に」「風の」へ急接近し、斜め下から文字の厚みとブルームを捉える"
+        },
+        {
+          "timestamp": "00:18-00:21",
+          "visualEvent": "カメラが背景スクリーン壁面を突き抜け、金ブロック・ハニカムブロック・グロウストーン等で構成された黄金色の立体空間内を近接高速飛行して再び表側へ抜ける"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 23.68,
+        "cut_count": 11,
+        "avg_cut_sec": 2.15,
+        "mean_volume_db": -10.6,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-26",
       "video_id": "l0fZXUKipko",
