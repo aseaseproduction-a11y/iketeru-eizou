@@ -1,16 +1,143 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-26T08:20:50+09:00",
+  "updated_at": "2026-12-26T10:10:49+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 9,
-  "matched_canonical_ap_count": 9,
+  "total_promoted_ng_cases": 10,
+  "matched_canonical_ap_count": 10,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-26",
+      "video_id": "K31xppHw7Mo",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "My 2026 Vfx Showreel",
+      "url": "https://www.youtube.com/watch?v=K31xppHw7Mo",
+      "ai_rating": "B-",
+      "ai_score": 67,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 9.1,
+          "matched_terms": [
+            "多用",
+            "放射状",
+            "グラフ",
+            "ガラス",
+            "タイポグラフィ"
+          ]
+        },
+        {
+          "ap_id": "NG-039",
+          "ap_name": "【素人NG】主役が画面外を向いて視線が逃げる（リードスペース逆配置）",
+          "severity": "medium",
+          "match_score": 7.5,
+          "matched_terms": [
+            "主役",
+            "視線",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 6.8,
+          "matched_terms": [
+            "不足",
+            "移動",
+            "ズーム",
+            "カメラワーク"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:08-00:14の静止テレビ画面が約6秒間続いて序盤の勢いを鈍らせている点、00:17-00:23や00:32-00:33で縦長／正方形素材を黒帯付きのまま16:9タイムラインへ混在させている点、さらに00:17の牛・00:23の巨大ボトル・00:34のヤギ・00:49の飛行機などで色味や接地影・エッジの馴染みが甘い点が作品全体の仕上げ精度を引き下げている。またVFXリールとして加工前後比較や担当工程表記がない点、00:14以降にBGM以外の効果音補強がない点も改善余地として残る。 / 応用価値が高いポイントは3点ある。第一に、00:00-00:14のように「自分のキャラクターと生活空間を模した3DCG導入＋テレビ画面への遷移」を名刺代わりに置く構成は、同業クリエイターとの差別化や記憶定着に極めて有効である。第二に、00:43-00:47の「実写の黒面積（車エンブレム）へ突っ込み、3DCGトンネルを経て別カットへ抜ける」橋渡しは、異なるトーンの複数案件を1本に繋ぐ際のリセット機構として実用性が高い。第三に、00:35や00:40のように実写背景の奥行きレイヤー間にテキスト",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:05",
+          "visualEvent": "晴天の3DCG雲海から黄色い立体文字「MATT THE CREATOR」が現れ、黒い鳥が下部を飛ぶ中、カメラが「O」の中へ突入してアニメ風リビングへ接続する。"
+        },
+        {
+          "timestamp": "00:07-00:14",
+          "visualEvent": "ソファ上の3D人物がリモコンを操作し、ピンク色のレトロCRTテレビ画面「THE 2026 VFX SHOWREEL」へ移行、00:09と00:14にカラーバーのグリッチが発生する。"
+        },
+        {
+          "timestamp": "00:15-00:24",
+          "visualEvent": "地下駐車場のベンツ群、実写人物とCGIゴリラの対面、サンタ帽の牛、3D蜂が飛ぶコンサートポスター、水滴付きビール瓶、スタジアムの巨大ボトルなどが連続展開する。"
+        },
+        {
+          "timestamp": "00:25-00:42",
+          "visualEvent": "巨大化した頭部、木枠ポータル、煙の中のヤギ、3DCGサッカー、動くトピアリー象、3Dドール車、ヤギ囲み、空間固定歌詞、残像ツイン、破砕粒子、空撮バルーン文字、スーパー立体文字「FIKANI AKASI」が連続する。"
+        },
+        {
+          "timestamp": "00:43-00:49",
+          "visualEvent": "歌う唇ペンダントから赤い車のVWエンブレムへ急接近し、暗い吸気口からオレンジとシアンの3D機械トンネルを高速飛行してホログラムUI人物へ接続する。"
+        }
+      ],
+      "eligibility_signals": [
+        "expression:実写+アニメーション"
+      ],
+      "measured_metrics": {
+        "duration_sec": 57.26,
+        "cut_count": 44,
+        "avg_cut_sec": 1.3,
+        "mean_volume_db": -16,
+        "max_volume_db": -0.3,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-26",
       "video_id": "uQ-7Ar150ZY",
@@ -712,8 +839,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:水彩"
       ],
       "measured_metrics": {
@@ -837,8 +964,8 @@
       "eligibility_signals": [
         "direction:illustration",
         "expression:実写+アニメーション",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:線画",
         "kw:2Dアニメ"
       ],
@@ -954,8 +1081,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:背景美術",
         "kw:キャラクターデザイン"
       ],

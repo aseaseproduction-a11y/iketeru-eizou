@@ -1,16 +1,408 @@
 {
   "schema_version": "daily_design_antipatterns_v1",
   "atlas_domain": "design",
-  "updated_at": "2026-12-26T08:20:50+09:00",
+  "updated_at": "2026-12-26T10:10:49+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 11,
-  "matched_canonical_ap_count": 11,
+  "total_promoted_ng_cases": 15,
+  "matched_canonical_ap_count": 15,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-26",
+      "video_id": "l0fZXUKipko",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Yung Bans - Money So Long (Official Music Video)",
+      "url": "https://www.youtube.com/watch?v=l0fZXUKipko",
+      "ai_rating": "C+",
+      "ai_score": 59,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-179",
+          "ap_name": "中央枠のサイズ・位置がカットごとにガタつく不安定フレーム",
+          "severity": "",
+          "match_score": 8.3,
+          "matched_terms": [
+            "位置",
+            "不安定",
+            "コンセプト",
+            "意図的"
+          ]
+        },
+        {
+          "ap_id": "DAP-099",
+          "ap_name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "頭頂部",
+            "被写体",
+            "不統一"
+          ]
+        },
+        {
+          "ap_id": "DAP-238",
+          "ap_name": "余白を怖がって小要素や装飾アイコンで隙間を埋め尽くす",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "余白",
+            "装飾",
+            "隙間"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "ストリート系トラップMVとしての等身大な空気感（4つの日常ロケーション、札束や目出し帽・白カップ等の小道具、クルーとの自然な連帯感）は一貫して捉えられているものの、2分半を通じて構成上の変化や後半の盛り上がりに乏しく、同種ショットの反復に留まっている。技術面ではロケーションごとの色温度・露出のばらつき（屋外逆光のフレア、車内の青暗さ、屋内ジムの強い黄色かぶりと窓の白飛び）や不安定な手持ちフレーミング、単純な赤字タイトルおよび唐突な2回のグリッチ挿入など未整理な要素が多く、プロ水準の映像設計・仕上げには達していない（プロキシ由来の圧縮ぼけや12fps・モノラル音質は減点対象外、楽曲のみの音響構成はMVとして正常扱い）。 / - 活かせる要素: 低予算ストリートMVにおいて、衣装や小道具の原色アクセント（オレンジの目出し帽、赤ニット帽、赤黒ジャージ）を周囲のくすんだ木々やアスファルトの中に配置し、手前ボケ（01:56、02:04）を使って少人数画面に奥行きを出す手法は、撮影現場で即座に応用できる。 - 明確な改善点と期待効果: 1. ロケーション間のホワイトバランスと露出の統一: 屋内ジム",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "アスファルト上の黒スニーカーと札束のローアングルショットに赤字イタリックの「YUNG BANS」タイトルが表示される。"
+        },
+        {
+          "timestamp": "00:06",
+          "visualEvent": "乗用車内で札束を肩に当て子犬を抱くYung Bansの上に赤字イタリックの「MoneySoLong」タイトルが重なる。"
+        },
+        {
+          "timestamp": "00:19",
+          "visualEvent": "黄色味を帯びた屋内ジムのランニングマシン越しにYung Bansが札束を振って歌唱し、背後の窓が白飛びしている。"
+        },
+        {
+          "timestamp": "01:07",
+          "visualEvent": "中庭で指差しパフォーマンスを行うYung Bansの画面上に、赤とシアンの水平グリッチフラッシュが一瞬挿入される。"
+        },
+        {
+          "timestamp": "01:23",
+          "visualEvent": "オレンジの目出し帽の人物との中庭ツーショット中に、赤色の画面上下分割グリッチが挟まれる。"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:モーショングラフィックス",
+        "kw:エンドカード"
+      ],
+      "measured_metrics": {
+        "duration_sec": 146.43,
+        "cut_count": 51,
+        "avg_cut_sec": 2.87,
+        "mean_volume_db": -7.8,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-26",
+      "video_id": "kMLHiDniU6g",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【求人/採用動画】現場監督募集 / 月給30万円〜50万円・土日祝休み・年間休日123日【合同会社THREE】",
+      "url": "https://www.youtube.com/watch?v=kMLHiDniU6g",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-295",
+          "ap_name": "【AI臭】暗い背景／写真上に浮く「均等2〜4列の角丸ダークカード＋1〜2px細枠線＋中央揃えKPI数字」",
+          "severity": "",
+          "match_score": 13.5,
+          "matched_terms": [
+            "写真上",
+            "均等",
+            "角丸",
+            "数字",
+            "ボックス"
+          ]
+        },
+        {
+          "ap_id": "DAP-289",
+          "ap_name": "AI特有の3連丸アイコン均等カード＋グラデーション見出しセット",
+          "severity": "",
+          "match_score": 12.0,
+          "matched_terms": [
+            "均等",
+            "グラデーション",
+            "見出",
+            "セット",
+            "レイアウト"
+          ]
+        },
+        {
+          "ap_id": "DAP-302",
+          "ap_name": "【AI臭】全画面同じ棒グラフ・角丸ピル・装飾アイコンで数値を並べる「Vibe Code ダッシュボード病」",
+          "severity": "",
+          "match_score": 12.0,
+          "matched_terms": [
+            "グラフ",
+            "角丸",
+            "装飾",
+            "数値",
+            "グラデ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "不足が残る。一方で、32秒の尺内に必要な採用条件を一通り収めた構成力と、00:23-00:27における5カラムのメリットカード（アイコン＋オレンジ強調数値による視認整理）は実務上の参考要素として機能している。 / - 参考にできるポイント: 00:23-00:27の「アイコン＋上部黒帯カテゴリ＋下部オレンジ強調数字」の5連縦長カードは、短尺採用動画において複数メリット（休日・駅チカ・昇給・経験者優遇・年代層）を一目で比較・記憶させるレイアウトとして非常に実用的。 - 実務上の改善注意点: 1. 冒頭導入の短縮: 00:00-00:02.5のロゴ2連発＋無音0.53秒をカットまたは統合し、00:00から職種フック（「月給30〜50万×北千住・現場監督募集」）へ直結させることでSNS/広告での冒頭離脱を防げる。 2. 写真上テロ",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:02",
+          "visualEvent": "白背景に「求人アット 満足できる仕事探し」ロゴがフェードインし、00:01.5付近でホワイトアウトした後にTHREEのオレンジ格子ロゴが表示される"
+        },
+        {
+          "timestamp": "00:03-00:06",
+          "visualEvent": "木格子内装写真の中央スリット帯に白文字「SITE MANAGER / 現場監督募集」、続く店舗内装写真上に黒文字「月給30万円〜50万円」が表示されるが、一部背景と文字の明度差が乏しい"
+        },
+        {
+          "timestamp": "00:08-00:11",
+          "visualEvent": "白背景に黒明朝体「建築のトータルサービスを手がける会社で」が表示され、左からのオレンジブラシワイプで「新しい未来をつくる」がリビールされる"
+        },
+        {
+          "timestamp": "00:12-00:16",
+          "visualEvent": "ヘルメット・ハーネス姿の作業員背面クリップにガウスブラーがかかり、黒縁取りグレーグラデーション文字「現場監督募集中」が上から降りて作業員が右手を上げて指差す"
+        },
+        {
+          "timestamp": "00:17-00:27",
+          "visualEvent": "5秒間完全に静止する黒明朝体の募集要項リスト（00:17-00:22）から正方形ブロックワイプで遷移し、5枚の縦長メリットカード（00:23-00:27）が左から順次出現する"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:motion-graphics",
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス",
+        "kw:座布団"
+      ],
+      "measured_metrics": {
+        "duration_sec": 31.93,
+        "cut_count": 8,
+        "avg_cut_sec": 3.99,
+        "mean_volume_db": -22.6,
+        "max_volume_db": -8.9,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-26",
+      "video_id": "K31xppHw7Mo",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "My 2026 Vfx Showreel",
+      "url": "https://www.youtube.com/watch?v=K31xppHw7Mo",
+      "ai_rating": "B-",
+      "ai_score": 67,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-214",
+          "ap_name": "視線の背後にコピーを置いて画面外へ誘導する",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "視線",
+            "背後",
+            "コピー",
+            "誘導"
+          ]
+        },
+        {
+          "ap_id": "DAP-300",
+          "ap_name": "【AI臭】写真・色紙を均一グレー白枠＋ぼかしドロップシャドウで貼る「パワポ額装カード病」",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "写真",
+            "均一",
+            "グレー"
+          ]
+        },
+        {
+          "ap_id": "DAP-095",
+          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
+          "severity": "",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ポップ",
+            "混在",
+            "統一感",
+            "ブランド"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:08-00:14の静止テレビ画面が約6秒間続いて序盤の勢いを鈍らせている点、00:17-00:23や00:32-00:33で縦長／正方形素材を黒帯付きのまま16:9タイムラインへ混在させている点、さらに00:17の牛・00:23の巨大ボトル・00:34のヤギ・00:49の飛行機などで色味や接地影・エッジの馴染みが甘い点が作品全体の仕上げ精度を引き下げている。またVFXリールとして加工前後比較や担当工程表記がない点、00:14以降にBGM以外の効果音補強がない点も改善余地として残る。 / 応用価値が高いポイントは3点ある。第一に、00:00-00:14のように「自分のキャラクターと生活空間を模した3DCG導入＋テレビ画面への遷移」を名刺代わりに置く構成は、同業クリエイターとの差別化や記憶定着に極めて有効である。第二に、00:43-00:47の「実写の黒面積（車エンブレム）へ突っ込み、3DCGトンネルを経て別カットへ抜ける」橋渡しは、異なるトーンの複数案件を1本に繋ぐ際のリセット機構として実用性が高い。第三に、00:35や00:40のように実写背景の奥行きレイヤー間にテキスト",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:05",
+          "visualEvent": "晴天の3DCG雲海から黄色い立体文字「MATT THE CREATOR」が現れ、黒い鳥が下部を飛ぶ中、カメラが「O」の中へ突入してアニメ風リビングへ接続する。"
+        },
+        {
+          "timestamp": "00:07-00:14",
+          "visualEvent": "ソファ上の3D人物がリモコンを操作し、ピンク色のレトロCRTテレビ画面「THE 2026 VFX SHOWREEL」へ移行、00:09と00:14にカラーバーのグリッチが発生する。"
+        },
+        {
+          "timestamp": "00:15-00:24",
+          "visualEvent": "地下駐車場のベンツ群、実写人物とCGIゴリラの対面、サンタ帽の牛、3D蜂が飛ぶコンサートポスター、水滴付きビール瓶、スタジアムの巨大ボトルなどが連続展開する。"
+        },
+        {
+          "timestamp": "00:25-00:42",
+          "visualEvent": "巨大化した頭部、木枠ポータル、煙の中のヤギ、3DCGサッカー、動くトピアリー象、3Dドール車、ヤギ囲み、空間固定歌詞、残像ツイン、破砕粒子、空撮バルーン文字、スーパー立体文字「FIKANI AKASI」が連続する。"
+        },
+        {
+          "timestamp": "00:43-00:49",
+          "visualEvent": "歌う唇ペンダントから赤い車のVWエンブレムへ急接近し、暗い吸気口からオレンジとシアンの3D機械トンネルを高速飛行してホログラムUI人物へ接続する。"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:motion-graphics",
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:トラッキング",
+        "kw:モーショングラフィックス"
+      ],
+      "measured_metrics": {
+        "duration_sec": 57.26,
+        "cut_count": 44,
+        "avg_cut_sec": 1.3,
+        "mean_volume_db": -16,
+        "max_volume_db": -0.3,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-26",
       "video_id": "uQ-7Ar150ZY",
@@ -119,6 +511,128 @@
     },
     {
       "date": "2026-12-26",
+      "video_id": "GisqDJ58waI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【インタビュー】山口馬木也さん、初めてのCM出演を語る！_パナソニックホームズ",
+      "url": "https://www.youtube.com/watch?v=GisqDJ58waI",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "DAP-040",
+          "ap_name": "『白背景＋薄いグレー写真＋控えめ見出し』の熱量ゼロ採用ページ病",
+          "severity": "",
+          "match_score": 9.8,
+          "matched_terms": [
+            "白背景",
+            "グレー",
+            "見出",
+            "サイト"
+          ]
+        },
+        {
+          "ap_id": "DAP-026",
+          "ap_name": "『白背景切り抜き商品＋ゴシック箇条書き』の事務的カタログ病",
+          "severity": "",
+          "match_score": 7.6,
+          "matched_terms": [
+            "商品",
+            "ゴシック",
+            "ブランド",
+            "白背景",
+            "世界観"
+          ]
+        },
+        {
+          "ap_id": "DAP-309",
+          "ap_name": "奥行きレイヤー間の空気遠近ティント欠如（全層同彩度で前後が張り付く書き割り化）",
+          "severity": "",
+          "match_score": 7.5,
+          "matched_terms": [
+            "奥行",
+            "欠如",
+            "前後"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、映像編集と音響仕上げは1カメ固定ショットと完全無音の白背景質問テキストカード7枚（2.63秒〜6.65秒）をハードカットで繋ぐ最小限のEPK構成にとどまっており、7分17秒の長尺YouTube動画として話者名テロップ、会話字幕、CMインサート映像、および無音区間の音響的な橋渡し（BGMやルームトーン）が欠如している点が映像表現・リズム面での制約となっている（editingAndMotion: 11, soundAndMix: 12）。なお、軽量プロキシ（640x360・12fps・モノラル）由来の細部解像感や音質・定位は減点対象としていない。 / 参考になる点: 1. 質問設計の巧みさ: Q5（商品の多層性と本人のギャップ）やQ6（狭い土地の活用と限られた条件での表現）のように、俳優個人の体験談を自然に商品のコア価値へ橋渡しする質問構成は、タイアップインタビューの台本設計としてそのまま応用できる。 2. 背景光の1本差し: 固定1カメの和室撮影において、床の間壁面に斜めの光条を落とすだけで画の奥行きと時代劇的な品格を保てる点は低工数の取材撮影でも有効である。 改善余地・注意点:",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "京都の和室セット中央に殿様衣裳・かつら・刀姿の山口馬木也さんが正座した正面固定ミディアムショットから始まり、笑顔を見せる。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "ハードカットで白一色の画面に切り替わり、中央にグレーの細身ゴシック体で「Q1. 撮影お疲れ様でした。CM撮影を終えての感想を教えてください。」のテキストカードが表示される。"
+        },
+        {
+          "timestamp": "01:58",
+          "visualEvent": "腕組みを解き、両手を上下に重ねて「縦に縦に伸ばしていく」動作をしながら、お城の築城術を庶民に提供する映画の着想を語る。"
+        },
+        {
+          "timestamp": "03:20",
+          "visualEvent": "左右に視線と両手を広げ、「今ここにあるセットが20年前ぐらいからそのまま残っている」と身振りでスタジオの空間を示す。"
+        },
+        {
+          "timestamp": "03:56",
+          "visualEvent": "前のめりになりながら右手をカメラ奥へ差し出し、「僕の向こう側には6人ぐらい人がいて、その人たちがみんな失笑してます」と笑顔で話す。"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:モーショングラフィックス",
+        "kw:エンドカード"
+      ],
+      "measured_metrics": {
+        "duration_sec": 436.58,
+        "cut_count": 15,
+        "avg_cut_sec": 29.11,
+        "mean_volume_db": -24.8,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-26",
       "video_id": "BaWrJajJRjA",
       "platform": "youtube",
       "region": "global",
@@ -213,8 +727,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:typography",
         "direction:motion-graphics",
+        "direction:typography",
         "expression:タイポグラフィ・グラフィック",
         "kw:モーショングラフィックス"
       ],
