@@ -1,16 +1,146 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-28T01:32:03+09:00",
+  "updated_at": "2026-12-28T06:22:13+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 14,
-  "matched_canonical_ap_count": 14,
+  "total_promoted_ng_cases": 15,
+  "matched_canonical_ap_count": 15,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-28",
+      "video_id": "ca5Bex5Wr0I",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "制作期間１ヶ月の自作3D‼️ #vtuber  #blender #shorts",
+      "url": "https://www.youtube.com/watch?v=ca5Bex5Wr0I",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-016",
+          "ap_name": "【AIイラスト臭】衣装ディテール（ボタン・ベルト・襟・装飾）の意味不明な溶融",
+          "severity": "high",
+          "match_score": 9.0,
+          "matched_terms": [
+            "衣装",
+            "ディテール",
+            "ボタン",
+            "装飾"
+          ]
+        },
+        {
+          "ap_id": "NG-019",
+          "ap_name": "【AIイラスト臭】無根拠な浮遊パーティクル・光の玉・花びらの過剰乱舞",
+          "severity": "medium",
+          "match_score": 8.3,
+          "matched_terms": [
+            "浮遊",
+            "パーティクル",
+            "画面中",
+            "ドラマチック"
+          ]
+        },
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 7.5,
+          "matched_terms": [
+            "不足",
+            "移動",
+            "ズーム",
+            "画面端",
+            "カメラワーク"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:15-00:42の約28秒間は背景のBlender画面こそ胴体・手・顔・髪へと進むものの、固定ワイプと雑談調トークのままで視覚的メリハリが乏しく中だるみしやすい。また、00:11-00:14の黒帯とアバター・字幕の干渉、00:48「組み込んだモデルを」や00:55「応援してくれる方は」の左右画面端への過密接触、00:52-00:55逆光カットにおける前髪や黒衣装のハイライト白飛び、実測平均-26.1dBの控えめな音圧と終盤BGMボーカル帯域の軽い競合など、プロ商用基準の仕上げ精度には課題が残るため、よく構成された個人投稿レンジとして厳格に採点した。 / 応用・参考ポイントとしては、第一に「冒頭3秒のコメント引用＋表情豹変フック」と「00:11でのゴール予告（完成は最後載せます）」の組み合わせが挙げられる。メイキング系ショートでは結果が見えないと離脱されやすいため、最初に完成への期待を言語化して明示する手法は汎用性が高い。第二に、制作風景を見せる際に「全身/胴体→手指→顔→髪/ボーン」と視聴者が技術の凄さを直感しやすい順（パーツの細分化順）にタイムラプスを並べている点も効果",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:03",
+          "visualEvent": "ブラー解除ズームでジト目キャラクターに質問吹き出しが出現し、ワープトランジションを経て笑顔の「仕方がないなあ」カットへ切り替わる"
+        },
+        {
+          "timestamp": "00:06-00:14",
+          "visualEvent": "Live2Dバストアップの画面中央に黒帯「※完成は最後載せます」が表示され、下の紫縁字幕やキャラクター口元・首元に近接配置される"
+        },
+        {
+          "timestamp": "00:15-00:41",
+          "visualEvent": "左上「制作風景」ラベル＋右下Live2Dワイプ固定のまま、背景にBlenderの胴体・手指・頭部・髪およびボーンの作業画面タイムラプスが進行する"
+        },
+        {
+          "timestamp": "00:42-00:51",
+          "visualEvent": "回転モーションブラー転換でSFラボ風3D空間へ入り、後ろ姿振り返りのバストアップに続いて引きの全身ショットで両手振りモーションを披露する"
+        },
+        {
+          "timestamp": "00:52-00:59",
+          "visualEvent": "強い斜光逆光のバストアップ（前髪上部・黒衣装にハイライト白飛びあり）から横顔上目遣いアップへ切り替わり、右上に赤ハートが浮かぶ"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:アニメーション",
+        "expression:イラスト"
+      ],
+      "measured_metrics": {
+        "duration_sec": 58.82,
+        "cut_count": 15,
+        "avg_cut_sec": 3.92,
+        "mean_volume_db": -26.1,
+        "max_volume_db": -6.5,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-27",
       "video_id": "cuv-duwWcNQ",
@@ -124,8 +254,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:実写+アニメーション",
         "expression:アニメーション",
+        "expression:実写+アニメーション",
         "kw:2Dアニメ",
         "kw:フラットイラスト"
       ],
@@ -253,8 +383,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
-        "expression:アニメーション"
+        "expression:アニメーション",
+        "expression:イラスト"
       ],
       "measured_metrics": {
         "duration_sec": 23.68,
@@ -368,8 +498,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:2Dアニメ",
         "kw:デフォルメ"
       ],
@@ -482,8 +612,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:線画",
         "kw:作画"
       ],
@@ -1328,8 +1458,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:水彩"
       ],
       "measured_metrics": {
@@ -1452,9 +1582,9 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
+        "expression:アニメーション",
         "expression:イラスト",
         "expression:実写+アニメーション",
-        "expression:アニメーション",
         "kw:線画",
         "kw:2Dアニメ"
       ],
@@ -1570,8 +1700,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:背景美術",
         "kw:キャラクターデザイン"
       ],

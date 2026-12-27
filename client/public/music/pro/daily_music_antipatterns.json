@@ -1,16 +1,139 @@
 {
   "schema_version": "daily_music_antipatterns_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-28T01:32:03+09:00",
+  "updated_at": "2026-12-28T06:22:13+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 16,
-  "matched_canonical_ap_count": 16,
+  "total_promoted_ng_cases": 17,
+  "matched_canonical_ap_count": 17,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-28",
+      "video_id": "tmcgYjVCbEE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【名作CM風】雪が舞うようなあるある。 #shorts",
+      "url": "https://www.youtube.com/watch?v=tmcgYjVCbEE",
+      "ai_rating": "C+",
+      "ai_score": 60,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-064",
+          "ap_name": "ギャップ転換CMでのなだらかフェード逃げ（緊張消失）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "ギャップ",
+            "転換",
+            "フェード"
+          ]
+        },
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.0,
+          "matched_terms": [
+            "無音",
+            "ポケット",
+            "パート"
+          ]
+        },
+        {
+          "ap_id": "AP-022",
+          "ap_name": "エンディングなき突然のフェードアウト逃げ",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "突然",
+            "フェードアウト",
+            "テンプレ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "個人クリエイターによる縦型SNSショートコメディとして、CMパロディの音響切り替えと身体演技のギャップという企画意図は成立している。しかし映像技術面では、全4ブロックを単純カットで繋ぐ構成に加え、00:05の不要物映り込み、00:23-00:34の逆光による顔の影落ち、00:31-00:34における衣装と白文字テロップの重なりによる可読性低下、実測max_volume_db=0.0dBに達する粗い音圧処理など、画作り・編集・整音のいずれも個人スマホ撮影の簡易実装水準にとどまるため厳格に減点評価した。 / 応用できるポイントとしては、前半に「無加工に近い日常の環境音・生音（息や鼻すすり）」を聴かせた直後に「高揚感のある歌唱楽曲＋低音ナレーション＋縦書き明朝体」を被せるだけで、低コストな日常映像を瞬時にCMパロディの文脈へ引き込める音響・演出テンプレートが挙げられる。特に00:24-00:30のような生理音から音楽ビートへの転換は、SNSショート動画における視覚と聴覚のフック作りとして実践的である。 一方、実制作への取り入れにあたっての改善点・注意点は以下の3点に集約される。第一に、背景と",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:04",
+          "visualEvent": "団地風の屋外階段を下りてきた演者が手すりに触れた瞬間に吹き飛ぶように階段下へ転げ落ち、地面で仰向けに倒れて叫ぶ"
+        },
+        {
+          "timestamp": "00:18",
+          "visualEvent": "公園でスマートフォンを落とした演者が両手の指を鉤爪状に曲げたまま震えさせ、00:19から縦書き白明朝体テロップが表示される"
+        },
+        {
+          "timestamp": "00:30",
+          "visualEvent": "並木道で腕を組んでいた演者が、急に目をつむり両腕を振ってリズミカルに踊り出し、00:31から白文字テロップが水色と白のインナーに重なって表示される"
+        },
+        {
+          "timestamp": "00:48",
+          "visualEvent": "共用廊下でボトル缶を持ちながら息を吐き続けていた演者が白目を剥いてよろけ、白い壁に寄りかかりながらタイルの床へ崩れ落ちる"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 53.5,
+        "cut_count": 4,
+        "avg_cut_sec": 13.37,
+        "mean_volume_db": -16.4,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
     {
       "date": "2026-12-27",
       "video_id": "pf8d8Qen92g",

@@ -1,16 +1,265 @@
 {
   "schema_version": "daily_video_antipatterns_v1",
   "atlas_domain": "video",
-  "updated_at": "2026-12-28T01:32:03+09:00",
+  "updated_at": "2026-12-28T06:22:13+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 27,
-  "matched_canonical_ap_count": 27,
+  "total_promoted_ng_cases": 29,
+  "matched_canonical_ap_count": 29,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-28",
+      "video_id": "tmcgYjVCbEE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【名作CM風】雪が舞うようなあるある。 #shorts",
+      "url": "https://www.youtube.com/watch?v=tmcgYjVCbEE",
+      "ai_rating": "C+",
+      "ai_score": 60,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-097",
+          "ap_name": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 12.0,
+          "matched_terms": [
+            "移動",
+            "混在",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-117",
+          "ap_name": "1つのカメラPositionプロパティに移動キーと細かい揺れキーを混在させて空間軌道が暴走する（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 12.0,
+          "matched_terms": [
+            "移動",
+            "混在",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-101",
+          "ap_name": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "上部",
+            "合成",
+            "ショート",
+            "縦型"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "個人クリエイターによる縦型SNSショートコメディとして、CMパロディの音響切り替えと身体演技のギャップという企画意図は成立している。しかし映像技術面では、全4ブロックを単純カットで繋ぐ構成に加え、00:05の不要物映り込み、00:23-00:34の逆光による顔の影落ち、00:31-00:34における衣装と白文字テロップの重なりによる可読性低下、実測max_volume_db=0.0dBに達する粗い音圧処理など、画作り・編集・整音のいずれも個人スマホ撮影の簡易実装水準にとどまるため厳格に減点評価した。 / 応用できるポイントとしては、前半に「無加工に近い日常の環境音・生音（息や鼻すすり）」を聴かせた直後に「高揚感のある歌唱楽曲＋低音ナレーション＋縦書き明朝体」を被せるだけで、低コストな日常映像を瞬時にCMパロディの文脈へ引き込める音響・演出テンプレートが挙げられる。特に00:24-00:30のような生理音から音楽ビートへの転換は、SNSショート動画における視覚と聴覚のフック作りとして実践的である。 一方、実制作への取り入れにあたっての改善点・注意点は以下の3点に集約される。第一に、背景と",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:04",
+          "visualEvent": "団地風の屋外階段を下りてきた演者が手すりに触れた瞬間に吹き飛ぶように階段下へ転げ落ち、地面で仰向けに倒れて叫ぶ"
+        },
+        {
+          "timestamp": "00:18",
+          "visualEvent": "公園でスマートフォンを落とした演者が両手の指を鉤爪状に曲げたまま震えさせ、00:19から縦書き白明朝体テロップが表示される"
+        },
+        {
+          "timestamp": "00:30",
+          "visualEvent": "並木道で腕を組んでいた演者が、急に目をつむり両腕を振ってリズミカルに踊り出し、00:31から白文字テロップが水色と白のインナーに重なって表示される"
+        },
+        {
+          "timestamp": "00:48",
+          "visualEvent": "共用廊下でボトル缶を持ちながら息を吐き続けていた演者が白目を剥いてよろけ、白い壁に寄りかかりながらタイルの床へ崩れ落ちる"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 53.5,
+        "cut_count": 4,
+        "avg_cut_sec": 13.37,
+        "mean_volume_db": -16.4,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "ca5Bex5Wr0I",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "制作期間１ヶ月の自作3D‼️ #vtuber  #blender #shorts",
+      "url": "https://www.youtube.com/watch?v=ca5Bex5Wr0I",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-101",
+          "ap_name": "カットが切り替わるたびに上部ヘッダーやロゴが1〜2フレーム消えてチラつく合成ミス（ショート縦型リパーパス対応）",
+          "severity": "P1",
+          "match_score": 12.0,
+          "matched_terms": [
+            "上部",
+            "合成",
+            "ショート",
+            "縦型"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-020",
+          "ap_name": "トランジション見本市（全カット別エフェクト乱用）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "トランジション",
+            "エフェクト",
+            "ワイプ",
+            "ズーム"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-052",
+          "ap_name": "単調な同一ショットサイズ連続（ずっとバストアップ）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "単調",
+            "ショットサイズ",
+            "バストアップ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:15-00:42の約28秒間は背景のBlender画面こそ胴体・手・顔・髪へと進むものの、固定ワイプと雑談調トークのままで視覚的メリハリが乏しく中だるみしやすい。また、00:11-00:14の黒帯とアバター・字幕の干渉、00:48「組み込んだモデルを」や00:55「応援してくれる方は」の左右画面端への過密接触、00:52-00:55逆光カットにおける前髪や黒衣装のハイライト白飛び、実測平均-26.1dBの控えめな音圧と終盤BGMボーカル帯域の軽い競合など、プロ商用基準の仕上げ精度には課題が残るため、よく構成された個人投稿レンジとして厳格に採点した。 / 応用・参考ポイントとしては、第一に「冒頭3秒のコメント引用＋表情豹変フック」と「00:11でのゴール予告（完成は最後載せます）」の組み合わせが挙げられる。メイキング系ショートでは結果が見えないと離脱されやすいため、最初に完成への期待を言語化して明示する手法は汎用性が高い。第二に、制作風景を見せる際に「全身/胴体→手指→顔→髪/ボーン」と視聴者が技術の凄さを直感しやすい順（パーツの細分化順）にタイムラプスを並べている点も効果",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:03",
+          "visualEvent": "ブラー解除ズームでジト目キャラクターに質問吹き出しが出現し、ワープトランジションを経て笑顔の「仕方がないなあ」カットへ切り替わる"
+        },
+        {
+          "timestamp": "00:06-00:14",
+          "visualEvent": "Live2Dバストアップの画面中央に黒帯「※完成は最後載せます」が表示され、下の紫縁字幕やキャラクター口元・首元に近接配置される"
+        },
+        {
+          "timestamp": "00:15-00:41",
+          "visualEvent": "左上「制作風景」ラベル＋右下Live2Dワイプ固定のまま、背景にBlenderの胴体・手指・頭部・髪およびボーンの作業画面タイムラプスが進行する"
+        },
+        {
+          "timestamp": "00:42-00:51",
+          "visualEvent": "回転モーションブラー転換でSFラボ風3D空間へ入り、後ろ姿振り返りのバストアップに続いて引きの全身ショットで両手振りモーションを披露する"
+        },
+        {
+          "timestamp": "00:52-00:59",
+          "visualEvent": "強い斜光逆光のバストアップ（前髪上部・黒衣装にハイライト白飛びあり）から横顔上目遣いアップへ切り替わり、右上に赤ハートが浮かぶ"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 58.82,
+        "cut_count": 15,
+        "avg_cut_sec": 3.92,
+        "mean_volume_db": -26.1,
+        "max_volume_db": -6.5,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-27",
       "video_id": "dwsTO9u8W-8",
