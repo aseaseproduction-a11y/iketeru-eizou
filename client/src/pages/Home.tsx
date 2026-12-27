@@ -445,6 +445,7 @@ export default function Home() {
   if (filters.source) activeFilters.push({ label: `出典 ${sourceFilterOptions.find((item) => item.value === filters.source)?.label || filters.source}`, type: "source", onRemove: () => setSource(null) });
   if (filters.eizo100Only) activeFilters.push({ label: filters.eizo100Year ? `映像作家100人 ${filters.eizo100Year}` : "映像作家100人", type: "eizo100", onRemove: () => setEizo100Only(false) });
   if (filters.showUnavailable) activeFilters.push({ label: "再生不可・非公開を表示", type: "unavailable", onRemove: () => setShowUnavailable(false) });
+  if (filters.showLowAiOverall) activeFilters.push({ label: "B+以下のAI総合評価を表示", type: "lowAiOverall", onRemove: () => setShowLowAiOverall(false) });
 
   // 一覧の無限スクロール表示件数や画面上の絞り込みではなく、全公開動画を抽選母集団にする。
   const allVideosForInspiration = useMemo(

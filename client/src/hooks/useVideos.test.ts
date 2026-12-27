@@ -165,7 +165,7 @@ describe("buildMetadataFilterOptions", () => {
 });
 
 describe("未入力メタデータフィルター", () => {
-  it("AI総合評価はB+以上と未評価を既定表示し、B以下だけを切り替え対象にする", () => {
+  it("AI総合評価はA-以上と未評価を既定表示し、B+以下だけを切り替え対象にする", () => {
     const baseVideo = (id: string, aiOverallRating: string): Video => ({
       id, platform: "youtube", title: id, thumbnail: "", videoUrl: `https://www.youtube.com/watch?v=${id}`, embedUrl: "",
       genres: [], products: [], directions: [], tones: [], allTags: [], purposes: [], expressions: [], toneEmotions: [], toneVisuals: [], toneTechniques: [], productions: [],
@@ -178,12 +178,13 @@ describe("未入力メタデータフィルター", () => {
     };
 
     expect(isLowAiOverallVideo(baseVideo("allowed", "A-"))).toBe(false);
+    expect(isLowAiOverallVideo(baseVideo("low-b-plus", "B+"))).toBe(true);
     expect(isLowAiOverallVideo(baseVideo("low", "B"))).toBe(true);
-    expect(applyVideoFilters(videos, filters).map((video) => video.aiOverallRating)).toEqual(["S+", "S", "S-", "A+", "A", "A-", "B+", ""]);
+    expect(applyVideoFilters(videos, filters).map((video) => video.aiOverallRating)).toEqual(["S+", "S", "S-", "A+", "A", "A-", ""]);
     expect(applyVideoFilters(videos, { ...filters, showLowAiOverall: true })).toHaveLength(11);
   });
 
-  it("校正済み動画では旧評価ではなく校正ランク・校正スコアでB以下非表示を判定する", () => {
+  it("校正済み動画では旧評価ではなく校正ランク・校正スコアでB+以下非表示を判定する", () => {
     const mk = (id: string, overrides: Partial<Video>): Video => ({
       id, platform: "youtube", title: id, thumbnail: "", videoUrl: `https://www.youtube.com/watch?v=${id}`, embedUrl: "",
       genres: [], products: [], directions: [], tones: [], allTags: [], purposes: [], expressions: [], toneEmotions: [], toneVisuals: [], toneTechniques: [], productions: [],
@@ -191,8 +192,9 @@ describe("未入力メタデータフィルター", () => {
       ...overrides,
     });
     const calLowWithHighOld = mk("cal-low", { aiOverallRating: "A", calibratedScore: 70, calibratedRank: "B" });
-    const calLowNoRank = mk("cal-low-norank", { aiOverallRating: "A+", calibratedScore: 65, calibratedRank: null });
-    const calHighWithLowOld = mk("cal-high", { aiOverallRating: "B", calibratedScore: 75, calibratedRank: "B+" });
+    const calLowNoRank = mk("cal-low-norank", { aiOverallRating: "A+", calibratedScore: 77, calibratedRank: null });
+    const calLowBPlus = mk("cal-b-plus", { aiOverallRating: "A", calibratedScore: 75, calibratedRank: "B+" });
+    const calHighWithLowOld = mk("cal-high", { aiOverallRating: "B", calibratedScore: 78, calibratedRank: "A-" });
     const calTop = mk("cal-top", { aiOverallRating: "A-", calibratedScore: 86, calibratedRank: "A+" });
     const filters: FilterState = {
       search: "", genre: null, product: null, direction: null, tone: null, purpose: null, expression: null, toneEmotion: null, toneVisual: null, toneTechnique: null,
@@ -201,12 +203,13 @@ describe("未入力メタデータフィルター", () => {
 
     expect(isLowAiOverallVideo(calLowWithHighOld)).toBe(true);
     expect(isLowAiOverallVideo(calLowNoRank)).toBe(true);
+    expect(isLowAiOverallVideo(calLowBPlus)).toBe(true);
     expect(isLowAiOverallVideo(calHighWithLowOld)).toBe(false);
     expect(isLowAiOverallVideo(calTop)).toBe(false);
 
-    const list = [calLowWithHighOld, calLowNoRank, calHighWithLowOld, calTop];
+    const list = [calLowWithHighOld, calLowNoRank, calLowBPlus, calHighWithLowOld, calTop];
     expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["cal-high", "cal-top"]);
-    expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(4);
+    expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true })).toHaveLength(5);
   });
 
   it("未視聴・未検証は低評価表示ONでも公開一覧から除外し、明示的なfull_watchedは誤除外しない", () => {
@@ -245,9 +248,9 @@ describe("未入力メタデータフィルター", () => {
     expect(isLowAiOverallVideo(watchedLow)).toBe(true);
 
     const list = [unwatchedPending, unwatchedHigh, unverifiedShort, pendingByStatus, explicitFullWatched, nullScopeWatched, watchedLow];
-    // 通常一覧: 視聴済みかつB+以上のみ表示
+    // 通常一覧: 視聴済みかつA-以上のみ表示
     expect(applyVideoFilters(list, filters).map((v) => v.id)).toEqual(["explicit-full", "watched-ok"]);
-    // 低評価表示ON: 視聴済みのB以下は表示されるが、未視聴・評価保留は依然として除外される
+    // 低評価表示ON: 視聴済みのB+以下は表示されるが、未視聴・評価保留は依然として除外される
     expect(applyVideoFilters(list, { ...filters, showLowAiOverall: true }).map((v) => v.id)).toEqual(["explicit-full", "watched-ok", "watched-low"]);
   });
 

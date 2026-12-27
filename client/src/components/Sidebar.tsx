@@ -224,7 +224,7 @@ export default function Sidebar({
             }`}
             aria-pressed={filters.showLowAiOverall}
           >
-            <span>B以下のAI総合評価</span>
+            <span>B+以下のAI総合評価</span>
             <span className="font-medium">{filters.showLowAiOverall ? "非表示に戻す" : `表示 (${lowAiOverallCount})`}</span>
           </button>
         )}
