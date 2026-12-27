@@ -18,7 +18,7 @@ function renderSidebar(overrides: Partial<React.ComponentProps<typeof Sidebar>> 
     onGenreChange: vi.fn(), onProductChange: vi.fn(), onDirectionChange: vi.fn(), onToneChange: vi.fn(),
     onPurposeChange: vi.fn(), onExpressionChange: vi.fn(), onToneEmotionChange: vi.fn(), onToneVisualChange: vi.fn(),
     onToneTechniqueChange: vi.fn(), onProductionChange: vi.fn(), onProductionRoleChange: vi.fn(), onPrivateRatingChange: vi.fn(),
-    onAiOverallRatingChange: vi.fn(), onAiDirectionRatingChange: vi.fn(), onAiTechniqueRatingChange: vi.fn(), onEizo100Change: vi.fn(), onEizo100YearChange: vi.fn(), onShowUnavailableChange: vi.fn(), onClearAll: vi.fn(),
+    onAiOverallRatingChange: vi.fn(), onAiDirectionRatingChange: vi.fn(), onAiTechniqueRatingChange: vi.fn(), onEizo100Change: vi.fn(), onEizo100YearChange: vi.fn(), onShowUnavailableChange: vi.fn(), onShowLowAiOverallChange: vi.fn(), onClearAll: vi.fn(),
   };
   render(<Sidebar
     filters={filters}
@@ -133,6 +133,13 @@ describe("Sidebar 未入力フィルター", () => {
     const callbacks = renderSidebar({ unavailableCount: 2 });
     fireEvent.click(screen.getByText("削除・非公開の動画"));
     expect(callbacks.onShowUnavailableChange).toHaveBeenCalledWith(true);
+  });
+
+  it("B+以下のAI総合評価の表示切替を操作できる", () => {
+    const callbacks = renderSidebar({ lowAiOverallCount: 12 });
+    expect(screen.getByText("表示 (12)")).toBeTruthy();
+    fireEvent.click(screen.getByText("B+以下のAI総合評価"));
+    expect(callbacks.onShowLowAiOverallChange).toHaveBeenCalledWith(true);
   });
 
   it("役割の選択では人物・会社候補を切り替え、人物・会社の選択で絞り込み操作を発火する", () => {

@@ -184,7 +184,7 @@ export function isUnavailableVideo(video: Video): boolean {
   return ["unavailable_deleted", "unavailable_private"].includes(video.embedReason ?? "");
 }
 
-const HIGH_AI_OVERALL_RATINGS = new Set(["B+", "A-", "A", "A+", "S-", "S", "S+"]);
+const HIGH_AI_OVERALL_RATINGS = new Set(["A-", "A", "A+", "S-", "S", "S+"]);
 
 /**
  * 本編未視聴・未検証（metadata_only_unwatched / triage_unverified_short 等）または評価保留（evaluationStatus === "pending_review"）の動画を判定する。
@@ -207,7 +207,7 @@ export function isUnwatchedOrUnverifiedVideo(video: Video): boolean {
 }
 
 /**
- * B以下の入力済みAI総合評価を既定では一覧から除外する。
+ * B+以下の入力済みAI総合評価を既定では一覧から除外する。
  * 校正済み動画は校正ランク（または校正スコア換算ランク）で判定し、
  * 未校正動画は aiOverallRating で判定する。
  * （未視聴・未検証作品の除外は isUnwatchedOrUnverifiedVideo で独立して行う）
