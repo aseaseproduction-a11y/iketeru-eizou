@@ -1,12 +1,12 @@
 {
   "schema_version": "daily_music_evidence_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-27T06:22:05+09:00",
+  "updated_at": "2026-12-27T09:42:40+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "AIの全尺視聴申告・入力ファイル・実測値・領域適格性をTiDB/Pドライブと照合済み（確定レシピ本体は非改変）",
-  "total_promoted_a_minus_plus": 80,
+  "total_promoted_a_minus_plus": 81,
   "rejected_at_promotion_count": 0,
   "items": [
     {
@@ -1203,11 +1203,11 @@
         }
       ],
       "eligibility_signals": [
-        "genre:mv",
         "genre:opening",
+        "genre:mv",
         "direction:sound-sync",
-        "purpose:MV",
         "purpose:OPED",
+        "purpose:MV",
         "kw:ブレイク"
       ],
       "evidence_excerpt": "実視聴において音声を直接聴取した（audioObservationStatus: observed）。使用楽曲は概要欄および本編クレジット（01:22）記載の既存楽曲、ナナホシ管弦楽団 feat. GUMI「絶対絶命」（TVサイズOP尺相当の約90秒構成）である。ffmpeg実測値は平均音量 -15.7 dB、最大音量 -0.8 dB、無音区間（silences）は0件であり、冒頭00:00から終端01:30まで歪みや極端なレベル低下のない安定したロックサウンドの音圧で鳴り続けている。 独立した効果音（SE）や環境音・フォーリーは重ねられていないが、OP",
@@ -1456,6 +1456,164 @@
         ],
         "ai_rating": "A-",
         "ai_score": 80,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "NOA_1k352Fg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【新予告！決算編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+      "url": "https://www.youtube.com/watch?v=NOA_1k352Fg",
+      "ai_rating": "A-",
+      "ai_score": 78,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-162",
+          "recipe_name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 9.0,
+          "matched_terms": [
+            "タイポ",
+            "同期",
+            "連打",
+            "ピーク"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-091",
+          "recipe_name": "M/S EQによる低域120Hz完全モノ化＆Side開拡",
+          "domain_or_category": "mix_master_space",
+          "match_score": 8.3,
+          "matched_terms": [
+            "M/S",
+            "低域",
+            "完全",
+            "ロック",
+            "kHz"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-119",
+          "recipe_name": "スタジアム大空間ライブ・ドライ低域×巨大空間上物分離（bVdCJluq0RE由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ライブ",
+            "ドライ",
+            "低域"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 音響構成の二段切り替え: 冒頭00:00-00:01（実測0.00-0.61sの無音区間を含む）の静かな立ち上がりから、前半は台詞（「この役立たずが！」「要領悪いんじゃない？」「いい人ですよねえ」）と抑えた不穏な劇伴、そして主人公の叫びを前面に出した生々しい会話主体ミックス。 - インパクトSEと主題歌イン: 00:13-00:14の転換点で打撃的・低域寄りのインパクトSEを鳴らした直後、ASIAN KUNG-FU GENERATIONのロックギターとドラムが勢いよく立ち上がる。後半は疾走感のあるバンドサウンドの上で主人公のモノローグと番組告知ナレー",
+      "measured_telemetry": {
+        "video_id": "NOA_1k352Fg",
+        "title": "【新予告！決算編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 26,
+        "measured_cuts_per_10s": 8.64,
+        "cut_counts_10bin": [
+          3,
+          3,
+          2,
+          1,
+          4,
+          3,
+          4,
+          3,
+          1,
+          2
+        ],
+        "cut_density_10bin": [
+          9.97,
+          9.97,
+          6.65,
+          3.32,
+          13.29,
+          9.97,
+          13.29,
+          9.97,
+          3.32,
+          6.65
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -34.15,
+            -27.22,
+            -29.93,
+            -27.18,
+            -22.75,
+            -24.68,
+            -24.39,
+            -24.51,
+            -22.55,
+            -28.92
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            37.6,
+            11.4,
+            37.9,
+            80.8,
+            62.1,
+            64.9,
+            63.7,
+            82.7,
+            21.1
+          ],
+          "mean_db": -26.63,
+          "peak_db": -16.31,
+          "dynamic_range_db": 8.75,
+          "breather_ratio_pct": 7.5,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          1.1,
+          1.767,
+          2.6,
+          4.267,
+          4.967,
+          5.767,
+          6.7,
+          7.833,
+          9.033,
+          13.5,
+          13.533,
+          13.6,
+          14.667,
+          15.5,
+          16.2,
+          17.167,
+          18.1,
+          18.833,
+          19.7,
+          20.6,
+          21.533,
+          22.5,
+          23.633,
+          25.167,
+          27.167,
+          28.2
+        ],
+        "ai_rating": "A-",
+        "ai_score": 78,
         "calibration_status": "uncalibrated"
       },
       "verified_observation_scope": "full_watched",
@@ -4595,11 +4753,11 @@
         }
       ],
       "eligibility_signals": [
-        "genre:mv",
         "genre:opening",
+        "genre:mv",
         "direction:sound-sync",
-        "purpose:MV",
         "purpose:OPED",
+        "purpose:MV",
         "kw:音ハメ"
       ],
       "evidence_excerpt": "- 音響構成と実測データ: 楽曲のみのステレオマスター音源（本プロキシではモノラル確認）で構成されており、独立した効果音やセリフは入れない純粋なMV仕様。実測音量はmean_volume_db -10.1 dB / max_volume_db 0.0 dBと現代の配信基準に沿った十分な音圧とダイナミクスを持つ。 - 音楽構造と映像同期: - 00:00-00:15: 撥弦楽器風の乾いたリフと手拍子系パーカッションのリズムに1秒刻みの日常カットを合わせ、00:14-00:15のスネア連打に連続短カットを同期。 - 00:46・03:08: ボーカルのロング",
@@ -8042,8 +8200,8 @@
       "eligibility_signals": [
         "genre:mv",
         "direction:sound-sync",
-        "purpose:MV",
         "purpose:OPED",
+        "purpose:MV",
         "kw:ブレイク",
         "kw:Bメロ"
       ],

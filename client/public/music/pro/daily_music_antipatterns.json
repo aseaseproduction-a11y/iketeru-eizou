@@ -1,16 +1,278 @@
 {
   "schema_version": "daily_music_antipatterns_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-27T06:22:09+09:00",
+  "updated_at": "2026-12-27T09:42:43+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 11,
-  "matched_canonical_ap_count": 11,
+  "total_promoted_ng_cases": 16,
+  "matched_canonical_ap_count": 16,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-27",
+      "video_id": "pf8d8Qen92g",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "2026 VFX Showreel And Animation",
+      "url": "https://www.youtube.com/watch?v=pf8d8Qen92g",
+      "ai_rating": "B-",
+      "ai_score": 64,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 9.0,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "崩壊",
+            "パート",
+            "ドロップ"
+          ]
+        },
+        {
+          "ap_id": "AP-121",
+          "ap_name": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
+          "severity": "P0",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "不自然"
+          ]
+        },
+        {
+          "ap_id": "AP-136",
+          "ap_name": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "不自然"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "密度重視（足し算設計）",
+      "ng_excerpt": "課題が残るため、商用プロ品質基準（78点以上）やB+ライン（73点以上）には届かない個人クリエイター水準として厳格に評価した。 / 応用・参考にできるポイントは3点ある。第一に、冒頭2秒で「完成VFX→素のグリーンバック」を見せて視聴者の興味を掴み、吐息SEを挟んで本編ビートへ入る導入構成（00:00-00:03）。第二に、単なるビフォーアフターに留まらず、黒背景→環境合成→カラー比較スプリット→最終ルックへと段階的にレイヤーを積み上げて見せるブレイクダウン手法（00:18-00:20）。第三に、グリーンスーツ演者に小道具（チェスの駒）を実際に動かさせ、その動きを消去しつつ煙状エフェクトのガイドに使う実写合成の工夫（00:43-00:47）であ",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "青いパーカーの人物が砂嵐の街へ歩く合成映像（00:00-00:01）から、00:02に屋外のシワのある緑布の前に立つ素プレートへ急転する。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "夕暮れの野外で構えた刀身にシアンブルーに輝くライトセーバーブレードを合成し、00:04に緑色の水平モーションブラーで切り替わる。"
+        },
+        {
+          "timestamp": "00:18",
+          "visualEvent": "黒背景に燃える家屋と人物の切り抜きから、草木・ヤシの木追加、画面半分の色調比較スプリットを経て、赤い夜間火災ルックへと段階構築される。"
+        },
+        {
+          "timestamp": "00:29",
+          "visualEvent": "Scene View / Camera View表示の3DCG作業画面（00:29-00:30）から、円柱が床を割りオレンジの亀裂が走るレンダー映像（00:32-00:34）へ移行する。"
+        },
+        {
+          "timestamp": "00:35",
+          "visualEvent": "暗い嵐の空を背景に立つ男性シルエットの背後で稲妻が立て続けに閃き、空と輪郭光が明滅する。"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:ブレイク",
+        "kw:スネア",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 52.69,
+        "cut_count": 37,
+        "avg_cut_sec": 1.42,
+        "mean_volume_db": -12.9,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "cuv-duwWcNQ",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Showreel 2020–2026 | Motion Graphics, 3D, VFX & Multimedia Design",
+      "url": "https://www.youtube.com/watch?v=cuv-duwWcNQ",
+      "ai_rating": "B-",
+      "ai_score": 66,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-108",
+          "ap_name": "終端ギロチン切断（ブツ切り終了）",
+          "severity": "P1",
+          "match_score": 8.3,
+          "matched_terms": [
+            "終端",
+            "切断",
+            "終了",
+            "リバーブ",
+            "不自然"
+          ]
+        },
+        {
+          "ap_id": "AP-121",
+          "ap_name": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
+          "severity": "P0",
+          "match_score": 7.5,
+          "matched_terms": [
+            "無音",
+            "不自然",
+            "デジタル"
+          ]
+        },
+        {
+          "ap_id": "AP-136",
+          "ap_name": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く（15秒Web CM 高速展開仕様）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "無音",
+            "不自然",
+            "デジタル"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "intentAchievement",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "冒頭00:02-00:08の酒類ボトル3DCG（赤色バックライト演出やUI連動）および00:55-00:56の陶器花瓶3DCG（柔和なライティングと質感描写）は商業制作物としての水準を備えており、2D・3D・VFX・タイポグラフィを横断するスキルの広さも確認できる。しかし、ショーリール作品としての総合設計に明確な減点要因が集中している。第一に構成面で、冒頭タイトルスレートと末尾エンドカード（クリエイター名・連絡先）が共に欠落しており、中盤00:26-00:47（約21秒間）が単一の2D行政インフォグラフィックアニメに偏重して前半・後半のテンポを分断している。第二に音響面で、実測mean_volume_db -15.3dB / max / 実制作でショーリールや複数案件紹介ムービーを組む際の反面教師かつ改善ポイントとして、以下の4点が挙げられる。 1. 冒頭と末尾のスレート実装: 00:00-00:02でいきなり他作品の素材に入るのではなく、最初の1.5〜2秒でクリエイター名・職種・核心となるキャッチコピーを提示し、末尾には必ず最低2〜3秒のエンドカード（氏名・ポートフォリオURL・連絡",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "タイトルスレート無しで、廃墟風の実写室内空間に透明・虹色反射を持つ4つの球体が浮遊して変形合体するVFXカットから始まる"
+        },
+        {
+          "timestamp": "00:05",
+          "visualEvent": "黒暗室に赤いバックライトが差し込み、DEVÓRAME OTRA VEZ（Mezcal Ancestral）の黒ボトルが立体的に回転出現する3DCGへ切り替わる"
+        },
+        {
+          "timestamp": "00:19",
+          "visualEvent": "白閃光を挟み、赤背景の女性候補者実写切り抜き・LLEGAの青文字・原色図形ワイプが連続する選挙キャンペーンモーションへ展開"
+        },
+        {
+          "timestamp": "00:28",
+          "visualEvent": "ドミニカ共和国大統領府向けの2Dフラットイラスト・インフォグラフィックアニメへ移行し、00:47まで約20秒間連続する"
+        },
+        {
+          "timestamp": "00:48",
+          "visualEvent": "縦長3分割レイアウトになり、左列にFEELING LUCKY?の金貨とダイス、中央に泡を噴く銃、右列に液状の数字7の3DCGが並列表示される"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:シンセ",
+        "kw:フォーリー",
+        "kw:サブベース",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 57.12,
+        "cut_count": 64,
+        "avg_cut_sec": 0.89,
+        "mean_volume_db": -15.3,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
     {
       "date": "2026-12-27",
       "video_id": "PXJf2vMZxlg",
@@ -131,6 +393,342 @@
         "cut_count": 11,
         "avg_cut_sec": 2.15,
         "mean_volume_db": -10.6,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "8TAtY_XjNLM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Joshinのひと足早い初売セール🎍",
+      "url": "https://www.youtube.com/watch?v=8TAtY_XjNLM",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-094",
+          "ap_name": "テック製品AR機能CMでの耳障りな高域ビープ音連打",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "製品",
+            "機能",
+            "LED"
+          ]
+        },
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.0,
+          "matched_terms": [
+            "無音",
+            "パート",
+            "ドロップ"
+          ]
+        },
+        {
+          "ap_id": "AP-132",
+          "ap_name": "全16分音符が50.0%完全等間隔・同一ベロシティで並ぶオルゴール的機械打ち込み（150BPM 高密度ボカロポップ応用）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "同一",
+            "高密度",
+            "応用"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "密度重視（足し算設計）",
+      "ng_excerpt": "一方で、全編同一のゴールド集中線背景による単調さや白物家電との明度干渉、商品切り抜き写真の平面的な並列、定型的なスライド／ポップイン中心のモーション処理、極小注釈の視認負荷など、映像表現やルックの洗練度・創意工夫は一般的なチラシモーションCMの範囲にとどまっている。 / 参考ポイント: 1. 音声と視覚の情報分担: 15秒尺で4商品を扱う際、ナレーションは左側の代表商品2点（「エアコン5万9800円」「LED照明2450円など」）のみに絞り、右側の2点は大きな価格表示と限定タグで視覚訴求する割り切りは、短尺CMの詰まりを防ぐ実務テクニックとして流用できる。 2. 前後サンドイッチの干支ギミック: 冒頭（馬が突く）と末尾（羊が突く）で同じ鐘とキャラクターを使いながら役割を入れ替えることで、説明台詞なしに「年の切り替わり」を1秒未満で視覚化している。 改善点・注意点: 1. 背景と白物",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "ゴールド集中線と星パーティクル背景に門松・緑青の鐘・馬のイラストが現れ、「今年もやります！ Joshin」ロゴが回転しながら飛び込み、00:00.5に羊と「ひと足早い」「初売セール」が出現"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "馬が鐘を突き、赤い「ドーン！」の文字と赤い集中線フラッシュが発生、背景に紅白の「福」入り紙袋イラストが多数ポップアップする"
+        },
+        {
+          "timestamp": "00:05",
+          "visualEvent": "福袋がブラー付きで退場し、左に6畳用冷暖房エアコン（59,800円・標準取付工事代込み）、右に32V型液晶テレビ（34,800円）が並列表示される"
+        },
+        {
+          "timestamp": "00:07",
+          "visualEvent": "ブラー付きズームトランジションで、左にLEDシーリングライト（2,450円）、右に単三・単四アルカリ電池4本（各100円・アプリクーポン帯付き）へ切り替わる"
+        },
+        {
+          "timestamp": "00:10",
+          "visualEvent": "「阪神タイガース 開幕戦ペアチケット」の見出し下に球団ロゴと「3月26日・27日・28日 京セラドーム大阪 阪神vs広島戦 50組100名様 抽選でプレゼント」のバナーが表示される"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:ドロップ",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 15.07,
+        "cut_count": 3,
+        "avg_cut_sec": 5.02,
+        "mean_volume_db": -28.3,
+        "max_volume_db": -11.5,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "7sWmYQWys5M",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "CRY IN NAVY / Original Music Video【アニメーションMV】",
+      "url": "https://www.youtube.com/watch?v=7sWmYQWys5M",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-156",
+          "ap_name": "伴奏ステム（ピアノ・ギター・パッド）をドラムと同等音量（-0.1dB前後）で並べてドラムの芯と未マスタリングCrest（<14dB）が潰れる",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "ピアノ",
+            "ギター",
+            "ドラム",
+            "立体感"
+          ]
+        },
+        {
+          "ap_id": "AP-063",
+          "ap_name": "縦スマホ→横ワイド転換時のステレオ幅固定放置",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "スマホ",
+            "ワイド",
+            "ステレオ",
+            "モノラル"
+          ]
+        },
+        {
+          "ap_id": "AP-124",
+          "ap_name": "イントロ0秒目からラストまで同じ音圧・同じ高域の壁が鳴り続けサビがどこだか分からない",
+          "severity": "P0",
+          "match_score": 7.5,
+          "matched_terms": [
+            "イントロ",
+            "ラスト",
+            "高域"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、1番〜2番〜ラスサビにおける同一・酷似カットの反復再利用が目立ち終盤の展開力が鈍る点、明朝体リリックの配置と横ブラーモーションが画一的で白地と重なり視認性が落ちる箇所（00:09, 01:01, 01:51等）がある点、さらに本編終了後（03:32-03:38）の汎用グレー背景のロゴアウトロが余韻を断ち切っている点がプロ水準の参考品質へ届く上での明確な課題であり、厳格基準における凡庸〜個人制作上位の水準として評価した。 / 参考になるポイントとして、生成AI動画の「長尺の動作維持が難しく、動きが単調になりやすい」という弱点を、斜めスプリット画面での複数パーツ（瞳・手元・足元・引き）の同時レイアウト、Z軸の矩形フレーム通過、輪郭線画のレイヤーオフセット、および「夜（無彩色＋濃紺）→朝（太陽光＋青空）」という色調アークで補完し、1本のMVとしての統一感を作った構成力は、低予算・少人数案件の参考になる。 一方で改善点（減点要因と改善効果）は以下の3点に集約される。 1. 後半のカット反復の解消：1番〜2番〜ラスサビにかけて同一カットや階段・",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "夜の濡れた横断歩道の俯瞰映像に青い光線が斜めに走り、右下に明朝体リリック「CRY IN NAVY / NAVY 朝が来ない」が表示される"
+        },
+        {
+          "timestamp": "00:14",
+          "visualEvent": "地下鉄B3ホームの柱横に白シャツ・黒ワイドパンツの人物が佇むカットへ切り替わり、続く00:16のブーツ歩行ローアングルへ繋がる"
+        },
+        {
+          "timestamp": "02:18",
+          "visualEvent": "2サビの激しいトンネル演出から暗転を経て、夜の屋上フェンス前に立つ人物の後ろ姿へ切り替わり、「MAYBE MAYBE」が画面中央に現れる"
+        },
+        {
+          "timestamp": "02:41",
+          "visualEvent": "白背景を背にした横顔の口元横に水平ラインと「CRY IN NAVY 明けてゆく」が配置され、02:43にかけて右側から青い光が差し込み階段シーンへ繋がる"
+        },
+        {
+          "timestamp": "03:35",
+          "visualEvent": "03:32で本編が黒画面へフェードアウトした後、ダークグレー背景に集束したパーティクルから「AI Sound Create T」のテキストとアイコンが表示される"
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:落ちサビ",
+        "kw:Aメロ",
+        "kw:Bメロ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 217.97,
+        "cut_count": 116,
+        "avg_cut_sec": 1.88,
+        "mean_volume_db": -19.4,
+        "max_volume_db": -4.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "r-TQtOIYyII",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【制作実績】採用動画｜ネディア 中途採用（ネットワーク事業部）｜動画制作 Heat",
+      "url": "https://www.youtube.com/watch?v=r-TQtOIYyII",
+      "ai_rating": "B",
+      "ai_score": 71,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "パート"
+          ]
+        },
+        {
+          "ap_id": "AP-041",
+          "ap_name": "ドラムの音色時代感・質感バラバラ病",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ドラム",
+            "スネア",
+            "一体感"
+          ]
+        },
+        {
+          "ap_id": "AP-121",
+          "ap_name": "ブレイクの無音キメで全トラックを0.0乗算し『回線が切れたような不自然なデジタル無音穴』が空く",
+          "severity": "P0",
+          "match_score": 6.0,
+          "matched_terms": [
+            "ブレイク",
+            "無音"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、00:25の「ANNALYZER」誤植や00:33の不要な読点「物事を、行う」などの文字校正ミス、序盤の汎用イメージ実写と終盤の職場実写のトーン不統一、平均-7.6dB・最大0.0dBの高音圧張り付きによる緩急不足が仕上がり精度を下げているため、商用標準〜やや粗の残る段階として厳格に査定した。 / - 応用ポイント: 無音2.6秒からライザー経由でビートに入る導入フックと、4タイプの色分け反復フォーマットは、求職者の自己診断を促す採用動画の定石としてそのまま転用しやすい。 - 改善ポイント1（表記校正の徹底）: 英単語スペル（ANALYZER）や読点位置、見出し品詞の統一をプリフライト工程でチェックするだけで品質の印象が大きく向上する。 - 改善ポイント2（実写上の可読性とグレーディング）: 実写カットに白文字を乗せる際は、背景の露出をわずかに落とす・極薄い暗幕グラデーションを敷くなどの処理を入れ、イメージカ",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:04",
+          "visualEvent": "黒背景に「ねえ、君は」「転職がゴールだと思ってない？」が静かに表示された後、フラッシュして白文字「違う」へ切り替わる"
+        },
+        {
+          "timestamp": "00:19-00:25",
+          "visualEvent": "青・黒・ライトグレーの配色切り替えでタイプ1の行動特性を表示し、末尾に「分析者」および「ANNALYZER」の英語見出しが出る"
+        },
+        {
+          "timestamp": "00:51-00:55",
+          "visualEvent": "PC操作の手元・会議風景・サーバーラック前作業の実写カットの上に、白ゴシックの文字「強みを理解し」「君に秘めた才能を」「探求心を持って」が乗る"
+        },
+        {
+          "timestamp": "01:04-01:09",
+          "visualEvent": "黒背景の「株式会社ネディアが導入する」からオフホワイト背景・黒文字「ストレングス採用!!」へ切り替わり静止保持される"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:ブレイク",
+        "kw:シンセ",
+        "kw:スネア",
+        "kw:ライザー",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 69.1,
+        "cut_count": 101,
+        "avg_cut_sec": 0.68,
+        "mean_volume_db": -7.6,
         "max_volume_db": 0,
         "audio_track_present": true,
         "measured_silent": false

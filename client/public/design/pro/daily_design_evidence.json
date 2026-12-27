@@ -1,12 +1,12 @@
 {
   "schema_version": "daily_design_evidence_v1",
   "atlas_domain": "design",
-  "updated_at": "2026-12-27T06:22:05+09:00",
+  "updated_at": "2026-12-27T09:42:40+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "AIの全尺視聴申告・入力ファイル・実測値・領域適格性をTiDB/Pドライブと照合済み（確定レシピ本体は非改変）",
-  "total_promoted_a_minus_plus": 84,
+  "total_promoted_a_minus_plus": 86,
   "rejected_at_promotion_count": 0,
   "items": [
     {
@@ -1454,6 +1454,316 @@
           57.941,
           58.942,
           60.06
+        ],
+        "ai_rating": "A-",
+        "ai_score": 78,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "NOA_1k352Fg",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【新予告！決算編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+      "url": "https://www.youtube.com/watch?v=NOA_1k352Fg",
+      "ai_rating": "A-",
+      "ai_score": 78,
+      "matched_recipes": [
+        {
+          "recipe_id": "DT-PRO-023",
+          "recipe_name": "登壇スライド『静と動・緩急リズム』設計（24pt下限×1スライド1焦点×転換ブレイク）",
+          "domain_or_category": "slide_deck",
+          "match_score": 8.3,
+          "matched_terms": [
+            "緩急",
+            "転換",
+            "データ",
+            "グラフ"
+          ]
+        },
+        {
+          "recipe_id": "DT-PRO-289",
+          "recipe_name": "縦型9:16ショート動画式 UI干渉ゼロ中央下段セーフゾーン字幕設計（下部22%・右端14%回避）",
+          "domain_or_category": "banner",
+          "match_score": 7.6,
+          "matched_terms": [
+            "干渉",
+            "下部",
+            "右端",
+            "実制作",
+            "データ"
+          ]
+        },
+        {
+          "recipe_id": "DT-PRO-004",
+          "recipe_name": "コンセプト固有の質感グラフィック×行密着ハイライト帯タイポ",
+          "domain_or_category": "surface_and_contrast",
+          "match_score": 7.5,
+          "matched_terms": [
+            "コンセプト",
+            "タイポ",
+            "テクスチャ",
+            "視認性"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:typography",
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス"
+      ],
+      "evidence_excerpt": "- カメラワークと空間構成: 前半（00:00-00:13）はPCデスクに縛られた正面・斜めのミディアムショットや、年配上司がフレーム右端から画面を侵食するタイトな構図で心理的閉塞感を表現している。後半（00:14以降）は同じオフィス空間でも引きの全景（00:27）や、背後に奥行きの抜けた空間（00:24, 00:28）を使い、視界の開放感を出している。 - ライティングとカラー設計: 前半はオフィス蛍光灯の冷たいシアン〜グリーン寄りの色調や、夜間ロケの暗い背景・低彩度な肌トーンで疲労感を強調。00:14以降は衣装のスカジャン（エメラルドグリーンとゴール",
+      "measured_telemetry": {
+        "video_id": "NOA_1k352Fg",
+        "title": "【新予告！決算編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 26,
+        "measured_cuts_per_10s": 8.64,
+        "cut_counts_10bin": [
+          3,
+          3,
+          2,
+          1,
+          4,
+          3,
+          4,
+          3,
+          1,
+          2
+        ],
+        "cut_density_10bin": [
+          9.97,
+          9.97,
+          6.65,
+          3.32,
+          13.29,
+          9.97,
+          13.29,
+          9.97,
+          3.32,
+          6.65
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -34.15,
+            -27.22,
+            -29.93,
+            -27.18,
+            -22.75,
+            -24.68,
+            -24.39,
+            -24.51,
+            -22.55,
+            -28.92
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            37.6,
+            11.4,
+            37.9,
+            80.8,
+            62.1,
+            64.9,
+            63.7,
+            82.7,
+            21.1
+          ],
+          "mean_db": -26.63,
+          "peak_db": -16.31,
+          "dynamic_range_db": 8.75,
+          "breather_ratio_pct": 7.5,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          1.1,
+          1.767,
+          2.6,
+          4.267,
+          4.967,
+          5.767,
+          6.7,
+          7.833,
+          9.033,
+          13.5,
+          13.533,
+          13.6,
+          14.667,
+          15.5,
+          16.2,
+          17.167,
+          18.1,
+          18.833,
+          19.7,
+          20.6,
+          21.533,
+          22.5,
+          23.633,
+          25.167,
+          27.167,
+          28.2
+        ],
+        "ai_rating": "A-",
+        "ai_score": 78,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-27",
+      "video_id": "CH3QpR-lQzI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【新予告！感涙編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+      "url": "https://www.youtube.com/watch?v=CH3QpR-lQzI",
+      "ai_rating": "A-",
+      "ai_score": 78,
+      "matched_recipes": [
+        {
+          "recipe_id": "DT-PRO-041",
+          "recipe_name": "和紙調マット写真全面×縦書き白明朝コピー（左上）×伝統工芸ミニマル余白",
+          "domain_or_category": "packaging_brand",
+          "match_score": 11.3,
+          "matched_terms": [
+            "マット",
+            "白明朝",
+            "コピー",
+            "左上",
+            "ミニマル"
+          ]
+        },
+        {
+          "recipe_id": "DT-PRO-004",
+          "recipe_name": "コンセプト固有の質感グラフィック×行密着ハイライト帯タイポ",
+          "domain_or_category": "surface_and_contrast",
+          "match_score": 9.8,
+          "matched_terms": [
+            "コンセプト",
+            "タイポ",
+            "グラデ",
+            "テクスチャ",
+            "視認性"
+          ]
+        },
+        {
+          "recipe_id": "DT-PRO-023",
+          "recipe_name": "登壇スライド『静と動・緩急リズム』設計（24pt下限×1スライド1焦点×転換ブレイク）",
+          "domain_or_category": "slide_deck",
+          "match_score": 9.0,
+          "matched_terms": [
+            "転換",
+            "ブレイク",
+            "グラフ",
+            "情報過多"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "expression:タイポグラフィ・グラフィック",
+        "kw:タイポグラフィ",
+        "kw:モーショングラフィックス"
+      ],
+      "evidence_excerpt": "カメラワークは人物の心情距離に直結しており、過去や家族との距離を示すシーン（00:00-00:02の並木道引き、00:04-00:06の病室の広めショット、00:25の食卓）では周囲の空間を含めたミディアム〜フルショットを採用し、葛藤や決意が極まる場面（00:07、00:09、00:18-00:22、00:26、00:28）では被写界深度の浅いバスト〜クローズアップを多用して視線を人物の瞳と涙に集中させている。 ライティングとカラー設計では、昼の並木道や公園・商店街は自然な柔光（少し落ち着かせたシネマティックなドラマトーン）、病室やオフィスは清潔感のある",
+      "measured_telemetry": {
+        "video_id": "CH3QpR-lQzI",
+        "title": "【新予告！感涙編】 フジ木10『この世は戦う価値がある』1月7日木曜よる10時スタート フジテレビ系",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 18,
+        "measured_cuts_per_10s": 5.98,
+        "cut_counts_10bin": [
+          2,
+          2,
+          3,
+          3,
+          1,
+          2,
+          0,
+          2,
+          3,
+          0
+        ],
+        "cut_density_10bin": [
+          6.65,
+          6.65,
+          9.97,
+          9.97,
+          3.32,
+          6.65,
+          0.0,
+          6.65,
+          9.97,
+          0.0
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -32.01,
+            -22.62,
+            -24.83,
+            -26.95,
+            -25.59,
+            -26.01,
+            -26.73,
+            -23.42,
+            -24.81,
+            -35.24
+          ],
+          "energy_norm_10bin": [
+            7.2,
+            79.2,
+            62.3,
+            46.0,
+            56.4,
+            53.2,
+            47.7,
+            73.1,
+            62.4,
+            0.0
+          ],
+          "mean_db": -26.82,
+          "peak_db": -17.38,
+          "dynamic_range_db": 11.33,
+          "breather_ratio_pct": 13.3,
+          "lowest_mid_bin_pct": 35,
+          "peak_bin_pct": 15
+        },
+        "cut_timestamps_sample": [
+          1.633,
+          2.467,
+          4.2,
+          5.433,
+          6.267,
+          7.367,
+          8.5,
+          9.267,
+          10.3,
+          11.467,
+          13.867,
+          15.167,
+          16.2,
+          22.6,
+          23.6,
+          24.633,
+          25.8,
+          26.933
         ],
         "ai_rating": "A-",
         "ai_score": 78,
