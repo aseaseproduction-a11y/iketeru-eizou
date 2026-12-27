@@ -1,6 +1,6 @@
 {
   "schema_version": "5.0",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "project": "プロ水準映像・モーション図鑑（基礎20 / プロ130 / アンチパターン83）",
   "ai_reading_protocol": {
     "rule": "全技法・全アンチパターンを並列一括適用しない。必ず Stage 1（基礎憲法20＋共通NG）→ Stage 2（工程ドメインから2〜5技法を選択）→ Stage 3（必要時のみモーション75図鑑・企画構成34型・クラフトレシピ参照）の3段階で適用する。",
@@ -386,10 +386,10 @@
   "stats": {
     "foundation_count": 20,
     "pro_recipes_count": 210,
-    "anti_patterns_count": 158,
+    "anti_patterns_count": 160,
     "anti_pattern_categories": 124,
     "domains_count": 5,
-    "total_anti_patterns": 158
+    "total_anti_patterns": 160
   },
   "foundation_rules": [
     {
@@ -14822,6 +14822,30 @@
       "cbr_executable_spec": {
         "check_type": "intent_to_output_parity",
         "require_native_shapes_for_mg": true
+      }
+    },
+    {
+      "id": "VM-AP-159",
+      "category": "compositing_and_3d",
+      "severity": "P1",
+      "title": "16bit AEでのADBE Threshold2生値(0..255)黒潰れ崩壊＆隣接カット間のBlender連番共有によるカメラ巻き戻り",
+      "symptom": "16bit色深度のAfter EffectsコンポでADBE Threshold2に8bit前提の生値（42〜96等）を渡すと全画素が黒（あるいはTint黒側単色ベタ）へ崩壊し、連続黒画面や赤一色化が発生する。また隣接カットで同一の複数秒Blender PNG連番を使い回すと境界フレームで0001へ巻き戻りカメラ位置がジャンプする。",
+      "fix": "16bit/32bit環境での二値化グリッチは色深度非依存のADBE Posterize(Level=2)＋Brightness & Contrast 2＋Tintで構成し、本レンダリング前に必ず1フレーム16bit試作を目視検証する。連続する隣接カットの3DCG連番は物理的に連続スライス（_p1/_p2）へ分割し境界前後の投影サイズ・前進速度を接続する。",
+      "cbr_executable_spec": {
+        "check_type": "bit_depth_safe_fx_and_sequence_continuity",
+        "forbid_raw_threshold2_in_16bit": true
+      }
+    },
+    {
+      "id": "VM-AP-160",
+      "category": "color_and_delivery",
+      "severity": "P1",
+      "title": "DaVinci Resolve 21.1クロスDB ApplyGradeFromDRXクラッシュ＆SetProperty('Volume')無言失敗による無音区間汚染",
+      "symptom": "DaVinci Resolve 21.1外部Python APIで別DB由来.drxにApplyGradeFromDRXを呼ぶとクラッシュレポート画面で停止する。また補助音声トラックへSetProperty('Volume', -22)を指定しても無言で0dB再生され、無音クレジット指定区間に−12dBFS級の持続ノイズが混入する。さらに外部APIのSetLUTはUI非選択時にfalseを返す場合がある。",
+      "fix": "8ノードツリーの適用には同一プロジェクト内のネイティブCopyGrades()＋ColorGroup＋SetCDL()を使い、無音指定区間では補助トラック自体を置かず、書き出しMP4から抽出した実WAVのRMS（目標<-70dBFS）を必ず実測する。GetLUT()リードバックがfalseの場合は未適用を正直に開示し.cubeを同梱する。",
+      "cbr_executable_spec": {
+        "check_type": "resolve_safe_grade_and_tail_rms_audit",
+        "require_wav_rms_readback_for_silent_tail": true
       }
     }
   ],

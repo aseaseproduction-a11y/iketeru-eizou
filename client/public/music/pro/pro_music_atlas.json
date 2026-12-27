@@ -1,6 +1,6 @@
 {
   "schema_version": "14.0",
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "project": "プロ水準音楽図鑑（基礎20 / プロ172 / アンチパターン95）",
   "copyright_policy": {
     "external_audio_in_repo": false,
@@ -375,16 +375,18 @@
   },
   "stats": {
     "foundation_count": 20,
-    "pro_recipes_count": 247,
-    "anti_patterns_count": 159,
+    "pro_recipes_count": 248,
+    "anti_patterns_count": 161,
     "anti_pattern_categories": {
-      "ai_slop": 36,
-      "amateur_ng": 46,
-      "pipeline_daw": 13
+      "ai_slop": 61,
+      "amateur_ng": 71,
+      "pipeline_daw": 27,
+      "sound_design_and_qc": 1,
+      "arrangement_and_qc": 1
     },
     "domains_count": 5,
-    "pro_recipe_count": 247,
-    "anti_pattern_count": 159
+    "pro_recipe_count": 248,
+    "anti_pattern_count": 161
   },
   "foundation_rules": [
     {
@@ -10950,6 +10952,15 @@
       "symptom": "Feeding 3-note rock power chords into a monophonic synth preset collapses chords into a single-note synth horn; stacking bright synth presets + positive 3k/7kHz EQ boosts + aggressive OTT (>0.25) triggers hi_mid+air > 28% ear-piercing fatigue. Audio-blind CLI verifiers miss both timbre flaws.",
       "fix": "Verify preset polyphony (>=3 voices) via solo stem audition before double-tracking; never stack bright OTT (>0.20) on top of positive 3k-7kHz boosts without a 3.8kHz de-harsh cut and <9kHz LPF; never accept audio-blind CLI scores without direct ear audition of master + solo lead/guitar stems.",
       "paired_recipe_id": "MU-PRO-248"
+    },
+    {
+      "id": "AP-161",
+      "name": "Non-Chorus Section Naming Collision ('DROP'/'CHORUS') & High-Arp Masking / Flat-Attack Solo Strings",
+      "severity": "P1",
+      "category": "arrangement_and_qc",
+      "symptom": "Naming a verse or build section with 'DROP' or 'CHORUS' substrings causes automated Gate-4 verifiers to measure the wrong attenuated section as Chorus Short-Term LUFS; running continuous high-frequency electronic arps across choruses masks melody/dynamic contrast, and uniform-attack synthesized solo strings lack bow-change articulation in quiet bridges (plus guide-only MIDI tracks can diverge from silent WAV sections).",
+      "fix": "Reserve 'CHORUS'/'DROP' substrings strictly for peak-loudness chorus sections; replace constant high electronic beeps with rhythmically carved power guitars and legato string counter-lines; isolate solo strings onto a dedicated lead stem with phrase-level bow-attack, swell, and vibrato variation, and keep MIDI track activity aligned with sounding WAV regions.",
+      "paired_recipe_id": "MU-PRO-061"
     }
   ],
   "version": "14.0"

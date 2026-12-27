@@ -1,6 +1,6 @@
 {
   "schema_version": "12.0",
-  "updated_at": "2026-12-25",
+  "updated_at": "2026-12-27",
   "anti_patterns": [
     {
       "id": "NG-001",
@@ -3480,6 +3480,21 @@
           92.0,
           10.0
         ],
+        "editable_first": true
+      }
+    },
+    {
+      "id": "NG-184",
+      "domain": "editorial_anime",
+      "category": "pipeline_and_rigging",
+      "severity": "P1",
+      "title": "左右対向パーツの1枚統合・手首の画面外塗り足し欠如＆RGBループ内マスク再計算による赤点化",
+      "symptom": "対向する左右の手・腕を1枚RGBAに統合すると独立アニメができず、分離後も手首端が1920×1080キャンバス端（x=0/1919）で止まっていると内側移動時に腕の切断端が露出する。また透過エッジのピンホール修復でRGB各チャンネルのループ内でマスクを再計算すると修復画素が純赤(255,0,0)へ変質する。",
+      "fix": "対向する可動パーツは必ず左右別レイヤーへ分離し、最大移動量を覆う画面外塗り足し（オーバーサイズキャンバスまたは安全マージン拡張）と実内容一致の200%手拡大クロップを用意する。ピンホール修復マスクは必ずRGBループ外で1回だけ算出する。",
+      "cbr_executable_spec": {
+        "compiler": "cbr.illust_compiler",
+        "preset_ref": "NG-184",
+        "require_separated_limbs_with_bleed": true,
         "editable_first": true
       }
     }
