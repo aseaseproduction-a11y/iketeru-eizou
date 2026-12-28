@@ -2,10 +2,66 @@
   "schema_version": "daily_design_tutorials_v1",
   "atlas_domain": "design",
   "content_kind": "tutorial_knowhow",
-  "updated_at": "2026-12-27T06:20:40+09:00",
+  "updated_at": "2026-12-29T06:16:49+09:00",
   "canonical_atlas_protected": true,
-  "total_registered": 3,
+  "total_registered": 4,
   "items": [
+    {
+      "date": "2026-12-29",
+      "video_id": "c2eUEsXaBcM",
+      "title": "Improve your Graphic Design - How to Fix Broken Layouts",
+      "creator": "The Futur Academy",
+      "url": "https://www.youtube.com/watch?v=c2eUEsXaBcM",
+      "era": "classic_evergreen",
+      "duration_sec": 465.86,
+      "tutorial_domain": "design",
+      "topic_category": "グラフィックデザイン・レイアウト診断とタイポグラフィ組版修正（クリティーク）",
+      "usefulness_score": 84,
+      "summary_3lines": "The Futur（Chris Do）がAdobe Illustrator上の雑誌目次レイアウト添削を通じて、破綻したレイアウトを直す再現可能な診断・修正手順を実演。\n要素をグレーのソリッドブロックで隠す「抽象絵画テスト」やレイヤー1枚ずつの隔離表示、断ち切りタイポの可読境界（gとaの誤認防止）とエッジ緊張感の調整法を具体的に提示。\n映画クレジット風スプリット整列の一括左揃え化と近接（Proximity）による「浮島」の統合（4群→大小3群）により、焦点（Focal Point）と視線順序（Order）を取り戻す実践手法が抽出できる。",
+      "related_recipe_ids": [
+        "DT-PRO-001",
+        "DT-PRO-015",
+        "DT-PRO-261"
+      ],
+      "related_antipattern_ids": [
+        "DAP-001",
+        "DAP-015",
+        "DAP-047"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "00:10",
+          "technique_title": "ソリッドブロック化（Abstract Painting Test）による骨格・余白診断",
+          "ng_example": "文字や段落の内容を見ながら配置をいじり、実質1グループが3分割されただけの静的な中央揃えや、左右端の四隅への要素押し込みに気づけない（00:33-01:14）。",
+          "pro_solution": "各要素をグレーのベタ塗り矩形で隠して骨格だけを見る（00:10 \"Use Solid Blocks To Simplify Your Layout\" / 06:29）。さらに空白部分に矩形を当てて余白サイズを直接比較し、抽象的な四角形の配置として面白みがないなら構成からやり直す（04:19-04:50, 06:33-06:48）。",
+          "concrete_parameters": "手順: (1)アートワーク上の全テキスト・要素を覆うグレー単色矩形(Solid Block)を配置し文字情報を遮断 (2)「抽象絵画(Abstract Painting)」として単体・全体の矩形バランスと静的中央揃え/四隅押し込みの有無を診断 (3)矩形を複製して要素間スペースに当て、ホワイトスペースの不均一や塊比率(例: 下段ボックスが中段の約2倍)を物理計測 (4)文字を戻す前にブロック単位で位置を再構築"
+        },
+        {
+          "timestamp": "03:12",
+          "technique_title": "レイヤー1枚ずつの隔離検証と断ち切りタイポ可読境界の調整",
+          "ng_example": "全レイヤーを表示したまま「流れが悪い」と悩み続けたり、断ち切り縦タイポを隠しすぎて文字'g'が小文字'a'に誤認される可読性破綻を起こす（02:11-02:17）。",
+          "pro_solution": "レイヤーを全てオフにして1つずつ順番にオンにし（03:12 \"Turn Off Your Layers, Then Turn Them Back On One At A Time\"）、単体で魅力が成立するクロップ境界を決めた上で、追加した瞬間に視線順序（Order）や対話が壊れる原因要素を切り分ける。",
+          "concrete_parameters": "手順: (1)全要素のレイヤーを一旦非表示 (2)基準となる主役1要素(右端縦タイポ 'rezn eight')のみ表示し単体魅力とクロップ限界を調整（'g'や'e'の上端が文字として判別できる位置まで内側へ戻しつつ、出しすぎて左端エッジのtensionを失わない境界に設定 [02:06-02:31]） (3)残りのレイヤーを1つずつ再表示し、5基準(1.Focal Point / 2.Order / 3.Surprise / 4.Negative Space / 5.Details [02:59])で不協和を起こす要素を特定"
+        },
+        {
+          "timestamp": "04:01",
+          "technique_title": "スプリット整列の廃止と一括左揃えによる動的余白の回復",
+          "ng_example": "中央のテキスト群を映画のエンドクレジットのように「右揃え＋左揃え」のスプリット整列（03:22-03:38）で中央配置し、モダンなグラフィックデザイン誌という内容と噛み合わない静的・窮屈な印象にしている。",
+          "pro_solution": "中央に置かれたスプリット整列ブロックをすべて選択して「左揃え（Align Left）」に統一する（04:01-04:05）。中央軸の拘束を外すだけで余白に「呼吸（I can breathe now）」が生まれ、他の要素とグリッドや整列で関係づける土台が整う。",
+          "concrete_parameters": "設定: 中央カラムの全テキスト要素を選択 → 整列/段落設定で一括 Left Align（左揃え）を適用。古典的・伝統的テーマ以外での中央揃えおよび映画エンドクレジット風の左右突き合わせスプリット整列を解除し、左辺に統一軸と呼吸余白を確保（00:46-00:57, 03:59-04:11）"
+        },
+        {
+          "timestamp": "05:34",
+          "technique_title": "近接（Proximity）による「浮島」解消と大小3グループ統合",
+          "ng_example": "タイトル・In this issue・Features 等の要素が等距離の「浮島（islands）」としてバラバラに浮いており、視線が飛び回ってどこから見ればよいか圧倒される（overwhelming for the eye, 05:18-05:44）。",
+          "pro_solution": "「Proximity Helps Create A Focal Point（05:34）」「Simplify By Grouping Objects（05:50）」「Position Implies Relationship（05:54）」を適用。関連するブロック同士を近づけて同じ家族（1ユニット）としてまとめ、大小の差がある3グループへ整理して明確な焦点と視線順序を作る。",
+          "concrete_parameters": "再編構成: 浮遊する4つの情報群から「In this issue」を「Features」直上へ移動して1ユニットへ近接統合し、上部タイトル 'rezn eight' と副題 'The Journal for Graphic Design / 2018' の間を少し離すことで、合計「極小ドット（上端）＋小ボックス（副題）＋大統合ボックス（目次・特集）」の大小コントラストある3グループへ集約（04:54-05:09, 05:57-06:28）"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存のdesign図鑑（DT-BASE-007やDT-PRO-*）は『整列・近接・3要素』といった理想状態の定義が中心だが、本動画は制作中にレイアウトが破綻・停滞した際に行う再現可能な『自己デバッグ手順（①グレー矩形のソリッドブロック化による抽象骨格＆余白計測、②レイヤー1枚ずつの隔離表示＋断ち切り可読限界調整、③スプリット整列の一括左揃え化、④浮島の近接統合による大小3グループ再編）』を実演しており、デザイン制作・セルフ検収工程を補完する高い新規性がある。",
+      "observed_span": "00:00-07:45",
+      "full_video_watched": true
+    },
     {
       "date": "2026-12-27",
       "video_id": "eC3AUTZfS4A",

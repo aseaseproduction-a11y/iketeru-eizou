@@ -2,10 +2,80 @@
   "schema_version": "daily_music_tutorials_v1",
   "atlas_domain": "music",
   "content_kind": "tutorial_knowhow",
-  "updated_at": "2026-12-25T08:57:07+09:00",
+  "updated_at": "2026-12-29T06:16:49+09:00",
   "canonical_atlas_protected": true,
-  "total_registered": 1,
+  "total_registered": 2,
   "items": [
+    {
+      "date": "2026-12-29",
+      "video_id": "cmdj4MTtvr0",
+      "title": "【DTM】「迫力が出ない…」を今日で終わらせる。強く太い音を作る方法3選",
+      "creator": "LAB by A.G.O & Shin Sakiura 【作曲・DTM・ビートメイク】",
+      "url": "https://www.youtube.com/watch?v=cmdj4MTtvr0",
+      "era": "recent",
+      "duration_sec": 977.86,
+      "tutorial_domain": "music",
+      "topic_category": "music",
+      "usefulness_score": 86,
+      "summary_3lines": "1. 「歪み（Saturator Soft Sine等）→ トランジェント強調（kHs Transient Shaper Attack 40%等）→ プレゼンス帯EQ（ドラム1.9kHz / ベース80Hz+200Hz）」の3段階直列処理により、迫力・太さとアンサンブルでの抜けを両立する実践手法を解説。\n2. サチュレーションによる波形潰れ（ダイナミクス喪失）を後段のトランジェントシェイパーで復元する因果設計と、Output/Utilityを用いた音量ユニティ（Gain Match）でのBefore/After比較手順を実演。\n3. ドラムだけでなくシンセベースに対してもSaturator・Pedal（Fuzz+Sub 50%並列）・Overdrive（231Hz）の使い分けと200HzミッドEQによるこもり解消を具体的数値付きで提示している。",
+      "related_recipe_ids": [
+        "MU-BASE-010",
+        "MU-PRO-059",
+        "MU-PRO-067",
+        "MU-PRO-073",
+        "MU-PRO-080",
+        "MU-PRO-087",
+        "MU-PRO-090",
+        "MU-PRO-099"
+      ],
+      "related_antipattern_ids": [
+        "AP-003",
+        "AP-038",
+        "AP-042",
+        "AP-057",
+        "AP-058"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "03:08",
+          "technique_title": "ドラムバスへのSoft Sineサチュレーション＆ゲインマッチ検証",
+          "ng_example": "トラックのフェーダーを上げるだけで迫力を出そうとしたり、Output補償なしで歪みを掛けて「音量が大きくなっただけ」を良音と誤認する、あるいは過剰歪みで高域がジャリジャリに崩壊する（AP-057）。",
+          "pro_solution": "Saturator（Soft Sineカーブ＋Color ON）で倍音と密度を付加しつつ、必ずOutputを下げて聴感上の音量ユニティを取った状態でBefore/Afterを比較し、質感が太くなったかだけを判定する。",
+          "concrete_parameters": "Ableton Saturator | Curve: Soft Sine | Clip: No Clip | Color: ON | Amt Lo: 0.0% | Drive: +13.0 dB（ナチュラル域4〜8dB／太さ標準13dB／破壊的20dB+） | Output: -8.0 dB（音量一致用） | Dry/Wet: 100%"
+        },
+        {
+          "timestamp": "06:19",
+          "technique_title": "歪み後段でのトランジェントシェイパー直列配置（ダイナミクス復元）",
+          "ng_example": "サチュレーターを掛けたまま後処理をせず、波形が潰れてダイナミクス（演奏の強弱差・粒立ち）が消え、他の楽器やベースに埋もれる平坦なビートになる（AP-042関連）。",
+          "pro_solution": "歪み処理で潰れたダイナミクスを再構築するため、サチュレーターの直後にトランジェントシェイパーを直列配置してAttackのみ強調し、「太いが粒が立って埋もれない音」を作る。比較時はUtilityで必ずユニティゲイン補正を行う。",
+          "concrete_parameters": "チェーン: Saturator → kHs Transient Shaper（無料） | Attack: +40%（調整範囲 23〜40%） | Pump: 0%（微調整デモ -9.2%） | Sustain: 0% | Clip: OFF → Ableton Utility Gain: 約-4.0 dBでユニティ比較"
+        },
+        {
+          "timestamp": "09:50",
+          "technique_title": "聴覚プレゼンス帯域EQによるドラムの抜け・輪郭強化",
+          "ng_example": "歪みとアタック強調だけで終わり、人間の耳やイヤホン・小型スピーカーで聴き取りやすいプレゼンス帯域が持ち上がっておらず、こもった印象のまま抜けが出ない。",
+          "pro_solution": "聴覚上聴き取りやすい中高域のプレゼンス帯（1.90kHz前後）をEQ Eightで滑らかにブースト（またはエキサイター/Airで高域倍音付加）し、垢抜けたクリアかつパンチーな輪郭を作る。",
+          "concrete_parameters": "Ableton EQ Eight（ドラムバス） | Mode: Stereo | Band 4 Freq: 1.90 kHz（探索帯域 1.32〜4.96 kHz） | Gain: +3.31 dB | Q: 0.82 | Adapt. Q: ON（代替: PLUGINS THAT KNOCK『KNOCK』Airノブ／エキサイター）"
+        },
+        {
+          "timestamp": "12:14",
+          "technique_title": "ベース音色別の歪み使い分け（Saturator / Fuzz+Sub並列 / 中域Overdrive）",
+          "ng_example": "シンセベースを素のまま鳴らして迫力が出ない、あるいはギター用ファズ等をDry/Wet 100%で深く掛けすぎて元の音のニュアンスや低域の芯を壊してしまう（AP-057/AP-058）。",
+          "pro_solution": "元音のニュアンスを残す場合はSaturator（Soft Sine）を主軸にし、ジャンルに応じてワルく太い質感が欲しい場合はPedal（Fuzz＋Sub ON）をDry/Wet 50%で並列ブレンドするか、Overdriveで中低域（231Hz周辺）に帯域を絞って歪ませる。",
+          "concrete_parameters": "①Saturator: Soft Sine / Color ON / Drive上昇+Output補償 ②Pedal: Mode=Fuzz / Sub=ON / Gain 0.0% / Output 0.00 dB / Bass・Mid・Treble 0.0% / Dry/Wet 50%（63〜83%から調整） ③Overdrive: Band 231 Hz (幅7.38〜7.94) / Drive 80〜81% / Tone 50% / Dynamics 50% / Dry/Wet 50〜60%"
+        },
+        {
+          "timestamp": "13:12",
+          "technique_title": "歪み後ベースの基音(80Hz)＋ミッド(200Hz)EQによる抜けと太さの両立",
+          "ng_example": "ベースを歪ませただけで帯域整理をせず、高域・中域（200Hz周辺）の抜けが不足して再生環境によってはこもって聞こえたり、逆に過度にブーストしてクリップ割れを起こす（AP-038/AP-058）。",
+          "pro_solution": "サチュレーションで倍音を生み出した後に、EQ Eightで基音付近の80Hz（太さ）とベース用ミッドの200Hz（抜け）を緩やかなQ値で適度に持ち上げ、ドラムと混ぜても埋もれない芯を作る。またアタックが弱いベース音色にもトランジェントシェイパーを併用する。",
+          "concrete_parameters": "Ableton EQ Eight（ベース） | Band 2: Freq 80.0 Hz / Gain +1.17 dB / Q 1.46 | Band 3: Freq 200 Hz / Gain +1.67 dB（範囲 +1.43〜+4.05 dB、クリップ回避のため過大テスト後に調整） / Q 0.48"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存図鑑には個別の要素レシピ（MU-PRO-067 サブベース倍音補強、MU-PRO-073 トランジェント整形、MU-PRO-080 単音ベース中域オーバードライブ並列ブレンド、MU-PRO-099 パラレルサチュレーション）が既に存在するが、本動画は①「歪み（ダイナミクス圧縮・密度増）→ トランジェントシェイパー（潰れたアタックの粒立ち復元）→ プレゼンスEQ（聴覚帯域持ち上げ）」という3段階直列ワークフローの因果関係を実演で明確に繋いでいる点、②Output補償やUtility（-4.0dB）による徹底したユニティゲインでのBefore/After検証手順、③Ableton標準プラグイン（Saturator Soft Sine / Pedal Fuzz+Sub 50% / Overdrive 231Hz / EQ Eight 1.9kHz・200Hz）＋無料プラグイン（kHs Transient Shaper Attack 40%）による具体的な即戦力パラメータ値を提示している点で新規性と実務価値が高い。",
+      "observed_span": "00:00-16:17",
+      "full_video_watched": true
+    },
     {
       "date": "2026-12-25",
       "video_id": "mJWtH5T0bKg",
