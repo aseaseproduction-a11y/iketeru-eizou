@@ -1,16 +1,267 @@
 {
   "schema_version": "daily_music_antipatterns_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-28T06:22:13+09:00",
+  "updated_at": "2026-12-28T09:42:58+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 17,
-  "matched_canonical_ap_count": 17,
+  "total_promoted_ng_cases": 22,
+  "matched_canonical_ap_count": 22,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-28",
+      "video_id": "jaM7cFploAI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "mokka shorif hoskorile moddinate nihe dele hoskorile",
+      "url": "https://www.youtube.com/watch?v=jaM7cFploAI",
+      "ai_rating": "D",
+      "ai_score": 23,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-021",
+          "ap_name": "フレーズ境界を無視した機械的クオンタイズ",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "フレーズ",
+            "境界",
+            "機械的"
+          ]
+        },
+        {
+          "ap_id": "AP-034",
+          "ap_name": "パッド常時ベタ鳴りによる無音コントラスト消滅",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "パッド",
+            "常時",
+            "無音"
+          ]
+        },
+        {
+          "ap_id": "AP-064",
+          "ap_name": "ギャップ転換CMでのなだらかフェード逃げ（緊張消失）",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "転換",
+            "フェード"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 3,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 4,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "18.07秒の全編を通じて、1枚の固定イラスト背景への約0.5秒周期の色相シフト（カラーサイクル）適用と、右下隅への固定自撮りリップシンク映像の単純オーバーレイのみで構成されている。音声は賛美歌の歌唱トラックが途切れなく鳴っているが（実測平均-17.2dB・最大-3.0dB・無音なし）、00:08-00:09の歌詞フレーズ転換点にも映像上のカット展開・同期演出がなく、背景の強い原色点滅と右下人物の室内照明・粗い矩形境界が世界観を大きく乖離させている。10fps・608×1080の収録条件による細部のにじみは減点せずとも、構成・撮影・編集・合成仕上げのいずれにおいても映像作品としての設計が未整理であり、商用・リファレンス基準に満たない / ・改善ポイント1（境界と画角の整理）: 実写人物を前景に配置する場合、矩形クロップのままで背景装飾に被せるのではなく、ソフトマスクで円形・アーチ形に抜くか人物のみを切り抜き、背景イラストの下部レイアウトと干渉しない位置へ収めると視認性が改善する。 ・改善ポイント2（カラーサイクルの抑制）: 背景全体の原色を0.5秒周期で大きく回転させると文字（アラビア",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "カアバ神殿・ミナレット・アラビア文字を描いた黄金基調の固定背景イラストと、右下隅の仰向け自撮り男性の固定ワイプ（PiP）が表示される"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "00:00.5以降の緑色、00:01.0以降のマゼンタに続き、背景イラスト全体が約0.5秒周期のカラーサイクルで再び黄金色へ戻る一方、右下人物は口を動かし続ける"
+        },
+        {
+          "timestamp": "00:08",
+          "visualEvent": "楽曲のフレーズ切り替わりタイミングだが、映像側のカット割りや背景色相のサイクル速度・構図に変化はなく定常ループが継続する"
+        },
+        {
+          "timestamp": "00:17",
+          "visualEvent": "右下ワイプ人物のリップシンクと背景の緑〜マゼンタ〜黄金色シフトが最後まで同条件で維持されたまま動画が終了する"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:音ハメ",
+        "kw:ダッキング",
+        "kw:シンセ",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 18.07,
+        "cut_count": 2,
+        "avg_cut_sec": 9.03,
+        "mean_volume_db": -17.2,
+        "max_volume_db": -3,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "aBzCA6Y79E0",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "موشن جرافيك بالذكاء الاصطناعي | تجربة أسعار منصة Mamox",
+      "url": "https://www.youtube.com/watch?v=aBzCA6Y79E0",
+      "ai_rating": "D+",
+      "ai_score": 43,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-034",
+          "ap_name": "パッド常時ベタ鳴りによる無音コントラスト消滅",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "パッド",
+            "常時",
+            "無音"
+          ]
+        },
+        {
+          "ap_id": "AP-086",
+          "ap_name": "ワンカット映像向け楽曲での単調ループ放置＆転調不在",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ループ",
+            "放置",
+            "セクション"
+          ]
+        },
+        {
+          "ap_id": "AP-001",
+          "ap_name": "ブレイク無音ポケット崩壊＆引き算欠如",
+          "severity": "P0",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ブレイク",
+            "無音",
+            "パート"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 7,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 8,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "音声台本は対象サービス「Mamox」の概要・3ステップ・1ドル価格体系・アフィリエイト制度を順序立てて説明しており、ナレーションの明瞭度やBGMとの音量バランス（mean_volume_db -18.7 / max_volume_db -1.2）に大きな破綻はない。しかし映像面では、冒頭00:01-00:04をはじめ序盤に4箇所の黒画面・読み込み余白ホールドが放置されており、全体の視覚構成も同一LP画面収録の繰り返しと約3.6〜4.5秒均等間隔の汎用ストック映像（Canva画面、ARE YOU OK表示、空の白画面スマホ等を含む）の機械的連結にとどまる。音楽同期やSE設計、UI誘導モーション、実際の生成動画サンプル再生も確認できず、 / 本動画はそのまま真似るべき模範ではなく、制作現場における反面教師として活用価値が高い。第一に、黒画面や読み込み余白（00:01-00:04、00:16-00:18、00:42-00:45、00:51-00:53）を残したまま書き出すと冒頭離脱を招くため、画面収録のトリミングとつなぎ目の検品が不可欠である。第二に、キーワード自動割り当て風のストック映像選",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "00:00のモバイルLP表示直後に暗転し、00:01-00:04は画面中央の細い線と下部字幕のみのほぼ真っ黒な画面が続く"
+        },
+        {
+          "timestamp": "00:24",
+          "visualEvent": "PC版mamox.appファーストビューが映り、00:28-00:32では「كل ستايل، قصة.」見出し周辺の空白スクロール画面に切り替わる"
+        },
+        {
+          "timestamp": "01:26",
+          "visualEvent": "iMac前の男性のストック映像が挿入され、モニター画面上に別サービスであるCanvaのホーム画面が映っている（01:33-01:36でもスマホのCanva起動映像を挿入）"
+        },
+        {
+          "timestamp": "01:58",
+          "visualEvent": "音声波形（01:55）からミキシングコンソール（01:58）、デュアルモニターデスク（02:02）、PowerEdgeサーバー（02:05）へ約4秒刻みの機械的なカットが続く"
+        },
+        {
+          "timestamp": "02:33",
+          "visualEvent": "実写ストック映像が続く中、突如として黄土色背景のフラット2D財布・コインアニメーション素材が挿入される"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:ブレイク",
+        "kw:ダッキング",
+        "kw:シンセ",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 206.43,
+        "cut_count": 41,
+        "avg_cut_sec": 5.03,
+        "mean_volume_db": -18.7,
+        "max_volume_db": -1.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
     {
       "date": "2026-12-28",
       "video_id": "tmcgYjVCbEE",
@@ -125,6 +376,357 @@
         "cut_count": 4,
         "avg_cut_sec": 13.37,
         "mean_volume_db": -16.4,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "jgRDDcCqmok",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Silver spends CENTURIES learning Physics (Blender Animation)",
+      "url": "https://www.youtube.com/watch?v=jgRDDcCqmok",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-064",
+          "ap_name": "ギャップ転換CMでのなだらかフェード逃げ（緊張消失）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ギャップ",
+            "転換",
+            "フェード"
+          ]
+        },
+        {
+          "ap_id": "AP-156",
+          "ap_name": "伴奏ステム（ピアノ・ギター・パッド）をドラムと同等音量（-0.1dB前後）で並べてドラムの芯と未マスタリングCrest（<14dB）が潰れる",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "パッド",
+            "前後",
+            "立体感"
+          ]
+        },
+        {
+          "ap_id": "AP-034",
+          "ap_name": "パッド常時ベタ鳴りによる無音コントラスト消滅",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "パッド",
+            "無音"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、概要欄明記の通り既存音声ソースと配布3Dモデルに依存した個人制作であり、リップシンクの音節追従の甘さ、待機時の人形的な静止感、00:29の眼鏡の1フレーム出現処理、後半10秒のカメラ固定による単調さ、終盤右下オチ要素（半透明Sonicと極小文字）の低視認性、独立フォーリー不在と実測最大音量 -0.1 dBのピークばらつきなど技術面の粗さが残るため、プロ水準の商用基準に対して厳格に減点評価とした。 / 応用できるポイントとして、第一に「情報量を削ぎ落とした空間設計とPBRラフネス表現の両立」が挙げられる。前半の部屋は暗い壁・白いライン照明・金属テーブルの3要素しかないが、テーブル天面の微細な傷・汚れのラフネス差による反射があるだけで安価な3DCG感を大きく軽減できている。第二に「無BGMの前半＋暗転時のシンセパッド導入」という音響の温度差設計であり、最小限の音数で場面転換とギャグの落差を作る手法は予算の限られたショート動画でも有効である。 注意点・改善点としては、静止カット（00:21-00:23など）でも微細な",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "暗い部屋の金属テーブル越しにSilverが左手を差し出し、手前右に後ろ姿のOrbotが配置される。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "Silverのバストアップに切り替わり、左手の指を1本ずつ折り曲げながら数える動作を行う。"
+        },
+        {
+          "timestamp": "00:11",
+          "visualEvent": "Orbot単体のショットに切り替わり、赤い拳を握ってテーブルの上に乗せる。"
+        },
+        {
+          "timestamp": "00:19",
+          "visualEvent": "Silverの背後にDr. Eggmanが立っている構図になり、Silverが驚いて目を見開く。"
+        },
+        {
+          "timestamp": "00:21",
+          "visualEvent": "テーブルと4キャラクター全員を斜め上から捉えた引きの構図になり、人物がほぼ静止する。"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:シンセ",
+        "kw:フォーリー",
+        "kw:ラウドネス",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 36.9,
+        "cut_count": 12,
+        "avg_cut_sec": 3.07,
+        "mean_volume_db": -20.5,
+        "max_volume_db": -0.1,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "i-o5w9J8yL8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "VFX Artist Showreel 2026 - Ahmad Rasyid",
+      "url": "https://www.youtube.com/watch?v=i-o5w9J8yL8",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-138",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+          "severity": "P1",
+          "match_score": 15.0,
+          "matched_terms": [
+            "低音",
+            "再生",
+            "消滅",
+            "キック",
+            "高密度"
+          ]
+        },
+        {
+          "ap_id": "AP-153",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+          "severity": "P1",
+          "match_score": 15.0,
+          "matched_terms": [
+            "低音",
+            "再生",
+            "消滅",
+            "キック",
+            "高密度"
+          ]
+        },
+        {
+          "ap_id": "AP-123",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
+          "severity": "P0",
+          "match_score": 10.5,
+          "matched_terms": [
+            "低音",
+            "再生",
+            "消滅",
+            "キック"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "全61.93秒（プロキシ640x360・12fps・モノラル）を冒頭から終端まで映像・音声ともに実視聴し、metrics.json（平均-8.6dB、ピーク0.0dB、推定カット26、無音0件）と照合して評価した。00:00-00:03のフラッシュ＋ARモノグラム導入、00:43-00:48（URBAN WAVE）の建築手すり背面へのクリーンなオクルージョン、00:53-00:59（THE PILLARS）の日中屋外シャドウ・反射統合、00:19や00:28-00:31の周囲環境へのインタラクティブライティングなど、3Dカメラトラッキングと実写統合の基礎技術は着実に成立している。一方、本編は1ショットが長め（00:03-00:14の / 応用できる優れた手法として、以下の3点が実制作の参考になる。 1. 下部プロジェクト帯の固定フォーマット化: 全ショットの左下に統一フォントで「タイトル / 制作区分 / 担当工程（Scene Reconstruction, FX 等）」を常時表示するレイアウトは、採用担当や発注側が「どこを誰が担当したか」を迷わず把握できる実務的な好例である。 2. ",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:03",
+          "visualEvent": "中央にAHMAD RASYID / VFX ARTIST / SHOWREEL 2026、4つのソフトアイコン（Blender/Houdini/AE/Resolve）とメールを表示しつつ背景で8作品が高速フラッシュ再生され、ホワイトフラッシュ後に暗色グランジ上の発光ARモノグラムへ切り替わる。"
+        },
+        {
+          "timestamp": "00:03-00:14",
+          "visualEvent": "JOE: THE LOST ALIEN。晴天の私道に停まった黒SUVのフロントガラスからボンネットへ茶色の触手状生物が粘液跡を残しながら滑り落ち、ナンバーぼかし処理のあるグリル下から落下する。"
+        },
+        {
+          "timestamp": "00:14-00:22",
+          "visualEvent": "PIECE OF PEACE。芝生上の猫石像の周りを青緑の発光蝶が飛び、00:19から左下方向より暖色の炎波が走って芝生に照り返しを落としつつ像を焼き崩し消滅させる。"
+        },
+        {
+          "timestamp": "00:22-00:28",
+          "visualEvent": "LEAF BENDER。森林の引きショットから24.79秒で人物寄りミディアムショットへ切り替わり、赤いバイオリンを弾く女性の前後を枯れ葉の渦が立体的に通過する。"
+        },
+        {
+          "timestamp": "00:28-00:36",
+          "visualEvent": "NIGHT LIGHTS。夜間道路中央にオレンジの走査線でスポーツカーが出現して路面と駐車車両を照らし、00:32以降はシアンの光跡が暗い車体周辺を後方へ流れる。"
+        }
+      ],
+      "eligibility_signals": [
+        "kw:音ハメ",
+        "kw:ブレイク",
+        "kw:シンセ",
+        "kw:キック",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 61.93,
+        "cut_count": 26,
+        "avg_cut_sec": 2.38,
+        "mean_volume_db": -8.6,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "PaGTHJfJ7Q8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Slugz x 1Audii x LosMoney - Skits (Official Music Video) Dir By. @Directormxx",
+      "url": "https://www.youtube.com/watch?v=PaGTHJfJ7Q8",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-138",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "低音",
+            "キック",
+            "低域",
+            "応用"
+          ]
+        },
+        {
+          "ap_id": "AP-153",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する（150BPM 高密度ボカロポップ応用）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "低音",
+            "キック",
+            "低域",
+            "応用"
+          ]
+        },
+        {
+          "ap_id": "AP-123",
+          "ap_name": "ステレオコーラスを掛けた低音ベースがスマホモノラル再生で消滅しキックと低域が飽和する",
+          "severity": "P0",
+          "match_score": 7.5,
+          "matched_terms": [
+            "低音",
+            "キック",
+            "低域"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、全編2分46秒が赤いドア前と天井配線・延長コードが残る同一の狭い屋内空間に終始しており、00:54・01:22・01:50のヴァース交代に連動した空間変化や照明・構図の緩急が乏しく、中盤以降に視覚的な単調さと背景生活感のノイズが目立つ。冒頭ロゴと終盤クレジット（02:23）のタイポグラフィ統一感もやや粗く、プロ水準の参考価値がある秀作には一歩届かない標準的なインディペンデントMVの完成度と評価した。（※軽量プロキシ360p/12fps/モノラル起因の細部は未確認・非減点） / - 参考にできる点: ロケーションが1箇所しか確保できない低予算案件において、「地面置きの超ローアングル円陣」と「強めの2色照明（赤／ティール）によるテイク分け」を組み合わせることで、視覚的な変化と密度を生み出す手法は実践的である。 - 改善点と期待効果: 1. ヴァース交代（00:54, 01:22）での明確な空間・構図・照明パターンの変化設計: 同じ赤いドア前と赤/ティール点滅が2分46秒続くため中盤の伸びが鈍化する。パートごとに「壁側への移動」「照明を単色モノクロや自然光風へ一瞬落とす静のパート」を",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "赤色照明の地面置き超ローアングル円陣の上に白抜き太字タイトル「SKITS」と演者名が出現し、00:04でティール照明の正面ショットへ明転"
+        },
+        {
+          "timestamp": "00:20",
+          "visualEvent": "赤いドア前のティール正面ショットと赤暗がりショットを縦2分割スプリットスクリーンで同時表示（00:23では上下2分割）"
+        },
+        {
+          "timestamp": "00:52",
+          "visualEvent": "1〜2フレーム程度の強いポスタリゼーション／色反転フラッシュエフェクトを挿入し、00:55からバラクラバ着用のラッパーへ移行"
+        },
+        {
+          "timestamp": "01:22",
+          "visualEvent": "ティール照明正面ショットとカメラ手元へのジェスチャー接近を経て、暗部でのパフォーマンスが続く"
+        },
+        {
+          "timestamp": "01:53",
+          "visualEvent": "サングラス着用のラッパーが20ドル札等の束を扇状に広げてカメラ正面へ突き出すクローズアップを赤・ティール両照明で切り返し"
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:音ハメ",
+        "kw:シンセ",
+        "kw:キック"
+      ],
+      "measured_metrics": {
+        "duration_sec": 165.88,
+        "cut_count": 451,
+        "avg_cut_sec": 0.37,
+        "mean_volume_db": -8.7,
         "max_volume_db": 0,
         "audio_track_present": true,
         "measured_silent": false
@@ -1339,8 +1941,8 @@
       ],
       "eligibility_signals": [
         "genre:mv",
-        "direction:sound-sync",
         "direction:choreography",
+        "direction:sound-sync",
         "purpose:MV",
         "kw:ブレイク",
         "kw:Aメロ"

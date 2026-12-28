@@ -1,16 +1,507 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-28T06:22:13+09:00",
+  "updated_at": "2026-12-28T09:42:58+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 15,
-  "matched_canonical_ap_count": 15,
+  "total_promoted_ng_cases": 19,
+  "matched_canonical_ap_count": 19,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-28",
+      "video_id": "jaM7cFploAI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "mokka shorif hoskorile moddinate nihe dele hoskorile",
+      "url": "https://www.youtube.com/watch?v=jaM7cFploAI",
+      "ai_rating": "D",
+      "ai_score": 23,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-031",
+          "ap_name": "【素人NG】彩度100%原色オールスター（高彩度色だらけで視線の逃げ場ゼロ）",
+          "severity": "high",
+          "match_score": 6.8,
+          "matched_terms": [
+            "原色",
+            "視線",
+            "高彩度"
+          ]
+        },
+        {
+          "ap_id": "NG-184",
+          "ap_name": "左右対向パーツの1枚統合・手首の画面外塗り足し欠如＆RGBループ内マスク再計算による赤点化",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "ループ",
+            "マスク",
+            "キャンバス",
+            "エッジ"
+          ]
+        },
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 6.0,
+          "matched_terms": [
+            "グロー",
+            "グラフ",
+            "タイポグラフィ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 3,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 4,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 4,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "18.07秒の全編を通じて、1枚の固定イラスト背景への約0.5秒周期の色相シフト（カラーサイクル）適用と、右下隅への固定自撮りリップシンク映像の単純オーバーレイのみで構成されている。音声は賛美歌の歌唱トラックが途切れなく鳴っているが（実測平均-17.2dB・最大-3.0dB・無音なし）、00:08-00:09の歌詞フレーズ転換点にも映像上のカット展開・同期演出がなく、背景の強い原色点滅と右下人物の室内照明・粗い矩形境界が世界観を大きく乖離させている。10fps・608×1080の収録条件による細部のにじみは減点せずとも、構成・撮影・編集・合成仕上げのいずれにおいても映像作品としての設計が未整理であり、商用・リファレンス基準に満たない / ・改善ポイント1（境界と画角の整理）: 実写人物を前景に配置する場合、矩形クロップのままで背景装飾に被せるのではなく、ソフトマスクで円形・アーチ形に抜くか人物のみを切り抜き、背景イラストの下部レイアウトと干渉しない位置へ収めると視認性が改善する。 ・改善ポイント2（カラーサイクルの抑制）: 背景全体の原色を0.5秒周期で大きく回転させると文字（アラビア",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "カアバ神殿・ミナレット・アラビア文字を描いた黄金基調の固定背景イラストと、右下隅の仰向け自撮り男性の固定ワイプ（PiP）が表示される"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "00:00.5以降の緑色、00:01.0以降のマゼンタに続き、背景イラスト全体が約0.5秒周期のカラーサイクルで再び黄金色へ戻る一方、右下人物は口を動かし続ける"
+        },
+        {
+          "timestamp": "00:08",
+          "visualEvent": "楽曲のフレーズ切り替わりタイミングだが、映像側のカット割りや背景色相のサイクル速度・構図に変化はなく定常ループが継続する"
+        },
+        {
+          "timestamp": "00:17",
+          "visualEvent": "右下ワイプ人物のリップシンクと背景の緑〜マゼンタ〜黄金色シフトが最後まで同条件で維持されたまま動画が終了する"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:イラスト"
+      ],
+      "measured_metrics": {
+        "duration_sec": 18.07,
+        "cut_count": 2,
+        "avg_cut_sec": 9.03,
+        "mean_volume_db": -17.2,
+        "max_volume_db": -3,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "lngrAgT_2YM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "ye ai veai nihe kisi ke sath uchak uchak ke de aai he #trindingvide#viralreels#funnyvideo",
+      "url": "https://www.youtube.com/watch?v=lngrAgT_2YM",
+      "ai_rating": "D+",
+      "ai_score": 41,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-161",
+          "ap_name": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "スマホ",
+            "完全",
+            "応用"
+          ]
+        },
+        {
+          "ap_id": "NG-019",
+          "ap_name": "【AIイラスト臭】無根拠な浮遊パーティクル・光の玉・花びらの過剰乱舞",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "浮遊",
+            "画面中",
+            "プロンプト"
+          ]
+        },
+        {
+          "ap_id": "NG-024",
+          "ap_name": "【AIイラスト臭】複数カット間でのキャラ衣装・髪型・頭身のドリフト（一貫性崩壊）",
+          "severity": "high",
+          "match_score": 6.0,
+          "matched_terms": [
+            "複数",
+            "衣装",
+            "シート"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 6,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 7,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 7,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 8,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "手抜き・未整理の懸念あり",
+      "ng_excerpt": "縦型17秒の尺で「AI画像を現実と誤認して怒る親」というコメディ構図を作ろうとしているが、00:06-00:07のカット変わりを境に父の衣装・寝台・子の帽子と服が一斉に別物へ変わり、物語の起点であるスマホも消失するなど連続性が致命的に破綻している。さらに00:06付近のセリフ頭切れ、環境音・BGM・SEの欠如、00:15からの脈絡のない全員爆笑と音声ぶつ切り終了、右下のウォーターマーク残存が重なり、生成クリップの未整理な連結状態に留まっている。 / - 反面教師としての注意点1（キャラクター・小道具の一貫性）: 生成AIを用いた連続ドラマでは、カットが変わるたびに衣装・年齢感・キーアイテム（本動画のスマホ）が変化すると視聴者の理解が即座に阻害される。実制作ではリファレンスシート固定やシード・衣装プロンプトの厳密な統一、あるいは変化したカットのボツ判定が必須である。 - 反面教師としての注意点2（感情の連続性とオチの設計）: 00:13-00:15で嘆いて見せた直後に00:15-00:17で全員が唐突に大笑いする繋ぎは、コメディとしての皮肉や気まずさを台無しにし",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "白いタンクトップ姿の水牛の父親が、色柄の布が敷かれた寝台に座り、左手のスマートフォンを指差しながら怒った表情で喋る。右下に四芒星ウォーターマークあり。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "花飾りを付けたサリー姿の母親（水牛）が画面正面を向き、困った表情で両手を胸の高さに挙げて弁解する。"
+        },
+        {
+          "timestamp": "00:05",
+          "visualEvent": "手前左にスマホを持つ父の肩越し、中央に母、右奥から赤いキャップ・赤いTシャツ姿の子牛が走って駆け寄りスマホを指差す。"
+        },
+        {
+          "timestamp": "00:07",
+          "visualEvent": "前カットから設定が一変し、父は白長袖クルタ、寝台は裸の縄編みベッドに変化。奥から帽子なし・黄色Tシャツ・青短パン姿に変わった子牛が走ってくる。スマホも消失。"
+        },
+        {
+          "timestamp": "00:13",
+          "visualEvent": "黄色Tシャツの子牛が正面を向いて目を閉じた後、上を見上げて両ひづめを合わせる祈りの仕草をする。"
+        }
+      ],
+      "eligibility_signals": [
+        "expression:アニメーション"
+      ],
+      "measured_metrics": {
+        "duration_sec": 16.63,
+        "cut_count": 9,
+        "avg_cut_sec": 1.85,
+        "mean_volume_db": -18.9,
+        "max_volume_db": -1.4,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "XLUtNMF7GiY",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "やれやれでごぜえますな",
+      "url": "https://www.youtube.com/watch?v=XLUtNMF7GiY",
+      "ai_rating": "C",
+      "ai_score": 53,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 9.8,
+          "matched_terms": [
+            "不足",
+            "移動",
+            "黒帯露出",
+            "ズーム",
+            "カメラワーク"
+          ]
+        },
+        {
+          "ap_id": "NG-157",
+          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "左右",
+            "位置",
+            "応用"
+          ]
+        },
+        {
+          "ap_id": "NG-113",
+          "ap_name": "髪の線や装飾が視線を切る",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "装飾",
+            "視線"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 8,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 10,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、映像・音ともに既存ゲーム録画と配信アバターをほぼ無加工で使用しており、4:3画面左右の黒帯未処理、00:30-00:31の拡大カット時に右半分の黒帯がそのまま露出する構図の粗さ、キーワードを補うテロップや音量整音（小声と歓声・叫びのダイナミクス差調整）の不足など、映像制作としての仕上げ工程が限定的であるため、個人投稿・切り抜き動画としての厳格評価となる。 / 長尺のゲーム配信を30秒台のショート動画へ凝縮する際、左上の経過タイマーをあえて残したまま「20:37→20:41→20:48→20:54→21:16」と時間経過の飛躍を可視化しつつ、シュート苦戦の経過を段階的に見せる構成はダイジェスト編集として機能している。 改善点として、第一に00:30-00:31のアバター拡大カットで画面右側の黒帯をそのまま映し込んでいる点は、せっかくの喜びの表情への注目を散らす要因となっているため、アバターを中心寄りへ再配置するか背景にゲーム画面のブラー複製を敷くことで視線誘導の精度を高め",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "学校風廊下の4:3ゲーム画面で、手前にあったバスケットボールが奥へ転がり、右下アバターが追いかける"
+        },
+        {
+          "timestamp": "00:12",
+          "visualEvent": "ディゾルブ後に観音開き扉の前に移動し、右手にバスケットボールを抱えて静止する"
+        },
+        {
+          "timestamp": "00:20",
+          "visualEvent": "西日の体育館へ場面転換し、複数回のシュート挑戦を経てスコア10-9の場面でシュートを成功させる"
+        },
+        {
+          "timestamp": "00:30",
+          "visualEvent": "勝利シュート直後、右下アバターの糸目笑顔とスコアボード一部へ拡大ズームするハードカットを約1.6秒挿入（右側に黒余白が残る構図）"
+        },
+        {
+          "timestamp": "00:33",
+          "visualEvent": "体育館から約22分後の青紫の空と雲海に立つ白い無限螺旋階段の空間へディゾルブで切り替わる"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:イラスト"
+      ],
+      "measured_metrics": {
+        "duration_sec": 36.55,
+        "cut_count": 3,
+        "avg_cut_sec": 12.18,
+        "mean_volume_db": -22,
+        "max_volume_db": -3.2,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-28",
+      "video_id": "jgRDDcCqmok",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Silver spends CENTURIES learning Physics (Blender Animation)",
+      "url": "https://www.youtube.com/watch?v=jgRDDcCqmok",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-179",
+          "ap_name": "発光エフェクト・煙・ホログラムHUDにまでキャラ用の黒い輪郭線（Outline/Freestyle）が乗ってしまう事故",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "発光",
+            "エフェクト",
+            "コンポジット"
+          ]
+        },
+        {
+          "ap_id": "NG-043",
+          "ap_name": "【素人NG】背景・キャラ・前景の『色温度・彩度』ちぐはぐ合成感",
+          "severity": "high",
+          "match_score": 6.0,
+          "matched_terms": [
+            "前景",
+            "色温度",
+            "リムライト"
+          ]
+        },
+        {
+          "ap_id": "NG-059",
+          "ap_name": "【素人NG】白背景・黒背景の両方で確認していない透過アイコン/ロゴ",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "黒背景",
+            "透過",
+            "視認性"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、概要欄明記の通り既存音声ソースと配布3Dモデルに依存した個人制作であり、リップシンクの音節追従の甘さ、待機時の人形的な静止感、00:29の眼鏡の1フレーム出現処理、後半10秒のカメラ固定による単調さ、終盤右下オチ要素（半透明Sonicと極小文字）の低視認性、独立フォーリー不在と実測最大音量 -0.1 dBのピークばらつきなど技術面の粗さが残るため、プロ水準の商用基準に対して厳格に減点評価とした。 / 応用できるポイントとして、第一に「情報量を削ぎ落とした空間設計とPBRラフネス表現の両立」が挙げられる。前半の部屋は暗い壁・白いライン照明・金属テーブルの3要素しかないが、テーブル天面の微細な傷・汚れのラフネス差による反射があるだけで安価な3DCG感を大きく軽減できている。第二に「無BGMの前半＋暗転時のシンセパッド導入」という音響の温度差設計であり、最小限の音数で場面転換とギャグの落差を作る手法は予算の限られたショート動画でも有効である。 注意点・改善点としては、静止カット（00:21-00:23など）でも微細な",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "暗い部屋の金属テーブル越しにSilverが左手を差し出し、手前右に後ろ姿のOrbotが配置される。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "Silverのバストアップに切り替わり、左手の指を1本ずつ折り曲げながら数える動作を行う。"
+        },
+        {
+          "timestamp": "00:11",
+          "visualEvent": "Orbot単体のショットに切り替わり、赤い拳を握ってテーブルの上に乗せる。"
+        },
+        {
+          "timestamp": "00:19",
+          "visualEvent": "Silverの背後にDr. Eggmanが立っている構図になり、Silverが驚いて目を見開く。"
+        },
+        {
+          "timestamp": "00:21",
+          "visualEvent": "テーブルと4キャラクター全員を斜め上から捉えた引きの構図になり、人物がほぼ静止する。"
+        }
+      ],
+      "eligibility_signals": [
+        "expression:アニメーション",
+        "kw:背景美術"
+      ],
+      "measured_metrics": {
+        "duration_sec": 36.9,
+        "cut_count": 12,
+        "avg_cut_sec": 3.07,
+        "mean_volume_db": -20.5,
+        "max_volume_db": -0.1,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-28",
       "video_id": "ca5Bex5Wr0I",
@@ -849,8 +1340,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:stop-motion",
         "direction:miniature-analog",
+        "direction:stop-motion",
         "expression:コマ撮り・ストップモーション",
         "kw:ストップモーション",
         "kw:コマ撮り"
@@ -1583,8 +2074,8 @@
       "eligibility_signals": [
         "direction:illustration",
         "expression:アニメーション",
-        "expression:イラスト",
         "expression:実写+アニメーション",
+        "expression:イラスト",
         "kw:線画",
         "kw:2Dアニメ"
       ],
