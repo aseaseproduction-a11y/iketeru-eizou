@@ -2,10 +2,77 @@
   "schema_version": "daily_video_tutorials_v1",
   "atlas_domain": "video",
   "content_kind": "tutorial_knowhow",
-  "updated_at": "2026-12-28T06:20:49+09:00",
+  "updated_at": "2026-12-30T06:09:44+09:00",
   "canonical_atlas_protected": true,
-  "total_registered": 2,
+  "total_registered": 3,
   "items": [
+    {
+      "date": "2026-12-30",
+      "video_id": "5ajQHT6SIqM",
+      "title": "Turning Photo Realistic Textures into Anime Style Shaders in Blender [EEVEE] - Comfee Tutorial",
+      "creator": "Comfee Mug",
+      "url": "https://www.youtube.com/watch?v=5ajQHT6SIqM",
+      "era": "classic_evergreen",
+      "duration_sec": 524.65,
+      "tutorial_domain": "blender_3d",
+      "topic_category": "blender_3d",
+      "usefulness_score": 84,
+      "summary_3lines": "Blender EEVEE環境でフォトリアルなPBRマテリアルをColor出力のみに整理し、数分でアニメ調NPRシェーダーへ変換する実践ワークフロー。\n滑らかな素材（木板）はLinear Color Ramp＋2色Mix＋Color Dodge、粗い複雑素材（岩）は8ストップConstant Color Rampで階調分岐し、2段目のDiffuse→Shader to RGBでライト色反応を保持する。\n仕上げに『チェンソーマン』の3D背景分析に基づき、Object座標連動のWhite Noise TextureをOverlay(0.5)で全シェーダーに重ねて2Dアニメ世界との一体感を出す。",
+      "related_recipe_ids": [
+        "VM-PRO-097",
+        "VM-PRO-186",
+        "VM-PRO-202",
+        "VM-PRO-204",
+        "IL-PRO-038",
+        "IL-PRO-276"
+      ],
+      "related_antipattern_ids": [
+        "VM-AP-058",
+        "VM-AP-123",
+        "VM-AP-125",
+        "VM-AP-142"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "02:04",
+          "technique_title": "PBRマテリアルのNPR向け入力整理（Color出力のみ保持・Roughness/Normal削除）",
+          "ng_example": "ダウンロードしたPBRマテリアル（Color / Roughness / Normal / Displacement）の3出力＋Principled BSDFをそのまま使い、写実的な表面凹凸・鏡面反射が残ってアニメ調の空間から浮く（00:10–00:19, 01:44–02:04）。",
+          "pro_solution": "PBRシェーダーの3要素（Color / Roughness / Normal・Displacement）のうち Color 出力のみを残し、Roughness・Normal/Displacement および Principled BSDF を削除して、以降のNPR変換ノードへ渡す入力を純粋な色情報だけに整理する。",
+          "concrete_parameters": "Blender 4.1 / Edit > Preferences > Add-ons で Node Wrangler を有効化（01:15–01:19）。元のマテリアルから Principled BSDF・Roughness・Normal・Displacement の出力/ノードを削除し、Base Color（または Image Texture＋Mapping＋Hue/Saturation 等の色系統ノードのみ：02:15–02:27）だけを残す。"
+        },
+        {
+          "timestamp": "02:28",
+          "technique_title": "滑らか系PBRの簡易アニメ化（Linear Color Ramp＋2色Mix＋Color Dodge）",
+          "ng_example": "写真系テクスチャの細かい木目階調をそのまま出して情報過多になる、あるいは単色ベタ塗りで面がのっぺりする（02:53–03:05, 03:22–03:35）。",
+          "pro_solution": "木板のような滑らか系PBRは Diffuse BSDF→Shader to RGB の後に Brightness/Contrast と Linear Color Ramp でディテールを間引き、2色Mix（暗色・明色）のFactorへ入れて配色置換した上で、後段の Color Dodge で第3の高彩度色を少量重ねてアニメ的な発色を作る。",
+          "concrete_parameters": "Diffuse BSDF (Roughness: 0.000) -> Shader to RGB -> Brightness/Contrast (Bright: 0.300, Contrast: 0.600) -> Color Ramp (RGB, Linear, 黒=0.000, 白=0.309 付近でディテール圧縮) -> Mix (Blend: Mix, Clamp Result: ON, Clamp Factor: ON, Factor入力にColor Rampを接続, A: #9B5D2F, B: #D7A364) -> Mix (Blend: Color Dodge, Clamp Result: OFF, Clamp Factor: ON, Factor: 0.300, A: 前段Result, B: #FF6F00)。"
+        },
+        {
+          "timestamp": "03:49",
+          "technique_title": "ダブル Diffuse BSDF→Shader to RGB によるシーン照明色リアクション保持＋Solidify輪郭線",
+          "ng_example": "Color Ramp や Mix / Color Dodge で色を置換した結果を直接 Material Output へ繋いでしまい、シーン内のカラーライト（黄・緑・青・赤の照明変化）にオブジェクトが一切反応しなくなる（03:42–03:48）。",
+          "pro_solution": "色置換・彩度ブーストを終えたノード列の最後尾に、複製した2段目の Diffuse BSDF → Shader to RGB を直列接続することで、スタイル化された色設計を維持したままシーンのライト色に動的に反応させる。",
+          "concrete_parameters": "Shift+D で Diffuse BSDF (Roughness: 0.000) と Shader to RGB を複製し、色変換チェーン末尾（Color Dodge.Result -> Diffuse BSDF.Color -> Shader to RGB.Shader -> Material Output.Surface）へ直列追加（03:54–04:03）。仕上げに Solidify モディファイア（Mode: Simple, Thickness: 0.01, Offset: 1.000, Normals > Flip: ON, Material Offset で暗め・高彩度の輪郭用マテリアルを指定）による Inverted Hull 輪郭線を付与（04:04–04:12）。"
+        },
+        {
+          "timestamp": "05:00",
+          "technique_title": "粗面・複雑PBR向けの8ストップ Constant Color Ramp セル面分割変換",
+          "ng_example": "滑らか系と同じ Linear Color Ramp＋2色 Mix を岩のような複雑・雲状のPBRテクスチャへそのまま流用し、中間階調が曖昧に滲んだ粘土塊のような見た目になる（04:49–05:00）。",
+          "pro_solution": "岩等の粗く高密度なPBR素材は2色Mixを外して Color Ramp を Constant 補間へ切り替え、計8ストップ（4つの主階調＋境界の微細段差）で硬質なセル面分割を行った上で、Color Dodge へ直接渡して寒色ハイライトを乗せる。",
+          "concrete_parameters": "2色 Mix ノードを削除し、Brightness/Contrast (Bright: 0.300, Contrast: 0.600) -> Color Ramp (RGB, Interpolation: Constant, 計8ストップ：明端を #EAEAEA に落とし、4つの主要明度段＋境界間の微妙な中間段を黒寄りに配置［例：ストップ2 Pos=0.033］。ノード幅を広げて調整) -> Mix (Color Dodge, Clamp Factor: ON, Factor: 0.300, A: Color Ramp.Color, B: #0D9DFF 空色)。"
+        },
+        {
+          "timestamp": "07:30",
+          "technique_title": "Object座標連動 White Noise × Overlay による3D→2Dアニメ空間統合グレイン",
+          "ng_example": "セル調に階調化しただけで表面が均一・無ノイズのデジタル面になり、2Dアニメ背景や手描きキャラクターの中で3Dモデルだけがツルッと浮いて見える（06:34–07:29）。",
+          "pro_solution": "『チェンソーマン』列車内シーンの3D座席/カーテン観察から、2段目 Shader to RGB の前後に Object 座標系を繋いだ White Noise Texture (3D)＋Color Ramp を Overlay ブレンドで極薄く全シェーダーへ重畳し、カメラ距離に左右されない粒状感で3Dを2Dアニメ空間へ馴染ませる。",
+          "concrete_parameters": "Texture Coordinate (Object 出力) -> Mapping (Type: Point, Loc/Rot=0, Scale=1) -> White Noise Texture (3D) -> Color Ramp (RGB, Linear, 白黒幅でノイズ強度調整) -> Mix (Blend: Overlay, Clamp Factor: ON, Factor: 0.500, A: 2段目 Shader to RGB.Color, B: ノイズ用 Color Ramp.Color) -> Material Output.Surface（画面注記上は2段目 Diffuse の前でも可：07:34）。シーン内の全シェーダー（岩・木板両方）へ統一適用（07:51–08:02）。"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存の VM-PRO-097（Shader to RGB定数2階調）・VM-PRO-186（Coloso平井式 二値セル影＋11 AOV）・VM-PRO-202（ShaderToRGB 36種セル材質）・VM-PRO-204（MapRange風化シェーダ）はいずれも「ゼロからプロシージャル/手描き風にセル材質を作る」設計だが、本動画は「既存のフリーPBR写真素材からColor出力のみを抽出し、滑らか系(Linear+2色Mix)と粗面系(8ストップConstant)で分岐＋Color Dodge彩度ブーストする高速変換パイプライン」が新しい。また、色変換後のライト反応復活のための『ダブル Diffuse BSDF→Shader to RGB』直列構成、および VM-AP-123（無ノイズ均一デジタル面）を Blender シェーダー内で即解消する『Texture Coordinate(Object)→Mapping→White Noise(3D)→Overlay(0.500)』の全マテリアル統一グレインは、既存図鑑に同等の具体的ノードレシピがなく新規価値が高い。",
+      "observed_span": "00:00-08:44",
+      "full_video_watched": true
+    },
     {
       "date": "2026-12-28",
       "video_id": "0uMz-HwM6Mg",
