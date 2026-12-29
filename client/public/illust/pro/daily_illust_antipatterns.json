@@ -1,16 +1,251 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-29T06:18:17+09:00",
+  "updated_at": "2026-12-29T09:59:20+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 19,
-  "matched_canonical_ap_count": 19,
+  "total_promoted_ng_cases": 21,
+  "matched_canonical_ap_count": 21,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-29",
+      "video_id": "8o4bLcV79zM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "VFX Showreel Waynon Graham 2026",
+      "url": "https://www.youtube.com/watch?v=8o4bLcV79zM",
+      "ai_rating": "C",
+      "ai_score": 55,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 11.4,
+          "matched_terms": [
+            "グラデーション",
+            "多用",
+            "放射状",
+            "グロー",
+            "グラフ"
+          ]
+        },
+        {
+          "ap_id": "NG-009",
+          "ap_name": "【脱AIっぽさ①】安易な黒/濃紺基調＋ネオン発光・紫〜青デフォルト配色",
+          "severity": "high",
+          "match_score": 11.3,
+          "matched_terms": [
+            "ネオン",
+            "発光",
+            "ビジネス",
+            "シアン",
+            "テンプレート"
+          ]
+        },
+        {
+          "ap_id": "NG-133",
+          "ap_name": "原画時点でRGB=255ベタ白の空を描きAEグロー合成で画面30%が白飛び爆発",
+          "severity": "P0",
+          "match_score": 10.5,
+          "matched_terms": [
+            "グロー",
+            "合成",
+            "白飛",
+            "爆発"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、1) 00:00-00:03の無演出な黒背景白文字タイトルによる冒頭フックの弱さ、2) 00:12と00:47のバイナリ空間や00:17と00:36のサイバー都市、00:03と00:21の同一選手紹介テンプレートの重複、3) 00:43の背景板ポリゴン境界の露出や01:01の簡素な3D造形、00:17の暗部潰れなど仕上げ精度の不足、4) 00:51-00:55の過剰なフラッシュ点滅による視認性低下、5) BGM1本のみでSEが一切なく音ハメも甘い音響設計、6) 連絡先やエンドカードがないまま01:10で途切れる構成上の欠落、が減点の具体的根拠となる。個人習作・試作リールの域を出ておらず、商用プロ水準には達していないため厳格に / - 改善点1（冒頭フックとアウトロの整備）: 00:00-00:03の黒背景静止テキストを廃し、最初の1秒から最も完成度の高いVFXカット（例：00:08のビーム爆炎や00:30のパーティクルリング）にモーショングラフィックスでタイトルを重ねることで離脱を防げる。また01:10の末尾には氏名・役割・連絡先を明記したエンドカードを2〜3秒設けるべきである",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "黒背景の中央に装飾のない白文字で「VFX Generalist Showreel」「Waynon Graham」が静止表示され、00:03直前まで動きがない。"
+        },
+        {
+          "timestamp": "00:03",
+          "visualEvent": "#7 Aamir Adamsの選手紹介グラフィックへ切り替わり、右端に配置された実写選手（切り抜き合成）が横向きからカメラ側へ振り向く。"
+        },
+        {
+          "timestamp": "00:08",
+          "visualEvent": "画面上部から落ちる黄色い垂直ビームの着弾点から、橙・赤・青紫のパーティクルと煙が立ち上る3Dシミュレーションカット（強い浅い被写界深度）。"
+        },
+        {
+          "timestamp": "00:36",
+          "visualEvent": "鉄格子とCRTモニター風の湾曲・色収差フレーム越しに、00:17と同一のネオン・サイバーシティ街路を表示し、00:37に光の走者が奥へ駆け抜ける。"
+        },
+        {
+          "timestamp": "00:43",
+          "visualEvent": "コンクリート空間に浮く金属球体群が星空の床と青グラデーション壁へ切り替わって虹色球体群へ変化するが、背景板ポリゴンの角が画面右端・上端に見切れている。"
+        }
+      ],
+      "eligibility_signals": [
+        "expression:実写+アニメーション"
+      ],
+      "measured_metrics": {
+        "duration_sec": 69.94,
+        "cut_count": 44,
+        "avg_cut_sec": 1.59,
+        "mean_volume_db": -13.7,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-29",
+      "video_id": "5Xf1ITjdyQ8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "IN THIS VILLAGE DANCING IS ILLEGAL #funny #inthistown #minecraft  #3danimation #viral #blender",
+      "url": "https://www.youtube.com/watch?v=5Xf1ITjdyQ8",
+      "ai_rating": "B",
+      "ai_score": 70,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 7.5,
+          "matched_terms": [
+            "不足",
+            "移動",
+            "カメラワーク"
+          ]
+        },
+        {
+          "ap_id": "NG-184",
+          "ap_name": "左右対向パーツの1枚統合・手首の画面外塗り足し欠如＆RGBループ内マスク再計算による赤点化",
+          "severity": "P1",
+          "match_score": 6.8,
+          "matched_terms": [
+            "欠如",
+            "ループ",
+            "マスク",
+            "チャンネル"
+          ]
+        },
+        {
+          "ap_id": "NG-101",
+          "ap_name": "両目の発光と背後の文字が同じ強さで競う",
+          "severity": "P1",
+          "match_score": 6.0,
+          "matched_terms": [
+            "発光",
+            "背後"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "不足している（重要アクションにSEを足すだけで体感が大きく向上する）。 / - 参考ポイント1（冒頭2秒のルール定義＋逆説フック）: 00:00-00:02で「禁止看板＋ルール明言」を置き、視聴者に「なぜ？」を抱かせてから過去の楽しい描写へ入ることで、中盤のダンスシーンを単なるMVではなく「悲劇への前フリ」として視聴維持させる構成は、短尺PRやSNSドラマにそのまま応用できる。 - 参考ポイント2（視点移動による視覚的伏線回収）: 通常の水平アイレベルでは「変なダンス」にしか見えなかった動きを、00:35-00:39でカメラを真上90度へ移動させるだけで「HELP」というSOSメッセージに",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "村の広場の俯瞰ショットから、「NO DANCING」の看板と腕組みして立つ黒スーツの男の正面カットへ切り替わる。"
+        },
+        {
+          "timestamp": "00:02-00:08",
+          "visualEvent": "紫のとんがり帽子の祖父がステージ中央でステップを踏みながら軽快に踊り、背景の村人たちも腕を上げて反応する。"
+        },
+        {
+          "timestamp": "00:12-00:19",
+          "visualEvent": "祖父と左右4名のダンサーがシンクロして踊り続け、背景の空色が夜の提灯照明から朝焼け・青空へと変化する。"
+        },
+        {
+          "timestamp": "00:22-00:23",
+          "visualEvent": "画面上部に「HIS LAST SHOW」バナーが出た後、祖父の硬直した顔のクローズアップを挟み、引きの画で祖父がステージ横に崩れ落ちる。"
+        },
+        {
+          "timestamp": "00:34-00:40",
+          "visualEvent": "室内の主人公が窓辺から外を見る構図から、カメラが窓枠を抜けて夜のステージの真上90度俯瞰へ移動し、祖父の移動跡に白い文字で「HELP」が浮かび上がる。"
+        }
+      ],
+      "eligibility_signals": [
+        "expression:アニメーション"
+      ],
+      "measured_metrics": {
+        "duration_sec": 41.94,
+        "cut_count": 14,
+        "avg_cut_sec": 3,
+        "mean_volume_db": -16.2,
+        "max_volume_db": -1.6,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-28",
       "video_id": "jaM7cFploAI",
@@ -745,8 +980,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:実写+アニメーション",
         "expression:アニメーション",
+        "expression:実写+アニメーション",
         "kw:2Dアニメ",
         "kw:フラットイラスト"
       ],
@@ -1340,8 +1575,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:stop-motion",
         "direction:miniature-analog",
+        "direction:stop-motion",
         "expression:コマ撮り・ストップモーション",
         "kw:ストップモーション",
         "kw:コマ撮り"
@@ -2073,8 +2308,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:実写+アニメーション",
         "expression:アニメーション",
+        "expression:実写+アニメーション",
         "expression:イラスト",
         "kw:線画",
         "kw:2Dアニメ"
