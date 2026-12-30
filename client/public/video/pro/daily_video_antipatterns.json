@@ -1,16 +1,142 @@
 {
   "schema_version": "daily_video_antipatterns_v1",
   "atlas_domain": "video",
-  "updated_at": "2026-12-30T09:39:41+09:00",
+  "updated_at": "2026-12-31T06:18:47+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 45,
-  "matched_canonical_ap_count": 45,
+  "total_promoted_ng_cases": 46,
+  "matched_canonical_ap_count": 46,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
+    {
+      "date": "2026-12-31",
+      "video_id": "gBJn1ESdsl8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【タイムワイプ】Tom and Jerry VFX Challenge！トムとジェリー時をこえる魔法の羅針盤！ #TomandJerry #VFX #トムとジェリー",
+      "url": "https://www.youtube.com/watch?v=gBJn1ESdsl8",
+      "ai_rating": "C+",
+      "ai_score": 61,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "VM-AP-032",
+          "ap_name": "ロゴ・エンドカードの唐突なフェード終了（CTA不在）",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "唐突",
+            "フェード",
+            "終了",
+            "不在",
+            "視聴者"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-098",
+          "ap_name": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "グロー",
+            "クリップ",
+            "ハイブリッド"
+          ]
+        },
+        {
+          "ap_id": "VM-AP-118",
+          "ap_name": "8bpcコンポに半径50px強度1.5の単一グローを掛けて空と肌が真っ白にクリップしバンディングが出る（MV 30秒ハイブリッド構成）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "グロー",
+            "クリップ",
+            "ハイブリッド"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "冒頭00:00から参照画像と誇張表現を同時提示して視聴ルールを即座に伝える構成力と、一定速度で降下するタイムワープ走査線に合わせて鼻・ヒゲを焼き付け、完了直後にSE同期の2Dパーツを足す工夫はSNS短尺企画としてよく機能している。2巡目（トム編）を経て両キャラ合成ポスターから動き出しオチ（00:14-00:16）へ繋ぐ展開のテンポも軽快である。一方、撮影背景のシャワーヘッド映り込みや未調整な室内照明、参照枠の簡素な白四角と急な消滅、トム編への丸耳パーツ流用、マスク境界に残る走査歪み、終盤の生成アニメーションにおける顔造形崩れと0.0 dB到達の音声処理・終端カットオフなど、映像としての仕上げと技術精度には明確な粗さが見られるため、企 / 参考になる点: 1) 00:00から参照画像と変顔を同時提示し、視聴者にルールを1秒で理解させる冒頭設計。 2) タイムワープの「物理的な偶然性・歪み」だけに頼らず、完了直後に2Dの線画・目・耳をSE同期で足すことで完成度を強制的に引き上げるハイブリッド補正。 3) 1回目（ジェリー）を6秒で終えてポスター合成の見本を見せ、2回目（トム）で期待感を維持",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00",
+          "visualEvent": "ベージュ壁と左側のシャワーヘッドを背景に、オレンジのニット帽・手袋姿の人物が左下白枠のジェリー画像に合わせて大きく目と口を開き、上端から赤白の水平走査線が降下し始める。"
+        },
+        {
+          "timestamp": "00:02",
+          "visualEvent": "降下する走査線に合わせて黒い鼻パーツを当てた直後、細い黒パーツを水平に素早く横切らせて左右のヒゲを画面に焼き付ける。"
+        },
+        {
+          "timestamp": "00:04",
+          "visualEvent": "走査線が顔の下部を通過したタイミングで、固定顔の上にピンクの内耳・まつ毛・頭頂部の毛束といった2D手描き風パーツが一斉に出現する。"
+        },
+        {
+          "timestamp": "00:06",
+          "visualEvent": "00:05.6付近の顔面への急ズームインを経て、00:06.2に映画ビジュアル左下のジェリー位置へ実写スキャン顔が合成された画へ切り替わる。"
+        },
+        {
+          "timestamp": "00:07",
+          "visualEvent": "00:06.8で室内背景へ戻り、グレーのニット帽・手袋と左下トム参照枠に切り替わって2巡目のタイムワープ走査線が降下開始する。"
+        }
+      ],
+      "eligibility_signals": [
+        "all_v34_watched_low_rated_videos"
+      ],
+      "measured_metrics": {
+        "duration_sec": 15.72,
+        "cut_count": 6,
+        "avg_cut_sec": 2.62,
+        "mean_volume_db": -10.4,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-30",
       "video_id": "Tq9AMt70Aic",

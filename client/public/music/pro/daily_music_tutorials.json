@@ -2,10 +2,65 @@
   "schema_version": "daily_music_tutorials_v1",
   "atlas_domain": "music",
   "content_kind": "tutorial_knowhow",
-  "updated_at": "2026-12-29T06:16:49+09:00",
+  "updated_at": "2026-12-31T06:06:02+09:00",
   "canonical_atlas_protected": true,
-  "total_registered": 2,
+  "total_registered": 3,
   "items": [
+    {
+      "date": "2026-12-31",
+      "video_id": "rqMI1w8i3OA",
+      "title": "Depth Tricks They All Use (Why Your Mix Sounds Flat)",
+      "creator": "Streaky",
+      "url": "https://www.youtube.com/watch?v=rqMI1w8i3OA",
+      "era": "recent",
+      "duration_sec": 530.39,
+      "tutorial_domain": "music",
+      "topic_category": "music",
+      "usefulness_score": 84,
+      "summary_3lines": "マスタリングエンジニアStreakyによる、ミックスをやり直さずマスタリング段のM/S処理だけでミックスに前後の奥行き（3D感）を与える実践講座（全8分50秒実視聴）。\n①M/S EQ非対称Q運用（Mid~350Hz狭Qカット＋Side~6kHz広Qブースト）、②イメージャーによる「チューリップ効果」（130Hz以下モノ収束・中域維持・13.5kHz以上ワイド化）、③キック帯域（30–102Hz）をFreeサイドチェーンにした1kHz以上Mid-onlyの上向きエクスパンション（+0.5〜1dB）の3手法を実機数値とバイパスA/B実音で解説。\n一部にチャンネル登録訴求（04:04–04:18）や講座案内（08:16–08:40）を含むが、本編の具体的プラグインパラメータ・聴感A/B検証・過剰設定への警鐘が明確であり、music図鑑への登録価値ありと判定。",
+      "related_recipe_ids": [
+        "MU-BASE-017",
+        "MU-PRO-073",
+        "MU-PRO-081",
+        "MU-PRO-084",
+        "MU-PRO-090",
+        "MU-PRO-091",
+        "MU-PRO-246"
+      ],
+      "related_antipattern_ids": [
+        "AP-024",
+        "AP-030",
+        "AP-037",
+        "AP-040",
+        "AP-158"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "02:15",
+          "technique_title": "M/S EQ非対称Q設計によるマスタリング奥行きポケット形成（Basic Opening）",
+          "ng_example": "ステレオ（L/Rリンク）のまま中域や高域を均等にEQしてしまい、センターの濁り（~350Hz）と外側の広がり（リバーブ/ギター）が分離せず平面（2D）な音像のままになる。またカット時も広いQで削りすぎて芯が痩せる。",
+          "pro_solution": "M/S EQで役割を分離する。Mid成分の~350Hz（実測366.03Hz）を狭いQ（7.394）で-1.96dBダッキングしてセンター中央に奥行きポケットを作り、Side成分の~6,000Hz（実測5970.8Hz）を広めのQ（2.058）で+1.60dB持ち上げてギター残響など外側だけを開く（Move #1）。",
+          "concrete_parameters": "FabFilter Pro-Q 4（Linear Phase - High）/ Band1(Mid): 366.03Hz（解説上は~350Hz）, -1.96dB（解説2dB）, Q=7.394, Bell 12dB/oct / Band2(Side): 5970.8Hz（解説~6,000Hz）, +1.60dB, Q=2.058, Bell 12dB/oct。原則: DUCKING=TIGHT Q / LIFTING=WIDE Q"
+        },
+        {
+          "timestamp": "04:19",
+          "technique_title": "低域130Hzモノ収束×超高域13.5kHz非EQワイド化「チューリップ効果」（Stereo Field Control）",
+          "ng_example": "低域130Hz以下までステレオ成分を残してベース/キックの輪郭がぼやける、またはEQの高域シェルブだけで無理に空気感（エアー）を足して高域が耳障りになる。全帯域を一律に広げて中域（ボーカル/主旋律）のフォーカスを失う。",
+          "pro_solution": "マルチバンドステレオイメージャーで「チューリップ効果（Tulip effect）」を作る。~130Hz以下のWidthを-68へ下げて低域をタイトに中央収束させ、中域（Band 2〜3）はWidth 0のまま触らず耳の焦点を保ち、13.5kHz以上の超高域のみWidth +57へ広げてEQブーストなしに空気感と立体分離を生む（Move #2）。",
+          "concrete_parameters": "iZotope Ozone 11 Imager / Band1(Low): クロスオーバー~130Hz（画面調整130〜146Hz）, Width=-68 / Band2〜3(Mid): Width=0（無加工） / Band4(High): クロスオーバー13.5kHz（解説~13kHz）, Width=+57（36→57へ引き上げ）, Stereoize=Off（6ms表示）, Recover Sides=0.0dB"
+        },
+        {
+          "timestamp": "06:08",
+          "technique_title": "キック30–102Hz連動Mid-onlyマルチバンド上向きエクスパンション（>1kHz, +0.5〜1dB）",
+          "ng_example": "マスタリング段のダイナミクス処理がコンプレッサー/リミッターの抑え込み一辺倒になり、キックと上物が同じ平面に張り付いて平坦（Flat）で退屈な質感になる。あるいは過度なエクスパンション（>1dB）を掛けて不自然なポンピング（sickly）を起こす。",
+          "pro_solution": "マルチバンドダイナミクスを「Mid-only」かつ「EXPAND（拡張）」モードに設定し、1,000Hz以上の帯域をFreeサイドチェーン（30.0Hz〜102.40Hzのキック帯域トリガー）でキック打点に合わせて+0.5〜+1.0dBだけ瞬間的に上向き拡張する。キックのアタック感（Snap）と中高域の前後動・立体空間を両立する（Move #3）。",
+          "concrete_parameters": "FabFilter Pro-MB（Dynamic Phase, Oversampling 4x, Lookahead On）/ Band1: Low Crossover=1000.0Hz, Low Slope=24.0dB/oct, Mode=EXPAND（上向き拡張）, Stereo Link=100% Mid-only / Side Chain: Free（In）, Low Freq=30.000Hz, High Freq=102.40Hz（キック帯域トリガー） / 目標拡張量: +0.5〜+1.0dB上限（メーター+1dB付近）"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存図鑑にはMU-PRO-091（M/S 120Hz HPF + Side 6kHz +1.5dB）・MU-PRO-084（伴奏250-350Hzカット）・MU-PRO-246（低域180Hz以下モノ×上域220Hz超ワイドの4.6倍ファネル）・MU-PRO-073（マルチバンドトランジェント整形）が存在するが、本動画には以下の新規実践知がある：(1) Move #3の「マスタリング段で1kHz以上のMid成分のみを30–102HzキックのFreeサイドチェーンで+0.5〜+1.0dBだけ上向きEXPAND（拡張）して前後奥行きとキックのスナップを同時に作る手法」は既存図鑑に未登録。(2) Move #1は単なるSide 6kHzブーストだけでなく「Mid 350–366Hz狭Q(-1.96dB, Q=7.394)＋Side 6kHz広Q(+1.60dB, Q=2.058)」のペア運用と「ダッキング=狭Q / リフト=広Q」のマスタリング則を明示。(3) Move #2は220Hz超全般ではなく「13.5kHz以上の超高域だけ(+57)を広げ中域をWidth=0に保つチューリップ効果」でEQなしに空気感を得る点に具体性がある。",
+      "observed_span": "00:00-08:50",
+      "full_video_watched": true
+    },
     {
       "date": "2026-12-29",
       "video_id": "cmdj4MTtvr0",

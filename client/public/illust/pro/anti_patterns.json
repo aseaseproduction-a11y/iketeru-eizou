@@ -1,6 +1,6 @@
 {
   "schema_version": "12.0",
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-30",
   "anti_patterns": [
     {
       "id": "NG-001",
@@ -3496,6 +3496,19 @@
         "preset_ref": "NG-184",
         "require_separated_limbs_with_bleed": true,
         "editable_first": true
+      }
+    },
+    {
+      "id": "NG-185",
+      "domain": "all",
+      "category": "over_design",
+      "severity": "P1",
+      "title": "描き込み・光彩・パーティクルの足し算過多によるシルエットと抜け感の喪失",
+      "symptom": "密度を上げようとして全面に細かい装飾・強いグロー・光粒・多色ハイライトを重ね、主役の黒シルエットと明度3段の抜け感が潰れてうるさくなる。",
+      "fix": "黒シルエットとグレースケール3段（70:25:5）で成立する最小要素を基準線とし、描き込みと光彩は視線誘導の主役1点へ0〜2要素上限で絞る。",
+      "cbr_executable_spec": {
+        "max_accent_fx": 2,
+        "require_subtraction_declaration": true
       }
     }
   ]
