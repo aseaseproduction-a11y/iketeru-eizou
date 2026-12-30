@@ -1,16 +1,267 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2026-12-30T06:12:58+09:00",
+  "updated_at": "2026-12-30T09:39:41+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 21,
-  "matched_canonical_ap_count": 21,
+  "total_promoted_ng_cases": 23,
+  "matched_canonical_ap_count": 23,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-30",
+      "video_id": "dtyCgVU8tG4",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "さあ次はどんな夢を試そうか | Official 3D Animated Music Video【蒼い光と音楽】",
+      "url": "https://www.youtube.com/watch?v=dtyCgVU8tG4",
+      "ai_rating": "C",
+      "ai_score": 56,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-157",
+          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
+          "severity": "P1",
+          "match_score": 10.5,
+          "matched_terms": [
+            "左右",
+            "位置",
+            "特有",
+            "応用"
+          ]
+        },
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 9.0,
+          "matched_terms": [
+            "不足",
+            "移動",
+            "ズーム",
+            "カメラワーク"
+          ]
+        },
+        {
+          "ap_id": "NG-019",
+          "ap_name": "【AIイラスト臭】無根拠な浮遊パーティクル・光の玉・花びらの過剰乱舞",
+          "severity": "medium",
+          "match_score": 7.6,
+          "matched_terms": [
+            "浮遊",
+            "パーティクル",
+            "画面中",
+            "テンプレ"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "intentAchievement",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "不足を踏まえ、厳格に評価した。 / - 参考にすべき点（色彩と物語円環）: 「深夜3時の青＋ランプの暖色」から始まり、同じデスク構図のまま「夜明けの自然光」へ帰結する00:00と02:57の対比設計は、低リソースでも物語の完結感を伝える構成としてそのまま応用できる。 - 改善すべきポイント1（タイトル配置の干渉回避）: 00:01-00:07のように人物の顔中央へタイトルを被せるのではなく、画面上下の余白または人物を左右へオフセットした空間にタイトルを配置するだけで第一印象の洗練度が大きく上がる。 - 改善すべきポイント2（サビとアウトロの素材反復・",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:03",
+          "visualEvent": "暗い部屋の机で眼鏡の少年がタブレットに向かう画の上に中央タイトルが重なり、下部歌詞「さあ次はどんな夢を試そうか」と光のブロックが浮かぶ"
+        },
+        {
+          "timestamp": "00:10",
+          "visualEvent": "開いた白い扉の奥にブロックとピアノ鍵盤の空中都市が広がるイラストへ切り替わり、鍵盤や太陽側への2Dパン・ズームを行う"
+        },
+        {
+          "timestamp": "00:47",
+          "visualEvent": "青・黄・紫の3つのアーチ窓を指差す少年の引き画から、00:52-00:55にかけて窓を左から右へ横パンして見せる"
+        },
+        {
+          "timestamp": "00:58",
+          "visualEvent": "イントロ（00:18）と同一素材の「机で光る立方体ブロックを掲げる少年」を再利用し、寄りパンから引き、01:08の流星インサートへ繋ぐ"
+        },
+        {
+          "timestamp": "02:17",
+          "visualEvent": "オーロラと夜の海を進む帆船の甲板で、鎖が砕けて金色の蝶へ変化するイラストに切り替わり、鎖や舵輪の寄りを挟む"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:イラスト",
+        "kw:デフォルメ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 211.07,
+        "cut_count": 46,
+        "avg_cut_sec": 4.59,
+        "mean_volume_db": -13.1,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2026-12-30",
+      "video_id": "R-PaSNluSe0",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "福岡小松フォークリフト株式会社｜採用動画・サービス職編【制作実績】",
+      "url": "https://www.youtube.com/watch?v=R-PaSNluSe0",
+      "ai_rating": "B",
+      "ai_score": 68,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-010",
+          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
+          "severity": "high",
+          "match_score": 10.6,
+          "matched_terms": [
+            "グラデーション",
+            "グロー",
+            "グラフ",
+            "背景中央",
+            "半透明"
+          ]
+        },
+        {
+          "ap_id": "NG-048",
+          "ap_name": "【AIイラスト臭】全員同じカメラ距離・正面バストアップの単調連作",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "距離",
+            "正面",
+            "バストアップ"
+          ]
+        },
+        {
+          "ap_id": "NG-059",
+          "ap_name": "【素人NG】白背景・黒背景の両方で確認していない透過アイコン/ロゴ",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "白背景",
+            "確認",
+            "視認性"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、冒頭00:00-00:05が静止ロゴのみでフックが弱い点（hookAndStructure: 13）、定型インタビュー構成に留まる点（originality: 13）、環境光中心で背景整理や統一グレーディングに踏み込んでいない撮影・色彩（cinematographyAndArt: 13, colorAndLook: 12）、質問見出しテロップの書式不統一や02:23線画変換の文脈的唐突さ（editingAndMotion: 14, polishAndFinish: 14）、現場環境音・SEの厚みが少ない音響（soundAndMix: 13）など、一般企業紹介の範疇にとどまる実装面を踏まえて厳格に採点した。 / - 応用・参考になる点: 1. 採用動画における「弱音の開示」構成: 最初から立派なやりがいを語らせるのではなく、「最初はドアの前でビビっていた」という等身大のエピソードを冒頭近くに置き、00:39のドアノック実演カットと組み合わせることで、新卒・若手の共感獲得に直結させている点。 2. 制度紹介のビジュアル化: 「土日祝休み・有給年10日目標」を文字やグラフだけで説明せ",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:00-00:07",
+          "visualEvent": "白背景に青いKOMATSUロゴと「福岡小松フォークリフト」の静止画面から、00:05で整備工場内フォークリフト前の社員インタビュー（肩書テロップ付き）へクロスディゾルブする"
+        },
+        {
+          "timestamp": "00:39-00:45",
+          "visualEvent": "ガラス扉の前に立つ社員の後方ショットで、ガラスへの映り込みを伴いながらドアをノックして慎重に入る動作を再現する"
+        },
+        {
+          "timestamp": "01:42-02:06",
+          "visualEvent": "01:42のホワイトアウト遷移から白ボケ背景上にポラロイド風白枠付きのオフショット写真4枚（車・魚・いちご狩り・ラーメン店）がスライド・拡大表示される"
+        },
+        {
+          "timestamp": "02:21-02:27",
+          "visualEvent": "大型フォークリフト（FD250）前の実写バストアップに対し、02:23に縦の青い光線スキャンラインが左から右へ走り、実写が青い線画イラスト調へ切り替わる"
+        },
+        {
+          "timestamp": "02:28-02:34",
+          "visualEvent": "黄色背景に青い太字「Enjoy!」がタイプ風に出現し、KOMATSUロゴからNishitetsu Group併記の社名エンドカードへ切り替わる"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:illustration",
+        "expression:実写+アニメーション",
+        "kw:線画"
+      ],
+      "measured_metrics": {
+        "duration_sec": 153.97,
+        "cut_count": 4,
+        "avg_cut_sec": 38.49,
+        "mean_volume_db": -15.3,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
     {
       "date": "2026-12-29",
       "video_id": "8o4bLcV79zM",
@@ -851,8 +1102,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
-        "expression:アニメーション"
+        "expression:アニメーション",
+        "expression:イラスト"
       ],
       "measured_metrics": {
         "duration_sec": 58.82,
@@ -980,8 +1231,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:実写+アニメーション",
         "expression:アニメーション",
+        "expression:実写+アニメーション",
         "kw:2Dアニメ",
         "kw:フラットイラスト"
       ],
@@ -1109,8 +1360,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
-        "expression:アニメーション"
+        "expression:アニメーション",
+        "expression:イラスト"
       ],
       "measured_metrics": {
         "duration_sec": 23.68,
@@ -1224,8 +1475,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:2Dアニメ",
         "kw:デフォルメ"
       ],
@@ -1338,8 +1589,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:線画",
         "kw:作画"
       ],
@@ -2184,8 +2435,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:水彩"
       ],
       "measured_metrics": {
@@ -2308,9 +2559,9 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
+        "expression:アニメーション",
         "expression:イラスト",
         "expression:実写+アニメーション",
-        "expression:アニメーション",
         "kw:線画",
         "kw:2Dアニメ"
       ],
@@ -2426,8 +2677,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:イラスト",
         "expression:アニメーション",
+        "expression:イラスト",
         "kw:背景美術",
         "kw:キャラクターデザイン"
       ],
