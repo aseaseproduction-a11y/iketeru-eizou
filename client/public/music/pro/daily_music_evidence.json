@@ -1,12 +1,12 @@
 {
   "schema_version": "daily_music_evidence_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-31T06:18:40+09:00",
+  "updated_at": "2026-12-31T09:50:15+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "AIの全尺視聴申告・入力ファイル・実測値・領域適格性をTiDB/Pドライブと照合済み（確定レシピ本体は非改変）",
-  "total_promoted_a_minus_plus": 169,
+  "total_promoted_a_minus_plus": 186,
   "rejected_at_promotion_count": 0,
   "items": [
     {
@@ -136,6 +136,169 @@
         ],
         "ai_rating": "S-",
         "ai_score": 91,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "1190794101",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "177_15WIZZ_TINARIWEN",
+      "url": "https://vimeo.com/1190794101",
+      "ai_rating": "A+",
+      "ai_score": 89,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-139",
+          "recipe_name": "漆黒実験映画向け・実測-14.2 LUFS自然ダイナミクス設計（9bXWWz5Tv_I由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 10.5,
+          "matched_terms": [
+            "実測",
+            "自然",
+            "ダイナミクス",
+            "由来"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-143",
+          "recipe_name": "39秒漫画覚醒PV・高揚モチーフ連打×稲妻アクセント同期（fX9NK-_YqlI由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 9.1,
+          "matched_terms": [
+            "高揚",
+            "モチーフ",
+            "同期",
+            "由来",
+            "カタルシス"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-158",
+          "recipe_name": "サンプル音片テスト配置×波形ゲージ連動グラニュラー音響（yu3YGphrBbI由来）",
+          "domain_or_category": "sound_design_synth",
+          "match_score": 8.3,
+          "matched_terms": [
+            "波形",
+            "音響",
+            "由来",
+            "グリッド"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV"
+      ],
+      "evidence_excerpt": "音響はTinariwenの楽曲を軸としたMV構成であり、実測音量は平均-16.9 dB、最大-4.0 dBと安定したダイナミクスを保つ（プロキシはモノラル変換のためステレオ定位の詳細は未確認）。00:02から乾いたエレキギターのリフが単音で鳴り出し、00:13-00:15のカセット挿入・再生ボタンを押す動きに合わせて音が厚みとリズム感を帯びていく演出は、映像内のダイエジェティックな再生行為とBGMの立ち上がりを自然に結びつけている。 00:42に太い男性ボーカルとコーラス、手拍子・パーカッションが全面的に入ると同時に、画面が真っ赤なラクダのカットへ切り替",
+      "measured_telemetry": {
+        "video_id": "1190794101",
+        "title": "177_15WIZZ_TINARIWEN",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 220.67,
+        "measured_total_cuts": 96,
+        "measured_cuts_per_10s": 4.35,
+        "cut_counts_10bin": [
+          16,
+          16,
+          10,
+          7,
+          7,
+          10,
+          11,
+          4,
+          10,
+          5
+        ],
+        "cut_density_10bin": [
+          7.25,
+          7.25,
+          4.53,
+          3.17,
+          3.17,
+          4.53,
+          4.98,
+          1.81,
+          4.53,
+          2.27
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -27.92,
+            -16.93,
+            -13.95,
+            -14.14,
+            -13.55,
+            -14.28,
+            -14.27,
+            -14.07,
+            -13.05,
+            -33.83
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            64.5,
+            84.3,
+            83.0,
+            86.9,
+            82.1,
+            82.2,
+            83.5,
+            90.3,
+            0.0
+          ],
+          "mean_db": -17.59,
+          "peak_db": -10.65,
+          "dynamic_range_db": 10.61,
+          "breather_ratio_pct": 13.9,
+          "lowest_mid_bin_pct": 55,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          5.042,
+          7.917,
+          8.875,
+          13.042,
+          15.625,
+          17.417,
+          18.917,
+          19.208,
+          19.333,
+          19.458,
+          19.583,
+          19.708,
+          19.833,
+          19.958,
+          20.708,
+          20.875,
+          26.542,
+          28.875,
+          30.042,
+          30.667,
+          31.25,
+          31.875,
+          33.542,
+          34.833,
+          34.917,
+          35.167,
+          36.667,
+          38.125,
+          42.833,
+          43.417
+        ],
+        "ai_rating": "A+",
+        "ai_score": 89,
         "calibration_status": "uncalibrated"
       },
       "verified_observation_scope": "full_watched",
@@ -476,6 +639,812 @@
     },
     {
       "date": "2026-12-31",
+      "video_id": "sk7NF_LWhLs",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "I SEE BUILDINGS FALL LIKE LIGHTNING | Official UK & IRE Trailer - In Cinemas 4 December",
+      "url": "https://www.youtube.com/watch?v=sk7NF_LWhLs",
+      "ai_rating": "A+",
+      "ai_score": 87,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-091",
+          "recipe_name": "M/S EQによる低域120Hz完全モノ化＆Side開拡",
+          "domain_or_category": "mix_master_space",
+          "match_score": 10.5,
+          "matched_terms": [
+            "M/S",
+            "低域",
+            "完全",
+            "ロック",
+            "ワイド"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-249",
+          "recipe_name": "非コピペ・セクション役割発展とクライマックス直前の静寂リフト設計",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 7.6,
+          "matched_terms": [
+            "クライマックス",
+            "直前",
+            "静寂",
+            "ドラマ",
+            "ダイナミック"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-139",
+          "recipe_name": "漆黒実験映画向け・実測-14.2 LUFS自然ダイナミクス設計（9bXWWz5Tv_I由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "実測",
+            "自然",
+            "ダイナミクス"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:ブレイク",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 音量・ダイナミクス実測: ffmpeg実測で平均音量 -17.1 dB、最大ピーク -2.3 dB、無音区間（silences）は0件。完全無音を作らず環境音や低域残響で空間を繋ぎながら、ダイナミックレンジの幅で劇的な落差を生んでいる。 - 音ハメとブレイク設計: 00:16のボストンバッグ落下の鈍い打撃音でポストパンク調のロックトラックを起動させ、01:09のドア衝突の「ドン」という強打音で楽曲を強制遮断して爆破の地響きへ渡す構成が秀逸。01:15からはピアノ単音と持続的なストリングス／パッドで拍感を解き、01:32の監督クレジットを合図に再びビー",
+      "measured_telemetry": {
+        "video_id": "sk7NF_LWhLs",
+        "title": "I SEE BUILDINGS FALL LIKE LIGHTNING | Official UK & IRE Trailer - In Cinemas 4 December",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 126.8,
+        "measured_total_cuts": 95,
+        "measured_cuts_per_10s": 7.49,
+        "cut_counts_10bin": [
+          6,
+          10,
+          5,
+          7,
+          11,
+          15,
+          10,
+          10,
+          11,
+          10
+        ],
+        "cut_density_10bin": [
+          4.73,
+          7.89,
+          3.94,
+          5.52,
+          8.67,
+          11.83,
+          7.89,
+          7.89,
+          8.67,
+          7.89
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -19.23,
+            -16.46,
+            -14.53,
+            -15.2,
+            -18.22,
+            -13.94,
+            -17.45,
+            -14.88,
+            -14.57,
+            -16.97
+          ],
+          "energy_norm_10bin": [
+            12.3,
+            43.4,
+            65.1,
+            57.5,
+            23.6,
+            71.7,
+            32.3,
+            61.1,
+            64.6,
+            37.7
+          ],
+          "mean_db": -16.15,
+          "peak_db": -8.78,
+          "dynamic_range_db": 7.73,
+          "breather_ratio_pct": 4.9,
+          "lowest_mid_bin_pct": 45,
+          "peak_bin_pct": 55
+        },
+        "cut_timestamps_sample": [
+          2.417,
+          4.917,
+          6.0,
+          10.0,
+          10.75,
+          11.958,
+          13.333,
+          14.417,
+          15.583,
+          16.083,
+          16.708,
+          18.125,
+          19.458,
+          20.417,
+          22.208,
+          23.875,
+          27.25,
+          32.417,
+          33.583,
+          34.917,
+          37.667,
+          39.167,
+          44.542,
+          46.083,
+          46.583,
+          47.083,
+          47.583,
+          50.708,
+          51.542,
+          53.583
+        ],
+        "ai_rating": "A+",
+        "ai_score": 87,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "rv5FRyz3DXE",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Straight Circle - Official Trailer",
+      "url": "https://www.youtube.com/watch?v=rv5FRyz3DXE",
+      "ai_rating": "A+",
+      "ai_score": 87,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-162",
+          "recipe_name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 10.5,
+          "matched_terms": [
+            "タイポ",
+            "同期",
+            "連打",
+            "ピーク"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-151",
+          "recipe_name": "鏡面万華鏡ワンカット同期・段階ビルドアップ展開（gz9BRl7DVSM由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 7.5,
+          "matched_terms": [
+            "同期",
+            "段階",
+            "ドラム"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-156",
+          "recipe_name": "ヴィンテージ反復ループ×有機ブレイクビーツ階層リズム（WF34N4gJAKE由来）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 7.5,
+          "matched_terms": [
+            "反復",
+            "ループ",
+            "タイト"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:ブレイク",
+        "kw:スネア",
+        "kw:フォーリー",
+        "kw:ラウドネス",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 実測ラウドネス: 音声ストリームあり（ステレオ2ch）、実測平均音量 mean -20.2 dB、最大ピーク max -1.8 dB。ピークに十分な余裕を残しつつ、劇場トレーラーらしいダイナミックレンジを確保している。 - 音響構成の段階的変化: 1. 導入（00:00-00:31）: 演説の拡声器を通したような乾いた声質に、軍楽隊のスネアドラムと金管が重なり、厳粛さと滑稽さを同時に演出。 2. 展開と無音ブレイク（00:32-00:43）: 不穏でコミカルな低音劇伴へと移った後、白服兵士の真面目な台詞の直後に実測 00:41-00:43（40.98",
+      "measured_telemetry": {
+        "video_id": "rv5FRyz3DXE",
+        "title": "Straight Circle - Official Trailer",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 133.98,
+        "measured_total_cuts": 50,
+        "measured_cuts_per_10s": 3.73,
+        "cut_counts_10bin": [
+          5,
+          3,
+          5,
+          6,
+          6,
+          2,
+          4,
+          3,
+          12,
+          4
+        ],
+        "cut_density_10bin": [
+          3.73,
+          2.24,
+          3.73,
+          4.48,
+          4.48,
+          1.49,
+          2.99,
+          2.24,
+          8.96,
+          2.99
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -20.48,
+            -19.78,
+            -23.53,
+            -28.14,
+            -21.36,
+            -16.17,
+            -22.95,
+            -18.69,
+            -14.84,
+            -32.5
+          ],
+          "energy_norm_10bin": [
+            57.4,
+            61.0,
+            41.6,
+            17.7,
+            52.8,
+            79.7,
+            44.6,
+            66.7,
+            86.6,
+            0.0
+          ],
+          "mean_db": -21.83,
+          "peak_db": -8.18,
+          "dynamic_range_db": 15.69,
+          "breather_ratio_pct": 28.8,
+          "lowest_mid_bin_pct": 35,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          3.295,
+          6.465,
+          8.717,
+          9.801,
+          12.304,
+          15.891,
+          19.811,
+          25.192,
+          28.32,
+          31.615,
+          33.659,
+          35.619,
+          38.121,
+          40.999,
+          44.253,
+          46.296,
+          47.589,
+          48.632,
+          51.468,
+          56.39,
+          57.849,
+          59.518,
+          60.394,
+          61.27,
+          62.104,
+          67.109,
+          71.28,
+          81.206,
+          81.748,
+          85.585
+        ],
+        "ai_rating": "A+",
+        "ai_score": 87,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "DlRQ1oatOt8",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "EXIT 8 - Official Trailer - In Theaters April 10",
+      "url": "https://www.youtube.com/watch?v=DlRQ1oatOt8",
+      "ai_rating": "A+",
+      "ai_score": 87,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-156",
+          "recipe_name": "ヴィンテージ反復ループ×有機ブレイクビーツ階層リズム（WF34N4gJAKE由来）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 8.3,
+          "matched_terms": [
+            "反復",
+            "ループ",
+            "フレーズ",
+            "タイト"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-162",
+          "recipe_name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 7.5,
+          "matched_terms": [
+            "タイポ",
+            "同期",
+            "連打",
+            "ピーク"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-115",
+          "recipe_name": "ブレイクコア高速スライス＋タイト80msサブ分離（EGlnTGheKJ0由来）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 6.8,
+          "matched_terms": [
+            "高速",
+            "タイト",
+            "分離",
+            "BPM"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:フォーリー",
+        "kw:BPM",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "実測音量は平均-15.9 dB、最大ピーク-0.1 dBで劇場予告編らしい広いダイナミックレンジを確保している。冒頭00:00-00:24は規則的な小太鼓と弦楽器による反復フレーズが無限ループの機械的リズムを刻み、そこへ電車走行音と女性の通話音声が絡み、00:22-00:27で音声がピッチダウンしながら多重エコーへ崩壊する。中盤以降は足音・息遣い・衣服の擦れといった生々しいフォーリー音に、不協和音の持続音（01:04-01:08）や金属的な打撃音を重ね、実測無音区間（00:45-00:46の0.97秒、01:33-01:34の1.26秒、01:54-01",
+      "measured_telemetry": {
+        "video_id": "DlRQ1oatOt8",
+        "title": "EXIT 8 - Official Trailer - In Theaters April 10",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 120.21,
+        "measured_total_cuts": 60,
+        "measured_cuts_per_10s": 4.99,
+        "cut_counts_10bin": [
+          4,
+          6,
+          7,
+          6,
+          3,
+          4,
+          9,
+          4,
+          13,
+          4
+        ],
+        "cut_density_10bin": [
+          3.33,
+          4.99,
+          5.82,
+          4.99,
+          2.5,
+          3.33,
+          7.49,
+          3.33,
+          10.81,
+          3.33
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -21.42,
+            -18.61,
+            -19.36,
+            -19.19,
+            -17.71,
+            -25.1,
+            -12.18,
+            -23.23,
+            -11.31,
+            -31.05
+          ],
+          "energy_norm_10bin": [
+            46.2,
+            57.6,
+            54.6,
+            55.3,
+            61.3,
+            31.3,
+            83.7,
+            38.9,
+            87.2,
+            7.2
+          ],
+          "mean_db": -19.92,
+          "peak_db": -6.45,
+          "dynamic_range_db": 18.59,
+          "breather_ratio_pct": 38.3,
+          "lowest_mid_bin_pct": 55,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          3.337,
+          4.963,
+          6.548,
+          9.885,
+          12.554,
+          14.139,
+          19.144,
+          20.646,
+          22.231,
+          23.273,
+          24.107,
+          24.691,
+          25.192,
+          28.153,
+          30.03,
+          31.448,
+          33.242,
+          37.538,
+          40.791,
+          42.584,
+          45.337,
+          46.338,
+          47.214,
+          48.882,
+          52.344,
+          57.307,
+          68.485,
+          69.861,
+          70.696,
+          71.53
+        ],
+        "ai_rating": "A+",
+        "ai_score": 87,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "DqoFrP1sedM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "ゼクシィＣＭ「どんなふたりにも」篇 30秒 新年スペシャルVer.",
+      "url": "https://www.youtube.com/watch?v=DqoFrP1sedM",
+      "ai_rating": "A+",
+      "ai_score": 86,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-130",
+          "recipe_name": "B2B精密研削・物理フォーリー主導の超クリアCMミックス（-nr56fLZ11o由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 9.0,
+          "matched_terms": [
+            "フォーリー",
+            "クリア",
+            "リアル",
+            "ダッキング"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-200",
+          "recipe_name": "ナレーション帯域1.5–3.5kHzサイドチェイン微細ダッキング",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "帯域",
+            "ダッキング",
+            "中高域"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-232",
+          "recipe_name": "映像カット境界・テロップ出現と完全同期する `beat_sheet.json` 自動導出契約（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 7.5,
+          "matched_terms": [
+            "出現",
+            "json",
+            "高密度",
+            "応用"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:ダッキング",
+        "kw:フォーリー",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 実測データ（metrics.json）：mean_volume_db = -17.5 dB、max_volume_db = -2.5 dB。無音区間（silences）は冒頭00:00-00:01（0.00-0.56s、0.56s）のフェードイン直前と、末尾00:29-00:30（29.48-30.09s、0.62s）のCI余韻のみであり、本編中は音が途切れることなく緻密に敷き詰められている。 - 音響3層構造（実聴に基づく分析）： 1. 現場環境音・フォーリー層：冒頭00:00-00:03の都会の車・足音、00:04-00:07の落ち葉を踏みしめて",
+      "measured_telemetry": {
+        "video_id": "DqoFrP1sedM",
+        "title": "ゼクシィＣＭ「どんなふたりにも」篇 30秒 新年スペシャルVer.",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 21,
+        "measured_cuts_per_10s": 6.98,
+        "cut_counts_10bin": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          2,
+          2,
+          4,
+          3,
+          1
+        ],
+        "cut_density_10bin": [
+          0.0,
+          3.32,
+          6.65,
+          9.97,
+          9.97,
+          6.65,
+          6.65,
+          13.29,
+          9.97,
+          3.32
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -25.97,
+            -16.99,
+            -17.97,
+            -16.87,
+            -19.01,
+            -15.07,
+            -15.22,
+            -13.53,
+            -14.76,
+            -33.73
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            51.8,
+            42.8,
+            52.9,
+            33.2,
+            69.4,
+            68.1,
+            83.6,
+            72.3,
+            0.0
+          ],
+          "mean_db": -18.91,
+          "peak_db": -10.28,
+          "dynamic_range_db": 10.06,
+          "breather_ratio_pct": 6.7,
+          "lowest_mid_bin_pct": 45,
+          "peak_bin_pct": 75
+        },
+        "cut_timestamps_sample": [
+          3.837,
+          7.257,
+          8.217,
+          9.051,
+          10.511,
+          11.595,
+          12.721,
+          13.639,
+          14.473,
+          17.184,
+          17.935,
+          19.645,
+          20.771,
+          21.688,
+          22.481,
+          23.273,
+          23.982,
+          24.942,
+          25.484,
+          26.443,
+          27.527
+        ],
+        "ai_rating": "A+",
+        "ai_score": 86,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "1244881438",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "180_18TAYLOR_DEEP GEO",
+      "url": "https://vimeo.com/1244881438",
+      "ai_rating": "A+",
+      "ai_score": 86,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-226",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 13.5,
+          "matched_terms": [
+            "モノラル",
+            "サブベース",
+            "キック",
+            "連動",
+            "高密度"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-241",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 13.5,
+          "matched_terms": [
+            "モノラル",
+            "サブベース",
+            "キック",
+            "連動",
+            "高密度"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-211",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 10.5,
+          "matched_terms": [
+            "モノラル",
+            "サブベース",
+            "キック",
+            "連動"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ビルドアップ",
+        "kw:シンセ",
+        "kw:キック",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 音響構造と実測値: 実測平均音量-9.4dB、最大音量0.0dB。冒頭00:00-00:04は風圧を思わせるノイズライザーと深いサブベースの衝撃音、金属的な共鳴音で空間の巨大さを印象づける。 - ビートと視覚同期: 00:05頃からタイトなキックとスネア、反復するシンセアルペジオを主体としたエレクトロニック・トラックが立ち上がり、音の粒立ちと光点の発光・カラー切り替え・カット点が緊密に呼応している。00:27-00:28のビルドアップ箇所では高揚する音圧に合わせてグリフが高速明滅し、00:31-00:44のドラムとシンセリードのピーク区間でカットバッ",
+      "measured_telemetry": {
+        "video_id": "1244881438",
+        "title": "180_18TAYLOR_DEEP GEO",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 50.18,
+        "measured_total_cuts": 25,
+        "measured_cuts_per_10s": 4.98,
+        "cut_counts_10bin": [
+          0,
+          2,
+          2,
+          0,
+          2,
+          2,
+          4,
+          8,
+          5,
+          0
+        ],
+        "cut_density_10bin": [
+          0.0,
+          3.99,
+          3.99,
+          0.0,
+          3.99,
+          3.99,
+          7.97,
+          15.94,
+          9.96,
+          0.0
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -11.47,
+            -10.1,
+            -10.14,
+            -8.69,
+            -9.61,
+            -5.87,
+            -8.57,
+            -7.98,
+            -6.79,
+            -30.17
+          ],
+          "energy_norm_10bin": [
+            16.8,
+            32.6,
+            32.1,
+            48.8,
+            38.2,
+            81.3,
+            50.2,
+            57.0,
+            70.7,
+            0.0
+          ],
+          "mean_db": -10.94,
+          "peak_db": -2.59,
+          "dynamic_range_db": 7.96,
+          "breather_ratio_pct": 4.5,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 55
+        },
+        "cut_timestamps_sample": [
+          5.133,
+          5.233,
+          14.267,
+          14.867,
+          21.8,
+          21.867,
+          27.933,
+          28.433,
+          31.7,
+          31.767,
+          31.833,
+          33.533,
+          35.433,
+          35.867,
+          36.167,
+          37.167,
+          37.233,
+          37.433,
+          37.567,
+          37.733,
+          41.133,
+          41.533,
+          41.667,
+          42.367,
+          42.467
+        ],
+        "ai_rating": "A+",
+        "ai_score": 86,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
       "video_id": "1170851093",
       "platform": "vimeo",
       "region": "global",
@@ -641,6 +1610,636 @@
     },
     {
       "date": "2026-12-31",
+      "video_id": "1151056787",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "175_17LIU_SIRI LEE",
+      "url": "https://vimeo.com/1151056787",
+      "ai_rating": "A",
+      "ai_score": 85,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-129",
+          "recipe_name": "キャバレー大群舞ミュージカル・ブラス＆コーラス左右ワイド定位（pWY-S_wGlOs由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 12.0,
+          "matched_terms": [
+            "コーラス",
+            "左右",
+            "定位",
+            "由来",
+            "キック"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-226",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 12.0,
+          "matched_terms": [
+            "モノラル",
+            "キック",
+            "連動",
+            "BPM",
+            "高密度"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-241",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 12.0,
+          "matched_terms": [
+            "モノラル",
+            "キック",
+            "連動",
+            "BPM",
+            "高密度"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:ブレイク"
+      ],
+      "evidence_excerpt": "- 音響構成と実測データ: 楽曲主体（MV）の音響設計であり、実測音量は mean_volume_db -15.4 dB、max_volume_db -0.2 dB と配信・商用ミュージックビデオとして十分な音圧と明瞭なダイナミクスを持つ。silencedetectでは 00:00-00:01（1.12秒）および 00:06-00:07（0.86秒）の2箇所に明確な無音／静寂区間が検出されており、前者は楽曲開始前の意図的な間、後者は導入の開花・吐息の後にタイトルボーカル「さくら顔射」を際立たせるための息継ぎの静寂として機能している。 - 聴取した音の展開",
+      "measured_telemetry": {
+        "video_id": "1151056787",
+        "title": "175_17LIU_SIRI LEE",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 192.0,
+        "measured_total_cuts": 17,
+        "measured_cuts_per_10s": 0.89,
+        "cut_counts_10bin": [
+          1,
+          1,
+          3,
+          1,
+          1,
+          3,
+          0,
+          3,
+          4,
+          0
+        ],
+        "cut_density_10bin": [
+          0.52,
+          0.52,
+          1.56,
+          0.52,
+          0.52,
+          1.56,
+          0.0,
+          1.56,
+          2.08,
+          0.0
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -29.06,
+            -14.76,
+            -15.08,
+            -13.77,
+            -16.25,
+            -14.94,
+            -15.07,
+            -14.14,
+            -13.57,
+            -18.33
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            62.1,
+            60.0,
+            68.3,
+            52.6,
+            60.9,
+            60.1,
+            66.0,
+            69.6,
+            39.5
+          ],
+          "mean_db": -16.5,
+          "peak_db": -4.03,
+          "dynamic_range_db": 12.2,
+          "breather_ratio_pct": 15.6,
+          "lowest_mid_bin_pct": 45,
+          "peak_bin_pct": 85
+        },
+        "cut_timestamps_sample": [
+          16.96,
+          27.96,
+          38.48,
+          43.76,
+          49.36,
+          72.04,
+          77.12,
+          105.56,
+          114.08,
+          115.0,
+          147.88,
+          151.6,
+          153.36,
+          154.16,
+          155.52,
+          156.96,
+          172.28
+        ],
+        "ai_rating": "A",
+        "ai_score": 85,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "zFszhQLMNXU",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "It Ends - Official Trailer - In Theaters August 21",
+      "url": "https://www.youtube.com/watch?v=zFszhQLMNXU",
+      "ai_rating": "A",
+      "ai_score": 84,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-140",
+          "recipe_name": "2名体制3DCGカーアクション短編・エンジン低域×シネマ音楽分離（PwmkfEsrAMA由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 12.0,
+          "matched_terms": [
+            "DCG",
+            "エンジン",
+            "低域",
+            "シネマ",
+            "ダイナミック"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-154",
+          "recipe_name": "反復ピアノリフ×低域808ミニマル・ヒップホップ緊張設計（tvTRZJ-4EyI由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 9.8,
+          "matched_terms": [
+            "反復",
+            "低域",
+            "ミニマル",
+            "ボーカル",
+            "最大化"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-091",
+          "recipe_name": "M/S EQによる低域120Hz完全モノ化＆Side開拡",
+          "domain_or_category": "mix_master_space",
+          "match_score": 9.1,
+          "matched_terms": [
+            "M/S",
+            "低域",
+            "完全",
+            "ロック",
+            "ワイド"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:ブレイク",
+        "kw:シンセ",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "実測音量は平均 -17.5 dB、最大 -1.3 dB と極めて広いダイナミックレンジが確保されている。音響構成は4つの音像フェーズで構成される。第1に00:00-00:27は、不穏な低域シンセドローン、タイヤのロードノイズ、エンジン音、金属的インパクト音（00:18）が重なり、怒声の重畳から00:28で一斉カットされる。第2に00:29-00:38はわずかな車内ロードノイズのみを背景に、明瞭なセリフだけで日常の抜けた空気を作り、00:39から静かにアンビエント・シンセパッドが立ち上がった後、00:47の絶叫をヒットポイントとしてバンドサウンド（歪みギタ",
+      "measured_telemetry": {
+        "video_id": "zFszhQLMNXU",
+        "title": "It Ends - Official Trailer - In Theaters August 21",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 108.9,
+        "measured_total_cuts": 27,
+        "measured_cuts_per_10s": 2.48,
+        "cut_counts_10bin": [
+          0,
+          1,
+          7,
+          1,
+          2,
+          4,
+          5,
+          2,
+          2,
+          3
+        ],
+        "cut_density_10bin": [
+          0.0,
+          0.92,
+          6.43,
+          0.92,
+          1.84,
+          3.67,
+          4.59,
+          1.84,
+          1.84,
+          2.75
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -23.79,
+            -16.63,
+            -22.1,
+            -28.0,
+            -19.0,
+            -16.44,
+            -16.36,
+            -14.95,
+            -15.5,
+            -27.87
+          ],
+          "energy_norm_10bin": [
+            25.5,
+            60.6,
+            33.8,
+            4.8,
+            49.0,
+            61.6,
+            61.9,
+            68.9,
+            66.2,
+            5.4
+          ],
+          "mean_db": -20.07,
+          "peak_db": -6.36,
+          "dynamic_range_db": 18.55,
+          "breather_ratio_pct": 39.1,
+          "lowest_mid_bin_pct": 35,
+          "peak_bin_pct": 75
+        },
+        "cut_timestamps_sample": [
+          20.167,
+          21.833,
+          22.25,
+          23.667,
+          25.458,
+          25.833,
+          26.167,
+          26.542,
+          38.542,
+          51.083,
+          53.417,
+          56.25,
+          60.25,
+          61.458,
+          64.542,
+          73.5,
+          73.833,
+          73.917,
+          74.625,
+          76.042,
+          81.375,
+          82.708,
+          92.5,
+          93.042,
+          99.417,
+          101.625,
+          104.25
+        ],
+        "ai_rating": "A",
+        "ai_score": 84,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "1151056881",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "175_18PENCIL TV_MAC MILLER",
+      "url": "https://vimeo.com/1151056881",
+      "ai_rating": "A",
+      "ai_score": 84,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-154",
+          "recipe_name": "反復ピアノリフ×低域808ミニマル・ヒップホップ緊張設計（tvTRZJ-4EyI由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 9.8,
+          "matched_terms": [
+            "反復",
+            "低域",
+            "ミニマル",
+            "ヒップホップ",
+            "ポケット"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-156",
+          "recipe_name": "ヴィンテージ反復ループ×有機ブレイクビーツ階層リズム（WF34N4gJAKE由来）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 9.0,
+          "matched_terms": [
+            "反復",
+            "ループ",
+            "有機"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-091",
+          "recipe_name": "M/S EQによる低域120Hz完全モノ化＆Side開拡",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "M/S",
+            "低域",
+            "完全"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:シンセ"
+      ],
+      "evidence_excerpt": "ffmpeg実測では平均音量-12.6 dB、最大音量0.0 dB、無音区間は末尾の03:21-03:22（0.84秒）のみが検出された。聴取した音響構成は、00:00-00:05のレコードやフィルムを想起させる微細なスクラッチノイズと低域シンセの立ち上がりから始まり、00:14-00:15で重低音ベースとトラップ系ドラム、掛け声（「Ooh!」「Okay!」）が投入され、00:26からのラップパート、01:12-01:35および02:10-02:34のフックへと展開する。02:35ではビートが完全に退き、残響を帯びたスポークンワード（「It ain't ",
+      "measured_telemetry": {
+        "video_id": "1151056881",
+        "title": "175_18PENCIL TV_MAC MILLER",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 201.92,
+        "measured_total_cuts": 222,
+        "measured_cuts_per_10s": 10.99,
+        "cut_counts_10bin": [
+          57,
+          16,
+          44,
+          14,
+          1,
+          1,
+          39,
+          44,
+          2,
+          4
+        ],
+        "cut_density_10bin": [
+          28.23,
+          7.92,
+          21.79,
+          6.93,
+          0.5,
+          0.5,
+          19.31,
+          21.79,
+          0.99,
+          1.98
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -24.27,
+            -13.64,
+            -8.81,
+            -8.76,
+            -8.35,
+            -10.12,
+            -8.4,
+            -10.98,
+            -17.92,
+            -22.88
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            52.1,
+            79.9,
+            80.2,
+            82.6,
+            72.4,
+            82.3,
+            67.4,
+            27.5,
+            0.0
+          ],
+          "mean_db": -13.41,
+          "peak_db": -3.15,
+          "dynamic_range_db": 15.26,
+          "breather_ratio_pct": 25.5,
+          "lowest_mid_bin_pct": 75,
+          "peak_bin_pct": 45
+        },
+        "cut_timestamps_sample": [
+          2.7,
+          2.8,
+          2.9,
+          3.0,
+          3.4,
+          3.5,
+          3.6,
+          3.7,
+          3.8,
+          3.9,
+          4.0,
+          5.4,
+          5.5,
+          5.6,
+          5.7,
+          5.8,
+          5.9,
+          6.0,
+          6.1,
+          6.2,
+          6.3,
+          6.4,
+          6.5,
+          6.6,
+          6.7,
+          6.8,
+          6.9,
+          7.0,
+          7.4,
+          7.5
+        ],
+        "ai_rating": "A",
+        "ai_score": 84,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "2pYgQ7tsvqI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "アースジェット救い続けて30年篇 15秒｜アース製薬",
+      "url": "https://www.youtube.com/watch?v=2pYgQ7tsvqI",
+      "ai_rating": "A",
+      "ai_score": 82,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-129",
+          "recipe_name": "キャバレー大群舞ミュージカル・ブラス＆コーラス左右ワイド定位（pWY-S_wGlOs由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 10.5,
+          "matched_terms": [
+            "ブラス",
+            "左右",
+            "ワイド",
+            "定位",
+            "キック"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-134",
+          "recipe_name": "スカ・ブラス×学園ポップ・裏拍カッティング高揚和声（-n1ljTOQK-s由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 9.0,
+          "matched_terms": [
+            "ブラス",
+            "ポップ",
+            "カッティング",
+            "ギター",
+            "コール"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-226",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 7.5,
+          "matched_terms": [
+            "キック",
+            "連動",
+            "高密度",
+            "応用"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "direction:choreography",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:キック",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 音量・ダイナミクス実測: ffprobe/ffmpeg実測で平均音量 -17.9 dB、最大ピーク -2.6 dB。冒頭00:00-00:01（0.00-0.60秒）の静穏な立ち上がりから女性の悲鳴（00:00.3頃）をトリガーに、00:01過ぎからブラスセクションと歪んだエレキギター、疾走感あるドラムが牽引する80年代特撮ヒーローソング調オリジナル楽曲へ一気に突入する。末尾00:14.54-00:15.07（0.53秒間）はキメ音声後の余韻減衰による無音区間として処理されている。 - 音ハメと音声分離: 郷ひろみ氏本人の伸びやかな歌唱フレーズ（「G",
+      "measured_telemetry": {
+        "video_id": "2pYgQ7tsvqI",
+        "title": "アースジェット救い続けて30年篇 15秒｜アース製薬",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 15.07,
+        "measured_total_cuts": 9,
+        "measured_cuts_per_10s": 5.97,
+        "cut_counts_10bin": [
+          1,
+          1,
+          0,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "cut_density_10bin": [
+          6.64,
+          6.64,
+          0.0,
+          6.64,
+          13.27,
+          6.64,
+          6.64,
+          6.64,
+          6.64,
+          0.0
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -30.92,
+            -14.75,
+            -16.02,
+            -16.13,
+            -15.4,
+            -15.95,
+            -16.48,
+            -16.6,
+            -16.23,
+            -30.83
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            62.2,
+            47.8,
+            46.5,
+            54.8,
+            48.6,
+            42.6,
+            41.2,
+            45.4,
+            0.0
+          ],
+          "mean_db": -18.93,
+          "peak_db": -9.6,
+          "dynamic_range_db": 6.39,
+          "breather_ratio_pct": 6.7,
+          "lowest_mid_bin_pct": 75,
+          "peak_bin_pct": 15
+        },
+        "cut_timestamps_sample": [
+          1.251,
+          2.794,
+          5.464,
+          6.59,
+          7.424,
+          8.508,
+          10.01,
+          11.845,
+          13.347
+        ],
+        "ai_rating": "A",
+        "ai_score": 82,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
       "video_id": "m4lBmNIXtyM",
       "platform": "youtube",
       "region": "jp",
@@ -768,6 +2367,491 @@
           10.928,
           12.221,
           13.805
+        ],
+        "ai_rating": "A-",
+        "ai_score": 81,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "akm7eMRTb1w",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "HE CONSUMED HIS SHADOW 👿 #roblox #animation #blender #claude #anime #sololeveling #op #inthistown",
+      "url": "https://www.youtube.com/watch?v=akm7eMRTb1w",
+      "ai_rating": "A-",
+      "ai_score": 81,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-200",
+          "recipe_name": "ナレーション帯域1.5–3.5kHzサイドチェイン微細ダッキング",
+          "domain_or_category": "mix_master_space",
+          "match_score": 9.8,
+          "matched_terms": [
+            "帯域",
+            "kHz",
+            "サイドチェイン",
+            "ダッキング",
+            "明瞭度"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-249",
+          "recipe_name": "非コピペ・セクション役割発展とクライマックス直前の静寂リフト設計",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 9.1,
+          "matched_terms": [
+            "直前",
+            "静寂",
+            "ドラマ",
+            "ループ",
+            "ダイナミック"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-215",
+          "recipe_name": "ビルド最終半小節スネアクレッシェンドロール＆HPFスイープ造形",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ビルド",
+            "造形",
+            "ドロップ",
+            "インパクト"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "purpose:OPED",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:ビルドアップ",
+        "kw:ブレイク"
+      ],
+      "evidence_excerpt": "ffmpeg実測では平均音量-15.7dB、最大音量-0.0dB、無音区間0件となっている。 冒頭00:00から00:17までは、降りしきる雨音と重低音ドローン、金属的な剣撃・破砕SE（00:09.6付近）を背景に、重厚な低音男性ナレーション（主人公視点）と00:11-00:13のやや高い声質の敵隊長ボイスが掛け合いを展開し、声色の対比によって登場人物の区別を明確にしている。 00:18-00:20では雨が止まるような空間的静寂とビルドアップ音が緊張感を高め、00:20.0のインパクト音と囁き「You waited long enough.」の直後、00",
+      "measured_telemetry": {
+        "video_id": "akm7eMRTb1w",
+        "title": "HE CONSUMED HIS SHADOW 👿 #roblox #animation #blender #claude #anime #sololeveling #op #inthistown",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 38.08,
+        "measured_total_cuts": 14,
+        "measured_cuts_per_10s": 3.68,
+        "cut_counts_10bin": [
+          0,
+          0,
+          4,
+          1,
+          1,
+          3,
+          0,
+          3,
+          1,
+          1
+        ],
+        "cut_density_10bin": [
+          0.0,
+          0.0,
+          10.5,
+          2.63,
+          2.63,
+          7.88,
+          0.0,
+          7.88,
+          2.63,
+          2.63
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -14.44,
+            -16.99,
+            -16.08,
+            -15.38,
+            -13.99,
+            -13.5,
+            -13.72,
+            -12.2,
+            -15.72,
+            -19.31
+          ],
+          "energy_norm_10bin": [
+            58.5,
+            34.8,
+            43.3,
+            49.8,
+            62.7,
+            67.3,
+            65.2,
+            79.3,
+            46.6,
+            13.2
+          ],
+          "mean_db": -15.12,
+          "peak_db": -6.82,
+          "dynamic_range_db": 8.83,
+          "breather_ratio_pct": 7.9,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 75
+        },
+        "cut_timestamps_sample": [
+          9.0,
+          9.633,
+          9.667,
+          9.7,
+          13.0,
+          18.0,
+          19.967,
+          20.267,
+          21.0,
+          28.467,
+          28.5,
+          28.533,
+          32.0,
+          37.9
+        ],
+        "ai_rating": "A-",
+        "ai_score": 81,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "TryAZeMFry0",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Adcore Studio Showreel 2026",
+      "url": "https://www.youtube.com/watch?v=TryAZeMFry0",
+      "ai_rating": "A-",
+      "ai_score": 81,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-232",
+          "recipe_name": "映像カット境界・テロップ出現と完全同期する `beat_sheet.json` 自動導出契約（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 14.3,
+          "matched_terms": [
+            "境界",
+            "出現",
+            "beat",
+            "高密度",
+            "応用"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-217",
+          "recipe_name": "映像カット境界・テロップ出現と完全同期する `beat_sheet.json` 自動導出契約",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 11.3,
+          "matched_terms": [
+            "境界",
+            "出現",
+            "beat",
+            "キック",
+            "スネア"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-162",
+          "recipe_name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 9.0,
+          "matched_terms": [
+            "タイポ",
+            "同期",
+            "連打",
+            "由来"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ビルドアップ",
+        "kw:ブレイク",
+        "kw:ダッキング",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "ffmpeg実測値は平均音量 -17.0 dB、最大音量 -3.2 dB、無音区間0件（silences: []）である。実際に音声を聴取すると、全編（00:00-00:59）を通して4つ打ちキックとシンセベースが駆動するアップテンポなエレクトロニック／ダンスポップ系BGM（「Move your body, it's just the beat」「You gotta let go」というボーカルフックを繰り返すトラック）が軸となっている。BGMのビートに対して映像側のカット切り替えが精緻に噛み合っており、特に00:00-00:03の冒頭高速マッチカット、",
+      "measured_telemetry": {
+        "video_id": "TryAZeMFry0",
+        "title": "Adcore Studio Showreel 2026",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 59.56,
+        "measured_total_cuts": 72,
+        "measured_cuts_per_10s": 12.09,
+        "cut_counts_10bin": [
+          15,
+          4,
+          7,
+          5,
+          6,
+          8,
+          3,
+          6,
+          12,
+          6
+        ],
+        "cut_density_10bin": [
+          25.19,
+          6.72,
+          11.75,
+          8.4,
+          10.07,
+          13.43,
+          5.04,
+          10.07,
+          20.15,
+          10.07
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -14.96,
+            -14.33,
+            -13.94,
+            -14.52,
+            -13.26,
+            -14.01,
+            -16.52,
+            -17.46,
+            -18.42,
+            -16.95
+          ],
+          "energy_norm_10bin": [
+            65.9,
+            73.1,
+            77.5,
+            70.9,
+            85.3,
+            76.7,
+            48.0,
+            37.3,
+            26.3,
+            43.1
+          ],
+          "mean_db": -15.43,
+          "peak_db": -10.86,
+          "dynamic_range_db": 4.32,
+          "breather_ratio_pct": 7.6,
+          "lowest_mid_bin_pct": 75,
+          "peak_bin_pct": 45
+        },
+        "cut_timestamps_sample": [
+          0.36,
+          0.48,
+          0.96,
+          1.08,
+          1.2,
+          1.32,
+          1.44,
+          1.56,
+          1.68,
+          1.8,
+          2.52,
+          2.76,
+          3.24,
+          4.68,
+          5.4,
+          6.12,
+          6.84,
+          10.68,
+          11.88,
+          12.92,
+          13.56,
+          14.04,
+          14.76,
+          15.36,
+          16.2,
+          16.92,
+          18.36,
+          18.72,
+          19.12,
+          19.56
+        ],
+        "ai_rating": "A-",
+        "ai_score": 81,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "1207189084",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "178_18PRIVATE ISLAND_BUNKER BOYZ",
+      "url": "https://vimeo.com/1207189084",
+      "ai_rating": "A-",
+      "ai_score": 81,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-146",
+          "recipe_name": "建築ワイヤーAV向け・精密グリッチクリック＆微細サブパルス（0c4r8VIZFsQ由来）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 12.8,
+          "matched_terms": [
+            "ワイヤー",
+            "精密",
+            "微細",
+            "由来",
+            "ワイヤーフレーム"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-151",
+          "recipe_name": "鏡面万華鏡ワンカット同期・段階ビルドアップ展開（gz9BRl7DVSM由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 12.8,
+          "matched_terms": [
+            "同期",
+            "段階",
+            "ビルドアップ",
+            "由来",
+            "ドラム"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-129",
+          "recipe_name": "キャバレー大群舞ミュージカル・ブラス＆コーラス左右ワイド定位（pWY-S_wGlOs由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 10.5,
+          "matched_terms": [
+            "コーラス",
+            "左右",
+            "定位",
+            "由来"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:音ハメ",
+        "kw:ビルドアップ",
+        "kw:ブレイク"
+      ],
+      "evidence_excerpt": "実視聴音声およびffmpeg実測データ（mean_volume_db: -17.8dB / max_volume_db: 0.0dB / silences: 0件）に基づき分析する。音声構成は2000年代ボーイバンド風のマルチトラック・ボーカルハーモニーを基調としつつ、00:15-00:18の口パーカッション的なビルドアップ、00:19からの重厚なトラップ/ダンスビート、第2ヴァース以降の軽快なラップフロウ、01:25や02:28のシンセ主体・シアトリカルなブレイクダウン、03:06以降のドラムが抜けた余韻パートへと目まぐるしく転調する。 ボーカルの歌唱",
+      "measured_telemetry": {
+        "video_id": "1207189084",
+        "title": "178_18PRIVATE ISLAND_BUNKER BOYZ",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 199.04,
+        "measured_total_cuts": 128,
+        "measured_cuts_per_10s": 6.43,
+        "cut_counts_10bin": [
+          12,
+          16,
+          24,
+          13,
+          11,
+          10,
+          11,
+          8,
+          13,
+          10
+        ],
+        "cut_density_10bin": [
+          6.03,
+          8.04,
+          12.06,
+          6.53,
+          5.53,
+          5.02,
+          5.53,
+          4.02,
+          6.53,
+          5.02
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -24.79,
+            -19.67,
+            -16.94,
+            -16.39,
+            -16.84,
+            -15.31,
+            -15.68,
+            -16.31,
+            -15.05,
+            -14.25
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            25.8,
+            48.8,
+            53.5,
+            49.7,
+            62.6,
+            59.4,
+            54.1,
+            64.8,
+            71.5
+          ],
+          "mean_db": -17.12,
+          "peak_db": -7.75,
+          "dynamic_range_db": 10.59,
+          "breather_ratio_pct": 9.2,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 95
+        },
+        "cut_timestamps_sample": [
+          2.667,
+          4.333,
+          6.033,
+          8.967,
+          10.6,
+          11.767,
+          12.867,
+          15.767,
+          16.833,
+          18.3,
+          18.667,
+          19.3,
+          20.0,
+          21.967,
+          22.633,
+          24.4,
+          25.1,
+          25.8,
+          27.2,
+          29.1,
+          29.267,
+          29.367,
+          29.433,
+          33.1,
+          35.6,
+          36.167,
+          38.067,
+          39.233,
+          39.967,
+          42.333
         ],
         "ai_rating": "A-",
         "ai_score": 81,
@@ -913,6 +2997,487 @@
         ],
         "ai_rating": "A-",
         "ai_score": 80,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "L-KO3ORVDIM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "Meshki - Michael & Baed Az Man (For RaaSaa) (Official Music Video) [Directed by @WooSoheil]",
+      "url": "https://www.youtube.com/watch?v=L-KO3ORVDIM",
+      "ai_rating": "A-",
+      "ai_score": 80,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-130",
+          "recipe_name": "B2B精密研削・物理フォーリー主導の超クリアCMミックス（-nr56fLZ11o由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 9.0,
+          "matched_terms": [
+            "物理",
+            "フォーリー",
+            "主導"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-162",
+          "recipe_name": "30秒アワードCM・極太タイポ同期キメ連打＆夜景開放ピーク（9ltHtXPc_zo由来）",
+          "domain_or_category": "arrangement_structure",
+          "match_score": 7.5,
+          "matched_terms": [
+            "タイポ",
+            "同期",
+            "ピーク"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-226",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 7.5,
+          "matched_terms": [
+            "サブベース",
+            "連動",
+            "高密度",
+            "応用"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:スネア",
+        "kw:フォーリー",
+        "kw:サブベース"
+      ],
+      "evidence_excerpt": "- 音圧・無音実測: 実測平均音量は -9.6 dB、最大ピークは 0.0 dB と現代的なヒップホップマスタリングに準じた十分な音圧を持つ。silencedetectによる完全無音区間は冒頭 00:00-00:01（0.62秒）のみ。 - 実聴に基づく音響構成: - 第1部（00:00-04:37）は重厚なサブベースとタイトなスネア／ハイハットを刻むトラップ・ビート上で、Meshkiの高速かつ攻撃的なラップが主導する。01:28-02:55の高速フロウ区間では、ビートの拍とリリック文字の出現・火柱噴出が強くシンクロしている。楽曲主体のMV構成として正常",
+      "measured_telemetry": {
+        "video_id": "L-KO3ORVDIM",
+        "title": "Meshki - Michael & Baed Az Man (For RaaSaa) (Official Music Video) [Directed by @WooSoheil]",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 504.59,
+        "measured_total_cuts": 104,
+        "measured_cuts_per_10s": 2.06,
+        "cut_counts_10bin": [
+          14,
+          15,
+          10,
+          12,
+          13,
+          6,
+          4,
+          10,
+          13,
+          7
+        ],
+        "cut_density_10bin": [
+          2.77,
+          2.97,
+          1.98,
+          2.38,
+          2.58,
+          1.19,
+          0.79,
+          1.98,
+          2.58,
+          1.39
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -9.49,
+            -6.48,
+            -6.57,
+            -6.75,
+            -7.99,
+            -12.7,
+            -7.07,
+            -7.38,
+            -7.28,
+            -11.82
+          ],
+          "energy_norm_10bin": [
+            49.9,
+            78.0,
+            77.1,
+            75.5,
+            63.9,
+            20.0,
+            72.5,
+            69.6,
+            70.5,
+            28.2
+          ],
+          "mean_db": -8.35,
+          "peak_db": -2.64,
+          "dynamic_range_db": 6.86,
+          "breather_ratio_pct": 8.1,
+          "lowest_mid_bin_pct": 55,
+          "peak_bin_pct": 15
+        },
+        "cut_timestamps_sample": [
+          5.667,
+          7.167,
+          7.267,
+          7.4,
+          13.733,
+          18.9,
+          21.067,
+          24.867,
+          40.033,
+          40.333,
+          42.9,
+          45.267,
+          45.767,
+          48.833,
+          51.067,
+          52.933,
+          55.7,
+          57.7,
+          60.2,
+          62.2,
+          69.267,
+          72.1,
+          74.767,
+          80.167,
+          81.3,
+          82.8,
+          84.3,
+          87.267,
+          90.367,
+          104.8
+        ],
+        "ai_rating": "A-",
+        "ai_score": 80,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "1244916818",
+      "platform": "vimeo",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "180_15PLYMPTOONS_AVERAGE FRIENDS",
+      "url": "https://vimeo.com/1244916818",
+      "ai_rating": "A-",
+      "ai_score": 80,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-103",
+          "recipe_name": "至近距離ささやきAメロ→ポップ跳ねサビ落差（kbNdx0yqbZE由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 10.6,
+          "matched_terms": [
+            "ポップ",
+            "落差",
+            "由来",
+            "ドライ",
+            "ボーカル"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-226",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 10.5,
+          "matched_terms": [
+            "モノラル",
+            "キック",
+            "連動",
+            "高密度",
+            "応用"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-241",
+          "recipe_name": "モノラル純サブベース（<95Hz）＋UADx 610-A中域指弾きベース＋キック連動34%ダッキング（150BPM 高密度ボカロポップ応用）",
+          "domain_or_category": "rhythm_groove_bass",
+          "match_score": 10.5,
+          "matched_terms": [
+            "モノラル",
+            "キック",
+            "連動",
+            "高密度",
+            "応用"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:シンセ",
+        "kw:キック",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "実測データ（metrics.json）では平均音量 -13.1 dB、最大音量 0.0 dB、無音区間は02:52-02:55（2.9秒）、03:23-03:25（2.02秒）、03:41-03:42（0.51秒）の3箇所で計測されている。本編ではインディ・シンセポップ調の楽曲が主軸となり、キックやボーカルチョップ（「oh oh oh / oh yeah」）のタイミングにアクセル踏み込み（00:53）、唇女性・眼球・青い虫のフラッシュ切り替え（00:40-00:50）、群衆の頭部爆発（02:14-02:16）が的確に同期している。楽曲中心のMVであるため",
+      "measured_telemetry": {
+        "video_id": "1244916818",
+        "title": "180_15PLYMPTOONS_AVERAGE FRIENDS",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 221.72,
+        "measured_total_cuts": 155,
+        "measured_cuts_per_10s": 6.99,
+        "cut_counts_10bin": [
+          44,
+          17,
+          8,
+          12,
+          8,
+          35,
+          23,
+          6,
+          0,
+          2
+        ],
+        "cut_density_10bin": [
+          19.85,
+          7.67,
+          3.61,
+          5.41,
+          3.61,
+          15.79,
+          10.37,
+          2.71,
+          0.0,
+          0.9
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -12.51,
+            -10.96,
+            -12.42,
+            -15.02,
+            -11.7,
+            -10.37,
+            -11.7,
+            -18.74,
+            -13.5,
+            -27.24
+          ],
+          "energy_norm_10bin": [
+            63.4,
+            73.3,
+            64.0,
+            47.5,
+            68.6,
+            77.0,
+            68.6,
+            23.8,
+            57.1,
+            0.0
+          ],
+          "mean_db": -14.42,
+          "peak_db": -5.51,
+          "dynamic_range_db": 12.78,
+          "breather_ratio_pct": 16.3,
+          "lowest_mid_bin_pct": 75,
+          "peak_bin_pct": 55
+        },
+        "cut_timestamps_sample": [
+          0.125,
+          0.25,
+          0.375,
+          0.5,
+          0.625,
+          0.75,
+          0.875,
+          1.0,
+          1.125,
+          1.25,
+          1.375,
+          1.5,
+          1.667,
+          1.792,
+          1.917,
+          2.042,
+          2.167,
+          2.292,
+          2.417,
+          2.542,
+          2.667,
+          2.792,
+          2.917,
+          3.042,
+          4.208,
+          6.75,
+          13.542,
+          15.25,
+          15.5,
+          15.583
+        ],
+        "ai_rating": "A-",
+        "ai_score": 80,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "jsIUQUhi-WM",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "アースジェット救い続けて30年篇 30秒｜アース製薬",
+      "url": "https://www.youtube.com/watch?v=jsIUQUhi-WM",
+      "ai_rating": "A-",
+      "ai_score": 79,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-213",
+          "recipe_name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "段階",
+            "ラウドネス",
+            "接続"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-228",
+          "recipe_name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続（128BPM エディトリアルMV標準）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "段階",
+            "ラウドネス",
+            "接続"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-243",
+          "recipe_name": "映像本編（-14.0 LUFS / -1.2 dBTP）と音楽単体マスター（Chorus -9.5 LUFS）の2段階ラウドネス接続（128BPM エディトリアルMV標準）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "段階",
+            "ラウドネス",
+            "接続"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "direction:choreography",
+        "kw:音ハメ",
+        "kw:ドロップ",
+        "kw:キック",
+        "kw:ラウドネス"
+      ],
+      "evidence_excerpt": "音声トラック実測値は平均音量 -18.3 dB、最大音量 -1.9 dBであり、CM放送・配信環境において迫力と聴き取りやすさを両立した適正なラウドネスレンジに収まっている。音響構成は、00:00-00:01（実測0.00-0.56秒）の無音から立ち上がる企業サウンドロゴに続き、00:02の女性の悲鳴で注意を引き、00:03の振り向きカットの瞬間にエレキギターのリフを差し込んで音楽パートへ接続している。00:04-00:25の本編では、昭和特撮ヒーロー主題歌調の歪みギター・ブラス・ドラム伴奏に乗せた力強い男性ボーカルが主軸となり、00:14や00:18の",
+      "measured_telemetry": {
+        "video_id": "jsIUQUhi-WM",
+        "title": "アースジェット救い続けて30年篇 30秒｜アース製薬",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 18,
+        "measured_cuts_per_10s": 5.98,
+        "cut_counts_10bin": [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3,
+          1,
+          2,
+          1,
+          2
+        ],
+        "cut_density_10bin": [
+          3.32,
+          6.65,
+          3.32,
+          9.97,
+          6.65,
+          9.97,
+          3.32,
+          6.65,
+          3.32,
+          6.65
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -27.64,
+            -15.47,
+            -16.24,
+            -17.83,
+            -15.17,
+            -16.09,
+            -16.48,
+            -16.02,
+            -16.31,
+            -23.31
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            78.2,
+            66.1,
+            41.3,
+            82.8,
+            68.5,
+            62.4,
+            69.6,
+            65.0,
+            0.0
+          ],
+          "mean_db": -18.06,
+          "peak_db": -9.5,
+          "dynamic_range_db": 4.61,
+          "breather_ratio_pct": 5.0,
+          "lowest_mid_bin_pct": 35,
+          "peak_bin_pct": 45
+        },
+        "cut_timestamps_sample": [
+          2.002,
+          3.17,
+          4.171,
+          8.967,
+          9.885,
+          10.928,
+          11.929,
+          12.429,
+          14.389,
+          15.14,
+          16.225,
+          17.768,
+          20.312,
+          21.48,
+          22.981,
+          25.567,
+          27.444,
+          28.82
+        ],
+        "ai_rating": "A-",
+        "ai_score": 79,
         "calibration_status": "uncalibrated"
       },
       "verified_observation_scope": "full_watched",
@@ -1371,6 +3936,145 @@
           "peak_bin_pct": 95
         },
         "cut_timestamps_sample": [],
+        "ai_rating": "A-",
+        "ai_score": 78,
+        "calibration_status": "uncalibrated"
+      },
+      "verified_observation_scope": "full_watched",
+      "verified_pdrive_mp4": true,
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_a_minus_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_audio_telemetry_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "5Z5xSh09hAI",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【九州カード】ブランドCM 「みんなの九州カード」篇30秒",
+      "url": "https://www.youtube.com/watch?v=5Z5xSh09hAI",
+      "ai_rating": "A-",
+      "ai_score": 78,
+      "matched_recipes": [
+        {
+          "recipe_id": "MU-PRO-134",
+          "recipe_name": "スカ・ブラス×学園ポップ・裏拍カッティング高揚和声（-n1ljTOQK-s由来）",
+          "domain_or_category": "melody_harmony",
+          "match_score": 8.3,
+          "matched_terms": [
+            "ブラス",
+            "ポップ",
+            "ホーンセクション",
+            "コール"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-129",
+          "recipe_name": "キャバレー大群舞ミュージカル・ブラス＆コーラス左右ワイド定位（pWY-S_wGlOs由来）",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "ブラス",
+            "コーラス",
+            "左右"
+          ]
+        },
+        {
+          "recipe_id": "MU-PRO-200",
+          "recipe_name": "ナレーション帯域1.5–3.5kHzサイドチェイン微細ダッキング",
+          "domain_or_category": "mix_master_space",
+          "match_score": 7.5,
+          "matched_terms": [
+            "帯域",
+            "微細",
+            "ダッキング"
+          ]
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "kw:音ハメ",
+        "kw:ダッキング",
+        "measured_audio_telemetry"
+      ],
+      "evidence_excerpt": "- 実測データ: 尺30.09秒、平均音量 -18.0 dB、最大ピーク -1.1 dB。冒頭00:00-00:01（0.56秒）と末尾00:30（0.55秒）に無音マージンが確保され、放送・Web双方に適したクリーンなフェード・アタック設計。 - 音響構成とシンクロ: 00:00.5のロゴサウンド＋ナレーション後、00:03.2の決済音「ピピッ」ときらめきSEが楽曲開始の合図となり、ホーンセクションとストリングス、手拍子を含む明るいポップ・オーケストラ調BGMへ突入する。 - ボーカルとナレーションの帯域整理: 00:05-00:12は「ラララ」のスキ",
+      "measured_telemetry": {
+        "video_id": "5Z5xSh09hAI",
+        "title": "【九州カード】ブランドCM 「みんなの九州カード」篇30秒",
+        "bucket": "SNS",
+        "calibrated_rank": null,
+        "calibrated_score": null,
+        "measured_duration_sec": 30.09,
+        "measured_total_cuts": 8,
+        "measured_cuts_per_10s": 2.66,
+        "cut_counts_10bin": [
+          1,
+          2,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0
+        ],
+        "cut_density_10bin": [
+          3.32,
+          6.65,
+          3.32,
+          0.0,
+          3.32,
+          0.0,
+          3.32,
+          6.65,
+          0.0,
+          0.0
+        ],
+        "audio": {
+          "has_audio": true,
+          "rms_db_10bin": [
+            -33.65,
+            -24.34,
+            -17.4,
+            -16.83,
+            -15.4,
+            -15.8,
+            -14.49,
+            -16.51,
+            -15.12,
+            -24.64
+          ],
+          "energy_norm_10bin": [
+            0.0,
+            38.2,
+            72.9,
+            75.8,
+            82.9,
+            80.9,
+            87.5,
+            77.4,
+            84.3,
+            36.7
+          ],
+          "mean_db": -19.42,
+          "peak_db": -9.42,
+          "dynamic_range_db": 10.62,
+          "breather_ratio_pct": 15.0,
+          "lowest_mid_bin_pct": 25,
+          "peak_bin_pct": 65
+        },
+        "cut_timestamps_sample": [
+          2.002,
+          3.212,
+          4.963,
+          6.465,
+          12.471,
+          18.81,
+          22.105,
+          24.024
+        ],
         "ai_rating": "A-",
         "ai_score": 78,
         "calibration_status": "uncalibrated"

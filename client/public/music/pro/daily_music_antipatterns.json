@@ -1,16 +1,146 @@
 {
   "schema_version": "daily_music_antipatterns_v1",
   "atlas_domain": "music",
-  "updated_at": "2026-12-31T06:18:47+09:00",
+  "updated_at": "2026-12-31T09:50:23+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 29,
-  "matched_canonical_ap_count": 29,
+  "total_promoted_ng_cases": 31,
+  "matched_canonical_ap_count": 31,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
+    {
+      "date": "2026-12-31",
+      "video_id": "XLBeeLdev4Y",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "|HSR BLENDER/ANIMATION| L.O.V.E. #honkaistarrail #hsr #danheng #march7th",
+      "url": "https://www.youtube.com/watch?v=XLBeeLdev4Y",
+      "ai_rating": "C+",
+      "ai_score": 58,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-156",
+          "ap_name": "伴奏ステム（ピアノ・ギター・パッド）をドラムと同等音量（-0.1dB前後）で並べてドラムの芯と未マスタリングCrest（<14dB）が潰れる",
+          "severity": "P1",
+          "match_score": 11.3,
+          "matched_terms": [
+            "伴奏",
+            "ピアノ",
+            "ドラム",
+            "前後",
+            "LUFS"
+          ]
+        },
+        {
+          "ap_id": "AP-083",
+          "ap_name": "エレクトロ・スウィング/ライブ録音でのブラス・ドラム位相崩れ",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "スウィング",
+            "ブラス",
+            "ドラム"
+          ]
+        },
+        {
+          "ap_id": "AP-108",
+          "ap_name": "終端ギロチン切断（ブツ切り終了）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "終端",
+            "切断",
+            "終了"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "originality",
+          "score": 9,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "intentAchievement",
+          "score": 12,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "不足、指遷移の硬さ・二次追従の乏しさ、(3) 00:28-00:29にかけて急激なモーションブラーを伴いながら楽曲フレーズ途中でフェードなく唐突に切断される終端処理、および平均音量-24.2dBの控えめな音圧を厳格に減点評価した。 / - 参考にできる点: 00:11-00:13のように、前景の手で「O」の窓を作って被写体の片目を覗かせるフレーミングは、カメラを動かさずとも視線誘導と親密感を生むシンプルな構図テクニックとして応用しやすい。 - 改善すべき注意点: (1) 00:00で持っていた端末を00:01で下ろす際、画面外へ消える動きや効果音・視線処理を明確にしないと唐突に見える。(2) 00:21の「E」は指の向きを横向きにする等、文字としての識別性を高めるポーズ設計が必要。(3) 00:28-00:29のようにモーション途中のブラー状態・",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:01",
+          "visualEvent": "中央のキャラクターが00:00に見ていた黒い携帯端末が画面下へ外れ、左下から差し出された白青袖の手が頬横で「L」の形を作り、キャラクターが目を開けて正面を向く。"
+        },
+        {
+          "timestamp": "00:07",
+          "visualEvent": "キャラクターが一瞬目を閉じ、手前の指が親指と人差し指を丸めた「O」の形に切り替わって口元前に配置される。"
+        },
+        {
+          "timestamp": "00:12",
+          "visualEvent": "手前の「O」の輪がキャラクターの左目の位置へスライドし、指の輪の中から左目が覗くフレーミングになる。"
+        },
+        {
+          "timestamp": "00:17",
+          "visualEvent": "00:14から2本指の「V」サインが鼻前に置かれ、00:17-00:19にかけてキャラクターが両目を閉じて穏やかに微笑む。"
+        },
+        {
+          "timestamp": "00:28",
+          "visualEvent": "00:21から3本指サインで正面を見つめていたキャラクターと手前の手が00:28以降急に手前下方へ動き、強いモーションブラーがかかったまま00:29で唐突に動画が終わる。"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:sound-sync",
+        "purpose:MV",
+        "kw:音ハメ",
+        "measured_audio_telemetry"
+      ],
+      "measured_metrics": {
+        "duration_sec": 29.12,
+        "cut_count": 1,
+        "avg_cut_sec": 29.12,
+        "mean_volume_db": -24.2,
+        "max_volume_db": -7.8,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
     {
       "date": "2026-12-31",
       "video_id": "gBJn1ESdsl8",
@@ -129,6 +259,125 @@
         "cut_count": 6,
         "avg_cut_sec": 2.62,
         "mean_volume_db": -10.4,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified",
+      "copyright_policy_verified": "metadata_and_rubric_evidence_only_no_stem_or_midi_extraction"
+    },
+    {
+      "date": "2026-12-31",
+      "video_id": "S9uTdiXwGzs",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_triage",
+      "title": "【ハイブリッドAI MV】生歌ハードロック×3DCG『We Want To Get Free』- TAKUMA",
+      "url": "https://www.youtube.com/watch?v=S9uTdiXwGzs",
+      "ai_rating": "B-",
+      "ai_score": 67,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "AP-046",
+          "ap_name": "ボーカル/主役リードの帯域マスキング放置",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "ボーカル",
+            "帯域",
+            "ギター",
+            "真正面"
+          ]
+        },
+        {
+          "ap_id": "AP-156",
+          "ap_name": "伴奏ステム（ピアノ・ギター・パッド）をドラムと同等音量（-0.1dB前後）で並べてドラムの芯と未マスタリングCrest（<14dB）が潰れる",
+          "severity": "P1",
+          "match_score": 9.0,
+          "matched_terms": [
+            "ギター",
+            "パッド",
+            "ドラム"
+          ]
+        },
+        {
+          "ap_id": "AP-045",
+          "ap_name": "コード進行の無計画なルート跳躍（ベースライン破綻）",
+          "severity": "P1",
+          "match_score": 7.5,
+          "matched_terms": [
+            "跳躍",
+            "破綻",
+            "推進力"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "editingAndMotion",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "hookAndStructure",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、scdet推定18区間・平均9.7秒に表れる長いカット尺によりハードロックやカーチェイスの疾走感に対する編集テンポ・音ハメのキレが緩い点、00:35のスマホメール送信者表記の矛盾、01:03の因果跳躍、そして終盤02:13-02:54の約41秒（全体の約23%）を動きの少ないキャストカードとクレジットに費やして推進力が落ちる点など、商用プロ水準と比べると仕上げ・編集密度に課題が残るため、厳格基準に基づき中堅〜やや未達の評価とした。 / 応用できる参考ポイント： - 生成AI動画で最も破綻しやすい「歌唱中のリップシンク」や「直接の格闘モーション」を真正面から描かず、00:30-01:45のような「物語主導のドラマ＋下部歌詞字幕」と01:03の「結果（吹っ飛び）カット」へ設計回避することで、AIの不自然さを最小化している判断は実務でも有効。 - 00:45-00:49のモノクロ回想ブロックや、01:53-02:12のブルーアワー→朝日への時間経過カラー設計は、生成AI素材を単なるクリップ集にせず1本の物語として束ねる上で非常に効果的。 改善点（具体的",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:04",
+          "visualEvent": "満月と天の川の夜空からチルトダウンしたトタン倉庫街の路地に「WE WANT TO GET FREE / TAKUMA SOLO PROJECT」のタイトルがフェードイン。"
+        },
+        {
+          "timestamp": "00:35",
+          "visualEvent": "ソファに座るTAKUMAが持つスマホ画面のアップに「差出人: 天宝 空 / 本文: 女はあずかった。波止場の第三倉庫で待つ」のメッセージが表示される。"
+        },
+        {
+          "timestamp": "00:46",
+          "visualEvent": "映像がモノクロに転じ、路地裏で追われる空、立ちはだかるTAKUMA、倒れる達＆瞬らの過去回想が約1秒刻みで連続する。"
+        },
+        {
+          "timestamp": "01:03",
+          "visualEvent": "倉庫内で達＆瞬が木箱ごと後方へ吹き飛び、破片と土埃が舞うスローモーション・アクションカット。"
+        },
+        {
+          "timestamp": "01:38",
+          "visualEvent": "追跡中の黒セダンがドラム缶に衝突して火花を散らしながら宙に跳ね上がり、上下逆さまに横転する。"
+        }
+      ],
+      "eligibility_signals": [
+        "genre:mv",
+        "purpose:MV",
+        "kw:音ハメ",
+        "kw:ブレイク",
+        "kw:Aメロ",
+        "kw:シンセ"
+      ],
+      "measured_metrics": {
+        "duration_sec": 174.54,
+        "cut_count": 18,
+        "avg_cut_sec": 9.7,
+        "mean_volume_db": -12.9,
         "max_volume_db": 0,
         "audio_track_present": true,
         "measured_silent": false
