@@ -1,570 +1,59 @@
 {
   "schema_version": "daily_design_antipatterns_v1",
   "atlas_domain": "design",
-  "updated_at": "2027-01-02T14:43:44+09:00",
+  "updated_at": "2027-01-02T14:51:07+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 53,
-  "matched_canonical_ap_count": 53,
+  "total_promoted_ng_cases": 43,
+  "matched_canonical_ap_count": 43,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 1,
   "items": [
     {
       "date": "2027-01-02",
-      "video_id": "QVYxV4yuUfw",
+      "video_id": "ld7Fyv7NZmg",
       "platform": "youtube",
       "region": "jp",
       "source_pipeline": "daily_triage",
-      "title": "NASAを救った3人の女性",
-      "url": "https://www.youtube.com/watch?v=QVYxV4yuUfw",
-      "ai_rating": "C",
-      "ai_score": 53,
+      "title": "新宿",
+      "url": "https://youtu.be/ld7Fyv7NZmg",
+      "ai_rating": "B-",
+      "ai_score": 64,
       "ng_record_type": "matched_canonical_ap",
       "matched_antipatterns": [
-        {
-          "ap_id": "DAP-050",
-          "ap_name": "『映画・映像ビジュアルなのに控えめな36px見出し＋黒帯ボックス』の小粒サムネ病",
-          "severity": "",
-          "match_score": 12.0,
-          "matched_terms": [
-            "映画",
-            "見出",
-            "黒帯",
-            "ボックス"
-          ]
-        },
-        {
-          "ap_id": "DAP-297",
-          "ap_name": "【AI臭】無ノイズ・ツルツル・テカテカ高コントラストのプラスチック質感（光と粒子の欠如）",
-          "severity": "",
-          "match_score": 10.5,
-          "matched_terms": [
-            "ノイズ",
-            "プラスチック",
-            "欠如",
-            "不自然",
-            "フィルム"
-          ]
-        },
-        {
-          "ap_id": "DAP-281",
-          "ap_name": "背景の細かい窓枠や看板の線画がシャープすぎて手前の文字・人物とエッジ干渉する",
-          "severity": "",
-          "match_score": 9.0,
-          "matched_terms": [
-            "看板",
-            "エッジ",
-            "干渉"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 8,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 8,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "soundAndMix",
-          "score": 10,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "引用元映画本編の撮影・美術・演技の魅力を除外し、投稿者が実施した構成・再編集・レイアウト・音声設計のみを厳格に評価した。00:00-00:34のクライマックス先出しフックから00:34-02:37の回想解説、02:37-02:55の看板破壊までを38カット（平均4.61秒）で明快に繋ぐストーリー整理は機能している一方、タイトルの「3人の女性」に対し1名の物語に終始する点、下段黒帯を未使用のまま映像内に白文字字幕を重ねて視認性を損ねている点、吹替と平板な合成ナレーションの接続、0.0dBに達する連続音圧と無音設計の欠如（silences=0）、過度な平滑化・超解像ノイズ、02:55の唐突な終端などが制作上の難点として減点要素となった。 / 参考になる点は、解説パートを先に置かず、物語の対立が最も先鋭化した34秒のやり取りを00:00冒頭に配置してから過去へ遡る「結論・感情先出し型フック」の有効性である。改善すべき点としては第一に、下部の未使用黒帯スペースへ字幕テロップを退避させて背景干渉をなくすこと、第二に、00:34の吹替からナレーションへの移行時に数フレームから0.5秒程度の無音また",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00-00:34",
-          "visualEvent": "上部黒帯に黄色「NASAを救った」赤色「3人の女性」の固定タイトルを表示し、オフィスで濡れた髪のキャサリンが上司アルに抗議する場面が先出しされる。"
-        },
-        {
-          "timestamp": "00:34-00:44",
-          "visualEvent": "キャサリンがコーヒーを注ぐ手元と周囲の白人男性職員の視線、翌日に「COLORED」と貼られた別ポットが登場する。"
-        },
-        {
-          "timestamp": "01:57-02:00",
-          "visualEvent": "オフィスに呼び出されたキャサリンが、黒塗り資料をどう読んだかをアルへ堂々と説明するショットの切り返し。"
-        },
-        {
-          "timestamp": "02:37-02:55",
-          "visualEvent": "アルが「COLORED LADIES ROOM」の看板を破壊し、黒人女性職員たちの前で宣言して廊下を歩き去る直前にカットアウト。"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:タイポグラフィ・グラフィック",
-        "kw:モーショングラフィックス"
-      ],
-      "measured_metrics": {
-        "duration_sec": 175.06,
-        "cut_count": 38,
-        "avg_cut_sec": 4.61,
-        "mean_volume_db": -10.9,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "mi_-2RSND5E",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "GenZ JJK: Sword Fight (Music Video)",
-      "url": "https://www.youtube.com/watch?v=mi_-2RSND5E",
-      "ai_rating": "C",
-      "ai_score": 54,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-082",
-          "ap_name": "【AI臭】均等3列グラスモーフィズムカード＋薄いシアン発光ボーダー病",
-          "severity": "",
-          "match_score": 8.3,
-          "matched_terms": [
-            "シアン",
-            "発光",
-            "視覚的",
-            "独自性"
-          ]
-        },
         {
           "ap_id": "DAP-144",
           "ap_name": "色調バラバラの実写スナップ無加工コラージュ",
           "severity": "",
-          "match_score": 7.5,
+          "match_score": 12.0,
           "matched_terms": [
             "色調",
+            "実写",
+            "スナップ",
             "無加工",
             "コラージュ"
           ]
         },
         {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 7.5,
-          "matched_terms": [
-            "フラット",
-            "素材",
-            "説明"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 8,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 11,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "不足が映像作品としての完成度を損ねており、プロ水準には届かない個人投稿レベルの仕上がりとして厳格に評価した。 / 1. 単語単位キネティックリリックのテンポ感（応用ポイント）: 速いラップやナレーション動画において、1文をまとめて出さず1〜2語ずつリズムに合わせて視認位置を固定表示する手法は、視聴者の視線移動コストを下げてリズム感を伝達する参考になる。 2. 異種ビジュアルの緩急挿入（応用ポイント）: シリアスまたは高密度な映像が続く中で、00:13や01:12のように意図的に質感の異なる3Dデフォルメ映像を短時間差し込む構成は、コミカルな企画系SNS動画における離脱防止のフックとして応用可能。 3. 流用素材のUI除去と文字",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00",
-          "visualEvent": "氷入りグラスとMoon Beer缶を持つテーブルカットにピンク発光太字の「AYYYYY THAT'S」リリックが重なる"
-        },
-        {
-          "timestamp": "00:13",
-          "visualEvent": "アニメ調映像からカラフルなアルファベットマットが敷かれた教室内の3Dアバター歩行クリップへ切り替わり、床の白文字とピンク文字が重なる"
-        },
-        {
-          "timestamp": "00:20",
-          "visualEvent": "モニターが並ぶ暗い部屋から斜めの白シェイプワイプが走り、集中線を用いたキャラクター紹介風分割画面へ遷移する"
-        },
-        {
-          "timestamp": "00:39",
-          "visualEvent": "モノクロの番号札カードが並ぶパチンコ演出風カットから電車内対峙・白抜きシルエット蹴りカットへ高速連続展開する"
-        },
-        {
-          "timestamp": "00:43",
-          "visualEvent": "上部に引用元YouTube動画のタイトルバーとSubscribeボタンUIが映り込んだまま、上裸キャラクターのダンスアニメーションが再生される"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:typography",
-        "expression:タイポグラフィ・グラフィック",
-        "kw:タイポグラフィ",
-        "kw:モーショングラフィックス",
-        "kw:キネティックタイポ",
-        "kw:座布団"
-      ],
-      "measured_metrics": {
-        "duration_sec": 91.65,
-        "cut_count": 127,
-        "avg_cut_sec": 0.72,
-        "mean_volume_db": -9.4,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "GHYJGw4FSJ0",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "VFX Showreel 2026 | Roto, Paint & Compositing | Sukannya Debnath",
-      "url": "https://www.youtube.com/watch?v=GHYJGw4FSJ0",
-      "ai_rating": "C",
-      "ai_score": 56,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-008",
-          "ap_name": "実写スペキュラハイライト上の白本文直置き（トップ実例からの反面教師）",
-          "severity": "",
-          "match_score": 9.0,
-          "matched_terms": [
-            "実写",
-            "トップ",
-            "実例",
-            "反面教師"
-          ]
-        },
-        {
-          "ap_id": "DAP-192",
-          "ap_name": "実写の明暗・パースを完全無視した浮きテロップ貼り付け",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "実写",
-            "明暗",
-            "フォント"
-          ]
-        },
-        {
-          "ap_id": "DAP-022",
-          "ap_name": "『見た目だけ整えて実装・校正・中間幅・画像軽量化を落とす』片手落ち仕上げ",
-          "severity": "",
-          "match_score": 6.0,
-          "matched_terms": [
-            "実装",
-            "校正",
-            "仕上"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 11,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、OVERLY（00:24-00:30）、WINDOW REPLACMNT（00:56-00:59）、OBJECT PLACEMNT（01:18-01:19）のスペルミス、ラベル切替時の文字崩れ（00:51、01:15）、制作画面スクリーンショット右下のWindowsライセンス認証透かしとタスクバーの映り込み（00:40、00:55、01:03、01:14、01:17、01:19、01:29）、合成カットにおける肌馴染み・ライトラップ・色温度一致の不足、終盤の静止画系コンプの長尺停滞（01:05-01:13）、BGM1曲ベタ敷きでSEやエンディング収束設計がない点など、商用プロ水準には達していないため厳格に採点した。 / デモリールにおいて「INPUT→OVERLAY→FINALOUT→ALPHA→SHAPES」の5段階提示（00:05-00:20）および4分割同時比較（00:28-00:30）は、ロト精度を審査側に短時間で把握させる実務的なフォーマットとして参考になる。一方で、本作品から学ぶべき反面教師・改善点は以下の3点である。第一に、公開前の文字校正（スペルミスおよびアニメ",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:02",
-          "visualEvent": "黒背景上のタイトル（VFX SHOWREEL / SUKANNYA DEBNATH / メールアドレス）が破片状に砕け散るシャタートランジションで消える。"
-        },
-        {
-          "timestamp": "00:24",
-          "visualEvent": "屋外ダンサーのロトスコーピング比較にて、左下ラベルがOVERLAYの誤記であるOVERLYのまま赤色半透明オーバーレイが表示され、00:28からは4分割グリッド比較へ移行する。"
-        },
-        {
-          "timestamp": "00:38",
-          "visualEvent": "曇天の海岸を歩く男性の映像上を左から右へ白い縦ワイプラインが通過し、人物と一部の足跡を消去したクリーンプレートへ変化する。00:40にはWindowsタスクバーとライセンス認証透かし入りのNukeXノードグラフ画面が表示される。"
-        },
-        {
-          "timestamp": "00:56",
-          "visualEvent": "左下ラベルがWINDOW REPLACMNTと誤記された状態で、室内窓外の林が白ワイプにより雪山と青空およびPC画面差し替え映像へ切り替わる。"
-        },
-        {
-          "timestamp": "01:18",
-          "visualEvent": "左下ラベルがOBJECT PLACEMNTと誤記された室内映像で積まれた段ボール上にCG箱が配置され、その後01:20-01:29の廃墟都市ビルドアップを経て01:30に連絡先なしのTHANK YOUカードで終わる。"
-        }
-      ],
-      "eligibility_signals": [
-        "kw:トラッキング",
-        "kw:モーショングラフィックス"
-      ],
-      "measured_metrics": {
-        "duration_sec": 91.67,
-        "cut_count": 37,
-        "avg_cut_sec": 2.48,
-        "mean_volume_db": -27.2,
-        "max_volume_db": -16.1,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "pvbW5PxI2sE",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "【オリジナルMV】大人の青春 / うずら工房 feat. Suno AI【パルワールドカードゲーム】",
-      "url": "https://www.youtube.com/watch?v=pvbW5PxI2sE",
-      "ai_rating": "C+",
-      "ai_score": 59,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-095",
-          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
-          "severity": "",
-          "match_score": 11.3,
-          "matched_terms": [
-            "書体",
-            "明朝",
-            "ポップ",
-            "混在",
-            "統一感"
-          ]
-        },
-        {
-          "ap_id": "DAP-300",
-          "ap_name": "【AI臭】写真・色紙を均一グレー白枠＋ぼかしドロップシャドウで貼る「パワポ額装カード病」",
-          "severity": "",
-          "match_score": 9.0,
-          "matched_terms": [
-            "写真",
-            "グレー",
-            "ドロップシャドウ"
-          ]
-        },
-        {
-          "ap_id": "DAP-028",
-          "ap_name": "『抽象イラスト並置×静止モックアップ』の汎用SaaS LP病",
-          "severity": "",
-          "match_score": 7.6,
-          "matched_terms": [
-            "静止",
-            "汎用",
-            "グラデ",
-            "ライブ"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 12,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、映像本体は静止イラストの連続スライドショーでありキャラクターアニメーションや2.5Dカメラモーションがほぼ存在せず、00:18での既存カット重複使用、テイストの不統一な汎用トランジションの混在、01:52-01:57の左右黒帯（アスペクト比不一致）の露出、00:02の画面端接触や背景明部でのテロップ視認性低下など、編集・技術・仕上げ面の課題が多く見られるため、全体として個人制作の紙芝居型リリックMV水準の評価に留めた。 / - 参考にすべき点（採用可能アイデア）: 1. 01:26のように、劇中で描いた複数シーンを「テーブル上のプリント写真」として再登場させ、物語の記憶を一枚絵に凝縮する演出は低コストかつ感情効果が高い。 2. 00:12や01:41のように、楽曲のブレイク箇所に短い話し言葉のセリフを1フレーズだけ挟むことで、静止画構成でも「キャラクターが生きている感覚」を強く与えられる。 - 現場で必ず防ぐべき改善点・注意点: 1. 16:9タイムラインに正方形・4:3比率の画像（01:52）をそのまま載せて黒帯を出さないこと。再生",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:06",
-          "visualEvent": "自室のカットから左方向へのスライドトランジションでカードショップ入口に立つ主人公の後ろ姿へ切り替わり、『いざ ショップ大会へ』の白文字テロップが表示される。"
-        },
-        {
-          "timestamp": "00:12",
-          "visualEvent": "震える手のクローズアップから黒フレームを挟んでフェードインし、対戦卓の前で深々と頭を下げる主人公のイラストに『おねがいします』の明朝体テロップが表示される。"
-        },
-        {
-          "timestamp": "00:22",
-          "visualEvent": "笑顔のカットから放射状のズームブラートランジションを経て、青空と太陽を背景に『PALWORLD OFFICIAL CARD GAME』の裏面カードと緑の葉が舞うカットへ遷移する。"
-        },
-        {
-          "timestamp": "00:38",
-          "visualEvent": "自室デスクで悩む横顔イラストの周囲に『何度』『挑んで』『掴んだ』が順次表示され、最後に『初優勝』が大きく中央下に強調配置される。"
-        },
-        {
-          "timestamp": "01:14",
-          "visualEvent": "主人公の笑顔のバストアップに『君の一言で 世界 が変わった』のテロップが重なり、『世界』の文字のみ黒塗りの矩形座布団で反転強調される。"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:typography",
-        "kw:タイポグラフィ",
-        "kw:モーショングラフィックス",
-        "kw:座布団"
-      ],
-      "measured_metrics": {
-        "duration_sec": 126.39,
-        "cut_count": 8,
-        "avg_cut_sec": 15.8,
-        "mean_volume_db": -19.6,
-        "max_volume_db": -4.2,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "FNScZwhCffQ",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "弁護士なのでソクラテスも救える",
-      "url": "https://www.youtube.com/watch?v=FNScZwhCffQ",
-      "ai_rating": "C+",
-      "ai_score": 62,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
           "ap_id": "DAP-053",
           "ap_name": "『映像ツールなのに静止画カード＋原色カラフル企業ロゴ並べ』のチグハグLP病",
           "severity": "",
-          "match_score": 9.0,
-          "matched_terms": [
-            "ツール",
-            "静止画",
-            "企業",
-            "映像表現"
-          ]
-        },
-        {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 8.3,
-          "matched_terms": [
-            "フラット",
-            "素材",
-            "説明",
-            "テンプレ"
-          ]
-        },
-        {
-          "ap_id": "DAP-019",
-          "ap_name": "スライド表紙・ツールLPの中途半端サイズ＆説明ごちゃ詰め病",
-          "severity": "",
           "match_score": 6.0,
           "matched_terms": [
             "ツール",
-            "説明"
+            "原色"
+          ]
+        },
+        {
+          "ap_id": "DAP-090",
+          "ap_name": "【素人NG】枠線・カード端ギリギリ（余白0〜4px）に文字を密着させる窮屈病",
+          "severity": "",
+          "match_score": 6.0,
+          "matched_terms": [
+            "余白",
+            "密着"
           ]
         }
       ],
@@ -572,7 +61,7 @@
         {
           "axis": "technique",
           "criterion": "cinematographyAndArt",
-          "score": 11,
+          "score": 10,
           "max": 20
         },
         {
@@ -582,64 +71,63 @@
           "max": 20
         },
         {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 12,
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
           "max": 20
         },
         {
           "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
+          "criterion": "worldAndSubject",
+          "score": 13,
           "max": 20
         },
         {
           "axis": "technique",
           "criterion": "editingAndMotion",
-          "score": 12,
+          "score": 13,
           "max": 20
         },
         {
           "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 12,
+          "criterion": "soundAndMix",
+          "score": 13,
           "max": 20
         }
       ],
-      "intent_judgment": "意図的な引き算（ミニマル設計）",
-      "ng_excerpt": "一方で技術面では、室内自然光と既存照明による窓際の白飛びや生活感ある背景要素を残したままの定点2ショット＋バストショット切り返し、定型的なゴシック体色分けフルテロップ、静止画紙芝居中心の展開にとどまっており、撮影・ライティング・カラーグレーディング・モーショングラフィックスにおける視覚的革新性やプロ商用CM/MV水準の映像表現力は限定的である。音響面はピンマイクによる明瞭な対談収録と実測14箇所の無音区間（0.50s-1.59s）を活かした間の演出が有効な一方、実測最大音量0.0 dBに達するピーク箇所が見られ、長尺配信としての音圧・ピーク管理に改善余地がある。なお、視聴ファイルは640x360・12fps・モノラルの軽量プロキシで / - 応用しやすい参考ポイント: 専門家を招く長尺教養対談において、「事前にスタッフが要約した紙芝居（静止画＋要約文）」を台本代わりに読み上げ、専門家に「ここは実は違う／ここが論点だ」と即興で突っ込ませる構成手法は、専門家の説明疲れを防ぎつつ視聴者の疑問を代弁できる極めて実践的な企画フォーマットである。また、画面左上に出典文献と時代背景注釈を常時逃がすレ",
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "ドット絵制作の作業画面録画をベースレイヤーに固定し、スマホPOVや古いCM・SNS投稿画面等のデジタル断片を歌詞文脈（「月に変わってお仕置き」「新宿」「ブルーライト」）と対応させて重ねる設計、00:31や00:56-00:59のビート追従、01:22-01:24の1.75秒無音カットアウトには表現としての構成意図が認められる。一方、画面の大半が既存アニメ風図案の模写UI録画や他者映像の流用・モニター直撮りに依存しており、PiPのレイアウト整理、カット間のカラー・露出統一、映像固有の撮影・美術・仕上げ精度は個人自主制作の粗削りな水準に留まるため、厳格基準に基づきプロ基準未達（個人投稿・実験作レンジ）として評価した。なお軽量プロキシ由来 / - 参考ポイント: 制作過程のUI画面録画（パレット、ズーム枠、色置換ダイアログ、ピクセル座標ガイド）そのものを「常設の舞台装置（背景）」として使い、歌詞のモチーフに結びつく日常動画やネットミームを小窓で差し込む構造は、低コストで現代のインターネット感覚を表現する手法として応用できる。また、01:22-01:24のように最後に1.75秒の無音画面を残す",
       "observed_visual_events": [
         {
-          "timestamp": "00:00-00:17",
-          "visualEvent": "ソファに座るこたけ正義感氏の2ショットからスタートし、00:05・00:07でスタジオ内に同席するスタッフ陣のカットへ切り替わった後、古代ギリシャ衣装・月桂冠姿の藤村シシン氏が登場。"
+          "timestamp": "00:00-00:08",
+          "visualEvent": "軒先から夕暮れの曇天と電線をカメラ回転を伴って見上げる手持ち実写カット"
         },
         {
-          "timestamp": "06:22-07:10",
-          "visualEvent": "全画面のデジタルイラスト風紙芝居（右端に縦書き白文字ナレーション、左上に丸型2ショットワイプ）が表示され、指摘箇所の文章を赤枠で囲みつつ左上に文献出典の注釈テロップを挿入。"
+          "timestamp": "00:08-00:14",
+          "visualEvent": "電線と屋根アンテナの先に無数の虫（群れ）が舞う青白い空を見上げるカット"
         },
         {
-          "timestamp": "11:08-19:38",
-          "visualEvent": "紙芝居パートとソファ2ショット・バストショット切り返しを往復し、話し手別の色分けテロップ（こたけ＝黒縁白文字、藤村＝赤縁白文字）と補足注釈で論点を整理。"
+          "timestamp": "00:20-00:25",
+          "visualEvent": "少女ドット絵の作業画面上に夜空の赤い満月へズームインする縦型実写がPiPから全画面で交差"
         },
         {
-          "timestamp": "65:05-66:15",
-          "visualEvent": "稲妻パーティクルエフェクトと共に「年末スペシャル コラボウィーク」のタイトルが出現し、年末年始5日間連続コラボのハイライト映像と2026年12月29日配信告知画面を表示後、本編ソファへ戻る。"
+          "timestamp": "00:31-00:37",
+          "visualEvent": "エスカレーターで両手を手すりに広げる黒い帽子・服の子どもの縦型動画と、ドット絵の目元描画画面が高速で交互・分割表示される"
         },
         {
-          "timestamp": "66:15-66:47",
-          "visualEvent": "画面右側に2Dドット絵風キャラが部屋でPC操作・ひらめき・ガッツポーズ・読書・退室を行うループアニメーション、左側に「THANK YOU FOR WATCHING!」と登録案内枠を表示して終了。"
+          "timestamp": "00:53-01:04",
+          "visualEvent": "階段を上り包丁を持つPOV、シーリングファン、青い「SOFT BANK PRESENTS」画面、テキストスクロール、ノイズ、ボーダーソックスの足元、黒縁メガネの自撮り小窓と色置換ダイアログが高速連鎖する"
         }
       ],
       "eligibility_signals": [
-        "expression:タイポグラフィ・グラフィック",
-        "kw:モーショングラフィックス",
-        "kw:エンドカード"
+        "kw:カラーパレット",
+        "kw:モーショングラフィックス"
       ],
       "measured_metrics": {
-        "duration_sec": 4006.81,
-        "cut_count": 198,
-        "avg_cut_sec": 20.24,
-        "mean_volume_db": -19.7,
+        "duration_sec": 83.52,
+        "cut_count": 55,
+        "avg_cut_sec": 1.52,
+        "mean_volume_db": -13.8,
         "max_volume_db": 0,
         "audio_track_present": true,
         "measured_silent": false
@@ -770,721 +258,6 @@
         "avg_cut_sec": 1.24,
         "mean_volume_db": -14.7,
         "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "7x_YPsQEWvQ",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "Tallapoosa Jay “Don’t Forget” (Official Music Video) [Dir. By @KENXL ]",
-      "url": "https://www.youtube.com/watch?v=7x_YPsQEWvQ",
-      "ai_rating": "B-",
-      "ai_score": 65,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-095",
-          "ap_name": "【素人NG】1画面に4系統以上のバラバラ書体（明朝＋丸ゴ＋筆文字＋ポップ体）混在",
-          "severity": "",
-          "match_score": 12.8,
-          "matched_terms": [
-            "書体",
-            "明朝",
-            "ポップ",
-            "混在",
-            "統一感"
-          ]
-        },
-        {
-          "ap_id": "DAP-099",
-          "ap_name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
-          "severity": "",
-          "match_score": 9.0,
-          "matched_terms": [
-            "トリミング",
-            "被写体",
-            "不統一"
-          ]
-        },
-        {
-          "ap_id": "DAP-226",
-          "ap_name": "全身を白く縁取り表情より外周が勝つ",
-          "severity": "",
-          "match_score": 7.5,
-          "matched_terms": [
-            "全身",
-            "縁取",
-            "外周"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "hookAndStructure",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "soundAndMix",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "【事実・観測根拠】1080p・23.976fpsのフルHD映像の本編00:00-02:51を視聴し、00:00-01:56はステレオ音声（平均-17.1dB / 最大0.0dB）のトラップ楽曲に乗せた実写MV本編、01:56-02:51（54.48秒間）は静止クレジット「DIRECTED BY KENXL」（01:56-02:25）と純黒無音画面（02:26-02:51）であることを確認した。 【演出評価】赤オレンジのトラックスーツを冬の屋外（住宅裏・車両・黒クーペ）やオレンジ光のスモーク室内に対比させる色彩設計と、車窓を額縁に使うフレーミング（00:08-00:12等）、00:13のビートドロップから00:57までの歌詞同期タイポ / 参考になる点として、少人数・限られたロケーションでも「鮮やかな単色衣装（赤オレンジ）で視線を固定する」「車窓の枠を額縁に使う」「方向性ブラーとカメラ振りを合わせて場所ワープを違和感なく繋ぐ」手法は低予算MVで即応用できる。また00:24-00:26の「近接ハンドサイン＋引きの全身」を2分割画面にし中央へ数字を重ねる構図は、リリック強調の引き出しとして有",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:04",
-          "visualEvent": "白壁のタイトルカットからゴミや落ち葉が散らばる裏庭のローアングルショットへ切り替わり、赤オレンジ衣装のアーティストが札束を顔に当てて登場する"
-        },
-        {
-          "timestamp": "00:13",
-          "visualEvent": "白壁の蛇口と鏡のカットから方向性ズームブラーを伴ってコンクリート階段上のパフォーマンスへ切り替わり、左側に赤白のタイポグラフィ\"B*TCH IM EBK\"が出現する"
-        },
-        {
-          "timestamp": "00:25",
-          "visualEvent": "オレンジ色のスモークが焚かれた室内で左右2分割画面になり、左手前ショットで指を4本・5本立てる動きに合わせて画面中央に白い数字\"4\"と\"5\"が大きく表示される"
-        },
-        {
-          "timestamp": "00:30",
-          "visualEvent": "階段上のアーティスト映像の上に極細白文字\"DIED\"が全画面幅で表示され、手前を3D風の金色弾丸・薬莢が回転しながら横切る"
-        },
-        {
-          "timestamp": "01:56",
-          "visualEvent": "車窓からのクローズアップパフォーマンスから黒画面へハードカットし、白い細身フォントのクレジット\"DIRECTED BY KENXL\"が表示される"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:typography",
-        "expression:タイポグラフィ・グラフィック",
-        "kw:タイポグラフィ",
-        "kw:モーショングラフィックス",
-        "kw:キネティックタイポ"
-      ],
-      "measured_metrics": {
-        "duration_sec": 170.85,
-        "cut_count": 77,
-        "avg_cut_sec": 2.22,
-        "mean_volume_db": -17.1,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "sKei2rFjl7I",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "Wedding Showreel 2026",
-      "url": "https://www.youtube.com/watch?v=sKei2rFjl7I",
-      "ai_rating": "B-",
-      "ai_score": 67,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-127",
-          "ap_name": "機能訴求で盾・ひび割れ・発光アイコンを盛るAIテンプレ臭",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "発光",
-            "テンプレ",
-            "エフェクト",
-            "ブランド"
-          ]
-        },
-        {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "フラット",
-            "素材",
-            "説明",
-            "テンプレ"
-          ]
-        },
-        {
-          "ap_id": "DAP-099",
-          "ap_name": "【素人NG】顔・頭頂部・関節の不自然なトリミング（首チョンパ・被写体サイズ不統一）",
-          "severity": "",
-          "match_score": 6.0,
-          "matched_terms": [
-            "被写体",
-            "不統一"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "soundAndMix",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、00:26のフィルムバーン、00:47のグリッチ発光、01:01-01:03のネガ反転風フラッシュなど方向性の異なるプリセットエフェクトの乱用、屋外ドローンと室内スナップ風カット間のカラー・ライティングの不統一、平均-7.1 dBで余白のない高音圧BGM主体の音設計、さらには00:04の「Enjoy :)」と01:08-01:12のエンドカード「Thnks for watching」のスペルミスなど、商用スタジオのショーリールとしての最終仕上げと統一感に明確な減点要素が残る。 / 参考になる点: 1) ショーリール冒頭で「自社の名前を現実の風景に3D配置し、そのまま被写体へ飛び込む」導入構成（00:07-00:11）は、撮影力と合成力を5秒以内に同時に証明できる優れたフック構造である。2) 複数案件の共通モチーフ（キスシーン）を3〜6秒間に集中配置するモンタージュ（00:29-00:35）は、実績数の多さをリズムよく印象づける手法として有効。 改善点・注意点: 1) トランジションやオーバーレイは全編で1〜2系統に絞り、フィルムバーン・グリッチ・ネガ反転の混在を避けることでプロ",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00-00:04",
-          "visualEvent": "黒背景中央に白の手書き風スクリプト体で「Studio Todorovi」「Presents」「Wedding Showreel」「2026」「Enjoy :)」が順次切り替わる。"
-        },
-        {
-          "timestamp": "00:07-00:12",
-          "visualEvent": "湖畔のホテル背後の丘に巨大3D立体テキスト「STUDIO TODOROVI」をトラッキング合成した空撮から、木立の隙間を高速降下して湖畔で抱き合う新郎新婦へ直接繋がる。"
-        },
-        {
-          "timestamp": "00:29-00:35",
-          "visualEvent": "ベンチ、教会前、湖畔、森など8組以上の異なるカップルのキスシーンを短尺で連続カット割りし、最後に花火の火花が舞う夜の抱擁へ抜ける。"
-        },
-        {
-          "timestamp": "00:42-00:44",
-          "visualEvent": "道路を並走する白BMW X5と黒Mercedesのフロントショット上空を、「VELIO & STASI」のバナーを牽引するセスナ機が横切る。"
-        },
-        {
-          "timestamp": "01:08-01:13",
-          "visualEvent": "黒背景に白の手書き風フォントで「Thnks for watching」（a抜けのスペルミス）が表示され、ゆっくりフェードアウトする。"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:タイポグラフィ・グラフィック",
-        "kw:トラッキング",
-        "kw:モーショングラフィックス",
-        "kw:エンドカード"
-      ],
-      "measured_metrics": {
-        "duration_sec": 72.91,
-        "cut_count": 109,
-        "avg_cut_sec": 0.67,
-        "mean_volume_db": -7.1,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "786EamT_5nE",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "「映画の中に入りたい」を叶えた会社が、自社CMをつくったら？｜株式会社RANZ【Google・KADOKAWAなどとの取引実績】",
-      "url": "https://www.youtube.com/watch?v=786EamT_5nE",
-      "ai_rating": "B-",
-      "ai_score": 67,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-121",
-          "ap_name": "『アート系出版なのにECテンプレートそのままの商品グリッド』個性喪失病",
-          "severity": "",
-          "match_score": 10.5,
-          "matched_terms": [
-            "テンプレート",
-            "商品",
-            "グリッド",
-            "レイアウト"
-          ]
-        },
-        {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 10.5,
-          "matched_terms": [
-            "素材",
-            "サービス",
-            "説明",
-            "テンプレ"
-          ]
-        },
-        {
-          "ap_id": "DAP-044",
-          "ap_name": "『開発者向けなのにストック写真＋抽象ビジネスアイコン』の信頼ゼロSaaS病",
-          "severity": "",
-          "match_score": 9.1,
-          "matched_terms": [
-            "写真",
-            "抽象",
-            "信頼",
-            "ツール",
-            "スーツ"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "worldAndSubject",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "soundAndMix",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "冒頭14秒の明快なコンセプト提示から代表者アバターによるメタ的な導入、中盤（01:12-01:55）のMV3作＋化粧品CMによる制作ジャンル対比まで、B2B営業VPとしての設計意図は明瞭。特に01:35のアイリス・トランジションによる緊張から緩和への切り替えや、明朝体ベースの2分割スライドの視認性は一定水準にある。一方、01:55-04:06の約131秒間がほぼ同じレイアウトと単調なピアノBGM・平坦なナレーションの連続で大きく間延びしている点、人物登場カットごとに背景空間の整合性が取れておらず合成・リップシンクの硬さが目立ち「映画クオリティ」の看板に対して本編自身の画作りが追いついていない点、01:18の一瞬の縦型フレーム混入や0 / - 参考にできる点（応用ポイント）：00:14-00:26の「自社CM自体をサービス品質のサンプルとして見せる導入」と、01:12-01:55の「抽象説明ではなく具体的なMV・商品CMの仮想/実績完成形を40秒で体感させる構成」は、B2B制作会社の営業映像でそのまま応用できる有効なフレームである。 - 改善すべき注意点（反面教師）：実績紹介パート（01",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00",
-          "visualEvent": "暗背景に赤のRANZロゴと白の明朝体ステートメントテキストが表示。"
-        },
-        {
-          "timestamp": "00:18",
-          "visualEvent": "ガラス張りアトリウムで黒スーツの人物が正面立ちし、右下に「株式会社RANZ 代表取締役 中島悠太 / むそうらん」テロップ出現。00:23で別の編集室背景へ瞬間切り替え。"
-        },
-        {
-          "timestamp": "01:12",
-          "visualEvent": "「制作実績 / MUSIC VIDEO AI彼氏」の肩書きとともに、ネオン夜景とレーザー光を背にした女性シンガーが歌唱、下部にピンク発光歌詞テロップ。"
-        },
-        {
-          "timestamp": "01:36",
-          "visualEvent": "カメラの絞り羽根が開くアイリス・トランジションにより、夕日と薄布が揺れる映像へ転換。"
-        },
-        {
-          "timestamp": "01:53",
-          "visualEvent": "化粧品ボトル「LUNESSE」のヒーローショットがフェードアウトし、暗い劇場に赤いチラシが舞う実績パートへ切り替わる。"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:motion-graphics",
-        "direction:typography",
-        "expression:タイポグラフィ・グラフィック",
-        "kw:タイポグラフィ",
-        "kw:モーショングラフィックス",
-        "kw:ブランドロゴ"
-      ],
-      "measured_metrics": {
-        "duration_sec": 278.13,
-        "cut_count": 31,
-        "avg_cut_sec": 8.97,
-        "mean_volume_db": -20.6,
-        "max_volume_db": -1.1,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "gNJfXD_j5NI",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "New Year, New Me! [FGO Blender Animation]",
-      "url": "https://www.youtube.com/watch?v=gNJfXD_j5NI",
-      "ai_rating": "B",
-      "ai_score": 69,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "フラット",
-            "サービス",
-            "説明",
-            "テンプレ"
-          ]
-        },
-        {
-          "ap_id": "DAP-267",
-          "ap_name": "サムネイル右下の決めコピーがYouTubeの『03:24』黒バッジで完全に隠れる",
-          "severity": "",
-          "match_score": 6.0,
-          "matched_terms": [
-            "右下",
-            "YouTube",
-            "完全"
-          ]
-        },
-        {
-          "ap_id": "DAP-089",
-          "ap_name": "【AI臭】ダーク背景に高彩度ネオン原色を直置きするハレーション眼精疲労病",
-          "severity": "",
-          "match_score": 5.3,
-          "matched_terms": [
-            "ダーク",
-            "高彩度",
-            "シアン"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、既存IP・既存リグ・既存カバー音源への依存度が高く純粋な独創性には制約があるほか、後半（00:08-00:30）は雨エフェクト頼みの静的ショットが続き、さらに00:30-00:36の約6秒間を完全な黒画面で終える構成上の余白過多が見られるため、商用プロ水準には一歩届かない基準とした。 / 応用可能な参考ポイントは「同一楽曲の原曲とアコースティックカバーをハードカット＋環境音（雷雨）で接続し、数秒で真逆の感情落差を生む音設計」と「トゥーン表現から濡れスペキュラ＋雨粒の質感表現への急転」にある。改善点としては3点挙げられる。第一に、00:06-00:07のウインク後の静止時間が約1.5秒とやや長く、直前の躍動感に対して勢いが停滞するため、わずかなカメラの寄りや目線/髪の残心を追加すると切れ味が増す。第二に、後半00:14-00:27の静止画に近い時間帯に微細なカメラドリーや呼吸・肩の上下を加えることで3",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00",
-          "visualEvent": "水色の斜め市松模様背景の前に金髪ブレザー姿のキャラクターが登場して振り返り、ポーズを決める。"
-        },
-        {
-          "timestamp": "00:03",
-          "visualEvent": "背景の市松模様がラベンダーからピンク、ミントグリーンへと連続で切り替わり、キャラクターが左右に体を傾けてステップを踏む。"
-        },
-        {
-          "timestamp": "00:06",
-          "visualEvent": "画面いっぱいの顔アップで頬に手を添え、満面の笑みから右目を閉じたウインクへ切り替わってホールドする。"
-        },
-        {
-          "timestamp": "00:08",
-          "visualEvent": "暗青色の嵐雲と激しい雨筋が画面を覆うカットへハードカットし、カメラが下方へチルトしながら黒マントのキャラクターを捉え始める。"
-        },
-        {
-          "timestamp": "00:14",
-          "visualEvent": "霧と豪雨に包まれた岩山の頂上に一人佇む極端な引き画（シルエット構図）へ切り替わる。"
-        }
-      ],
-      "eligibility_signals": [
-        "kw:タイポグラフィ",
-        "kw:モーショングラフィックス"
-      ],
-      "measured_metrics": {
-        "duration_sec": 35.97,
-        "cut_count": 3,
-        "avg_cut_sec": 11.99,
-        "mean_volume_db": -13.7,
-        "max_volume_db": -1.6,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "kCVo__XV6NA",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "Sportyck - Broad Day (Official Music Video) Dir by DT",
-      "url": "https://www.youtube.com/watch?v=kCVo__XV6NA",
-      "ai_rating": "B",
-      "ai_score": 70,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-292",
-          "ap_name": "補色（赤×緑・青×オレンジ）の高彩度隣接による境界チラつきハレーション",
-          "severity": "",
-          "match_score": 7.5,
-          "matched_terms": [
-            "オレンジ",
-            "境界",
-            "ハレーション"
-          ]
-        },
-        {
-          "ap_id": "DAP-171",
-          "ap_name": "均一フラット照明によるプラスチック安物ルック",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "均一",
-            "プラスチック",
-            "リムライト"
-          ]
-        },
-        {
-          "ap_id": "DAP-297",
-          "ap_name": "【AI臭】無ノイズ・ツルツル・テカテカ高コントラストのプラスチック質感（光と粒子の欠如）",
-          "severity": "",
-          "match_score": 6.8,
-          "matched_terms": [
-            "ノイズ",
-            "プラスチック",
-            "フィルム"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "hookAndStructure",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、00:00-00:09の長いプロダクションロゴと1.24秒の無音による冒頭フックの遅れ、夜間照明制御の甘さによる街灯の白飛びと後列人物の暗部つぶれ、実写パートと3DCGパートの質感および文脈の乖離が作品全体の完成度を制限しているため、厳格に実力相応の評価とした。 / 応用できるポイント： - ボンネット開放（エンジンルームの青LED）からプロデューサータグ→ビートドロップへ繋ぐ導入（00:27-00:29）は、車系MV・プロモーションのアイキャッチとして転用しやすい。 - 被写体切り抜き（ロトスコープ風）を前カットに重ねて次シーンを予告・移行するトランジション（00:54、01:39）は、限られたロケ数の単調さを隠す手法として有効。 改善点・注意点： - 冒頭00:00-00:09の制作ロゴ連発と無音ブレークは視聴離脱リスクが高いため、開始2〜3秒以内に本編の世界観やフック（タ",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:08-00:10",
-          "visualEvent": "メタリックシルバーの「16th MGMT」エンブレムから、夜の駐車場でヘッドライトを灯した黒SUV前の「SPORTYCK / BROAD DAY」タイトルカットへ切り替わる。"
-        },
-        {
-          "timestamp": "00:27-00:29",
-          "visualEvent": "キャデラック・エスカレードのフロントグリルアップからボンネットが開き、青色LEDで照らされたエンジンルームが露出した後、SUV前のリップシンクカットへ繋がる。"
-        },
-        {
-          "timestamp": "00:54-00:55",
-          "visualEvent": "車内で100ドル札束を数えるショットの上に、次のグループショットから切り抜かれたアーティストのシルエットが拡大オーバーレイされて実写グループカットへ切り替わる。"
-        },
-        {
-          "timestamp": "01:34-01:35",
-          "visualEvent": "夜のヤシの木沿い大通りを疾走する3DCGの黒SUV左リアに青白ツートンのパトカーが接触し、タイヤ付近から火花と爆炎が上がってSUV後輪が宙に浮いて回避する。"
-        },
-        {
-          "timestamp": "02:11-02:22",
-          "visualEvent": "停車中の黒SUVフロントカットにレンズフレアが重なり、02:16からInstagramクレジット3件を表示しつつフェードアウトし、02:21に完全暗転する。"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:タイポグラフィ・グラフィック",
-        "kw:タイポグラフィ",
-        "kw:カラーパレット",
-        "kw:モーショングラフィックス"
-      ],
-      "measured_metrics": {
-        "duration_sec": 142.13,
-        "cut_count": 30,
-        "avg_cut_sec": 4.74,
-        "mean_volume_db": -12.4,
-        "max_volume_db": -0.1,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "vS-xtu9WYOI",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "【公式】カーセンサー　GLAY誘惑　ナナオ篇　函館函館LIVE Ver.",
-      "url": "https://www.youtube.com/watch?v=vS-xtu9WYOI",
-      "ai_rating": "B",
-      "ai_score": 71,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "DAP-185",
-          "ap_name": "原色チープなフラット素材と長文箇条書きの退屈サービス説明",
-          "severity": "",
-          "match_score": 11.3,
-          "matched_terms": [
-            "フラット",
-            "素材",
-            "サービス",
-            "説明",
-            "色設計"
-          ]
-        },
-        {
-          "ap_id": "DAP-023",
-          "ap_name": "『漠然イメージ写真×抽象コピー×CTA埋没』自己満足ビューティー病",
-          "severity": "",
-          "match_score": 9.8,
-          "matched_terms": [
-            "イメージ",
-            "抽象",
-            "コピー",
-            "埋没",
-            "ボタン"
-          ]
-        },
-        {
-          "ap_id": "DAP-292",
-          "ap_name": "補色（赤×緑・青×オレンジ）の高彩度隣接による境界チラつきハレーション",
-          "severity": "",
-          "match_score": 8.3,
-          "matched_terms": [
-            "補色",
-            "オレンジ",
-            "境界",
-            "高彩度"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、4:3ピラーボックス（黒帯あり）のスタジオ素材と16:9フルフレームのライブ素材をトランジションや額縁統一なしに交互接続しているためカット毎に画面サイズが大きく跳躍する点、スタジオの青基調ルックと曇天屋外ライブの未調整に近い露出・色調が噛み合っていない点、00:25-00:27で背景の観客や照明と重なるオレンジ単色テロップに縁取りや影がなく視認性が低下する点など、既存素材マッシュアップ再編集ならではの粗さも明確に残っており、画作りの統一感・仕上げ精度において厳格な減点対象となった。 / - 応用できる強み：00:00〜00:06の「生活音SE（ジッパー）→楽曲リフ→無音ブレイクでのブランド名ささやき→歓声サビ入り」という4段構えの音声・映像フック設計は、スキップされやすいWeb/TV冒頭対策として即応用できる。また、抽象的なイメージカットの合間に実在価格入りスマホUIを2回（一覧と詳細）挟む構成は、認知と行動喚起の両立に有効。 - 改善・注意点：既存CM（4:3）と追加ライブ映像（16:9）のような異アスペクト・異ルック素材を混在させる場合は、ライブ側を4:3ピラーボックスに揃",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:01",
-          "visualEvent": "4:3画角で紫のサテンスカートをジッパーで開くクローズアップ中央にオレンジ色の「カーセンサー」ロゴが表示される。"
-        },
-        {
-          "timestamp": "00:03",
-          "visualEvent": "16:9フル画面へ切り替わり、屋外ステージ袖でカメラへ指差し歌唱するボーカルから彫金柄ギターの奏者へカットする。"
-        },
-        {
-          "timestamp": "00:05",
-          "visualEvent": "4:3画角に戻り、青白いハイキー調の唇クローズアップが画面いっぱいに映る。"
-        },
-        {
-          "timestamp": "00:07",
-          "visualEvent": "16:9フル画面で野外ライブ客席の大俯瞰から、緑色に光る4本大型LEDタワーと白いスモーク噴射のステージ引き画へ移行する。"
-        },
-        {
-          "timestamp": "00:14",
-          "visualEvent": "4:3画角の青丸ドット柄背景の前で、オレンジ枠スマホに表示されたRX-7の中古車一覧UI（685万円・656万円）をクローズアップで提示する。"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:タイポグラフィ・グラフィック",
-        "kw:モーショングラフィックス",
-        "kw:エンドカード"
-      ],
-      "measured_metrics": {
-        "duration_sec": 30.09,
-        "cut_count": 25,
-        "avg_cut_sec": 1.2,
-        "mean_volume_db": -17.5,
-        "max_volume_db": -2,
         "audio_track_present": true,
         "measured_silent": false
       },
@@ -3841,8 +2614,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:モーショングラフィックス",
@@ -4205,8 +2978,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:モーショングラフィックス",
         "kw:エンドカード"
@@ -4325,8 +3098,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:モーショングラフィックス",
@@ -4438,8 +3211,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:カラーパレット",
@@ -4549,8 +3322,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:カラーパレット",
@@ -4918,8 +3691,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:モーショングラフィックス",
@@ -5049,8 +3822,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:タイポグラフィ",
         "kw:トラッキング",
@@ -5393,8 +4166,8 @@
         }
       ],
       "eligibility_signals": [
-        "direction:motion-graphics",
         "direction:typography",
+        "direction:motion-graphics",
         "expression:タイポグラフィ・グラフィック",
         "kw:モーショングラフィックス"
       ],

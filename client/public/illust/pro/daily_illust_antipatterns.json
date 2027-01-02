@@ -1,522 +1,136 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2027-01-02T14:43:44+09:00",
+  "updated_at": "2027-01-02T14:51:07+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 34,
-  "matched_canonical_ap_count": 34,
+  "total_promoted_ng_cases": 28,
+  "matched_canonical_ap_count": 28,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
     {
       "date": "2027-01-02",
-      "video_id": "YfDFldvfowQ",
+      "video_id": "ld7Fyv7NZmg",
       "platform": "youtube",
       "region": "jp",
       "source_pipeline": "daily_triage",
-      "title": "Shin Godzilla Blender animation (gone wrong) ***** @sam Alaskan",
-      "url": "https://www.youtube.com/watch?v=YfDFldvfowQ",
-      "ai_rating": "C",
-      "ai_score": 53,
+      "title": "新宿",
+      "url": "https://youtu.be/ld7Fyv7NZmg",
+      "ai_rating": "B-",
+      "ai_score": 64,
       "ng_record_type": "matched_canonical_ap",
       "matched_antipatterns": [
         {
-          "ap_id": "NG-043",
-          "ap_name": "【素人NG】背景・キャラ・前景の『色温度・彩度』ちぐはぐ合成感",
-          "severity": "high",
-          "match_score": 7.5,
-          "matched_terms": [
-            "前景",
-            "色温度",
-            "環境光",
-            "リムライト"
-          ]
-        },
-        {
-          "ap_id": "NG-122",
-          "ap_name": "逆光で顔面が泥色に沈み輪郭が消失する",
+          "ap_id": "NG-161",
+          "ap_name": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）",
           "severity": "P1",
-          "match_score": 7.5,
+          "match_score": 10.5,
           "matched_terms": [
-            "逆光",
-            "輪郭",
-            "消失"
-          ]
-        },
-        {
-          "ap_id": "NG-157",
-          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
-          "severity": "P1",
-          "match_score": 7.5,
-          "matched_terms": [
-            "位置",
-            "特有",
+            "圧縮",
+            "スマホ",
+            "完全",
             "応用"
           ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 9,
-          "max": 20
         },
         {
-          "axis": "direction",
-          "criterion": "hookAndStructure",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "soundAndMix",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "intentAchievement",
-          "score": 11,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、同一の約11.5秒アニメーション・カメラ軌道・煙・咆哮SEを3回連続で単純反復する構成にとどまり、モーションの硬さ（二次運動や電線反応の欠如）、00:11の極小テロップ処理、カット境界でブツ切りになる音響（max 0.0 dBの飽和含む）、00:23-00:34における平坦な照明と背景ボックス境界の露出など、個人制作のWIPテスト／ネタ動画特有の未整理・荒さが目立つため、商用完成水準未満のスコアとした。 / 応用できる点として、前景に電柱や電線を横切らせるフレーミングは、カメラの広角・望遠に関わらず画面手前に明確なスケール基準（生活サイズの構造物）を作れるため、巨大生物や大型建築物を扱う3DCGカットで即戦力となる手法である。 一方、実制作への改善点・注意点は以下の通りである。第一に、バリエーション比較やメイキングを見せる場合でも、同一尺をフルで3回連続再生すると視聴離脱を招くため、スプリットスクリーン比較やワイプ切り替え、あるいは4秒程度のハイライト抜粋比較に再構成すべきである。第二に、怪獣が咆哮する瞬間に前景の電線",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00",
-          "visualEvent": "オレンジ色の夕景を背に、電柱・電線とビルの奥で怪獣が頭部を低く構えて足元から煙が立ち上る"
-        },
-        {
-          "timestamp": "00:04",
-          "visualEvent": "怪獣が両腕を持ち上げ顎を大きく開いて上空へ咆哮し、カメラが電線越しにチルトアップする"
-        },
-        {
-          "timestamp": "00:11",
-          "visualEvent": "画面下部中央に極小の白文字「DIFFERENT COLOR VER.」が表示され、赤紫色の夕景へ切り替わった同一モーションの第2パスが始まる"
-        },
-        {
-          "timestamp": "00:23",
-          "visualEvent": "夕景の空が消失して灰白色の平坦な背景と白いビル、無発光の灰黒色の怪獣に切り替わる"
-        },
-        {
-          "timestamp": "00:27",
-          "visualEvent": "怪獣が口を大きく開けて上を向いた際、画面右上隅に背景用ボックス空間の壁と天井の境界コーナーがはっきりと露出する"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:アニメーション"
-      ],
-      "measured_metrics": {
-        "duration_sec": 34.41,
-        "cut_count": 3,
-        "avg_cut_sec": 11.47,
-        "mean_volume_db": -16.5,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "mi_-2RSND5E",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "GenZ JJK: Sword Fight (Music Video)",
-      "url": "https://www.youtube.com/watch?v=mi_-2RSND5E",
-      "ai_rating": "C",
-      "ai_score": 54,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-009",
-          "ap_name": "【脱AIっぽさ①】安易な黒/濃紺基調＋ネオン発光・紫〜青デフォルト配色",
-          "severity": "high",
-          "match_score": 8.4,
+          "ap_id": "NG-158",
+          "ap_name": "黒い背景上で作った電線透過PNGを夕焼け空に乗せると電線の周りに黒いゴミ塊がびっしり付く（MVサビ高コントラスト応用）",
+          "severity": "P1",
+          "match_score": 9.0,
           "matched_terms": [
-            "ネオン",
-            "発光",
-            "テーマ",
-            "ビジネス",
-            "シアン"
+            "背景上",
+            "夕焼",
+            "電線",
+            "応用"
           ]
         },
         {
-          "ap_id": "NG-057",
-          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
-          "severity": "high",
+          "ap_id": "NG-087",
+          "ap_name": "点群・幾何アートでの無秩序ノイズ散布＆蛍光レインボー濁り",
+          "severity": "P1",
           "match_score": 7.5,
           "matched_terms": [
-            "不足",
-            "移動",
-            "カメラワーク"
-          ]
-        },
-        {
-          "ap_id": "NG-140",
-          "ap_name": "全バーにネオン発光と虹色グラデーションを掛けた一昔前のイコライザー素材感",
-          "severity": "P0",
-          "match_score": 7.5,
-          "matched_terms": [
-            "ネオン",
-            "発光",
-            "グラデーション"
+            "アート",
+            "ノイズ",
+            "蛍光"
           ]
         }
       ],
       "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 8,
-          "max": 20
-        },
         {
           "axis": "technique",
           "criterion": "cinematographyAndArt",
-          "score": 9,
+          "score": 10,
           "max": 20
         },
         {
           "axis": "technique",
           "criterion": "colorAndLook",
-          "score": 9,
+          "score": 11,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 11,
           "max": 20
         },
         {
           "axis": "direction",
           "criterion": "worldAndSubject",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 11,
+          "score": 13,
           "max": 20
         },
         {
           "axis": "technique",
           "criterion": "editingAndMotion",
-          "score": 11,
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 13,
           "max": 20
         }
       ],
       "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "不足が映像作品としての完成度を損ねており、プロ水準には届かない個人投稿レベルの仕上がりとして厳格に評価した。 / 1. 単語単位キネティックリリックのテンポ感（応用ポイント）: 速いラップやナレーション動画において、1文をまとめて出さず1〜2語ずつリズムに合わせて視認位置を固定表示する手法は、視聴者の視線移動コストを下げてリズム感を伝達する参考になる。 2. 異種ビジュアルの緩急挿入（応用ポイント）: シリアスまたは高密度な映像が続く中で、00:13や01:12のように意図的に質感の異なる3Dデフォルメ映像を短時間差し込む構成は、コミカルな企画系SNS動画における離脱防止のフックとして応用可能。 3. 流用素材のUI除去と文字",
+      "ng_excerpt": "ドット絵制作の作業画面録画をベースレイヤーに固定し、スマホPOVや古いCM・SNS投稿画面等のデジタル断片を歌詞文脈（「月に変わってお仕置き」「新宿」「ブルーライト」）と対応させて重ねる設計、00:31や00:56-00:59のビート追従、01:22-01:24の1.75秒無音カットアウトには表現としての構成意図が認められる。一方、画面の大半が既存アニメ風図案の模写UI録画や他者映像の流用・モニター直撮りに依存しており、PiPのレイアウト整理、カット間のカラー・露出統一、映像固有の撮影・美術・仕上げ精度は個人自主制作の粗削りな水準に留まるため、厳格基準に基づきプロ基準未達（個人投稿・実験作レンジ）として評価した。なお軽量プロキシ由来 / - 参考ポイント: 制作過程のUI画面録画（パレット、ズーム枠、色置換ダイアログ、ピクセル座標ガイド）そのものを「常設の舞台装置（背景）」として使い、歌詞のモチーフに結びつく日常動画やネットミームを小窓で差し込む構造は、低コストで現代のインターネット感覚を表現する手法として応用できる。また、01:22-01:24のように最後に1.75秒の無音画面を残す",
       "observed_visual_events": [
         {
-          "timestamp": "00:00",
-          "visualEvent": "氷入りグラスとMoon Beer缶を持つテーブルカットにピンク発光太字の「AYYYYY THAT'S」リリックが重なる"
+          "timestamp": "00:00-00:08",
+          "visualEvent": "軒先から夕暮れの曇天と電線をカメラ回転を伴って見上げる手持ち実写カット"
         },
         {
-          "timestamp": "00:13",
-          "visualEvent": "アニメ調映像からカラフルなアルファベットマットが敷かれた教室内の3Dアバター歩行クリップへ切り替わり、床の白文字とピンク文字が重なる"
+          "timestamp": "00:08-00:14",
+          "visualEvent": "電線と屋根アンテナの先に無数の虫（群れ）が舞う青白い空を見上げるカット"
         },
         {
-          "timestamp": "00:20",
-          "visualEvent": "モニターが並ぶ暗い部屋から斜めの白シェイプワイプが走り、集中線を用いたキャラクター紹介風分割画面へ遷移する"
+          "timestamp": "00:20-00:25",
+          "visualEvent": "少女ドット絵の作業画面上に夜空の赤い満月へズームインする縦型実写がPiPから全画面で交差"
         },
         {
-          "timestamp": "00:39",
-          "visualEvent": "モノクロの番号札カードが並ぶパチンコ演出風カットから電車内対峙・白抜きシルエット蹴りカットへ高速連続展開する"
+          "timestamp": "00:31-00:37",
+          "visualEvent": "エスカレーターで両手を手すりに広げる黒い帽子・服の子どもの縦型動画と、ドット絵の目元描画画面が高速で交互・分割表示される"
         },
         {
-          "timestamp": "00:43",
-          "visualEvent": "上部に引用元YouTube動画のタイトルバーとSubscribeボタンUIが映り込んだまま、上裸キャラクターのダンスアニメーションが再生される"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:illustration",
-        "expression:アニメーション",
-        "kw:作画",
-        "kw:デフォルメ"
-      ],
-      "measured_metrics": {
-        "duration_sec": 91.65,
-        "cut_count": 127,
-        "avg_cut_sec": 0.72,
-        "mean_volume_db": -9.4,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "pvbW5PxI2sE",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "【オリジナルMV】大人の青春 / うずら工房 feat. Suno AI【パルワールドカードゲーム】",
-      "url": "https://www.youtube.com/watch?v=pvbW5PxI2sE",
-      "ai_rating": "C+",
-      "ai_score": 59,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-010",
-          "ap_name": "【脱AIっぽさ②】グラデーション多用・放射状グロー・グラスモーフィズム過剰装飾",
-          "severity": "high",
-          "match_score": 9.0,
-          "matched_terms": [
-            "グラデーション",
-            "多用",
-            "放射状",
-            "グラフ",
-            "タイポグラフィ"
-          ]
-        },
-        {
-          "ap_id": "NG-028",
-          "ap_name": "【素人NG】接線（タンジェント）事故：頭頂部・肘・小道具が画面端や背景線にピッタリ接触",
-          "severity": "high",
-          "match_score": 9.0,
-          "matched_terms": [
-            "小道具",
-            "画面端",
-            "接触"
-          ]
-        },
-        {
-          "ap_id": "NG-048",
-          "ap_name": "【AIイラスト臭】全員同じカメラ距離・正面バストアップの単調連作",
-          "severity": "medium",
-          "match_score": 8.3,
-          "matched_terms": [
-            "距離",
-            "正面",
-            "バストアップ",
-            "ストーリーボード",
-            "ショットサイズ"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 9,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 10,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 12,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、映像本体は静止イラストの連続スライドショーでありキャラクターアニメーションや2.5Dカメラモーションがほぼ存在せず、00:18での既存カット重複使用、テイストの不統一な汎用トランジションの混在、01:52-01:57の左右黒帯（アスペクト比不一致）の露出、00:02の画面端接触や背景明部でのテロップ視認性低下など、編集・技術・仕上げ面の課題が多く見られるため、全体として個人制作の紙芝居型リリックMV水準の評価に留めた。 / - 参考にすべき点（採用可能アイデア）: 1. 01:26のように、劇中で描いた複数シーンを「テーブル上のプリント写真」として再登場させ、物語の記憶を一枚絵に凝縮する演出は低コストかつ感情効果が高い。 2. 00:12や01:41のように、楽曲のブレイク箇所に短い話し言葉のセリフを1フレーズだけ挟むことで、静止画構成でも「キャラクターが生きている感覚」を強く与えられる。 - 現場で必ず防ぐべき改善点・注意点: 1. 16:9タイムラインに正方形・4:3比率の画像（01:52）をそのまま載せて黒帯を出さないこと。再生",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:06",
-          "visualEvent": "自室のカットから左方向へのスライドトランジションでカードショップ入口に立つ主人公の後ろ姿へ切り替わり、『いざ ショップ大会へ』の白文字テロップが表示される。"
-        },
-        {
-          "timestamp": "00:12",
-          "visualEvent": "震える手のクローズアップから黒フレームを挟んでフェードインし、対戦卓の前で深々と頭を下げる主人公のイラストに『おねがいします』の明朝体テロップが表示される。"
-        },
-        {
-          "timestamp": "00:22",
-          "visualEvent": "笑顔のカットから放射状のズームブラートランジションを経て、青空と太陽を背景に『PALWORLD OFFICIAL CARD GAME』の裏面カードと緑の葉が舞うカットへ遷移する。"
-        },
-        {
-          "timestamp": "00:38",
-          "visualEvent": "自室デスクで悩む横顔イラストの周囲に『何度』『挑んで』『掴んだ』が順次表示され、最後に『初優勝』が大きく中央下に強調配置される。"
-        },
-        {
-          "timestamp": "01:14",
-          "visualEvent": "主人公の笑顔のバストアップに『君の一言で 世界 が変わった』のテロップが重なり、『世界』の文字のみ黒塗りの矩形座布団で反転強調される。"
+          "timestamp": "00:53-01:04",
+          "visualEvent": "階段を上り包丁を持つPOV、シーリングファン、青い「SOFT BANK PRESENTS」画面、テキストスクロール、ノイズ、ボーダーソックスの足元、黒縁メガネの自撮り小窓と色置換ダイアログが高速連鎖する"
         }
       ],
       "eligibility_signals": [
         "direction:illustration",
         "expression:イラスト",
-        "kw:作画",
-        "kw:水彩"
+        "kw:作画"
       ],
       "measured_metrics": {
-        "duration_sec": 126.39,
-        "cut_count": 8,
-        "avg_cut_sec": 15.8,
-        "mean_volume_db": -19.6,
-        "max_volume_db": -4.2,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "FNScZwhCffQ",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "弁護士なのでソクラテスも救える",
-      "url": "https://www.youtube.com/watch?v=FNScZwhCffQ",
-      "ai_rating": "C+",
-      "ai_score": 62,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-027",
-          "ap_name": "【素人NG】明度設計の破綻（グレースケールにすると主役と背景が同化して消える）",
-          "severity": "critical",
-          "match_score": 9.0,
-          "matched_terms": [
-            "素人",
-            "破綻",
-            "主役",
-            "グレー"
-          ]
-        },
-        {
-          "ap_id": "NG-057",
-          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
-          "severity": "high",
-          "match_score": 8.3,
-          "matched_terms": [
-            "素人",
-            "不足",
-            "移動",
-            "ズーム",
-            "カメラワーク"
-          ]
-        },
-        {
-          "ap_id": "NG-059",
-          "ap_name": "【素人NG】白背景・黒背景の両方で確認していない透過アイコン/ロゴ",
-          "severity": "medium",
-          "match_score": 7.5,
-          "matched_terms": [
-            "素人",
-            "黒背景",
-            "確認",
-            "視認性"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 12,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図的な引き算（ミニマル設計）",
-      "ng_excerpt": "一方で技術面では、室内自然光と既存照明による窓際の白飛びや生活感ある背景要素を残したままの定点2ショット＋バストショット切り返し、定型的なゴシック体色分けフルテロップ、静止画紙芝居中心の展開にとどまっており、撮影・ライティング・カラーグレーディング・モーショングラフィックスにおける視覚的革新性やプロ商用CM/MV水準の映像表現力は限定的である。音響面はピンマイクによる明瞭な対談収録と実測14箇所の無音区間（0.50s-1.59s）を活かした間の演出が有効な一方、実測最大音量0.0 dBに達するピーク箇所が見られ、長尺配信としての音圧・ピーク管理に改善余地がある。なお、視聴ファイルは640x360・12fps・モノラルの軽量プロキシで / - 応用しやすい参考ポイント: 専門家を招く長尺教養対談において、「事前にスタッフが要約した紙芝居（静止画＋要約文）」を台本代わりに読み上げ、専門家に「ここは実は違う／ここが論点だ」と即興で突っ込ませる構成手法は、専門家の説明疲れを防ぎつつ視聴者の疑問を代弁できる極めて実践的な企画フォーマットである。また、画面左上に出典文献と時代背景注釈を常時逃がすレ",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00-00:17",
-          "visualEvent": "ソファに座るこたけ正義感氏の2ショットからスタートし、00:05・00:07でスタジオ内に同席するスタッフ陣のカットへ切り替わった後、古代ギリシャ衣装・月桂冠姿の藤村シシン氏が登場。"
-        },
-        {
-          "timestamp": "06:22-07:10",
-          "visualEvent": "全画面のデジタルイラスト風紙芝居（右端に縦書き白文字ナレーション、左上に丸型2ショットワイプ）が表示され、指摘箇所の文章を赤枠で囲みつつ左上に文献出典の注釈テロップを挿入。"
-        },
-        {
-          "timestamp": "11:08-19:38",
-          "visualEvent": "紙芝居パートとソファ2ショット・バストショット切り返しを往復し、話し手別の色分けテロップ（こたけ＝黒縁白文字、藤村＝赤縁白文字）と補足注釈で論点を整理。"
-        },
-        {
-          "timestamp": "65:05-66:15",
-          "visualEvent": "稲妻パーティクルエフェクトと共に「年末スペシャル コラボウィーク」のタイトルが出現し、年末年始5日間連続コラボのハイライト映像と2026年12月29日配信告知画面を表示後、本編ソファへ戻る。"
-        },
-        {
-          "timestamp": "66:15-66:47",
-          "visualEvent": "画面右側に2Dドット絵風キャラが部屋でPC操作・ひらめき・ガッツポーズ・読書・退室を行うループアニメーション、左側に「THANK YOU FOR WATCHING!」と登録案内枠を表示して終了。"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:illustration",
-        "expression:イラスト"
-      ],
-      "measured_metrics": {
-        "duration_sec": 4006.81,
-        "cut_count": 198,
-        "avg_cut_sec": 20.24,
-        "mean_volume_db": -19.7,
+        "duration_sec": 83.52,
+        "cut_count": 55,
+        "avg_cut_sec": 1.52,
+        "mean_volume_db": -13.8,
         "max_volume_db": 0,
         "audio_track_present": true,
         "measured_silent": false
@@ -644,348 +258,6 @@
         "avg_cut_sec": 1.24,
         "mean_volume_db": -14.7,
         "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "pg4zarE9jXs",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "木綿のハンカチーフ／太田裕美【非公式アニメーションMV】",
-      "url": "https://www.youtube.com/watch?v=pg4zarE9jXs",
-      "ai_rating": "B",
-      "ai_score": 68,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-157",
-          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
-          "severity": "P1",
-          "match_score": 7.5,
-          "matched_terms": [
-            "位置",
-            "特有",
-            "応用"
-          ]
-        },
-        {
-          "ap_id": "NG-182",
-          "ap_name": "2ボーンIK関節の肘・膝を直線スパッと切断して曲げた瞬間にV字の欠け穴が開く＆3D空間配置で床の接地影が無い浮遊キャラ",
-          "severity": "P1",
-          "match_score": 7.5,
-          "matched_terms": [
-            "関節",
-            "直線",
-            "アニメーション"
-          ]
-        },
-        {
-          "ap_id": "NG-013",
-          "ap_name": "【描画手段違反】人物キャラ・絵画調背景をコード描画（Canvas/SVGベジェ）で描くこと",
-          "severity": "critical",
-          "match_score": 6.0,
-          "matched_terms": [
-            "描画",
-            "技術的",
-            "整合性"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 11,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "rhythmAndSync",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "hookAndStructure",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、タイトルに「アニメーションMV」とありながら実体はChatGPT協力による静止画イラストの2Dズーム・パンとディゾルブ、簡易パーティクルオーバーレイが主体であり、列車走行や手振り・表情・空間パララックスといった動画としてのモーション実装やキャラクターの作画一貫性、終盤16.48秒の無音黒画面処理には技術的な伸びしろが残るため、構成・意図の良さと実装限界のバランスを踏まえた厳格評価とした。 / - 参考にすべき強み: 1. 「同一人物の口元の小道具（草の葉→タバコ）」や「季節・天候の飛来物（都市の枯れ葉→地方の枯れ木）」をマッチディゾルブの橋渡しに使う演出設計は、静止画ベースでも強い物語性を生む手法としてそのまま応用できる。 2. 特定年代の固有名詞・当時の実在プロダクト（1975年の西新宿ビル群、当時の化粧品パッケージ等）を小道具として織り込むことで、説明テロップなしで時代設定を直感させている。 - 改善できるポイント: 1. 静止画イラストMVであっても、人物と背景をレイヤー分離した2.5Dパララック",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:01",
-          "visualEvent": "「急行」ヘッドマークを掲げた国鉄型車両の正面アップからゆっくりズームアウトし、桜と菜の花の中の線路と花びらオーバーレイを見せる"
-        },
-        {
-          "timestamp": "00:10",
-          "visualEvent": "「はなさと駅」の木造ホームで三つ編み・チェックシャツ・エプロン姿の女性が後ろ姿で手を振る静止イラストを表示"
-        },
-        {
-          "timestamp": "00:36",
-          "visualEvent": "夜の「GINZA」時計塔（和光）からズームアウトし、「サッポロビール」「おでん」屋台や「日比谷映画」のネオン街を見せる"
-        },
-        {
-          "timestamp": "01:09",
-          "visualEvent": "雪の積もる都心のビル街（「東洋商事株式会社」）から窓越しにスーツ姿で黒電話を取る青年のカットへディゾルブする"
-        },
-        {
-          "timestamp": "01:36",
-          "visualEvent": "雪夜の窓外の満月へズームインし、口に葉をくわえた学ラン姿の青年の笑顔を月面に重ねて表示する"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:illustration",
-        "expression:イラスト",
-        "expression:アニメーション",
-        "kw:作画"
-      ],
-      "measured_metrics": {
-        "duration_sec": 240.16,
-        "cut_count": 44,
-        "avg_cut_sec": 5.46,
-        "mean_volume_db": -13.2,
-        "max_volume_db": 0,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "gNJfXD_j5NI",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "New Year, New Me! [FGO Blender Animation]",
-      "url": "https://www.youtube.com/watch?v=gNJfXD_j5NI",
-      "ai_rating": "B",
-      "ai_score": 69,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-067",
-          "ap_name": "2D手描きとローポリ3DCGのシェーディング不整合",
-          "severity": "P1",
-          "match_score": 7.5,
-          "matched_terms": [
-            "ローポリ",
-            "DCG",
-            "シェーディング"
-          ]
-        },
-        {
-          "ap_id": "NG-127",
-          "ap_name": "無方向フラット照明の平坦シェーディング",
-          "severity": "P1",
-          "match_score": 6.0,
-          "matched_terms": [
-            "フラット",
-            "シェーディング",
-            "時間帯"
-          ]
-        },
-        {
-          "ap_id": "NG-161",
-          "ap_name": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）",
-          "severity": "P1",
-          "match_score": 6.0,
-          "matched_terms": [
-            "完全",
-            "応用"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "cinematographyAndArt",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "editingAndMotion",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、既存IP・既存リグ・既存カバー音源への依存度が高く純粋な独創性には制約があるほか、後半（00:08-00:30）は雨エフェクト頼みの静的ショットが続き、さらに00:30-00:36の約6秒間を完全な黒画面で終える構成上の余白過多が見られるため、商用プロ水準には一歩届かない基準とした。 / 応用可能な参考ポイントは「同一楽曲の原曲とアコースティックカバーをハードカット＋環境音（雷雨）で接続し、数秒で真逆の感情落差を生む音設計」と「トゥーン表現から濡れスペキュラ＋雨粒の質感表現への急転」にある。改善点としては3点挙げられる。第一に、00:06-00:07のウインク後の静止時間が約1.5秒とやや長く、直前の躍動感に対して勢いが停滞するため、わずかなカメラの寄りや目線/髪の残心を追加すると切れ味が増す。第二に、後半00:14-00:27の静止画に近い時間帯に微細なカメラドリーや呼吸・肩の上下を加えることで3",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:00",
-          "visualEvent": "水色の斜め市松模様背景の前に金髪ブレザー姿のキャラクターが登場して振り返り、ポーズを決める。"
-        },
-        {
-          "timestamp": "00:03",
-          "visualEvent": "背景の市松模様がラベンダーからピンク、ミントグリーンへと連続で切り替わり、キャラクターが左右に体を傾けてステップを踏む。"
-        },
-        {
-          "timestamp": "00:06",
-          "visualEvent": "画面いっぱいの顔アップで頬に手を添え、満面の笑みから右目を閉じたウインクへ切り替わってホールドする。"
-        },
-        {
-          "timestamp": "00:08",
-          "visualEvent": "暗青色の嵐雲と激しい雨筋が画面を覆うカットへハードカットし、カメラが下方へチルトしながら黒マントのキャラクターを捉え始める。"
-        },
-        {
-          "timestamp": "00:14",
-          "visualEvent": "霧と豪雨に包まれた岩山の頂上に一人佇む極端な引き画（シルエット構図）へ切り替わる。"
-        }
-      ],
-      "eligibility_signals": [
-        "expression:アニメーション"
-      ],
-      "measured_metrics": {
-        "duration_sec": 35.97,
-        "cut_count": 3,
-        "avg_cut_sec": 11.99,
-        "mean_volume_db": -13.7,
-        "max_volume_db": -1.6,
-        "audio_track_present": true,
-        "measured_silent": false
-      },
-      "verified_observation_scope": "full_watched",
-      "live_domain_reverified": true,
-      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
-    },
-    {
-      "date": "2027-01-02",
-      "video_id": "vS-xtu9WYOI",
-      "platform": "youtube",
-      "region": "jp",
-      "source_pipeline": "daily_triage",
-      "title": "【公式】カーセンサー　GLAY誘惑　ナナオ篇　函館函館LIVE Ver.",
-      "url": "https://www.youtube.com/watch?v=vS-xtu9WYOI",
-      "ai_rating": "B",
-      "ai_score": 71,
-      "ng_record_type": "matched_canonical_ap",
-      "matched_antipatterns": [
-        {
-          "ap_id": "NG-157",
-          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目（MVサビ高コントラスト応用）",
-          "severity": "P1",
-          "match_score": 12.0,
-          "matched_terms": [
-            "左右",
-            "位置",
-            "特有",
-            "応用"
-          ]
-        },
-        {
-          "ap_id": "NG-152",
-          "ap_name": "左右の瞳のハイライト位置と瞳孔の形が非対称に歪んだAI特有の虚ろ目",
-          "severity": "P1",
-          "match_score": 9.0,
-          "matched_terms": [
-            "左右",
-            "位置",
-            "特有"
-          ]
-        },
-        {
-          "ap_id": "NG-161",
-          "ap_name": "1080p画面に半径4px・線幅0.5pxの極小照準を描いてH.264圧縮とスマホ縮小で完全に消える（MVサビ高コントラスト応用）",
-          "severity": "P1",
-          "match_score": 9.0,
-          "matched_terms": [
-            "半径",
-            "スマホ",
-            "完全",
-            "応用"
-          ]
-        }
-      ],
-      "weak_criteria": [
-        {
-          "axis": "technique",
-          "criterion": "colorAndLook",
-          "score": 12,
-          "max": 20
-        },
-        {
-          "axis": "direction",
-          "criterion": "originality",
-          "score": 13,
-          "max": 20
-        },
-        {
-          "axis": "technique",
-          "criterion": "polishAndFinish",
-          "score": 13,
-          "max": 20
-        }
-      ],
-      "intent_judgment": "意図と実装の混在",
-      "ng_excerpt": "一方で、4:3ピラーボックス（黒帯あり）のスタジオ素材と16:9フルフレームのライブ素材をトランジションや額縁統一なしに交互接続しているためカット毎に画面サイズが大きく跳躍する点、スタジオの青基調ルックと曇天屋外ライブの未調整に近い露出・色調が噛み合っていない点、00:25-00:27で背景の観客や照明と重なるオレンジ単色テロップに縁取りや影がなく視認性が低下する点など、既存素材マッシュアップ再編集ならではの粗さも明確に残っており、画作りの統一感・仕上げ精度において厳格な減点対象となった。 / - 応用できる強み：00:00〜00:06の「生活音SE（ジッパー）→楽曲リフ→無音ブレイクでのブランド名ささやき→歓声サビ入り」という4段構えの音声・映像フック設計は、スキップされやすいWeb/TV冒頭対策として即応用できる。また、抽象的なイメージカットの合間に実在価格入りスマホUIを2回（一覧と詳細）挟む構成は、認知と行動喚起の両立に有効。 - 改善・注意点：既存CM（4:3）と追加ライブ映像（16:9）のような異アスペクト・異ルック素材を混在させる場合は、ライブ側を4:3ピラーボックスに揃",
-      "observed_visual_events": [
-        {
-          "timestamp": "00:01",
-          "visualEvent": "4:3画角で紫のサテンスカートをジッパーで開くクローズアップ中央にオレンジ色の「カーセンサー」ロゴが表示される。"
-        },
-        {
-          "timestamp": "00:03",
-          "visualEvent": "16:9フル画面へ切り替わり、屋外ステージ袖でカメラへ指差し歌唱するボーカルから彫金柄ギターの奏者へカットする。"
-        },
-        {
-          "timestamp": "00:05",
-          "visualEvent": "4:3画角に戻り、青白いハイキー調の唇クローズアップが画面いっぱいに映る。"
-        },
-        {
-          "timestamp": "00:07",
-          "visualEvent": "16:9フル画面で野外ライブ客席の大俯瞰から、緑色に光る4本大型LEDタワーと白いスモーク噴射のステージ引き画へ移行する。"
-        },
-        {
-          "timestamp": "00:14",
-          "visualEvent": "4:3画角の青丸ドット柄背景の前で、オレンジ枠スマホに表示されたRX-7の中古車一覧UI（685万円・656万円）をクローズアップで提示する。"
-        }
-      ],
-      "eligibility_signals": [
-        "direction:illustration",
-        "expression:実写+アニメーション",
-        "kw:2Dアニメ"
-      ],
-      "measured_metrics": {
-        "duration_sec": 30.09,
-        "cut_count": 25,
-        "avg_cut_sec": 1.2,
-        "mean_volume_db": -17.5,
-        "max_volume_db": -2,
         "audio_track_present": true,
         "measured_silent": false
       },
@@ -3908,8 +3180,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:実写+アニメーション",
         "expression:イラスト",
+        "expression:実写+アニメーション",
         "expression:アニメーション",
         "kw:線画",
         "kw:2Dアニメ"
