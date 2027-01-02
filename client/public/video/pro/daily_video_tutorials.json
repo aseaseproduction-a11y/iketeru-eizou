@@ -2,10 +2,83 @@
   "schema_version": "daily_video_tutorials_v1",
   "atlas_domain": "video",
   "content_kind": "tutorial_knowhow",
-  "updated_at": "2026-12-30T06:09:44+09:00",
+  "updated_at": "2027-01-02T14:41:38+09:00",
   "canonical_atlas_protected": true,
-  "total_registered": 3,
+  "total_registered": 4,
   "items": [
+    {
+      "date": "2027-01-02",
+      "video_id": "rlzrKsrMIl8",
+      "title": "How I Make Stylized Shots in Blender",
+      "creator": "Martin Klekner",
+      "url": "https://www.youtube.com/watch?v=rlzrKsrMIl8",
+      "era": "recent",
+      "duration_sec": 303.07,
+      "tutorial_domain": "blender_3d",
+      "topic_category": "blender_3d",
+      "usefulness_score": 83,
+      "summary_3lines": "Blender（EEVEE + Standard色管理）で絵画的・スタイライズドな3D映像を短期間で制作するためのハイブリッドワークフロー解説。キャラ専用のGraph Editor `Stepped`モディファイア（2〜4コマ打ち）や、Grease Pencil（Lineart＋Mark Sharp＋3Dコマ描きFX）、統一Shader to RGBノード基盤を実画面で提示している。さらに背景は3DブロックをPhotoshopで上塗りし`Project from View`で再投影するカメラプロジェクションと、6色パレットの2D雲カード配置で軽量化している。",
+      "related_recipe_ids": [
+        "VM-PRO-093",
+        "VM-PRO-097",
+        "VM-PRO-186",
+        "VM-PRO-202"
+      ],
+      "related_antipattern_ids": [
+        "VM-AP-058",
+        "VM-AP-129",
+        "VM-AP-132",
+        "VM-AP-133",
+        "VM-AP-142"
+      ],
+      "actionable_techniques": [
+        {
+          "timestamp": "00:33",
+          "technique_title": "3Dブロックアウト＆仮モーション先行（動き確定後に本番アセット差し替え）",
+          "ng_example": "ブロックアウトや動きのタイミングを固める前に、最初からハイディテールな3D造形・質感・キャラ衣装を作り込み、構図や尺の変更時に大幅な手戻りを発生させる。",
+          "pro_solution": "仮ブロック＋粗色＋Sky Textureだけでフレーミングと尺を先に決め、Mixamo/iClone等の仮モーションを当てて動きが成立してから本番キャラ・ディテールへ差し替える。",
+          "concrete_parameters": "Step 1: プリミティブ＋仮色＋Sky Textureで画角・タイミング先行ブロックアウト → Step 2: 既存リグ動作（Mixamo / iClone 等）または手付けキー配置 → Step 3: 動き確定後にスタイライズ済み本番キャラへ差し替え（00:33〜01:08）"
+        },
+        {
+          "timestamp": "01:19",
+          "technique_title": "キャラ専用 Graph Editor `Stepped` コマ抜きアニメーション（カメラ24fps維持）",
+          "ng_example": "コンポジット最上位の Posterize Time で画面全体をコマ落としし、3Dカメラのパンや背景パララックスまでガタガタにカクつかせる（VM-AP-129）。",
+          "pro_solution": "カメラや背景の24fps滑らかさは保ったまま、キャラクターのアーマチュアFカーブにだけ Graph Editor の Stepped モディファイア（Step Size 2〜4）または Constant 補間を適用して2Dアニメ的なコマ抜き感を出す。",
+          "concrete_parameters": "Blender Graph Editor > Add Modifier > Stepped: Step Size = 2.000（2コマ打ち）/ 3.000（3コマ打ち）/ 4.000（4コマ打ち）, Offset = 0.000, Frame Rate = 24 fps, 手付け時はキー補間 = Constant（01:19〜01:34）"
+        },
+        {
+          "timestamp": "02:21",
+          "technique_title": "統一トゥーンシェーダー基盤（Shader to RGB × Texture Multiply × Standard色管理）",
+          "ng_example": "Filmic/AgX のままトゥーン出力して肌色や原色が灰色に濁る（VM-AP-133）、またはキャラ・小物ごとに別々のシェーダー構造を使って画面全体のルックがバラバラになる。",
+          "pro_solution": "View Transform を Standard (Look: None) に固定した上で、全キャラ・アセット共通の Diffuse BSDF → Shader to RGB → ColorRamp(Constant) 基盤に、ペイント済み Image Texture を Mix(Multiply, Factor 1.0) で重ねて統一感と情報量を両立させる。",
+          "concrete_parameters": "Color Management: Display Device = sRGB, View Transform = Standard, Look = None, Exposure = 0.000, Gamma = 1.000 / Shader: Diffuse BSDF (Roughness 0.000) -> Shader to RGB -> Color Ramp (Constant) -> Mix (Multiply, Factor 1.000, Clamp Result & Clamp Factor ON) <- Image Texture (sRGB, Straight) -> RGB Curves -> Material Output（02:23〜02:30）"
+        },
+        {
+          "timestamp": "02:33",
+          "technique_title": "Grease Pencil 3層ハイブリッド（Ink Pen補完＋Lineart×Mark Sharp＋3Dコマ描きFX）",
+          "ng_example": "細いリベット・服の皺・マントや炎の揺れまで全て3Dポリゴン造形や重い流体シミュレーションで解決しようとし、工数とレンダリング負荷が爆発する（VM-AP-132）。",
+          "pro_solution": "ローポリ/フラット面の上に3D空間の Grease Pencil（Ink Pen）でディテール線を描き足し、自動 Lineart モディファイア（Crease 140° + Mark Sharp 指定）とコマ描き3D FX（マント・炎）を組み合わせて手描きルックを作る。",
+          "concrete_parameters": "静的ディテール: Blender 4.5.1 LTS Grease Pencil Ink Pen (Radius 0.00076 m, Strength 1.0) / コマ描きFX: Marker Chisel (Radius 0.0026 m, Strength 1.000) / 自動線画: Lineart Modifier (Source Type: Collection, Line Thickness: 2, Opacity: 1.00, Create: Contour + Crease Threshold: 140° + Material Borders) + Edit Mode Mark Sharp / Clear Sharp（02:33〜02:38, 03:43〜04:01, 04:31〜04:34）"
+        },
+        {
+          "timestamp": "02:46",
+          "technique_title": "カメラプロジェクション×Photoshopペイントオーバー背景パイプライン",
+          "ng_example": "背景の彫像・建築・遠景岩をすべて精細に3Dモデリング＆マルチタイルUV展開＋PBRテクスチャリングして1ショットに数週間費やす。",
+          "pro_solution": "粗い3Dブロックからショットカメラ画角で1枚レンダリングし、Photoshopでブラシ上塗りした2D画像を `Project from View (Camera Bounds ON)` で3Dメッシュへ再投影して、最小工数で絵画的な2.5D背景パララックスを得る。",
+          "concrete_parameters": "カメラ焦点距離: 20 mm (2560x1080) / UV展開: Edit Mode (Camera Perspective) -> UV Mapping -> Project from View (Camera Bounds ON) / Photoshop上塗りブラシ: Chalk, Hard Round, Foliage 3 / 制約: 投影カメラの視錐台外は極端に引き伸びるため微小パララックス範囲に限定（02:46〜03:14）"
+        },
+        {
+          "timestamp": "03:26",
+          "technique_title": "6色限定パレット2D雲カード3D空間配置＆スタイライズ植生（EEVEE軽量運用）",
+          "ng_example": "重い3Dボリューム雲（Principled Volume）を大量配置してレンダリング時間を肥大化させたり、完全な静止背景のままで奥行き視差を失う。",
+          "pro_solution": "明度6段階の限定パレットでPhotoshop手描きした2D雲カードを3D奥行き空間に多層配置し、風揺れするスタイライズ植生とEEVEE 32サンプルで軽量かつ立体視差のある絵画空を実現する。",
+          "concrete_parameters": "2D雲カード: Photoshop 6色スウォッチ（寒色シャドウ〜暖色ハイライト）で描いた2D透過カードを3D深度配置 / 植生: grass_gn (Density 20.000, Scale 2.700, Wind Scale 1.452〜2.854, Wind Speed 0.510〜0.600) & Simple Toon Shader + Transparent BSDF / EEVEE Samples: 32, Simplify (Viewport 0, Render 2), CameraShakify.v2（03:15〜03:39, 03:50）"
+        }
+      ],
+      "novelty_vs_existing_atlas": "既存のVM-PRO-097/186（Shader to RGB＋Standard色管理）と基盤は共通しつつ、以下の3点に高い新規性・補完価値がある。(1) 画面全体のPosterize Time(VM-AP-129)を避け、Graph Editorの`Stepped` Fカーブモディファイア(`Step Size 2〜4`)をキャラだけに適用してカメラの滑らかさと2Dコマ抜き感を両立する具体設定。(2) 粗3Dブロック→20mmカメラ出力→Photoshop手描き上塗り→`Project from View (Camera Bounds ON)`再投影によるカメラプロジェクション環境パイプライン。(3) `Lineart`モディファイア(`Crease 140°`＋`Mark Sharp`)と3D空間のGrease Pencil手描き補完(`Ink Pen`)・コマ描きFX(`Marker Chisel`)＋6色限定パレット2D雲カードの統合設計。",
+      "observed_span": "00:00-05:03",
+      "full_video_watched": true
+    },
     {
       "date": "2026-12-30",
       "video_id": "5ajQHT6SIqM",

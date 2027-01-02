@@ -1,13 +1,13 @@
 {
   "schema_version": "daily_illust_antipatterns_v1",
   "atlas_domain": "illust",
-  "updated_at": "2027-01-02T10:02:54+09:00",
+  "updated_at": "2027-01-02T14:43:44+09:00",
   "reverified_against_live_tidb": true,
   "live_domain_eligibility_reverified": true,
   "canonical_atlas_protected": true,
   "observation_verification_note": "v3.4.2全尺視聴・ffmpeg実測済みのB以下(<=72点)作品から、低評価ルーブリック観点と具体的NG要素を抽出（確定アンチパターン本体は非改変）",
-  "total_promoted_ng_cases": 33,
-  "matched_canonical_ap_count": 33,
+  "total_promoted_ng_cases": 34,
+  "matched_canonical_ap_count": 34,
   "novel_ng_observation_count": 0,
   "rejected_at_promotion_count": 0,
   "items": [
@@ -527,6 +527,132 @@
     },
     {
       "date": "2027-01-02",
+      "video_id": "QIeTI77bjZ4",
+      "platform": "youtube",
+      "region": "jp",
+      "source_pipeline": "daily_viral",
+      "title": "【面白】ストップモーション動画対決！！！【高品質】",
+      "url": "https://www.youtube.com/watch?v=QIeTI77bjZ4",
+      "ai_rating": "B-",
+      "ai_score": 65,
+      "ng_record_type": "matched_canonical_ap",
+      "matched_antipatterns": [
+        {
+          "ap_id": "NG-025",
+          "ap_name": "【AIイラスト臭】図解SVG内の文字・矢印・図形の重なり衝突＆余白ゼロ",
+          "severity": "high",
+          "match_score": 7.5,
+          "matched_terms": [
+            "衝突",
+            "余白",
+            "レイアウト"
+          ]
+        },
+        {
+          "ap_id": "NG-048",
+          "ap_name": "【AIイラスト臭】全員同じカメラ距離・正面バストアップの単調連作",
+          "severity": "medium",
+          "match_score": 6.0,
+          "matched_terms": [
+            "距離",
+            "正面"
+          ]
+        },
+        {
+          "ap_id": "NG-057",
+          "ap_name": "【素人NG】映像用2.5D背景のオーバーサイズ不足（カメラ移動で黒帯露出）",
+          "severity": "high",
+          "match_score": 6.0,
+          "matched_terms": [
+            "素人",
+            "移動",
+            "カメラワーク"
+          ]
+        }
+      ],
+      "weak_criteria": [
+        {
+          "axis": "technique",
+          "criterion": "colorAndLook",
+          "score": 10,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "cinematographyAndArt",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "polishAndFinish",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "technique",
+          "criterion": "soundAndMix",
+          "score": 12,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "rhythmAndSync",
+          "score": 13,
+          "max": 20
+        },
+        {
+          "axis": "direction",
+          "criterion": "worldAndSubject",
+          "score": 13,
+          "max": 20
+        }
+      ],
+      "intent_judgment": "意図と実装の混在",
+      "ng_excerpt": "一方で、全編の半分以上が白壁部屋の定点トークであり、タイトルの「対決」に対する勝敗判定が欠如している点や、4作目中盤の間延び（04:15-04:27）など構成の粗さも残る。技術面（Technique）では、バラエティ調・ホームビデオ調を前提としても、各ストップモーション内でのオート露出・ホワイトバランス変動によるフリッカー、撮影者の影の映り込み、不均一なコマ間隔による動きのガタつき、さらにスタジオ収録時の室内反響と笑い声・SEの衝突による最大音量0.0 dB到達など、画作り・カラー・音響仕上げの精度は個人投稿のアマチュア域に留まるため、厳格基準に基づきプロ水準未満として評価した。 / - 参考にすべき強み: 1. 「冒頭20秒での原理実演」（00:14-00:30）: 視聴者が技法の仕組みを知らない前提で、演者自身が小道具なしにコマ撮りの原理を実演してから本編へ入る手法は、技術系・実験系企画の導入フックとして汎用性が高い。 2. 「日用品の見立てギミック」（02:41-02:49）: 紙に鍵穴を描くだけの超低予算小道具で「日常の物体が乗り物として起動する」ルールを観客に納得させる演出は",
+      "observed_visual_events": [
+        {
+          "timestamp": "00:16",
+          "visualEvent": "4人が色違いのノートPCを膝に抱えて横並びになり、合図に合わせて左方向へ少しずつ頭を傾けて静止ポーズを繰り返す実演を行う"
+        },
+        {
+          "timestamp": "00:58",
+          "visualEvent": "縞模様マット上の真上俯瞰撮影で、ポップコーン袋を拳で叩き潰すと砕けたチップスになり、袋を丸めて生じゃがいも→顔付きじゃがいもへと連続変身し、01:14-01:19で丸刈りの実写しばゆーと黄色い集中線背景へ切り替わる"
+        },
+        {
+          "timestamp": "01:55",
+          "visualEvent": "濃い木目テーブル上の紙おむつにふりかけ・食品・仏具・スプレー缶などが詰め込まれてロボットのように動き出し、02:01-02:04で上半身裸のしばゆーが木目廊下を1コマずつカメラへ前進して顔を近づける"
+        },
+        {
+          "timestamp": "02:47",
+          "visualEvent": "てつやが丸く切った紙に描いた鍵穴を黒い布団に貼って車の鍵を差し込み、布団に乗ったまま室内から公道・駐車場・河川敷へと連続コマ撮りで滑走・衝突した後、地面の小さな花に手をかざして赤いカーネーションを咲かせる"
+        },
+        {
+          "timestamp": "04:28",
+          "visualEvent": "白い天板上でBB-8の玩具が自分の頭部を外して隣の生玉葱の上に乗せて合体させ、玉葱が去った後に胴体だけのBB-8が残り、04:48で突然カットアウト終了する"
+        }
+      ],
+      "eligibility_signals": [
+        "direction:stop-motion",
+        "expression:コマ撮り・ストップモーション",
+        "kw:ストップモーション",
+        "kw:コマ撮り"
+      ],
+      "measured_metrics": {
+        "duration_sec": 360.79,
+        "cut_count": 290,
+        "avg_cut_sec": 1.24,
+        "mean_volume_db": -14.7,
+        "max_volume_db": 0,
+        "audio_track_present": true,
+        "measured_silent": false
+      },
+      "verified_observation_scope": "full_watched",
+      "live_domain_reverified": true,
+      "promotion_status": "promoted_ng_antipattern_fail_closed_verified"
+    },
+    {
+      "date": "2027-01-02",
       "video_id": "pg4zarE9jXs",
       "platform": "youtube",
       "region": "jp",
@@ -629,8 +755,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:イラスト",
+        "expression:アニメーション",
         "kw:作画"
       ],
       "measured_metrics": {
@@ -2325,8 +2451,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
-        "expression:イラスト"
+        "expression:イラスト",
+        "expression:アニメーション"
       ],
       "measured_metrics": {
         "duration_sec": 58.82,
@@ -2454,8 +2580,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:実写+アニメーション",
+        "expression:アニメーション",
         "kw:2Dアニメ",
         "kw:フラットイラスト"
       ],
@@ -2583,8 +2709,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
-        "expression:イラスト"
+        "expression:イラスト",
+        "expression:アニメーション"
       ],
       "measured_metrics": {
         "duration_sec": 23.68,
@@ -2698,8 +2824,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:イラスト",
+        "expression:アニメーション",
         "kw:2Dアニメ",
         "kw:デフォルメ"
       ],
@@ -2812,8 +2938,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:イラスト",
+        "expression:アニメーション",
         "kw:線画",
         "kw:作画"
       ],
@@ -3658,8 +3784,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:イラスト",
+        "expression:アニメーション",
         "kw:水彩"
       ],
       "measured_metrics": {
@@ -3782,9 +3908,9 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
-        "expression:イラスト",
         "expression:実写+アニメーション",
+        "expression:イラスト",
+        "expression:アニメーション",
         "kw:線画",
         "kw:2Dアニメ"
       ],
@@ -3900,8 +4026,8 @@
       ],
       "eligibility_signals": [
         "direction:illustration",
-        "expression:アニメーション",
         "expression:イラスト",
+        "expression:アニメーション",
         "kw:背景美術",
         "kw:キャラクターデザイン"
       ],
